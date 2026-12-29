@@ -6,17 +6,17 @@
 import { BookOpen, Check, Gift, Heart, Lock, PawPrint, Stamp } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AGE_LABEL, COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
-import { cleanEquipped, DECORATION_EN, DECORATIONS, decorationStates, MAX_EQUIPPED, PLACE_LABEL, ruleText, ruleTextEn, TIER_NAMES, TIER_NAMES_EN, toggleEquipped, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
+import { cleanEquipped, DECORATION_EN, DECORATIONS, decorationStates, MAX_EQUIPPED, ruleTextEn, TIER_NAMES_EN, toggleEquipped, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxVoice } from '@/lib/play-content/sfx'
-import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
+import { cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { dayStamps } from '@/lib/play-content/play-days'
 import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
 import { cleanTrackClaims, trackCoins } from '@/lib/play-content/seasons'
 import { cleanDiary, diaryEntries, recordDiaryDay, sameDiary } from '@/lib/play-content/pet-diary'
 import { careMoodLine, cleanPetName, COMPANION_PHRASES, favouriteSnack, isRecallTurn, PET_NAME_MAX, phraseFor, todayLine, type Phrase } from '@/lib/play-content/companion-phrases'
 import { COIN_RULES, COINS_SEEN_KEY, coinBalance, coinGainToShow, coinsEarned, decorSpent, shopItems } from '@/lib/play-content/coins'
-import { cleanPaid, saleDaysLeft, weeklySale, weekOfDay } from '@/lib/play-content/shop-rotation'
+import { cleanPaid, weeklySale, weekOfDay } from '@/lib/play-content/shop-rotation'
 import { isNight } from '@/lib/play-content/companion-mood'
 import './play-companion-mood.css'
 import './play-companion-extra.css'
@@ -503,14 +503,14 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth, 
   }
   const playedToday = growth ? (growth.skills.listen.today + growth.skills.speak.today + growth.skills.read.today + growth.skills.write.today) > 0 : state.today > 0
   // 기분은 돌봄 칸 하트(오늘 받은 돌봄 n/4)와 같은 근거 하나로만 정한다 — 하트 0이면 「같이 놀자!」 초대만(배고픔·탓 없음)
-  const { mood, bubble, en: bubbleEn } = careMoodLine({
+  const { mood, en: bubbleEn } = careMoodLine({
     hearts: clock ? moodToday(care, clock.day) : 0,
     recent: eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : null,
     levelledUp: !!evolveTurn,
     sleepy: clock ? isNight(clock.hour) && !playedToday : false,
   })
   return <>
-  <button type="button" className="play-dragon-pet play-companion-pet" data-mood={mood} data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} data-eating={eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : undefined} data-favourite={favourite || undefined} data-stroke={stroke?.part} data-stroke-level={stroke?.level} data-rubbing={rubbing || undefined} data-idle={idleShow?.act.kind} data-idle-act={idleShow?.act.action} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${petName ?? companion.stageNames[stage - 1]} 쓰다듬기`} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endStroke} onPointerCancel={endStroke} onClick={onPetClick}>
+  <button type="button" className="play-dragon-pet play-companion-pet" data-mood={mood} data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} data-eating={eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : undefined} data-favourite={favourite || undefined} data-stroke={stroke?.part} data-stroke-level={stroke?.level} data-rubbing={rubbing || undefined} data-idle={idleShow?.act.kind} data-idle-act={idleShow?.act.action} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`Pet ${petName ?? COMPANION_EN[companion.id] ?? 'my buddy'}`} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endStroke} onPointerCancel={endStroke} onClick={onPetClick}>
     <span className="play-dragon-glow" aria-hidden="true" />
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img key={`${companion.id}-${stage}`} src={`/kids/${companion.art}-${stage}.webp`} alt="" draggable={false} />
@@ -519,7 +519,7 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth, 
     {stroke && <span className="play-stroke-eyes" data-part={stroke.part} aria-hidden="true"><i /><i /></span>}
     {stroke && stroke.level >= 2 && <span className="play-dragon-hearts play-stroke-hearts" key={`stroke-${stroke.n}`} aria-hidden="true">{Array.from({ length: stroke.level === 3 ? 7 : 5 }, (_, index) => <Heart key={index} size={20} style={{ '--ht-x': `${6 + index * (stroke.level === 3 ? 13 : 18)}%`, '--ht-d': `${index * 70}ms` } as React.CSSProperties} />)}</span>}
     {idleShow?.act.toy && <span className="play-idle-toy" key={`idle-${idleShow.turn}`} data-toy={idleShow.act.toy} aria-hidden="true"><CareArt id={idleShow.act.toy} /></span>}
-    {!said && !spoken?.shown && !stroke && !idleShow && <span className="play-mood-bubble break-keep" data-mood={mood}><span lang="en" aria-hidden="true">{bubbleEn}</span><span className="kids-sr">{bubble}</span></span>}
+    {!said && !spoken?.shown && !stroke && !idleShow && <span className="play-mood-bubble break-keep" data-mood={mood}><span lang="en">{bubbleEn}</span></span>}
     {eating && <span className="play-care-fly" key={eating.n} data-kind={CARE_ITEMS.find(entry => entry.id === eating.item)!.kind} aria-hidden="true"><CareArt id={eating.item} /></span>}
     {said
       ? typeof said === 'string'
@@ -551,7 +551,7 @@ export function EvolveScene({ state, onDone }: { state: CompanionState; onDone: 
     const timer = setTimeout(() => done.current(), 3600)
     return () => clearTimeout(timer)
   }, [])
-  return <div className="play-evolve" role="dialog" aria-modal="false" aria-label={`${companion.name} 진화`} style={{ '--cp-color': companion.color } as React.CSSProperties}>
+  return <div className="play-evolve" role="dialog" aria-modal="false" aria-label={`${COMPANION_EN[companion.id] ?? 'Buddy'} grew up`} style={{ '--cp-color': companion.color } as React.CSSProperties}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     {stage > 1 && <img className="play-evolve-old" src={`/kids/${companion.art}-${stage - 1}.webp`} alt="" aria-hidden="true" draggable={false} />}
     <span className="play-evolve-flash" aria-hidden="true" />
@@ -583,7 +583,7 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
         const ready = companion.hasArt && stage > 0
         const chosen = active?.companion.id === companion.id
         return <li key={companion.id} data-companion={companion.id} data-tier={ready ? stage : undefined} data-ready={ready || undefined} data-chosen={chosen || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties}>
-          <button type="button" disabled={!ready} aria-pressed={ready ? chosen : undefined} onClick={() => { if (!chosen) onPick(companion.id); sfx(companion.voice) }} aria-label={ready ? `${companion.name} ${stage}단계 ${companion.stageNames[stage - 1]}${chosen ? ' — 함께하는 중' : ' — 함께하기'}` : `${companion.name} — ${companion.hasArt ? state.next : '곧 만나요'}`}>
+          <button type="button" disabled={!ready} aria-pressed={ready ? chosen : undefined} onClick={() => { if (!chosen) onPick(companion.id); sfx(companion.voice) }} aria-label={ready ? `${COMPANION_EN[companion.id] ?? 'Buddy'} stage ${stage}${chosen ? ', with me' : ', pick'}` : `${COMPANION_EN[companion.id] ?? 'Buddy'}, coming soon`}>
             <span className="play-companion-face">
               {ready
                 // eslint-disable-next-line @next/next/no-img-element
@@ -597,7 +597,7 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
             <small className="break-keep">{ready ? companion.stageNames[stage - 1] : companion.hasArt ? '알을 기다려요' : '곧 만나요'}</small>
             {ready && <span className="play-companion-steps" aria-hidden="true">{companion.stageNames.map((name, index) => <i key={name} data-done={index < stage || undefined} />)}</span>}
             <span className="play-companion-train break-keep">{companion.training} <em>{state.trained}</em>{companion.measure === 'words' ? '개' : '번'}{state.today > 0 && <> · 오늘 +{state.today}</>}</span>
-            {state.next && stage > 0 && companion.id !== 'dragon' && <span className="play-companion-meter" role="progressbar" aria-label={`${companion.name} 다음 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(state.progress * 100)}><span style={{ width: `${Math.round(state.progress * 100)}%` }} /></span>}
+            {state.next && stage > 0 && companion.id !== 'dragon' && <span className="play-companion-meter" role="progressbar" aria-label={`${COMPANION_EN[companion.id] ?? 'Buddy'} growing`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(state.progress * 100)}><span style={{ width: `${Math.round(state.progress * 100)}%` }} /></span>}
             {state.next && <span className="play-companion-next break-keep">{state.next}</span>}
             {chosen && <span className="play-companion-badge"><Check size={16} aria-hidden="true" />함께하는 중</span>}
           </button>
@@ -607,14 +607,14 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
     <h4 className="break-keep"><EnKo en="Dress up" ko="동료 꾸미기" /> <em>{open}/{wearable.length}</em> <small><EnKo en={`Up to ${MAX_EQUIPPED}`} ko={`최대 ${MAX_EQUIPPED}개`} /></small></h4>
     <p className="play-decor-where break-keep"><EnKo en="Home items go in the buddy home, garden items in your garden" ko="집 아이템은 동료의 집, 정원 아이템은 나의 정원에 놓아요" /></p>
     <ul className="play-decor-list">
-      {wearable.map(({ decoration, unlocked, left }) => {
+      {wearable.map(({ decoration, unlocked }) => {
         const on = equipped.includes(decoration.id)
         return <li key={decoration.id} data-tier={decoration.tier} data-unlocked={unlocked || undefined}>
-          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '벗기' : '입히기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)}, ${left} 남음`}`}>
+          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${on ? 'Take off' : 'Wear'} ${DECORATION_EN[decoration.id]}` : `${DECORATION_EN[decoration.id]}, locked`}>
             <span className="play-decor-icon">{unlocked ? <DecorArt id={decoration.id} /> : <Lock size={18} aria-hidden="true" />}</span>
             <b className="break-keep" lang="en">{DECORATION_EN[decoration.id]}</b>
             <span className="play-decor-tier" lang="en">{TIER_NAMES_EN[decoration.tier]}</span>
-            <small className="break-keep" lang="en">{unlocked ? on ? 'Wearing' : 'Wear' : (decoration.rule.kind === 'event' ? ruleTextEn(decoration.rule) : `${ruleTextEn(decoration.rule)} · ${left} left`)}</small>
+            <small className="break-keep" lang="en">{unlocked ? on ? 'Wearing' : 'Wear' : ruleTextEn(decoration.rule)}</small>
           </button>
         </li>
       })}
@@ -649,18 +649,18 @@ export function WeeklyBox({ growth, childId }: { growth: PlayGrowth; childId?: s
   }
   const art = COMPANIONS.find(companion => companion.id === box.card.companion)!
   return <section className="play-weekly-box" aria-labelledby="play-weekly-box-title" data-ready={box.ready || undefined} data-opened={box.openedThisWeek || undefined}>
-    <h3 id="play-weekly-box-title" className="break-keep">주간 응원 상자 <em>카드 {box.collected}/{CHEER_CARDS.length}</em></h3>
+    <h3 id="play-weekly-box-title" className="break-keep" lang="en">Cheer box <em>{box.collected} cards</em></h3>
     {box.openedThisWeek
       ? <div className="play-cheer-card" data-new={justOpened || undefined} style={{ '--cp-color': art.color } as React.CSSProperties}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/kids/${art.art}-${box.card.season === 2 ? 5 : 3}.webp`} alt="" aria-hidden="true" draggable={false} />
-          <p className="break-keep" role={justOpened ? 'status' : undefined}><b>{art.name}{box.card.season === 2 && <small> · 두 번째 앨범</small>}</b>{box.card.line}{box.albumDone && <em className="play-cheer-done">첫 앨범 완성! 다음 주부터 두 번째 앨범이 시작돼요</em>}</p>
+          <p className="break-keep" role={justOpened ? 'status' : undefined}><b>{COMPANION_EN[art.id] ?? art.name}{box.card.season === 2 && <small> · Album 2</small>}</b><span lang="en">{box.card.line}</span>{box.albumDone && <em className="play-cheer-done" lang="en">Album 1 done!</em>}</p>
           {boxTurn && <PlayBurst pieces={16} />}
         </div>
-      : <button type="button" className="play-weekly-box-btn" disabled={!box.ready} onClick={open} aria-label={box.ready ? '주간 응원 상자 열기' : `주간 응원 상자 — 이번 주 ${box.daysLeft}일 더 놀면 열려요`}>
+      : <button type="button" className="play-weekly-box-btn" disabled={!box.ready} onClick={open} aria-label={box.ready ? 'Open the cheer box' : 'Cheer box, closed'}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/kids/decor-treasure.webp" alt="" aria-hidden="true" draggable={false} />
-          <span className="break-keep">{box.ready ? <><Gift size={18} aria-hidden="true" /> 열어 보기</> : <><Lock size={16} aria-hidden="true" /> 이번 주 {box.daysLeft}일 더 놀면 열려요</>}</span>
+          <span className="break-keep" lang="en">{box.ready ? <><Gift size={18} aria-hidden="true" /> Open</> : <><Lock size={16} aria-hidden="true" /> Keep playing</>}</span>
         </button>}
   </section>
 }
@@ -668,7 +668,7 @@ export function WeeklyBox({ growth, childId }: { growth: PlayGrowth; childId?: s
 /** 모험 일지 도장: 누적 논 날(연속 아님)이 문턱에 닿으면 확정 도장. 새 도장은 이 기기에서 한 번 쾅 찍힌다. */
 export function DayStampBook({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
   const days = growth.playDays ?? 0
-  const { stamps, next, left } = dayStamps(days)
+  const { stamps, next } = dayStamps(days)
   const got = stamps.filter(item => item.got).length
   const [fresh, setFresh] = useState(0)
   useEffect(() => {
@@ -690,14 +690,14 @@ export function DayStampBook({ growth, childId }: { growth: PlayGrowth; childId?
   }, [stampTurn]) // eslint-disable-line react-hooks/exhaustive-deps
   if (days === 0) return null
   return <section className="play-stamps" aria-labelledby="play-stamps-title">
-    <h3 id="play-stamps-title" className="break-keep">모험 일지 <em>논 날 {days}일</em></h3>
+    <h3 id="play-stamps-title" className="break-keep" lang="en">Adventure log <em>{days} play days</em></h3>
     <ol className="play-stamp-list">
-      {stamps.map(({ stamp, got: on, tier }, index) => <li key={stamp.at} data-got={on || undefined} data-tier={tier} data-fresh={(stampTurn && fresh === index + 1) || undefined} aria-label={on ? `${stamp.name} 도장 — ${stamp.at}일` : `${stamp.name} — 논 날 ${stamp.at}일이면 찍혀요`}>
+      {stamps.map(({ stamp, got: on, tier }, index) => <li key={stamp.at} data-got={on || undefined} data-tier={tier} data-fresh={(stampTurn && fresh === index + 1) || undefined} aria-label={on ? `Stamp: ${stamp.at} play days` : 'Stamp to come'}>
         <span className="play-stamp-mark" aria-hidden="true">{on ? <Stamp size={20} /> : <Lock size={14} />}</span>
-        <small className="break-keep">{stamp.at}일</small>
+        {on && <small className="break-keep" lang="en">{stamp.at}</small>}
       </li>)}
     </ol>
-    <p className="play-stamps-note break-keep">{next ? `「${next.name}」까지 ${left}일 — 쉬어도 줄지 않아요` : '모든 도장을 모았어요!'}</p>
+    <p className="play-stamps-note break-keep" lang="en">{next ? 'Every play day counts' : 'All stamps!'}</p>
     {stampTurn && <PlayBurst pieces={14} />}
     <GiftPick growth={growth} childId={childId} />
   </section>
@@ -715,7 +715,7 @@ function GiftPick({ growth, childId }: { growth: PlayGrowth; childId?: string })
   return <div className="play-gift-pick" role="group" aria-labelledby="play-gift-pick-title">
     <p id="play-gift-pick-title" className="break-keep"><Gift size={18} aria-hidden="true" /> <EnKo en="Pick a stamp gift" ko="도장 선물 고르기" />{pending > 1 && <small> {pending}</small>}</p>
     <div className="play-gift-options">
-      {offer.map(id => <button key={id} type="button" data-tier={DECORATIONS_BY_ID[id].tier} onClick={() => { grant(id); setLast(id); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={`${TIER_NAMES[DECORATIONS_BY_ID[id].tier]} 등급 ${DECORATIONS_BY_ID[id].name} 고르기`}>
+      {offer.map(id => <button key={id} type="button" data-tier={DECORATIONS_BY_ID[id].tier} onClick={() => { grant(id); setLast(id); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={`Pick ${DECORATION_EN[id]}`}>
         <DecorArt id={id} />
         <b className="break-keep" lang="en">{DECORATION_EN[id]}</b>
         <small className="break-keep" lang="en">{TIER_NAMES_EN[DECORATIONS_BY_ID[id].tier]}</small>
@@ -809,16 +809,16 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
   return <section className="play-shop" aria-labelledby="play-shop-title">
     <div className="play-wallet" data-gain={gain > 0 || undefined} data-spend={spend > 0 || undefined} data-hub={inHub || undefined}>
       <h3 id="play-shop-title" className="break-keep"><EnKo en="Coin shop" ko="금화 상점" /></h3>
-      {!inHub && <p className="play-wallet-count" aria-live="polite"><CoinMark size={28} /><b>{shown}</b><span className="sr-only">금화</span></p>}
+      {!inHub && <p className="play-wallet-count" aria-live="polite"><CoinMark size={28} /><b>{shown}</b><span className="sr-only">coins</span></p>}
       {gain > 0 && <span className="play-wallet-gain" aria-hidden="true">+{gain}{Array.from({ length: Math.min(8, gain) }, (_, index) => <CoinMark key={index} size={18} />)}</span>}
       {spend > 0 && <span className="play-wallet-spend" aria-hidden="true">-{spend}</span>}
       <small className="play-wallet-how break-keep"><EnKo en={`1 play +${COIN_RULES.play} · New word +${COIN_RULES.word} · Play day +${COIN_RULES.day}`} ko={`놀이 1번 +${COIN_RULES.play} · 기억한 낱말 +${COIN_RULES.word} · 논 날 +${COIN_RULES.day} — 쉬어도 줄지 않아요`} /></small>
     </div>
     {sale.length > 0 && day !== null && <div className="play-sale" role="group" aria-labelledby="play-sale-title">
-      <p id="play-sale-title" className="play-sale-title break-keep"><b><EnKo en="Weekly deal" ko="이번 주 특가" /></b><span className="play-sale-left"><EnKo en={`${saleDaysLeft(day)} days left`} ko={`${saleDaysLeft(day)}일 남음`} /></span></p>
+      <p id="play-sale-title" className="play-sale-title break-keep"><b><EnKo en="Weekly deal" ko="이번 주 특가" /></b></p>
       <ul className="play-sale-list">
         {sale.map(({ id, price, salePrice }) => { const affordable = balance >= salePrice; return <li key={id} data-tier={DECORATIONS_BY_ID[id].tier}>
-          <button type="button" disabled={!affordable} onClick={() => purchase(id, salePrice)} aria-label={affordable ? `이번 주 특가 ${DECORATIONS_BY_ID[id].name} 금화 ${salePrice}개로 사기(원래 ${price}개)` : `이번 주 특가 ${DECORATIONS_BY_ID[id].name} — 금화 ${salePrice - balance}개 더 모으면 살 수 있어요`}>
+          <button type="button" disabled={!affordable} onClick={() => purchase(id, salePrice)} aria-label={affordable ? `Weekly deal: buy ${DECORATION_EN[id]} for ${salePrice} coins` : `Weekly deal: ${DECORATION_EN[id]}, ${salePrice} coins`}>
             <span className="play-shop-art"><DecorArt id={id} /></span>
             <b className="break-keep" lang="en">{DECORATION_EN[id]}</b>
             <span className="play-sale-price"><s>{price}</s><CoinMark size={16} />{salePrice}</span>
@@ -829,7 +829,7 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
     {items.length > 0
       ? <ul className="play-shop-list">
           {items.map(({ id, price, affordable }) => <li key={id} data-tier={DECORATIONS_BY_ID[id].tier}>
-            <button type="button" disabled={!affordable} onClick={() => purchase(id, price)} aria-label={affordable ? `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} 금화 ${price}개로 사기` : `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} — 금화 ${price - balance}개 더 모으면 살 수 있어요`}>
+            <button type="button" disabled={!affordable} onClick={() => purchase(id, price)} aria-label={affordable ? `Buy ${DECORATION_EN[id]} for ${price} coins` : `${DECORATION_EN[id]}, ${price} coins`}>
               <span className="play-shop-art"><DecorArt id={id} /></span>
               <b className="break-keep" lang="en">{DECORATION_EN[id]}</b>
               <span className="play-shop-place break-keep" data-place={DECORATIONS_BY_ID[id].place} lang="en">{PLACE_EN[DECORATIONS_BY_ID[id].place]}</span>
@@ -865,7 +865,8 @@ function useDiary(childId: string | undefined, growth: PlayGrowth, today: number
 const SKILL_LIST = ['listen', 'speak', 'read', 'write'] as const
 
 /** 보이는 글은 영어, 화면 읽기는 한국어 — 섬 1~3 아이 화면 언어 규칙(가로 패드) */
-const EnKo = ({ en, ko }: { en: React.ReactNode; ko: React.ReactNode }) => <><span lang="en" aria-hidden="true">{en}</span><span className="kids-sr">{ko}</span></>
+// 아이 화면은 화면 읽기도 영어(리뷰 08): ko 는 자료로만 남기고 읽히지 않는다 — 보호자 번역은 보호자 화면에.
+const EnKo = ({ en }: { en: React.ReactNode; ko?: React.ReactNode }) => <span lang="en">{en}</span>
 const COMPANION_EN: Record<string, string> = { dragon: 'English Dragon', lumi: 'Lumi', momo: 'Momo', kiko: 'Kiko', nova: 'Nova', sera: 'Sera', mina: 'Mina', doha: 'Doha', jun: 'Jun', ara: 'Ara', rio: 'Rio' }
 const CARE_EN: Record<string, string> = { cookie: 'Star cookie', berries: 'Sparkle berries', milk: 'Ribbon milk', cake: 'Rainbow cake', ball: 'Bouncy ball', yarn: 'Jingle yarn', duck: 'Crown duck', wand: 'Star wand' }
 const TOY_EN: Record<string, string> = { ball: 'Fetch', yarn: 'Yarn roll', duck: 'Duck bath', wand: 'Star magic' }
@@ -941,6 +942,8 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     if (wish.wish?.want === id) wish.grant()
     if (isToy(id)) openToy(id, keyboard)
   }
+  // 영어만 쓰는 놀이(장난감·재주·기억 놀이)에는 동료의 영어 이름을 넘긴다(아이가 지어 준 이름이 있으면 그 이름) — R9
+  const nameEn = petName ?? (companion ? COMPANION_EN[companion.id] ?? companionName : companionName)
   const onStage = buddy && buddy.state.companion.name === companionName ? buddy : null
   const toyArt = onStage ? { art: `/kids/${onStage.state.companion.art}-${onStage.state.stage}.webp`, color: onStage.state.companion.color } : companion ? { art: `/kids/${companion.art}-1.webp`, color: companion.color } : null
   const toyGame = toyPlay && toyArt
@@ -948,14 +951,14 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         key={toyPlay}
         toy={toyPlay}
         petArt={toyArt.art}
-        petName={petName ?? companionName}
+        petName={nameEn}
         color={toyArt.color}
         onClose={() => setToyPlay(null)}
         keyboard={toyKeyboard}
       />
     : null
   const careButton = (item: (typeof CARE_ITEMS)[number]) => <li key={item.id} data-kind={item.kind}>
-    <button type="button" disabled={balance < item.price} onClick={event => give(item.id, item.price, event.detail === 0)} data-given={(given?.id === item.id) || undefined} key={given?.id === item.id ? given.n : 0} aria-label={balance >= item.price ? `${item.name} 주기 — 금화 ${item.price}개` : `${item.name} — 금화 ${item.price - balance}개 더 모으면 줄 수 있어요`}>
+    <button type="button" disabled={balance < item.price} onClick={event => give(item.id, item.price, event.detail === 0)} data-given={(given?.id === item.id) || undefined} key={given?.id === item.id ? given.n : 0} aria-label={balance >= item.price ? `Give ${CARE_EN[item.id] ?? item.name} for ${item.price} coins` : `${CARE_EN[item.id] ?? item.name}, ${item.price} coins`}>
       <span className="play-care-item"><CareArt id={item.id} /></span>
       <b className="break-keep" lang="en">{CARE_EN[item.id] ?? item.name}</b>
       <span className="play-shop-price"><CoinMark size={14} />{item.price}</span>
@@ -975,7 +978,6 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     trick: `${companion ? commandsFor(companion.id, growth.skills.speak.total).length : 0} learned`,
     wish: wish.done ? 'Done!' : 'One today',
   }
-  const nameEn = petName ?? (companion ? COMPANION_EN[companion.id] ?? companionName : companionName)
   return <section className="play-care" aria-labelledby="play-care-title">
     <h3 id="play-care-title" className="break-keep"><EnKo en={`Care for ${companion ? COMPANION_EN[companion.id] ?? companionName : companionName}`} ko={`${companionName} 돌보기`} />{!inHub && <> <em><EnKo en={`Coins ${balance}`} ko={`금화 ${balance}`} /></em></>}</h3>
     <div className="play-care-mood" role="meter" aria-valuemin={0} aria-valuemax={CARE_HEARTS} aria-valuenow={hearts} aria-label={careHeartsLabel(hearts)}>
@@ -989,7 +991,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
       </div>}
       <p className="play-buddy-stage-name break-keep"><b>{nameEn}</b> <small><EnKo en={`Stage ${onStage.state.stage}`} ko={`${onStage.state.stage}단계 ${onStage.state.companion.stageNames[onStage.state.stage - 1]}`} /></small></p>
     </div>}
-    <div className="play-care-dock" role="group" aria-label={`${petName ?? companionName}${josa(petName ?? companionName, '과', '와')} 할 일`}>
+    <div className="play-care-dock" role="group" aria-label={`Play with ${nameEn}`}>
       {CARE_DOCK.map(entry => <button key={entry.id} type="button" className="play-care-dock-btn" data-dock={entry.id} data-open={openPane === entry.id || undefined} data-done={(entry.id === 'wish' && wish.done) || undefined} aria-expanded={openPane === entry.id} aria-controls={`play-care-pane-${entry.id}`} disabled={entry.id === 'wish' && !hasWish} onClick={() => { setPane(openPane === entry.id ? null : entry.id); sfx('flip') }}>
         <span className="play-care-dock-art" aria-hidden="true">{entry.id === 'snack' ? <CareArt id="cookie" /> : entry.id === 'toy' ? <CareArt id="ball" /> : entry.id === 'trick' ? <PawPrint size={34} /> : <Gift size={34} />}</span>
         <b className="break-keep"><EnKo en={entry.en} ko={entry.label} /></b>
@@ -1007,7 +1009,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     </div>
     <div id="play-care-pane-trick" className="play-care-pane" data-pane="trick" hidden={openPane !== 'trick'}>
       {/* 새 재주 축하가 시작되면 재주 칸을 연다 — 닫힌(hidden) 칸 안에서 축하해 아이가 못 보는 일이 없게 */}
-      {companion && <PetCommandPlay companionId={companion.id} petName={petName ?? companionName} onAct={doAct} speakTotal={growth.skills.speak.total} childId={childId} onCheer={() => setPane('trick')} />}
+      {companion && <PetCommandPlay companionId={companion.id} petName={nameEn} onAct={doAct} speakTotal={growth.skills.speak.total} childId={childId} onCheer={() => setPane('trick')} />}
     </div>
     <div id="play-care-pane-toy" className="play-care-pane" data-pane="toy" hidden={openPane !== 'toy'}>
       <ul className="play-care-list">{CARE_ITEMS.filter(item => item.kind !== 'snack').map(careButton)}</ul>
@@ -1019,7 +1021,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
             const id = item.id as ToyId
             const owned = ownedToys.has(id)
             return <li key={id}>
-              <button id={`play-toy-shelf-${id}`} type="button" disabled={!owned || toyPlay === id} onClick={event => openToy(id, event.detail === 0)} aria-label={owned ? `${TOY_GAMES[id].title} 놀기 — ${item.name}` : `${TOY_GAMES[id].title} — ${item.name}${josa(item.name, '을', '를')} 한 번 주면 놀 수 있어요`}>
+              <button id={`play-toy-shelf-${id}`} type="button" disabled={!owned || toyPlay === id} onClick={event => openToy(id, event.detail === 0)} aria-label={owned ? `Play with the ${CARE_EN[item.id] ?? item.id}` : `${CARE_EN[item.id] ?? item.id}, locked`}>
                 <span className="play-toy-shelf-art"><CareArt id={id} /></span>
                 <b className="break-keep" lang="en">{TOY_EN[id] ?? TOY_GAMES[id].title}</b>
                 <small className="break-keep" lang="en">{toyPlay === id ? 'Playing' : owned ? 'Play' : 'Give once to open'}</small>
@@ -1029,7 +1031,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         </ul>
       </div>
     </div>
-    <PetRecallPlay growth={growth} petName={petName ?? companionName} petArt={toyArt?.art} color={toyArt?.color} companionId={companion?.id} onAct={doAct} />
+    <PetRecallPlay growth={growth} petName={nameEn} petArt={toyArt?.art} color={toyArt?.color} companionId={companion?.id} onAct={doAct} />
     {companion && <PetNamer key={`${companion.id}-${petName ?? ''}`} id={companion.id} fallback={companionName} name={petName} onSave={savePetName} />}
     <section className="play-diary" aria-labelledby="play-diary-title">
       <h4 id="play-diary-title" className="break-keep"><EnKo en="Our diary" ko="함께한 일기" /></h4>
@@ -1037,7 +1039,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         const entries = diaryEntries(diary, care, today)
         return entries.length === 0
           ? <p className="break-keep"><EnKo en="Play or give a snack, and a day is written here." ko="놀이를 하거나 간식을 주면 여기에 하루씩 적혀요." /></p>
-          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b><EnKo en={entry.dateEn} ko={entry.date} /></b> <q className="play-diary-voice"><EnKo en={entry.voiceEn} ko={entry.voice} /></q><small className="kids-sr">{entry.sentence}</small></li>)}</ol>
+          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b><EnKo en={entry.dateEn} ko={entry.date} /></b> <q className="play-diary-voice"><EnKo en={entry.voiceEn} ko={entry.voice} /></q></li>)}</ol>
       })()}
     </section>
     <p className="play-care-note break-keep"><EnKo en={`Care makes ${nameEn} happy. Playing in English makes ${nameEn} grow.`} ko={`돌봄은 기분만 올려요. ${companionName}${josa(companionName, '이', '가')} 자라는 건 영어 놀이를 할 때예요.`} /></p>

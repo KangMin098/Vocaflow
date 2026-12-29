@@ -10,6 +10,7 @@ import def from '../purpose-01.json'
 import lecture from '../purpose-01.lecture.json'
 import { fragmentParts, gradeTask, pickFragment, publicBundleOf, type BundleLectureData } from '../load'
 import type { BundleDef } from '../model'
+import { optionOrder } from '../option-order'
 
 const bundle = def as BundleDef
 const lec = lecture as unknown as BundleLectureData
@@ -41,7 +42,8 @@ describe('publicBundleOf — 판단 전 응답', () => {
   it('지도는 길이만 — 없으면 문장 수만큼 같은 폭 · 과제 보기는 글만', () => {
     expect(pub.items[0].sentences).toEqual(info['2026#18'].sentences)
     expect(pub.items[1].sentences).toEqual(Array.from({ length: 9 }, () => 1))
-    expect(pub.task).toEqual({ prompt: bundle.task.prompt, options: bundle.task.options })
+    expect(pub.task.prompt).toBe(bundle.task.prompt)
+    expect([...pub.task.options].sort()).toEqual([...bundle.task.options].sort())
     expect(pub.items[2]).toMatchObject({ role: 'transfer', slug: 'M2706-18', srcSlug: 'M2609-18' })
   })
   it('분석 판본이 묶음 판본과 다르면 판단을 받지 않는다(fail-closed)', () => {
@@ -52,8 +54,9 @@ describe('publicBundleOf — 판단 전 응답', () => {
 
 describe('과제 판정 · 강의 조각 공개 범위', () => {
   it('과제 판정은 서버에서 — accept · why 를 판정 응답에만', () => {
-    expect(gradeTask(bundle, 1)).toEqual({ correct: true, accept: 1, why: bundle.task.why })
-    expect(gradeTask(bundle, 0).correct).toBe(false)
+    const shown = optionOrder(bundle.task.prompt, bundle.task.options).indexOf(bundle.task.accept)
+    expect(gradeTask(bundle, shown)).toEqual({ correct: true, accept: shown, why: bundle.task.why })
+    expect(gradeTask(bundle, (shown + 1) % bundle.task.options.length).correct).toBe(false)
   })
   it('공개 전: open 은 멈춤 accept 를 지우고, transform · lure · contrast 는 없다', () => {
     const open = pickFragment(lec, { kind: 'open', itemId: '2026#18', choice: null, size: null, reveal: false })
@@ -78,7 +81,7 @@ describe('과제 판정 · 강의 조각 공개 범위', () => {
   it('fragmentParts — 멈춤 뒤 토막 경계', () => {
     const parts = fragmentParts({ cues: [{ r: 'intro', t: 'head', s: ['가'] }, { r: 'intro', t: 'ability', s: ['나'] }], pauses: [{ after: 'c1', ask: 'pick-option', prompt: 'p', options: ['a', 'b'], accept: 0 }] }, false)
     expect(parts).toHaveLength(2)
-    expect(parts[0].pause).toEqual({ after: 'c1', ask: 'pick-option', prompt: 'p', options: ['a', 'b'] })
+    expect(parts[0].pause).toEqual({ after: 'c1', ask: 'pick-option', prompt: 'p', options: optionOrder('p', ['a', 'b']).map((i) => ['a', 'b'][i]) })
     expect(parts[1].pause).toBeNull()
   })
 })

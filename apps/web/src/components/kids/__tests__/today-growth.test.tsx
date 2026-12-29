@@ -12,7 +12,7 @@ afterEach(async () => { await act(async () => root.unmount()); host.remove() })
 describe('오늘 자란 것', () => {
   it('shows only the branches this course grew', async () => {
     await act(async () => root.render(<TodayGrowthStrip kinds={['listen', 'listen', 'trace']} />))
-    expect([...host.querySelectorAll('li')].map(li => li.getAttribute('aria-label'))).toEqual(['듣기 2번', '쓰기 1번'])
+    expect([...host.querySelectorAll('li')].map(li => li.getAttribute('aria-label'))).toEqual(['Listen 2', 'Write 1'])
   })
   it('renders nothing for a course without mapped activities', async () => {
     await act(async () => root.render(<TodayGrowthStrip kinds={['mystery']} />))

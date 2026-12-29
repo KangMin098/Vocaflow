@@ -1,0 +1,109 @@
+{
+  "priority": "Latest canonical handover5.3: complete i3-l11-u1 five-day flow and quiz as one unit",
+  "preserved": [
+    "short"
+  ],
+  "not_to_redraw": [
+    "short"
+  ],
+  "production_words": [
+    "finish",
+    "fresh",
+    "push",
+    "show",
+    "shy"
+  ],
+  "source_design": "art-src/game/phonics-context-r35/input-final.json",
+  "items": [
+    {
+      "word": "finish",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept finish, Korean sense 끝내다. Exact semantic boundary: 하던 일을 끝내다. Required distinction: 단순 시작·계속 달림과 구별. Required visual evidence: 같은 동물이 마지막 퍼즐 조각을 끼우기 전과 모든 칸을 채운 뒤를 비교해 완료 쪽만 강조한다. 현재 marathon과 같이 쓰이므로 결승 깃발 단독은 쓰지 않는다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Completion evidence: one ordinary bear beside the same simple four-piece square jigsaw in both panels. Before: three pieces fitted and exactly one last piece held above its matching empty slot. After: the SAME four pieces all fitted, no missing slot, no extra pieces, completed square highlighted. Keep piece shapes, colors and bear position identical.",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "rejected_reuse": [
+        {
+          "path": "output/phonics-finish/r36/edit-targets/finish.png",
+          "sha256": "5a7081192e8de1f80e1df5075636211506eea1e374ab5caffc04a076ab09eee9",
+          "role": "edit_target",
+          "source": "apps/web/public/kids/media/letter-island/words-03.webp",
+          "source_sha256": "c4261d8afa7e4d1e4d8c84d4603b2affbb46773aef1b779689c2cd50a7268db8",
+          "crop": [
+            600,
+            400,
+            200,
+            200
+          ],
+          "reason": "Finish flag alone explicitly rejected by approved meaning design: must show a completed task, distinct from co-occurring marathon."
+        }
+      ]
+    },
+    {
+      "word": "fresh",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept fresh, Korean sense 신선한. Exact semantic boundary: 시들지 않은 신선한 식품. Required distinction: 새로 산 물건·단순 깨끗함과 구별. Required visual evidence: 같은 잎 채소의 싱싱한 쪽과 시든 쪽을 비교하되 싱싱한 쪽만 테두리/지목 표식으로 강조한다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "rejected_reuse": []
+    },
+    {
+      "word": "push",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept push, Korean sense 밀다. Exact semantic boundary: 몸/손으로 대상을 밀다. Required distinction: 당기기·씻기와 구별. Required visual evidence: 동물이 상자를 몸 바깥 방향으로 밀어 움직이는 장면. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "rejected_reuse": []
+    },
+    {
+      "word": "show",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept show, Korean sense 보여 주다. Exact semantic boundary: 상대가 보도록 보여 주다. Required distinction: 혼자 보기·가리키기만과 구별. Required visual evidence: 동물이 펼친 그림을 다른 동물 쪽으로 돌려 보여주는 장면. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "rejected_reuse": []
+    },
+    {
+      "word": "shy",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept shy, Korean sense 수줍은. Exact semantic boundary: 낯선 상대 앞에서 수줍은. Required distinction: 슬픔·두려움·게으름과 구별. Required visual evidence: 새 친구 앞에서 살짝 숨었다가 인사하는 동물. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "rejected_reuse": []
+    }
+  ]
+}

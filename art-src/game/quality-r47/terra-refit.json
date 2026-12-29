@@ -1,0 +1,130 @@
+{
+  "input_sha256": "47fdb2024e2f1d05bf00df49f359c933191279211b4f378e627e314f8ee0877c",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "layout_verdict": "PASS",
+  "screen_verdict": "HOLD",
+  "checks": [
+    {
+      "activity": "odd-one-out",
+      "verdict": "PASS",
+      "findings": "1024·1180 네 장이 종이 작업면 테두리 안에 놓인다."
+    },
+    {
+      "activity": "picture-match",
+      "verdict": "PASS",
+      "findings": "두 크기의 네 장이 종이 작업면 안에 놓이고 주요 그림과 문제를 가리지 않는다."
+    },
+    {
+      "activity": "listen",
+      "verdict": "PASS",
+      "findings": "두 크기의 세 선택지가 무대에서 구분된다."
+    },
+    {
+      "activity": "repeat",
+      "verdict": "PASS",
+      "findings": "두 크기의 그림과 녹음 조작부가 분리되어 보인다."
+    },
+    {
+      "activity": "sentence-picture",
+      "verdict": "PASS",
+      "findings": "문장과 세 선택지가 분리되어 보인다."
+    },
+    {
+      "activity": "word-bingo",
+      "verdict": "PASS",
+      "findings": "네 선택지와 진행칸이 나뉘어 보인다."
+    },
+    {
+      "activity": "word-change",
+      "verdict": "PASS",
+      "findings": "초기·재시도·완료의 두 크기 화면에서 선택지와 반응이 구별된다."
+    }
+  ],
+  "issues": [
+    "기존 평면 낱말 그림과 입체 종이·나무 무대의 재료·깊이 차이가 남아 R41 전체 시각 완성도는 별도로 HOLD한다. 네 선택지 배치 보완 판정과 구분한다."
+  ],
+  "inspected_captures": [
+    {
+      "path": "output/course-r43/r2/refitgroup0.jpg",
+      "sha256": "8abd0c7c345be1ad7cedef57433d1ce3a4b3ead762ca838332a79c1381a3e516"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-listen-1.jpg",
+      "sha256": "4e50f36859e9cdd485c90a3537462108b116d6eea5b29b4db23218f8b4a3c825"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-odd-one-out-1.jpg",
+      "sha256": "e8bae6027de6f016a7b306944f3ce98b970410c121d4f2fe239324778838eff5"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-picture-match-1.jpg",
+      "sha256": "ddb0c3ed1b9e17f149a4d294b55a40bc2cb8ecc8058d4b93644053d75cfbe333"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-repeat-1.jpg",
+      "sha256": "ab3ed90aee12cdacaf9c792b062b9605951e8b2bd7f22892fe7373fef03b3563"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-sentence-picture-1.jpg",
+      "sha256": "0e8a5dc11717a42c268f75610a1ebf78f1bfa8e1edd8f45fb3bc5619e49a5e06"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-word-bingo-1.jpg",
+      "sha256": "2a7b1e37b61fd334a5e610f958dcd27b9c13f87d4259b4cfb4e2f65380febe1c"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-word-change-1.jpg",
+      "sha256": "06878fc8a4e71fc00d0b2c38c0488b40f0f6fa525360a40431502e78f2966064"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-word-change-retry.jpg",
+      "sha256": "87f2e39d5997d1bfdc5fb95d2d13fa3a54c5c1049e77de986f07b345223bd732"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-word-change-solved.jpg",
+      "sha256": "1b113e01ecfd25d59b5b742a72a9056ab07a6201645171c3105665cf81bd0ee4"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-listen-1.jpg",
+      "sha256": "4b8cf67d2d5e15f691d37ee91e339a27ac079d4e3dcd6c991883d98eb606aada"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-odd-one-out-1.jpg",
+      "sha256": "7fdb3c5379180e6febaf5c72a632342261a2a1f10854abb596795d7004c32307"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-picture-match-1.jpg",
+      "sha256": "e4daadb02c4d276de09c3fa35ce4c12e797bdf430263c1fe60ddfc28509118e8"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-repeat-1.jpg",
+      "sha256": "11f12ff9cc91c66063aa296e3b1eaeb8242be09a6a397d345a041ca4055999ea"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-sentence-picture-1.jpg",
+      "sha256": "f2a0bcb2304f98d44fe4939116df0c8a2be3a8940e58ef37611fcb5890ddddbe"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-word-bingo-1.jpg",
+      "sha256": "3810b3efc75b9dd196dfc4d9f0b66d296695fe2669f5d665c19bc9777b2696bf"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-word-change-1.jpg",
+      "sha256": "f7f6f537065ef95468f53b7607a22d964fc4b08d6eda4ad8fe9f051bca390e82"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-word-change-retry.jpg",
+      "sha256": "0f3a4f56e5c0641b36e38a18bca7ce4eafee57607379841d41017153552dcc46"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-word-change-solved.jpg",
+      "sha256": "8aa041d68a10d003dee092b892051bc85be3f9c1f0e62626309a47c9ae23eebd"
+    }
+  ],
+  "hash_verification": "기준 이미지·모음·개별 캡처 18장의 SHA가 일치하며 18장을 직접 열었다.",
+  "limitations": [
+    "정적 화면 판정이다. 실제 터치·채점·음성·마이크·실기기는 검증하지 않았다.",
+    "다른 활동과 데이터의 빈칸을 통과시킨 것은 아니다."
+  ]
+}

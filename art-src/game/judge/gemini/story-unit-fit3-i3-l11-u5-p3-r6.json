@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l11-u5-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 형태 및 색상이 일치하는 주황색 줄무늬 고양이 한 마리와 축구공 하나가 단정한 잔디밭 위에 배치되어 있으며, 차는 동작 없이 앉아 있어 문장 및 지시사항에 부합합니다.",
+    "seen": [
+      "orange tabby cat 1",
+      "soccer ball 1",
+      "grass field",
+      "light blue sky"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T01:08:34.944Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p3.r6.png",
+    "image_sha256": "41660c7a3f3cfb6743d3cc8f2e1f7489ba7ae7542dcc202090f1948ef41ba2ec",
+    "seconds": 8,
+    "tokens": 10834
+  }
+}

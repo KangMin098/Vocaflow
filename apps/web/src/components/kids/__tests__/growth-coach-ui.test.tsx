@@ -21,13 +21,13 @@ describe('growth coaching UI', () => {
     await act(async () => root.render(<GrowthCelebration childId="c1" growth={g(5)} />))
     expect(host.querySelector('.play-growth-party')).toBeNull()
     await act(async () => root.render(<GrowthCelebration childId="c1" growth={g(12, 11)} />))
-    expect(host.querySelector('.play-growth-party')!.textContent).toContain('듣기 가지가 2단계 「새싹」로 자랐어요!')
-    expect(host.textContent).toContain('영어 낱말 10개를 넘었어요!')
+    expect(host.querySelector('.play-growth-party')!.textContent).toContain('Listen grew: Sprout!')
+    expect(host.textContent).toContain('10 words! A golden fruit!')
   })
   it('suggests the smallest branch and shows the weekly goal', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={g(8, 0, 3)} />))
     expect(host.querySelector('.play-growth-suggest')!.getAttribute('data-skill')).toBe('speak')
-    expect(host.textContent).toContain('이번 주 목표 달성!')
+    expect(host.textContent).toContain('Goal done!')
   })
   it('shows a four-week trend with numbers, not color alone', async () => {
     const weeks = [0, 1, 2, 3].map(i => ({ start: i * 7, skills: { listen: i, speak: 0, read: 2, write: 1 }, listening: i === 3 ? 80 : null }))

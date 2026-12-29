@@ -1,0 +1,165 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "ee9584c36294ea57e0ce44f6471ce001b6c8f993dfe942ce5791839f5e22d6e2",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "spring",
+      "png_sha256": "d53dff5f5bf4eb2ac80db2a55386ad906426fbea540c9ea3d5071986580ea7e9",
+      "webp_sha256": "5816a40d8648cc5f924b2f53c322ae3c5eed90a43613feaa76dd38c956f5c95c",
+      "verdict": "PASS",
+      "reason": "꽃 핀 가지 아래 두 장의 잎을 펴는 새싹과 아직 닫힌 꽃봉오리가 함께 읽힌다. 분홍 꽃잎과 나뭇잎이 햇살에 겹쳐도 윤곽이 또렷하다.",
+      "art_only": true
+    },
+    {
+      "word": "want",
+      "png_sha256": "a10074289dd68fd7a81ed2a8e6e415d382b9d27d05e99e53e7063350af3b69dd",
+      "webp_sha256": "d654a5c32e138af5334a4e1c758478c93e01d9dc4558ef0686bbff8e8e96cda1",
+      "verdict": "PASS",
+      "reason": "공·배·비행기 중 유일하게 빨간 비행기가 생각 구름에서 반복된다. 두 앞발과 시선이 진열품 쪽으로 향한다. 챙과 선반의 입체적 단차도 작게 유지된다.",
+      "art_only": true
+    },
+    {
+      "word": "late",
+      "png_sha256": "117e0db715ae38cf5073e0b67e05252054ba1ba7ce5376a487a9cf8a8b387105",
+      "webp_sha256": "e87568b107c50e97188fc48325465c01813bedcd53390a6dadf3c99fcd0d1aad",
+      "verdict": "PASS",
+      "reason": "풍선과 사용한 접시가 남은 같은 탁자에서 세 친구가 먼저 떠난 뒤 땀 흘리는 수달이 뒤늦게 도착한다. 친구들의 진행 방향과 작아진 뒷모습이 110px에서도 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "save",
+      "png_sha256": "adeae203652bbd356eb11ebf79a77bf0346f3137748d6098762d53d9f6bd2d47",
+      "webp_sha256": "59ffa6bec56485b3fa5fc6a70a1d328902e5a095298190a55b580f6c594e4002",
+      "verdict": "PASS",
+      "reason": "물속에서 허우적대는 곰에게 줄 달린 튜브가 날아가고, 다음 장면에서 줄이 팽팽해져 곰이 강둑까지 온다. 두 장면 모두 줄과 물결, 수달의 당기는 자세가 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "feel",
+      "png_sha256": "19034b6d3577fd571166f2b6acaa6812e0df2b104a53b162cfc1cdd3fb05f934",
+      "webp_sha256": "efbb21cecccc4e2aba005b44508c8a294d0a88eef5e72bb46af419122cca4622",
+      "verdict": "PASS",
+      "reason": "컵 옆에 다가간 손이 이어서 컵 벽에 닿는다. 접촉점의 붉은 표시와 김이 온기를 지목하고 입은 컵에서 떨어져 있다. 작은 화면에서도 노랑과 파랑의 경계가 분명하다.",
+      "art_only": true
+    },
+    {
+      "word": "find",
+      "png_sha256": "228e0d1cda5858d7d39681bbe9ef63ec05c071f18f85fdfd68cd3ad81d3fc3e2",
+      "webp_sha256": "e1f325f8c385cf7ac55e309a89d20a1fdf40b14cd473cd12be2e325b5dc6c67b",
+      "verdict": "PASS",
+      "reason": "큰 잎에 일부 가려져 있던 열쇠를 살핀 뒤 수달이 들어 보인다. 잎의 이동과 노란 열쇠의 붉은 외곽선이 발견 전후를 구별한다.",
+      "art_only": true
+    },
+    {
+      "word": "good",
+      "png_sha256": "dbfaadd5c6b1ec061156f9e1ec154329c0ddc8b9e5e0782ed2444ba8f58cc6b5",
+      "webp_sha256": "8e8e063b1d5246d364f0dc3b7a45a6aae7920a8097d5df78f35d2a6f4269d284",
+      "verdict": "PASS",
+      "reason": "두 물뿌리개 중 주둥이로 물을 제대로 주는 통과 잘 선 잎에만 별이 보인다. 아래에서는 금 간 틈으로 새어 바닥에 고이고 잎도 처진다. 작은 크기에서도 기능과 결과를 대조할 수 있다.",
+      "art_only": true
+    },
+    {
+      "word": "hate",
+      "png_sha256": "df4c2361ff3b811988ad4dae71ecdb37660b2f86628298d9b76f10d739b6903b",
+      "webp_sha256": "0ba3568d9f7edcbe31a6a990b644be0946694ac00f6f177afc019674d3da0419",
+      "verdict": "PASS",
+      "reason": "같은 브로콜리 접시에 두 앞발을 내밀어 거부하고 다음 장면에도 팔짱을 끼고 고개를 돌린다. 눈과 입의 표정, 접시와 손 사이 여백이 두 번의 강한 거부를 뒷받침한다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r48/source5.png",
+      "sha256": "8b0a049d8904d1e6d2bc039853c2a485af4080b09e2fca5069825fc22d6a2ec1"
+    },
+    {
+      "path": "art-src/game/quality-r48/source6.png",
+      "sha256": "d693f625daf1fb5a4d721809b6bb82b376ab43b55ee5334cd91c8110ec77a61b"
+    },
+    {
+      "path": "art-src/game/quality-r48/spring-r2.png",
+      "sha256": "d53dff5f5bf4eb2ac80db2a55386ad906426fbea540c9ea3d5071986580ea7e9"
+    },
+    {
+      "path": "art-src/game/quality-r48/spring-r2.webp",
+      "sha256": "5816a40d8648cc5f924b2f53c322ae3c5eed90a43613feaa76dd38c956f5c95c"
+    },
+    {
+      "path": "art-src/game/quality-r48/want-r2.png",
+      "sha256": "a10074289dd68fd7a81ed2a8e6e415d382b9d27d05e99e53e7063350af3b69dd"
+    },
+    {
+      "path": "art-src/game/quality-r48/want-r2.webp",
+      "sha256": "d654a5c32e138af5334a4e1c758478c93e01d9dc4558ef0686bbff8e8e96cda1"
+    },
+    {
+      "path": "art-src/game/quality-r48/late-r2.png",
+      "sha256": "117e0db715ae38cf5073e0b67e05252054ba1ba7ce5376a487a9cf8a8b387105"
+    },
+    {
+      "path": "art-src/game/quality-r48/late-r2.webp",
+      "sha256": "e87568b107c50e97188fc48325465c01813bedcd53390a6dadf3c99fcd0d1aad"
+    },
+    {
+      "path": "art-src/game/quality-r48/save-r2.png",
+      "sha256": "adeae203652bbd356eb11ebf79a77bf0346f3137748d6098762d53d9f6bd2d47"
+    },
+    {
+      "path": "art-src/game/quality-r48/save-r2.webp",
+      "sha256": "59ffa6bec56485b3fa5fc6a70a1d328902e5a095298190a55b580f6c594e4002"
+    },
+    {
+      "path": "art-src/game/quality-r48/feel-r2.png",
+      "sha256": "19034b6d3577fd571166f2b6acaa6812e0df2b104a53b162cfc1cdd3fb05f934"
+    },
+    {
+      "path": "art-src/game/quality-r48/feel-r2.webp",
+      "sha256": "efbb21cecccc4e2aba005b44508c8a294d0a88eef5e72bb46af419122cca4622"
+    },
+    {
+      "path": "art-src/game/quality-r48/find-r2.png",
+      "sha256": "228e0d1cda5858d7d39681bbe9ef63ec05c071f18f85fdfd68cd3ad81d3fc3e2"
+    },
+    {
+      "path": "art-src/game/quality-r48/find-r2.webp",
+      "sha256": "e1f325f8c385cf7ac55e309a89d20a1fdf40b14cd473cd12be2e325b5dc6c67b"
+    },
+    {
+      "path": "art-src/game/quality-r48/good-r2.png",
+      "sha256": "dbfaadd5c6b1ec061156f9e1ec154329c0ddc8b9e5e0782ed2444ba8f58cc6b5"
+    },
+    {
+      "path": "art-src/game/quality-r48/good-r2.webp",
+      "sha256": "8e8e063b1d5246d364f0dc3b7a45a6aae7920a8097d5df78f35d2a6f4269d284"
+    },
+    {
+      "path": "art-src/game/quality-r48/hate-r2.png",
+      "sha256": "df4c2361ff3b811988ad4dae71ecdb37660b2f86628298d9b76f10d739b6903b"
+    },
+    {
+      "path": "art-src/game/quality-r48/hate-r2.webp",
+      "sha256": "0ba3568d9f7edcbe31a6a990b644be0946694ac00f6f177afc019674d3da0419"
+    }
+  ],
+  "scope": "R48 context5 수정 6개와 신규 2개. 입력에 지정한 현행 뜻과 R41 단품 재질을 대조했다.",
+  "visual_checks": "원본 시트 2장 및 PNG·512 WebP 낱개 16개를 열었고, 형식별로 110px와 145px의 밝고 어두운 바탕을 직접 대조했다. WebP 알파 128 이상 기준 네 면 최소 여백은 14px이다. 흰 잔상이나 인접 칸의 잘림이 작은 크기에서 드러나지 않는다. 문자·숫자·브랜드·사람 얼굴이 없다. 전후 화살표와 촉감 강조선은 학습 단서를 가리지 않는다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

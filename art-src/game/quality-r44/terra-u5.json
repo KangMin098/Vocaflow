@@ -1,0 +1,100 @@
+{
+  "input_sha256": "e49f05c3bbe22bbda90bbee9f60266049ddc709f544569975d3b201376f47b21",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "kick",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "강아지가 공을 차는 교체 그림이 수업의 그림 카드와 선택지, 책 쪽, 퀴즈에 표시되며 잘림 없이 구별된다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "issues": [
+    "1일차 activity-1 등 다수 활동은 단색 평면 바탕과 흰 카드 위주이며, 퀴즈도 평면 하늘과 카드가 주를 이뤄 R41의 재료·깊이·공통 화면 통합 품질에 미달한다. 이는 kick 연결 결함과 구분한다."
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-0.jpg",
+      "sha256": "18d0891d24902d92096459a88a28d490b45a77782fe5ed4066d20494b87cfd99"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-12.jpg",
+      "sha256": "6320f82b77c127e9007effb81a9291c3ca1dca3242641e3b0f71eb6a8e3b892c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-24.jpg",
+      "sha256": "e894355fc6acd51bb33a839ee0afaff3b243eafb6006562ea415c9bcc5898d9c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-36.jpg",
+      "sha256": "a400b204151b0cc8f7b06be6dab4708ada71f74666a6dab3aa0449f3d5c2d51f"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-48.jpg",
+      "sha256": "4bee59d92507da4b5affcc94371df82afc8757935ba56018ec3a96d980d3b2ff"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-60.jpg",
+      "sha256": "91fe75c7b915c9875a0d46e4eb8a10993eeb2a176ca1156ee350ad4f5e4fcec0"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-72.jpg",
+      "sha256": "63f88564f70d459133e07a1741cde6734d516c2a88e84c685b94c16b1290f256"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-84.jpg",
+      "sha256": "0a45fd74efcc60a8ff2e03c2b751439302fccc9f8e9f2c20be553c263523cc61"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-96.jpg",
+      "sha256": "c537ee71925203dc87fe733baa43db5ded957458b0e0aa790963a717dbfdf422"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-108.jpg",
+      "sha256": "831f7baceb0e6fadc43dfe5c2de03868288801d1bd497c2ed27969f5c2406410"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/grid-120.jpg",
+      "sha256": "b85619a30393535df7e0fe10ca031182314c5c3293ba13a05f58f4932acc6d2b"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/1180x820-normal-i3-l11-u5-day-1-activity-6-page-5.jpg",
+      "sha256": "69323bc712d5fc299d18617d631698ecb824ca4de64e509ceb26dcf6529692a9"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/1180x820-normal-i3-l11-u5-day-1-activity-1.jpg",
+      "sha256": "e6425425caf0e3f443f8078441519c58b5fcbb5512b4088e712412d6746f5a45"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u5/1180x820-normal-quiz-3.jpg",
+      "sha256": "f775b11289eadf2ac636c70672647e8670606bfae110db1b8e336639804a8052"
+    }
+  ],
+  "source_snapshot": {
+    "note": "이 판정은 입력에 결속된 R45 당시 캡처의 표시다. 아래 세 현재 작업 파일은 당시 SHA와 달라 현재 R46 동작을 입증하지 않는다.",
+    "changed_since_capture": [
+      {
+        "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+        "capture_sha256": "c6b622947096fc55ec17d4c01f4aa4f23c97efefe3b44f04ce8094d995a388c3",
+        "current_sha256": "9c13adbddda08a7850c93c09d78ba30f7a5a494857b990add06b784ecc06e4fa"
+      },
+      {
+        "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+        "capture_sha256": "25d8dcc578edffad19a7f44e1d6c81c8c5be0f4477a7d662dcb634794cbc604d",
+        "current_sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+      },
+      {
+        "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+        "capture_sha256": "3a30a10ed750eb1789355364563bbe4575110b5bd8ca4b6bcefa7445bd041c36",
+        "current_sha256": "28fd66b6b169097324fe62add132d102ddb47074e64de44ea88c42a86540c7c9"
+      }
+    ]
+  },
+  "limitations": [
+    "11개 모음과 3개 확대 캡처의 활동·책쪽·퀴즈만 검토했다. 모음의 모든 개별 캡처 SHA는 일치했으나 전부 따로 열지는 않았다.",
+    "다른 갤러리 그림은 전체 연결 판정에 포함하지 않았다.",
+    "음성·실기기·실계정·전체 책과 실제 채점은 미검증."
+  ]
+}

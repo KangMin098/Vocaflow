@@ -1,0 +1,70 @@
+{
+  "round": 31,
+  "design": "PLAY_GAME_ART_DESIGN §3.4 and §5 phase 2",
+  "asset": "stage-stump-island3",
+  "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-3c41a578-5a13-43e9-84de-2f86c4b0e839.png",
+  "size": [
+    1536,
+    1024
+  ],
+  "transparent": false,
+  "edit_target": "art-src/game/F/stage-stump-island1.png",
+  "prompt": "Use case: precise-object-edit. EDIT TARGET: stage-stump-island1.png. The Phonics map is only a distant LANDSCAPE MATERIAL reference; three other pictures are paper-material references. Produce ONE opaque 1536x1024 listening-choice stage for Phonics island at MIDDAY. Preserve the huge empty oval stump tabletop exactly in position, shape, perspective, diameter, rim and trunk; preserve the bottom grass and flowers and the two curled-paper trees framing the outer edges. Keep all props and choices absent from the empty tabletop. Change the peach dawn sky to clear bright blue midday with soft warm upper-left light and paper clouds. In the DISTANT hills behind the tabletop add one small folded-blue-paper waterfall and short stream with white paper foam, coherent with the Phonics reference. Confine this small feature to the upper-right background gap around x65-78 percent, y15-26 percent, wholly ABOVE the tabletop's top edge. The water must not run onto, across or in front of the tabletop. Leave the broad middle sky and all of the usable table empty for the app's prompt and choice objects. The waterfall is small scenery; do not reproduce the entire island map, its bridges, route or xylophone. Same thick matte cardstock, felt and corrugated cardboard, visible edges, crisp soft contact shadows, no plastic, clay, gloss or realistic water. NO characters, people, faces, animals, pencils, writing, text, letters, numbers, logos, watermark, symbols, music notation, UI, frame, flags or markers. Preserve original playable layout, only change time-of-day and distant scenery.",
+  "reference_inputs": [
+    "art-src/game/F/stage-stump-island1.png",
+    "art-src/game/I3/island3-level-map.png",
+    "art-src/game/ref/ref-pip.png",
+    "art-src/game/ref/ref-island1.r2.png",
+    "art-src/game/ref/ref-props.png"
+  ],
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "generation_calls": 0,
+  "planned_edit_calls": 1,
+  "status": "INDEPENDENT_REVIEW_PENDING",
+  "app_connected": false,
+  "need": "25 existing Phonics courses contain listen activities; preserve actual choice layout.",
+  "candidates": [
+    {
+      "path": "art-src/game/I3/stage/_wip/stage-stump-island3.r1.png",
+      "sha256": "e04ba95e4fff651efccf5722926b98c86f3ca75d1c5995a42885d41810dbc4ae",
+      "bytes": 2654879,
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "art-src/game/I3/stage/_wip/stage-stump-island3.r1.webp",
+      "sha256": "59b8ef2a6e812baa858d3d46e6a0618d14acd1fe400eb39bda63ca9c71c247f7",
+      "bytes": 307848,
+      "size": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "references": [
+    {
+      "path": "art-src/game/F/stage-stump-island1.png",
+      "sha256": "d1b99895699128481e6d66d9019dd3ba5ee2a7ef7c90919b1e7559e2ae2a66d8"
+    },
+    {
+      "path": "art-src/game/I3/island3-level-map.png",
+      "sha256": "2d97faca0f5ac3b9ad9f5953bf9a41fe1a77368b23203db079f1a3d576e7cf2a"
+    },
+    {
+      "path": "art-src/game/ref/ref-pip.png",
+      "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+    },
+    {
+      "path": "art-src/game/ref/ref-island1.r2.png",
+      "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+    },
+    {
+      "path": "art-src/game/ref/ref-props.png",
+      "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    }
+  ],
+  "edit_calls": 1
+}

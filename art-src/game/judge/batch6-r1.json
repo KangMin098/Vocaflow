@@ -1,0 +1,27 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 6, "date": "2026-12-22" },
+  "pip-pose-listen.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This now reads clearly as listening, not waving. Pip leans forward with the body bent at the hips and the head tilted toward the raised hand. That hand is cupped right behind the left-side gills at ear height, palm turned toward the head. The other hand rests on the knee. The eyes are wide dark dots and the mouth is a tiny round dot, so the expression is attentive. It is the right file for the brief. Identity matches the reference: a green ribbed beanie with two cream stripes and a yellow shell, three pink gill fronds per side (on the left, partly behind the hand), a yellow sleeveless top, the compass pendant on a yellow ribbon, navy cuffed shorts with toggles, and the thick tail. The material is the same matte paper/card with the light seam lines of the approved Pip poses. There is no text. Alpha: 1254x1254, 49.0% transparent, 4.8% semi-alpha, border max alpha 1, margins L4.3 T3.4 R4.9 B3.7%. The margins are tighter than 8%, but nothing is cropped. There is a faint reddish low-alpha fringe around the gill tips, the same as in the earlier passed Pip poses."
+  },
+  "map-cloud-c": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is the correct cloud-c content. It is a lopsided cloud pile that rises from a low thin tail on the left to a tall mass on the right, so it leans right. It is built from many small puffs: layered cream cut-paper cloud shapes with curled paper swirl accents, pale-blue paper underlayers, and tufts of real-looking cotton fluff tucked between them. The cotton matches the 'cotton-and-paper' brief. The paper layers are matte with visible thickness and there is no gloss. There is no text. Alpha: 1254x1254, 66.2% transparent, 1.4% semi-alpha, border max alpha 1, bbox x 11-1239, y 247-959. The cloud spans almost the full width: the left tail tip and the rightmost lobe come within about 12-15 px of the canvas edges, far below the 8% margin target. Both ends look naturally finished, not cut off, so I pass it. If it needs margin in the engine, scale it to about 85%. There are a few tiny stray cotton specks floating just above the left tail (around x 300-600, y 430-600) that could be cleaned up."
+  },
+  "stage-line-island1": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is the correct clothesline stage, not a misfiled item. A twisted cream paper rope is strung between two curled-paper trees with spiral-curl canopies that frame the left and right edges. Five empty tan wooden-look clothespins are clipped along the rope, and a wide empty green meadow lies below with rolling hills behind it. The centre playing area is clear. The sky is a peach-to-pink dawn sky with a light from the upper left and a few cut-paper clouds. Each tree carries two round red segmented paper fruit with leaves, in the same style as the approved ref-island1 fruit. There are no bells. The fruit are slightly larger than 'small', but they clearly read as fruit. The material is matte paper and card with wrapped-paper trunks and paper flowers at the tree bases. There is no text. The format is correct: an opaque RGB 1536x1024 landscape scene, with the camera slightly above eye level and no borders or frames."
+  },
+  "pip-eyes-closed": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Re-cut the alpha of pip-eyes-closed with a hard threshold and defringe, or regenerate it, so that the red/pink glow around the gills and tail and the yellow-green glow above the shell are removed and only the clean paper silhouette remains.",
+    "note": "The content is correct for the brief. Pip stands relaxed in a front three-quarter view with his arms at his sides and both eyes closed as downward-curved dark lines, with a small closed smile. This fits Pip's face style and works as the blink frame. Identity matches: a green beanie with two cream stripes and a yellow shell, three gill fronds per side, a yellow sleeveless top, the compass pendant, navy cuffed shorts with toggles, and the tail. The material is matte paper/card with light seam lines, like the other poses. There is no text. However, the cut-out is not usable as a sprite. A large soft glow halo surrounds the gills and the tail: a saturated red outline plus a pink haze, and there is a yellow-green haze above the beanie shell. 20.1% of all pixels are semi-transparent (alpha 1-199), and their mean colour is reddish (RGB about 166,90,82). An approved pose has about 5%. Border max alpha 13, margins L9.3 T1.4 R13.6 B3.7%. On any light game background this halo would show as a red glow around Pip."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "input_sha256": "21b012a7d9846b26ee84ec56dee941958ff8004a0701b35b16c797dc0e66afec",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "layout_verdict": "PASS",
+  "screen_verdict": "PASS",
+  "scope": "68개 문장 활동의 두 가로 크기 및 지정 재시도·완료 캡처의 표시 검토",
+  "layout_findings": "선택지 낱말과 그림·손 배지가 카드 안에 표시되고 관찰한 모음에서 주요 잘림이나 가림은 없다.",
+  "checks": [
+    {
+      "name": "bake",
+      "verdict": "PASS",
+      "findings": "기존 사람 얼굴 대신 동물과 오븐 그림이 보인다."
+    },
+    {
+      "name": "know",
+      "verdict": "PASS",
+      "findings": "빈 그림과 작은 하단 표기 대신 가운데 읽을 수 있는 낱말로 표시된다. 문장 선택지 표시만의 판정이며 뜻 그림 수용은 아니다."
+    },
+    {
+      "name": "손 배지",
+      "verdict": "PASS",
+      "findings": "확대 화면에서 배지가 카드 내부에 있고 단어·그림을 가리지 않는다."
+    }
+  ],
+  "issues": [],
+  "inspected_captures": [
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-0.jpg",
+      "sha256": "91c811f7055161e8bfacbbde4a4a48cf850e73868e5d31c3822df3ea1286b849"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-12.jpg",
+      "sha256": "e573a42d9597444aa52fa5829cbbd036cbc405951db27388b7c2228784c2d51e"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-24.jpg",
+      "sha256": "185381089837be60cdd459d1dcf36a516fa88aa1e2b7c8858a28a674f7dec5ae"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-36.jpg",
+      "sha256": "22cdc7dab37289f0e1c11e3d0154323e2ecc468ab2a39637a949a3334ba22c5b"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-48.jpg",
+      "sha256": "5740e65e4b3ca8fc9f9f9668dc9e1b550a9107d9ad722530c6b997655b235b10"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-60.jpg",
+      "sha256": "7ae2f9a0509524230e8ff6fc60878b0952f816e5f8e96e4557c1fb1c6768a6dd"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-72.jpg",
+      "sha256": "764dfd9193cfffe35bdb844002fd5d65c2a3ca10da7ea4ea2f296c7ff496e8a5"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-84.jpg",
+      "sha256": "939816a4ae75a5cb24809c6d864930923fa5f0167c8b5533a31cdfa4e21d24ca"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-96.jpg",
+      "sha256": "69de56b5ad82cf7630e82dcbebd948eb2facfce6ef2ab084d2c014ad1fc462fc"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-108.jpg",
+      "sha256": "ec0da8c090ffde4815ae51e1ca4bebc74b821d50a8780c6a489f459e68f45b2d"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-120.jpg",
+      "sha256": "ea3d4aaf4f3ab626caa7d8023360280ed93b857572a9fbf4d8b6904e721ed1c9"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-132.jpg",
+      "sha256": "db36289bba5df305f38ea60febedcfd0527a74ed160e6f921986999e58338258"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l13-u1-day-5-activity-7-1.jpg",
+      "sha256": "4cbd4aa3f10449d023d2ed0db4ed91d5addc36531ebaffd38cd6a384edf99667"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l14-u3-day-5-activity-7-1.jpg",
+      "sha256": "6abb18bc795ffa7ffbfc206f3f9fcd275cbcb231e97e328a9f64984a28f51ab8"
+    }
+  ],
+  "hash_verification": "정책·참조·보고서·소스·12개 모음과 모든 개별 캡처의 163개 참조 SHA 일치. 모음 전체와 두 확대 캡처를 직접 열었다.",
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "packet_sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55",
+      "current_sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "packet_sha256": "28fd66b6b169097324fe62add132d102ddb47074e64de44ea88c42a86540c7c9",
+      "current_sha256": "28fd66b6b169097324fe62add132d102ddb47074e64de44ea88c42a86540c7c9"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "packet_sha256": "9c13adbddda08a7850c93c09d78ba30f7a5a494857b990add06b784ecc06e4fa",
+      "current_sha256": "9c13adbddda08a7850c93c09d78ba30f7a5a494857b990add06b784ecc06e4fa"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "packet_sha256": "1832a5a12d71f25589b103ec2ebc015bc830f4b4cc11a84e13562c470c187a1e",
+      "current_sha256": "1832a5a12d71f25589b103ec2ebc015bc830f4b4cc11a84e13562c470c187a1e"
+    }
+  ],
+  "limitations": [
+    "정적 로컬 화면 표시 판정이며 실제 터치·채점·음성·실기기 검증은 별도다.",
+    "know의 뜻 그림과 다른 활동의 전체 품질은 판정하지 않았다."
+  ]
+}

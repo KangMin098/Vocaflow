@@ -1,0 +1,293 @@
+{
+  "input_sha256": "7b9a1148b4071c88f3d7db0357f6e1e6b75bebf3ce9d615db5455f48464afeb9",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "layout_verdict": "PASS",
+  "layout_findings": [
+    "20개 모아보기의 두 크기에서 준비·재시도·완료 조각과 조작부가 보이며 주요 글자 영역을 가리지 않는다.",
+    "지연 및 재료 누락 캡처에서 기존 무대로 돌아가며 지연 캡처에는 이미 놓인 글자가 보인다. 이 관찰은 그림 콘텐츠가 비지 않았다는 뜻이 아니다."
+  ],
+  "items": [
+    {
+      "activity_id": "i3-l11-u1-day-3-activity-2",
+      "word": "ship",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l11-u2-day-3-activity-2",
+      "word": "chair",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l11-u3-day-3-activity-2",
+      "word": "think",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l11-u4-day-3-activity-2",
+      "word": "sing",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l11-u5-day-3-activity-2",
+      "word": "come",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l11-u6-day-2-activity-2",
+      "word": "think",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l12-u1-day-3-activity-2",
+      "word": "thank",
+      "verdict": "HOLD",
+      "reason": "중앙 학습 그림이 두 크기와 세 상태에서 비어 있다."
+    },
+    {
+      "activity_id": "i3-l12-u2-day-3-activity-2",
+      "word": "plan",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l12-u3-day-3-activity-2",
+      "word": "dry",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l12-u4-day-3-activity-2",
+      "word": "story",
+      "verdict": "HOLD",
+      "reason": "중앙 학습 그림이 두 크기와 세 상태에서 비어 있다."
+    },
+    {
+      "activity_id": "i3-l12-u5-day-3-activity-2",
+      "word": "soft",
+      "verdict": "HOLD",
+      "reason": "중앙 학습 그림이 두 크기와 세 상태에서 비어 있다."
+    },
+    {
+      "activity_id": "i3-l12-u6-day-2-activity-2",
+      "word": "cry",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l13-u1-day-3-activity-2",
+      "word": "case",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l13-u2-day-3-activity-2",
+      "word": "time",
+      "verdict": "HOLD",
+      "reason": "중앙 학습 그림이 두 크기와 세 상태에서 비어 있다."
+    },
+    {
+      "activity_id": "i3-l13-u3-day-3-activity-2",
+      "word": "home",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l13-u4-day-3-activity-2",
+      "word": "use",
+      "verdict": "HOLD",
+      "reason": "중앙 학습 그림에 사람 얼굴이 보여 제한 요소가 노출된다."
+    },
+    {
+      "activity_id": "i3-l13-u5-day-3-activity-2",
+      "word": "side",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l13-u6-day-2-activity-2",
+      "word": "hope",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l14-u1-day-3-activity-2",
+      "word": "fail",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l14-u2-day-3-activity-2",
+      "word": "beach",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l14-u3-day-3-activity-2",
+      "word": "know",
+      "verdict": "HOLD",
+      "reason": "중앙 학습 그림이 두 크기와 세 상태에서 비어 있다."
+    },
+    {
+      "activity_id": "i3-l14-u4-day-3-activity-2",
+      "word": "new",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l14-u5-day-3-activity-2",
+      "word": "town",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l14-u6-day-2-activity-2",
+      "word": "cook",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l15-u1-day-3-activity-2",
+      "word": "large",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l15-u2-day-3-activity-2",
+      "word": "form",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l15-u3-day-3-activity-2",
+      "word": "shirt",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l15-u4-day-3-activity-2",
+      "word": "point",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l15-u5-day-3-activity-2",
+      "word": "buy",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    },
+    {
+      "activity_id": "i3-l15-u6-day-2-activity-2",
+      "word": "hurry",
+      "verdict": "PASS",
+      "reason": "그림과 낱말 조각이 지정 화면에서 보인다. 전체 학습 및 원화 신규 수용 판정은 아니다."
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/tiles-final/sheet-0.jpg",
+      "sha256": "81eb03fb3ac6b28c108640f5dd9b00c08f38c95d63ecb54cd10451b367adaff3"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-15.jpg",
+      "sha256": "9480189fe3c1df749b5617a5df2e8f3dd347bc4a9bf1346c9f6a70be9d769fa7"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-30.jpg",
+      "sha256": "0485cd81117ad10c494cb69049ef7a47c99a1014297d61a79fe786476e70c673"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-45.jpg",
+      "sha256": "141b9d27e857bb5be9f255a6bdf0faf490b41d50ddd89d638855253300633d0a"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-60.jpg",
+      "sha256": "a0a5d72422b9d0a563f766b6df8bee0a025b6016e58d5a08c4f8478a34b79e1d"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-75.jpg",
+      "sha256": "eaa02ff46381243d41f3086f4af2a99d85584c86d98e22a3bed88b8fc2f700ab"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-90.jpg",
+      "sha256": "3a1ece769d1f780fc56f0b3bdc9b9179a662835fc47ab247852897e9964c2ed5"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-105.jpg",
+      "sha256": "1465edcdf317b0d55a4e8ae26b18680961ffe6b2bbbf9b636cf9673313b689e8"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-120.jpg",
+      "sha256": "949b9afcff4fbcf4ede0b233c8d2df788b9d5a7b94a03992de3a779ccdc52a90"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-135.jpg",
+      "sha256": "1394f58cc04683f04e789b9fe63161471f68420ef347cc9c8800ad27e92bc768"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-150.jpg",
+      "sha256": "12961aa0ea62aaf000eef108a692975cd9dc14ce1710e00e0918cde879881693"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-165.jpg",
+      "sha256": "7fdaee30aafe78b24d784f52d78a35f71c7a537d9d7f7b05f8cc36957b5257c5"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-180.jpg",
+      "sha256": "5f214b06b236cf86da3a8fc586fa8cca0951eec004e29a9864b547e11471a0fb"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-195.jpg",
+      "sha256": "d87aab72e6ee6b71174a908b0d5553b0420c24a65eef69a8a2bd4dd7307c826c"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-210.jpg",
+      "sha256": "730a1b2087dbf20c3cc7b763e9f755410a5a2b4fef96430f9913727e254d99e5"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-225.jpg",
+      "sha256": "f31f1e9b63d753e327a1113f6c5e39db59153caa6bb8b0b0ef018eff7a06947d"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-240.jpg",
+      "sha256": "6be8a368e0414117c2aea2fc88ac93770f6825639703cd4cccf8506897495526"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-255.jpg",
+      "sha256": "60bc5973cb0a76348baf85abab18b5bbc7f565bb1f6f3519039fe718ec06a050"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-270.jpg",
+      "sha256": "65ef1f8613f3f1d45e6ff0b6c6cf48d4e6f453072d8a23ea2bd4960f8078de22"
+    },
+    {
+      "path": "output/course-r43/tiles-final/sheet-285.jpg",
+      "sha256": "7be9fa23ea16b806587bd8cd75f7428170f788bb4b778c5625e4172162a0d277"
+    }
+  ],
+  "direct_additional_captures": [
+    {
+      "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u2-day-3-activity-2-chair-solved.jpg",
+      "sha256": "e82e27abda567022982f24e7a1e9fb4ad6102509b0159da3dd42886f09f099ca"
+    },
+    {
+      "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u3-day-3-activity-2-know-initial.jpg",
+      "sha256": "496ac0a7228b8e65d7800f4b44d6b97e742e722f5919beb43f437da25b466119"
+    }
+  ],
+  "report": {
+    "path": "output/course-r43/tiles-final/results.json",
+    "sha256": "7acfe92eeb413f20946c0f55c48be73949854d2acf70023a3277d8b4f824e93a"
+  },
+  "limitations": [
+    "모아보기 20장으로 30활동×두 크기×5상태를 직접 확인하고 개별 캡처의 해시를 검증했다.",
+    "실제 음성·계정·기기 터치 및 전체 코스 수용은 검증하지 않았다.",
+    "그림 PASS는 이 화면에서 관찰한 표시 상태이며 R41의 새 개별 원화 수용을 뜻하지 않는다."
+  ]
+}

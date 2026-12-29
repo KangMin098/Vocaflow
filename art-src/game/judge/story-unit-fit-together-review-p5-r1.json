@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-together-review-p5.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Draw Pip's leg in the same soft bubblegum pink felt as Pip's body in the previous page (not salmon/coral), with a natural rounded leg and smooth bean-shaped foot with NO toes joined seamlessly to the leg — no seam line at the ankle and no toe-cap line, so it does NOT look like a pink rubber boot. Show the bottom of the navy shorts cuff fully inside the frame.",
+    "note": "다리가 연어·산호색으로 앞 쪽(p4) 핍의 분홍과 색이 다르고, 발목 이음선과 앞코 선이 있는 L자 모양이라 다리가 아니라 분홍 장화처럼 보인다. 발가락은 없다(둥근 발).",
+    "gills": null,
+    "shoes": null,
+    "foot": "round",
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "round": 21,
+  "claude_review": {
+    "status": "SKIP",
+    "authorization": "User: claude 판정 skip 하고 진행",
+    "note": "SKIP is not PASS. Preserve prior Claude verdicts without adding retrospective SHA values."
+  },
+  "generation_tool": "image_gen",
+  "independent_reviewer": [
+    "gpt-6.1-terra",
+    "gpt-6.2-sol"
+  ],
+  "revisions": [
+    {
+      "id": "story-unit-fit-everyday-review-p2",
+      "attempt": 2,
+      "text": "I run and run!",
+      "must": [
+        "one running Pip",
+        "blue sky matching p1"
+      ],
+      "must_not": [
+        "peach sky",
+        "extra characters",
+        "extra objects",
+        "human face",
+        "text"
+      ],
+      "source": "story/_wip/unit-fit-everyday-review/p2.r1.png",
+      "reference": "story/_wip/unit-fit-everyday-review/p1.r1.png",
+      "status": "GENERATED_REVIEW_PENDING",
+      "file": "story/_wip/unit-fit-everyday-review/p2.r2.png",
+      "image_sha256": "7621bbbe8ad9501ccd0936fe251b7da9b2efd2903d3e45d28d3a8d892eb17ab6"
+    },
+    {
+      "id": "story-unit-fit-together-review-p6",
+      "attempt": 2,
+      "text": "I can sit.",
+      "must": [
+        "one seated Pip",
+        "blue sky matching the same book"
+      ],
+      "must_not": [
+        "peach sky",
+        "extra characters",
+        "extra objects",
+        "human face",
+        "text"
+      ],
+      "status": "GENERATED_REVIEW_PENDING",
+      "file": "story/_wip/unit-fit-together-review/p6.r2.png",
+      "image_sha256": "b4ec47414785683f45ebf3e123a4694de393de1d1fb54728dc52efc3fa1b0797"
+    },
+    {
+      "id": "story-unit-fit-together-review-p7",
+      "attempt": 2,
+      "text": "We are a happy family!",
+      "must": [
+        "same family and same clothing as p2",
+        "happy family together"
+      ],
+      "must_not": [
+        "mismatched clothing",
+        "extra family members",
+        "human face",
+        "text"
+      ],
+      "status": "GENERATED_REVIEW_PENDING",
+      "file": "story/_wip/unit-fit-together-review/p7.r2.png",
+      "image_sha256": "528eb1f228ced1913b92f693e2be06b630df36d07165b267b268007ceb1ed0de"
+    },
+    {
+      "id": "story-unit-fit-count-picnic-p7",
+      "attempt": 3,
+      "text": "I eat my bread!",
+      "must": [
+        "Pip eating own bread",
+        "blue sky matching p1-p3",
+        "bread matching master"
+      ],
+      "must_not": [
+        "peach sky",
+        "extra people",
+        "extra food",
+        "human face",
+        "text"
+      ],
+      "status": "GENERATED_REVIEW_PENDING",
+      "file": "story/_wip/unit-fit-count-picnic/p7.r3.png",
+      "image_sha256": "f6a67d184860423e2f76f6967dc3de87757e039f8bd9a40151f2ed960791ac0c"
+    },
+    {
+      "id": "story-unit-fit-family-trip-p5",
+      "attempt": 2,
+      "text": "I see my brother and my sister.",
+      "must": [
+        "brother and sister clothing matching family in p1-p2-p8",
+        "same siblings and same body shapes"
+      ],
+      "must_not": [
+        "clothing from conflicting individual masters",
+        "extra people",
+        "human face",
+        "text"
+      ],
+      "status": "GENERATED_REVIEW_PENDING",
+      "file": "story/_wip/unit-fit-family-trip/p5.r2.png",
+      "image_sha256": "269e5711155120666325380f026b93f80019276d196c3d42f0d8db3995202188"
+    },
+    {
+      "id": "story-unit-fit-opposite-play-p7",
+      "attempt": 2,
+      "text": "I am happy!",
+      "must": [
+        "one happy Pip",
+        "blue sky matching p5-p6"
+      ],
+      "must_not": [
+        "peach sky",
+        "extra characters",
+        "extra objects",
+        "human face",
+        "text"
+      ],
+      "status": "GENERATED_REVIEW_PENDING",
+      "file": "story/_wip/unit-fit-opposite-play/p7.r2.png",
+      "image_sha256": "618bffe35020568498b907c3ebae4591478cffe9b75878220a50e90f2159fdfd"
+    },
+    {
+      "id": "story-unit-fit-colors-race-01-p6",
+      "attempt": 2,
+      "text": "I have two yellow shoes.",
+      "must": [
+        "exactly two yellow shoes forming a mirrored left/right pair"
+      ],
+      "must_not": [
+        "same-side duplicate shoes",
+        "text"
+      ],
+      "source": "story/_wip/unit-fit-colors-race-01/p6.r1.png",
+      "status": "UNNECESSARY_EXTRA_ATTEMPT_PRESERVED",
+      "file": "story/_wip/unit-fit-colors-race-01/p6.r2.png",
+      "image_sha256": "e92572c692c44374fdf438de25a6af17e1d6642cfb4e7a7c71f712bc01fd40ca",
+      "note": "Created from superseded Gemini-only feedback; do not adopt or trigger further regeneration."
+    },
+    {
+      "id": "story-unit-fit-island-review-p6",
+      "attempt": 3,
+      "text": "This is my leg.",
+      "must": [
+        "whole leg and smooth rounded foot without toe divisions"
+      ],
+      "must_not": [
+        "toe lines",
+        "human face",
+        "text"
+      ],
+      "source": "story/_wip/unit-fit-island-review/p6.r2.png",
+      "status": "NOT_GENERATED"
+    }
+  ],
+  "review_schedule": "DEFERRED: production first; later batch review by different Codex models. No Claude or Gemini calls.",
+  "gemini_review": "Do not run; user explicitly excluded Gemini. Preserve prior outputs as superseded evidence only."
+}

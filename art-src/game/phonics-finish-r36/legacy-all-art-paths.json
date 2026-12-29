@@ -1,0 +1,40 @@
+{
+  "bake": [],
+  "bring": [],
+  "choose": [],
+  "dad": [
+    "art-src/game/story/masters/dad.png",
+    "art-src/game/W/words/dad.png"
+  ],
+  "dance": [],
+  "draw": [],
+  "drink": [],
+  "face": [],
+  "friend": [
+    "art-src/game/cutout/_wip/friend/friend-frog.r1.png",
+    "art-src/game/cutout/_wip/friend/friend-frog.r2.png",
+    "art-src/game/cutout/_wip/friend/friend-frog.r3.png",
+    "art-src/game/cutout/_wip/friend/friend-hedgehog.r1.png",
+    "art-src/game/cutout/_wip/friend/friend-hedgehog.r2.png",
+    "art-src/game/cutout/_wip/friend/friend-owl.r1.png",
+    "art-src/game/cutout/_wip/friend/friend-penguin.r1.png",
+    "art-src/game/cutout/_wip/friend/friend-squirrel.r1.png",
+    "art-src/game/cutout/_wip/friend/friend-squirrel.r2.png"
+  ],
+  "game": [],
+  "hike": [],
+  "kick": [],
+  "make": [],
+  "paint": [],
+  "pick": [],
+  "play": [],
+  "score": [],
+  "sing": [],
+  "skate": [],
+  "sleep": [
+    "art-src/game/W/words/sleep.png"
+  ],
+  "take": [],
+  "use": [],
+  "write": []
+}

@@ -1,0 +1,159 @@
+{
+  "sheet": "isl3-gen-5",
+  "k": 2,
+  "verdict": "fail",
+  "pass_words": [],
+  "cells": [
+    {
+      "word": "take",
+      "pass": false,
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "소년",
+        "탁자",
+        "소년 손에 든 빨간 책",
+        "탁자 옆 빈 가방"
+      ],
+      "note": "책이 탁자 위에서 막 들려 공중에 있는 모습이 아니라 이미 손에 들려 있고 가방도 열려 있지 않습니다.",
+      "fix": "Show the boy lifting one book just above the tabletop, with his empty open school bag on the floor beside the table.",
+      "must_show": [
+        "boy, 1",
+        "one book in his hand, lifted just above the tabletop",
+        "table",
+        "open school bag beside the table, empty"
+      ],
+      "must_not_show": [
+        "the book already inside the bag",
+        "a second book",
+        "other people"
+      ],
+      "why_redraw": "탁자에서 집어 드는 순간이 안 보임"
+    },
+    {
+      "word": "make",
+      "pass": false,
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "소녀",
+        "탁자",
+        "흰 점토 덩어리",
+        "파란 점토 덩어리",
+        "밀대"
+      ],
+      "note": "두 개의 흰 점토 공을 쌓아 빚는 장면이 아니며, 소녀의 양손이 점토를 shaping 하는 모습도 분명하지 않습니다.",
+      "fix": "Show the girl pressing a half-made snowman of two stacked white dough balls with both hands; keep one blue dough lump and a small rolling pin beside it.",
+      "must_show": [
+        "girl, 1, both hands on the dough",
+        "half-made play-dough snowman: two stacked white dough balls",
+        "one lump of blue play dough",
+        "one small rolling pin",
+        "table"
+      ],
+      "must_not_show": [
+        "real snow or outdoor scene",
+        "a finished snowman with scarf or hat",
+        "other people"
+      ],
+      "why_redraw": "빚는 것이 눈사람·점토로 안 읽힘"
+    },
+    {
+      "word": "alone",
+      "pass": false,
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "외로운 표정의 강아지",
+        "잔디"
+      ],
+      "note": "배경에 집이 없어 강아지만 있는 그림으로 읽힙니다.",
+      "fix": "Show the whole small house, including its door, window, and roof, behind one lonely dog sitting by itself on a wide empty lawn.",
+      "must_show": [
+        "one small house, whole, behind",
+        "one small dog sitting by itself on the lawn, looking lonely",
+        "wide empty yard around the dog"
+      ],
+      "must_not_show": [
+        "people",
+        "a second animal",
+        "toys or other objects in the yard"
+      ],
+      "why_redraw": "집이 없고 개 한 마리만이라 「dog」으로 읽힘"
+    },
+    {
+      "word": "home",
+      "pass": false,
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "빨간 지붕 집",
+        "굴뚝 연기",
+        "문 앞 신발 한 켤레",
+        "노란 창문"
+      ],
+      "note": "창문에 커튼이 없고 문 앞에 현관 매트가 보이지 않아 생활하는 집 단서가 충분하지 않습니다.",
+      "fix": "Add curtains to both warm yellow lit windows and a doormat by the door, keeping one pair of shoes and a small curl of chimney smoke.",
+      "must_show": [
+        "one small house, red roof",
+        "two warm yellow lit windows with curtains",
+        "doormat and one pair of small shoes by the door",
+        "a little smoke from the chimney"
+      ],
+      "must_not_show": [
+        "people",
+        "a sign or any letters",
+        "other houses"
+      ],
+      "why_redraw": "「house」로 읽힘 — 사는 곳 단서(불 켜진 창·문 앞 신발)"
+    },
+    {
+      "word": "use",
+      "pass": false,
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "소년",
+        "작업대",
+        "소년 손의 망치",
+        "못과 나무판",
+        "열린 공구함"
+      ],
+      "note": "망치가 못을 두드리는 순간이 분명하지 않고 망치가 작고 중심에서 벗어나 있습니다.",
+      "fix": "Make the wooden hammer large and central in the boy’s hand as it taps one nail into a small board on the workbench, with a little open toolbox beside him.",
+      "must_show": [
+        "boy, 1",
+        "small wooden hammer in his hand, large and central",
+        "one nail going into a small wooden board",
+        "small open toolbox beside him"
+      ],
+      "must_not_show": [
+        "food or eating",
+        "a second tool in his hands",
+        "other people"
+      ],
+      "why_redraw": "숟가락으로 먹는 장면이 「eat」으로 읽힘 — 도구를 써서 하는 일이 중심"
+    }
+  ],
+  "checks": {
+    "style": false,
+    "grid": false,
+    "no-text": true
+  },
+  "fix": "Revise take, make, alone, home, and use as described in each cell. Render the five scenes as distinct illustrations in the first five cells of a clearly separated 4×4 sheet, leaving the other eleven cells blank; match the reference’s flat bright vector style without gradients or dark outlines.",
+  "note": "앞 5칸 외 그림은 비어 있지만 4×4 칸 경계가 분명하지 않고, 기준 시트의 외곽선 없는 평면 스타일과도 다릅니다.",
+  "judged_verdict": "fail",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "date": "2026-12-24",
+    "image": "words-isl3/_wip/isl3-gen-5.r2.png",
+    "image_sha256": "7ece06f3d9522d4f6603aa1ae7ec6560c0b08f12afe6a97778e5e9bbb5030cff",
+    "table": "r13-unified(cell checks+admin match·extra·kid_ok)"
+  }
+}

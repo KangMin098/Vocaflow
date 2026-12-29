@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-hands-help-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 분홍색 팔과 세 개의 짧고 둥근 돌기가 있는 손이 자연스럽게 이어지며 화면 중앙에 크게 보인다. 보이는 쪽 아가미는 세 가닥이고, 반대쪽은 구도상 보이지 않는다.",
+    "gills": "3/화면 밖",
+    "shoes": null,
+    "foot": null,
+    "hand": "stubby",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r8",
+    "date": "2026-12-24"
+  }
+}

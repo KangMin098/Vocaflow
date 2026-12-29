@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:52:57.550Z",
+    "questions": [
+      "same_as_canon",
+      "pieces_complete",
+      "joints_overlap",
+      "no_shadow_bg",
+      "face_overlays",
+      "original",
+      "no_text_human",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/friends/owl/body.png": "881e05cd5152fa2cd7dd4a6def051a5e80d224b539c68541f1629bcff65bde6d",
+      "cutout/friends/owl/bowtie.png": "cc56bc88d70bf595e48f8956bb195155dc4332b96481a5deeae9b885fb7f6602",
+      "cutout/friends/owl/eyes-closed.png": "2fd1038260dcf151929d354de79cbf42823f13f6365900aa69923d23f52d6834",
+      "cutout/friends/owl/eyes-open.png": "77e07898d4a5dc00390d273ad87904328cb04f78fa2615441e8e47749c38b182",
+      "cutout/friends/owl/head.png": "4b29f1c1c99e679ba8fb3a56c360054c3b0f53754ae544718328c09f28a71e70",
+      "cutout/friends/owl/leg-l.png": "eaafa59f0745cfa0f204ee8f79d8acfb256be93cba10bb6f5d37a6ebd041ef8b",
+      "cutout/friends/owl/leg-r.png": "65ae9c31ab3c42b8943a88d0e12846311cae09c7f14b93e8c4553289dc488f97",
+      "cutout/friends/owl/mouth-closed.png": "868095c5cfd816ac7b979c5e9675a52459d6c824de97f1555eacf0b2ceaf2a9c",
+      "cutout/friends/owl/mouth-open.png": "8657dcbc1366011659fc8bcd917988be7be2bb300834544e31d76c623d5a4a13",
+      "cutout/friends/owl/rig.json": "4483ee81b9fcc7df1a573d747889da68944213e274f807bc683ba5d11e9e5759",
+      "cutout/friends/owl/wing-l.png": "e338e9821935777af65a479778ed554391a923ef8433a06e03496b89ac8b168f",
+      "cutout/friends/owl/wing-r.png": "3b3e19c4ee355da7b82f3e33a24996609f0f72747ec2c8cdc695729197d72929",
+      "cutout/friends/owl/_assembled-closed-open.png": "7fc75b54393a45ff3b40816f7593085a2ec2e3226c4be80d26fcc52ecfecd5f8",
+      "cutout/friends/owl/_assembled.png": "88ffa666ad2c3f4a741a22ef5f1e25590946c8a651c9d37e60b8cef2be550368",
+      "cutout/friends/owl/_pieces.png": "b1de2608d5704111a92f0d9d310731f52769b664d39905f1dc396bddbed34b25"
+    },
+    "seconds": 12
+  },
+  "verdict": "pass",
+  "checks": {
+    "same_as_canon": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "face_overlays": true,
+    "original": true,
+    "no_text_human": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "정본의 보라색 깃털, 노란 나비넥타이와 종이 질감이 유지된다. 관절에 틈이 없고 눈과 입의 위치도 자연스럽다.",
+  "seen": [
+    "보라색 몸과 연보라색 얼굴, 분홍색 볼, 노란 부리와 나비넥타이",
+    "머리 1개, 몸통 1개, 날개 2개, 다리 2개, 나비넥타이 1개",
+    "눈이 없는 머리 조각과 별도의 뜬 눈·감은 눈·입 조각",
+    "두 조립 그림에서 목·어깨·다리 연결부가 겹쳐 있음",
+    "감은 눈과 부리 바로 아래에 나타나는 작은 입",
+    "외부 그림자, 받침, 글자, 사람, 상표가 보이지 않음"
+  ]
+}

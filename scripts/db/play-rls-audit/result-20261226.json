@@ -1,0 +1,1324 @@
+{
+ "verdict": "FAIL",
+ "summary": {
+  "tables": 32,
+  "functions": 29,
+  "rls_on": 32,
+  "tables_with_anon": 0,
+  "tables_with_authenticated": 28,
+  "tables_with_authenticated_write": 4,
+  "high": 4,
+  "medium": 1,
+  "low": 35
+ },
+ "findings": [
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_book_reads",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_child_profiles",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_other",
+   "target": "kids_child_profiles",
+   "detail": "authenticated:MAINTAIN,REFERENCES,TRIGGER"
+  },
+  {
+   "level": "high",
+   "rule": "auth_write",
+   "target": "kids_course_progress",
+   "detail": "authenticated:DELETE,INSERT,UPDATE"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_course_progress",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_other",
+   "target": "kids_course_progress",
+   "detail": "authenticated:MAINTAIN,REFERENCES,TRIGGER"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_course_starts",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_curriculum_progress",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_curriculum_quiz_receipts",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_guardian_settings",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "high",
+   "rule": "auth_write",
+   "target": "kids_play_hub_state",
+   "detail": "authenticated:INSERT,UPDATE"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_play_hub_state",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_other",
+   "target": "kids_play_hub_state",
+   "detail": "authenticated:MAINTAIN,REFERENCES,TRIGGER"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_room_purchases",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_usage_receipts",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "kids_usage_sessions",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_activity_receipts",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_assessment_receipts",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_book_bundles",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_book_editions",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_book_favorites",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_book_reads",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_other",
+   "target": "play_book_reads",
+   "detail": "authenticated:MAINTAIN,REFERENCES,TRIGGER"
+  },
+  {
+   "level": "medium",
+   "rule": "auth_read_open",
+   "target": "play_bundle_releases",
+   "detail": "authenticated:SELECT · 정책 play_releases_read=true"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_factory_drafts",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_graduation_attempts",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "high",
+   "rule": "auth_write",
+   "target": "play_guide_moments",
+   "detail": "authenticated:DELETE,INSERT,UPDATE"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_guide_moments",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_other",
+   "target": "play_guide_moments",
+   "detail": "authenticated:MAINTAIN,REFERENCES,TRIGGER"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_level_assignments",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_open_video_lessons",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "high",
+   "rule": "auth_write",
+   "target": "play_output_confirmations",
+   "detail": "authenticated:INSERT"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_output_confirmations",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_other",
+   "target": "play_output_confirmations",
+   "detail": "authenticated:MAINTAIN,REFERENCES,TRIGGER"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_praise",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_review_receipts",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_unit_checks",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_other",
+   "target": "play_unit_checks",
+   "detail": "authenticated:MAINTAIN,REFERENCES,TRIGGER"
+  },
+  {
+   "level": "low",
+   "rule": "auth_read",
+   "target": "play_video_sources",
+   "detail": "authenticated:SELECT(소유자·관리자 정책)"
+  },
+  {
+   "level": "low",
+   "rule": "auth_exec",
+   "target": "play_mark_daily_limit_chosen(p_child uuid)",
+   "detail": "SECURITY DEFINER"
+  }
+ ],
+ "audit": {
+  "tables": [
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_book_reads",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_book_reads_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_child_profiles",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "REFERENCES"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "TRIGGER"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_profiles_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_course_progress",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "DELETE"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "INSERT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "REFERENCES"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "TRIGGER"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "UPDATE"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "a",
+      "name": "kids_progress_create",
+      "qual": null,
+      "check": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+       "authenticated"
+      ]
+     },
+     {
+      "cmd": "r",
+      "name": "kids_progress_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     },
+     {
+      "cmd": "w",
+      "name": "kids_progress_update",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_course_starts",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_course_starts_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_curriculum_progress",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_curriculum_progress_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_curriculum_quiz_receipts",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_curriculum_quiz_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_guardian_settings",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_guardian_settings_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_play_hub_state",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "INSERT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "REFERENCES"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "TRIGGER"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "UPDATE"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "a",
+      "name": "kids_play_hub_create",
+      "qual": null,
+      "check": "((guardian_id = ( SELECT auth.uid() AS uid)) AND (revision = 1))",
+      "roles": [
+       "authenticated"
+      ]
+     },
+     {
+      "cmd": "r",
+      "name": "kids_play_hub_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     },
+     {
+      "cmd": "w",
+      "name": "kids_play_hub_update",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_room_purchases",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_room_purchases_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_usage_receipts",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_usage_receipts_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "kids_usage_sessions",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "kids_usage_sessions_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_activity_receipts",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_activity_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_assessment_receipts",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_assessment_receipts_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_book_bundles",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_book_bundles_admin_read",
+      "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = ( SELECT auth.uid() AS uid)) AND (user_profiles.role = ANY (ARRAY['admin'::text, 'curator'::text])) AND (user_profiles.status = 'active'::text))))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_book_editions",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_book_editions_admin_read",
+      "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = ( SELECT auth.uid() AS uid)) AND (user_profiles.role = ANY (ARRAY['admin'::text, 'curator'::text])) AND (user_profiles.status = 'active'::text))))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_book_favorites",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_book_favorites_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_book_reads",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "REFERENCES"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "TRIGGER"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_book_reads_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_bundle_release_log",
+    "grants": [],
+    "policies": [],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_bundle_releases",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_releases_read",
+      "qual": "true",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_content_bundles",
+    "grants": [],
+    "policies": [],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_dev_channel_children",
+    "grants": [],
+    "policies": [],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_factory_drafts",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_factory_admin_read",
+      "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = ( SELECT auth.uid() AS uid)) AND (user_profiles.role = ANY (ARRAY['admin'::text, 'curator'::text])) AND (user_profiles.status = 'active'::text))))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_graduation_attempts",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_graduation_attempts_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_guide_moments",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "DELETE"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "INSERT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "REFERENCES"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "TRIGGER"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "UPDATE"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "a",
+      "name": "play_guide_moments_create",
+      "qual": null,
+      "check": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+       "authenticated"
+      ]
+     },
+     {
+      "cmd": "r",
+      "name": "play_guide_moments_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     },
+     {
+      "cmd": "w",
+      "name": "play_guide_moments_update",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_level_assignments",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_level_assignments_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_open_video_lessons",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_open_video_lessons_admin_read",
+      "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = ( SELECT auth.uid() AS uid)) AND (user_profiles.role = ANY (ARRAY['admin'::text, 'curator'::text])) AND (user_profiles.status = 'active'::text))))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_output_confirmations",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "INSERT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "REFERENCES"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "TRIGGER"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "a",
+      "name": "play_output_confirmations_create",
+      "qual": null,
+      "check": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+       "authenticated"
+      ]
+     },
+     {
+      "cmd": "r",
+      "name": "play_output_confirmations_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_praise",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_praise_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_read_along_lines",
+    "grants": [],
+    "policies": [],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_review_receipts",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_review_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_unit_checks",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "REFERENCES"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     },
+     {
+      "grantee": "authenticated",
+      "privilege": "TRIGGER"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_unit_checks_read",
+      "qual": "(guardian_id = ( SELECT auth.uid() AS uid))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   },
+   {
+    "rls": true,
+    "kind": "r",
+    "name": "play_video_sources",
+    "grants": [
+     {
+      "grantee": "authenticated",
+      "privilege": "SELECT"
+     }
+    ],
+    "policies": [
+     {
+      "cmd": "r",
+      "name": "play_video_sources_admin_read",
+      "qual": "(EXISTS ( SELECT 1\n   FROM user_profiles\n  WHERE ((user_profiles.user_id = ( SELECT auth.uid() AS uid)) AND (user_profiles.role = ANY (ARRAY['admin'::text, 'curator'::text])) AND (user_profiles.status = 'active'::text))))",
+      "check": null,
+      "roles": [
+       "authenticated"
+      ]
+     }
+    ],
+    "force_rls": false
+   }
+  ],
+  "functions": [
+   {
+    "args": "p_guardian uuid, p_child uuid, p_operation text, p_ordinal integer, p_revision text, p_activity_index integer, p_attempt_no integer, p_answers jsonb, p_score integer",
+    "name": "kids_curriculum_write",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "",
+    "name": "kids_play_hub_step",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": false
+   },
+   {
+    "args": "",
+    "name": "kids_progress_monotonic",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": false
+   },
+   {
+    "args": "p_guardian uuid, p_child uuid, p_operation text, p_key text, p_revision text, p_reference uuid, p_index integer, p_active boolean",
+    "name": "kids_rewards_write",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_child uuid",
+    "name": "play_active_manifest",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": false
+   },
+   {
+    "args": "p_book uuid",
+    "name": "play_book_adaptable",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid, p_id uuid, p_revision integer, p_decision text, p_note text",
+    "name": "play_book_bundle_review",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid, p_book uuid, p_edition uuid, p_expected_revision integer, p_elements jsonb, p_hash text, p_submit boolean",
+    "name": "play_book_bundle_save",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid, p_id uuid, p_decision text, p_note text",
+    "name": "play_book_edition_review",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid, p_book uuid, p_kind text, p_unit text, p_artifact jsonb, p_hash text",
+    "name": "play_book_edition_submit",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "",
+    "name": "play_bundle_release_log_append_only",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": false
+   },
+   {
+    "args": "",
+    "name": "play_bundle_release_log_write",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_guardian uuid, p_child uuid, p_operation text, p_ordinal integer, p_revision text, p_activity_index integer, p_attempt_no integer, p_answers jsonb, p_score integer",
+    "name": "play_curriculum_write",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_guardian uuid, p_child uuid, p_operation text, p_key text, p_request uuid, p_value boolean, p_answers jsonb",
+    "name": "play_expansion_write",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid",
+    "name": "play_factory_actor",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid, p_id uuid, p_expected_revision integer, p_preview jsonb",
+    "name": "play_factory_preview",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid, p_id uuid, p_expected_revision integer",
+    "name": "play_factory_publish",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid, p_id uuid, p_expected_revision integer, p_review jsonb",
+    "name": "play_factory_review",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_actor uuid, p_id uuid, p_expected_revision integer, p_spec jsonb, p_manifest jsonb, p_hash text",
+    "name": "play_factory_save",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_days integer[]",
+    "name": "play_learning_days_valid",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": false
+   },
+   {
+    "args": "p_guardian uuid, p_child uuid, p_days integer[], p_start_minute integer, p_end_minute integer",
+    "name": "play_learning_schedule_write",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_child uuid",
+    "name": "play_mark_daily_limit_chosen",
+    "anon_exec": false,
+    "auth_exec": true,
+    "security_definer": true
+   },
+   {
+    "args": "p_id uuid, p_actor uuid, p_expected_updated_at timestamp with time zone, p_auto_reason text",
+    "name": "play_open_video_lesson_publish",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": false
+   },
+   {
+    "args": "",
+    "name": "play_publication_immutable",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": false
+   },
+   {
+    "args": "p_guardian uuid, p_child uuid, p_book_id text, p_way text, p_source text, p_responses jsonb, p_page_seconds jsonb, p_coverage numeric",
+    "name": "play_record_book_read",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_guardian uuid, p_child uuid, p_unit_id text, p_answers jsonb, p_first_correct integer",
+    "name": "play_record_unit_check",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_child uuid, p_manifest jsonb, p_ordinal integer, p_base integer",
+    "name": "play_require_level_boundary",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_child uuid, p_id text, p_revision text",
+    "name": "play_resolve_course",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   },
+   {
+    "args": "p_guardian uuid, p_child uuid, p_operation text, p_key text, p_revision text, p_reference uuid, p_index integer, p_active boolean",
+    "name": "play_rewards_write",
+    "anon_exec": false,
+    "auth_exec": false,
+    "security_definer": true
+   }
+  ]
+ }
+}

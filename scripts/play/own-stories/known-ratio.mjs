@@ -46,7 +46,24 @@ export function knownThrough(unitId) {
   return acc
 }
 
-const tokens = (text) => (String(text).toLowerCase().replace(/[’']/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) ?? [])
+// 앎 판정 낱말 — apps/web/src/lib/play-content/word-tokens.ts 의 knowledgeWords 를 그대로 옮긴 것(.mjs 는 TS 를 부를 수 없다).
+// 고치면 그 파일과 함께 고친다 — 앱 read-aloud-fit 이 같은 규칙으로 고른다. 굽은 따옴표(’ ‘ ʼ)는 곧은 '로,
+// 줄임꼴은 기능어가 아니라 풀어서 따로 본다(사용자 결정 2026-12-24): don't → do + not · it's → it + is · Pip's → pip.
+const WHOLE = { "can't": ['can', 'not'], "won't": ['will', 'not'], "shan't": ['shall', 'not'], "ain't": ['is', 'not'], "let's": ['let', 'us'], "y'all": ['you', 'all'] }
+const S_IS = new Set(['it', 'he', 'she', 'that', 'this', 'what', 'where', 'there', 'here', 'who', 'how', 'when', 'why'])
+const SUFFIX = [["n't", 'not'], ["'re", 'are'], ["'ve", 'have'], ["'ll", 'will'], ["'m", 'am'], ["'d", 'would']]
+export function expandContraction(word) {
+  let rest = word
+  const tail = []
+  for (;;) {
+    if (WHOLE[rest]) return [...WHOLE[rest], ...tail]
+    const hit = SUFFIX.find(([suffix]) => rest.endsWith(suffix) && rest.length > suffix.length)
+    if (hit) { rest = rest.slice(0, -hit[0].length); tail.unshift(hit[1]); continue }
+    if (rest.endsWith("'s") && rest.length > 2) { const head = rest.slice(0, -2); return S_IS.has(head) ? [head, 'is', ...tail] : [head, ...tail] }
+    return [rest, ...tail]
+  }
+}
+export const tokens = (text) => (String(text).replace(/[‘’ʼ]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)*/g) ?? []).flatMap(expandContraction)
 const isKnown = (w, known) => known.has(w) || (w.endsWith('es') && known.has(w.slice(0, -2))) || (w.endsWith('s') && known.has(w.slice(0, -1)))
 
 /** { ratio, total, known, unknown: [낱말…](고유) } — sight 는 그 편이 선언한 사이트 워드(SIGHT_ALLOWED 안 · 넷까지). */

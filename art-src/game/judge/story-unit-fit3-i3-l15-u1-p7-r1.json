@@ -1,0 +1,81 @@
+{
+  "story-unit-fit3-i3-l15-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "갈색 꼭지와 초록 잎 하나가 달린 빨간 종이 사과 하나가 풀밭 가운데 크게 있다. 베어 문 자국·손·다른 과일·달 없음, 달이 없어 오답 보기 역할에 맞다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "빨간 사과 1",
+      "풀밭",
+      "하늘색 하늘"
+    ],
+    "gaze": "인물·동물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u1/p7.r1.png",
+    "image_sha256": "9118a8efc83e7c37e0ef8c625ad0373dccbee27d9fce9475963614610e3207df",
+    "list": {
+      "must": [
+        "exactly one red apple, large and centered"
+      ],
+      "not": [
+        "a moon or a dark circle",
+        "a bite mark or a hand",
+        "a banana or other fruit",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "car = the car master shape, colored all red",
+        "road = one gray paper road",
+        "hill = one rounded green paper hill",
+        "tree = the tree master (green)",
+        "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+        "bag = the bag master",
+        "apple = one shiny red paper apple with a green leaf",
+        "banana = one curved yellow paper banana",
+        "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "달은 어느 그림에 있었나요?",
+      "target": "moon",
+      "choicePages": [
+        2,
+        5,
+        7
+      ],
+      "answerPage": 5
+    }
+  }
+}

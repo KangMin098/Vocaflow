@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T08:05:26.387Z",
+    "table": "r17-cutout(8)",
+    "files": {
+      "tail.png": "af4bfcde853d669eba9fc87ec610bfb8b8b6259c0bef5f1519d4f96bf5cdfe4d",
+      "leg-upper-l.png": "b1862f3727bbff140f3ed73ec8d3b73c38d87a543e7f1c716926eee5c464248c",
+      "leg-upper-r.png": "9a83434fddb5be60da31c1dfe8ccaf6e20cc4f82bf6e8b2dbd6d6a7d9ae277da",
+      "leg-lower-l.png": "a44a4f6e7cab18e8088aba73f9e2959f24a3e129785022059a6293778dce31f7",
+      "leg-lower-r.png": "fafc995540c6e04489a00e8f351dc6a944a06871f707be96f0cb03c557aa6be0",
+      "arm-upper-l.png": "929cbbd1878966e8bbf9b429cdd45e6884c36db170c3e12d171af3326c8b9029",
+      "arm-upper-r.png": "f49fbe16210d7de445b8ebfa13c27dcaf02c6a6fc2ac4e77a759fe3f4b120eb6",
+      "arm-lower-l.png": "4bc25fd0227755fc6ceba7411302d4aa9186a6336ff636e0464775318679bed8",
+      "arm-lower-r.png": "1fdbaf81edeed626cfb1a4368b335ee644102da83ad67e8e689323e223b470be",
+      "body.png": "40460831fd443b906aa842d3533b40b8ff53b523301855f27b2f512ee98947d2",
+      "gill-l1.png": "1090094ef8ccf649ab3d06139fd0f932c1a40c6e8e780a7513c414efe05bf240",
+      "gill-l2.png": "265210279a3793a374259912b060fff52c382f140270b9aae65d19f5d24f1a3c",
+      "gill-l3.png": "04d3ca19dce44e05dd593eaf1502039418c6b0bedff0381f20090fc459c03ce5",
+      "gill-r1.png": "839dbcbc893b22ea3e1718615baaa85d58280c168999a1cfda0dd898b07e1975",
+      "gill-r2.png": "36457d6d225636e3b9aa3d26b87f9a0a0a6ec43cc71a0e063321e73915fbe771",
+      "gill-r3.png": "d0d65a9d0a3ba6f3d09a9b3c560df0ef0e460a99470e1c8cd76ab9e9a475d56e",
+      "head.png": "38ffc584eb49033a257b323a60eed67c491e75f0446951f777e76e91efd793ff",
+      "eyes-open.png": "d378f34783d488855c18272f08083a810833f74dee0110c143b489d1931739b8",
+      "eyes-closed.png": "91d4b07e529035057b9603555da17132af44b967f3ef1424f0bba7e55c506527",
+      "mouth-closed.png": "74247a84c58480d0484b9ae8a720df60e18b2c33f40be4f093ce4f6f046ba665",
+      "mouth-open.png": "c3be1c232a7f3b873747af3d086f0c972853f6f5ba8cc74989fd9986063d6a2e",
+      "beanie.png": "f37db4b22846a2f6a2f0211c0a2f56aae9ea4148bd19ca290b5ac155faab2123"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "same_character": true,
+    "pieces_complete": true,
+    "joints_round_overlap": true,
+    "no_shadow_bg": true,
+    "face_layers": true,
+    "paper_style": true,
+    "no_text_human_logo": true,
+    "original": true
+  },
+  "fix": "",
+  "note": "조립 그림은 정본과 같은 분홍 아홀로틀로 읽힌다. 초록 줄무늬 비니와 노란 부채꼴 방울, 좌우 깃 셋씩, 노란 조끼와 나침반, 끈 장식이 있는 남색 접단 반바지, 위로 말린 꼬리가 모두 맞다. 조각 22개는 이름표대로 하나씩 있고, 어두운 바탕에 얹어 봐도 가장자리 번짐·받침·그림자가 없다. 무릎·팔꿈치·어깨·깃 뿌리의 끝이 둥글게 겹쳐 틈이 보이지 않으며, 눈 뜸/감음과 입 닫음/엶도 같은 자리에서 바뀐다. 아래팔 끝이 손 모양이 아닌 둥근 덩어리라 정본의 벙어리장갑 손보다 단순하지만, 같은 인물로 읽히는 데는 지장이 없다.",
+  "seen": [
+    "green ribbed beanie with two cream stripes and yellow fan pompom, matching canon",
+    "three pink feathery gills per side, rounded pink knob at each root hidden behind head",
+    "yellow vest with collar, navy/cream compass with red-blue needle on cord",
+    "navy cuffed shorts with yellow button and tan side lacing",
+    "upward curling layered tail behind right hip",
+    "body piece carries pink shoulder and hip stubs; upper arms/legs overlap them with no background gap in assembled view",
+    "eyes-open dots and eyes-closed arcs at same height (~y512); mouth smile vs open mouth with tongue at same spot (~y575-580)",
+    "pieces composited on dark navy show clean alpha edges, no white/grey halo or leftover background",
+    "consistent felt/paper fibre texture on all pieces, no glossy odd piece",
+    "no text, numbers, humans or logos on any piece; labels only on contact sheet",
+    "forearm ends are plain rounded blobs, simpler than canon mitten hands (not a failure)",
+    "neutral arms-down pose vs canon wave, no cardboard stand in pieces"
+  ]
+}

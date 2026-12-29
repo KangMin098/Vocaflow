@@ -1557,6 +1557,194 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2026#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "inevitable 이 학술 서술치고 강해 과장으로 보인다.",
+     "how_to_reject": "실물이 끊겨 있다는 첫 문장과 같은 쪽이라 방향이 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "뒤에 같은 말이 또 나와 하나는 바뀐 것 같다.",
+     "how_to_reject": "not frozen 의 반대 자리라 같은 문장 대조가 방향을 고정한다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "lifeless 가 필자 주장과 반대로 보인다.",
+     "how_to_reject": "그 판단의 주체는 일부 현대 필자라 앞 문장과 같은 방향이다."
+    },
+    {
+     "n": 4,
+     "trap": "기타",
+     "verdict": "distractor",
+     "why_tempting": "주어가 추상적이라 동사 뜻이 안 잡힌다.",
+     "how_to_reject": "앞 문장의 여러 증거 자료가 주어이므로 증거를 준다는 방향이 맞다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 (e)가 든 문장은 ‘Without the information contained in art in all of its forms’ 라는 부정 조건절로 시작한다. 바로 앞 문장이 그 정보가 ‘provide evidence about how a garment was worn’ 한다고 적었으므로, 그 정보를 뺀 조건에서 나올 귀결은 전시가 ‘awkward imitations’ 가 된다는 쪽이다. (e) unlikely 는 그 귀결까지 부정해 조건절의 부정과 겹치므로, 이 자리에는 likely 가 와야 Without ~ 절과 앞뒤가 맞는다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — unlikely 가 문장 끝의 부정적 표현(awkward imitations)과 나란히 놓여 두 부정이 자연스럽게 읽힌다.",
+      "sentence_index": [
+       8,
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 4번 부분을 전체로 올리기→기타"
+  },
+  {
+   "item_id": "M2209#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "them 을 실험 방법으로 읽으면 avoid 가 어색해진다.",
+     "how_to_reject": "them 이 받는 말은 앞의 함정이라 피한다는 방향이 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "다음 문장이 그대로 되받아 너무 뻔해 보인다.",
+     "how_to_reject": "동전 던지기라는 수단까지 적은 뒤 문장과 같은 방향이다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "rule out 을 뜯어 읽으면 뜻이 뒤집힌다.",
+     "how_to_reject": "없애야 할 대상이 어차피 일어났을 차이라 배제 방향이 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "nothing 이 강해 누그러뜨리고 싶어진다.",
+     "how_to_reject": "두 집단이 애초에 다르다는 조건이라 아무것도 증명 못 한다는 방향이 맞다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 자신의 also 가 앞 문장 the two groups of people must be similar and must have the same track record with respect to colds 의 「같아야 한다」를 이어받으므로, 식단에 대해서도 더할 수 있는 요구는 same·similar 뿐이고 different 는 그 요구를 정면으로 뒤집는다. 바로 뒤 문장이 이유를 자기설명으로 붙인다 — If those in the experimental group were receiving less vitamin C from their usual diet, then any effects of the supplement may not be apparent. 식단이 다르면 보충제 효과가 가려진다는 말이므로 (e)는 different 일 수 없다.",
+     "confirmed_at": {
+      "note": "일곱째 문장 Randomization helps to ensure that results reflect the treatment and not factors that might influence the grouping of subjects 가 글 전체의 목적을 「처치 이외의 요인을 없앤다」로 못 박아, (e) 자리에서 요구되는 방향을 세 번째로 확인해 준다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 받을 말 없이 잇기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2506#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "essential 이 강한 단정이라 정답이 없다는 앞말과 어긋나 보인다.",
+     "how_to_reject": "정답이 없으니 스스로 따지는 훈련이 꼭 필요하다는 방향이 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "뒤 긴 절 때문에 무엇을 인식하는지 안 잡힌다.",
+     "how_to_reject": "같은 문장 끝의 원칙이 달라진다는 말이 인식 대상이라 방향이 맞다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "values 를 명사로 읽으면 구조가 깨져 보인다.",
+     "how_to_reject": "사람이 중요하게 여기는 바가 신념과 이어진다는 동사 쓰임이라 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "기타",
+     "verdict": "distractor",
+     "why_tempting": "context dependent 가 굳은 용어라 뒤 절과 안 이어져 보인다.",
+     "how_to_reject": "같은 사람도 상황에 따라 다르게 고른다는 정의와 같은 방향이다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 ‘these principles vary both between and within individuals’ 가 원칙이 사람들 사이에서만이 아니라 한 사람 안에서도 갈린다고 적고, 뒤이어 나오는 (d) 문장도 ‘the same individual may make different choices’ 로 같은 말을 되풀이한다. 밑줄 (e)는 ‘the personal factors that influence your own ‘code of behaviour’ and how these may (e) …’ 로 바로 그 within individuals 쪽을 되받는 자리이므로 differ/vary 계열이 와야 한다. coincide(일치하다)는 vary 를 없애고 같은 문장 끝의 ‘may be different’ 와도 어긋난다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — coincide 가 alongside recognizing and accepting 과 나란히 놓여, 자기 요인과 타인 요인이 만나는 그림으로 읽힌다.",
+      "sentence_index": [
+       5,
+       8
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 4번 부분을 전체로 올리기→기타"
+  },
+  {
+   "item_id": "M2706#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장 때문에 반대쪽 낱말로 뒤집혀야 할 것 같다.",
+     "how_to_reject": "부정문과 앞의 latter 를 함께 읽으면 liquid 가 방향에 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "기타",
+     "verdict": "distractor",
+     "why_tempting": "misshapen 을 모르면 답이라고 찍게 된다.",
+     "how_to_reject": "아래가 두껍고 고르지 않다는 같은·다음 문장이 뜻을 정해 방향이 맞다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "흘러내린다는 통념과 굳었다가 부딪혀 보인다.",
+     "how_to_reject": "그 통념은 이미 부정됐고 원래 그렇게 만들어졌다는 방향이 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "기타",
+     "verdict": "distractor",
+     "lure_quote": "despite it being one of the very oldest human-made substances",
+     "why_tempting": "despite 절을 떼어 읽으면 paradox 가 무엇을 받는지 안 보인다.",
+     "how_to_reject": "오래된 물질인데 이유를 모른다는 어긋남을 부르는 이름이라 방향이 맞다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 (e) 바로 앞이 근거 문장이고, 거기 ‘scientists still struggle to comprehend why glass behaves the way it does’ 가 유리의 거동이 기존 설명으로 잡히지 않는다고 못 박는다. 그런데 (e) 자리는 ‘Glass seems to (e) obey most molecular laws’ 로 분자 법칙을 따른다고 말해, 같은 문장이 paradox 라 부른 사태를 없애 버린다. 바로 뒤 ‘glass is not a material; it’s a state’ 도 같은 방향이므로 이 자리에는 defy 계열이 와야 한다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — “유리는 평범한 물질이 아니다”라는 결론을 읽고도 obey 앞의 seems to 를 완화 표현으로 받아들여 그냥 넘긴다.",
+      "sentence_index": [
+       11,
+       12
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 2번 겉모양으로 낚기→기타 · 4번 방향·극성 뒤집기→기타"
   }
  ]
 }

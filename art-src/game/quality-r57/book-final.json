@@ -1,0 +1,102 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-material-r57.generated.json",
+      "sha256": "40615fdabade9ebb781f4bd9ca3f0de2197dbf0086ebc2c8bc7d22b72d1167f2"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "0fb1b44a05e1cef8119efb79f141c0a02659448abadb460b02674b20a817ac0d"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/arrive.webp",
+      "sha256": "41d347daf272b37173d7bea1a9cbd31657913f20ef163a349780856deaecfcfa"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/cheese.webp",
+      "sha256": "36afa8451312f1ce9bcff68ccd375447bf5c205417c674ead219080dfee4778f"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/decide.webp",
+      "sha256": "7778829be3d9f33d544a05e23e3a9d6eec18d6deb2909f9cfe0428bfe4f22e5b"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/ice.webp",
+      "sha256": "84bbb7c8c1d66cd6b3c8f22d5282e72adb54543a03589f3d9c4e824f0ac79eb9"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/compute.webp",
+      "sha256": "2c37f8aaeb7e0eed6d15e29a586bf852612bc0f65efdc389a49dea4a78d93ec1"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/like.webp",
+      "sha256": "e307e3e8fcc5a0e5e6eed1b6fad63e02c72898a4957e8ede026c12ff5558a9be"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/see.webp",
+      "sha256": "7e71c5c2f1d5fa6b7c9ba3dbc6e80ca962bdac0562fc2ee48d3ca79659595a1a"
+    },
+    {
+      "path": "art-src/game/quality-r57/peer-targets.json",
+      "sha256": "efffad28479970c7b4cfb4f9c0a9892b30bc693a1d42b7e91a551daaebb6a002"
+    },
+    {
+      "path": "output/course-r43/r57/overlay/apps/web/src/components/kids/KidsUnitQuiz.tsx",
+      "sha256": "62c4d01a80f96f4c5c2c3672a0c30b3a593c880c5782b2d58f20674401da62b1"
+    },
+    {
+      "path": "output/course-r43/r57/overlay/apps/web/src/components/kids/activities/MottoActivity.tsx",
+      "sha256": "1feef40ac03fc1cb650fc4a14c08fed9731bce5db367a783eebdf5fb26e091b9"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/results.json",
+      "sha256": "808f9e4e06a79a855597218c1fc60ca8ca57f0d04c01afbcc7aab665fa292376"
+    }
+  ],
+  "images": [
+    {
+      "path": "output/course-r43/r2/pair-peers57/1024-like-2-6.jpg",
+      "sha256": "6b307dd99988612944e0b3a4bfb847f2e8fb591997a8f931279375f9bdfff2cc"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1024-like-4-5.jpg",
+      "sha256": "07f67db7c6b73b92115365b2cf4effce31ee4042898866fb186bb74c266c9048"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1024-compute-8-3.jpg",
+      "sha256": "4bb38438c144cfd08b0a269fb3c9869bb63362a05ef97dea50be8f914bd506aa"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1024-see-18-4.jpg",
+      "sha256": "98113a28e22e091774a31ee70a4fc9df0b595ff457dea6b437d628020073075e"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1024-compute-14-2.jpg",
+      "sha256": "5f10a851785f51588d79fe8d93c2b73fdb2600a845da2665ff87fdfdd69873ce"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1180-like-4-5.jpg",
+      "sha256": "d222162c177ce9cdaae6ad90f27bc57c086999bbb07faebdbf0efbf986a0c240"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1180-like-4-4.jpg",
+      "sha256": "fb5aaa40e8d139b18796fe1776f1d99cf76e18821f8db2abe9f13bfe936a5539"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1180-compute-8-3.jpg",
+      "sha256": "f57c6e90ee79dd894b257bfed41632269cd1f4b75e5fc13bae328644cbe79b9e"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1180-see-19-3.jpg",
+      "sha256": "ddd98c11533ca24297453824227f808a80fc3248aa8fef91da6d2b868329bd3a"
+    },
+    {
+      "path": "output/course-r43/r2/pair-peers57/1180-compute-14-2.jpg",
+      "sha256": "8adf9fdb0ec4c06ad998bad512723c64cf4f3d648c375aaf0bc8b34e9cf04985"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-colors-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "왼쪽부터 빨강, 파랑, 노랑 종이 원판 세 개가 선명하게 보이며 종이 결과 따뜻한 조명이 기준 재료와 어울린다. 단순한 탁자와 벽 외에 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

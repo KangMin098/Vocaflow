@@ -1,0 +1,19 @@
+{
+  "revision": 2,
+  "asset": "home3-mid",
+  "source": "art-src/game/I3/home/_wip/home3-mid.r1.png",
+  "source_sha256": "84ddc5890fd42454c13a87587f225c1f39bd610c311d9938684de431fbb8ece9",
+  "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-a6547b46-d88c-45db-82f3-220535274e2e.png",
+  "prompt": "Use case: precise-object-edit. EDIT TARGET is home3-mid.r1.png. The screenshot is OVERLAY POSITION REFERENCE ONLY: never paint any of its interface, buildings, characters, book or lettering into the terrain. The three other images are only paper-material references. Preserve the target's entire foreground terrain, cream path geometry, flowers, cliff edges, right sea, alpha shape and colors outside the small central waterfall area. Correct ONE usability problem: the existing waterfall is hidden behind the app playground. Move ONLY its waterfall and supporting rear terrace 110-120 pixels UP in the original 1536x1024 image. Keep its horizontal location. The visible falling blue paper strips AND white foam must fit wholly around x830-965, y300-410, above the playground overlay footprint (which starts near original y425). Build a small coherent raised green-paper/cardboard terrace attached naturally to the back hills, not floating, so its upper stream feeds the waterfall and a little catchpool with foam rests on solid lower ground. Keep the short outlet creek going left and disappearing behind the rear ridge as before. It must never cross, cut or cover the cream path. Do not introduce another waterfall, new paths or bridges. The terrain below y540 must remain unchanged. This is a local translation-and-support-ledge correction, not a new composition. Same matte felt, colored cardstock and corrugated paper, warm upper-left soft light, no clay, gloss or realistic water. Genuine transparent background outside terrain. No sky, sun, buildings, people, faces, animals, characters, pencil trees, xylophone, text, numbers, letters, logos, watermark, UI, markers or flags.",
+  "reason": "Independent application display FAIL: playground occludes waterfall fall and foam. Original artwork PASS preserved.",
+  "application_review": {
+    "type": "ai_review",
+    "configured_model": "gpt-6.2-sol",
+    "response_model": null,
+    "source": "existing separately controller-selected /root/i3_sol_bound session",
+    "verdict": "FAIL",
+    "scope": "R1 app screenshots 1180x820 and 1024x768"
+  },
+  "status": "NOT_ADOPTED",
+  "final_reason": "Terra FAIL / Sol PASS: foam exceeds the requested y410 bound. No more drawing. Reuse the two-model accepted R1 with separately verified application framing."
+}

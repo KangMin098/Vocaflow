@@ -1,0 +1,24 @@
+{
+  "island2-level-map": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "fit": true,
+    "counts": "빈 둥근 자리 약 35곳(5줄에 약 7곳씩). 왼쪽 아래 부두에서 길이 한 줄로 이어지고, 구역별 재료와 색이 구분된다. 아치도 길 옆에 있어 자리를 가리지 않는다.",
+    "fix": "",
+    "note": "두꺼운 종이층과 질감, 빛과 채도가 기준 그림의 공예 세계에 잘 맞는다. 블록과 크레용에 글자나 기호가 보이지 않고, 잘린 물체나 흰 테도 눈에 띄지 않는다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "attempt": "I2/_wip/island2-level-map.r3.png",
+    "date": "2026-12-24"
+  }
+}

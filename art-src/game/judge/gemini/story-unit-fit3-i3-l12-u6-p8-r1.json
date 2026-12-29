@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l12-u6-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "가족 4명, 신발 1개",
+    "fix": null,
+    "note": "원화 family4의 아홀로틀 4인 가족과 l12u6-shoe의 노란 신발 한 짝이 정확하게 그려졌으며, 문장 내용과 스타일 모두 완벽하게 일치합니다.",
+    "seen": [
+      "아홀로틀 가족 4명",
+      "노란 신발 1개"
+    ],
+    "gaze": "가족 네 명이 모두 정면을 바라보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:32:39.858Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p8.r1.png",
+    "image_sha256": "1af1007b819898b3aeb399388a94fe720a1433a698e1c400b4e2a6dd872f157d",
+    "seconds": 10,
+    "tokens": 12539
+  }
+}

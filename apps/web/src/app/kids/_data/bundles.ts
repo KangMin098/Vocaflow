@@ -8,7 +8,7 @@ export interface PlayLevel { id: string; title: string; order: number; vLevel: 0
 export interface PlayIsland { id: string; title: string; vLevel: 0 | 1 | 2; levels: PlayLevel[] }
 export interface PlayBundleSourceRef { kind: 'book' | 'word_set' | 'compose' | 'comic' | 'video' | 'worksheet' | 'open_video'; id: string; unitId: string }
 export interface PlayBundle { schemaVersion: 1; id: string; revision: string; islands: PlayIsland[]; units: KidsUnit[]; courses: KidsCourse[]; quizzes: AuthoredKidsQuiz[]; sourceRefs?: PlayBundleSourceRef[] }
-export interface PlayCatalog { units: readonly KidsUnit[]; courses: readonly KidsCourse[]; quizzes: readonly AuthoredKidsQuiz[]; islands: readonly PlayIsland[]; sourceRefs?: readonly PlayBundleSourceRef[]; bundle?: { id: string; revision: string }; history?: readonly PlayBundle[] }
+export interface PlayCatalog { units: readonly KidsUnit[]; courses: readonly KidsCourse[]; quizzes: readonly AuthoredKidsQuiz[]; islands: readonly PlayIsland[]; sourceRefs?: readonly PlayBundleSourceRef[]; /** 유닛 들머리 확인 전용 문항(PLAY_METHOD_ALIGNMENT_DESIGN §3.5 — 그 유닛에 없는 같은 규칙 낱말, 검수 뒤 발행). 계약 전이라 아직 채우는 곳이 없다 — 없으면 들머리 확인이 꺼진다. */ unitChecks?: readonly AuthoredKidsQuiz[]; bundle?: { id: string; revision: string }; history?: readonly PlayBundle[] }
 const address = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(value)
 
 /** Structural gate before media/dictionary gates. Reject dangling, duplicate or reordered nodes. */

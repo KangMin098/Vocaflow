@@ -18,11 +18,11 @@ export const ZONES: readonly ZoneScope[] = [
   { zone: 4, nameKo: '섬 4 낱말', level: 'V1', ageKo: '초1', aheadKo: '6~7세', courseWords: 847 },
   { zone: 5, nameKo: '섬 5 문장', level: 'V2', ageKo: '초2', aheadKo: '7세', courseWords: 1222 },
   { zone: 6, nameKo: '섬 6 이야기', level: 'V2', ageKo: '초2~3', aheadKo: '7세~초1', courseWords: 1597 },
-  { zone: 'open-sea', nameKo: '열린 바다', level: 'V3 · 듣기 V4', ageKo: '초3', aheadKo: '초1~3', courseWords: null },
+  { zone: 'open-sea', nameKo: '열린 바다', level: 'V3 · 듣기 V4', ageKo: '초3~4', aheadKo: '초1~3', courseWords: null },
 ]
 
-/** Play 전체 나이(§3.1) */
-export const PLAY_AGE_KO = '5세~초3'
+/** Play 전체 나이(PLAY_METHOD_ALIGNMENT_DESIGN §3.1 — 5세~초4) */
+export const PLAY_AGE_KO = '5세~초4'
 
 export function zoneScope(zone: ScopeZone): ZoneScope {
   return ZONES.find(item => item.zone === zone) ?? ZONES[0]
@@ -52,8 +52,17 @@ export const OPEN_SEA_MIN_BOOKS = 1
 export type OpenSeaState = { open: true; books: number } | { open: false; reason: 'no-books' }
 
 /** 열린 바다에 쓸 책(이끎이 붙고 StoryWeaver 2단계 이상)이 있으면 연다. 섬 1~6 진행·보상 계산과 무관하다. */
-export function openSeaState(openSeaBooks: number): OpenSeaState {
-  return openSeaBooks >= OPEN_SEA_MIN_BOOKS ? { open: true, books: openSeaBooks } : { open: false, reason: 'no-books' }
+/** entrance = 섬 6 을 다 마쳤다 — 책이 모자라도 들머리는 연다(빈 책장으로 · 책은 어드민 계약이 오면 찬다). */
+export function openSeaState(openSeaBooks: number, entrance = false): OpenSeaState {
+  return openSeaBooks >= OPEN_SEA_MIN_BOOKS || entrance ? { open: true, books: openSeaBooks } : { open: false, reason: 'no-books' }
+}
+
+/** 섬 6(꾸러미의 마지막 섬)의 유닛을 모두 마쳤는가 — 섬이 여섯이 아니면 닫는다(섬 6 이 아직 꾸러미에 없다). */
+export function openSeaEntrance(islands: readonly { levels: readonly { unitIds: readonly string[] }[] }[], completedUnitIds: readonly string[]): boolean {
+  if (islands.length < 6) return false
+  const done = new Set(completedUnitIds)
+  const last = islands[5].levels.flatMap(level => level.unitIds)
+  return last.length > 0 && last.every(id => done.has(id))
 }
 
 /** 코스 없는 하루(§4.1): 오늘의 책이 첫 순서, 다음이 다시 만나기. 주 1회 탐험 유닛은 탐험 판이 오면 붙는다. */

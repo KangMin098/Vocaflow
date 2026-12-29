@@ -1,0 +1,167 @@
+{
+  "input_sha256": "e552fc4f29fda05c051a1e1e0ebcbfad0c24f869f3bf38afa2ef5467767baa20",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "drink",
+      "webp_sha256": "85b7553f70ee8aade5dcc62a102e4d3137b9991c5e9459dc27c419b01c3d312c",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "play",
+      "webp_sha256": "458ee39e07e122e37b6c4a8e186d2202b32cb214e539ec9a362bd62d6bd3fe8b",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "take",
+      "webp_sha256": "199844b7765b9362ce718c5a8bb46f0869ad94ac8ae138994d54262b9d6806fe",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "bake",
+      "webp_sha256": "505847d664a73f3074e9cdc7c643a08f4ddf8123f357b628ee42765a3b688e4a",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "song",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "sport",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "lazy",
+      "webp_sha256": "fc78228fea929d0eca5a8937249712c21ec24fcedd66a7222ed40ec8df7c2310",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "game",
+      "webp_sha256": "b71056201ca08cd9ab9a39f437e351a68ec826c42d6e066ee69deadfc6eb7a5d",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "holiday",
+      "webp_sha256": "10955f85b0c2dd8b6f8177b09decd46311cb3c90e872fa488550759aa2261458",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "thing",
+      "webp_sha256": "4497f2bc668836753f7c555426a57a871d8c4a7d70c990ef447dd7f457653e1b",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "meet",
+      "webp_sha256": "5f17e9fa19497c95c5eef8b6972c4f804de4d3d74cbad245c01fe40227bd45d8",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "sleep",
+      "webp_sha256": "68dbe9d1e3bc7a9f703323668a9c8eec073b488b421b2a6928dc096ec78587ca",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "dance",
+      "webp_sha256": "9536a0f04683879fbefb571ee5940a33a45866ebf6b8ef80da6ab700149e10b0",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "friend",
+      "webp_sha256": "778e310e42f3b8bfdc338819f24fa6b0aaa4606c4cc7d7b417020272c6629037",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "score",
+      "webp_sha256": "1e82f0c8117d5b52e615acaa2ca7f60791adb8b849ab581804951edf1491d33f",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "face",
+      "webp_sha256": "c4b9deaad8fb2ab033ce68e71fd19bc5b0884d5ed294fbc2820222b30f9b8970",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "make",
+      "webp_sha256": "019ec09d269ed4d97af29b3449d98f03faf47f8b8ecad4ad13f34e61cda74763",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "nice",
+      "webp_sha256": "f19899cf878871341b98ca4ea6f0170e92f2858276a17815117426f36d88e3c0",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    },
+    {
+      "word": "dad",
+      "webp_sha256": "024467ca5d28dd1089e5b44092fa785e3488f83367c2c6cf1bb3d947adf313c1",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 화면에 나타나며 주요 내용이 식별된다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "issues": [
+    "friend 활동에서 첫 번째와 네 번째 선택지가 비어 있다.",
+    "make 활동에서 가운데 선택지가 비어 있다.",
+    "score 및 meet 활동에서 오른쪽 선택지가 비어 있다. 이 빈칸은 해당 목표 그림 연결 판정과 별개인 전체 화면 결함이다.",
+    "기존 평면 보기와 입체 원화가 함께 표시되어 일부 화면의 재료와 깊이 완성도가 일정하지 않다."
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/r2/extra/grid-0.jpg",
+      "sha256": "1669250c314e0a7427282f7b192d9251da9db9cc7952e61d261751f8cf89d705"
+    },
+    {
+      "path": "output/course-r43/r2/extra/grid-12.jpg",
+      "sha256": "6e992b21dfccb89600f72e93cefca7effc68493f267d16bde10deb28c022c5a1"
+    },
+    {
+      "path": "output/course-r43/r2/extra/grid-24.jpg",
+      "sha256": "a2392bc08924366ce40ec3b18a403665f085163453b5fe05c6240356c1a6d390"
+    },
+    {
+      "path": "output/course-r43/r2/extra/grid-36.jpg",
+      "sha256": "79054e0cd3f50d93ea9ad4a211f3a493d30c61940b752146f796542cdc80a2ac"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-friend-1.jpg",
+      "sha256": "c5fa8dec99bd7ddcb8a491540ddcf503d6bf34234cec19c4a9adaa8f41a6bc05"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-make-1.jpg",
+      "sha256": "2730e9fcc262ccbd244a711176c88fb97d2e7a40c269152e8d5c6e2507c1c0eb"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-score-1.jpg",
+      "sha256": "bdd1e65ad55ba41516b6d66238cfc577a1cabbaa007b7d818451cf76902b143a"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-meet-1.jpg",
+      "sha256": "cb4531d786831427a64650e18cb44b56877e5cb4ef82c27d1d77a16307e6bfef"
+    }
+  ],
+  "hash_verification": "정책·참조·보고서·소스·19개 그림·모음 및 38개 개별 캡처 등 입력의 70개 참조 SHA가 모두 일치한다.",
+  "limitations": [
+    "모음 4개와 개별 화면 4개를 직접 열었다. 해시 확인한 개별 캡처 전부를 별도로 열었다는 뜻은 아니다.",
+    "정적 화면만 판정했으며 실제 터치·채점·음성·실기기는 검증하지 않았다."
+  ]
+}

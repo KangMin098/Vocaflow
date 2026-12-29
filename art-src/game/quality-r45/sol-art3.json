@@ -1,0 +1,49 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "1c79aeb2092944adcdd783bcf73562aa753c3f019f12ac2de4eefb32a3591e3f",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "soft",
+      "png_sha256": "a5a5e5416c691578ed80f2088bbd90e03f421db5dd1a6fc5188ab1fcbdbdfa16",
+      "webp_sha256": "5a6178f147ce652061a699ff0cba442bbd5aec4c5552678ff61c2cbb087b7310",
+      "verdict": "PASS",
+      "reason": "수달 한 마리가 양팔을 나란히 내려 비슷한 크기의 쿠션과 돌을 동시에 누른다. 화면 왼쪽 발은 노란 천에 깊게 들어가 주름이 모이고 오른쪽 발은 단단한 돌의 위쪽 곡면에 멈춘다. 왼쪽 위 산호색 화살표 하나가 푹 꺼진 쿠션의 안쪽만 가리켜 두 대상 중 부드러운 쪽을 지목한다. 96px에서도 주름이 수렴하는 부분, 두 발의 높이 차이와 화살촉이 남는다. 쿠션의 봉제선과 솟은 천, 돌의 층리·접촉 그림자가 압력에 따른 차이를 설득력 있게 보여 준다. 수달의 몸과 양발이 연결되고 꼬리와 발바닥이 모두 온전하다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft-full.png",
+      "sha256": "5fad8f21fad2700cd38a616eeab747a518e77a19b94dcaa9897ffc7b4fa2af7c"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft.png",
+      "sha256": "387cbe434608c48ce6c11d03e0c4bf7c608f50047ab1a82479cbbe55eece81f4"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft-contrast.png",
+      "sha256": "a5a5e5416c691578ed80f2088bbd90e03f421db5dd1a6fc5188ab1fcbdbdfa16"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft-contrast.webp",
+      "sha256": "5a6178f147ce652061a699ff0cba442bbd5aec4c5552678ff61c2cbb087b7310"
+    }
+  ],
+  "scope": "R45 세 번째 입력의 soft 최종 대조 그림 한 쌍. R35가 요구한 같은 압력에 대한 변형 차이와 부드러운 쪽의 지목을 원화에서 대조했다.",
+  "visual_checks": "R41 사용자 참조와 두 이전 구도를 확인했다. 새 1254px PNG와 512px WebP를 각각 직접 열고 밝고 어두운 바탕의 96px와 145px로 다시 대조했다. WebP에서 알파 128 초과 부분의 좌·상·우·하 여백은 9·40·9·56px다. 잘림·흰 테두리·잉여 윤곽·사람 얼굴·활자·숫자·상표가 보이지 않는다. 화살표는 눌리는 대상을 표시한다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

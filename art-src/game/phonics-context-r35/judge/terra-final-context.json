@@ -1,0 +1,1435 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49",
+  "scope": "최종 114개 문맥 설계와 기존 후보 19개의 독립 재사용 검토. 95개 후보 없음은 NOT_AVAILABLE. case는 현재 정본 한국어 뜻 상자에 한정. course/far/pay/voice는 지정 표시 주석을 포함한 조건부 재사용 판정.",
+  "limitations": "설계 PASS는 미래 원화와 구현이 명시된 대조 및 전후 관계를 실제로 제공해야 한다는 판단이며 제작 완료가 아니다. proof는 145/220 크기 표시 확인으로 앱 전체, 입력, 채점 또는 전체 책의 수용이 아니다. 기존 원본과 이전 판정은 변경하지 않았다.",
+  "items": [
+    {
+      "word": "afternoon",
+      "meaning": "오후",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 풍경에서 정오의 높은 해를 기준으로 먼저 보이고, 시간이 흘러 해가 서쪽으로 내려가되 지평선에 닿기 전인 구간만 강조한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "age",
+      "meaning": "나이",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 키·크기만으로 나이를 단정하지 않음; 최소 자료는 같은 동물의 아기→성체→노년 순서로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "autumn",
+      "meaning": "가을",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 꽃피는 봄·한 장의 떨어지는 잎과 구별; 최소 자료는 단풍과 낙엽이 함께 있는 계절 풍경로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "base",
+      "meaning": "바탕",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 옆·선·윗부분과 구별; 최소 자료는 쌓은 블록의 아래 받침만 강조한 구조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "believe",
+      "meaning": "믿다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 동물 A가 물건을 돌려주겠다고 약속하고 동물 B가 그 말을 사실로 받아들여 물건을 맡기는 인과 두 장면. 기다리는 소망이나 이미 아는 정답은 제외한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "birth",
+      "meaning": "태어남",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 생일 축하·나이·성장과 구별; 최소 자료는 알에서 새끼가 막 나오는 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "borrow",
+      "meaning": "빌리다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 차용자가 원래 주인에게서 책을 잠시 받아 사용하고 같은 책을 그 주인에게 돌려주는 세 장면. 돈/영구 소유의 단서는 넣지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "buy",
+      "meaning": "사다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "동전 전달은 보이나 물건 인도와 구매자 관점이 불명확해 손님·지불·판매와 같은 그림으로 해석될 수 있다.",
+      "design_reason": "현재 뜻에 대해 현금 자체·단순 가게 방문과 구별; 최소 자료는 동물이 동전을 건네고 물건을 받는 거래로 제시되어 있다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "call",
+      "meaning": "부르다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 전화기·단순 말하기와 구별; 최소 자료는 멀리 있는 동물을 향해 소리내고 상대가 돌아보는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "case",
+      "meaning": "상자",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "현재 확정 뜻 상자를 테이프로 닫힌 상자가 직접 나타낸다. 현 자료에 없는 box와 case의 용도 차이는 추가 기준으로 삼지 않는다.",
+      "design_reason": "현재 뜻에 대해 사건/경우가 아니며 가방·쪽지와 구별; 최소 자료는 닫힌 담는 상자로 제시되어 있다.",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "source_picture": {
+        "src": "/kids/media/expansion/words-1.svg",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "center",
+      "meaning": "가운데",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 한쪽 끝·옆과 구별; 최소 자료는 같은 세 물체 중 가운데 하나만 비색상 표식으로 강조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "chance",
+      "meaning": "기회",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 자리가 없어 참여하지 못하던 동물 앞에 한 자리가 새로 생기고, 동물이 그 자리에 들어가 활동할 수 있게 된 전후를 보인다. 기다리기만 하는 장면은 제외한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "change",
+      "meaning": "바꾸다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 그대로 둠·단순 고르기와 구별; 최소 자료는 같은 동물의 빨간 모자→파란 모자 전환로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "cheap",
+      "meaning": "값싼",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 상품 두 개에 요구되는 동전 수를 각각 붙여 적은 가격의 상품 쪽만 이중 테두리로 강조한다. 동물의 보유 재산은 표시하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "check",
+      "meaning": "확인하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 고르기·단순 보기와 구별; 최소 자료는 모형과 실제 물건을 하나씩 대조하는 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "city",
+      "meaning": "도시",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 작은 마을·한 건물인 회사/도서관과 구별; 최소 자료는 여러 중고층 건물이 모인 도시 전경로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "clever",
+      "meaning": "영리한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 외모·안경·전구만으로 영리함을 단정하지 않음; 최소 자료는 동물이 도구로 손 닿지 않는 물건을 꺼내는 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "climb",
+      "meaning": "오르다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 평지 걷기·산 앞에 서 있기와 구별; 최소 자료는 동물이 손발로 사다리를 올라가는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "close",
+      "meaning": "닫다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "닫힌 문 한 장은 문 또는 닫힌 상태만 나타내고 닫는 동작이나 전후 변화를 보여주지 않는다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 동물의 발이 문손잡이를 밀어 열린 틈이 점차 줄고 마지막에 닫히는 전후 장면. 정지된 문 한 장은 재사용하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "source_picture": {
+        "src": "/kids/media/expansion/words-1.svg",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "collect",
+      "meaning": "모으다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 하나 고르기·잡기와 구별; 최소 자료는 흩어진 도토리→한 바구니에 모은 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "college",
+      "meaning": "대학",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 일반 학교·도서관과 구별; 최소 자료는 대학 건물과 졸업모 소품이 함께 있는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "come",
+      "meaning": "오다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 도착했다는 결과만·반대편으로 감과 구별; 최소 자료는 부르는 동물 쪽으로 다른 동물이 이동하는 두 위치로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "company",
+      "meaning": "회사",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 함께 있는 친구·도시 전체와 구별; 최소 자료는 동물 직원이 같은 사무실에서 협업하는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "compute",
+      "meaning": "계산하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 수학 과목 전체·정답을 아는 상태와 구별; 최소 자료는 두 묶음 구슬을 합쳐 결과를 세는 동작로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "congratulate",
+      "meaning": "축하하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 동물 A의 수상 직후 동물 B가 A를 향해 박수하고 축하하는 인과를 보인다. 꽃 선물만으로 대신하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "cool",
+      "meaning": "시원한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 얼음처럼 차가움·멋진이라는 다른 뜻 제외; 최소 자료는 더운 동물이 부채 바람을 맞고 편안해지는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "corner",
+      "meaning": "모퉁이",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 가운데·경주 길 전체와 구별; 최소 자료는 굽은 벽/길의 꺾임 한 곳을 강조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "course",
+      "meaning": "경주 길",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "트랙 위 점선과 화살표가 달리는 경로를 지목해 시설 자체와 구별한다. 판정은 표시 주석이 포함된 그림에 한정한다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 기존 달리기 트랙의 달리는 띠 위에 진행 방향을 따라가는 점선/화살표를 UI로 겹쳐 경로 자체를 지목한다. 실제 보기의 sport·board·floor와 구별한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "source_sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/track.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "dark",
+      "meaning": "어두운",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 검은 물체 색·저녁 시각 자체와 구별; 최소 자료는 같은 방의 조명 켬/끔 중 어두운 쪽 강조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "date",
+      "meaning": "날짜",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 한 달 전체·한 시간·현재 시각과 구별; 최소 자료는 글자 없는 달력 한 칸만 테두리와 핀으로 강조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "day",
+      "meaning": "날",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 오전/오후 한 구간·한 달 전체와 구별; 최소 자료는 같은 풍경의 해→달→다음 해 한 주기로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "deep",
+      "meaning": "깊은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 낮은 높이·큰 크기와 구별; 최소 자료는 얕은 웅덩이/깊은 웅덩이를 같은 수면에서 비교로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "evening",
+      "meaning": "저녁",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 한밤·오후의 높은 해와 구별; 최소 자료는 해가 지평선에 닿는 풍경과 켜지기 시작한 등불로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "fail",
+      "meaning": "실패하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 도덕적으로 나쁨·단순 슬픔과 구별; 최소 자료는 공 넣기를 시도했으나 공이 골대 밖에 있는 결과로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "far",
+      "meaning": "멀리",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "앞의 큰 집과 멀리 있는 작은 집, 점선 경로와 원 표시로 관찰점에서의 먼 거리가 읽힌다. 판정은 비교 집과 표시 주석이 포함된 그림에 한정한다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 기존 긴 길/작은 먼 집의 풍경 앞에 같은 종류의 가까운 집을 크게 배치하고, 앞 기준점에서 뒤 집까지 연결되는 경로와 먼 집을 지목한다. 단순 작은 물체 비교로 끝내지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/far.webp",
+      "source_sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "feel",
+      "meaning": "느끼다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "컵을 든 동물의 표정은 온기 감각보다 마시기·냄새·기쁨으로도 읽힌다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 컵을 마시기 전 온기에 손을 대어 감각 반응이 일어나는 전후. 입은 컵에 닿지 않으며 단순 기쁨·냄새와 구별되는 손/온기 관계를 강조한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/feel.webp",
+      "source_sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "find",
+      "meaning": "찾다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 찾는 과정만·보내기와 구별; 최소 자료는 가려진 열쇠를 발견해 꺼내는 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "fine",
+      "meaning": "괜찮은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 아름다움·영리함·친절한 행동과 구별; 최소 자료는 넘어진 뒤 다치지 않고 괜찮다고 몸짓하는 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "finish",
+      "meaning": "끝내다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "체커 깃발은 결승 지점이지 누가 무엇을 끝냈는지 나타내지 않는다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 동물이 마지막 퍼즐 조각을 끼우기 전과 모든 칸을 채운 뒤를 비교해 완료 쪽만 강조한다. 현재 marathon과 같이 쓰이므로 결승 깃발 단독은 쓰지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "apps/web/public/kids/media/letter-island/words-03.webp",
+      "source_sha256": "c4261d8afa7e4d1e4d8c84d4603b2affbb46773aef1b779689c2cd50a7268db8",
+      "source_picture": {
+        "src": "/kids/media/letter-island/words-03.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "first",
+      "meaning": "첫째인",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 가운데·가장 큰 물체와 구별; 최소 자료는 같은 경로의 세 동물 중 선두만 비색상 표식으로 강조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "floor",
+      "meaning": "바닥",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 실외 흙·천장·벽과 구별; 최소 자료는 방 단면에서 수평 바닥 부분만 강조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "fool",
+      "meaning": "바보",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 행위자의 본질을 낙인찍는 그림을 만들지 않는다. 명백히 부적절한 수단을 고집하는 구체 상황을 음성으로 설명하고 그 판단 착오만 짚는 전후 장면이 선행해야 한다. 얼굴·외모·장애·가난으로 대체 불가. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "form",
+      "meaning": "모양",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 서식 문서라는 뜻 제외; 색/크기와 구별; 최소 자료는 같은 색의 원·삼각·네모 외곽선 비교로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "free",
+      "meaning": "자유로운",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 공짜·빈 시간이라는 뜻 제외; 최소 자료는 열린 새장에서 밖으로 날아가는 새로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "fresh",
+      "meaning": "신선한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 잎 채소의 싱싱한 쪽과 시든 쪽을 비교하되 싱싱한 쪽만 테두리/지목 표식으로 강조한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "future",
+      "meaning": "미래",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "모래시계·달력·새싹의 정지된 나열만으로 미래와 시간·성장을 구분하기 어렵다.",
+      "design_reason": "현재 뜻에 대해 현재 시각·날짜·과거와 구별; 최소 자료는 현재 묘목과 앞으로 자랄 나무를 이어 보이는 시각 자료로 제시되어 있다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/future.webp",
+      "source_sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "good",
+      "meaning": "좋은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "사과와 웃는 동물의 발짓은 맛있다·좋아하다·반갑다로도 읽혀 긍정 평가를 특정하기 어렵다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 목적의 두 도구 중 기대한 기능을 제대로 수행하는 도구와 그 결과만 긍정 지목한다. 사과 선호·웃음·좋아함과 구별한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/good.webp",
+      "source_sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "hang",
+      "meaning": "걸다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "옷이 걸린 결과만 보여주어 옷 자체나 빨래와 구분되는 걸기 동작을 나타내지 못한다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 동물이 손에 든 옷을 고리에 매달고 손을 떼도 매달려 있는 전후. 걸린 옷만 있는 기존 결과 그림은 clothes와 구별되지 않아 제외한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+      "source_sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/clothes.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "hard",
+      "meaning": "단단한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "망치가 돌을 치는 단일 장면은 망치질과 단단한 성질을 구별하기 어렵다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 힘으로 눌렀을 때 모양이 유지되는 돌과 눌리는 부드러운 물체를 비교하고 돌 쪽만 지목한다. 망치질 장면 하나는 부족하다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/hard.webp",
+      "source_sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "hate",
+      "meaning": "싫어하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 대상이 다시 제시돼도 동물이 지속적으로 강하게 거부하는 두 장면. 순간적 악취 회피·화남만으로 대신하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "history",
+      "meaning": "역사",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 미래·이야기책 일반과 구별; 최소 자료는 같은 장소의 옛 모습→현재 모습 순서로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "hold",
+      "meaning": "잡다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 날아오는 공을 잡는 순간·가져감과 구별; 최소 자료는 두 발로 컵을 움직이지 않고 잡고 있는 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "holiday",
+      "meaning": "휴일",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 파티·해가 떠 있는 날 모두를 휴일로 보지 않음; 최소 자료는 닫힌 학교와 나들이 준비가 대조되는 달력 맥락로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "honest",
+      "meaning": "정직한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 친절함·기쁜 표정·가난과 구별; 최소 자료는 깨진 화분을 자신이 깼다고 몸짓으로 알리는 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "hope",
+      "meaning": "바라다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 이미 알고 있음·약속을 믿음과 구별; 최소 자료는 가뭄 속 식물을 보고 비를 바라는 동물의 생각 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "hour",
+      "meaning": "시간(한 시간)",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 시계에서 분침이 한 바퀴 돌아 원위치가 되고 시침이 눈금 한 칸 진행한 전후를 연결해 정확히 한 시간 구간을 보인다. 숫자 글자는 그림에 굽지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "hurry",
+      "meaning": "서두르다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 빠르게 달리는 동물이라는 속성만과 구별; 최소 자료는 떠나려는 차와 급히 짐을 챙기는 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "kind",
+      "meaning": "친절한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 친구 관계·외모·머리 좋음과 구별; 최소 자료는 손 닿지 않는 물건을 다른 동물에게 건네 돕는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "know",
+      "meaning": "알다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "전구를 든 동물은 생각·아이디어와 알다를 구별할 수 없다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 이미 학습한 사실을 묻는 상대와 망설임 없이 정확한 대상을 알려 주는 동물의 관계를 보인다. 전구 아이디어만으로 대신하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/know.webp",
+      "source_sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "late",
+      "meaning": "늦은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 그냥 저녁·느린 동물과 구별; 최소 자료는 친구들이 떠난 모임 장소에 뒤늦게 도착하는 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "lazy",
+      "meaning": "게으른",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 휴식/수면 자체를 게으름으로 낙인찍지 않음; 최소 자료는 할 일을 두고 회피하는 전후 맥락; 해먹 휴식 단독은 제외로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "life",
+      "meaning": "삶",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 한 시점의 나이·한 생일과 구별; 최소 자료는 같은 동물의 탄생→성장→노년 생애 흐름로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "like",
+      "meaning": "좋아하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 동물이 같은 대상에 반복적으로 긍정 반응해 선호가 지속됨을 보여준다. 한 번의 고르기/필요 충족과 구별한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "line",
+      "meaning": "줄",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 한 가닥으로 길게 이어진 줄의 양 끝을 명시하고 그 줄만 강조한다. 대기 행렬·넓은 바탕·옆 영역은 이 낱말 그림의 해석에서 제외한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "look",
+      "meaning": "보다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 눈에 들어오는 see와 주시 행위를 구별; 최소 자료는 대상을 향해 눈과 몸을 돌리는 동물; see와 같은 그림 금지로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "mathematics",
+      "meaning": "수학",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 계산 한 번·숫자 하나와 구별; 최소 자료는 구슬 묶음과 도형을 함께 다루는 학습 소품로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "meet",
+      "meaning": "만나다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 혼자 도착함·가리키기와 구별; 최소 자료는 서로 다가와 마주 인사하는 두 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "month",
+      "meaning": "달(한 달)",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 달 천체·달력 한 날짜와 구별; 최소 자료는 글자 없는 한 달 달력의 전체 칸을 함께 묶어 강조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "morning",
+      "meaning": "아침",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 정오·지는 해와 구별; 최소 자료는 동쪽 낮은 해와 일어나는 동물의 창가로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "name",
+      "meaning": "이름",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: UI와 기성 음성으로 동일한 고유 이름을 부를 때마다 같은 동물이 반응하는 지시 관계를 반복한다. 그림에는 이름 글자를 넣지 않고 임의 표식만으로 이름을 가르치지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "need",
+      "meaning": "필요하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "시든 식물과 물뿌리개는 필요보다 물주기·걱정으로도 읽히며 원하는 상태와 구별이 부족하다.",
+      "design_reason": "현재 뜻에 대해 단순 갖고 싶음 want와 구별; 최소 자료는 시든 식물과 필요한 물을 마련하는 동물로 제시되어 있다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/need.webp",
+      "source_sha256": "803d4b7b14d301a20c1c5248a93d57f60e09e03a3ed6fa6adab95c3e18a3bfc1",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "nice",
+      "meaning": "좋은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 기대에 맞아 쾌적한 장소의 관찰 가능한 장점을 지목한다. 인물이 특정 과일을 선호하는 like나 회복 후 괜찮은 fine와 분리한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "number",
+      "meaning": "수",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 한 묶음의 물건 각각에 세기 표식을 하나씩 대응해 정확한 총수를 지목한다. 많고 적음 비교나 줄의 순서 first로 대신하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "old",
+      "meaning": "오래된",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 사람 나이·더러움만과 구별; 최소 자료는 같은 물건의 새 상태/오래 사용해 닳은 상태 비교로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "open",
+      "meaning": "열다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 장소로 옴·물건을 잡음과 구별; 최소 자료는 동물이 닫힌 상자 뚜껑을 들어 여는 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "part",
+      "meaning": "부분",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 옆 위치·전체와 구별; 최소 자료는 온전한 퍼즐과 그중 떼어낸 한 조각의 연결로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "pay",
+      "meaning": "돈을 내다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "수정된 원 안에서 노란 동전이 보이고 화살표가 손님에서 상인 쪽으로 돈을 건네는 방향을 나타낸다. 판정은 표시 주석이 포함된 그림에 한정한다.",
+      "design_reason": "현재 뜻에 대해 돈을 가진 상태·빌리기와 구별; 최소 자료는 동물이 상인에게 동전을 건네는 거래로 제시되어 있다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "plan",
+      "meaning": "계획",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "목적지와 경로만 있는 지도는 계획 행위보다 길·지도 자체로 읽힌다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 떠나기 전의 동물이 아직 가지 않은 경로를 지도 위에서 정한 뒤 그 순서에 따라 출발하는 전후. 이미 다녀온 경로·지도 물건 단독은 제외한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/plan.webp",
+      "source_sha256": "4c0b69863d1a6faa6f404842a13d5d9e761eda2bd6da49d355490e290c7f6e55",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "poor",
+      "meaning": "가난한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 일정 기간 필수품을 마련할 자원이 부족한 조건을 중립적인 반복 상황으로 보인다. 일시적 결제 부족·게으름·외모·불결함으로 가난을 단정하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "power",
+      "meaning": "힘",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 키 큼·단순 주먹·전기 아이콘과 구별; 최소 자료는 무거운 수레를 움직이는 동물과 힘의 방향로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "print",
+      "meaning": "인쇄하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 손으로 쓰기·종이 자체와 구별; 최소 자료는 글자 없는 도형 원본이 프린터에서 종이로 나오는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "push",
+      "meaning": "밀다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 당기기·씻기와 구별; 최소 자료는 동물이 상자를 몸 바깥 방향으로 밀어 움직이는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "remember",
+      "meaning": "기억하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 새로 앎·현재 눈앞에 보임과 구별; 최소 자료는 숨겨 둔 도토리 위치를 떠올려 찾는 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "return",
+      "meaning": "돌아오다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 처음 옴·단순 회전 turn과 구별; 최소 자료는 집→밖→같은 집으로 복귀하는 경로로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "rich",
+      "meaning": "부자인",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 필수품 가격을 기준으로 충분한 보유 자원이 지속되는 상황을 보여준다. 낮은 가격 cheap나 도덕적 가치/행복과 연결하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "sale",
+      "meaning": "팔기",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "고객과 상인 사이 동전 장면에 물건을 내주는 판매자 행동이 없어 구매·지불과 구별되지 않는다.",
+      "design_reason": "현재 뜻에 대해 할인이라는 다른 뜻 제외; 돈 자체와 구별; 최소 자료는 동물 판매자가 물건을 건네고 동전을 받는 거래로 제시되어 있다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "same",
+      "meaning": "같은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 크기만 비슷함·부분 일치와 구별; 최소 자료는 같은 색/형태/크기의 물건 두 개와 다른 하나로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "save",
+      "meaning": "구하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 저축·저장이라는 뜻 제외; 단순 안전 상태와 구별; 최소 자료는 물에 빠진 동물에게 밧줄을 건네 건지는 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "see",
+      "meaning": "보다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 의도적으로 고개를 돌려 보는 look과 구별; 최소 자료는 앞에 나타난 대상을 눈으로 알아차리는 동물; look와 그림 공유 금지로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "send",
+      "meaning": "보내다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 찾기·받기와 구별; 최소 자료는 동물이 봉투를 우체통에 넣고 목적지로 향하는 경로로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "short",
+      "meaning": "짧은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 작은 부피·키가 작은 것과 구별; 최소 자료는 같은 굵기의 두 연필 중 짧은 쪽만 강조; long 원본 재사용 금지로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "show",
+      "meaning": "보여 주다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 혼자 보기·가리키기만과 구별; 최소 자료는 동물이 펼친 그림을 다른 동물 쪽으로 돌려 보여주는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "shy",
+      "meaning": "수줍은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 슬픔·두려움·게으름과 구별; 최소 자료는 새 친구 앞에서 살짝 숨었다가 인사하는 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "side",
+      "meaning": "옆",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 가운데·아래 바탕·선 자체와 구별; 최소 자료는 중심 물체의 좌우에 있는 동물 중 옆 위치만 강조로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "slow",
+      "meaning": "느린",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "정지된 달팽이만으로 느린 속도와 동물 이름을 구분하기 어렵다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 출발점에서 같은 시간 동안 이동한 두 대상의 거리를 비교하고 적게 이동한 쪽만 지목한다. 정지된 달팽이 한 마리는 종 이름이라 제외한다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "soft",
+      "meaning": "부드러운",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 단순 털 있음·작은 크기와 구별; 최소 자료는 같은 압력에 눌리는 베개/눌리지 않는 돌 비교로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "song",
+      "meaning": "노래",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 라디오 음악 일반·말소리와 구별; 최소 자료는 멜로디 리듬에 맞춰 부르는 동물; 기존 사람 얼굴 노래 그림 제외로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "sport",
+      "meaning": "운동",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 축구공 물건 하나·경주 길 자체와 구별; 최소 자료는 일반 동물이 공을 차는 전신 행동; 기존 사람 얼굴 exercise 제외로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "spring",
+      "meaning": "봄",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 꽃 한 송이·저녁 시각과 구별; 최소 자료는 새싹/꽃봉오리/꽃 핀 나무가 함께 있는 봄 풍경로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "staff",
+      "meaning": "직원",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 손님·친구·조직 건물과 구별; 최소 자료는 동물이 작업복으로 가게 일을 하는 역할 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "stay",
+      "meaning": "머무르다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 한 순간 서 있기·잠들기와 구별; 최소 자료는 시간이 지나도 같은 집/장소에 남아 있는 동물의 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "story",
+      "meaning": "이야기",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 책 물건·노래·그림 한 장과 구별; 최소 자료는 같은 주인공의 시작→문제→해결 세 장면; 글자는 UI에서 분리로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "strong",
+      "meaning": "힘센",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 체격 큼·거칠거나 공격적인 것과 구별; 최소 자료는 동물이 무거운 짐을 들어 유지하는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "thank",
+      "meaning": "고마워하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 축하·인사·기쁜 표정과 구별; 최소 자료는 도움을 받은 동물이 상대에게 감사 몸짓을 하는 전후 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "thing",
+      "meaning": "물건",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 특정 물건 이름 하나만을 정답으로 외우지 않음; 최소 자료는 서로 다른 물건 여러 개를 한 범주로 묶은 그림로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "thirst",
+      "meaning": "목마름",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 배고픔·이미 물을 마시는 행동만과 구별; 최소 자료는 운동 뒤 빈 물통을 보고 물을 찾는 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "thirty",
+      "meaning": "서른",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 스물·열과 정확한 총수로 구별; 최소 자료는 같은 물건 10개씩 세 묶음; 숫자 글자는 UI로 분리로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "time",
+      "meaning": "시간",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "시계 한 장은 시간의 흐름보다 시계 물건이나 특정 시각을 가리킨다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 같은 장소에서 해/그림자/주변 활동이 차례로 달라지는 전후로 시간의 흐름을 보인다. 시계 물건 한 장·정확히 한 시간 구간으로 대신하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "apps/web/public/kids/media/letter-island/words-06.webp",
+      "source_sha256": "eae1046a8551cebe6d161c22e4f29c911052135b94d95dfc3f3ad3e98b15fa90",
+      "source_picture": {
+        "src": "/kids/media/letter-island/words-06.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "twenty",
+      "meaning": "스물",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 서른·열과 정확한 총수로 구별; 최소 자료는 같은 물건 10개씩 두 묶음; 숫자 글자는 UI로 분리로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "voice",
+      "meaning": "목소리",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "입의 원 표시와 입에서 나오는 음파가 목소리의 발원지를 가리킨다. sound와 speak는 일반 의미 대조이며 현재 공동 보기라고 주장하지 않는다.",
+      "design_reason": "최종 설계는 다음 최소 장면과 대조를 명시해 이전 모호성을 보완한다: 동물의 입에서 소리 물결이 나오는 발원지를 원과 소리선으로 지목한다. 일반적인 뜻의 경계는 라디오/악기 소리와 구별하는 것이지만 이를 실제 동시 보기라고 주장하지 않는다. 현재 정확한 공동 표시 그룹에는 sound와 speak가 없다. 발성 동작만을 정답으로 요구하지 않는다. 이는 향후 제작·표시해야 할 설계의 판정이다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "want",
+      "meaning": "원하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 생존/기능상 필요한 need와 구별; 최소 자료는 건강한 동물이 여러 장난감 중 하나를 갖고 싶어하는 장면로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "warm",
+      "meaning": "따뜻한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 차갑고 시원함·화상 위험의 뜨거움과 구별; 최소 자료는 담요를 덮고 따뜻한 컵을 감싸 편안해하는 동물로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "wedding",
+      "meaning": "결혼식",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 생일/일반 파티와 구별; 최소 자료는 일반 동물 두 마리와 꽃 아치·반지 소품; 사람 얼굴 제외로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    },
+    {
+      "word": "wrong",
+      "meaning": "틀린",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "기존 후보가 없어 재사용 그림 판정은 미가용이다.",
+      "design_reason": "현재 뜻에 대해 도덕적으로 나쁜 인물·단순 실패와 구별; 최소 자료는 같은 모양 끼우기에서 맞지 않는 구멍에 조각을 넣은 결과로 제시되어 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-context/r35/candidates-1.png",
+      "sha256": "301f91a37add2dc9ee82213236cc1f1e3f51231ff92f1bf2a3d79d4597341e62"
+    },
+    {
+      "path": "output/phonics-context/r35/candidates-2.png",
+      "sha256": "46be524549a52efe617560f656649c7441b8f995a604b8799edf1937b3eda93b"
+    },
+    {
+      "path": "output/phonics-context/r35/cue-proof.png",
+      "sha256": "386cb419e87989069651a07f55ed80a5a05708186ac14ead901c1e13846cc5bf"
+    }
+  ],
+  "inspected_sources": [
+    {
+      "path": "apps/web/src/lib/play-content/phonics-island.ts",
+      "sha256": "f3c234fa1afc28403e9d44bcdfc0b55c9430b90ddeeec4fde9068e94a538c316"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/letter-frames.ts",
+      "sha256": "eefeaf2cb9fd13d78fdb7b9ec7104965bb5610232f2aaa55188de557a9cb3d8a"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/curriculum-plan.ts",
+      "sha256": "555039a5d14eb21ab81aec4149487dfae5432152b330b6a49778becb0e5e94ae"
+    },
+    {
+      "path": "art-src/game/phonics-reuse-r33/inventory.json",
+      "sha256": "807437d22d93f5b30ca389666cc807703f1e3d442fd4c391afa6cd650d2fd46f"
+    },
+    {
+      "path": "art-src/game/phonics-new-r34/delivery.json",
+      "sha256": "2b8da40dcf4585c0f60680c07ddde3269eed074e8dd25795b46fc3b260138a95"
+    },
+    {
+      "path": "output/phonics-context/r35/current-factory.json",
+      "sha256": "c5302836874299d771d053ab33b95c972339c6c375d85e67ea0481c9f4b48fca"
+    },
+    {
+      "path": "output/phonics-context/r35/contexts.json",
+      "sha256": "2b5d53f42d79989087bcbf43ab879169172faab78e75b90af880018ef09a1843"
+    },
+    {
+      "path": "art-src/game/phonics-context-r35/meaning-design.txt",
+      "sha256": "302e5cabf49b95a34a349b29426c56f27fb98cff5e7e9253fc8c0ca7c226ce61"
+    },
+    {
+      "path": "art-src/game/phonics-context-r35/input.json",
+      "sha256": "c22de7a7f8d1d174199a773b71c8880d448f7ba5826799fbff379db6c7c8f462"
+    },
+    {
+      "path": "art-src/game/phonics-context-r35/design-amendments.json",
+      "sha256": "f44eec69260633d8cf7b232cd54014656dd7f9a2bb7b8bf4a41e81277f1b3bfc"
+    },
+    {
+      "path": "apps/web/src/components/kids/WordPictureCue.tsx",
+      "sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/words-09.webp",
+      "sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea"
+    }
+  ]
+}

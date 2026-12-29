@@ -1,0 +1,10 @@
+{
+  "input_sha256": "ccfd58dc1279b441dab8cf301fcd7418fb8ca51f204a68ad364ffed7575092a8",
+  "png_sha256": "4c22e4762a7a92ba24bfa43d148daeb2749cda872b2b928c7acd114e6d6622f4",
+  "webp_sha256": "7e75b1998696ff8ce541f6a53af8a4e09e89f0596352a2fd5121d34ff65a0afe",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "verdict": "PASS",
+  "reason": "친구들이 떠난 모임 장소로 뒤늦게 달려오는 수달과 동일한 식탁·풍선의 전후가 110·145px에서도 구별된다. 펠트·나무의 재료와 빛·깊이가 살아 있어 이전 평면 표현 문제가 해소됐다. 사람 얼굴·글자·로고는 보이지 않는다.",
+  "scope": "원화와 WebP 판정이며 앱 표시·실제 입력은 별도다."
+}

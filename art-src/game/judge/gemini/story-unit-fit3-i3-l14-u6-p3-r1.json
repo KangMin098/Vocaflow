@@ -1,0 +1,45 @@
+{
+  "story-unit-fit3-i3-l14-u6-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "나무 1그루, 벤치 1개, 꽃 2송이",
+    "fix": null,
+    "note": "원화와 완전히 일치하는 나선형 종이 나무와 나무 벤치, 분홍 꽃 1송이, 노란 꽃 1송이가 잔디 패치 위에 알맞게 배치되어 있으며 배경 및 바닥재도 앞 쪽과 완벽히 일치합니다.",
+    "seen": [
+      "one papercraft tree",
+      "one wooden paper bench",
+      "one pink flower",
+      "one yellow flower",
+      "one green lawn patch"
+    ],
+    "gaze": "인물 없음(공원 디오라마 정물)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:37:38.254Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p3.r1.png",
+    "image_sha256": "682950b9e4f3b2691c2c187bd50d8b9c17791baa1efcba6345b5194bbca9218a",
+    "seconds": 9,
+    "tokens": 11072
+  }
+}

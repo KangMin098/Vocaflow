@@ -5,8 +5,8 @@
 // 이미 같은 자리로 보유에 들어간 카드(library_articles source_id = original:seed-<카드>-<띠>-<유형>)는 건너뛴다.
 // 폴더가 있으면 멈춘다(덮지 않음). DB 는 읽기만.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/seed-rewrite-export.mjs --run seed-rewrite-01 \
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/seed-rewrite-export.mjs --run seed-rewrite-01 \
 //     --band top --type blank [--demand-source learning_map] [--limit 50] [--size 5] [--rights B,C]
 
 import fs from 'node:fs'

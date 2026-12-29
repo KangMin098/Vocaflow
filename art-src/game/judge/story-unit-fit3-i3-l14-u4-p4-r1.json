@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l14-u4-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "연한 파란 숟가락 한 개가 조리대 위 가운데에 크게 놓여 있다. 당근·냄비·그릇·글자 없음, 부엌 바탕은 1쪽과 같아 오답 보기 쪽으로 맞다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "spoon x1 (light blue)",
+      "countertop",
+      "mint wall",
+      "window x1 (plain pale-blue)"
+    ],
+    "gaze": "인물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u4/p4.r1.png",
+    "image_sha256": "8f0bf7ce42acd7352d54fe0022796386c064759721923900be529ddef6634562",
+    "list": {
+      "must": [
+        "spoon, exactly 1, light blue, on the countertop"
+      ],
+      "not": [
+        "a carrot",
+        "a pot or bowl",
+        "a second spoon or fork",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+        "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+        "clock = one round red-rimmed clock on the wall, tick marks only",
+        "soup = the soup master with white steam ribbons",
+        "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+        "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "당근은 어느 그림에 있었나요?",
+      "target": "carrot",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

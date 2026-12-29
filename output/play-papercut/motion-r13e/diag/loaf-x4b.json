@@ -1,0 +1,478 @@
+[
+ {
+  "run": 0,
+  "zoomMs": 547,
+  "insideMs": 964,
+  "tier": {
+   "tier": "low",
+   "fps": 23.1,
+   "long": 5,
+   "frames": 35,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "ready",
+    "ms": 135
+   }
+  },
+  "frames": [
+   {
+    "at": -13,
+    "dur": 55,
+    "block": 4,
+    "script": 10,
+    "styleLayoutPaint": 3,
+    "forced": 1,
+    "top": [
+     [
+      "event-listener:DIV#root.onpointerover→dispatchContinuousEvent @ ?",
+      5
+     ],
+     [
+      "event-listener:DIV#root.onclick→dispatchDiscreteEvent @ ?",
+      5
+     ]
+    ]
+   },
+   {
+    "at": 46,
+    "dur": 61,
+    "block": 0,
+    "script": 51,
+    "styleLayoutPaint": 2,
+    "forced": 13,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      18
+     ],
+     [
+      "user-callback:FrameRequestCallback @ src/lib/play-content/word-groups.ts",
+      15
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ nm:pixi.js/lib/filters/defaults/blur/BlurFilter.mjs",
+      11
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ src/components/kids/MuseumSpecimen.tsx",
+      7
+     ]
+    ]
+   },
+   {
+    "at": 579,
+    "dur": 70,
+    "block": 6,
+    "script": 23,
+    "styleLayoutPaint": 2,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      23
+     ]
+    ]
+   },
+   {
+    "at": 896,
+    "dur": 91,
+    "block": 36,
+    "script": 63,
+    "styleLayoutPaint": 3,
+    "forced": 16,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      63
+     ]
+    ]
+   },
+   {
+    "at": 1894,
+    "dur": 189,
+    "block": 131,
+    "script": 176,
+    "styleLayoutPaint": 3,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:TimerHandler:setTimeout @ src/components/kids/PlayCompanions.tsx",
+      176
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "run": 1,
+  "zoomMs": 617,
+  "insideMs": 1364,
+  "tier": {
+   "tier": "normal",
+   "fps": 54.7,
+   "long": 1,
+   "frames": 83,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "taken",
+    "ms": 0
+   }
+  },
+  "frames": [
+   {
+    "at": -19,
+    "dur": 98,
+    "block": 46,
+    "script": 17,
+    "styleLayoutPaint": 5,
+    "forced": 2,
+    "top": [
+     [
+      "event-listener:DIV#root.onclick→dispatchDiscreteEvent @ ?",
+      10
+     ],
+     [
+      "event-listener:DIV#root.onpointerover→dispatchContinuousEvent @ ?",
+      7
+     ]
+    ]
+   },
+   {
+    "at": 85,
+    "dur": 111,
+    "block": 13,
+    "script": 88,
+    "styleLayoutPaint": 6,
+    "forced": 26,
+    "top": [
+     [
+      "user-callback:FrameRequestCallback @ src/lib/play-content/word-groups.ts",
+      28
+     ],
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      25
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ nm:pixi.js/lib/filters/defaults/blur/BlurFilter.mjs",
+      20
+     ],
+     [
+      "user-callback:IdleRequestCallback→go @ src/components/kids/MuseumSpecimen.tsx",
+      10
+     ]
+    ]
+   },
+   {
+    "at": 201,
+    "dur": 247,
+    "block": 190,
+    "script": 232,
+    "styleLayoutPaint": 3,
+    "forced": 37,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      193
+     ],
+     [
+      "user-callback:FrameRequestCallback @ src/components/kids/PlayMuseum.tsx",
+      39
+     ]
+    ]
+   },
+   {
+    "at": 452,
+    "dur": 104,
+    "block": 0,
+    "script": 29,
+    "styleLayoutPaint": 4,
+    "forced": 1,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      29
+     ]
+    ]
+   },
+   {
+    "at": 564,
+    "dur": 140,
+    "block": 33,
+    "script": 48,
+    "styleLayoutPaint": 1,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:TimerHandler:setTimeout @ src/lib/play-content/word-groups.ts",
+      25
+     ],
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      23
+     ]
+    ]
+   },
+   {
+    "at": 722,
+    "dur": 72,
+    "block": 11,
+    "script": 54,
+    "styleLayoutPaint": 0,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      54
+     ]
+    ]
+   },
+   {
+    "at": 1184,
+    "dur": 59,
+    "block": 0,
+    "script": 51,
+    "styleLayoutPaint": 2,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:IdleRequestCallback @ src/components/kids/PlayCompanions.tsx",
+      39
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout→next @ nm:pixi.js/lib/filters/defaults/alpha/alpha.wgsl.mjs",
+      7
+     ],
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      5
+     ]
+    ]
+   },
+   {
+    "at": 1336,
+    "dur": 64,
+    "block": 13,
+    "script": 27,
+    "styleLayoutPaint": 1,
+    "forced": 3,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      27
+     ]
+    ]
+   },
+   {
+    "at": 1427,
+    "dur": 202,
+    "block": 140,
+    "script": 184,
+    "styleLayoutPaint": 8,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:Worker.onmessage @ nm:pixi.js/lib/rendering/renderers/shared/startup/HelloSystem.mjs",
+      142
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      37
+     ],
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      5
+     ]
+    ]
+   },
+   {
+    "at": 1633,
+    "dur": 246,
+    "block": 179,
+    "script": 218,
+    "styleLayoutPaint": 5,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:FrameRequestCallback @ nm:react-dom/cjs/react-dom.development.js",
+      187
+     ],
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      31
+     ]
+    ]
+   },
+   {
+    "at": 2279,
+    "dur": 58,
+    "block": 7,
+    "script": 34,
+    "styleLayoutPaint": 3,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      28
+     ],
+     [
+      "user-callback:FrameRequestCallback @ nm:react-dom/cjs/react-dom.development.js",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "run": 2,
+  "zoomMs": 927,
+  "insideMs": 1863,
+  "tier": {
+   "tier": "normal",
+   "fps": 56,
+   "long": 2,
+   "frames": 85,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "ready",
+    "ms": 83
+   }
+  },
+  "frames": [
+   {
+    "at": -23,
+    "dur": 87,
+    "block": 35,
+    "script": 22,
+    "styleLayoutPaint": 5,
+    "forced": 2,
+    "top": [
+     [
+      "event-listener:DIV#root.onpointerover→dispatchContinuousEvent @ ?",
+      13
+     ],
+     [
+      "event-listener:DIV#root.onclick→dispatchDiscreteEvent @ ?",
+      9
+     ]
+    ]
+   },
+   {
+    "at": 71,
+    "dur": 96,
+    "block": 7,
+    "script": 80,
+    "styleLayoutPaint": 2,
+    "forced": 27,
+    "top": [
+     [
+      "user-callback:FrameRequestCallback @ src/lib/play-content/word-groups.ts",
+      30
+     ],
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      21
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ nm:pixi.js/lib/filters/defaults/blur/BlurFilter.mjs",
+      20
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ src/components/kids/MuseumSpecimen.tsx",
+      9
+     ]
+    ]
+   },
+   {
+    "at": 903,
+    "dur": 59,
+    "block": 0,
+    "script": 10,
+    "styleLayoutPaint": 34,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      10
+     ]
+    ]
+   },
+   {
+    "at": 968,
+    "dur": 51,
+    "block": 0,
+    "script": 18,
+    "styleLayoutPaint": 0,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      18
+     ]
+    ]
+   },
+   {
+    "at": 1023,
+    "dur": 109,
+    "block": 54,
+    "script": 47,
+    "styleLayoutPaint": 53,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      47
+     ]
+    ]
+   },
+   {
+    "at": 1190,
+    "dur": 90,
+    "block": 35,
+    "script": 64,
+    "styleLayoutPaint": 6,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      64
+     ]
+    ]
+   },
+   {
+    "at": 1716,
+    "dur": 184,
+    "block": 134,
+    "script": 147,
+    "styleLayoutPaint": 3,
+    "forced": 24,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      147
+     ]
+    ]
+   },
+   {
+    "at": 1957,
+    "dur": 64,
+    "block": 0,
+    "script": 42,
+    "styleLayoutPaint": 4,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      42
+     ]
+    ]
+   }
+  ]
+ }
+]

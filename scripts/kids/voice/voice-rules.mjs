@@ -34,9 +34,22 @@ export const riseApplies = text => questionKind(text) === CHECK_RULES.question_r
 
 export const wordCount = text => String(text).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length
 export const isSingleWord = text => wordCount(text) <= 1
+/**
+ * 말한 낱말 수(속도 잣대 · 2026-12-23 8차 ②): 셈 기호 + = 는 「plus」「equals」로 소리 나므로 한 낱말로 센다 —
+ * 「1 + 2 = 3 snails」는 글 낱말 4개지만 말은 6낱말이다. 붙여 쓴 기호(「1+1=2」)도 같다. 그 밖은 wordCount 와 같다.
+ */
+export const spokenWordCount = text => {
+  const t = String(text).replace(/<[^>]+>/g, ' ')
+  return wordCount(t.replace(/[+=]/g, ' ')) + (t.match(/[+=]/g)?.length ?? 0)
+}
 
 /** 속도 판정에 넣는가 — 한 낱말 클립은 뺀다. */
-export const speedApplies = text => !(CHECK_RULES.speed_excludes_single_word && isSingleWord(text))
+/**
+ * 낱말 목록(29차 · 2026-12-27): 문장마다 한 낱말뿐인 글(「afraid. way.」 섬 3 짝 문장)은 마침표 쉼이 낱말 사이에 들어가
+ * 낱말당 시간이 길게 재진다 — 한 낱말 클립과 같은 까닭으로 빠르기 판정에서 뺀다(배치 시범 짝 22/22 가 pace 로만 걸림 · 받아 적기 21/22 일치).
+ */
+export const isWordList = text => { const parts = String(text ?? '').split(/[.!?]+/).map((x) => x.trim()).filter(Boolean); return parts.length > 1 && parts.every((p) => isSingleWord(p)) }
+export const speedApplies = text => !(CHECK_RULES.speed_excludes_single_word && (isSingleWord(text) || isWordList(text)))
 
 const NUMS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
 export const NUMBER_WORDS = NUMS

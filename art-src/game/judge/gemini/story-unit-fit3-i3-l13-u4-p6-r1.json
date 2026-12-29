@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u4-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "케이크 원화의 모양, 색감, 디테일이 완벽히 일치하며 p1과 동일한 배경 초원 위에 단독으로 깔끔하게 배치되어 모든 기준을 만족합니다.",
+    "seen": [
+      "cake 1",
+      "paper meadow",
+      "lavender paper sky"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:34:27.214Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u4/p6.r1.png",
+    "image_sha256": "672dc8841492ec9737d75d734091573e22ddf2c8eb12ae7c825f62937403e448",
+    "seconds": 8,
+    "tokens": 11177
+  }
+}

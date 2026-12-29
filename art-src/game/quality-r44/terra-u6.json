@@ -1,0 +1,110 @@
+{
+  "input_sha256": "10ac95659de09dab4a1b8888a24d71705fc158d1229c8a3c69e0be8f41766e81",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "sing",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "새 노래 그림이 수업·책·퀴즈에 표시된다."
+    },
+    {
+      "word": "kick",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "새 강아지 발차기 그림이 수업·책·퀴즈에 표시된다. 다른 문장 보기의 사람 그림은 전체 화면 결함으로 별도 기록한다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "issues": [
+    "4일차 activity-1의 초콜릿 문장 선택지에 기존 사람 얼굴의 축구 그림이 표시된다.",
+    "여러 문장 활동의 서로 다른 단어 선택지가 동일한 갈색 사각형으로 표시된다.",
+    "일부 활동과 퀴즈의 평면 카드·배경은 R41 전체 통합 품질 기준에 미달한다."
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-0.jpg",
+      "sha256": "0d24da0cc6df50af30610b114ecf28a84586d63c5cb5e915fc5ed9a461f31d34"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-12.jpg",
+      "sha256": "11a302ac25dddbdad08e2058e9c222a770f16d586ad505f8a9a872aa51ee7d3b"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-24.jpg",
+      "sha256": "6fa753ecb23cbbcd7d8679501295433eba8d101c1b394746a2de5fb3f9c82824"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-36.jpg",
+      "sha256": "9f792c77c9a24f03c57f15a8f8f8bf0b314d4f671f72f9a6705a7690463c5410"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-48.jpg",
+      "sha256": "5b2afa3a820f9116a0f6ef75d7ee347b6363bad2956e9149fe5d0df07b1fe546"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-60.jpg",
+      "sha256": "05ceace2c9412d6dbaf404b7f021efb55ea72573d43a3ba63c465b7178f1db61"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-72.jpg",
+      "sha256": "1461d4bac76b60cce0cbaf2e7254db6b1d6b0b38503d4ff92193438de35c933c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-84.jpg",
+      "sha256": "bcdf9372941d6e011e11b29842b59ae9b87b93fd4be54ac15c885f0d1e89429c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-96.jpg",
+      "sha256": "c2832119d564101945a147526dcadc879b03ccbb9b6a04d43c1f7ad396412456"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-108.jpg",
+      "sha256": "e1ffc5cadc8361ab00fb7f21250733fabd193f5342fb8d97cf6471e03ba67519"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-120.jpg",
+      "sha256": "58f86b09e92e3468bc442e9c93eb6c6b0e6e36c53f9e8ed28798585ce44cc41c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/1180x820-normal-i3-l11-u6-day-4-activity-1.jpg",
+      "sha256": "572ea13bd3e2e88caa84d971cfcb39b093d68e28dc284f426789d81afb160385"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/1180x820-normal-i3-l11-u6-day-1-activity-4.jpg",
+      "sha256": "0d3c884d54fb575096bacc4e7fd723f5805aa9d0bfc3b4f3c125fe61d2442f73"
+    }
+  ],
+  "source_snapshot": {
+    "baseline": "d20873f11f7a7a5999e8733fd19aba342e3d5c4a",
+    "changed_since_capture": [
+      {
+        "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+        "capture_sha256": "4d50cb7c62612cb2fefe0efe938f0b771301cb1eacab482798dc86281246bb0f",
+        "current_sha256": "c6b622947096fc55ec17d4c01f4aa4f23c97efefe3b44f04ce8094d995a388c3"
+      },
+      {
+        "path": "apps/web/tests/e2e/play-tiles-r43.check.mts",
+        "capture_sha256": "c0313269a73f863e5e5f6a11efd0337a2e3df3b13f2086809af12f973390da5d",
+        "current_sha256": "af257d514f9adc0572051ecbdfefce75db59d6b2e2b80f7e94a84c0163f71c1a"
+      },
+      {
+        "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+        "capture_sha256": "84f59049a2d58aeff0fdbd90e86a5216c6a90c6ac648000e091565b7f315dcc2",
+        "current_sha256": "25d8dcc578edffad19a7f44e1d6c81c8c5be0f4477a7d662dcb634794cbc604d"
+      },
+      {
+        "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+        "capture_sha256": "83f9b22ef7ca43a5318ddda0a16ea0349fc6e783ad17834dd4c9ec3faa440182",
+        "current_sha256": "3a30a10ed750eb1789355364563bbe4575110b5bd8ca4b6bcefa7445bd041c36"
+      }
+    ],
+    "note": "입력에 기록된 검수 당시 R44 소스 SHA와 현재 작업본은 다르다. 당시 스냅샷의 캡처 판정이며 현재 R45 작업본 검증이 아니다."
+  },
+  "limitations": [
+    "11개 모음과 두 개별 캡처의 해당 활동·책쪽·퀴즈만 검토했다.",
+    "다른 원화는 모음에 등장한 범위만 관찰했으며 전체 원화 수용이 아니다.",
+    "음성·실기기·실계정·전체 책은 미검증."
+  ]
+}

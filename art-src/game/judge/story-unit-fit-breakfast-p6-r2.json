@@ -1,0 +1,27 @@
+{
+  "story-unit-fit-breakfast-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 양쪽 아가미는 각각 세 가닥이며, 케이크는 원화와 같은 색과 형태다. 핍이 자기 가슴을 가리키며 케이크 한 개를 궁금한 표정으로 바라봐 문장의 의미가 분명하다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r2",
+    "date": "2026-12-24"
+  }
+}

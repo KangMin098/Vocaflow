@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const { createRequire } = require('node:module')
 const path = require('node:path')
 const webRequire = createRequire(path.resolve(__dirname, '../../../apps/web/package.json'))
-const config = webRequire('dotenv').parse(fs.readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local'))
+const config = webRequire('dotenv').parse(fs.readFileSync('D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local'))
 /** Real login form only. Never writes credentials, cookies, traces or storage state. */
 async function login(page, role, base = 'http://localhost:3230') {
   const target = new URL(base)

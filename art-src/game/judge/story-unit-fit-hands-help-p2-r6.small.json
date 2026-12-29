@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p2.r6": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Frame Pip’s entire upper body with generous margins so the beanie, all gills, arm, and hand are fully visible. Show exactly one arm and one attached open hand; keep the other arm tucked behind the body.",
+    "note": "종이 공예 재질과 기준 핍의 색·의상·아가미 세 가닥씩은 잘 맞습니다. 하지만 비니 꼭대기가 화면 위에 잘렸고, 문장에 없는 핍의 다른 팔도 보입니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r6",
+    "date": "2026-12-23"
+  }
+}

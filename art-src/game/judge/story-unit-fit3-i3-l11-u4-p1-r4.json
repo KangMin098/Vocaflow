@@ -1,0 +1,81 @@
+{
+  "story-unit-fit3-i3-l11-u4-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "분홍 종이 아홀로틀 아이 하나가 빨간 티셔츠를 입고 두 팔을 활짝 벌린 채 크게 웃으며 초록 들판 가운데 서 있다(아가미 왼쪽 3·오른쪽 3, 손은 뭉툭한 둥근 손, 발은 둥근 발). 하늘은 p2·p8과 같은 고른 살구색이고 해·번짐·밝은 모서리·글자·음표·핍 소품(비니·민소매·나침반)은 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "아홀로틀 아이 1 (빨간 티셔츠, 두 팔 벌림, 큰 웃음)",
+      "초록 종이 들판",
+      "살구색 종이 하늘"
+    ],
+    "gaze": "아이는 대상 없이 정면(보는 사람 쪽)을 보며 두 팔을 벌리고 웃는다 — 대상 하나뿐인 쪽이라 맞음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r4",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p1.r4.png",
+    "image_sha256": "bf55266e8773f208298a5345358813576089de96621988a320c0698423d60104",
+    "list": {
+      "must": [
+        "axolotl child, 1, red t-shirt, both arms spread wide, big smile, on the meadow"
+      ],
+      "not": [
+        "Pip",
+        "music notes",
+        "a microphone",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow on every page; nobody is singing, no music notes",
+        "sky = the same plain evenly lit soft apricot (light peach-orange, about #FABD9D) paper sky on every page, the color of the other passed pages; never blue; no sun, no glow, no bright corner"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

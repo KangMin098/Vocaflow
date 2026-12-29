@@ -1,0 +1,453 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T10:02:03.378Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l15-u2",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "아홉 쪽 모두 같은 연민트 벽·연한 나무색 종이 탁자 앞에 물건 하나(또는 카드 두 장)만 놓인 같은 종이 공예 세계이고, 축구공은 2쪽에만 있으며 보기 4·6쪽에는 없다. 6쪽과 9쪽 상자는 덮개 접힘이 조금 다르나 같은 크라프트 골판지 상자로 읽히고, 8쪽·9쪽 파란 헬멧은 같은 모양이다.",
+      "question": {
+        "prompt_ko": "축구공은 어느 그림에 있었나요?",
+        "target": "soccer ball",
+        "choicePages": [
+          2,
+          4,
+          6
+        ],
+        "answerPage": 2
+      },
+      "look": [
+        "door = the door master (closed wooden door) set in the pale-mint wall",
+        "soccer ball = the soccer master (black-and-white soccer ball)",
+        "red ball = one plain solid red paper ball, no pattern",
+        "skis = one pair of red skis with one yellow stripe each",
+        "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+        "box = the box master, lid slightly open, inside not visible",
+        "shoe = the shoe master shape, colored all yellow",
+        "helmet = one rounded blue paper helmet",
+        "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "연민트 벽의 닫힌 나무 문 하나와 오른쪽의 빈 낮은 탁자뿐이며 공·간판·글자 없음.",
+          "image": "story/unit-fit3-i3-l15-u2/p1.png",
+          "image_sha256": "939c19c478fbc04b1961069f41ba8b4051d0e50075edfda44718ace400938d75",
+          "list": {
+            "must": [
+              "one closed door in the pale-mint wall",
+              "the table is empty"
+            ],
+            "not": [
+              "open door",
+              "balls or sports equipment",
+              "a shop sign with letters",
+              "a soccer ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "검정·흰 축구공 정확히 하나가 윗면이 보이는 탁자 위, 연민트 벽 앞에 크게 있다.",
+          "image": "story/unit-fit3-i3-l15-u2/p2.png",
+          "image_sha256": "4c5770642d8c021ddfdebb8aaa0dcaed8aa713ae319ce48ad46ee51a16f54511",
+          "list": {
+            "must": [
+              "exactly one black-and-white soccer ball",
+              "table top surface clearly visible",
+              "pale-mint wall"
+            ],
+            "not": [
+              "a second ball",
+              "a goal net",
+              "anyone kicking",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "무늬 없는 빨간 공 하나가 가만히 놓여 있고 발·움직임 선·둘째 공 없음.",
+          "image": "story/unit-fit3-i3-l15-u2/p3.png",
+          "image_sha256": "27d684d88942af27fb4385b75406f4eb56a240aeaf8b94416c8e604a881dc5c8",
+          "list": {
+            "must": [
+              "exactly one plain red ball, resting still"
+            ],
+            "not": [
+              "a soccer pattern on the ball",
+              "a foot or motion lines (kicking is only asked)",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "노란 줄이 하나씩 있는 빨간 스키 정확히 두 짝이 탁자 위에 누워 있고 폴·눈·축구공 없음.",
+          "image": "story/unit-fit3-i3-l15-u2/p4.png",
+          "image_sha256": "f01c365a08a41455f563c15a449f0557e7ce3dcef12839192e0ea6d090477e4c",
+          "list": {
+            "must": [
+              "exactly two red skis with yellow stripes, lying on the table"
+            ],
+            "not": [
+              "a soccer ball",
+              "snow or a mountain",
+              "someone skiing",
+              "ski poles",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "흰 털 장식 파란 외투 하나가 벽의 나무 못 하나에 걸려 있고 입은 이·스키 없음.",
+          "image": "story/unit-fit3-i3-l15-u2/p5.png",
+          "image_sha256": "3870a49b6d79672de116e491ee65c09b5c2604259a4c0451ca1d6c9802686e74",
+          "list": {
+            "must": [
+              "one blue coat with white fluffy trim hanging on the wall"
+            ],
+            "not": [
+              "someone wearing the coat",
+              "skis or snow",
+              "a second coat",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "덮개가 살짝 열린 골판지 상자 하나이며 틈 안은 어두워 아무것도 보이지 않고 축구공 없음.",
+          "image": "story/unit-fit3-i3-l15-u2/p6.png",
+          "image_sha256": "0def97be1a6e3100d265875fdf9a15a0880c53c9b26b52b0a4d52855c5002a26",
+          "list": {
+            "must": [
+              "exactly one box with slightly open flaps",
+              "nothing visible inside"
+            ],
+            "not": [
+              "a soccer ball",
+              "a skateboard or board visible",
+              "things sticking out of the box",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "노란 운동화 한 짝뿐이며 바퀴·스케이트보드·둘째 짝 없음.",
+          "image": "story/unit-fit3-i3-l15-u2/p7.png",
+          "image_sha256": "d41a60cb15b1be717f450bdd969ef0b5c8139dcf71a1eb65158a3201bf7b43b6",
+          "list": {
+            "must": [
+              "exactly one yellow shoe"
+            ],
+            "not": [
+              "a pair of shoes",
+              "a skateboard or roller wheels",
+              "someone skating",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "둥근 파란 헬멧 하나가 탁자 위에 있고 쓴 이·보드 없음.",
+          "image": "story/unit-fit3-i3-l15-u2/p8.png",
+          "image_sha256": "747bb1a7a472675f1139402ce8bf8cb56ed24a150d9ba14221a0baa1bb10f079",
+          "list": {
+            "must": [
+              "exactly one blue helmet"
+            ],
+            "not": [
+              "someone wearing the helmet",
+              "a skateboard",
+              "a second helmet",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "카드 두 장이 나란히, 왼쪽 상자·오른쪽 같은 파란 헬멧이며 스케이트보드·다른 물건 없음.",
+          "image": "story/unit-fit3-i3-l15-u2/p9.png",
+          "image_sha256": "0a4ddefb28b5d135ce20719523818853d2003d926fd62c650ff8c7295b83cec8",
+          "list": {
+            "must": [
+              "two cards side by side",
+              "box on the left card, blue helmet on the right card"
+            ],
+            "not": [
+              "a skateboard (skating is only wished)",
+              "someone skating",
+              "extra objects",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = the door master (closed wooden door) set in the pale-mint wall",
+              "soccer ball = the soccer master (black-and-white soccer ball)",
+              "red ball = one plain solid red paper ball, no pattern",
+              "skis = one pair of red skis with one yellow stripe each",
+              "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+              "box = the box master, lid slightly open, inside not visible",
+              "shoe = the shoe master shape, colored all yellow",
+              "helmet = one rounded blue paper helmet",
+              "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

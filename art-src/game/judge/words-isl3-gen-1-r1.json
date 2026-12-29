@@ -1,0 +1,134 @@
+{
+  "sheet": "isl3-gen-1",
+  "k": 1,
+  "verdict": "pass",
+  "pass_words": [
+    "ship",
+    "choose",
+    "lunch",
+    "weather",
+    "south",
+    "north",
+    "sing",
+    "bring",
+    "kick",
+    "pick",
+    "drink",
+    "play",
+    "clean",
+    "clear",
+    "draw",
+    "score"
+  ],
+  "cells": [
+    {
+      "word": "ship",
+      "pass": true,
+      "note": "굴뚝 하나와 돛 없는 빨간 배, 파란 바다가 명확하다.",
+      "fix": null
+    },
+    {
+      "word": "choose",
+      "pass": true,
+      "note": "사과와 바나나 중 빨간 사과를 손가락으로 가리킨다.",
+      "fix": null
+    },
+    {
+      "word": "lunch",
+      "pass": true,
+      "note": "쟁반 위에 밥 한 그릇, 샌드위치, 우유 한 컵이 보인다.",
+      "fix": null
+    },
+    {
+      "word": "weather",
+      "pass": true,
+      "note": "세 칸에 해, 구름, 빗방울이 각각 구분된다.",
+      "fix": null
+    },
+    {
+      "word": "south",
+      "pass": true,
+      "note": "지도 아래쪽의 모래와 해를 빨간 화살표가 가리킨다.",
+      "fix": null
+    },
+    {
+      "word": "north",
+      "pass": true,
+      "note": "지도 위쪽의 눈 덮인 산을 파란 화살표가 가리킨다.",
+      "fix": null
+    },
+    {
+      "word": "sing",
+      "pass": true,
+      "note": "입을 크게 벌린 남자아이 머리 위에 음표 세 개가 보인다.",
+      "fix": null
+    },
+    {
+      "word": "bring",
+      "pass": true,
+      "note": "여자아이가 양손으로 빵 접시를 들고 앞으로 걸어온다.",
+      "fix": null
+    },
+    {
+      "word": "kick",
+      "pass": true,
+      "note": "축구공이 뻗은 발에서 떨어져 날아가는 순간이 표현됐다.",
+      "fix": null
+    },
+    {
+      "word": "pick",
+      "pass": true,
+      "note": "여자아이가 나무에 달린 빨간 사과를 손으로 따고 있다.",
+      "fix": null
+    },
+    {
+      "word": "drink",
+      "pass": true,
+      "note": "남자아이가 파란 컵을 입에 대고 마시는 동작이 명확하다.",
+      "fix": null
+    },
+    {
+      "word": "play",
+      "pass": true,
+      "note": "잔디밭에서 두 아이가 빨간 공 하나를 주고받는다.",
+      "fix": null
+    },
+    {
+      "word": "clean",
+      "pass": true,
+      "note": "정돈된 침대와 장난감 상자, 깨끗한 바닥과 반짝임 세 개가 보인다.",
+      "fix": null
+    },
+    {
+      "word": "clear",
+      "pass": true,
+      "note": "창문 안에 구름 없이 파란 하늘과 해 하나만 보인다.",
+      "fix": null
+    },
+    {
+      "word": "draw",
+      "pass": true,
+      "note": "여자아이가 빨간 크레용으로 종이에 집을 그리고 있다.",
+      "fix": null
+    },
+    {
+      "word": "score",
+      "pass": true,
+      "note": "골대 그물 안의 축구공과 양팔을 들어 기뻐하는 남자아이가 보인다.",
+      "fix": null
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": true,
+    "no-text": true
+  },
+  "fix": null,
+  "note": "16칸 모두 요청한 장면을 충족하며 기준 시트의 밝고 단순한 그림체와 일관된다.",
+  "judged_verdict": "pass",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24"
+  }
+}

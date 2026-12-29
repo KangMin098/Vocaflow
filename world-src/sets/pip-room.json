@@ -1,0 +1,22 @@
+{
+  "word": "pip-room",
+  "rev": 1,
+  "note": "핍의 방 세트: 바닥 판 · 벽 둘(뒤 · 왼쪽) · 책상. 침대·상자는 낱말 물건이라 세트에 넣지 않고 장면이 놓는다. 바닥 윗면 z = floor_z.",
+  "floor_z": 0.012,
+  "hosts": {
+    "desk": { "xy": [0.3, 0.2], "size": [0.22, 0.13], "top": 0.152 }
+  },
+  "parts": [
+    { "id": "floor", "prim": "box", "args": { "size": [1.0, 0.7, 0.012], "bevel": 0.002 }, "at": [0, 0, 0], "jitter": false, "mat": "card", "color": "floor", "seams": 0 },
+    { "id": "floor-rug", "prim": "plate", "args": { "shape": "circle", "n": 40, "size": [0.17, 0.12], "thick": 0.002, "bevel": 0.0006 }, "at": [-0.02, -0.14, 0.012], "jitter": false, "mat": "felt", "color": "pink", "stitch": "edge" },
+    { "id": "wall-back", "prim": "box", "args": { "size": [1.0, 0.014, 0.42], "bevel": 0.002 }, "at": [0, 0.343, 0.012], "jitter": false, "mat": "paper", "color": "wall" },
+    { "id": "wall-left", "prim": "box", "args": { "size": [0.014, 0.686, 0.42], "bevel": 0.002 }, "at": [-0.493, -0.007, 0.012], "jitter": false, "mat": "paper", "color": "wall" },
+    { "id": "window", "prim": "plate", "args": { "shape": "arch", "w": 0.6, "h": 1.0, "n": 16, "size": [0.08, 0.09], "thick": 0.003, "bevel": 0.0008 }, "at": [0.1, 0.335, 0.27], "rot": [90, 0, 0], "jitter": false, "mat": "paper", "color": "sky" },
+    { "id": "window-frame", "prim": "plate", "args": { "shape": "arch", "w": 0.6, "h": 1.0, "n": 16, "size": [0.092, 0.102], "thick": 0.002, "bevel": 0.0006 }, "at": [0.1, 0.337, 0.27], "rot": [90, 0, 0], "jitter": false, "mat": "card", "color": "wood" },
+    { "id": "desk-top", "prim": "box", "args": { "size": [0.22, 0.13, 0.012], "bevel": 0.002 }, "at": [0.3, 0.2, 0.14], "jitter": false, "mat": "card", "color": "wood" },
+    { "id": "desk-leg-a", "prim": "cylinder", "args": { "r": 0.008, "h": 0.128, "seg": 10, "bevel": 0.0008 }, "at": [0.205, 0.148, 0.012], "jitter": false, "mat": "card", "color": "wood-dark" },
+    { "id": "desk-leg-b", "prim": "cylinder", "args": { "r": 0.008, "h": 0.128, "seg": 10, "bevel": 0.0008 }, "at": [0.395, 0.148, 0.012], "jitter": false, "mat": "card", "color": "wood-dark" },
+    { "id": "desk-leg-c", "prim": "cylinder", "args": { "r": 0.008, "h": 0.128, "seg": 10, "bevel": 0.0008 }, "at": [0.205, 0.252, 0.012], "jitter": false, "mat": "card", "color": "wood-dark" },
+    { "id": "desk-leg-d", "prim": "cylinder", "args": { "r": 0.008, "h": 0.128, "seg": 10, "bevel": 0.0008 }, "at": [0.395, 0.252, 0.012], "jitter": false, "mat": "card", "color": "wood-dark" }
+  ]
+}

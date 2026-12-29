@@ -3,11 +3,20 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 import { KIDS_UNITS, KIDS_COURSES } from '@/app/kids/_data/catalog'
 import { KIDS_UNIT_QUIZZES } from '@/app/kids/_data/quiz-catalog'
-import { assemblePlayUnit, appendFactoryUnit, gatePlayWords, parsePlayUnitSpec, validateFactoryReview, factoryAssets, type PlayUnitSpec } from '../model'
+import { assemblePlayUnit, appendFactoryUnit, gatePlayWords, parsePlayUnitSpec, validateFactoryReview, factoryAssets, PLAY_ISLAND_TITLES, playIslandTitle, type PlayUnitSpec } from '../model'
+import { CURRICULUM_ISLANDS } from '@/lib/play-content/curriculum-plan'
 import { validatePlayBundle } from '@/app/kids/_data/bundles'
 const source = { units: KIDS_UNITS, courses: KIDS_COURSES, quizzes: KIDS_UNIT_QUIZZES }
 const spec: PlayUnitSpec = { id: 'sky-review', title: '다시 만난 하늘', islandId: 'sound-island', levelId: 'sound-level-1', levelOrder: 1, vLevel: 0, sourceUnitId: 'sky-things', words: [...KIDS_UNITS[0].wordIds] }
 describe('Play factory authored assembly', () => {
+  it('gives each island its own title from the curriculum plan (island 1 stays 소리 섬)', () => {
+    expect(Object.fromEntries(CURRICULUM_ISLANDS.map(i => [i.id, i.title]))).toEqual(PLAY_ISLAND_TITLES)
+    expect(assemblePlayUnit(spec, source).islands[0].title).toBe('소리 섬')
+    expect(assemblePlayUnit({ ...spec, islandId: 'letter-island', levelId: 'letter-level-1' }, source).islands[0].title).toBe('글자 섬')
+    expect(assemblePlayUnit({ ...spec, islandId: 'phonics-island', levelId: 'phonics-level-1' }, source).islands[0].title).toBe('파닉스 섬')
+    expect(playIslandTitle('toString')).toBe('소리 섬')
+    expect(playIslandTitle('unplanned-island')).toBe('소리 섬')
+  })
   it('assembles five complete days and one server-answer quiz deterministically', () => {
     const result = assemblePlayUnit(spec, source)
     expect(result).toEqual(assemblePlayUnit(spec, source))

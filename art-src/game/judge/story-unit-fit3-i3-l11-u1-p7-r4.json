@@ -1,0 +1,82 @@
+{
+  "story-unit-fit3-i3-l11-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "황금빛 갈색 둥근 쿠키 하나에 짙은 갈색 초콜릿 칩이 박혀 있고, 화면 가운데 부두 위에 크게 서 있다. 배·접시·손·두 번째 쿠키·글자·해·번짐이 없다. 부두는 세로 방향의 밝은 나무 널빤지이고, 층진 파란 바다와 해 없는 연한 하늘색 하늘은 통과한 p6과 거의 같아 같은 장소로 읽힌다. 바다는 p3·p8보다 조금 더 파랗지만 p6과 같은 수준이라 다른 장소로 보이지 않는다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "초콜릿 칩 쿠키 1개",
+      "나무 부두(세로 널빤지)",
+      "층진 파란 바다",
+      "연한 하늘색 하늘"
+    ],
+    "gaze": "인물·동물 없음 — 쿠키 하나만 정면에 있어 시선 조건 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r4",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p7.r4.png",
+    "image_sha256": "d660f80ad1545f1ca004dcd7e6000a7de9b4cd96e815e5a24f2cc5762e38b1d0",
+    "list": {
+      "must": [
+        "cookie, 1, round golden-brown with dark chocolate chips, on the pier"
+      ],
+      "not": [
+        "any ship or boat",
+        "plate",
+        "a second cookie",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "fish = the fish master",
+        "duck = one small round bright yellow paper duck with an orange beak",
+        "train = red engine with a round chimney + two small blue cars, black round wheels",
+        "truck = one orange truck, rounded cab, open empty cargo bed",
+        "shoe = the shoe master shape, colored all yellow",
+        "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+        "boat = one small wooden sailboat with one white triangle sail",
+        "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+        "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+      ]
+    },
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

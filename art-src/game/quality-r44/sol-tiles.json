@@ -1,0 +1,322 @@
+{
+  "input_sha256": "7b9a1148b4071c88f3d7db0357f6e1e6b75bebf3ce9d615db5455f48464afeb9",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "layout_verdict": "PASS",
+  "items": [
+    {
+      "activity_id": "i3-l11-u1-day-3-activity-2",
+      "word": "ship",
+      "verdict": "PASS",
+      "reason": "파도 위 빨간 선체와 선실·굴뚝이 그림판 안에 보이고 아래 네 칸과 떨어져 있다."
+    },
+    {
+      "activity_id": "i3-l11-u2-day-3-activity-2",
+      "word": "chair",
+      "verdict": "PASS",
+      "reason": "파란 등받이와 다리가 분명하며 다섯 글자 완성 때 오른쪽 끝 r과 소리 단추 사이에 간격이 있다."
+    },
+    {
+      "activity_id": "i3-l11-u3-day-3-activity-2",
+      "word": "think",
+      "verdict": "PASS",
+      "reason": "수달이 턱에 손을 대고 위에 전구가 든 생각 풍선이 있다. 안내 장식과 구별된다."
+    },
+    {
+      "activity_id": "i3-l11-u4-day-3-activity-2",
+      "word": "sing",
+      "verdict": "PASS",
+      "reason": "입을 크게 벌린 수달 앞 음표가 남아 노래하는 동작이 보인다. 완성 글자와 충돌하지 않는다."
+    },
+    {
+      "activity_id": "i3-l11-u5-day-3-activity-2",
+      "word": "come",
+      "verdict": "PASS",
+      "reason": "멀리 있던 고양이가 기다리던 강아지 곁에 이르는 위아래 장면이 함께 보인다."
+    },
+    {
+      "activity_id": "i3-l11-u6-day-2-activity-2",
+      "word": "think",
+      "verdict": "PASS",
+      "reason": "수달이 턱에 손을 대고 위에 전구가 든 생각 풍선이 있다. 안내 장식과 구별된다."
+    },
+    {
+      "activity_id": "i3-l12-u1-day-3-activity-2",
+      "word": "thank",
+      "verdict": "HOLD",
+      "reason": "두 규격의 다섯 상태에서 감사하는 그림이 전부 비어 있다. t·h·a·n·k를 완성해도 제시판에 단서가 없다."
+    },
+    {
+      "activity_id": "i3-l12-u2-day-3-activity-2",
+      "word": "plan",
+      "verdict": "PASS",
+      "reason": "위쪽에서 떠올린 경로를 지도에 잇고 아래에서 그 길을 따르는 두 단계가 보인다."
+    },
+    {
+      "activity_id": "i3-l12-u3-day-3-activity-2",
+      "word": "dry",
+      "verdict": "PASS",
+      "reason": "햇빛 아래 걸린 수건과 빨랫줄이 보인다. 눅눅함을 나타내는 물방울이 없고 수건이 그림판 안에 남는다."
+    },
+    {
+      "activity_id": "i3-l12-u4-day-3-activity-2",
+      "word": "story",
+      "verdict": "HOLD",
+      "reason": "두 규격에서 지연·누락·시작·오답·완료까지 이야기 단서가 보이지 않는다. 완성 철자만 나타난다."
+    },
+    {
+      "activity_id": "i3-l12-u5-day-3-activity-2",
+      "word": "soft",
+      "verdict": "HOLD",
+      "reason": "모든 상태에서 촉감을 나타낼 그림이 비어 있다. 정상 로딩에서도 흰 판만 남는다."
+    },
+    {
+      "activity_id": "i3-l12-u6-day-2-activity-2",
+      "word": "cry",
+      "verdict": "PASS",
+      "reason": "수달이 눈을 감고 입을 벌려 울며 양쪽 눈물이 보인다. 동물 표정이 진행 표시와 분리된다."
+    },
+    {
+      "activity_id": "i3-l13-u1-day-3-activity-2",
+      "word": "case",
+      "verdict": "PASS",
+      "reason": "정본 뜻 상자에 맞는 테이프 붙인 갈색 상자가 무대와 기존 배치에 모두 나타난다."
+    },
+    {
+      "activity_id": "i3-l13-u2-day-3-activity-2",
+      "word": "time",
+      "verdict": "HOLD",
+      "reason": "두 크기 모두 시간 그림 자리가 비어 있고 오답 후 다시 보기와 완료에도 그림이 나타나지 않는다."
+    },
+    {
+      "activity_id": "i3-l13-u3-day-3-activity-2",
+      "word": "home",
+      "verdict": "PASS",
+      "reason": "붉은 지붕과 현관, 문 앞 신발까지 보여 집을 알아볼 수 있다. 네 글자와 겹치지 않는다."
+    },
+    {
+      "activity_id": "i3-l13-u4-day-3-activity-2",
+      "word": "use",
+      "verdict": "HOLD",
+      "reason": "도구를 쓰는 아이의 눈·코·입이 제시판 중앙에 보인다. 두 규격과 대체 배치에도 사람 얼굴이 남아 R41 금지 조건에 해당한다."
+    },
+    {
+      "activity_id": "i3-l13-u5-day-3-activity-2",
+      "word": "side",
+      "verdict": "PASS",
+      "reason": "가운데 직사각형 옆의 원을 점선과 화살표로 지목한다. 반대쪽 원이 함께 남아 위치를 대조할 수 있다."
+    },
+    {
+      "activity_id": "i3-l13-u6-day-2-activity-2",
+      "word": "hope",
+      "verdict": "PASS",
+      "reason": "시든 새싹과 토끼가 바라는 비 내린 새싹이 생각 풍선 안팎으로 분리된다."
+    },
+    {
+      "activity_id": "i3-l14-u1-day-3-activity-2",
+      "word": "fail",
+      "verdict": "PASS",
+      "reason": "골대를 벗어난 공과 실망한 강아지가 빨간 테두리에 묶여 있고 앞의 슛 장면이 같이 보인다."
+    },
+    {
+      "activity_id": "i3-l14-u2-day-3-activity-2",
+      "word": "beach",
+      "verdict": "PASS",
+      "reason": "모래와 물결, 파라솔을 함께 볼 수 있다. 다섯 글자에서도 마지막 칸과 완료 조작부가 분리된다."
+    },
+    {
+      "activity_id": "i3-l14-u3-day-3-activity-2",
+      "word": "know",
+      "verdict": "HOLD",
+      "reason": "알고 있음을 보여 줄 그림이 두 배치에서 모두 비어 있다. 정상 세 상태에도 같은 결손이 있다."
+    },
+    {
+      "activity_id": "i3-l14-u4-day-3-activity-2",
+      "word": "new",
+      "verdict": "PASS",
+      "reason": "막 연 포장 상자 위의 반짝이는 새 운동화가 보인다. 세 칸 위에서 색과 외곽이 구별된다."
+    },
+    {
+      "activity_id": "i3-l14-u5-day-3-activity-2",
+      "word": "town",
+      "verdict": "PASS",
+      "reason": "길을 따라 지붕 여러 채가 모여 있어 집 한 채와 구별된다."
+    },
+    {
+      "activity_id": "i3-l14-u6-day-2-activity-2",
+      "word": "cook",
+      "verdict": "PASS",
+      "reason": "수달이 빨간 냄비를 저으며 익히는 장면이 남는다. 두 o가 별도 글자 조각으로 보인다."
+    },
+    {
+      "activity_id": "i3-l15-u1-day-3-activity-2",
+      "word": "large",
+      "verdict": "PASS",
+      "reason": "크기가 다른 두 코끼리가 같은 높이의 바닥에 있어 큰 쪽을 알아볼 수 있다."
+    },
+    {
+      "activity_id": "i3-l15-u2-day-3-activity-2",
+      "word": "form",
+      "verdict": "PASS",
+      "reason": "원·삼각형·사각형의 닫힌 선이 모두 보인다. 동그란 그림틀과 도형이 구별된다."
+    },
+    {
+      "activity_id": "i3-l15-u3-day-3-activity-2",
+      "word": "shirt",
+      "verdict": "PASS",
+      "reason": "파란 옷깃과 소매, 단추가 그림 중앙에 놓여 있고 안내 조작부가 옷을 가리지 않는다."
+    },
+    {
+      "activity_id": "i3-l15-u4-day-3-activity-2",
+      "word": "point",
+      "verdict": "PASS",
+      "reason": "곰이 팔을 뻗은 방향과 탁자 위 사과가 한 줄에 있다. 손끝과 사과의 위치가 모두 보인다."
+    },
+    {
+      "activity_id": "i3-l15-u5-day-3-activity-2",
+      "word": "buy",
+      "verdict": "PASS",
+      "reason": "동전을 건네고 물건을 받는 구매자와 가게 주인의 위치가 두 장면에서 유지된다."
+    },
+    {
+      "activity_id": "i3-l15-u6-day-2-activity-2",
+      "word": "hurry",
+      "verdict": "PASS",
+      "reason": "시각이 임박한 시계, 떠나는 차와 급히 짐을 싸는 동작이 보인다. 두 r이 각각 읽힌다."
+    }
+  ],
+  "scope": "30개 활동의 해당 낱말 그림 노출과 공용 조작부를 구분했다. 내용 판정은 이 활동의 단서와 금지 요소에 한정한다. think는 서로 다른 두 활동이다.",
+  "layout_reason": "1024×768 동작 줄이기와 1180×820 일반 표시에서 나무판·금빛 테두리·청록 원판이 같은 빛과 재료를 유지한다. 세 칸에서 다섯 칸까지 그림·정답 칸·선택 조각이 독립적으로 읽힌다. 재시도 이중 테두리와 완료 뒤 흐려진 조각·소리·다음 발자국이 구분된다. 다섯 글자의 오른쪽 끝도 버튼과 겹치지 않는다. 화면 아래 안내 캐릭터가 조각을 가리지 않는다.",
+  "fallback": {
+    "verdict": "PASS",
+    "reason": "시트의 첫 두 열에서 지연 시 첫 글자가 원래 섬 종이판 첫 칸에 남고 선택 조각이 흐려진다. 타일 누락 시 기존 배치에 전체 글자 조각이 보인다. 로컬 검사기는 첫 Enter 뒤 배경 요청을 풀고 채운 칸 유지와 스타일 전환 부재를 검사했다. 이 결과는 기존 그림칸 결손과 독립적이다.",
+    "report": {
+      "path": "output/course-r43/tiles-final/results.json",
+      "sha256": "7acfe92eeb413f20946c0f55c48be73949854d2acf70023a3277d8b4f824e93a"
+    },
+    "expected_missing_unique": 60
+  },
+  "evidence": {
+    "direct_previews": [
+      {
+        "path": "output/course-r43/tiles-final/sheet-0.jpg",
+        "sha256": "81eb03fb3ac6b28c108640f5dd9b00c08f38c95d63ecb54cd10451b367adaff3"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-15.jpg",
+        "sha256": "9480189fe3c1df749b5617a5df2e8f3dd347bc4a9bf1346c9f6a70be9d769fa7"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-30.jpg",
+        "sha256": "0485cd81117ad10c494cb69049ef7a47c99a1014297d61a79fe786476e70c673"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-45.jpg",
+        "sha256": "141b9d27e857bb5be9f255a6bdf0faf490b41d50ddd89d638855253300633d0a"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-60.jpg",
+        "sha256": "a0a5d72422b9d0a563f766b6df8bee0a025b6016e58d5a08c4f8478a34b79e1d"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-75.jpg",
+        "sha256": "eaa02ff46381243d41f3086f4af2a99d85584c86d98e22a3bed88b8fc2f700ab"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-90.jpg",
+        "sha256": "3a1ece769d1f780fc56f0b3bdc9b9179a662835fc47ab247852897e9964c2ed5"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-105.jpg",
+        "sha256": "1465edcdf317b0d55a4e8ae26b18680961ffe6b2bbbf9b636cf9673313b689e8"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-120.jpg",
+        "sha256": "949b9afcff4fbcf4ede0b233c8d2df788b9d5a7b94a03992de3a779ccdc52a90"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-135.jpg",
+        "sha256": "1394f58cc04683f04e789b9fe63161471f68420ef347cc9c8800ad27e92bc768"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-150.jpg",
+        "sha256": "12961aa0ea62aaf000eef108a692975cd9dc14ce1710e00e0918cde879881693"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-165.jpg",
+        "sha256": "7fdaee30aafe78b24d784f52d78a35f71c7a537d9d7f7b05f8cc36957b5257c5"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-180.jpg",
+        "sha256": "5f214b06b236cf86da3a8fc586fa8cca0951eec004e29a9864b547e11471a0fb"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-195.jpg",
+        "sha256": "d87aab72e6ee6b71174a908b0d5553b0420c24a65eef69a8a2bd4dd7307c826c"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-210.jpg",
+        "sha256": "730a1b2087dbf20c3cc7b763e9f755410a5a2b4fef96430f9913727e254d99e5"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-225.jpg",
+        "sha256": "f31f1e9b63d753e327a1113f6c5e39db59153caa6bb8b0b0ef018eff7a06947d"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-240.jpg",
+        "sha256": "6be8a368e0414117c2aea2fc88ac93770f6825639703cd4cccf8506897495526"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-255.jpg",
+        "sha256": "60bc5973cb0a76348baf85abab18b5bbc7f565bb1f6f3519039fe718ec06a050"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-270.jpg",
+        "sha256": "65ef1f8613f3f1d45e6ff0b6c6cf48d4e6f453072d8a23ea2bd4960f8078de22"
+      },
+      {
+        "path": "output/course-r43/tiles-final/sheet-285.jpg",
+        "sha256": "7be9fa23ea16b806587bd8cd75f7428170f788bb4b778c5625e4172162a0d277"
+      }
+    ],
+    "direct_full_size_words": [
+      "fail",
+      "plan",
+      "come",
+      "side",
+      "buy",
+      "hurry",
+      "dry",
+      "thank",
+      "use",
+      "soft",
+      "hope",
+      "form",
+      "point",
+      "large"
+    ],
+    "verified_files": 325,
+    "capture_hashes_verified": 300,
+    "policy": {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    "reference": {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    "checker": {
+      "path": "apps/web/tests/e2e/play-tiles-r43.check.mts",
+      "sha256": "c0313269a73f863e5e5f6a11efd0337a2e3df3b13f2086809af12f973390da5d"
+    },
+    "css": {
+      "path": "apps/web/src/components/kids/papercut/paper-letter-material-r41.css",
+      "sha256": "7222d75166c9425ff9c8e7a001c3677cb87cebb109de7769520106b7c9778ce2"
+    }
+  },
+  "limitations": [
+    "모음 20장에 담긴 300개 화면을 직접 보고 1024 초기 화면의 일부는 원본 크기로 다시 열었다. 조작·리셋·첫 오답 보존과 64px 검사의 근거는 기존 로컬 브라우저 보고서다.",
+    "실제 기기 터치, 실계정, 실제 음성, 책 전체 수용은 미검증이다."
+  ]
+}

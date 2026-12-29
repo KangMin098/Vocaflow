@@ -23,7 +23,7 @@
 .play-search-object[data-found=true] { border-color:#2e7d5a; background:#d4ecd2; box-shadow:0 8px 0 #477c6c; }
 .play-search-object[data-found=true]:disabled { opacity:1; }
 .play-search-object .play-search-found { position:absolute; right:-10px; bottom:-8px; width:38px; height:38px; padding:3px; border-radius:50%; background:#d4ecd2; border:3px solid #2e7d5a; }
-.play-bingo-grid { display:grid; grid-template-columns:repeat(2,minmax(110px,160px)); gap:24px; padding:16px; border-radius:28px; background:#ffe6a1; }
+.play-bingo-grid { display:grid; grid-template-columns:repeat(2,max-content); justify-content:center; gap:24px; padding:16px; border-radius:28px; background:#ffe6a1; }
 .play-paint-studio { display:flex; flex-direction:column; align-items:center; gap:24px; width:min(100%,650px); }
 .play-paint-easel { position:relative; padding:12px 16px 22px; border-radius:22px; background:#e0bd8a; box-shadow:0 9px 0 #ae885e; }
 .play-paint-paper { position:relative; display:grid; place-items:center; width:360px; max-width:65vw; height:220px; border-radius:12px; background:#fffdf5; box-shadow:inset 0 0 0 3px #f0e7d3; }

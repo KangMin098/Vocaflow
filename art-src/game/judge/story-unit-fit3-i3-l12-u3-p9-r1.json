@@ -1,0 +1,76 @@
+{
+  "story-unit-fit3-i3-l12-u3-p9.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "The sentence is about the baby drawing; a lone blank paper stack (almost the same as the paper master) does not show it. Put the baby (baby master) sitting right beside the blank white paper stack, leaning toward it eagerly, large and centered; keep the paper blank, no sun, no pencil, no glow.",
+    "note": "원화와 같은 흰 종이 더미만 초원 가운데 있다. 목록 기준으로는 맞고 군더더기도 없지만, 문장의 대상(아기·해·그리기)이 하나도 화면에 없고 앞 원화 종이와 거의 같아 이 쪽 문장이 그림에서 읽히지 않는다(9회차 '새 낱말이 드러나지 않음' 기준).",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "blank white paper stack 1 (about 6 sheets)"
+    ],
+    "gaze": "인물 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u3/p9.r1.png",
+    "image_sha256": "e648a0d7b83f58b3bb88cc520e494ab742c504b481cc96b3d4b7995c72627ea3",
+    "list": {
+      "must": [
+        "paper stack (l12u3-paper master), blank white, on the meadow"
+      ],
+      "not": [
+        "a sun drawn on the paper",
+        "the baby",
+        "a pencil",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "sun rays, glow or a bright corner around the sun"
+      ],
+      "look": [
+        "paper = one small neat stack of plain white drawing paper sheets (blank)",
+        "pencil = one long yellow paper pencil with a pink eraser",
+        "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+        "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+        "road = one long curving grey paper road",
+        "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "장미는 어느 그림에 있었나요?",
+      "target": "rose",
+      "choicePages": [
+        2,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

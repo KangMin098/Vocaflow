@@ -1,0 +1,3309 @@
+{
+ "made_from": {
+  "stories": "D:/workspace/Vocaflow-play-method-admin/scripts/play/own-stories/unit-fit-passed-20261223.json",
+  "steps": "D:/workspace/Vocaflow-play-method-admin/scripts/play/own-stories/unit-fit-steps.json"
+ },
+ "rule": "12차 pickTodayBook(섬 1~2): 안 만난 책 먼저 → 가장 오래전에 만난 책 · 오늘 내보인 책은 그날 그대로",
+ "courses": 155,
+ "books": 31,
+ "sameDayChanged": 0,
+ "A": {
+  "label": "매일 읽는 아이",
+  "zeroDays": [
+   1
+  ],
+  "distinctBooks": 31,
+  "longestSameBook": {
+   "book": "unit-fit-sky-things",
+   "from": 2,
+   "to": 5,
+   "days": 4
+  },
+  "maxReturnGap": 31,
+  "runs": [
+   {
+    "book": null,
+    "from": 1,
+    "to": 1,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 2,
+    "to": 5,
+    "days": 4
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 6,
+    "to": 6,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 7,
+    "to": 7,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 8,
+    "to": 8,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 9,
+    "to": 9,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 10,
+    "to": 10,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 11,
+    "to": 11,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 12,
+    "to": 12,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 13,
+    "to": 13,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 14,
+    "to": 14,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 15,
+    "to": 15,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 16,
+    "to": 16,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 17,
+    "to": 17,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 18,
+    "to": 18,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 19,
+    "to": 19,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 20,
+    "to": 20,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 21,
+    "to": 21,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 22,
+    "to": 22,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 23,
+    "to": 23,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 24,
+    "to": 24,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 25,
+    "to": 25,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 26,
+    "to": 26,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 27,
+    "to": 27,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 28,
+    "to": 28,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 29,
+    "to": 29,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 30,
+    "to": 30,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 31,
+    "to": 31,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 32,
+    "to": 32,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 33,
+    "to": 33,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 34,
+    "to": 34,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 35,
+    "to": 35,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 36,
+    "to": 36,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 37,
+    "to": 37,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 38,
+    "to": 38,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 39,
+    "to": 39,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 40,
+    "to": 40,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 41,
+    "to": 41,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 42,
+    "to": 42,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 43,
+    "to": 43,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 44,
+    "to": 44,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 45,
+    "to": 45,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 46,
+    "to": 46,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 47,
+    "to": 47,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 48,
+    "to": 48,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 49,
+    "to": 49,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 50,
+    "to": 50,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 51,
+    "to": 51,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 52,
+    "to": 52,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 53,
+    "to": 53,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 54,
+    "to": 54,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 55,
+    "to": 55,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 56,
+    "to": 56,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 57,
+    "to": 57,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 58,
+    "to": 58,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 59,
+    "to": 59,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 60,
+    "to": 60,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 61,
+    "to": 61,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-dress-up",
+    "from": 62,
+    "to": 62,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 63,
+    "to": 63,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 64,
+    "to": 64,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 65,
+    "to": 65,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 66,
+    "to": 66,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 67,
+    "to": 67,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 68,
+    "to": 68,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 69,
+    "to": 69,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 70,
+    "to": 70,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-warm-cold",
+    "from": 71,
+    "to": 71,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 72,
+    "to": 72,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 73,
+    "to": 73,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 74,
+    "to": 74,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 75,
+    "to": 75,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feelings",
+    "from": 76,
+    "to": 76,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-garden-trip",
+    "from": 77,
+    "to": 77,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-outside-review",
+    "from": 78,
+    "to": 78,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-snack-party",
+    "from": 79,
+    "to": 79,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 80,
+    "to": 80,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-dress-up",
+    "from": 81,
+    "to": 81,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 82,
+    "to": 82,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 83,
+    "to": 83,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 84,
+    "to": 84,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 85,
+    "to": 85,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 86,
+    "to": 86,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 87,
+    "to": 87,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 88,
+    "to": 88,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 89,
+    "to": 89,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-warm-cold",
+    "from": 90,
+    "to": 90,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-hands-help",
+    "from": 91,
+    "to": 91,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 92,
+    "to": 92,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 93,
+    "to": 93,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 94,
+    "to": 94,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 95,
+    "to": 95,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-sounds",
+    "from": 96,
+    "to": 96,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-color-room",
+    "from": 97,
+    "to": 97,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors-race-01",
+    "from": 98,
+    "to": 98,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-count-picnic",
+    "from": 99,
+    "to": 99,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-family-trip",
+    "from": 100,
+    "to": 100,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feet-go",
+    "from": 101,
+    "to": 101,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-island-review",
+    "from": 102,
+    "to": 102,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-look-listen",
+    "from": 103,
+    "to": 103,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-night-day",
+    "from": 104,
+    "to": 104,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-opposite-play",
+    "from": 105,
+    "to": 105,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-together-review",
+    "from": 106,
+    "to": 106,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feelings",
+    "from": 107,
+    "to": 107,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-garden-trip",
+    "from": 108,
+    "to": 108,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-outside-review",
+    "from": 109,
+    "to": 109,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-snack-party",
+    "from": 110,
+    "to": 110,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 111,
+    "to": 111,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-dress-up",
+    "from": 112,
+    "to": 112,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 113,
+    "to": 113,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 114,
+    "to": 114,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 115,
+    "to": 115,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 116,
+    "to": 116,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 117,
+    "to": 117,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 118,
+    "to": 118,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 119,
+    "to": 119,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 120,
+    "to": 120,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-warm-cold",
+    "from": 121,
+    "to": 121,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-hands-help",
+    "from": 122,
+    "to": 122,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 123,
+    "to": 123,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 124,
+    "to": 124,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 125,
+    "to": 125,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 126,
+    "to": 126,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-sounds",
+    "from": 127,
+    "to": 127,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-color-room",
+    "from": 128,
+    "to": 128,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors-race-01",
+    "from": 129,
+    "to": 129,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-count-picnic",
+    "from": 130,
+    "to": 130,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-family-trip",
+    "from": 131,
+    "to": 131,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feet-go",
+    "from": 132,
+    "to": 132,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-island-review",
+    "from": 133,
+    "to": 133,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-look-listen",
+    "from": 134,
+    "to": 134,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-night-day",
+    "from": 135,
+    "to": 135,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-opposite-play",
+    "from": 136,
+    "to": 136,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-together-review",
+    "from": 137,
+    "to": 137,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feelings",
+    "from": 138,
+    "to": 138,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-garden-trip",
+    "from": 139,
+    "to": 139,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-outside-review",
+    "from": 140,
+    "to": 140,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-snack-party",
+    "from": 141,
+    "to": 141,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 142,
+    "to": 142,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-dress-up",
+    "from": 143,
+    "to": 143,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 144,
+    "to": 144,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 145,
+    "to": 145,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 146,
+    "to": 146,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 147,
+    "to": 147,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 148,
+    "to": 148,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 149,
+    "to": 149,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 150,
+    "to": 150,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 151,
+    "to": 151,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-warm-cold",
+    "from": 152,
+    "to": 152,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-hands-help",
+    "from": 153,
+    "to": 153,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 154,
+    "to": 154,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 155,
+    "to": 155,
+    "days": 1
+   }
+  ]
+ },
+ "B": {
+  "label": "읽지 않는 아이(기기 기록 있음)",
+  "zeroDays": [
+   1
+  ],
+  "distinctBooks": 31,
+  "longestSameBook": {
+   "book": "unit-fit-sky-things",
+   "from": 2,
+   "to": 5,
+   "days": 4
+  },
+  "maxReturnGap": 31,
+  "runs": [
+   {
+    "book": null,
+    "from": 1,
+    "to": 1,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 2,
+    "to": 5,
+    "days": 4
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 6,
+    "to": 6,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 7,
+    "to": 7,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 8,
+    "to": 8,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 9,
+    "to": 9,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 10,
+    "to": 10,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 11,
+    "to": 11,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 12,
+    "to": 12,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 13,
+    "to": 13,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 14,
+    "to": 14,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 15,
+    "to": 15,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 16,
+    "to": 16,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 17,
+    "to": 17,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 18,
+    "to": 18,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 19,
+    "to": 19,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 20,
+    "to": 20,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 21,
+    "to": 21,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 22,
+    "to": 22,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 23,
+    "to": 23,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 24,
+    "to": 24,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 25,
+    "to": 25,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 26,
+    "to": 26,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 27,
+    "to": 27,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 28,
+    "to": 28,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 29,
+    "to": 29,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 30,
+    "to": 30,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 31,
+    "to": 31,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 32,
+    "to": 32,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 33,
+    "to": 33,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 34,
+    "to": 34,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 35,
+    "to": 35,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 36,
+    "to": 36,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 37,
+    "to": 37,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 38,
+    "to": 38,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 39,
+    "to": 39,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 40,
+    "to": 40,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 41,
+    "to": 41,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 42,
+    "to": 42,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 43,
+    "to": 43,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 44,
+    "to": 44,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 45,
+    "to": 45,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 46,
+    "to": 46,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 47,
+    "to": 47,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 48,
+    "to": 48,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 49,
+    "to": 49,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 50,
+    "to": 50,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 51,
+    "to": 51,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 52,
+    "to": 52,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 53,
+    "to": 53,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 54,
+    "to": 54,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 55,
+    "to": 55,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 56,
+    "to": 56,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 57,
+    "to": 57,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 58,
+    "to": 58,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 59,
+    "to": 59,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 60,
+    "to": 60,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 61,
+    "to": 61,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-dress-up",
+    "from": 62,
+    "to": 62,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 63,
+    "to": 63,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 64,
+    "to": 64,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 65,
+    "to": 65,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 66,
+    "to": 66,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 67,
+    "to": 67,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 68,
+    "to": 68,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 69,
+    "to": 69,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 70,
+    "to": 70,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-warm-cold",
+    "from": 71,
+    "to": 71,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 72,
+    "to": 72,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 73,
+    "to": 73,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 74,
+    "to": 74,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 75,
+    "to": 75,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feelings",
+    "from": 76,
+    "to": 76,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-garden-trip",
+    "from": 77,
+    "to": 77,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-outside-review",
+    "from": 78,
+    "to": 78,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-snack-party",
+    "from": 79,
+    "to": 79,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 80,
+    "to": 80,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-dress-up",
+    "from": 81,
+    "to": 81,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 82,
+    "to": 82,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 83,
+    "to": 83,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 84,
+    "to": 84,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 85,
+    "to": 85,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 86,
+    "to": 86,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 87,
+    "to": 87,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 88,
+    "to": 88,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 89,
+    "to": 89,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-warm-cold",
+    "from": 90,
+    "to": 90,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-hands-help",
+    "from": 91,
+    "to": 91,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 92,
+    "to": 92,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 93,
+    "to": 93,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 94,
+    "to": 94,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 95,
+    "to": 95,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-sounds",
+    "from": 96,
+    "to": 96,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-color-room",
+    "from": 97,
+    "to": 97,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors-race-01",
+    "from": 98,
+    "to": 98,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-count-picnic",
+    "from": 99,
+    "to": 99,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-family-trip",
+    "from": 100,
+    "to": 100,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feet-go",
+    "from": 101,
+    "to": 101,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-island-review",
+    "from": 102,
+    "to": 102,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-look-listen",
+    "from": 103,
+    "to": 103,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-night-day",
+    "from": 104,
+    "to": 104,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-opposite-play",
+    "from": 105,
+    "to": 105,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-together-review",
+    "from": 106,
+    "to": 106,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feelings",
+    "from": 107,
+    "to": 107,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-garden-trip",
+    "from": 108,
+    "to": 108,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-outside-review",
+    "from": 109,
+    "to": 109,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-snack-party",
+    "from": 110,
+    "to": 110,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 111,
+    "to": 111,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-dress-up",
+    "from": 112,
+    "to": 112,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 113,
+    "to": 113,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 114,
+    "to": 114,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 115,
+    "to": 115,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 116,
+    "to": 116,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 117,
+    "to": 117,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 118,
+    "to": 118,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 119,
+    "to": 119,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 120,
+    "to": 120,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-warm-cold",
+    "from": 121,
+    "to": 121,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-hands-help",
+    "from": 122,
+    "to": 122,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 123,
+    "to": 123,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 124,
+    "to": 124,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors",
+    "from": 125,
+    "to": 125,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 126,
+    "to": 126,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-sounds",
+    "from": 127,
+    "to": 127,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-color-room",
+    "from": 128,
+    "to": 128,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-colors-race-01",
+    "from": 129,
+    "to": 129,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-count-picnic",
+    "from": 130,
+    "to": 130,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-family-trip",
+    "from": 131,
+    "to": 131,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feet-go",
+    "from": 132,
+    "to": 132,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-island-review",
+    "from": 133,
+    "to": 133,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-look-listen",
+    "from": 134,
+    "to": 134,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-night-day",
+    "from": 135,
+    "to": 135,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-opposite-play",
+    "from": 136,
+    "to": 136,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-together-review",
+    "from": 137,
+    "to": 137,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-feelings",
+    "from": 138,
+    "to": 138,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-garden-trip",
+    "from": 139,
+    "to": 139,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-outside-review",
+    "from": 140,
+    "to": 140,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-snack-party",
+    "from": 141,
+    "to": 141,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 142,
+    "to": 142,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-dress-up",
+    "from": 143,
+    "to": 143,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-body-friends",
+    "from": 144,
+    "to": 144,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 145,
+    "to": 145,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-big-small",
+    "from": 146,
+    "to": 146,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-everyday-review",
+    "from": 147,
+    "to": 147,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-breakfast",
+    "from": 148,
+    "to": 148,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 149,
+    "to": 149,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-room",
+    "from": 150,
+    "to": 150,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-first-picnic",
+    "from": 151,
+    "to": 151,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-warm-cold",
+    "from": 152,
+    "to": 152,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-hands-help",
+    "from": 153,
+    "to": 153,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-my-family",
+    "from": 154,
+    "to": 154,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-move-together",
+    "from": 155,
+    "to": 155,
+    "days": 1
+   }
+  ]
+ },
+ "C": {
+  "label": "읽지 않는 아이(기기 기록 없음)",
+  "zeroDays": [
+   1
+  ],
+  "distinctBooks": 4,
+  "longestSameBook": {
+   "book": "unit-fit-animal-homes",
+   "from": 61,
+   "to": 155,
+   "days": 95
+  },
+  "maxReturnGap": 1,
+  "runs": [
+   {
+    "book": null,
+    "from": 1,
+    "to": 1,
+    "days": 1
+   },
+   {
+    "book": "unit-fit-sky-things",
+    "from": 2,
+    "to": 10,
+    "days": 9
+   },
+   {
+    "book": "unit-fit-numbers",
+    "from": 11,
+    "to": 15,
+    "days": 5
+   },
+   {
+    "book": "unit-fit-animals",
+    "from": 16,
+    "to": 60,
+    "days": 45
+   },
+   {
+    "book": "unit-fit-animal-homes",
+    "from": 61,
+    "to": 155,
+    "days": 95
+   }
+  ]
+ },
+ "rows": [
+  {
+   "n": 1,
+   "course": "sun-moon-v0-01",
+   "unitNo": 1,
+   "candidates": 0,
+   "A": null,
+   "B": null,
+   "C": null
+  },
+  {
+   "n": 2,
+   "course": "sky-things-v0-02",
+   "unitNo": 1,
+   "candidates": 1,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 3,
+   "course": "sky-things-v0-03",
+   "unitNo": 1,
+   "candidates": 1,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 4,
+   "course": "sky-things-v0-04",
+   "unitNo": 1,
+   "candidates": 1,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 5,
+   "course": "sky-things-v0-05",
+   "unitNo": 1,
+   "candidates": 1,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 6,
+   "course": "colors-v0-01",
+   "unitNo": 2,
+   "candidates": 2,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 7,
+   "course": "colors-v0-02",
+   "unitNo": 2,
+   "candidates": 2,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 8,
+   "course": "colors-v0-03",
+   "unitNo": 2,
+   "candidates": 2,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 9,
+   "course": "colors-v0-04",
+   "unitNo": 2,
+   "candidates": 2,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 10,
+   "course": "colors-v0-05",
+   "unitNo": 2,
+   "candidates": 2,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-sky-things"
+  },
+  {
+   "n": 11,
+   "course": "numbers-v0-01",
+   "unitNo": 3,
+   "candidates": 3,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-numbers"
+  },
+  {
+   "n": 12,
+   "course": "numbers-v0-02",
+   "unitNo": 3,
+   "candidates": 3,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-numbers"
+  },
+  {
+   "n": 13,
+   "course": "numbers-v0-03",
+   "unitNo": 3,
+   "candidates": 3,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-numbers"
+  },
+  {
+   "n": 14,
+   "course": "numbers-v0-04",
+   "unitNo": 3,
+   "candidates": 3,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-numbers"
+  },
+  {
+   "n": 15,
+   "course": "numbers-v0-05",
+   "unitNo": 3,
+   "candidates": 3,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-numbers"
+  },
+  {
+   "n": 16,
+   "course": "animals-v0-01",
+   "unitNo": 4,
+   "candidates": 4,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 17,
+   "course": "animals-v0-02",
+   "unitNo": 4,
+   "candidates": 4,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 18,
+   "course": "animals-v0-03",
+   "unitNo": 4,
+   "candidates": 4,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 19,
+   "course": "animals-v0-04",
+   "unitNo": 4,
+   "candidates": 4,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 20,
+   "course": "animals-v0-05",
+   "unitNo": 4,
+   "candidates": 4,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 21,
+   "course": "my-room-day-1",
+   "unitNo": 5,
+   "candidates": 6,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 22,
+   "course": "my-room-day-2",
+   "unitNo": 5,
+   "candidates": 6,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 23,
+   "course": "my-room-day-3",
+   "unitNo": 5,
+   "candidates": 6,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 24,
+   "course": "my-room-day-4",
+   "unitNo": 5,
+   "candidates": 6,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 25,
+   "course": "my-room-day-5",
+   "unitNo": 5,
+   "candidates": 6,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 26,
+   "course": "first-picnic-day-1",
+   "unitNo": 6,
+   "candidates": 6,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 27,
+   "course": "first-picnic-day-2",
+   "unitNo": 6,
+   "candidates": 6,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 28,
+   "course": "first-picnic-day-3",
+   "unitNo": 6,
+   "candidates": 6,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 29,
+   "course": "first-picnic-day-4",
+   "unitNo": 6,
+   "candidates": 6,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 30,
+   "course": "first-picnic-day-5",
+   "unitNo": 6,
+   "candidates": 6,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 31,
+   "course": "body-friends-day-1",
+   "unitNo": 7,
+   "candidates": 7,
+   "A": "unit-fit-body-friends",
+   "B": "unit-fit-body-friends",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 32,
+   "course": "body-friends-day-2",
+   "unitNo": 7,
+   "candidates": 7,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 33,
+   "course": "body-friends-day-3",
+   "unitNo": 7,
+   "candidates": 7,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 34,
+   "course": "body-friends-day-4",
+   "unitNo": 7,
+   "candidates": 7,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 35,
+   "course": "body-friends-day-5",
+   "unitNo": 7,
+   "candidates": 7,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 36,
+   "course": "my-family-day-1",
+   "unitNo": 8,
+   "candidates": 8,
+   "A": "unit-fit-my-family",
+   "B": "unit-fit-my-family",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 37,
+   "course": "my-family-day-2",
+   "unitNo": 8,
+   "candidates": 8,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 38,
+   "course": "my-family-day-3",
+   "unitNo": 8,
+   "candidates": 8,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 39,
+   "course": "my-family-day-4",
+   "unitNo": 8,
+   "candidates": 8,
+   "A": "unit-fit-body-friends",
+   "B": "unit-fit-body-friends",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 40,
+   "course": "my-family-day-5",
+   "unitNo": 8,
+   "candidates": 8,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 41,
+   "course": "breakfast-day-1",
+   "unitNo": 9,
+   "candidates": 9,
+   "A": "unit-fit-breakfast",
+   "B": "unit-fit-breakfast",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 42,
+   "course": "breakfast-day-2",
+   "unitNo": 9,
+   "candidates": 9,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 43,
+   "course": "breakfast-day-3",
+   "unitNo": 9,
+   "candidates": 9,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 44,
+   "course": "breakfast-day-4",
+   "unitNo": 9,
+   "candidates": 9,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 45,
+   "course": "breakfast-day-5",
+   "unitNo": 9,
+   "candidates": 9,
+   "A": "unit-fit-my-family",
+   "B": "unit-fit-my-family",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 46,
+   "course": "move-together-day-1",
+   "unitNo": 10,
+   "candidates": 10,
+   "A": "unit-fit-move-together",
+   "B": "unit-fit-move-together",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 47,
+   "course": "move-together-day-2",
+   "unitNo": 10,
+   "candidates": 10,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 48,
+   "course": "move-together-day-3",
+   "unitNo": 10,
+   "candidates": 10,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 49,
+   "course": "move-together-day-4",
+   "unitNo": 10,
+   "candidates": 10,
+   "A": "unit-fit-body-friends",
+   "B": "unit-fit-body-friends",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 50,
+   "course": "move-together-day-5",
+   "unitNo": 10,
+   "candidates": 10,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 51,
+   "course": "big-small-day-1",
+   "unitNo": 11,
+   "candidates": 12,
+   "A": "unit-fit-big-small",
+   "B": "unit-fit-big-small",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 52,
+   "course": "big-small-day-2",
+   "unitNo": 11,
+   "candidates": 12,
+   "A": "unit-fit-everyday-review",
+   "B": "unit-fit-everyday-review",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 53,
+   "course": "big-small-day-3",
+   "unitNo": 11,
+   "candidates": 12,
+   "A": "unit-fit-breakfast",
+   "B": "unit-fit-breakfast",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 54,
+   "course": "big-small-day-4",
+   "unitNo": 11,
+   "candidates": 12,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 55,
+   "course": "big-small-day-5",
+   "unitNo": 11,
+   "candidates": 12,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 56,
+   "course": "everyday-review-day-1",
+   "unitNo": 12,
+   "candidates": 12,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 57,
+   "course": "everyday-review-day-2",
+   "unitNo": 12,
+   "candidates": 12,
+   "A": "unit-fit-my-family",
+   "B": "unit-fit-my-family",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 58,
+   "course": "everyday-review-day-3",
+   "unitNo": 12,
+   "candidates": 12,
+   "A": "unit-fit-move-together",
+   "B": "unit-fit-move-together",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 59,
+   "course": "everyday-review-day-4",
+   "unitNo": 12,
+   "candidates": 12,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 60,
+   "course": "everyday-review-day-5",
+   "unitNo": 12,
+   "candidates": 12,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animals"
+  },
+  {
+   "n": 61,
+   "course": "dress-up-day-1",
+   "unitNo": 13,
+   "candidates": 14,
+   "A": "unit-fit-animal-homes",
+   "B": "unit-fit-animal-homes",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 62,
+   "course": "dress-up-day-2",
+   "unitNo": 13,
+   "candidates": 14,
+   "A": "unit-fit-dress-up",
+   "B": "unit-fit-dress-up",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 63,
+   "course": "dress-up-day-3",
+   "unitNo": 13,
+   "candidates": 14,
+   "A": "unit-fit-body-friends",
+   "B": "unit-fit-body-friends",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 64,
+   "course": "dress-up-day-4",
+   "unitNo": 13,
+   "candidates": 14,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 65,
+   "course": "dress-up-day-5",
+   "unitNo": 13,
+   "candidates": 14,
+   "A": "unit-fit-big-small",
+   "B": "unit-fit-big-small",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 66,
+   "course": "animal-homes-day-1",
+   "unitNo": 14,
+   "candidates": 14,
+   "A": "unit-fit-everyday-review",
+   "B": "unit-fit-everyday-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 67,
+   "course": "animal-homes-day-2",
+   "unitNo": 14,
+   "candidates": 14,
+   "A": "unit-fit-breakfast",
+   "B": "unit-fit-breakfast",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 68,
+   "course": "animal-homes-day-3",
+   "unitNo": 14,
+   "candidates": 14,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 69,
+   "course": "animal-homes-day-4",
+   "unitNo": 14,
+   "candidates": 14,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 70,
+   "course": "animal-homes-day-5",
+   "unitNo": 14,
+   "candidates": 14,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 71,
+   "course": "warm-cold-day-1",
+   "unitNo": 15,
+   "candidates": 15,
+   "A": "unit-fit-warm-cold",
+   "B": "unit-fit-warm-cold",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 72,
+   "course": "warm-cold-day-2",
+   "unitNo": 15,
+   "candidates": 15,
+   "A": "unit-fit-my-family",
+   "B": "unit-fit-my-family",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 73,
+   "course": "warm-cold-day-3",
+   "unitNo": 15,
+   "candidates": 15,
+   "A": "unit-fit-move-together",
+   "B": "unit-fit-move-together",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 74,
+   "course": "warm-cold-day-4",
+   "unitNo": 15,
+   "candidates": 15,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 75,
+   "course": "warm-cold-day-5",
+   "unitNo": 15,
+   "candidates": 15,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 76,
+   "course": "feelings-day-1",
+   "unitNo": 16,
+   "candidates": 19,
+   "A": "unit-fit-feelings",
+   "B": "unit-fit-feelings",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 77,
+   "course": "feelings-day-2",
+   "unitNo": 16,
+   "candidates": 19,
+   "A": "unit-fit-garden-trip",
+   "B": "unit-fit-garden-trip",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 78,
+   "course": "feelings-day-3",
+   "unitNo": 16,
+   "candidates": 19,
+   "A": "unit-fit-outside-review",
+   "B": "unit-fit-outside-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 79,
+   "course": "feelings-day-4",
+   "unitNo": 16,
+   "candidates": 19,
+   "A": "unit-fit-snack-party",
+   "B": "unit-fit-snack-party",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 80,
+   "course": "feelings-day-5",
+   "unitNo": 16,
+   "candidates": 19,
+   "A": "unit-fit-animal-homes",
+   "B": "unit-fit-animal-homes",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 81,
+   "course": "garden-trip-day-1",
+   "unitNo": 17,
+   "candidates": 19,
+   "A": "unit-fit-dress-up",
+   "B": "unit-fit-dress-up",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 82,
+   "course": "garden-trip-day-2",
+   "unitNo": 17,
+   "candidates": 19,
+   "A": "unit-fit-body-friends",
+   "B": "unit-fit-body-friends",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 83,
+   "course": "garden-trip-day-3",
+   "unitNo": 17,
+   "candidates": 19,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 84,
+   "course": "garden-trip-day-4",
+   "unitNo": 17,
+   "candidates": 19,
+   "A": "unit-fit-big-small",
+   "B": "unit-fit-big-small",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 85,
+   "course": "garden-trip-day-5",
+   "unitNo": 17,
+   "candidates": 19,
+   "A": "unit-fit-everyday-review",
+   "B": "unit-fit-everyday-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 86,
+   "course": "outside-review-day-1",
+   "unitNo": 18,
+   "candidates": 19,
+   "A": "unit-fit-breakfast",
+   "B": "unit-fit-breakfast",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 87,
+   "course": "outside-review-day-2",
+   "unitNo": 18,
+   "candidates": 19,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 88,
+   "course": "outside-review-day-3",
+   "unitNo": 18,
+   "candidates": 19,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 89,
+   "course": "outside-review-day-4",
+   "unitNo": 18,
+   "candidates": 19,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 90,
+   "course": "outside-review-day-5",
+   "unitNo": 18,
+   "candidates": 19,
+   "A": "unit-fit-warm-cold",
+   "B": "unit-fit-warm-cold",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 91,
+   "course": "hands-help-day-1",
+   "unitNo": 19,
+   "candidates": 20,
+   "A": "unit-fit-hands-help",
+   "B": "unit-fit-hands-help",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 92,
+   "course": "hands-help-day-2",
+   "unitNo": 19,
+   "candidates": 20,
+   "A": "unit-fit-my-family",
+   "B": "unit-fit-my-family",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 93,
+   "course": "hands-help-day-3",
+   "unitNo": 19,
+   "candidates": 20,
+   "A": "unit-fit-move-together",
+   "B": "unit-fit-move-together",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 94,
+   "course": "hands-help-day-4",
+   "unitNo": 19,
+   "candidates": 20,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 95,
+   "course": "hands-help-day-5",
+   "unitNo": 19,
+   "candidates": 20,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 96,
+   "course": "feet-go-day-1",
+   "unitNo": 20,
+   "candidates": 31,
+   "A": "unit-fit-animal-sounds",
+   "B": "unit-fit-animal-sounds",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 97,
+   "course": "feet-go-day-2",
+   "unitNo": 20,
+   "candidates": 31,
+   "A": "unit-fit-color-room",
+   "B": "unit-fit-color-room",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 98,
+   "course": "feet-go-day-3",
+   "unitNo": 20,
+   "candidates": 31,
+   "A": "unit-fit-colors-race-01",
+   "B": "unit-fit-colors-race-01",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 99,
+   "course": "feet-go-day-4",
+   "unitNo": 20,
+   "candidates": 31,
+   "A": "unit-fit-count-picnic",
+   "B": "unit-fit-count-picnic",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 100,
+   "course": "feet-go-day-5",
+   "unitNo": 20,
+   "candidates": 31,
+   "A": "unit-fit-family-trip",
+   "B": "unit-fit-family-trip",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 101,
+   "course": "look-listen-day-1",
+   "unitNo": 21,
+   "candidates": 31,
+   "A": "unit-fit-feet-go",
+   "B": "unit-fit-feet-go",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 102,
+   "course": "look-listen-day-2",
+   "unitNo": 21,
+   "candidates": 31,
+   "A": "unit-fit-island-review",
+   "B": "unit-fit-island-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 103,
+   "course": "look-listen-day-3",
+   "unitNo": 21,
+   "candidates": 31,
+   "A": "unit-fit-look-listen",
+   "B": "unit-fit-look-listen",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 104,
+   "course": "look-listen-day-4",
+   "unitNo": 21,
+   "candidates": 31,
+   "A": "unit-fit-night-day",
+   "B": "unit-fit-night-day",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 105,
+   "course": "look-listen-day-5",
+   "unitNo": 21,
+   "candidates": 31,
+   "A": "unit-fit-opposite-play",
+   "B": "unit-fit-opposite-play",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 106,
+   "course": "night-day-day-1",
+   "unitNo": 22,
+   "candidates": 31,
+   "A": "unit-fit-together-review",
+   "B": "unit-fit-together-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 107,
+   "course": "night-day-day-2",
+   "unitNo": 22,
+   "candidates": 31,
+   "A": "unit-fit-feelings",
+   "B": "unit-fit-feelings",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 108,
+   "course": "night-day-day-3",
+   "unitNo": 22,
+   "candidates": 31,
+   "A": "unit-fit-garden-trip",
+   "B": "unit-fit-garden-trip",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 109,
+   "course": "night-day-day-4",
+   "unitNo": 22,
+   "candidates": 31,
+   "A": "unit-fit-outside-review",
+   "B": "unit-fit-outside-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 110,
+   "course": "night-day-day-5",
+   "unitNo": 22,
+   "candidates": 31,
+   "A": "unit-fit-snack-party",
+   "B": "unit-fit-snack-party",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 111,
+   "course": "snack-party-day-1",
+   "unitNo": 23,
+   "candidates": 31,
+   "A": "unit-fit-animal-homes",
+   "B": "unit-fit-animal-homes",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 112,
+   "course": "snack-party-day-2",
+   "unitNo": 23,
+   "candidates": 31,
+   "A": "unit-fit-dress-up",
+   "B": "unit-fit-dress-up",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 113,
+   "course": "snack-party-day-3",
+   "unitNo": 23,
+   "candidates": 31,
+   "A": "unit-fit-body-friends",
+   "B": "unit-fit-body-friends",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 114,
+   "course": "snack-party-day-4",
+   "unitNo": 23,
+   "candidates": 31,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 115,
+   "course": "snack-party-day-5",
+   "unitNo": 23,
+   "candidates": 31,
+   "A": "unit-fit-big-small",
+   "B": "unit-fit-big-small",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 116,
+   "course": "together-review-day-1",
+   "unitNo": 24,
+   "candidates": 31,
+   "A": "unit-fit-everyday-review",
+   "B": "unit-fit-everyday-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 117,
+   "course": "together-review-day-2",
+   "unitNo": 24,
+   "candidates": 31,
+   "A": "unit-fit-breakfast",
+   "B": "unit-fit-breakfast",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 118,
+   "course": "together-review-day-3",
+   "unitNo": 24,
+   "candidates": 31,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 119,
+   "course": "together-review-day-4",
+   "unitNo": 24,
+   "candidates": 31,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 120,
+   "course": "together-review-day-5",
+   "unitNo": 24,
+   "candidates": 31,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 121,
+   "course": "color-room-day-1",
+   "unitNo": 25,
+   "candidates": 31,
+   "A": "unit-fit-warm-cold",
+   "B": "unit-fit-warm-cold",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 122,
+   "course": "color-room-day-2",
+   "unitNo": 25,
+   "candidates": 31,
+   "A": "unit-fit-hands-help",
+   "B": "unit-fit-hands-help",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 123,
+   "course": "color-room-day-3",
+   "unitNo": 25,
+   "candidates": 31,
+   "A": "unit-fit-my-family",
+   "B": "unit-fit-my-family",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 124,
+   "course": "color-room-day-4",
+   "unitNo": 25,
+   "candidates": 31,
+   "A": "unit-fit-move-together",
+   "B": "unit-fit-move-together",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 125,
+   "course": "color-room-day-5",
+   "unitNo": 25,
+   "candidates": 31,
+   "A": "unit-fit-colors",
+   "B": "unit-fit-colors",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 126,
+   "course": "count-picnic-day-1",
+   "unitNo": 26,
+   "candidates": 31,
+   "A": "unit-fit-numbers",
+   "B": "unit-fit-numbers",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 127,
+   "course": "count-picnic-day-2",
+   "unitNo": 26,
+   "candidates": 31,
+   "A": "unit-fit-animal-sounds",
+   "B": "unit-fit-animal-sounds",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 128,
+   "course": "count-picnic-day-3",
+   "unitNo": 26,
+   "candidates": 31,
+   "A": "unit-fit-color-room",
+   "B": "unit-fit-color-room",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 129,
+   "course": "count-picnic-day-4",
+   "unitNo": 26,
+   "candidates": 31,
+   "A": "unit-fit-colors-race-01",
+   "B": "unit-fit-colors-race-01",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 130,
+   "course": "count-picnic-day-5",
+   "unitNo": 26,
+   "candidates": 31,
+   "A": "unit-fit-count-picnic",
+   "B": "unit-fit-count-picnic",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 131,
+   "course": "family-trip-day-1",
+   "unitNo": 27,
+   "candidates": 31,
+   "A": "unit-fit-family-trip",
+   "B": "unit-fit-family-trip",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 132,
+   "course": "family-trip-day-2",
+   "unitNo": 27,
+   "candidates": 31,
+   "A": "unit-fit-feet-go",
+   "B": "unit-fit-feet-go",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 133,
+   "course": "family-trip-day-3",
+   "unitNo": 27,
+   "candidates": 31,
+   "A": "unit-fit-island-review",
+   "B": "unit-fit-island-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 134,
+   "course": "family-trip-day-4",
+   "unitNo": 27,
+   "candidates": 31,
+   "A": "unit-fit-look-listen",
+   "B": "unit-fit-look-listen",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 135,
+   "course": "family-trip-day-5",
+   "unitNo": 27,
+   "candidates": 31,
+   "A": "unit-fit-night-day",
+   "B": "unit-fit-night-day",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 136,
+   "course": "animal-sounds-day-1",
+   "unitNo": 28,
+   "candidates": 31,
+   "A": "unit-fit-opposite-play",
+   "B": "unit-fit-opposite-play",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 137,
+   "course": "animal-sounds-day-2",
+   "unitNo": 28,
+   "candidates": 31,
+   "A": "unit-fit-together-review",
+   "B": "unit-fit-together-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 138,
+   "course": "animal-sounds-day-3",
+   "unitNo": 28,
+   "candidates": 31,
+   "A": "unit-fit-feelings",
+   "B": "unit-fit-feelings",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 139,
+   "course": "animal-sounds-day-4",
+   "unitNo": 28,
+   "candidates": 31,
+   "A": "unit-fit-garden-trip",
+   "B": "unit-fit-garden-trip",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 140,
+   "course": "animal-sounds-day-5",
+   "unitNo": 28,
+   "candidates": 31,
+   "A": "unit-fit-outside-review",
+   "B": "unit-fit-outside-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 141,
+   "course": "opposite-play-day-1",
+   "unitNo": 29,
+   "candidates": 31,
+   "A": "unit-fit-snack-party",
+   "B": "unit-fit-snack-party",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 142,
+   "course": "opposite-play-day-2",
+   "unitNo": 29,
+   "candidates": 31,
+   "A": "unit-fit-animal-homes",
+   "B": "unit-fit-animal-homes",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 143,
+   "course": "opposite-play-day-3",
+   "unitNo": 29,
+   "candidates": 31,
+   "A": "unit-fit-dress-up",
+   "B": "unit-fit-dress-up",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 144,
+   "course": "opposite-play-day-4",
+   "unitNo": 29,
+   "candidates": 31,
+   "A": "unit-fit-body-friends",
+   "B": "unit-fit-body-friends",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 145,
+   "course": "opposite-play-day-5",
+   "unitNo": 29,
+   "candidates": 31,
+   "A": "unit-fit-sky-things",
+   "B": "unit-fit-sky-things",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 146,
+   "course": "island-review-day-1",
+   "unitNo": 30,
+   "candidates": 31,
+   "A": "unit-fit-big-small",
+   "B": "unit-fit-big-small",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 147,
+   "course": "island-review-day-2",
+   "unitNo": 30,
+   "candidates": 31,
+   "A": "unit-fit-everyday-review",
+   "B": "unit-fit-everyday-review",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 148,
+   "course": "island-review-day-3",
+   "unitNo": 30,
+   "candidates": 31,
+   "A": "unit-fit-breakfast",
+   "B": "unit-fit-breakfast",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 149,
+   "course": "island-review-day-4",
+   "unitNo": 30,
+   "candidates": 31,
+   "A": "unit-fit-animals",
+   "B": "unit-fit-animals",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 150,
+   "course": "island-review-day-5",
+   "unitNo": 30,
+   "candidates": 31,
+   "A": "unit-fit-my-room",
+   "B": "unit-fit-my-room",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 151,
+   "course": "colors-race-01-day-1",
+   "unitNo": 31,
+   "candidates": 31,
+   "A": "unit-fit-first-picnic",
+   "B": "unit-fit-first-picnic",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 152,
+   "course": "colors-race-01-day-2",
+   "unitNo": 31,
+   "candidates": 31,
+   "A": "unit-fit-warm-cold",
+   "B": "unit-fit-warm-cold",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 153,
+   "course": "colors-race-01-day-3",
+   "unitNo": 31,
+   "candidates": 31,
+   "A": "unit-fit-hands-help",
+   "B": "unit-fit-hands-help",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 154,
+   "course": "colors-race-01-day-4",
+   "unitNo": 31,
+   "candidates": 31,
+   "A": "unit-fit-my-family",
+   "B": "unit-fit-my-family",
+   "C": "unit-fit-animal-homes"
+  },
+  {
+   "n": 155,
+   "course": "colors-race-01-day-5",
+   "unitNo": 31,
+   "candidates": 31,
+   "A": "unit-fit-move-together",
+   "B": "unit-fit-move-together",
+   "C": "unit-fit-animal-homes"
+  }
+ ]
+}

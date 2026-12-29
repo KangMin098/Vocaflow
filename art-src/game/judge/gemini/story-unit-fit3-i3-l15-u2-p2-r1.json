@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u2-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 동일한 흑백 축구공 하나가 연한 나무색 종이 탁자 위에 깔끔하고 명확하게 배치되어 있습니다. 질감과 색감 모두 기준에 부합합니다.",
+    "seen": [
+      "soccer ball 1개",
+      "탁자",
+      "민트색 벽"
+    ],
+    "gaze": "사물 단독 배치로 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:32:15.039Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u2/p2.r1.png",
+    "image_sha256": "4c5770642d8c021ddfdebb8aaa0dcaed8aa713ae319ce48ad46ee51a16f54511",
+    "seconds": 8,
+    "tokens": 9918
+  }
+}

@@ -4,6 +4,8 @@
 // 계약 판 1 §4: elements.release='dev' 는 개발 환경에서만 읽힌다(dev-release.ts). 앱은 거기에 「테스트 자녀」 조건을 더한다.
 // 표시가 붙은 꾸러미가 아직 없어(2026-12-15 DB 0권) 그 사이에는 「AI 검수까지 끝난 draft」(isDevReviewedDraft)도 같은 조건으로 읽는다 — 표시가 생기면 없앨 것.
 import 'server-only'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
+import { animeIllustrations } from '@/lib/play-content/story-anime'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
 import { toGuideView, type GuideView } from '@/lib/play-content/guide-view'
@@ -11,9 +13,10 @@ import { readPremeet } from '@/lib/play-factory/story-words'
 import { planStoryMeet, sceneChoices, STORY_MEET, type StoryMeetWord } from '@/lib/play-content/story-meet'
 import { bookCoverage } from '@/lib/play-content/book-reads'
 import { wordClipSrc } from '@/lib/play-content/voice'
-import { readNarrationV2 } from '@/lib/play-content/narration'
+import { listenVoiceSet, readNarrationV2 } from '@/lib/play-content/narration'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { bundleRelease, currentReleaseEnv, isReadableRelease } from '@/lib/play-factory/dev-release'
+import { productionAudioReadable } from '@/lib/play-factory/audio-provenance'
 import { readDevGates } from '@/lib/play-factory/open-book-gate'
 
 /** 두 벌 낭독의 한 클립(계약 판 2 §10) — 주소·해시·길이만 아이 쪽으로 */
@@ -63,6 +66,8 @@ export function isDevReviewedDraft(guide: PlayGuidePack | null | undefined, revi
 export function guideReadable(row: { status: string; revision: number; elements: { guide?: PlayGuidePack } & Record<string, unknown> }, childId: string, env: Record<string, string | undefined> = process.env): { ok: boolean; devOnly: boolean } {
   const release = bundleRelease(row.elements)
   if (!isReadableRelease(release, currentReleaseEnv(env.NODE_ENV))) return { ok: false, devOnly: false }
+  // 소리 길 결정(audio-provenance.ts) — 운영 환경은 Gemini · 출처 모름 소리가 든 꾸러미를 읽히지 않는다. 개발 · 시험은 그대로.
+  if (!productionAudioReadable(row.elements, env.NODE_ENV)) return { ok: false, devOnly: false }
   if (row.status === 'approved' && release === 'prod') return { ok: true, devOnly: false }
   if (!devGuideBranchOpen(childId, env)) return { ok: false, devOnly: true }
   // 계약 판 11 — 개발 발행이 이끎 관문을 통과한 것일 때만(dev_gates 에 'guide', 칸 없는 옛 발행 = 이끎 관문). 읽어 줄 책·그림 산책만 통과한 발행은 이끎이 아니다.
@@ -88,8 +93,10 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
   // 쪽 글: 꾸러미의 쪽 글이 있으면 그것, 없으면 원작 쪽 글(StoryWeaver 삽화 alt = 그 쪽 본문).
   // 두 벌 낭독: 쪽마다 문장 목록. 해시·길이가 없는 클립은 readNarrationV2 가 버린다.
   const clip = (c: { url: string; sha256: string; seconds: number } | undefined): GuideVoiceClip | null => c && /^https?:\/\//.test(c.url) ? { url: c.url, sha256: c.sha256.toLowerCase(), seconds: c.seconds } : null
+  // 계약 판 9 §25: 이야기 벌이 모든 문장에 없으면 듣기도 또렷한 벌(한 책 안에서 두 목소리를 섞지 않는다).
+  const storyOk = listenVoiceSet(row.elements) !== 'clear'
   const voiceOf = (page: number): GuideVoiceSentence[] | undefined => {
-    const list = v2?.sentences.filter(s => s.page === page).map(s => ({ text: s.text, story: clip(s.story), clear: clip(s.clear) }))
+    const list = v2?.sentences.filter(s => s.page === page).map(s => ({ text: s.text, story: storyOk ? clip(s.story) : null, clear: clip(s.clear) }))
     return list && list.length ? list : undefined
   }
   const pages = ills.map((ill, i) => {
@@ -97,7 +104,7 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
     const list = voiceOf(i + 1)
     const clean = (s: string) => s.trim().replace(/\s+/g, ' ')
     const voice = list && clean(list.map(v => v.text).join(' ')) === clean(text) ? list : undefined
-    return { image: ill.url!, imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text, audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
+    return { image: reviewedStoryImage(ill.url!, i, text), imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text, audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
   })
   const voiced = (page: GuideBookPage) => page.voice ? page.voice.every(s => s.story || s.clear) : !!page.audio
   const twoVoice = !!v2?.sentences.length
@@ -157,7 +164,7 @@ export async function readGuideRows(db: SupabaseClient, statuses: string[], fail
     ? await db.from('library_books').select('id,title,cover_image_url,illustrations,stem:curation_metadata->play_stem_unit').in('id', ids)
     : await db.from('library_books').select('id,title,cover_image_url,illustrations').in('id', ids)
   if (books.error || !Array.isArray(books.data)) return unavailable()
-  return { bundles: [...latest.values()], books: new Map((books.data as BookRow[]).map(book => [book.id, book])) }
+  return { bundles: [...latest.values()], books: new Map((books.data as BookRow[]).map(book => [book.id, { ...book, illustrations: book.illustrations ? animeIllustrations(book.id, book.illustrations, process.env.PLAY_FRIENDS === '1') : book.illustrations }])) }
 }
 
 /** 서버 전용: 정답이 든 원본 꾸러미(판정·한 줄용). 아이 화면으로 내보내지 않는다. */

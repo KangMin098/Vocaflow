@@ -14,7 +14,7 @@
 //    (코드 기본값 · DB 공개 상태는 바꾸지 않는다.) 학습지도에서 넘어오는 길은 엔진 스위치(CSAT_MAP_ENGINE=v5)도 켜야 보인다.
 //    WORKF_PHASE=p2 가 아니면 전부 건너뛴다 — 건너뜀은 통과가 아니다.
 // ⚠️ 개발 DB 에 실제로 쓴다(합성 계정의 판단 · 확인 문항 · 응답지 · 노출 원장). 분석 이벤트는 가로챈다.
-// 실패 단계는 `[work-f] FAIL · …` 로 남고 요청서 번호(E2E-A-n · D:/workspace/work-f-data/requests/e2e.md)를 주석에 단다.
+// 실패 단계는 `[work-f] FAIL · …` 로 남고 요청서 번호(E2E-A-n · D:/workspace/projects/_workspace-materials/work-f-data/requests/e2e.md)를 주석에 단다.
 
 import crypto from 'node:crypto'
 

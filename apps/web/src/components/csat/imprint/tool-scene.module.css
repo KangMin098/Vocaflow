@@ -1,0 +1,31 @@
+/* apps/web/src/components/csat/imprint/tool-scene.module.css
+ * 네 도구의 입체 장면 — 그림 색은 Blender 재질(scripts/csat/tools3d/build.py)이 갖는다. 여기서는 자리와 조작만.
+ * 주황은 그림에서도 「바뀐 곳」(맞대는 판의 걸린 토막) 하나뿐이다.
+ */
+.sheet { position: absolute; inset: 0; background-repeat: no-repeat; }
+.sheet[data-pop='true'] { animation: tool-pop .5s var(--im-ease) both; }
+@keyframes tool-pop { from { opacity: .2; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.wait { position: absolute; inset: 0; display: grid; place-items: center; }
+.wait > svg { width: 44%; }
+.mini, .big, .build { position: relative; display: block; width: 100%; aspect-ratio: 8 / 5; }
+
+.stage { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin: 0; }
+.big { max-width: 560px; margin-inline: auto; }
+.hint { font-size: 15px; color: var(--im-sub); text-align: center; }
+.steps { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.step { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: center; width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--im-line); border-radius: 10px; background: var(--im-panel); color: var(--im-ink); font: inherit; font-size: 15px; line-height: 1.45; text-align: left; cursor: pointer; transition: background .2s, border-color .2s; }
+.step b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--im-ground); font-size: 13px; }
+.step:hover { border-color: var(--im-past); }
+.step[aria-current='step'] { border-color: var(--im-ask); background: var(--im-askbg); }
+.step[aria-current='step'] b { background: var(--im-ask); color: var(--im-panel); }
+.step:focus-visible { outline: 2px solid var(--im-ask); outline-offset: 2px; }
+.scrub { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 13px; color: var(--im-sub); }
+.scrub > span { flex: none; }
+.scrub input { flex: 1; min-width: 0; height: 28px; accent-color: var(--im-ask); cursor: grab; }
+.scrub input:active { cursor: grabbing; }
+.scrub input:focus-visible { outline: 2px solid var(--im-ask); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[data-pop='true'] { animation: none; }
+  .step { transition: none; }
+}

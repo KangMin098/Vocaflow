@@ -1,0 +1,28 @@
+{
+  "story-unit-fit3-i3-l11-u1-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "주황색 종이 트럭 한 대가 화면 중앙에 크게 보이며 적재함은 비어 있다. 배나 운전자 등 다른 대상이 없고, 종이의 결과 두께, 따뜻한 조명이 기준 그림과 잘 어울린다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r1",
+    "date": "2026-12-24"
+  }
+}

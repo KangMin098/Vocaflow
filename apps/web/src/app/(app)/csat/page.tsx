@@ -59,6 +59,7 @@ import { loadTypeNames } from '@/lib/csat/diagnosis/report'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { itemTypeMap, railExams } from '@/lib/csat/rail-data'
 import { spaceHeadline } from '@/lib/csat/space-model'
+import { LEDGER_TYPE_COUNT } from '@/lib/csat/imprint/roots'
 import { loadTrapExamples } from '@/lib/csat/trap-atlas-examples'
 
 export const dynamic = 'force-dynamic'
@@ -67,8 +68,9 @@ export const dynamic = 'force-dynamic'
 // 조용히 낡는다(AGENTS I5 — 같은 이유로 화면 안의 수도 전부 계산값이다).
 export function generateMetadata(): Metadata {
   const head = spaceHeadline()
+  // 유형 수는 방법 원장의 유형 수(seq 12 A0) — 함정 지도(trap-atlas)는 함정 표본이 없는 유형(도표)을 세지 않아 하나 적다
   return {
-    title: `기출분석공간 — 유형 ${head.types} · 함정 ${head.traps}`,
+    title: `기출분석공간 — 유형 ${LEDGER_TYPE_COUNT} · 함정 ${head.traps}`,
     description: '평가원 기출의 유형과 오답 제조법을 한 판에 놓고 고르고, 멈춘 자리에서 이어 갑니다.',
   }
 }
@@ -190,5 +192,5 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
     }
   }
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
-  return <HomeLanding goalToday={goalToday} exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck || entry || bundlesEnabled() ? <>{bundlesEnabled() ? <BundleStart /> : null}{entry}{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
+  return <HomeLanding goalToday={goalToday} imprint={bundlesEnabled() ? { firstHref: '/csat/bundle' } : null} exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck || entry || bundlesEnabled() ? <>{bundlesEnabled() ? <BundleStart /> : null}{entry}{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
 }

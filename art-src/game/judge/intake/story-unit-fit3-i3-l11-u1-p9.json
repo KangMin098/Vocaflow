@@ -1,0 +1,57 @@
+{
+  "id": "story-unit-fit3-i3-l11-u1-p9",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u1/p9.png",
+  "sha256": "021e0f0e6d88d3d8553d950a2b085328365af69fa21d83d78b563831c9626a2d",
+  "must_show": [
+    "Dad (dad master) on the pier, left",
+    "the boat (boat master) on the sea, right",
+    "Dad looking at the boat"
+  ],
+  "must_not_show": [
+    "a big ship",
+    "Pip",
+    "a second boat",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "Dad 1 (왼쪽 부두)",
+    "작은 돛배 1 (오른쪽 바다)",
+    "나무 부두 1",
+    "바다·하늘 바탕"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u1-p9-r2.json",
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

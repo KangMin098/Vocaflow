@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "model": "unconfirmed",
+    "review_type": "ai_review",
+    "independent": true,
+    "image_sha256": "f04f385dadf522061e05f6a62493d44bc1e740fbad168a54e7ec679394ed3b77",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "verdict": "fail",
+  "checks": {
+    "island3_identity": "pass",
+    "material": "pass",
+    "daylight": "pass",
+    "continuous_route": "fail",
+    "stream_crossing": "pass",
+    "five_zones": "defer",
+    "unobstructed_path": "fail",
+    "no_text_logo_human": "pass",
+    "no_baked_markers_characters": "pass"
+  },
+  "findings": [
+    {
+      "criterion": "continuous_route",
+      "location": "1536x1024: dock approximately (175,850); path end approximately (390,690); lower path end approximately (650,875)",
+      "note": "The path from the dock terminates in grass at its pointed end. The separate lower path begins or ends beneath flowers and does not visibly connect to the dock path; therefore no continuous route from shore to xylophone is established.",
+      "fix": "Connect the shore path to the main winding route as a single clearly visible path and keep flowers off the connection."
+    },
+    {
+      "criterion": "five_zones",
+      "note": "There are several open areas, but five distinct route zones and their capacity for six markers each cannot be confirmed while the route is broken. Exact placement of 30 markers requires separate application coordinate verification."
+    }
+  ],
+  "note": "Waterfall, stream, rainbow xylophone bridge, papercraft materials and midday colors match the reference; no baked progress markers or characters are visible. The wooden bridge spans the stream, but the route from the dock is disconnected."
+}

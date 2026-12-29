@@ -1,0 +1,352 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "screens": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg0.jpg",
+        "sha256": "4dc3f7d911f49816906c1a3fa507bca4fca80f1234067a7ab91fb948657853bf"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/stage/1024-chant-1.jpg",
+          "sha256": "84e8a149215e96cc63ba122da93821105e7116d39360dc94f2f28a7b6d4cbbe9"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-final-1.jpg",
+          "sha256": "4aab857c49f51d3c034cdc674aaa989d4d4cea318389f1bfbc3865d8f3b0f618"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-initial-1.jpg",
+          "sha256": "56f3533d7d9c53d72876c651fa4ea2b0d990dd3ca0bbe9d0caac8d619176ba22"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-letter-tiles-1.jpg",
+          "sha256": "183c20eeede68629144cec38d4a45c91997b0c0f57e2dfadd2642c2a46221dc9"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-listen-1.jpg",
+          "sha256": "7a9a267e7616925f3ed9d84606156932a3baca08f5305c1f0b569b58ec891701"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-listen-order-1.jpg",
+          "sha256": "02cf8c23322738c6596006d780b8ac84ddc2e4e6d298c5f933a4d5fe4a51a4f3"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-missing-letter-1.jpg",
+          "sha256": "a4cccac0ae92522639d06d635b15eb7cc12059a1726e919b0e5b65e35d1b2e34"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-odd-one-out-1.jpg",
+          "sha256": "99b38559330f6eb161833817478321c1c1da1e56893736997cfd1b98b50253d5"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-picture-card-1.jpg",
+          "sha256": "d99ae1e2e3304ff74a9b08fdfb09b2c45a388338c9fc9a4beafe2dc7ded8c273"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-picture-match-1.jpg",
+          "sha256": "b7efe7a7674bc269586ae8bbb1460eb997f331c3108029aae68d46fa32e6368f"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-read-match-1.jpg",
+          "sha256": "063e07fcf27302b2cfc5b4b7c3540fdb7b0f816e5e3c8bdf74e2b4bb31e91e6e"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-read-pick-1.jpg",
+          "sha256": "4714f3d426afaa18b4a0031c3c40d528b57a39635565012741282811efcb88eb"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-repeat-1.jpg",
+          "sha256": "ed80ab6e65813c4df9fcdb362b0c3d0fbef63f37f845dd9a4ba2abc3aa648786"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-rhyme-match-1.jpg",
+          "sha256": "fd280e151adc9c7e0ed1224b76d1b4654b0399ec6fae133abd46e09fab28e471"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-sentence-blank-1.jpg",
+          "sha256": "cee401e6a90c7f39043b50b2ea1988acc56a99544008a203d4f46c6adfc08b02"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-sentence-picture-1.jpg",
+          "sha256": "61f2ce6f06d81a38aa27e3d9078f938e8ec4d3a228a4dc9e407811464c1710f6"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg16.jpg",
+        "sha256": "152f850bf42b97248fffba5e59eeabe2f6be56f4b5eb80f4c87bf0ab526bc6d5"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/stage/1024-sound-compare-1.jpg",
+          "sha256": "45fd1273e0b883e2c6894a4265974711930efbcbace0b8381af5ada5e89433d6"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-spell-pick-1.jpg",
+          "sha256": "48e9714129201b6343c9f79ca4c4a6b48d68e7df679ea70ede17156f8b5062d8"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-word-bingo-1.jpg",
+          "sha256": "64255670b6a207256cb822073f4010ba33198bf940abca1b03278185416d3801"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-word-change-1.jpg",
+          "sha256": "404f2a1167f97e82269fb649cc8a4c07f0145dd29189ca13a8d1bda329e7363b"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-word-change-retry.jpg",
+          "sha256": "57f37a16c09b60226cf33edb150f4f3a9c2c7c30da6a25d70848cb3410c5b1ff"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-word-change-solved.jpg",
+          "sha256": "9fac3aedc8fdabbabd9ce4a05343a15cfd8115595cb69d528cfa542f5d2a02a8"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-word-sort-1.jpg",
+          "sha256": "ecf794b4776f6e6d508cb0a6925ff8b8af2d310afdedd263b7f7adb9f647cc4c"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-chant-1.jpg",
+          "sha256": "6da7f8682c6932c47eba75c4026218934d4a38c4cf83aed4c162369542a6e77f"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-final-1.jpg",
+          "sha256": "5c6869c51b73d2a8b47bb37ebdbb720cbfa901dcd128d152c9c12eece7fcb951"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-initial-1.jpg",
+          "sha256": "eb549daf5ccd9b326bf1102ccf7a5bb0402598d37b3a44322439bd56711ca950"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-letter-tiles-1.jpg",
+          "sha256": "eb10e75c83dd891855ba8f84d12d19507be9c33b9931cdd79532f132207ba683"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-listen-1.jpg",
+          "sha256": "2fbc2ab91318c9bea083494278d4aff9c6eaa3e2b8fd2e635c3ee3228aed729b"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-listen-order-1.jpg",
+          "sha256": "50ce43cb2826779801724f900d710f19d4b81d0c15376e6e666c04d45fee1a2d"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-missing-letter-1.jpg",
+          "sha256": "7a11b0a4bd6fd452d7f7ba31e9a023182d66e2fa1ba6937669ad210dc30051b2"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-odd-one-out-1.jpg",
+          "sha256": "db2cbcb8b445150a56d17baecc5095ea93eb81e4da0f944a0d7688e04405e9d4"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-picture-card-1.jpg",
+          "sha256": "28e7e1851b93523d6fb7ed4edf122d581196c1bc08c5505edcca2440e4355d4e"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg32.jpg",
+        "sha256": "404bdf38eb53c0779bfd7e661026353a47d6735829148aed5ad4882e50ebb385"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/stage/1180-picture-match-1.jpg",
+          "sha256": "7fb7357245b452db51f2647394dbec459b3a66b233e95f10f60a1c18a00205c7"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-read-match-1.jpg",
+          "sha256": "570aba09cb16534ac0e4527438362de2a3a498bb606b1374833de1a1c2b40aed"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-read-pick-1.jpg",
+          "sha256": "d8a5564dcc11b2052520cff33a47f274ac6ee1a810ad312ca7dd0bd9257ecd90"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-repeat-1.jpg",
+          "sha256": "10e677040bb588dcd995114049a5522a79ccd82ec7d298e1946b30eaafd001d8"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-rhyme-match-1.jpg",
+          "sha256": "450a3a5570a391d5b5345a97102fa8169edf1fc769aea8dc75285d89f159006f"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-sentence-blank-1.jpg",
+          "sha256": "af1daecf5cd7a4c6383f2c42433b20926fbfe54da63a56c5406de4d39e88691a"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-sentence-picture-1.jpg",
+          "sha256": "d6b3065569742e98cf41acce60d5949c78a84052f814fa17f2aff361a305eb17"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-sound-compare-1.jpg",
+          "sha256": "fcd17d5bcc02f593fc02d28dea6772d3cfc5c589a2641024c9a9fac239a198bf"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-spell-pick-1.jpg",
+          "sha256": "7eb6daa105c94bda644d5cb6ab63d56b7cd81d14fb6a7b9624d45fde62ea9e96"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-bingo-1.jpg",
+          "sha256": "80f62f62158e0a6804fdb0dd6840f4c37fc342c216547f3a355acd930e1df2fd"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-change-1.jpg",
+          "sha256": "86073e59b4709438ae482186dc129f74b6ef1797106a6d283db3dbfe854b39a4"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-change-retry.jpg",
+          "sha256": "5eab3b02d58008b715523f80c210baa117d6fcb4c8bb876cef7f3fd76e5e03d8"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-change-solved.jpg",
+          "sha256": "e5fa6a1d8fda12eca3740e72e772e3367c1d1b2f984d9ee313d1ac56fdc9d700"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-sort-1.jpg",
+          "sha256": "4e37168e92fd12a2169571c45224c8db564140084925b3891f1d0d06908c101c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-0.jpg",
+          "sha256": "d0d476e5605b1a54935ff1bb0e0f3de1e10316b5e54abf66932a8b4f1a8eb832"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-1.jpg",
+          "sha256": "2b286f130c86a4ff8a1accee5101af34e329fc72326261e33ff99ab18bdabb56"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg48.jpg",
+        "sha256": "70e21672a3de49d9beae4bc644b928c639f5c4dbe622c9f08ea6829637c1e4c5"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-2.jpg",
+          "sha256": "89b44cf5e24a2ec09e79664b6112e4b550893bf774b0f8a520c6cfce5c4d914b"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-3.jpg",
+          "sha256": "56a42fca1c25e3a75bb4f8e937b9057995d5e4819b2bbd33dd3d3587257acaea"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-4.jpg",
+          "sha256": "21477350eff38e9da947402b5226cf23740efdf6646231c3679a08a31a949fa3"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-0.jpg",
+          "sha256": "bd2b34254f28c0aa58326bef2487044a007ee33ba7cadcb7d137f349199fde6c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-1.jpg",
+          "sha256": "56c65f10ee8c79482c146d60e8c7224100f4c3eec7c8a008b637f8920cf47dc8"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-2.jpg",
+          "sha256": "7e4536723d30befc6702ba8118ffe2d623a85a41cf0757b7db8ebd5db253078c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-3.jpg",
+          "sha256": "2edc48e6ef531f54407e53ad4ef644683916b8e217ba4bd6e90201426d910b50"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-4.jpg",
+          "sha256": "e49d43c042cec1d75e1a5e2125815250044dcb8fe754d57a54ff8b5095440a74"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-0.jpg",
+          "sha256": "da1490da5dca603f71f5cf68237ea986a98777c885647cbf051b08f5118b1cf6"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-1.jpg",
+          "sha256": "322d2cdcd6a120379a51e8f48bae04caba60af34f20be38056b8d77efad29245"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-2.jpg",
+          "sha256": "bb401b58d622cf6dc5b90e91845f3788cc461ccdf61e1b57b18bf89ad1c1ce94"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-3.jpg",
+          "sha256": "fd5dfaea8f98a68e8b4b7254bcc2c525fd06974b8cb2258d701165b706f58d8f"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-4.jpg",
+          "sha256": "2fd1fafbd2c721a3bbc8c285ea36306b220e9e7f6ff5c735a859536901c48cd8"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-0.jpg",
+          "sha256": "86e94223e7474f8a81f23dd8988688e6f2bc7df489fbdca8b34cf75208a141ee"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-1.jpg",
+          "sha256": "4f19fbe97e29e5bcefc2179d67cf7a1e3a557a0c9a3ca0d7364819ec2a18a68f"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-2.jpg",
+          "sha256": "38fd714c3d92c1afd92091b74ef39bf22ee8867f414607bff1431ee80008d10b"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg64.jpg",
+        "sha256": "bb691958dc242268d1cb7909f06c08ae6da6c62734609d5be3d23446935a135e"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-3.jpg",
+          "sha256": "465c2984b73dc6ef39a10200f72f2ffbebc2144dcebf8c26c3d51d951ae4923c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-4.jpg",
+          "sha256": "3d7604feaf799cf8c4e26e15c399016e997df7eb81375bdbad8a38af4117f0c3"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-0.jpg",
+          "sha256": "21052b3463738303180e564da410604ce56c4803424d232ea378d626d6da6c4c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-1.jpg",
+          "sha256": "9d1fe437c8648dadf85cfa3cb3be76aa542a2d479d33e03f8bc8903d90a1f7d5"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-2.jpg",
+          "sha256": "8b502cd8d5e961f49c3f44057c33bf767e91f38e7de8e8e11b5e1accccee2132"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-3.jpg",
+          "sha256": "91fdc8af876d00c85596a8cd43f1f3040151919b245c5590cecd61aecd2fc6e5"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-4.jpg",
+          "sha256": "658a9b1d82cef9403e30fc3783308c6a2299ba00b8129fc5bc7a55fc920a6a54"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-0.jpg",
+          "sha256": "ebdcc1e4b9f4feb2b4e08611fa1b155f5f15e464b43c4ad4c53b94e92b5af9c3"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-1.jpg",
+          "sha256": "263f2738d547fa8c8caa44a0f8dd6528f6773b1b74a085150257902dbef21d10"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-2.jpg",
+          "sha256": "0863e4f3b3a8cec61e27d362c81e070926c2a6728ef367a2d94eb7d286c34fb5"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-3.jpg",
+          "sha256": "998f18660162d6ec737bab4bb87e6577fd6108a18ffe610e55de11b992c0e847"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-4.jpg",
+          "sha256": "e69ae2fe84d79ea523038108da80a6f82a1d26cb67b0d26836bdc8524ee57e10"
+        }
+      ]
+    }
+  ]
+}

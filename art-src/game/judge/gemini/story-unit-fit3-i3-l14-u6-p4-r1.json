@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l14-u6-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "문장대로 전경에 분홍색 꽃과 노란색 꽃이 각각 하나씩 크게 중심에 배치되었고, 원화 공원(l14u6-park)의 나무와 벤치가 배경에 일관되게 표현되어 통과입니다.",
+    "seen": [
+      "pink flower 1",
+      "yellow flower 1",
+      "tree 1",
+      "bench 1"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:15:40.739Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p4.r1.png",
+    "image_sha256": "3984d2a1e1c145e6056b380068af8cd60929f7538e27573a62b7e88d1a393791",
+    "seconds": 12,
+    "tokens": 12336
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l13-u2-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 pen, 1 letter",
+    "fix": null,
+    "note": "문장에 나온 파란색 펜 하나와 닫힌 흰색 편지봉투 하나가 화면에 깔끔하게 배치되어 있으며, 글자나 손 등 금지 요소 없이 앞 쪽(p1)과 동일한 종이 풀밭·하늘 배경 일관성을 완벽히 만족합니다.",
+    "seen": [
+      "blue pen 1",
+      "white envelope letter 1"
+    ],
+    "gaze": "사물만 있는 쪽으로 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:10:11.413Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p9.r1.png",
+    "image_sha256": "d898a155613eaf90500b896c5df03c742191b2366de9c2065aecdfeadd7525cf",
+    "seconds": 13,
+    "tokens": 10213
+  }
+}

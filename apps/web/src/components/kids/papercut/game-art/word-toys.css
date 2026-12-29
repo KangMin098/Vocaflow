@@ -1,0 +1,140 @@
+/* apps/web/src/components/kids/papercut/game-art/word-toys.css
+   낱말 놀잇감(r6 §3) — 물건 + 실로 매단 종이 꼬리표(영어 낱말) · 카드 쟁반(끌어 붙이기).
+   색: 꼬리표는 크림 종이, 말하는 동안 노랑, 붙이면 초록 — 색만으로 알리지 않게 붙인 꼬리표에는 핀(둥근 점)도 단다. */
+.wt-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.wt-toy {
+  position: absolute;
+  translate: -50% -100%;
+  height: var(--wt-h, 12vmin);
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  display: grid;
+  place-items: end center;
+  -webkit-tap-highlight-color: transparent;
+}
+.wt-art {
+  height: var(--wt-h, 12vmin);
+  width: auto;
+  max-width: none;
+  display: block;
+  filter: drop-shadow(0 4px 0 rgba(70, 45, 20, 0.22));
+  transform-origin: 50% 90%;
+}
+.wt-toy[data-motion='bob'] .wt-art { animation: wt-bob 3.4s ease-in-out infinite; }
+.wt-toy[data-motion='hop'] .wt-art { animation: wt-hop 4.2s cubic-bezier(0.4, 0, 0.3, 1) infinite; }
+@keyframes wt-bob { 50% { translate: 0 -5%; rotate: 2deg; } }
+@keyframes wt-hop {
+  0%, 62%, 100% { translate: 0 0; rotate: 0deg; }
+  72% { translate: 0 -34%; rotate: -18deg; }
+  84% { translate: 0 -8%; rotate: 10deg; }
+}
+
+/* 꼬리표 — 판정 통과 원화 prop-tag(빨간 끈 종이 꼬리표) 위에 낱말. 평면 색 면을 칠하지 않는다. */
+.wt-tag {
+  position: absolute;
+  top: 88%;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  padding: 0.5em 0.75em 0.62em 1.55em;
+  font-size: clamp(17px, 2.5vmin, 26px);
+  line-height: 1.1;
+  color: #3a2a1c;
+  rotate: -5deg;
+  transform-origin: 8% 30%;
+  white-space: nowrap;
+  transition: scale 220ms var(--play-spring, ease-out);
+  animation: wt-tag-sway 4.6s ease-in-out infinite;
+}
+.wt-tag-art, .wt-card-art, .wt-tray-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+  transition: filter 160ms ease;
+}
+.wt-tag-art { filter: drop-shadow(0 2px 0 rgba(90, 60, 30, 0.3)); }
+.wt-tag-word, .wt-card-word { position: relative; }
+.wt-toy[data-tag='right'] .wt-tag { top: 46%; left: 92%; translate: 0 -50%; }
+.wt-toy[data-tag='left'] .wt-tag { top: 46%; left: auto; right: 92%; translate: 0 -50%; padding: 0.5em 1.55em 0.62em 0.75em; transform-origin: 92% 30%; }
+.wt-toy[data-tag='left'] .wt-tag-art { scale: -1 1; }
+@keyframes wt-tag-sway { 50% { rotate: 3deg; } }
+/* 말하는 동안: 꼬리표 종이가 노랗게 물들고 커진다(원화에 색만 입힌다) */
+.wt-toy[data-saying] .wt-tag { scale: 1.22; }
+.wt-toy[data-saying] .wt-tag-art { filter: drop-shadow(0 2px 0 rgba(90, 60, 30, 0.3)) sepia(0.7) saturate(4.5) hue-rotate(-8deg) brightness(1.04); }
+/* 짝 맞추기 물건은 꼬리표를 숨겨 두었다가(소리만 듣고 카드 글자를 찾는다) 맞는 카드를 붙이면 그 자리에 돋아난다 */
+.wt-toy[data-tag-hidden] .wt-tag { visibility: hidden; }
+.wt-toy[data-pinned] .wt-tag { animation: wt-tag-pin 420ms var(--play-spring-bouncy, ease-out) both, wt-tag-sway 4.6s ease-in-out 420ms infinite; }
+@keyframes wt-tag-pin { from { scale: 0.3; opacity: 0; } to { scale: 1; opacity: 1; } }
+.wt-toy[data-pinned] .wt-tag-art { filter: drop-shadow(0 2px 0 rgba(90, 60, 30, 0.3)) sepia(0.6) saturate(3) hue-rotate(55deg); }
+/* 붙인 표시: 낱말 앞에 둥근 핀(색 말고 모양으로도) */
+.wt-toy[data-pinned] .wt-tag-word::before {
+  content: '';
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.3em;
+  vertical-align: 0.12em;
+  border-radius: 50%;
+  background: #c9503c;
+  box-shadow: inset -1px -1px 0 rgba(0, 0, 0, 0.25);
+}
+.wt-toy:focus-visible { outline: 3px dashed #fff7d6; outline-offset: 4px; border-radius: 12px; }
+/* 카드를 집어 든 동안 붙일 수 있는 물건이 살짝 들썩인다 */
+.wt-layer[data-holding] .wt-toy:not([data-pinned]) .wt-art { animation: wt-wait 1.1s ease-in-out infinite; }
+@keyframes wt-wait { 50% { scale: 1.06; } }
+
+/* 카드 쟁반 — 아래 가운데 오린 종이 띠(prop-ribbon) 위에 꼬리표 카드 셋 */
+.wt-tray {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4%;
+  translate: -50% 0;
+  display: flex;
+  gap: clamp(10px, 1.8vmin, 20px);
+  padding: 14px 34px 16px;
+  pointer-events: auto;
+  isolation: isolate;
+}
+.wt-tray-art { z-index: -1; filter: drop-shadow(0 4px 0 rgba(90, 60, 30, 0.3)); }
+.wt-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 112px;
+  min-height: 72px;
+  padding: 0.3em 0.7em 0.4em 1.5em;
+  border: 0;
+  background: none;
+  font-size: clamp(22px, 3.4vmin, 34px);
+  color: #3a2a1c;
+  cursor: grab;
+  touch-action: none;
+  transition: translate 280ms var(--play-spring, ease-out), opacity 200ms ease, scale 160ms ease;
+}
+.wt-card-art { filter: drop-shadow(0 3px 0 rgba(90, 60, 30, 0.35)); }
+.wt-card[aria-pressed='true'] { scale: 1.08; translate: 0 -6px; }
+.wt-card[aria-pressed='true'] .wt-card-art { filter: drop-shadow(0 3px 0 rgba(90, 60, 30, 0.35)) sepia(0.7) saturate(4.5) hue-rotate(-8deg) brightness(1.04); }
+.wt-card[data-dragging] { transition: none; cursor: grabbing; scale: 1.1; z-index: 2; }
+.wt-card[data-pinned] { opacity: 0.35; cursor: default; }
+.wt-card:focus-visible { outline: 3px dashed #7a4a1c; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-art, .wt-tag, .wt-layer[data-holding] .wt-toy .wt-art { animation: none !important; }
+  .wt-card { transition: opacity 200ms ease; }
+}
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) :is(.wt-art, .wt-tag) { animation: none !important; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .wt-card { transition: opacity 200ms ease; }
+
+/* 바다: 배가 섬으로 당겨 가는 동안·당겨 들어간 바다에서는 쟁반을 걷는다(카메라 밖 화면 상자에 있으므로 따로) */
+.gm-host:has(.gm-sea-camera[data-sail]) .wt-tray,
+.gm-diving .wt-tray { opacity: 0; pointer-events: none; transition: opacity 140ms ease; }

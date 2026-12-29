@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l13-u6-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장과 설계에 맞게 눈 덮인 바탕 중앙에 고요하고 푸른 종이 호수와 솔나무들이 군더더기 없이 종이 공예 질감으로 잘 표현되었습니다.",
+    "seen": [
+      "lake 1",
+      "pine tree 5"
+    ],
+    "gaze": "인물 없음(풍경)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:31:21.883Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u6/p1.r1.png",
+    "image_sha256": "78e4879844fcacf73c4ed97a829ddc690b1eae9851c021aa2099b58f304cd87e",
+    "seconds": 7,
+    "tokens": 8705
+  }
+}

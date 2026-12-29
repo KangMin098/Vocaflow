@@ -6,8 +6,8 @@
 // 새 열(마이그레이션 20261122220000)이 아직 없으면 field 만 읽고 나머지는 비어 있는 것으로 본다.
 // 재실행 안전: 폴더가 있으면 멈춘다(덮지 않음). 읽기만 한다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/origins-export.mjs --run origins-01
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/origins-export.mjs --run origins-01
 
 import fs from 'node:fs'
 import path from 'node:path'

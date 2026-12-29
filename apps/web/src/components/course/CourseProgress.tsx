@@ -62,12 +62,15 @@ export function CourseProgress({ snapshot, variant, onReload, onInteraction }: C
   const unit = course?.units.find(value => selected?.courseId === course.id && value.id === selected.unitId)
     ?? course?.units.find(value => value.id === course.next?.unitId) ?? course?.units[0]
   const reload = () => onReload ? onReload() : router.refresh()
-  const shell = 'min-w-0 break-keep rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 text-[var(--t1)] md:p-7'
+  // 과정 지도(map)에서는 Tines 옅은 색 면 — 흰 상자만 이어지던 지도에 색 구획 리듬을 준다. 기록 화면은 기존 상자 유지.
+  const shell = variant === 'map'
+    ? 'tone-green min-w-0 break-keep rounded-[20px] border border-transparent p-6 text-[var(--t1)] md:p-8'
+    : 'min-w-0 break-keep rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 text-[var(--t1)] md:p-7'
   if (status === 'changed') return <section className={shell} aria-label="과정 기록"><p role="status">로그인 계정이 바뀌었어요. 과정 기록을 다시 열어 주세요.</p><button type="button" className={`${CONTROL} mt-4`} onClick={reload}><RefreshCw size={16} aria-hidden="true" />과정 기록 다시 불러오기</button></section>
   if (!snapshot.available) return <section className={shell} aria-label="과정 기록"><p role="status">과정 기록을 불러오지 못했어요.</p><button type="button" className={`${CONTROL} mt-4`} onClick={reload}><RefreshCw size={16} aria-hidden="true" />과정 기록 다시 불러오기</button></section>
   return <section className={shell} aria-labelledby={headingId} data-testid="course-progress" data-variant={variant}>
     <header className="flex flex-wrap items-start justify-between gap-5">
-      <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[.12em] text-[var(--t2)]">{variant === 'map' ? 'Course' : 'Growth'}</p><h2 id={headingId} className="mt-2 font-display text-2xl leading-snug md:text-3xl">{course?.title ?? '고를 수 있는 과정'}</h2></div>
+      <div className="min-w-0"><p className="font-mono text-[12px] font-[700] uppercase tracking-[.08em] text-[var(--t2)]">{variant === 'map' ? 'Course' : 'Growth'}</p><h2 id={headingId} className="mt-2 font-display text-2xl leading-snug md:text-3xl">{course?.title ?? '고를 수 있는 과정'}</h2></div>
       {!course && variant !== 'map' && <Image src="/illustrations/tines/spot-welcome.webp" alt="" width={112} height={112} className="hidden shrink-0 select-none lg:block" />}
       {course && <Link href="/hub" className={`${CONTROL} shrink-0 bg-[var(--p)] text-[var(--on-p)]`} onClick={() => onInteraction?.('continue')}>{course.next ? '오늘에서 이어하기' : '오늘에서 과정 고르기'}<ArrowRight size={17} aria-hidden="true" /></Link>}
     </header>

@@ -1,0 +1,56 @@
+{
+  "story-unit-fit-family-trip-p3": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": true,
+    "count": null,
+    "note": "원화·앞 쪽과 같은 갈색 콧수염의 아빠와 빨간 자동차가 따로 나란히 있다. p2보다 아빠 대비 차 크기가 작아졌지만 같은 색·형태·구성이고 구도 변화로 인한 상대 크기 차로 보인다. 실제 질문 원문은 미첨부되어 question_ok는 문장·장면에서 오도 없음만 나타낸다.",
+    "fix": null,
+    "seen": [
+      "family-trip/p3.r1.png",
+      "masters/dad.png",
+      "masters/car.png",
+      "family-trip/p1.r1.png",
+      "family-trip/p2.r4.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:45:30.896516+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-family-trip/p3.r1.png",
+    "image_sha256": "14db929a5c39f9bbe24a166856931276ef49e18493247977a9f1f495e1fde7c1",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-family-trip/p3.r1.png": "14db929a5c39f9bbe24a166856931276ef49e18493247977a9f1f495e1fde7c1",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/dad.png": "2b5ff873e4e0ee2de0d4b2d4c6a92990b22cf448078d0363f0240a59b4d73ec9",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/car.png": "09e9e91e2c6e69e63c05aecc6da990fbc6e826d0e57d5d6c87cef8faca1fcabc"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

@@ -83,7 +83,7 @@ const RUNNER = 'lcp-story-s3'
 const RUNNER_REL = 'scripts/db/lcp-story-s3/deploy.mjs'
 const LOG_DIR = 'scripts/db/lcp-story-s3/logs' // .gitignore 의 logs/ 가 덮는다
 /** 중앙 개발 정책 — main_worktree 를 여기서만 읽는다(환경 변수 재지정 없음). */
-export const CENTRAL_DEV_MODE = 'D:/workspace/Vocaflow-AI-Control/config/dev-mode.json'
+export const CENTRAL_DEV_MODE = 'D:/workspace/projects/vocaflow/main/agents/config/dev-mode.json'
 /** 이 실행이 허용하는 Node 플래그(execArgv · NODE_OPTIONS) — TLS 버전 범위만. 사전 로드 · 로더 · 디버거 · env 파일 등은 모두 거절. */
 const ALLOWED_NODE_FLAGS = /^--tls-(max|min)-v1\.[23]$/
 

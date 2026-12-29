@@ -1,0 +1,595 @@
+{
+  "source": "docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORYBOARD.json",
+  "scenes": [
+    {
+      "id": "i1-open",
+      "kind": "island-open",
+      "island": 1,
+      "seconds": 40,
+      "cuts": 5,
+      "lines": []
+    },
+    {
+      "id": "i1-l1",
+      "kind": "level-finish",
+      "island": 1,
+      "level": 1,
+      "seconds": 18,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i1-l2",
+      "kind": "level-finish",
+      "island": 1,
+      "level": 2,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i1-l3",
+      "kind": "level-finish",
+      "island": 1,
+      "level": 3,
+      "seconds": 18,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i1-l4",
+      "kind": "level-finish",
+      "island": 1,
+      "level": 4,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i1-l5",
+      "kind": "level-finish",
+      "island": 1,
+      "level": 5,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i1-close",
+      "kind": "island-finish",
+      "island": 1,
+      "seconds": 40,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i2-open",
+      "kind": "island-open",
+      "island": 2,
+      "seconds": 35,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i2-l1",
+      "kind": "level-finish",
+      "island": 2,
+      "level": 6,
+      "seconds": 18,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i2-l2",
+      "kind": "level-finish",
+      "island": 2,
+      "level": 7,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i2-l3",
+      "kind": "level-finish",
+      "island": 2,
+      "level": 8,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i2-l4",
+      "kind": "level-finish",
+      "island": 2,
+      "level": 9,
+      "seconds": 18,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i2-l5",
+      "kind": "level-finish",
+      "island": 2,
+      "level": 10,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i2-close",
+      "kind": "island-finish",
+      "island": 2,
+      "seconds": 40,
+      "cuts": 4,
+      "lines": []
+    },
+    {
+      "id": "i3-open",
+      "kind": "island-open",
+      "island": 3,
+      "seconds": 40,
+      "cuts": 5,
+      "lines": [
+        {
+          "speaker": "{hero}",
+          "text": "A bell."
+        },
+        {
+          "speaker": "{hero}",
+          "text": "My bell is red. See?"
+        }
+      ]
+    },
+    {
+      "id": "i3-l1",
+      "kind": "level-finish",
+      "island": 3,
+      "level": 11,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Zig",
+          "text": "Ship! A ship!"
+        }
+      ]
+    },
+    {
+      "id": "i3-l2",
+      "kind": "level-finish",
+      "island": 3,
+      "level": 12,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Fub",
+          "text": "I can sing! I can fly!"
+        },
+        {
+          "speaker": "Pip",
+          "text": "Friend! Thank you."
+        }
+      ]
+    },
+    {
+      "id": "i3-l3",
+      "kind": "level-finish",
+      "island": 3,
+      "level": 13,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Bim",
+          "text": "My name is…"
+        }
+      ]
+    },
+    {
+      "id": "i3-l4",
+      "kind": "level-finish",
+      "island": 3,
+      "level": 14,
+      "seconds": 18,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Teb",
+          "text": "Good day! See the cloud?"
+        }
+      ]
+    },
+    {
+      "id": "i3-l5",
+      "kind": "level-finish",
+      "island": 3,
+      "level": 15,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Vun",
+          "text": "Far? Come, I know the way."
+        }
+      ]
+    },
+    {
+      "id": "i3-close",
+      "kind": "island-finish",
+      "island": 3,
+      "seconds": 45,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Pip",
+          "text": "I am Pip. You are my friend."
+        },
+        {
+          "speaker": "{hero}",
+          "text": "Come, Pip. We can go far."
+        },
+        {
+          "speaker": "Wen",
+          "text": "It is sad. It is alone."
+        }
+      ]
+    },
+    {
+      "id": "i4-open",
+      "kind": "island-open",
+      "island": 4,
+      "seconds": 40,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Pip",
+          "text": "You are… you are…?"
+        },
+        {
+          "speaker": "Lok",
+          "text": "Names. Find the names."
+        }
+      ]
+    },
+    {
+      "id": "i4-l1",
+      "kind": "level-finish",
+      "island": 4,
+      "level": 16,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "{hero}",
+          "text": "Bix! This is you!"
+        },
+        {
+          "speaker": "Bix",
+          "text": "Bix! I am Bix!"
+        }
+      ]
+    },
+    {
+      "id": "i4-l2",
+      "kind": "level-finish",
+      "island": 4,
+      "level": 17,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Rok",
+          "text": "Who am I? What is my name?"
+        }
+      ]
+    },
+    {
+      "id": "i4-l3",
+      "kind": "level-finish",
+      "island": 4,
+      "level": 18,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Bix",
+          "text": "Are you sad? We can help."
+        }
+      ]
+    },
+    {
+      "id": "i4-l4",
+      "kind": "level-finish",
+      "island": 4,
+      "level": 19,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Lod",
+          "text": "You called my name. Thank you."
+        }
+      ]
+    },
+    {
+      "id": "i4-l5",
+      "kind": "level-finish",
+      "island": 4,
+      "level": 20,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Mox",
+          "text": "I can help, too. I can do it."
+        }
+      ]
+    },
+    {
+      "id": "i4-close",
+      "kind": "island-finish",
+      "island": 4,
+      "seconds": 45,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Lok",
+          "text": "One name is not here. It was the first."
+        },
+        {
+          "speaker": "{hero}",
+          "text": "Who was it? Where is that friend now?"
+        },
+        {
+          "speaker": "Bix",
+          "text": "Listen! Over there. We can go."
+        }
+      ]
+    },
+    {
+      "id": "i5-open",
+      "kind": "island-open",
+      "island": 5,
+      "seconds": 40,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Zin",
+          "text": "One word is not enough."
+        },
+        {
+          "speaker": "Zin",
+          "text": "Say it all, and they can work together."
+        }
+      ]
+    },
+    {
+      "id": "i5-l1",
+      "kind": "level-finish",
+      "island": 5,
+      "level": 21,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "{hero}",
+          "text": "I like this one. I can help you."
+        },
+        {
+          "speaker": "Kol",
+          "text": "Hello! I like you."
+        }
+      ]
+    },
+    {
+      "id": "i5-l2",
+      "kind": "level-finish",
+      "island": 5,
+      "level": 22,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Jot",
+          "text": "Can you help me? I want to go there."
+        }
+      ]
+    },
+    {
+      "id": "i5-l3",
+      "kind": "level-finish",
+      "island": 5,
+      "level": 23,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Zun",
+          "text": "Where is my hat? I am sad."
+        },
+        {
+          "speaker": "Zun",
+          "text": "I am happy now. Let's play!"
+        }
+      ]
+    },
+    {
+      "id": "i5-l4",
+      "kind": "level-finish",
+      "island": 5,
+      "level": 24,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Tob",
+          "text": "How is the weather? It is raining."
+        },
+        {
+          "speaker": "{hero}",
+          "text": "I'm making a boat. Come!"
+        }
+      ]
+    },
+    {
+      "id": "i5-l5",
+      "kind": "level-finish",
+      "island": 5,
+      "level": 25,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Wem",
+          "text": "No one talks to it. No one."
+        },
+        {
+          "speaker": "{hero}",
+          "text": "I will talk to it."
+        }
+      ]
+    },
+    {
+      "id": "i5-close",
+      "kind": "island-finish",
+      "island": 5,
+      "seconds": 45,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Pip",
+          "text": "Look at you! You are so cool."
+        },
+        {
+          "speaker": "Zin",
+          "text": "It is there. In the castle of stories."
+        },
+        {
+          "speaker": "{hero}",
+          "text": "We will find it. We will talk to it."
+        }
+      ]
+    },
+    {
+      "id": "i6-open",
+      "kind": "island-open",
+      "island": 6,
+      "seconds": 45,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Pem",
+          "text": "The stories are not here. No one tells stories now."
+        },
+        {
+          "speaker": "Pem",
+          "text": "You can tell the stories."
+        }
+      ]
+    },
+    {
+      "id": "i6-l1",
+      "kind": "level-finish",
+      "island": 6,
+      "level": 26,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Ren",
+          "text": "Who is in this story? Where are we?"
+        },
+        {
+          "speaker": "Ren",
+          "text": "Tell me what happened first."
+        }
+      ]
+    },
+    {
+      "id": "i6-l2",
+      "kind": "level-finish",
+      "island": 6,
+      "level": 27,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Lum",
+          "text": "You called my name, so I am here."
+        }
+      ]
+    },
+    {
+      "id": "i6-l3",
+      "kind": "level-finish",
+      "island": 6,
+      "level": 28,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Pem",
+          "text": "That is Hum. Hum was the first friend."
+        }
+      ]
+    },
+    {
+      "id": "i6-l4",
+      "kind": "level-finish",
+      "island": 6,
+      "level": 29,
+      "seconds": 20,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Pem",
+          "text": "No one talked to Hum. Hum could not remember its words."
+        },
+        {
+          "speaker": "Pem",
+          "text": "Hum wanted other words. But words do not stay in a box."
+        }
+      ]
+    },
+    {
+      "id": "i6-l5",
+      "kind": "level-finish",
+      "island": 6,
+      "level": 30,
+      "seconds": 19,
+      "cuts": 4,
+      "lines": [
+        {
+          "speaker": "Gav",
+          "text": "Write it. Your story can wake the sea."
+        }
+      ]
+    },
+    {
+      "id": "i6-close",
+      "kind": "island-finish",
+      "island": 6,
+      "seconds": 60,
+      "cuts": 7,
+      "lines": [
+        {
+          "speaker": "{hero}",
+          "text": "Hello. May I tell you a story?"
+        },
+        {
+          "speaker": "Hum",
+          "text": "Hum. My name is Hum."
+        },
+        {
+          "speaker": "Hum",
+          "text": "Thank you for the story. Will you be my friend?"
+        },
+        {
+          "speaker": "{hero}",
+          "text": "Yes. Let's go. The sea is open."
+        }
+      ]
+    }
+  ]
+}

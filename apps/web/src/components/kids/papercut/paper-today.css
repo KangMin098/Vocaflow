@@ -1,0 +1,171 @@
+/* apps/web/src/components/kids/papercut/paper-today.css
+ * 오늘의 책 — 질문 · 다 읽음 · 책갈피 오린 종이 장면(PaperTodayBookSteps). 가로 패드 1194×834 기준, 장면 그릇 단위(cqw·cqh).
+ * 모든 규칙은 .pc-root .pt-* 아래에서만 걸린다. 옛 화면 today-book.css 의 보기 단추 모양(흰 네모·노란 배경·체크 원)은 여기서 걷어 낸다.
+ * 움직임 줄이기: 이동·회전·크기 바꿈은 없애고 나타남(페이드)만 남긴다.
+ */
+
+.pc-root .pt-scene {
+  --pt-ok: #2E7D5A;
+  --pt-wood: #C98A4B;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  min-height: 560px;
+  color: var(--pc-ink);
+}
+.pc-root .pt-prop { position: absolute; display: block; cursor: pointer; }
+.pc-root .pt-cloud-a { top: 7cqh; left: 6cqw; width: 14cqw; }
+.pc-root .pt-cloud-b { top: 15cqh; right: 10cqw; width: 10cqw; }
+.pc-root .pt-moon { top: 6cqh; right: 22cqw; width: 8cqw; }
+.pc-root .pt-hill-a { bottom: 24cqh; left: -6cqw; width: min(46cqw, 72cqh); }
+.pc-root .pt-hill-b { bottom: 25cqh; right: -8cqw; width: min(42cqw, 66cqh); }
+.pc-root .pt-ground { position: absolute; left: -3%; right: -3%; bottom: 0; height: 34cqh; z-index: 1; }
+.pc-root .pt-ground-paper { position: absolute; inset: 0; display: block; }
+
+/* ── 1. 질문(PaperTodayAsk) ─────────────────────────────────────────── */
+.pc-root .pt-ask { --pt-s: 1.05; --pt-leg: 10cqw; --pt-plank-b: calc(7cqh + var(--pt-leg) * 0.5); }
+.pc-root .pt-ask[data-count='2'] { --pt-s: 1.35; }
+.pc-root .pt-ask[data-count='4'] { --pt-s: 0.74; }
+
+.pc-root .pt-ask-top { position: absolute; z-index: 4; top: 4cqh; left: 50%; translate: -50% 0; display: grid; justify-items: center; gap: 1.6cqh; width: min(78cqw, 900px); }
+.pc-root .pt-leaves-row { display: flex; align-items: center; gap: 14px; }
+.pc-root .pt-leaf { width: 30px; height: 42px; overflow: visible; }
+.pc-root .pt-leaf-blade { stroke: var(--pc-accent-deep); stroke-width: 3; }
+.pc-root .pt-leaf-vein { stroke: var(--pc-edge-light); stroke-width: 2; fill: none; }
+/* 지난 잎: 채움 · 지금 잎: 크고 굵은 테 · 남은 잎: 속이 비고 점선 — 색만으로 나누지 않는다 */
+.pc-root .pt-leaf[data-state='done'] .pt-leaf-blade { fill: var(--pc-accent); }
+.pc-root .pt-leaf[data-state='current'] { width: 40px; height: 56px; }
+.pc-root .pt-leaf[data-state='current'] .pt-leaf-blade { fill: var(--pc-paper); stroke-width: 5; }
+.pc-root .pt-leaf[data-state='current'] .pt-leaf-vein { stroke: var(--pc-accent-deep); }
+.pc-root .pt-leaf[data-state='next'] .pt-leaf-blade { fill: color-mix(in srgb, var(--pc-paper) 45%, transparent); stroke-dasharray: 5 4; }
+.pc-root .pt-leaf[data-state='next'] .pt-leaf-vein { display: none; }
+.pc-root .pt-prompt {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.6cqh, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--pc-ink);
+  text-shadow: 0 2px 0 var(--pc-paper), 0 -1px 0 var(--pc-paper), 2px 0 0 var(--pc-paper), -2px 0 0 var(--pc-paper);
+}
+
+.pc-root .pt-ask-pip { position: absolute; z-index: 3; left: 2cqw; bottom: 9cqh; width: 15cqw; min-width: 110px; cursor: pointer; }
+.pc-root .pt-horn { position: absolute; z-index: 3; left: 15cqw; bottom: 15cqh; width: 13cqw; min-width: 96px; padding: 4px; border: 0; background: none; color: inherit; }
+.pc-root .pt-ask[data-speaking='true'] .pt-horn .pc-art { animation: pt-sing 520ms ease-in-out infinite alternate; transform-origin: 40% 90%; }
+@keyframes pt-sing { from { rotate: -4deg; } to { rotate: 5deg; scale: 1.04; } }
+.pc-root .pt-ask-pip[data-pip='cheer'] .pc-art { animation: pt-jump 620ms cubic-bezier(.3, .7, .4, 1) 2; }
+.pc-root .pt-ask-pip[data-pip='look'] .pc-art { rotate: -7deg; transform-origin: 50% 100%; transition: rotate 320ms ease; }
+@keyframes pt-jump { 0%, 100% { translate: 0 0; } 45% { translate: 0 -5cqh; } }
+
+/* 그림판 — 그루터기 두 개 위에 걸친 나무 판 */
+.pc-root .pt-board { position: absolute; z-index: 2; left: 31cqw; right: 3cqw; bottom: 7cqh; height: calc(var(--pt-leg) * 0.5 + 6cqh); pointer-events: none; }
+.pc-root .pt-board-leg { position: absolute; bottom: 0; width: var(--pt-leg); }
+.pc-root .pt-board-leg-l { left: 8%; }
+.pc-root .pt-board-leg-r { right: 8%; }
+.pc-root .pt-board-plank { position: absolute; left: 0; right: 0; bottom: calc(var(--pt-leg) * 0.5); height: 6cqh; display: block; }
+.pc-root .pt-cards { position: absolute; z-index: 3; left: 31cqw; right: 3cqw; bottom: calc(7cqh + var(--pt-leg) * 0.5 + 5cqh); display: flex; align-items: flex-end; justify-content: center; gap: 2cqw; }
+.pc-root .pt-card-slot { display: block; }
+
+/* 카드 — 오린 종이 받침 위의 책 그림. today-book.css 의 흰 네모·노란 배경·체크 원을 덮어쓴다 */
+.pc-root .pt-ask [role='group'] .pt-card {
+  position: relative;
+  padding: 16px 18px 18px;
+  border: 0;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none;
+  transition: translate 420ms var(--play-spring, ease-out), transform 420ms var(--play-spring, ease-out), opacity 300ms ease;
+  transform-origin: 50% 100%;
+}
+.pc-root .pt-card[data-correct] svg { position: static; top: auto; right: auto; color: inherit; background: none; border-radius: 0; padding: 0; }
+.pc-root .pt-card[data-correct] svg.pc-cut-bg { position: absolute; inset: 0; }
+.pc-root .pt-card .pc-cut-body { display: grid; place-items: center; }
+.pc-root .pt-card-art { display: block; width: calc(200px * var(--pt-s)); height: calc(140px * var(--pt-s)); overflow: hidden; border-radius: 14px 18px 12px 20px / 18px 12px 20px 14px; }
+.pc-root .pt-card-art-scale { display: block; width: 200px; height: 140px; transform: scale(var(--pt-s)); transform-origin: 0 0; }
+.pc-root .pt-card-art-scale > img { display: block; width: 200px; height: 140px; max-width: none; object-fit: contain; }
+.pc-root .pt-card:disabled { cursor: default; }
+/* 고른 그림 — 판에 눌린 듯 살짝 내려앉는다(정답을 기다리는 동안) */
+.pc-root .pt-card[data-picked='true'] { translate: 0 4px; }
+/* 맞은 그림 — 들려 올라오고 오린 체크가 붙는다 */
+.pc-root .pt-card[data-correct='true'] { translate: 0 -3cqh; }
+.pc-root .pt-mark { position: absolute; z-index: 2; top: -18px; right: -14px; width: 60px; height: 60px; animation: pt-pop 380ms cubic-bezier(.3, 1.6, .5, 1) both; filter: drop-shadow(0 3px 0 var(--pc-shadow-near)); }
+.pc-root .pt-card[data-correct] .pt-mark-svg { display: block; width: 100%; height: 100%; }
+@keyframes pt-pop { from { scale: 0.2; opacity: 0; } to { scale: 1; opacity: 1; } }
+/* 틀리게 고른 그림 — 고개 숙이듯 접혀 누운 채로(회색 종이, 빨간 × 없음) */
+.pc-root .pt-card[data-picked='true'][data-correct='false'] { transform: rotate(var(--pc-tilt, 0deg)) rotateX(52deg); opacity: 0.85; }
+.pc-root .pt-card[data-picked='true'][data-correct='false'] .pt-card-art { filter: grayscale(1) opacity(0.6); }
+/* 고르지 않은 다른 그림은 물러난다 */
+.pc-root .pt-ask[data-result='right'] .pt-card[data-correct='false'],
+.pc-root .pt-ask[data-result='wrong'] .pt-card[data-picked='false'][data-correct='false'] { opacity: 0.55; }
+
+/* ── 2. 다 읽음(PaperTodayDone) — 2.5초 안: 책이 선다 → 도장 쿵(1.0s) → 별 셋(~2.3s) ── */
+.pc-root .pt-reward { position: absolute; inset: 0; z-index: 2; }
+.pc-root .pt-done { --pt-cx: 50cqw; }
+.pc-root .pt-done[data-more='on'] { --pt-cx: 27cqw; }
+.pc-root .pt-reward-book { position: absolute; left: calc(var(--pt-cx) - 15cqw); bottom: 22cqh; width: 30cqw; animation: pt-rise 520ms var(--play-spring, cubic-bezier(.34, 1.4, .64, 1)) 150ms both; }
+.pc-root .pt-reward-stamp { position: absolute; left: calc(var(--pt-cx) + 7cqw); bottom: 20cqh; width: 11cqw; animation: pt-stamp 360ms cubic-bezier(.3, 1.6, .5, 1) 1000ms both; }
+.pc-root .pt-reward-pip { position: absolute; left: calc(var(--pt-cx) - 27cqw); bottom: 10cqh; width: 13cqw; min-width: 100px; cursor: pointer; animation: pt-rise 480ms var(--play-spring, ease-out) 300ms both; }
+.pc-root .pt-reward-pip .pc-art { animation: pt-jump 620ms cubic-bezier(.3, .7, .4, 1) 1200ms 2; }
+.pc-root .pt-star { width: 6.5cqw; animation: pt-star 700ms cubic-bezier(.2, .7, .3, 1) both; }
+.pc-root .pt-star-0 { left: calc(var(--pt-cx) - 14cqw); top: 18cqh; --pt-fy: 26cqh; --pt-fx: 8cqw; animation-delay: 1300ms; }
+.pc-root .pt-star-1 { left: calc(var(--pt-cx) - 3cqw); top: 8cqh; --pt-fy: 34cqh; --pt-fx: 0cqw; animation-delay: 1450ms; }
+.pc-root .pt-star-2 { left: calc(var(--pt-cx) + 8cqw); top: 18cqh; --pt-fy: 26cqh; --pt-fx: -8cqw; animation-delay: 1600ms; }
+.pc-root .pt-flower { bottom: 6cqh; width: 5cqw; }
+.pc-root .pt-flower-0 { left: calc(var(--pt-cx) - 10cqw); }
+.pc-root .pt-flower-1 { left: calc(var(--pt-cx) + 18cqw); }
+@keyframes pt-rise { from { translate: 0 6cqh; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes pt-stamp { from { scale: 2.2; rotate: -18deg; opacity: 0; } 70% { opacity: 1; } to { scale: 1; rotate: 0deg; opacity: 1; } }
+@keyframes pt-star { from { translate: var(--pt-fx, 0) var(--pt-fy, 20cqh); scale: 0.4; opacity: 0; } 40% { opacity: 1; } to { translate: 0 0; scale: 1; opacity: 1; } }
+
+.pc-root .pt-close { position: absolute; z-index: 4; padding: 0; border: 0; background: none; color: inherit; }
+.pc-root .pt-close-paper { display: grid; width: 92px; height: 92px; }
+.pc-root .pt-close-paper .pc-art { --pc-ground-deep: var(--pc-accent-deep); }
+.pc-root .pt-done-close { left: calc(var(--pt-cx) + 20cqw); bottom: 8cqh; }
+.pc-root .pt-done[data-more='on'] .pt-done-close { left: calc(var(--pt-cx) + 13cqw); bottom: 4cqh; }
+.pc-root .pt-done-more { position: absolute; z-index: 3; left: 54cqw; right: 3cqw; top: 50%; translate: 0 -50%; display: grid; justify-items: center; max-height: 88cqh; overflow: auto; animation: pt-fade 400ms ease-out 600ms both; }
+
+/* ── 3. 책갈피(PaperTodayBookmark) — 밤 하늘 달 · 덮인 책에 리본이 내려와 꽂힌다 · 졸린 핍 ── */
+.pc-root .pt-mark-book { position: absolute; z-index: 2; left: 50cqw; bottom: 20cqh; width: 20cqw; translate: -50% 0; }
+.pc-root .pt-mark-book-art { display: block; width: 100%; animation: pt-rise 520ms var(--play-spring, ease-out) 150ms both; }
+.pc-root .pt-ribbon { position: absolute; left: 58%; top: -14%; width: 18%; height: auto; overflow: visible; filter: drop-shadow(0 2px 0 var(--pc-shadow-near)); animation: pt-ribbon 700ms cubic-bezier(.3, 1.3, .5, 1) 700ms both; }
+@keyframes pt-ribbon { from { translate: 0 -30cqh; opacity: 0; } 30% { opacity: 1; } to { translate: 0 0; opacity: 1; } }
+.pc-root .pt-mark-pip { position: absolute; z-index: 3; left: 22cqw; bottom: 10cqh; width: 14cqw; min-width: 100px; cursor: pointer; }
+.pc-root .pt-mark-text { position: absolute; z-index: 3; top: 12cqh; left: 50%; translate: -50% 0; margin: 0; }
+.pc-root .pt-mark-tag { padding: 0.5em 1.2em 0.45em 2em; animation: pt-fade 400ms ease-out 1100ms both; }
+.pc-root .pt-mark-words { font-size: clamp(1.6rem, 4.4cqh, 2.4rem); font-weight: 800; line-height: 1.1; white-space: nowrap; color: var(--pc-ink); }
+.pc-root .pt-mark-close { left: calc(50cqw + 16cqw); bottom: 10cqh; }
+@keyframes pt-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 키보드 초점 — 오린 종이 카드·발자국에도 보이게 */
+.pc-root .pt-scene .pt-card:focus-visible,
+.pc-root .pt-scene .pt-close:focus-visible,
+.pc-root .pt-scene .pt-horn:focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 6px; }
+
+/* ── 움직임 줄이기 — 이동·회전·크기 바꿈 없음, 나타남만 ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .pt-scene :is(.pt-reward-book, .pt-reward-pip, .pt-reward-stamp, .pt-star, .pt-mark-book-art, .pt-ribbon, .pt-mark) { animation-name: pt-fade; }
+  .pc-root .pt-scene :is(.pt-reward-pip, .pt-ask-pip, .pt-horn) .pc-art { animation: none; rotate: none; }
+  .pc-root .pt-scene .pt-card { transition: opacity 300ms ease; }
+  .pc-root .pt-scene .pt-card[data-picked='true'],
+  .pc-root .pt-scene .pt-card[data-correct='true'] { translate: none; }
+  .pc-root .pt-scene .pt-card[data-picked='true'][data-correct='false'] { transform: rotate(var(--pc-tilt, 0deg)); opacity: 0.6; }
+}
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene :is(.pt-reward-book, .pt-reward-pip, .pt-reward-stamp, .pt-star, .pt-mark-book-art, .pt-ribbon, .pt-mark) { animation-name: pt-fade; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene :is(.pt-reward-pip, .pt-ask-pip, .pt-horn) .pc-art { animation: none; rotate: none; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene .pt-card { transition: opacity 300ms ease; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene .pt-card[data-picked='true'],
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene .pt-card[data-correct='true'] { translate: none; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene .pt-card[data-picked='true'][data-correct='false'] { transform: rotate(var(--pc-tilt, 0deg)); opacity: 0.6; }
+
+/* 17차 걷기 고침 — 한 권 더 칸이 비면(더 읽을 책 없음) 보상 장면을 가운데로 되돌린다(1366×1024 에서 오른쪽 절반이 비었다). */
+.pc-root .pt-done[data-more='on']:has(.pt-done-more:empty) { --pt-cx: 50cqw; }
+.pc-root .pt-done[data-more='on']:has(.pt-done-more:empty) .pt-done-close { left: calc(var(--pt-cx) + 20cqw); bottom: 8cqh; }
+.pc-root .pt-done-more:empty { display: none; }
+
+/* 17차 걷기 고침 — 낮은 화면(960×600)의 오늘의 책 3:2 쪽: 긴 문장이 세 줄로 접혀 나팔새에 닿았다. 글을 조금 줄이고 띠를 넓혀 두 줄로. */
+@media (max-height: 700px) {
+  .pc-root.pt-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line { font-size: 20px; max-width: calc(var(--pb-w) - 150px); padding-block: 0.6cqh 0.8cqh; }
+  /* 21차: 누를 낱말이 있는 띠는 발자국을 책 옆으로 올렸으므로 핍·나팔새 사이 폭을 쓴다(paper-book.css data-press-line) */
+  .pc-root.pt-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line[data-press-line] { max-width: min(84cqw, calc(100cqw - 340px)); }
+}

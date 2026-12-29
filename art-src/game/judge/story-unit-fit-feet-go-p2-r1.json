@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-feet-go-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "앞 쪽 핍과 같은 분홍색 종이 다리와 발이 하나씩 중앙에 크게 보이며 남색 반바지와 종이 질감도 일치한다. 풀밭과 하늘 외에 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

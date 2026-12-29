@@ -1,0 +1,105 @@
+{
+ "pose": "pip-pose-walk-b",
+ "source": "B/pip-pose-walk-b.png",
+ "grid": 48,
+ "labels": {
+  "h": "head",
+  "g": "gills",
+  "b": "body",
+  "a": "arm",
+  "t": "tail",
+  "l": "leg"
+ },
+ "anchors": {
+  "feet": [
+   57.1,
+   95.6
+  ],
+  "neck": [
+   53.3,
+   52.9
+  ],
+  "head": [
+   52,
+   28.6
+  ],
+  "hatTop": [
+   51.3,
+   11.7
+  ],
+  "eyes": [
+   {
+    "x": 35.5,
+    "y": 37.4,
+    "w": 5.2,
+    "h": 3.1
+   },
+   {
+    "x": 67.9,
+    "y": 38.9,
+    "w": 1.6,
+    "h": 1.3
+   }
+  ],
+  "mouth": {
+   "x": 69.8,
+   "y": 27.8,
+   "w": 6.5,
+   "h": 2.9
+  },
+  "tailRoot": [
+   46.6,
+   56
+  ]
+ },
+ "rows": [
+  "................................................",
+  ".....................hhhhh......................",
+  "....................hhhhhhh.....................",
+  "...................hhhhhhhhh....................",
+  "...................hhhhhhhhh....................",
+  "...................hhhhhhhhh....................",
+  "....................hhhhhhhhhh..................",
+  "..................hhhhhhhhhhhhhh..ggg...........",
+  ".................hhhhhhhhhhhhhhhhgggg...........",
+  "...........g....hhhhhhhhhhhhhhhhhgggg...........",
+  ".........ggggg.hhhhhhhhhhhhhhhhhhhggg...........",
+  ".........gggggghhhhhhhhhhhhhhhhhhhggg...........",
+  ".........gggggghhhhhhhhhhhhhhhhhhhhg..g.........",
+  ".........ggggggghhhhhhhhhhhhhhhhhhhgggg.........",
+  "..........gggggghhhhhhhhhhhhhhhhhhhgggg.........",
+  "..........gggggghhhhhhhhhhhhhhhhhhhgggg.........",
+  ".......gggggggghhhhhhhhhhhhhhhhhhhhggg..........",
+  "......ggggggggghhhhhhhhhhhhhhhhhhhhgg...........",
+  ".......ggggggggghghhhhhhhhhhhhhhhhhggg..........",
+  ".......gggggggggghhhhhhhhhhhhhhhhhhgggg.........",
+  "........ggggggggghhhhhhhggghhhhhhhhggg..........",
+  "..........g.gggggghhhhhhggghhhhhhhhgg...........",
+  "..........ggggggggghhhhhhhhhhhhhhh..............",
+  "..........gggggggg.ggghhhhhggghhh...............",
+  "..........ggggggg....gggggggggg.................",
+  "...........ggggg.....bbbbgggbb..................",
+  ".......aaaaa.......tttbbbbaabb....aa............",
+  "......aaaaaaa....tttttabbbbbbbaaaaaaa...........",
+  "......aaaaaaa...tttttaabbbbbbbaaaaaaa...........",
+  ".....aaaataa..tttttaaabbbbaaabaaaaaaa...........",
+  ".....aaattaattttttaabbbbbaababaaaaa.............",
+  ".....aaatttaattttaabbbbbbaababb.................",
+  ".....aaattttttttaabbbbbbbbaaabb.................",
+  "......aattttttttaaaabbbbbbbbbbb.................",
+  "......aattttttaaaaabbbbabbbbba..................",
+  ".......atttttaaaaaabbbbabbbbba..................",
+  ".........tttattttaaabbbbbbbbb...................",
+  "..........tttaaaaaabbbbbbbbbb...................",
+  "............aaaaaabbbbbbllll....................",
+  ".................llabbllllll....................",
+  "................lllaallllllllll.................",
+  "...............lllla...lllllllll................",
+  "...............llll.....llllllaa................",
+  "...............lllll.....lllaaaa................",
+  "................lllll....llaaaa.................",
+  "..........................laa...................",
+  "................................................",
+  "................................................"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l12-u2-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 puppy, 1 ball",
+    "fix": null,
+    "note": "문장대로 왼쪽에 미소 띤 연갈색 강아지 한 마리와 오른쪽에 원화와 일치하는 빨간 공 하나가 종이 질감으로 깔끔하게 배치되어 있습니다.",
+    "seen": [
+      "puppy 1",
+      "red ball 1"
+    ],
+    "gaze": "강아지가 오른쪽의 빨간 공을 다정하게 바라보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:29:10.651Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u2/p8.r1.png",
+    "image_sha256": "fd83d0e44098a6a6862ba2f25e30aea1e3e4835484e34d0a80253a81f7ce59f4",
+    "seconds": 8,
+    "tokens": 11282
+  }
+}

@@ -81,7 +81,7 @@ test('encrypted offline course survives reload, plays native media, retains conf
   await page.goto(`${origin}/everyen/play`); await expect(page).toHaveURL(`${origin}/everyen/play/offline`); await unlock(page)
   for (let index = 0; index < 5; index++) {
     await expect(page.locator('[data-offline-index]')).toHaveAttribute('data-offline-index', String(index))
-    await page.getByRole('button', { name: '준비한 활동 시작', exact: true }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     if (index === 0) {
       try { await expect.poll(() => page.evaluate(() => (window as unknown as { offlineFixture: { played: string[] } }).offlineFixture.played.length)).toBeGreaterThan(0) }
       catch (error) { console.log(await page.evaluate(() => ({ fixture: (window as unknown as { offlineFixture: unknown }).offlineFixture, visibility: document.visibilityState }))); throw error }
@@ -94,7 +94,7 @@ test('encrypted offline course survives reload, plays native media, retains conf
     await expect(page.locator('[data-offline-index]')).toHaveAttribute('data-offline-index', String(index + 1))
     if (index === 0) { await page.reload(); await unlock(page); await expect(page.locator('[data-offline-index]')).toHaveAttribute('data-offline-index', '1') }
   }
-  await expect(page.getByRole('button', { name: '준비한 활동 시작' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toHaveCount(0)
   await page.screenshot({ path: testInfo.outputPath('offline-pending.png') })
   await learnerControlsFit(page)
   const encrypted = await page.evaluate(async () => new Promise<string>((resolve, reject) => { const request = indexedDB.open('everyen-play-offline-encrypted-v1', 1); request.onerror = () => reject(request.error); request.onsuccess = () => { const db = request.result, tx = db.transaction('encrypted-slot', 'readonly'), read = tx.objectStore('encrypted-slot').get('one'); tx.oncomplete = () => { resolve(JSON.stringify(read.result)); db.close() }; tx.onerror = () => reject(tx.error) } }))
@@ -102,12 +102,12 @@ test('encrypted offline course survives reload, plays native media, retains conf
   const cacheKeys = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async name => (await (await caches.open(name)).keys()).map(request => new URL(request.url).pathname)))).flat())
   expect(cacheKeys.every(url => url === '/everyen/play/offline' || url.startsWith('/kids/media/') || url.startsWith('/_next/static/'))).toBe(true)
   networkDown = false; await context.setOffline(false)
-  await page.getByRole('button', { name: '보관한 응답 보내기', exact: true }).click()
-  await expect(page.getByRole('status').filter({ hasText: '기록을 보내지 못했어요' })).toBeVisible()
+  await page.getByRole('button', { name: 'Send saved answers', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'We could not send your answers' })).toBeVisible()
   await page.reload(); await unlock(page); await expect(page.locator('[data-offline-index]')).toHaveAttribute('data-offline-index', '5')
-  conflict = false; await page.getByRole('button', { name: '보관한 응답 보내기', exact: true }).click()
-  await expect(page.getByRole('status').filter({ hasText: '서버에서 기록을 확인했어요' })).toBeVisible()
-  await expect(page.getByRole('button', { name: '보관한 응답 보내기' })).toHaveCount(0)
+  conflict = false; await page.getByRole('button', { name: 'Send saved answers', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Sent! Your next course' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Send saved answers' })).toHaveCount(0)
   expect(requests).toHaveLength(2); expect(requests[0]).toEqual(requests[1]); expect(requests[1].guardianId).toBe(guardianId); expect(requests[1].attempts).toHaveLength(5)
   expect(requests[1].attempts[4].attempt.firstResponse).toEqual([activity.choices.find(word => word.word !== activity.target.word)!.word])
   expect(errors).toEqual([])
@@ -119,8 +119,8 @@ test('guardian can archive conflicting ciphertext and prepare again without losi
   test.skip(!await page.evaluate(() => Boolean(window.AudioContext ?? (window as unknown as { webkitAudioContext?: unknown }).webkitAudioContext)), 'Native Web Audio is absent from this build.')
   await page.getByLabel('이 기기 암호 (8자 이상)').fill('offline-test-123'); await page.getByLabel('이 기기에 자료와 응답을 보관하는 데 동의해요.').check(); await page.getByRole('button', { name: '이 기기에 준비하기', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('이 기기에 준비했어요', { timeout: 60000 }); await page.getByRole('link', { name: '연결 없이 이어하기 열기' }).click(); await unlock(page)
-  await page.getByRole('button', { name: '준비한 활동 시작', exact: true }).click(); await page.getByRole('button', { name: activity.target.ko, exact: true }).click(); await page.getByRole('button', { name: '다음 활동', exact: true }).click()
-  await page.getByRole('button', { name: '보관한 응답 보내기', exact: true }).click(); await expect(page.getByRole('status').filter({ hasText: '기록을 보내지 못했어요' })).toBeVisible()
+  await page.getByRole('button', { name: 'Start', exact: true }).click(); await page.getByRole('button', { name: activity.target.ko, exact: true }).click(); await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+  await page.getByRole('button', { name: 'Send saved answers', exact: true }).click(); await expect(page.getByRole('status').filter({ hasText: 'We could not send your answers' })).toBeVisible()
   await page.getByText('보호자: 다른 기기와 응답 충돌', { exact: true }).click(); await page.getByLabel('자료 관리 암호', { exact: true }).fill('offline-test-123'); await page.getByLabel('서버 기록은 유지하고 충돌 응답을 기기에 따로 보관할게요.').check(); await page.getByRole('button', { name: '충돌 응답 보관하고 다시 준비', exact: true }).click()
   await expect(page.getByRole('heading', { name: '연결 없이 이어하기', exact: true })).toBeVisible()
   const state = await page.evaluate(async () => new Promise<{ active: boolean; count: number; archive: string }>((resolve, reject) => { const request = indexedDB.open('everyen-play-offline-encrypted-v1', 1); request.onerror = () => reject(request.error); request.onsuccess = () => { const db = request.result, tx = db.transaction('encrypted-slot', 'readonly'), store = tx.objectStore('encrypted-slot'), active = store.get('one'), records = store.getAll(); tx.oncomplete = () => { resolve({ active: Boolean(active.result), count: records.result.length, archive: JSON.stringify(records.result) }); db.close() } } }))

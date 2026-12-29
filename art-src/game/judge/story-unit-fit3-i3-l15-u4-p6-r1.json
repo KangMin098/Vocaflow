@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l15-u4-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 크림·검정 종이 축구공 하나가 연두 풀밭 가운데 크게 놓여 있고, 원화의 왼쪽 위 해 빛은 없다. 골대·선수·두 번째 공·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "축구공 1"
+    ],
+    "gaze": "인물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p6.r1.png",
+    "image_sha256": "bba86416f2840b9c88fe1e63dc5d4a5adb419de7fcd5432f1c5e4185cc237daa",
+    "list": {
+      "must": [
+        "exactly one soccer ball"
+      ],
+      "not": [
+        "a football game, players or goal (it is only wished)",
+        "a second ball",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "paper = a small neat stack of three light-blue paper sheets, blank",
+        "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+        "tree = the tree master (green)",
+        "bird = the bird master shape, colored all yellow",
+        "sun = the sun master (flat paper object, only on page 5)",
+        "soccer ball = the soccer master",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "새는 어느 그림에 있었나요?",
+      "target": "bird",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

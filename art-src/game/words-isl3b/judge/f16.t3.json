@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "word": "fail",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 2,
+   "word": "mathematics",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 3,
+   "word": "plan",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 4,
+   "word": "meet",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 5,
+   "word": "need",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 6,
+   "word": "nice",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 7,
+   "word": "soft",
+   "shows_meaning": false,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": false,
+   "fix": "Add one clear central dent to the cushion; keep it free of paw-print details."
+  },
+  {
+   "n": 8,
+   "word": "zz4",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 9,
+   "word": "",
+   "shows_meaning": false,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": false,
+   "fix": "No meaning was specified for cell 9."
+  }
+ ]
+}

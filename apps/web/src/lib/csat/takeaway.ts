@@ -8,7 +8,7 @@
 //   · `ask`  — 「오답은 이 물음으로」: 그 유형 오답 물음 1위를 한 문장으로(INBOX 18:15 ⓐ3). 화면 한 줄 = 본질 · 방법 · 단, · 이 물음 네 줄.
 //   · 잠정(`provisional` · 표본 0) 유형은 화면에 제 줄을 내지 않고 `shown_as` 형제 유형의 한 줄을 쓴다(ⓐ2 — X-BLANK2 → R-BLANK2).
 //   · `but`  — 원장의 가장 큰 갈래 물음 · 조건 하나를 「…면, …」 조건문으로. 조건 없는 요령을 한 줄로 삼지 않는다.
-//   · `fill` — 채우기 재료(묶음이 있는 유형): 비울 낱말 둘(본질 마디에서 하나 · 방법 마디에서 하나) · 틀린 조각과 「왜 아닌지」.
+//   · `fill` — 채우기 재료(화면에 줄이 나오는 유형 모두 — 없으면 다시 떠올리기를 열 수 없다): 비울 낱말 둘(본질 마디에서 하나 · 방법 마디에서 하나) · 틀린 조각과 「왜 아닌지」.
 //   · 묶음 강의 후렴 · 문항 강의 맺음은 이 한 줄과 글자까지 같다(회귀).
 //   · 옛 v1 한 줄로 저장된 「내 기준」(태그 = `takeawayTagSeed`)은 지우거나 옮기지 않는다 — `LEGACY_V1_LINES` 로 유형을 찾아 같은 묶음으로 읽는다.
 // 채우기는 숙달로 세지 않는다(기록 없음 · 분석 이벤트만). 정오 색 · 벌점 없음 — 틀린 조각은 되돌아온다.
@@ -132,6 +132,12 @@ export const LEGACY_V2_DRAFT_LINES: Readonly<Record<string, readonly string[]>> 
   '장문 제목은 글 전체의 축을 하나로 줄인 말. 끝 단락 결론으로 요점을 잡고 비유는 풀어 맞댄다.': ['X-TITLE'],
 }
 
+/** 고쳐서 물러난 v2 한 줄 → 유형. 그 글자로 저장된 「내 기준」을 같은 유형으로 읽기 위한 표 — 한 줄을 고칠 때 옛 글자를 여기 더한다. */
+export const RETIRED_V2_LINES: Readonly<Record<string, readonly string[]>> = {
+  // 2026-12-24 — 내용 낱말이 들어가는 두 칸(2014B#36 · 2017#42)에 맞지 않아 원장 본질(관계 말)에 맞춤
+  '두 빈칸에는 However · For example 같은 이음말이 빠졌다. 칸 앞뒤가 같은 쪽인지 반대인지, 예인지 결론인지 본다.': ['R-BLANK2', 'X-BLANK2'],
+}
+
 export function takeawayOf(typeId: string | null | undefined): Takeaway | null {
   const base = typeId ? (TAKEAWAYS[typeId] ?? null) : null
   if (!base) return null
@@ -143,7 +149,7 @@ export function takeawayOf(typeId: string | null | undefined): Takeaway | null {
 export function takeawayTypesOfLine(text: string): string[] {
   const t = text.trim()
   const now = Object.entries(TAKEAWAYS).flatMap(([id, x]) => (x.line === t ? [id] : []))
-  return now.length ? now : [...(LEGACY_V1_LINES[t] ?? LEGACY_V2_DRAFT_LINES[t] ?? [])]
+  return now.length ? now : [...(LEGACY_V1_LINES[t] ?? LEGACY_V2_DRAFT_LINES[t] ?? RETIRED_V2_LINES[t] ?? [])]
 }
 
 /** 묶음에서 저장한 기준인가 — 저장 글이 26유형 가져갈 한 줄(지금 또는 옛 v1)과 같다(지시문 7 §5: 재확인에서 판단 뒤에만 보인다) */

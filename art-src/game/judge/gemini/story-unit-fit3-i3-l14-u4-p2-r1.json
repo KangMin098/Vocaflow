@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l14-u4-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장의 대상인 감자 1개가 조리대 위에 크고 명확하게 놓여 있으며, 1쪽의 주방 벽면과 창문 설정이 일관성 있게 유지되었습니다.",
+    "seen": [
+      "potato 1",
+      "countertop 1",
+      "window 1"
+    ],
+    "gaze": "사물 단독 컷으로 시선 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:36:20.433Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u4/p2.r1.png",
+    "image_sha256": "7476cb3605bb5d2b99ca197f12d9a1d1576f23deb45c9b0ff1d515339b0864aa",
+    "seconds": 10,
+    "tokens": 10094
+  }
+}

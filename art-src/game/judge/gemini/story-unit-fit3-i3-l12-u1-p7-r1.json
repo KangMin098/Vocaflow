@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l12-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화의 주황색 고양이와 동일한 외형이며, 나무를 올려다보는 구도로 문장의 'Can the cat climb and sing?' 의도에 정확히 부합합니다. 종이 공예 질감과 배경색도 앞 쪽과 잘 이어집니다.",
+    "seen": [
+      "cat 1",
+      "paper tree 1 with 2 red paper fruits",
+      "green meadow",
+      "lavender paper sky"
+    ],
+    "gaze": "고양이가 나무 위쪽 가지를 올려다보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:18:00.462Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p7.r1.png",
+    "image_sha256": "7f55ac0ff74d38742322b025d0bbd808a84e34eb1a3acfb1743f3e62e398f159",
+    "seconds": 9,
+    "tokens": 11107
+  }
+}

@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/garden.test.ts
 import { describe, expect, it } from 'vitest'
-import { BASE_COLOR, bookCounts, breedPairs, CHEAPEST_SEED, cleanGarden, COLOR_MIX, crossResult, GARDEN_EXPANSIONS, HYBRIDS, hybridChoices, MAX_PLOTS, nextExpansion, openPlots, plotCountFor, plotNeighbors, gardenColumns, plotCell, plotOrder, sproutHybrids, type Plot, emptyPlotHint, daysToNext, EMPTY_GARDEN, flowerProfit, flowerSellPrice, gardenBag, gardenDecor, gardenEarned, gardenSpent, harvestChoices, harvestCoins, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday, type GardenState, type SeedId, addSignDay, pickSignWord, signChoices, signDayCount, signDayKey, waterWithSign } from '../garden'
+import { BASE_COLOR, bookCounts, breedPairs, cleanGarden, COLOR_MIX, crossResult, GARDEN_EXPANSIONS, HYBRIDS, hybridChoices, MAX_PLOTS, nextExpansion, openPlots, plotCountFor, plotNeighbors, gardenColumns, plotCell, plotOrder, sproutHybrids, type Plot, emptyPlotHint, daysToNext, EMPTY_GARDEN, flowerProfit, flowerSellPrice, gardenBag, gardenDecor, gardenEarned, gardenSpent, harvestChoices, harvestCoins, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday, type GardenState, type SeedId, addSignDay, pickSignWord, signChoices, signDayCount, signDayKey, waterWithSign } from '../garden'
 
 describe('garden', () => {
   it('has 6 seeds and 6 open plots (12 stored), a 1-star harvest alone pays back less than the seed', () => {
@@ -134,10 +134,10 @@ describe('물 주기 · 꽃 별', () => {
 
 describe('garden — 빈 밭 조건 · 영어 이름', () => {
   it('빈 밭 안내는 고른 씨앗·금화로 정해진다', () => {
-    expect(emptyPlotHint(100, 'daisy')).toEqual({ ready: true, text: '눌러서 심기' })
+    expect(emptyPlotHint(100, 'daisy')).toEqual({ ready: true, text: 'Tap to plant' })
     expect(emptyPlotHint(100, null).ready).toBe(false)
-    expect(emptyPlotHint(0, null).text).toBe(`금화 ${CHEAPEST_SEED}개 더 모으면 심어요`)
-    expect(emptyPlotHint(5, 'rose').text).toBe(`금화 ${CHEAPEST_SEED - 5}개 더 모으면 심어요`)
+    expect(emptyPlotHint(0, null).text).toBe('Play to get coins')
+    expect(emptyPlotHint(5, 'rose').text).toBe('Play to get coins')
   })
   it('모든 꽃은 영어 이름을 가진다', () => {
     for (const seed of SEEDS) expect(seed.english).toMatch(/^[a-z]+$/)

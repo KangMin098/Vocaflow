@@ -1,0 +1,24 @@
+{
+  "input_sha256": "c8a98fefda3fb3a819c43802071db0f2af5b2283ab2a9d458833832dd8aaaba5",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "sing",
+      "png_sha256": "3ed89b2bfa50350368f60cdb9728a39c0d75f28c47f9bdfe87b39472d79c92a3",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "눈을 감고 입을 연 수달과 입에서 이어지는 음표가 노래를 나타내며 말하기나 외침과 구별된다. 따뜻한 빛과 입체 종이 질감이 읽히고 밝고 어두운 배경에서 가장자리가 유지된다."
+    },
+    {
+      "word": "hike",
+      "png_sha256": "40470147cb60e0a200860557e5275ff1c9958653bfcb99c7835e6479ddccc045",
+      "webp_sha256": "9237da51e9c8178bb7a6ea755894c975c3a208965ad05f5c7720c453c41640fd",
+      "verdict": "PASS",
+      "reason": "배낭과 지팡이를 든 곰이 경사진 바위길을 올라 산행이 평지 걷기나 자전거와 구별된다. 산·인물·소품의 겹침과 종이 재료가 유지되고 밝고 어두운 배경에서 식별된다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "원화와 최종 이미지 판정. 실제 앱 화면 판정은 별도."
+}

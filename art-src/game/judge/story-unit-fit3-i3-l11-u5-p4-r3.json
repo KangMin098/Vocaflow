@@ -1,0 +1,74 @@
+{
+  "story-unit-fit3-i3-l11-u5-p4.r3": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show only the yellow duck and one black-and-white soccer ball next to each other on a simple green paper grass field. Remove the visible sun glow from the sky; keep the duck standing without kicking.",
+    "note": "두 원화와 같은 노란 오리와 흑백 공이 풀밭에서 나란히 보여요. 하지만 하늘에 눈에 띄는 밝은 해빛이 있어 목록의 금지 항목에 어긋납니다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": true,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "노란 오리 1",
+      "흑백 축구공 1",
+      "초록 풀밭",
+      "하늘의 밝은 해빛"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r3",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p4.r3.png",
+    "image_sha256": "40495852480f5ccb50c7398488415595576e2d9c577e28f9333085765362cf7e",
+    "list": {
+      "must": [
+        "duck, 1 (duck master), next to the ball",
+        "soccer ball, exactly 1 (soccer master)"
+      ],
+      "not": [
+        "kicking",
+        "a second ball",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "ball = the soccer master: one round black-and-white soccer ball",
+        "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+        "medal = one round gold medal with a red ribbon",
+        "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+      ]
+    },
+    "question": {
+      "prompt_ko": "고양이는 어느 그림에 있었나요?",
+      "target": "cat",
+      "choicePages": [
+        2,
+        3,
+        6
+      ],
+      "answerPage": 3
+    }
+  }
+}

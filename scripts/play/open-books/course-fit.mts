@@ -15,6 +15,7 @@ import { activityWords } from '../../../../Vocaflow-play-method/apps/web/src/com
 import { readPremeetSplit } from '../../../apps/web/src/lib/play-factory/premeet-split'
 import { loadStockBooks } from '../../../apps/web/src/lib/play-factory/band-stock-server'
 import { groupsOf } from '../../../apps/web/src/lib/play-factory/band-stock'
+import { knowledgeWords } from '../../../apps/web/src/lib/play-content/word-tokens'
 
 const { createClient } = createRequire(path.resolve('package.json'))('@supabase/supabase-js')
 const args = process.argv.slice(2)
@@ -65,7 +66,8 @@ const FUNC = new Set(['i', 'me', 'my', 'you', 'your', 'we', 'our', 'it', 'its', 
 function unknownAt(book: FitBook, learned: string[]) {
   const k = new Set(learned)
   const out = new Map<string, number>()
-  for (const p of book.pages) for (const w of p.text.toLowerCase().replace(/[’']/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) ?? []) {
+  // 앎 판정(knowledgeWords) — 모르는 낱말: 줄임꼴은 풀어 부분마다(don't → do·not), 굽은 따옴표도 같게.
+  for (const p of book.pages) for (const w of knowledgeWords(p.text)) {
     if (FUNC.has(w) || k.has(w) || (w.endsWith('es') && k.has(w.slice(0, -2))) || (w.endsWith('s') && k.has(w.slice(0, -1)))) continue
     out.set(w, (out.get(w) ?? 0) + 1)
   }

@@ -1,0 +1,27 @@
+{
+  "story-unit-fit-feet-go-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 아가미는 좌우 세 가닥씩이며, 두 발 모두 발가락 없는 둥근 콩 모양이다. 앞으로 내민 다리와 발이 화면 아래 중앙에 크게 드러나며 앞쪽 그림과 종이 질감과 캐릭터가 일치한다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r3",
+    "date": "2026-12-23"
+  }
+}

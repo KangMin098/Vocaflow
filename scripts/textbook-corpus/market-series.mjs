@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = join(HERE, '..', '..')
-const STORE = process.env.TEXTBOOK_CORPUS_STORE ?? 'd:/workspace/textbook-corpus'
+const STORE = process.env.TEXTBOOK_CORPUS_STORE ?? 'D:/workspace/projects/_workspace-materials/textbook-corpus'
 
 const mp = join(STORE, 'manifest.json')
 if (!existsSync(mp)) {

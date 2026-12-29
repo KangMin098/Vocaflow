@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l13-u3-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "흰 종이 개뼈다귀 하나가 같은 초록 풀밭·연한 파란 하늘 위에 크게 가운데 놓여 있다. 공·강아지·집·해·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "white dog bone x1",
+      "green meadow",
+      "light-blue sky"
+    ],
+    "gaze": "인물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u3/p3.r1.png",
+    "image_sha256": "6d8eb0ffcf4f78a70782d88b24b65ccbbec119260394950f988a273b9fc1795b",
+    "list": {
+      "must": [
+        "bone, exactly 1, white cartoon dog bone, on the grass"
+      ],
+      "not": [
+        "any ball",
+        "the puppy",
+        "a house",
+        "a bag or basket",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+        "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+        "place = the same soft-green paper meadow on every page",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "공은 어느 그림에 있었나요?",
+      "target": "ball",
+      "choicePages": [
+        3,
+        4,
+        5
+      ],
+      "answerPage": 4
+    }
+  }
+}

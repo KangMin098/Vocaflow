@@ -1,0 +1,81 @@
+{
+  "story-unit-fit3-i3-l13-u6-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "타원형 잔잔한 파란 종이 호수 하나가 위에서 비스듬히 보이게 크게 가운데 있고, 먼 가장자리 눈밭에 짙은 초록 소나무 다섯 그루가 있다. 흰 눈 바닥·연한 겨울 하늘색, 해·스케이터·배·주스·인물·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "lake 1 (oval, blue)",
+      "pine trees 5 (far edge)",
+      "snowy white ground",
+      "pale winter-blue sky"
+    ],
+    "gaze": "인물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u6/p1.r1.png",
+    "image_sha256": "78e4879844fcacf73c4ed97a829ddc690b1eae9851c021aa2099b58f304cd87e",
+    "list": {
+      "must": [
+        "lake, 1, oval, calm blue, pine trees around it",
+        "snowy white ground and pale winter-blue sky"
+      ],
+      "not": [
+        "the juice",
+        "skaters or any character",
+        "boats",
+        "ice skates",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "lake = one oval calm blue paper lake (about #4FA3D9) ringed by a few dark-green paper pine trees (l13u6-lake)",
+        "snow = one small snowman with a carrot nose and coal dot eyes + a few falling white paper snowflakes",
+        "coat = one fluffy BLUE coat; shoe = the shoe master shape coloured all yellow (a plain sneaker, no blade)",
+        "juice = one clear glass of orange juice with one straw; clock = one round red-rimmed clock, tick marks only",
+        "girl = the sister master (yellow dress)",
+        "place = the same snowy white paper ground with pine trees far behind on every page; nobody is skating, no ice skates anywhere",
+        "sky = the same plain evenly lit pale winter-blue paper sky (about #BFE3F5) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        3,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "thing.ball",
+ "word": "ball",
+ "renders": {
+  "front": "e3577b6b3f60e5d8c691475a57a5936a70040774965c3831c8a1b923a91b2562",
+  "side": "48caf56334ae5e68cfd35f21fc63e7e1ec2d48cc6a37ce64316743fb06663166",
+  "top": "30b3ac5b0fd6e7d36b08032550f756d0fd9de9275df49f8da5665d52094999aa",
+  "back": "dd06293c9d707828fd14e79df79f0a22fa022b0d44f3e950030e58e84c9b16cc"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": null
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "ball",
+   "papercraft_ok": true,
+   "papercraft_note": "펠트 공예 특유의 매트한 질감과 스티치/이음새 느낌이 잘 살아있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "다양한 색상의 조각으로 구성된 공의 형태가 명확하여 아이들이 쉽게 인지할 수 있습니다.",
+   "fix": ""
+  },
+  "world": null
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:40:54.431Z",
+ "pass": true
+}

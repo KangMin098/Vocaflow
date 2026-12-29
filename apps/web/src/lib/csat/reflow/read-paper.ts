@@ -84,8 +84,10 @@ export async function sha256Hex(buf: ArrayBuffer): Promise<string> {
 async function openPdf(data: Uint8Array): Promise<PdfDoc> {
   // PDF.js 는 클라이언트에서만 부른다. 워커는 번들러가 자산으로 뽑는다 — CDN 을 가리키면
   // 사내망·오프라인에서 조용히 멈춘다(옛 오버레이와 같은 판단).
+  // 상대 경로로 가리킨다 — next.config 의 serverComponentsExternalPackages 에 pdfjs-dist 가 든 뒤(2026-12-13)
+  // 패키지 이름으로 쓰면 SSR 컴파일이 「ESM packages need to be imported」로 멈춰 /csat 전체가 500 이 된다(2026-12-22).
   const pdfjs = await import('pdfjs-dist')
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString()
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL('../../../../node_modules/pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString()
   const loading = pdfjs.getDocument({ data, verbosity: 0 })
   const doc = await loading.promise
   // PDF.js 6 owns worker cleanup on the loading task, not on the document proxy.

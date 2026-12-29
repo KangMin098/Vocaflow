@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l11-u4-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "빨간 티셔츠를 입고 양팔을 벌려 인사하는 분홍 아홀로틀 아이 하나가 초원 위에 바르게 표현되었습니다. 양옆 3가닥씩의 아가미, 둥근 손발, 부드러운 살구빛 하늘 등 지침 요구사항을 모두 만족합니다.",
+    "seen": [
+      "axolotl child 1",
+      "red t-shirt 1",
+      "green meadow",
+      "soft apricot paper sky"
+    ],
+    "gaze": "아홀로틀 아이가 정면(독자)을 바라보며 활짝 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T05:15:56.382Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p1.r4.png",
+    "image_sha256": "bf55266e8773f208298a5345358813576089de96621988a320c0698423d60104",
+    "seconds": 11,
+    "tokens": 9386
+  }
+}

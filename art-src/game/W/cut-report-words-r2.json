@@ -1,0 +1,171 @@
+[
+ {
+  "word": "white",
+  "ok": true,
+  "file": "W/words-r2/white.png",
+  "box": [
+   67,
+   98,
+   473,
+   471
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "box",
+  "ok": true,
+  "file": "W/words-r2/box.png",
+  "box": [
+   728,
+   70,
+   438,
+   497
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "hand",
+  "ok": true,
+  "file": "W/words-r2/hand.png",
+  "box": [
+   94,
+   700,
+   406,
+   497
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "water",
+  "ok": true,
+  "file": "W/words-r2/water.png",
+  "box": [
+   649,
+   683,
+   524,
+   522
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "mom",
+  "ok": true,
+  "file": "W/words-r2/mom.png",
+  "box": [
+   155,
+   38,
+   396,
+   565
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "sister",
+  "ok": true,
+  "file": "W/words-r2/sister.png",
+  "box": [
+   760,
+   139,
+   354,
+   458
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "sit",
+  "ok": true,
+  "file": "W/words-r2/sit.png",
+  "box": [
+   115,
+   684,
+   379,
+   526
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "eat",
+  "ok": true,
+  "file": "W/words-r2/eat.png",
+  "box": [
+   733,
+   692,
+   389,
+   515
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "hair",
+  "ok": true,
+  "file": "W/words-r2/hair.png",
+  "box": [
+   83,
+   94,
+   468,
+   454
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "arm",
+  "ok": true,
+  "file": "W/words-r2/arm.png",
+  "box": [
+   721,
+   118,
+   418,
+   410
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "leg",
+  "ok": true,
+  "file": "W/words-r2/leg.png",
+  "box": [
+   152,
+   698,
+   336,
+   491
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "big",
+  "ok": true,
+  "file": "W/words-r2/big.png",
+  "box": [
+   105,
+   123,
+   665,
+   387
+  ],
+  "cellEdge": true,
+  "touch": 449
+ },
+ {
+  "word": "small",
+  "ok": true,
+  "file": "W/words-r2/small.png",
+  "box": [
+   1026,
+   84,
+   454,
+   492
+  ],
+  "cellEdge": true,
+  "touch": 358
+ }
+]

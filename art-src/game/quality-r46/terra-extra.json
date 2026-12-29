@@ -1,0 +1,66 @@
+{
+  "input_sha256": "1b85d37da91a180df33c9cca3f24c58575e525a971e73c5c0c0cacc8056c4103",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "lazy",
+      "png_sha256": "99eaa5777a38aeb828729f02e6f7874e9c1764ea9f2ce7fda4ec04d626999fd1",
+      "webp_sha256": "fc78228fea929d0eca5a8937249712c21ec24fcedd66a7222ed40ec8df7c2310",
+      "verdict": "PASS",
+      "reason": "낙엽과 빗자루를 두고 한 동물은 일하며 다른 동물은 해먹에서 쉰다. 할 일을 미루는 대비가 작은 크기에서도 보인다."
+    },
+    {
+      "word": "game",
+      "png_sha256": "3e57d1c441db2e33a239730bece11ba618d7db8725cac464ca6f2f531f345b02",
+      "webp_sha256": "b71056201ca08cd9ab9a39f437e351a68ec826c42d6e066ee69deadfc6eb7a5d",
+      "verdict": "PASS",
+      "reason": "두 동물과 여러 말이 놓인 놀이판으로 게임 장면이 분명하고 재료와 형태가 읽힌다."
+    },
+    {
+      "word": "nice",
+      "png_sha256": "e1c03b47ced6b5072ff30248d27fd398e1be5c156073b78dcd81c8ebc276891e",
+      "webp_sha256": "56cb64d6c2294b6d6a080ab2680b0c4df38788c0a1fff33eef14a2110170b547",
+      "verdict": "HOLD",
+      "reason": "쾌적한 장소를 가리키는 뜻은 보이나 해 주변 흰 후광이 왼쪽 위 직선 경계에서 잘려 어두운 배경에서 사각 테두리처럼 드러난다. 납품 가장자리 완성도가 미달이다."
+    },
+    {
+      "word": "holiday",
+      "png_sha256": "bf1342fd473549df709dca81dd681181e00d30dc60386353a8941e4a685ae5fc",
+      "webp_sha256": "10955f85b0c2dd8b6f8177b09decd46311cb3c90e872fa488550759aa2261458",
+      "verdict": "PASS",
+      "reason": "학교가 반복된 달력과 별도로 표시된 날, 닫힌 건물과 나들이 바구니가 휴일 맥락을 전달한다."
+    },
+    {
+      "word": "thing",
+      "png_sha256": "167c16ac4e372de9cc074186d14b43ff6bc60287ea9040c99f8b9d004209a630",
+      "webp_sha256": "4497f2bc668836753f7c555426a57a871d8c4a7d70c990ef447dd7f457653e1b",
+      "verdict": "PASS",
+      "reason": "공·자동차·빗·신발·컵이 한 받침에 모여 서로 다른 물건의 범주로 읽힌다."
+    },
+    {
+      "word": "meet",
+      "png_sha256": "be31662fc64b910e6e27a22a246950d850c037819c9b167fc7467a13dece5c62",
+      "webp_sha256": "5f17e9fa19497c95c5eef8b6972c4f804de4d3d74cbad245c01fe40227bd45d8",
+      "verdict": "PASS",
+      "reason": "서로 마주 보며 다가가 손을 든 두 동물의 만남과 방향이 읽힌다."
+    },
+    {
+      "word": "sleep",
+      "png_sha256": "b9456d3c49533021eb2a95538f42dab45890c08ac39961a9b7ceed666d3d4ede",
+      "webp_sha256": "68dbe9d1e3bc7a9f703323668a9c8eec073b488b421b2a6928dc096ec78587ca",
+      "verdict": "PASS",
+      "reason": "눈을 감고 이불을 덮은 동물과 달이 잠자는 행동을 명확하게 전달한다."
+    },
+    {
+      "word": "dance",
+      "png_sha256": "620e629bce1513f4ff55da6266611edf7da2aa00dbf2cf6cfb676c4bffb61812",
+      "webp_sha256": "9536a0f04683879fbefb571ee5940a33a45866ebf6b8ef80da6ab700149e10b0",
+      "verdict": "PASS",
+      "reason": "음표와 회전 선, 한쪽 다리를 든 자세가 춤 동작으로 읽힌다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "원본 PNG·최종 WebP를 직접 보고 110px 밝은 배경과 145px 어두운 배경을 확인했다. 실제 앱 연결과 동작은 별도다."
+}

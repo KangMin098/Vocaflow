@@ -1,0 +1,65 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "cbad165000d607f0d3ec9f9b989b0e134a5aa8fe0f449d4794d84ad833ab4468",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "kick",
+      "png_sha256": "c03d1bd2320282600d191aaebcb117ec3f24713650cfe21165b60e09a999b0dd",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "강아지의 지지발이 풀밭에 닿고 앞으로 뻗은 다른 발이 축구공의 왼쪽 면을 친다. 금빛 충격선이 그 접점 바로 위에 모인다. 공 오른쪽에 반대 방향의 움직임으로 읽힐 선이 사라져 작은 크기에서도 차는 순간이 분명하다. 귀와 발의 종이 두께, 공의 패널과 발밑 그림자가 자연스럽다.",
+      "art_only": true
+    },
+    {
+      "word": "hang",
+      "png_sha256": "0e024b06d58be89a143c16b562c60a184d5c9bc3e64107eb80d4cde77d91e7b8",
+      "webp_sha256": "2b87ed84887c711e15fc5eeadb1a82ae9c89d8c5b9257e0d9a09006e68eb2d76",
+      "verdict": "PASS",
+      "reason": "위 장면에서 수달의 두 손이 파란 셔츠를 들고 세 고리가 비어 있다. 아래 장면에서는 같은 셔츠의 옷깃이 가운데 고리에 걸려 양손과 떨어진다. 아래 화살표가 전후를 이어 주며 고리와 칼라가 축소해도 구분된다. 옷깃과 단추, 나무 받침과 금빛 고리의 단면 및 접촉 그림자가 재료를 구별한다. 아래 수달 발밑의 옅은 그림자 끝은 하단에 닿지만 발 윤곽과 화면의 뜻 단서는 온전하다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r43/kick-r2.png",
+      "sha256": "c03d1bd2320282600d191aaebcb117ec3f24713650cfe21165b60e09a999b0dd"
+    },
+    {
+      "path": "art-src/game/quality-r43/kick-r2.webp",
+      "sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810"
+    },
+    {
+      "path": "art-src/game/quality-r43/kick.png",
+      "sha256": "0a11af7f5b1fb8e5a707d3ad0638487c6770a257e86ca8038d7243caccda2c02"
+    },
+    {
+      "path": "art-src/game/quality-r43/hang-r2.png",
+      "sha256": "0e024b06d58be89a143c16b562c60a184d5c9bc3e64107eb80d4cde77d91e7b8"
+    },
+    {
+      "path": "art-src/game/quality-r43/hang-r2.webp",
+      "sha256": "2b87ed84887c711e15fc5eeadb1a82ae9c89d8c5b9257e0d9a09006e68eb2d76"
+    },
+    {
+      "path": "art-src/game/quality-r43/hang.png",
+      "sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed"
+    }
+  ],
+  "scope": "kick과 hang 수정본의 원화·변환본 단독 판정. 기존 원화 기록은 별도이다.",
+  "visual_checks": "사용자 참조와 기존 두 구도, 수정 원본 PNG 두 장 및 512 WebP 두 장을 대조했다. 밝고 어두운 바탕의 96·145·260px에서 동작 접점과 외곽을 확인했다. hang은 512px 합성도 확인했다. 사용 크기에서 들뜬 흰 외곽·잔여물·대상 잘림이 보이지 않으며 사람 얼굴, 실제 글자·숫자·상표가 없다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

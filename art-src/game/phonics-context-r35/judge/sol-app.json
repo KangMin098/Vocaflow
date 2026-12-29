@@ -1,0 +1,312 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "scope": "R35의 실제 표시 5건을 두 해상도의 낱말 갤러리와 현행 활동 3종에서 독립 검토했다. course·far·voice의 확인 범위는 갤러리, case는 갤러리와 글자 조각, pay는 갤러리와 철자 고르기 및 이어 읽기 한 쪽이다. 다른 활동과 책 전체, 터치·채점·Auth·녹음은 판정 범위에서 제외한다.",
+  "dimensions": [
+    "1180x820-reduced",
+    "1024x768-reduced"
+  ],
+  "verdict": "PASS",
+  "display_bindings": 5,
+  "capture_count": 8,
+  "checks": {
+    "case": {
+      "verdict": "PASS",
+      "findings": "두 갤러리에서 현행 ‘상자’ 뜻과 봉인된 상자가 일치한다. 글자 조각 장면의 작은 받침 위에도 노란 테이프와 모서리가 모두 보인다. 그림 칸과 네 철자 조각이 겹치지 않는다."
+    },
+    "course": {
+      "verdict": "PASS",
+      "findings": "두 갤러리에서 진행 방향을 가리키는 점선이 타원형 경주 길을 따른다. 위쪽이 붉은 띠 외곽에 일부 걸쳐도 진행 방향과 곡선이 읽힌다."
+    },
+    "far": {
+      "verdict": "PASS",
+      "findings": "두 갤러리의 왼쪽 앞 큰 집에서 굽은 점선이 원 안의 작은 집까지 이어진다. 보조 집은 4×4 시트의 (2,2)칸에서만 나오고 이웃 칸이 노출되지 않는다."
+    },
+    "voice": {
+      "verdict": "PASS",
+      "findings": "두 갤러리에서 동물의 입 위치를 원으로 지목하고 바깥으로 이어지는 두 소리선을 보여 목소리의 발원지가 식별된다. 소리선이 우측에서 잘리지 않는다."
+    },
+    "gallery": {
+      "verdict": "PASS",
+      "findings": "두 갤러리에서 다섯 그림과 각 낱말의 연결이 일치한다. 2D 색면의 그림이 모두 표시되며 새로 연결한 그림과 주석 안에 글자, 숫자, 상표, 사람 얼굴이 없다. 그림 바깥의 낱말과 선택지, 조각 글자는 학습 화면의 요소다."
+    },
+    "letter-tiles": {
+      "verdict": "PASS",
+      "findings": "두 크기 모두 상자 그림을 확인했다. 하단의 네 빈칸은 철자가 들어갈 자리이며 a·e·c·s가 아래에 모두 표시된다."
+    },
+    "book-resume": {
+      "verdict": "PASS",
+      "findings": "두 규격에서 같은 이어 읽기 한 쪽만 확인했다. 왼쪽 지불 장면의 동전이 원 안에 들어가고 오른쪽을 향한 화살표는 동전 아래에 놓인다. 맞은편 코끼리와 구별되며 테두리나 등장인물에 가리지 않는다."
+    },
+    "pay": {
+      "verdict": "PASS",
+      "findings": "두 크기의 갤러리, 철자 고르기, 이어 읽기 모두에서 원 안에 금색 동전이 보인다. 화살표가 동전 아래에서 왼쪽 손님 쪽부터 오른쪽 가게 주인 쪽으로 이어져 돈을 내는 방향을 지목한다."
+    },
+    "spell-pick": {
+      "verdict": "PASS",
+      "findings": "두 화면에서 동전, 원, 오른쪽 화살표가 분리된다. 안내 그림 오른쪽의 소리 아이콘과 하단 pav·poy·pay 세 보기도 온전히 보인다."
+    }
+  },
+  "resolved_display_issue": "첫 철자 고르기에서는 원이 왼쪽 손님의 눈에 놓이고 화살표가 동전을 가렸다. KidsFigure가 불러오는 word-picture-cue.css에서 주석 SVG의 가로세로를 그림과 동일한 100%로 지정한다. 보정 후 두 해상도에서 새 캡처를 열어 원 중심과 동전 위치가 일치하는지 확인했다.",
+  "blocking_display_findings": [],
+  "binding_check": "5개 낱말의 뜻과 원래 시트 좌표, 대체 파일 및 표시 단서를 최종 입력·납품·대응표에서 확인했다. 원본과 공개 파일의 바이트 해시가 해당 승인값과 모두 일치한다. far의 비교 그림은 4×4 시트의 (2,2)칸이다. 기존 두 대응표의 해시를 확인했고 새 낱말과 중복된 키가 없다.",
+  "hash_method": "sha256은 작업 파일 바이트, lf_sha256은 UTF-8에서 CRLF를 LF로 통일한 값이다.",
+  "input_sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49",
+  "delivery_sha256": "dce7340786f1dcb2c850642f3b0726a4c566fcc9782c800ee7cce65d51613af5",
+  "generated_sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c",
+  "delivery": {
+    "path": "art-src/game/phonics-context-r35/delivery.json",
+    "sha256": "dce7340786f1dcb2c850642f3b0726a4c566fcc9782c800ee7cce65d51613af5",
+    "lf_sha256": "dce7340786f1dcb2c850642f3b0726a4c566fcc9782c800ee7cce65d51613af5"
+  },
+  "input": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49",
+    "lf_sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "context": {
+    "path": "art-src/game/phonics-context-r35/judge/sol-final-context.json",
+    "sha256": "615a96852826a4299c6cdb2051f6674420f5a38fc0987b022b47f7e1909d8e5f",
+    "lf_sha256": "615a96852826a4299c6cdb2051f6674420f5a38fc0987b022b47f7e1909d8e5f"
+  },
+  "generated": {
+    "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+    "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c",
+    "lf_sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+  },
+  "sources": [
+    {
+      "word": "case",
+      "meaning": "상자",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "source_picture": {
+        "src": "/kids/media/expansion/words-1.svg",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "runtime_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "runtime_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "picture": {
+        "src": "/kids/media/expansion/words-1.svg",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "pictureCue": null
+    },
+    {
+      "word": "course",
+      "meaning": "경주 길",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "source_sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/track.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "runtime_file": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "runtime_sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/track.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "pictureCue": "route"
+    },
+    {
+      "word": "far",
+      "meaning": "멀리",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/far.webp",
+      "source_sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "runtime_file": "apps/web/public/kids/media/phonics-island/pics/reviewed-r35/far.webp",
+      "runtime_sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r35/far.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "pictureCue": "distance",
+      "comparison": {
+        "path": "apps/web/public/kids/media/phonics-island/words-09.webp",
+        "sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea"
+      },
+      "comparisonPicture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "pay",
+      "meaning": "돈을 내다",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "runtime_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "runtime_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "pictureCue": "payment"
+    },
+    {
+      "word": "voice",
+      "meaning": "목소리",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "runtime_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "runtime_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "pictureCue": "voice"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/phonics-context/r35/browser/1180x820-reduced-gallery-0.png",
+      "sha256": "5c5dbd7e87f9a74e44e2aaed49d5f7ffc3cc8d1c4bc05b8aa48596d9717bc764"
+    },
+    {
+      "path": "output/phonics-context/r35/browser/1180x820-reduced-spell-pick.png",
+      "sha256": "e0d384d2e6a7c2aa1223f9e8158aaaa057c224c2603bed33c169518d51e09718"
+    },
+    {
+      "path": "output/phonics-context/r35/browser/1180x820-reduced-letter-tiles.png",
+      "sha256": "ff87f30d2d99eba39c63d6e4233de4fbd3b291a262e8e4062b5afebda64ba1ad"
+    },
+    {
+      "path": "output/phonics-context/r35/browser/1180x820-reduced-book-resume.png",
+      "sha256": "ed8b265eda8b683c664105cd32c4d9808d90ea1f8170309bba44727668542fdf"
+    },
+    {
+      "path": "output/phonics-context/r35/browser/1024x768-reduced-gallery-0.png",
+      "sha256": "6fa88f5608b74ff293a675f1a639c774ca3f0e8d4268e2eb1a0089e9881db106"
+    },
+    {
+      "path": "output/phonics-context/r35/browser/1024x768-reduced-spell-pick.png",
+      "sha256": "8b59d547720ece779333b727e1eb4e20b101eef8e9105418da4763f15125cc99"
+    },
+    {
+      "path": "output/phonics-context/r35/browser/1024x768-reduced-letter-tiles.png",
+      "sha256": "8c18273304da4f527bd787590e0f93a0a719f4b0071921bb4f7b2397d1f04a59"
+    },
+    {
+      "path": "output/phonics-context/r35/browser/1024x768-reduced-book-resume.png",
+      "sha256": "81f0d1ec65bce58a3564758eda353d291d74e0efecf264e1d22d1234654f0b1c"
+    }
+  ],
+  "renderers": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "f1d8777604b7bad7cbcb273594330ed93cca47dbf7b645565dec918597cf7d87",
+      "lf_sha256": "f1d8777604b7bad7cbcb273594330ed93cca47dbf7b645565dec918597cf7d87"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c",
+      "lf_sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8",
+      "lf_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148",
+      "lf_sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484",
+      "lf_sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484"
+    },
+    {
+      "path": "apps/web/src/components/kids/WordPictureCue.tsx",
+      "sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496",
+      "lf_sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/flat-art.ts",
+      "sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e",
+      "lf_sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperComplete.tsx",
+      "sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc",
+      "lf_sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "8b1ffd7fd0c73e41bb0e1f4f173befb439ce94ff6bf4ff9be37f28fa1fe1ddbe",
+      "lf_sha256": "8b1ffd7fd0c73e41bb0e1f4f173befb439ce94ff6bf4ff9be37f28fa1fe1ddbe"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperLetterTiles.tsx",
+      "sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7",
+      "lf_sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "69e2422ef6da6bde59abba88222e483310d18d005a2cec3ddfb6278f70f8e695",
+      "lf_sha256": "69e2422ef6da6bde59abba88222e483310d18d005a2cec3ddfb6278f70f8e695"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-tablet.css",
+      "sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966",
+      "lf_sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966"
+    },
+    {
+      "path": "apps/web/src/components/kids/word-picture-cue.css",
+      "sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6",
+      "lf_sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/words.ts",
+      "sha256": "bbf2bd163aec6e6686858b17f6ad680bac0c920c7bdefde9ab60935952ae90a8",
+      "lf_sha256": "bbf2bd163aec6e6686858b17f6ad680bac0c920c7bdefde9ab60935952ae90a8"
+    }
+  ]
+}

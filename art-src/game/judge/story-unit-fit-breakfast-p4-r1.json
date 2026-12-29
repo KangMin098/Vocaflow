@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-breakfast-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 모양·비율·색이 같은 흰 달걀 한 개가 화면 중앙에 크게 놓여 있다. 섬세한 종이결과 따뜻한 왼쪽 위 조명이 자연스럽고, 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

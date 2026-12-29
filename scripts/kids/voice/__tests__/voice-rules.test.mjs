@@ -59,3 +59,13 @@ test('판정: wh-질문만 있으면 7은 해당 없음, 한 낱말 또렷한 �
   assert.equal(out[8].status, 'PASS')
   assert.deepEqual(out[8].singleWordExcluded, ['clear-p11s2'])
 })
+
+test('낱말 목록(한 낱말 문장 여럿)은 빠르기 판정에서 뺀다 — 29차', async () => {
+  const { speedApplies, isWordList } = await import('../voice-rules.mjs')
+  assert.equal(isWordList('afraid. way.'), true)
+  assert.equal(speedApplies('afraid. way.'), false)
+  assert.equal(speedApplies('base. game.'), false)
+  assert.equal(isWordList('I see a cat.'), false)
+  assert.equal(speedApplies('I see a cat. It is big.'), true)
+  assert.equal(speedApplies('Look!'), false)
+})

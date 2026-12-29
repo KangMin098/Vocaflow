@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-colors-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "초록색 모자 한 개가 화면 중앙에 온전히 보이며 문장과 일치한다. 종이의 섬유질과 겹친 가장자리, 따뜻한 조명이 기준 그림과 잘 어울리고 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

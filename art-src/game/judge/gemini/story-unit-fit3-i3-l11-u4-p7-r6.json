@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l11-u4-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "guitar 1개",
+    "fix": null,
+    "note": "문장의 대상인 갈색 종이 기타 한 대가 뒷모습으로 풀밭 위에 명확하게 놓여 있으며, 불필요한 인물이나 음표, 글자 없이 책 머리 기준(살구색 하늘, 잔디 언덕)에 잘 부합합니다.",
+    "seen": [
+      "guitar 1개",
+      "green meadow",
+      "apricot sky"
+    ],
+    "gaze": "인물이 없는 사물 단독 장면으로 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T05:26:51.406Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p7.r6.png",
+    "image_sha256": "2fe0c60196fba5fa3b7a61dc8c3c68a5a0c4ce930f16af007fc690eb6e3471f2",
+    "seconds": 10,
+    "tokens": 9109
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "아빠(콧수염·청록 셔츠, 아가미 한쪽 3가닥)가 앞 쪽과 같은 모습으로 탁자 뒤에 허리 위로 서 있고, 왼쪽에 원화와 같은 초코칩 쿠키 하나, 오른쪽에 원화와 같은 금덩이+동전 4개 한 무더기가 있다. 크림색 벽·밝은 나무색 종이 탁자 동일, 글자·핍·다른 물건 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "아빠 1(허리 위)",
+      "쿠키 1(왼쪽)",
+      "금 1무더기(덩이 1 + 동전 4, 오른쪽)",
+      "탁자",
+      "크림색 벽"
+    ],
+    "gaze": "아빠가 머리를 숙여 탁자 위 쿠키와 금 쪽을 내려다본다(정면 응시 아님)."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p7.r1.png",
+    "image_sha256": "8310acc8defd356865f8f0dcbfbce312f42f2a3bfb78c3c34663ded56777e4eb",
+    "list": {
+      "must": [
+        "Dad (dad master), waist up, behind the table, thinking face, eyes looking down at the two things on the table (not at the viewer)",
+        "cookie, exactly 1 (cookie master), left",
+        "gold (gold master), 1 small pile, right"
+      ],
+      "not": [
+        "Pip",
+        "a doll",
+        "other food or objects",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+        "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+        "gold = one chunky rounded gold nugget with a few flat gold coins",
+        "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+      ]
+    },
+    "question": {
+      "prompt_ko": "인형은 어느 그림에 있었나요?",
+      "target": "doll",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

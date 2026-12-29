@@ -1,0 +1,40 @@
+{
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:41:35.648Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-hedgehog.r2.png": "401c13ffc942d819ba6f7415e723d55e37f04f96b59a8dbfea37bfeb78a42ab1"
+    },
+    "seconds": 15
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "고슴도치와 색연필 특징이 명확하며 PIP과 일관된 종이 공예 질감으로 깔끔하게 분리되어 있습니다.",
+  "seen": [
+    "색연필 가시가 달린 머리 조각",
+    "스카프를 두른 몸통 조각",
+    "양 팔 조각",
+    "양 다리 조각",
+    "연한 단색 배경"
+  ]
+}

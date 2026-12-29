@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-feelings-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 처진 입과 눈물 한 방울로 슬픔이 분명히 드러나며, 엄마의 연보라색 원피스와 흰 꽃도 원화와 일치한다. 두 인물만 등장하고 종이의 질감과 조명도 기준에 부합한다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

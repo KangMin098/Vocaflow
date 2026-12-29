@@ -2,8 +2,8 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { checkStoryCandidate, type StoryRpcClient } from '@/lib/library/story/admin'
 import type { ClassicSource } from '@/lib/library/story/classic-source'
-import { openClassicAction, prepareClassicAction } from '../classic-actions'
-import { CAROL_ID, classicTemplate, placementError, type ClassicDraft } from '../classic-editor'
+import { openClassicAction, prepareClassicAction, previewClassicAction } from '../classic-actions'
+import { CAROL_ID, classicTemplate, illustrationContext, placementError, pendingScenes, picturePassage, sceneStamp, type ClassicDraft } from '../classic-editor'
 import pilot from '../carol-draft.json'
 import { readerWebpEvidence } from '@/lib/reader/__tests__/reader-delivery-evidence'
 import manifest from '@/lib/reader/books/a-christmas-carol.json'
@@ -39,6 +39,54 @@ function filled() {
   })
   return draft
 }
+
+it('장 안의 단서를 전권 번호로 표시하고 앞 장 발화를 섞지 않는다', () => {
+  expect(illustrationContext(source, 2, 1)).toEqual([
+    { number: 2, text: 'A girl stood at the gate.', clue: false },
+    { number: 3, text: 'The gate opened.', clue: true },
+  ])
+  const bad = { ...source, illustrations: source.illustrations.map(pic => ({ ...pic, clueParagraph: 2 })) }
+  expect(illustrationContext(bad, 1, 1)).toBeNull()
+  expect(placementError(bad, filled())).toContain('해당 장의 범위')
+})
+
+async function confirmed(d: ClassicDraft, quote = 'gate') {
+  d.checks = {}
+  for (const [i, unit] of d.units.entries()) {
+    const record = { quote, speaker: '소녀가 본 사실', cause: '문을 밀어 길을 연다', suspense: '문 너머의 인물',
+      pictures: Object.fromEntries(unit.paragraphs.map((_, j) => [j, '문과 소녀의 위치'])), conflict: false }
+    d.checks[i] = record
+    d.checks[i] = { ...record, confirmed: await sceneStamp(d, i) }
+  }
+  return d
+}
+
+it('기존 초안은 미리보기만 가능하고 대조 기록 없이는 후보 파일을 내주지 않는다', async () => {
+  mock.load.mockResolvedValue({ ...source, illustrations: [] })
+  const json = JSON.stringify({ ...filled(), placements: [] })
+  expect(await previewClassicAction(CAROL_ID, json)).toHaveProperty('edition')
+  expect((await prepareClassicAction(CAROL_ID, json)).error).toContain('원문')
+})
+
+it('대조 후 본문과 회차 경계 변경을 감지하고 원문 외 인용과 그림 충돌을 차단한다', async () => {
+  const d = await confirmed(filled())
+  expect(await pendingScenes(source, d)).toEqual([])
+  d.units[0]!.paragraphs[0] += ' She smiled.'
+  expect((await pendingScenes(source, d)).map(x => x.index)).toEqual([0, 1])
+  expect((await prepareClassicAction(CAROL_ID, JSON.stringify(d))).error).toContain('다시 확인')
+  d.checks![0]!.quote = 'not in the book'
+  d.checks![1]!.conflict = true
+  const pending = await pendingScenes(source, d)
+  expect(pending[0]?.issue).toContain('원문')
+  expect(pending[1]?.issue).toContain('일치')
+  d.checks![1]!.pictures = {}
+  expect((await pendingScenes(source, d))[1]?.issue).toContain('실제 그림')
+})
+
+it('그림의 원문 전체 범위와 단서 위치는 전권 번호로 일치해야 한다', () => {
+  expect(picturePassage(source, 2, 1).map(p => [p.number, p.clue])).toEqual([[2, false], [3, true]])
+  expect(picturePassage({ ...source, illustrations: [{ ...source.illustrations[0]!, endParagraph: 0 }] }, 1, 1)).toEqual([])
+})
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -76,7 +124,7 @@ it('그림 누락, 교체, 선공개, 잘못된 문구와 순서를 거부한다
 
 it('실제 후보 파일 검사까지 연결하며 삽화 권리를 자동 부여하지 않는다', async () => {
   mock.load.mockResolvedValue({ ...source, illustrations: [] })
-  const result = await prepareClassicAction(CAROL_ID, JSON.stringify({ ...filled(), placements: [] }))
+  const result = await prepareClassicAction(CAROL_ID, JSON.stringify(await confirmed({ ...filled(), placements: [] })))
   if (!result.files) throw new Error(result.error)
   const form = new FormData()
   for (const [name, text] of Object.entries(result.files)) form.append(name, new Blob([text]), name + '.json')
@@ -87,7 +135,7 @@ it('실제 후보 파일 검사까지 연결하며 삽화 권리를 자동 부�
 })
 
 it('원서 검수 목록에 없는 그림은 후보로 만들지 않는다', async () => {
-  expect((await prepareClassicAction(CAROL_ID, JSON.stringify(filled()))).error).toBeTruthy()
+  expect((await prepareClassicAction(CAROL_ID, JSON.stringify(await confirmed(filled())))).error).toBeTruthy()
 })
 
 it('원화 48점을 서버에서 연결하고 파일 검사에서 원화 교체를 거부한다', async () => {
@@ -108,7 +156,7 @@ it('원화 48점을 서버에서 연결하고 파일 검사에서 원화 교체�
       })),
     }
     mock.load.mockResolvedValue(book)
-    const { files, error } = await prepareClassicAction(CAROL_ID, JSON.stringify(pilot))
+    const { files, error } = await prepareClassicAction(CAROL_ID, JSON.stringify(await confirmed(pilot as ClassicDraft, 'Chapter')))
     if (!files) throw new Error(error)
     const edition = JSON.parse(files.edition)
     expect(edition.assets).toHaveLength(48)

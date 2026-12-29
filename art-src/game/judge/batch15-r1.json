@@ -1,0 +1,9 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 15, "date": "2026-12-22" },
+  "prop-ring.r2": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Remove the large stray shadow field below the ring (y ~930-1254, full width): only keep contact shadow within a few px under body pixels; delete every non-body pixel not adjacent to the ring. Also remove the horizontal scanline striping in that region.",
+    "note": "Ring body is clean (center transparent, no pale halos: 0 semi pixels with lum>140; (155,506) area is now uniform dark shadow rgb(28,34,18) a~93; body edge 0->255 band median 4px, p10 1px, p90 21px). But 172,344 non-zero pixels lie below y=900 forming a huge striped dark leaf-shaped shadow mass across the bottom quarter (visible as grey stripes on #eee) - stray fragments, so edges fails."
+  }
+}

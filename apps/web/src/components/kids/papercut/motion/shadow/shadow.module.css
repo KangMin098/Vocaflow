@@ -1,0 +1,49 @@
+/* apps/web/src/components/kids/papercut/motion/shadow/shadow.module.css */
+.game { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: #08363b; }
+.stage { position: relative; width: min(100vw, 150dvh); aspect-ratio: 3 / 2; overflow: hidden; container-type: inline-size; background: url('/kids/papercut/castle-room/tower.webp') center / cover; box-shadow: 0 0 0 6px #ffe4a1, 0 18px 42px #05181c80; }
+/* 불이 꺼지면 막만 밝다 */
+.stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 46% 44% at 50% 43%, #1a103000 40%, #140b28d9 100%); opacity: 0; transition: opacity .6s; pointer-events: none; z-index: 1; }
+.stage[data-dark]::before { opacity: 1; }
+.stage button { cursor: pointer; touch-action: manipulation; }
+.stage button:focus-visible { outline: 4px solid #102c4a; outline-offset: 4px; }
+.stage .listen { position: absolute; left: 26%; top: 4%; width: 48%; height: 13%; min-height: 48px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #8a4b1d; z-index: 2; }
+.listen svg { width: 5cqw; height: 5cqw; }
+.listen[data-busy] svg { animation: pulse .7s ease-in-out infinite alternate; }
+.screen { position: absolute; left: 17.5%; top: 21.5%; width: 65%; height: 33%; display: flex; gap: 2%; padding: 1.6%; box-sizing: border-box; border-radius: 1.6cqw; background: linear-gradient(#fffaf0, #fbeccb); border: .9cqw solid #a8642f; box-shadow: inset 0 0 0 .3cqw #e0a55e, 0 .8cqw 1.4cqw #4a240f66; z-index: 1; }
+.screen i { flex: 1; border-radius: 1cqw; border: .3cqw dashed #cfa873; }
+.screen i[data-next] { border-color: #8a4b1d; background: #fff3cf; }
+.stage[data-dark] .screen { background: radial-gradient(circle at 50% 45%, #fffdf2, #ffe2a0 70%, #f0b65c); box-shadow: inset 0 0 0 .3cqw #e0a55e, 0 0 6cqw #ffd98a; }
+.stage[data-dark] .screen i { opacity: 0; }
+.card { position: absolute; width: 18.6%; height: 25.4%; padding: .5cqw; border: 0; border-radius: 1.3cqw; background: #fffaf0; box-shadow: 0 .5cqw 1cqw #1c0d0566; z-index: 2; transition: left .45s cubic-bezier(.3, 1.2, .5, 1), top .45s cubic-bezier(.3, 1.2, .5, 1), width .45s, height .45s, opacity .35s, filter .45s; }
+.card img { width: 100%; height: 100%; object-fit: contain; border-radius: 1cqw; display: block; }
+/* 놓기 전 · 놓은 뒤의 작은 그림은 가운데를 당겨 보여 준다. 막에 비출 때는 그림 전체 */
+.card { overflow: hidden; }
+.card:not([data-lit]) img { object-fit: cover; transform: scale(1.22); }
+.card[data-lit] { overflow: visible; }
+.card[data-tray='0'] { left: 17%; top: 71.5%; }
+.card[data-tray='1'] { left: 40.7%; top: 71.5%; }
+.card[data-tray='2'] { left: 64.4%; top: 71.5%; }
+.card[data-spot='0'] { left: 20.3%; top: 25.3%; }
+.card[data-spot='1'] { left: 40.7%; top: 25.3%; }
+.card[data-spot='2'] { left: 61.1%; top: 25.3%; }
+.card[data-told] { box-shadow: 0 0 0 .5cqw #ffd84d, 0 0 2cqw #ffe48a; }
+.card[data-off] { opacity: 0; pointer-events: none; }
+/* 상영: 막 한가득, 등불에 비친 종이 그림처럼 */
+.card[data-lit] { left: 30%; top: 23.6%; width: 40%; height: 29%; background: none; box-shadow: none; filter: sepia(.35) contrast(1.12) drop-shadow(0 0 .5cqw #7a431d88); animation: flicker 2.6s ease-in-out infinite; }
+.crowd { position: absolute; left: 30%; bottom: 31.6%; width: 40%; height: 12.5%; display: flex; align-items: flex-end; justify-content: center; gap: 2.4cqw; filter: brightness(0) opacity(.86); transform: translateY(130%); opacity: 0; transition: transform .7s cubic-bezier(.3, 1.2, .5, 1), opacity .4s; z-index: 3; pointer-events: none; }
+.crowd img { height: 88%; width: auto; animation: watch 2.8s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.crowd img[data-group='2'] { height: 104%; animation-delay: -.9s; }
+.crowd img[data-group='3'] { height: 122%; animation-delay: -1.7s; }
+/* 단계 2: 막 아래에 발밑 등 · 단계 3: 두 줄기 빛이 막을 비춘다 */
+.stage[data-tier='2'] .screen::after, .stage[data-tier='3'] .screen::after { content: ''; position: absolute; left: 3%; right: 3%; bottom: -13%; height: 11%; background: radial-gradient(ellipse 5% 100% at 50% 100%, #fff0b0, #ffc65a88 55%, #0000) 0 0 / 14.28% 100%; opacity: .75; }
+.beams { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .8s .2s; background: conic-gradient(from 112deg at 6% -10%, #0000 0, #ffe9a855 6deg, #ffe9a855 15deg, #0000 21deg), conic-gradient(from 227deg at 94% -10%, #0000 0, #ffe9a855 6deg, #ffe9a855 15deg, #0000 21deg); -webkit-mask-image: linear-gradient(#000 52%, #0000 68%); mask-image: linear-gradient(#000 52%, #0000 68%); }
+.stage[data-dark] .beams { opacity: 1; animation: search 6s ease-in-out infinite alternate; }
+.stage[data-dark] .crowd { transform: none; opacity: 1; }
+.bar { position: absolute; left: 50%; top: 84%; transform: translate(-50%, -50%); display: flex; gap: 2cqw; z-index: 4; }
+.stage .bar button { display: flex; align-items: center; gap: .35em; min-height: 56px; padding: .3em 1em; font: 800 clamp(24px, 3.2cqw, 46px)/1.2 'Baloo 2', sans-serif; color: #123f47; background: #ffedc1; border: 4px solid #fff8df; border-radius: 999px; box-shadow: 0 6px #b96a36, 0 10px 14px #51281659; }
+.bar svg { width: .9em; height: .9em; }
+@keyframes watch { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+@keyframes search { from { transform: translateX(-1.4%); } to { transform: translateX(1.4%); } }
+@keyframes pulse { to { transform: scale(1.18); } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: .93; } 60% { opacity: .98; } }
+@media (prefers-reduced-motion: reduce) { .card, .crowd, .stage::before { transition: none; } .card[data-lit], .listen[data-busy] svg, .crowd img, .stage[data-dark] .beams { animation: none; } }

@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l11-u2-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 연보라색 원피스와 흰 꽃을 착용한 엄마가 빈 식탁 뒤에서 미소 짓고 있다. 종이 질감과 조명이 기준에 부합하며 음식이나 핍, 글자 등 불필요한 대상이 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "엄마 아홀로틀 1명",
+      "빈 밝은 나무 식탁 1개",
+      "크림색 벽"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r4",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u2/p1.r4.png",
+    "image_sha256": "4a24de9e1b16eae42d0be5814433356a69fbd0a2e758e8e17751ba259621819e",
+    "list": {
+      "must": [
+        "Mom (mom master), waist up, behind the table, smiling",
+        "the table is empty"
+      ],
+      "not": [
+        "any food",
+        "Pip",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Mom = the mom master (light-purple dress, white flower)",
+        "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+        "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+        "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+        "soup = one round blue bowl of orange-red soup with white steam ribbons",
+        "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+        "cookie = the cookie master",
+        "cake = the cake master, one single cake"
+      ]
+    },
+    "question": {
+      "prompt_ko": "피자는 어느 그림에 있었나요?",
+      "target": "pizza",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 2
+    }
+  }
+}

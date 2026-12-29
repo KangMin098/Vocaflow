@@ -84,7 +84,7 @@ export function FacetProgressSection({ summary }: { summary: FacetSummary }) {
         같은 단어라도 알아보는 것과 직접 쓰는 것은 다른 능력이에요
       </p>
 
-      <div className="rounded-[var(--r-md)] bg-[var(--bg2)] p-4">
+      <div className="tone-yellow rounded-[20px] p-5">
         {/* 처방 문장 — 회귀가 부제목과 구별할 수 있어야 한다(첫 구현이 그걸 헷갈렸다) */}
         <p
           data-testid="facet-prescription"

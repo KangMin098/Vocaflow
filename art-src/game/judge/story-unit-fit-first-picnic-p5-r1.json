@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-first-picnic-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "기준 핍이 원화와 같은 둥근 위 나무 문(노란 손잡이, 닫힘) 바로 앞에 크게 서 있다. 크림 벽·나무 바닥만 있고 다른 대상·글자 없음.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

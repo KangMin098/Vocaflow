@@ -1,0 +1,213 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "9f75e5b8819886982c3cad1fd51e40d0a5fa2ad7572f65347c68aab5286ea174",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "원본 PNG·WebP, 145px 양 배경 및 실제 보기 맥락의 독립 원화·품질 검토. sale은 기존 buy 납품 바이트 재사용이며 새 제작이 아니다. 앱·책 전체 수용은 아니다.",
+  "items": [
+    {
+      "word": "hope",
+      "meaning": "바라다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hope.png",
+      "source_png_sha256": "e16f09faefd2126a5b5dbd86fa4513e58ad43a763a365f46d4880b3d3bb7a153",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hope.webp",
+      "input_sha256": "ec92b5509a470acbc461cde77b3f58e987b1f6f3385a8ca023045af9ee9c5372",
+      "verdict": "PASS",
+      "reason": "마른 식물 옆 동물이 비와 회복된 새싹을 생각하는 장면이 원하는 미래를 나타낸다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "마른 식물 옆 동물이 비와 회복된 새싹을 생각하는 장면이 원하는 미래를 나타낸다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 학습 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣·소품 연결이 읽히고 배경 합성에서 두드러진 잔여물이나 의미를 막는 겹침은 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 시든 식물과 비·새싹을 생각하는 동물이 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 알파를 확인했고 주요 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자·숫자·상표 및 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "like",
+      "meaning": "좋아하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/like.png",
+      "source_png_sha256": "40f4fb033a1754b19c9665e2c5d193052c452002f3948ea6897b5ca298956716",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/like.webp",
+      "input_sha256": "37fec33a166cb3cef733752bd79bb654f9ce4dd28a6022fb65e7cf21152d36ff",
+      "verdict": "PASS",
+      "reason": "같은 동물이 같은 초콜릿을 두 장면에서 지속적으로 반기며 하트로 선호를 나타낸다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 동물이 같은 초콜릿을 두 장면에서 지속적으로 반기며 하트로 선호를 나타낸다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 학습 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣·소품 연결이 읽히고 배경 합성에서 두드러진 잔여물이나 의미를 막는 겹침은 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 반복되는 초콜릿과 하트 반응이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 알파를 확인했고 주요 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자·숫자·상표 및 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "plan",
+      "meaning": "계획",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/plan.png",
+      "source_png_sha256": "44d66fbf4673091df1af34853110e381763ca87c173e7bc9c165c4626a6c6a79",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/plan.webp",
+      "input_sha256": "6aaba78fdf565285f85d5a23dde852e5304447e84f801b0b30799ed4126a09c4",
+      "verdict": "PASS",
+      "reason": "동물이 먼저 지도에 순서를 표시하고 그 뒤 같은 경로를 따라 출발하는 전후를 보여 준다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "동물이 먼저 지도에 순서를 표시하고 그 뒤 같은 경로를 따라 출발하는 전후를 보여 준다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 학습 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣·소품 연결이 읽히고 배경 합성에서 두드러진 잔여물이나 의미를 막는 겹침은 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 지도와 생각한 경로 뒤 출발하는 전후가 식별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 알파를 확인했고 주요 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자·숫자·상표 및 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "print",
+      "meaning": "인쇄하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/print.png",
+      "source_png_sha256": "782ec1a4ea978be67444eff242a46e0b5b4fa788eb0b6c54d73e22a1d6230404",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/print.webp",
+      "input_sha256": "db4d5befce6102cd1ac1bed89f4421ab16b0b80658181b77a545115f018feafb",
+      "verdict": "PASS",
+      "reason": "프린터에서 사과 그림이 찍힌 종이가 나오는 장면이 표시된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "프린터에서 사과 그림이 찍힌 종이가 나오는 장면이 표시된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 학습 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣·소품 연결이 읽히고 배경 합성에서 두드러진 잔여물이나 의미를 막는 겹침은 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 프린터와 나오는 그림 종이가 식별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 알파를 확인했고 주요 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자·숫자·상표 및 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hope.png",
+      "sha256": "e16f09faefd2126a5b5dbd86fa4513e58ad43a763a365f46d4880b3d3bb7a153"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hope.webp",
+      "sha256": "ec92b5509a470acbc461cde77b3f58e987b1f6f3385a8ca023045af9ee9c5372"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/like.png",
+      "sha256": "40f4fb033a1754b19c9665e2c5d193052c452002f3948ea6897b5ca298956716"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/like.webp",
+      "sha256": "37fec33a166cb3cef733752bd79bb654f9ce4dd28a6022fb65e7cf21152d36ff"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/plan.png",
+      "sha256": "44d66fbf4673091df1af34853110e381763ca87c173e7bc9c165c4626a6c6a79"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/plan.webp",
+      "sha256": "6aaba78fdf565285f85d5a23dde852e5304447e84f801b0b30799ed4126a09c4"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/plan.png",
+      "sha256": "c8aa3ab8f16cd23e15cce821378694e77e3a328b812d0710efda2d72320475f9"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/print.png",
+      "sha256": "782ec1a4ea978be67444eff242a46e0b5b4fa788eb0b6c54d73e22a1d6230404"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/print.webp",
+      "sha256": "db4d5befce6102cd1ac1bed89f4421ab16b0b80658181b77a545115f018feafb"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

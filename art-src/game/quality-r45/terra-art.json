@@ -1,0 +1,66 @@
+{
+  "input_sha256": "b90156745557cd3866995c7a3309bf96c07825f6b9fcee7889a61215235d9194",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "draw",
+      "png_sha256": "42ac78c4f83366ef051a57d0860c43520be79e95e7fbd021cff858cd8c6590c7",
+      "webp_sha256": "ec7ecbf195f12bed5e79063358fca5611359984d40951588739e48d3a5b5e0b4",
+      "verdict": "PASS",
+      "reason": "연필 끝이 집 그림에 닿아 그리는 대상과 동작이 보인다."
+    },
+    {
+      "word": "write",
+      "png_sha256": "3d82fab153f7eac19f9314e1f9c9364d72871841fbe9b7c691539631aca1014e",
+      "webp_sha256": "02e8b40e0ee88bc6800f5152d681dec037bc237c24cbd2ee0616e49eb0b8d991",
+      "verdict": "PASS",
+      "reason": "펜 끝과 공책의 줄 모양 필기 흔적으로 그림 그리기와 구별된다. 실제 문자는 없다."
+    },
+    {
+      "word": "paint",
+      "png_sha256": "5637c0b48a209e167266730be86afb1cc5e82df39f6652fbcaa33381f8c1afcc",
+      "webp_sha256": "435dddec9bb3efa197e4e573513186e553d265f1afcc1ba27e16de4d106dbd7e",
+      "verdict": "PASS",
+      "reason": "넓은 붓과 반쯤 칠해진 판으로 칠하기가 구별된다."
+    },
+    {
+      "word": "use",
+      "png_sha256": "67e48f4c4b9878a2fccd6496d22581966f3ffd5f9b08845b9aee5fb0cced430d",
+      "webp_sha256": "96ed7c7c09067572bdc22c82e75ba21e6af24ae778e4fd4f1c4220f7757258f7",
+      "verdict": "PASS",
+      "reason": "망치를 잡고 못을 나무에 대는 모습으로 도구를 사용하는 동작이 보인다."
+    },
+    {
+      "word": "skate",
+      "png_sha256": "078e97b1a693038e97c36cfdcf429802053113f3e63a9486585d42aeedb96234",
+      "webp_sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476",
+      "verdict": "PASS",
+      "reason": "양발 스케이트와 빙판으로 동작이 식별된다."
+    },
+    {
+      "word": "open",
+      "png_sha256": "03828ef2d1e38db276e85e73c2bab96759d08bc92d404d30ffa18a6a47c12276",
+      "webp_sha256": "1668baa96b1ba49a57c6359dc53169d377450d560a03e790cdc2d2bd50042b4c",
+      "verdict": "PASS",
+      "reason": "뚜껑을 잡은 손과 위로 향한 화살표가 상자를 여는 동작을 나타낸다."
+    },
+    {
+      "word": "soft",
+      "png_sha256": "387cbe434608c48ce6c11d03e0c4bf7c608f50047ab1a82479cbbe55eece81f4",
+      "webp_sha256": "0d5df3f089e29f031ceff14b1719122de2741d7ee77e2db8e8f98968847824fd",
+      "verdict": "HOLD",
+      "reason": "쿠션과 돌을 양쪽에서 동시에 누르나 어느 쪽이 부드러운 대상인지 지목이 없고 양팔이 위쪽에서 잘려 주체가 빠져 있다."
+    },
+    {
+      "word": "warm",
+      "png_sha256": "af9dc61faa1127cecbbd153e93da1bcce1f6e21032a5da226827b9b0592f42bf",
+      "webp_sha256": "c531c9c013aa90f9d2d9b983b25830ef3f1ad8fd1db71572a91bb7da8c555340",
+      "verdict": "PASS",
+      "reason": "담요와 따뜻한 음료에 감싼 편안한 모습이 온기를 전달한다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "PNG·WebP 직접 관찰과 145px 밝고 어두운 배경 합성 확인. 앱 화면은 별도."
+}

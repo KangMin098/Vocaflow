@@ -33,7 +33,7 @@ import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import s from './IrrelevantTool.module.css'
-import { trapLabel } from '@/lib/csat/method/lure-names'
+import { trapSay } from '@/lib/csat/method/lure-names'
 
 const CIRCLED = ['①', '②', '③', '④', '⑤']
 const SEAM_TITLE: Record<Seam, string> = { back: '앞 문장 → 이 문장', forward: '이 문장 → 뒤 문장', bridge: '빼고 읽기: 앞 문장 → 뒤 문장' }
@@ -342,7 +342,7 @@ function RevealView(props: {
         )}
         {c && c.verdict === 'distractor' && (
           <>
-            {c.trap && <p className={s.body}><strong>함정: </strong>{trapLabel(c.trap)}</p>}
+            {c.trap && <p className={s.body}><strong>함정: </strong>{trapSay(c.trap)}</p>}
             {c.why_tempting && <p className={s.body}><strong>무관해 보이는 이유: </strong><RefText text={c.why_tempting} units={units} active={active} onRef={onRef} /></p>}
             {c.how_to_reject && <p className={s.body}><strong>흐름에 속하는 근거: </strong><RefText text={c.how_to_reject} units={units} active={active} onRef={onRef} /></p>}
           </>

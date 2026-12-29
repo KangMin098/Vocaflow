@@ -1,0 +1,386 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T08:10:39.860Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l13-u5",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "모든 쪽이 같은 살구색 종이 하늘과 같은 초록 풀밭이고, 빨간 공(1·7쪽)과 소년(파란 티·파란 반바지, 2·7쪽)이 같은 모양이다. 하트 카드는 5쪽에만 있고 1·3쪽에는 없다.",
+      "question": {
+        "prompt_ko": "카드는 어느 그림에 있었나요?",
+        "target": "card",
+        "choicePages": [
+          1,
+          5,
+          3
+        ],
+        "answerPage": 5
+      },
+      "look": [
+        "ball = one plain solid red ball (l13u5-ball)",
+        "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+        "shoe = the shoe master shape coloured all yellow, exactly one",
+        "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+        "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+        "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "풀밭 위 단색 빨간 공 1개, 살구색 하늘, 카드·인물·골대 없음.",
+          "image": "story/unit-fit3-i3-l13-u5/p1.png",
+          "image_sha256": "bf74ef8984920a4b5ecfac4928be3f28867011d0a10aa739ee5025554ff5dc62",
+          "list": {
+            "must": [
+              "ball, exactly 1, solid red, on the grass",
+              "apricot sky and green field"
+            ],
+            "not": [
+              "the heart card or any card",
+              "a second ball",
+              "any character",
+              "a goal",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = one plain solid red ball (l13u5-ball)",
+              "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+              "shoe = the shoe master shape coloured all yellow, exactly one",
+              "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+              "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+              "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "소년 왼쪽·소녀 오른쪽이 웃으며 가만히 서 있고, 공·핍 없음.",
+          "image": "story/unit-fit3-i3-l13-u5/p2.png",
+          "image_sha256": "3217ca16a5e4c8e578db8df7f7385a4e0000a48c7118e656e4b7f1a783b8dcb0",
+          "list": {
+            "must": [
+              "boy axolotl (brother master), left",
+              "girl axolotl (sister master), right",
+              "standing still, smiling"
+            ],
+            "not": [
+              "the ball",
+              "Pip",
+              "running or playing",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = one plain solid red ball (l13u5-ball)",
+              "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+              "shoe = the shoe master shape coloured all yellow, exactly one",
+              "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+              "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+              "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "온통 노란 신발 1짝이 풀밭에 있고, 카드·베이스·발 없음.",
+          "image": "story/unit-fit3-i3-l13-u5/p3.png",
+          "image_sha256": "7f6ee5c6354800453ae8bbc393f6355d93a2c4e8f3b4449f097f254d67c5e846",
+          "list": {
+            "must": [
+              "shoe, exactly 1, shoe-master shape, all yellow, on the grass"
+            ],
+            "not": [
+              "any card",
+              "a second shoe",
+              "a base or bases",
+              "a foot inside",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = one plain solid red ball (l13u5-ball)",
+              "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+              "shoe = the shoe master shape coloured all yellow, exactly one",
+              "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+              "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+              "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빈 흰 종이 1장과 그 옆 파란 펜 1자루, 선·손·카드 없음.",
+          "image": "story/unit-fit3-i3-l13-u5/p4.png",
+          "image_sha256": "657fd776cf6f57c7e141063885ed9ad62b3e14bc873a714e7bb8b3739fcb0c3c",
+          "list": {
+            "must": [
+              "one blank white sheet of paper",
+              "one blue pen beside it"
+            ],
+            "not": [
+              "any card",
+              "a line or drawing on the paper",
+              "hands",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = one plain solid red ball (l13u5-ball)",
+              "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+              "shoe = the shoe master shape coloured all yellow, exactly one",
+              "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+              "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+              "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "접힌 흰 카드 1장 앞면에 빨간 하트 하나뿐, 글씨·날짜·펜 없음.",
+          "image": "story/unit-fit3-i3-l13-u5/p5.png",
+          "image_sha256": "2b51c268dd1156a303d12baf2bf3105b70f9dde507cb73fe25bdbd96ab971eaa",
+          "list": {
+            "must": [
+              "card, exactly 1, white, folded, one red heart on the front, blank otherwise"
+            ],
+            "not": [
+              "writing, dates or numbers on the card",
+              "a pen",
+              "a second card",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = one plain solid red ball (l13u5-ball)",
+              "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+              "shoe = the shoe master shape coloured all yellow, exactly one",
+              "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+              "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+              "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "연보라 원피스·흰 꽃의 엄마 아홀로틀 전신, 웃으며 서 있고, 공·카드·선 없음.",
+          "image": "story/unit-fit3-i3-l13-u5/p6.png",
+          "image_sha256": "fbcec3244b6230c81df980d3204b57182a8df40dbdb046510221153fa5157214",
+          "list": {
+            "must": [
+              "Mom (mom master), 1, full body, smiling, standing still"
+            ],
+            "not": [
+              "the ball",
+              "the card",
+              "field lines",
+              "Pip",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = one plain solid red ball (l13u5-ball)",
+              "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+              "shoe = the shoe master shape coloured all yellow, exactly one",
+              "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+              "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+              "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 빨간 공, 오른쪽 크게 웃는 소년이 머리를 공 쪽으로 돌리고 있으며, 차기·다른 인물 없음.",
+          "image": "story/unit-fit3-i3-l13-u5/p7.png",
+          "image_sha256": "472895650e66cf57d1c08dd050881c30b32b0c5580d92131c44fb3db89ac4a3f",
+          "list": {
+            "must": [
+              "ball (l13u5-ball master), 1, red, left",
+              "boy (brother master), right, big happy smile, looking at the ball (not at the viewer)"
+            ],
+            "not": [
+              "kicking",
+              "the girl or Mom",
+              "a second ball",
+              "the card",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = one plain solid red ball (l13u5-ball)",
+              "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+              "shoe = the shoe master shape coloured all yellow, exactly one",
+              "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+              "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+              "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 초승달·오른쪽 별 1개, 아래 빈 풀밭, 다른 별·행성·인물 없음.",
+          "image": "story/unit-fit3-i3-l13-u5/p8.png",
+          "image_sha256": "fa746bee8ac46f10dd0ac745ee2cf0fae611f0cb735aa20f646908018ccbde03",
+          "list": {
+            "must": [
+              "moon, 1, crescent, in the sky, left",
+              "star, exactly 1 (star master), right",
+              "empty field below"
+            ],
+            "not": [
+              "a second star or many stars",
+              "planets, rocket or space background",
+              "any character",
+              "the ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = one plain solid red ball (l13u5-ball)",
+              "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+              "shoe = the shoe master shape coloured all yellow, exactly one",
+              "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+              "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+              "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

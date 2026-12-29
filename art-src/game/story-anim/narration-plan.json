@@ -1,0 +1,874 @@
+{
+ "unit-fit-sky-things": {
+  "book": "09153631-171d-4fcd-9961-f96d77b0f49c",
+  "pages": 8,
+  "sentences": [
+   {
+    "h": "c969eec97f09117fff199eac11c759fa68f22b26625862cee30208ccb5d0e2f3",
+    "p": 1,
+    "t": "I see the sun.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/c969eec97f09117fff199eac11c759fa68f22b26625862cee30208ccb5d0e2f3.wav",
+    "sec": 2.03
+   },
+   {
+    "h": "3b57f8001595c289be827d79df2efde52f14ac2c4e697f069cceca8354d93a99",
+    "p": 2,
+    "t": "I see the moon.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/3b57f8001595c289be827d79df2efde52f14ac2c4e697f069cceca8354d93a99.wav",
+    "sec": 2.02
+   },
+   {
+    "h": "305aa101f28537900abdd38c2f5b568487a7e15c3fccb40ab6805f0051103756",
+    "p": 3,
+    "t": "I see a star.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/305aa101f28537900abdd38c2f5b568487a7e15c3fccb40ab6805f0051103756.wav",
+    "sec": 2.07
+   },
+   {
+    "h": "004d9136a7abac213d8df58ed2ac53428a5076b4e7456dfe1561602d0f9e7e9e",
+    "p": 4,
+    "t": "I see blue rain.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/004d9136a7abac213d8df58ed2ac53428a5076b4e7456dfe1561602d0f9e7e9e.wav",
+    "sec": 2.21
+   },
+   {
+    "h": "e92142d6a6b18daa633be775684aaacaea4eea16339b23ac3e8bb57f9f131402",
+    "p": 5,
+    "t": "Here is my red cup.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/e92142d6a6b18daa633be775684aaacaea4eea16339b23ac3e8bb57f9f131402.wav",
+    "sec": 2.29
+   },
+   {
+    "h": "ab1ebdbf76c41a1021c6b035851ad6d388b9222afeb863c5b73f406d41f730af",
+    "p": 6,
+    "t": "Here is my book.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/ab1ebdbf76c41a1021c6b035851ad6d388b9222afeb863c5b73f406d41f730af.wav",
+    "sec": 1.66
+   },
+   {
+    "h": "726f18d5f6605f9b72d01388c03f65b0e5f45c287983b552041813de2742a925",
+    "p": 7,
+    "t": "Is it the moon?",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/726f18d5f6605f9b72d01388c03f65b0e5f45c287983b552041813de2742a925.wav",
+    "sec": 1.53
+   },
+   {
+    "h": "cca3f6bc5a719c6936a51a968e537d558cff47baa7c569e0783b562f47c434f6",
+    "p": 8,
+    "t": "It is my egg!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/cca3f6bc5a719c6936a51a968e537d558cff47baa7c569e0783b562f47c434f6.wav",
+    "sec": 1.83
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-sky-things/p1.png",
+   "2": "art-src/game/story/unit-fit-sky-things/p2.png",
+   "3": "art-src/game/story/unit-fit-sky-things/p3.png",
+   "4": "art-src/game/story/unit-fit-sky-things/p4.png",
+   "5": "art-src/game/story/unit-fit-sky-things/p5.png",
+   "6": "art-src/game/story/unit-fit-sky-things/p6.png",
+   "7": "art-src/game/story/unit-fit-sky-things/p7.png",
+   "8": "art-src/game/story/unit-fit-sky-things/p8.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-colors": {
+  "book": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+  "pages": 7,
+  "sentences": [
+   {
+    "h": "deeecf9b48b4022f9fc839e69bbbe2033a67379766c7b160b4f9d866406041e6",
+    "p": 1,
+    "t": "I see red, blue, and yellow.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/deeecf9b48b4022f9fc839e69bbbe2033a67379766c7b160b4f9d866406041e6.wav",
+    "sec": 4.55
+   },
+   {
+    "h": "23bc3bad3889cbf757d9869ad372af5e0543b8c31958cb4067e4a635e4ac9dcd",
+    "p": 2,
+    "t": "I see green, orange, and pink.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/23bc3bad3889cbf757d9869ad372af5e0543b8c31958cb4067e4a635e4ac9dcd.wav",
+    "sec": 4.49
+   },
+   {
+    "h": "5896cda6c3243fe5fe3bafe93c2a2f6bb819a1616d5d7183a61af70411b54030",
+    "p": 3,
+    "t": "I see brown, black, and white.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/5896cda6c3243fe5fe3bafe93c2a2f6bb819a1616d5d7183a61af70411b54030.wav",
+    "sec": 4.34
+   },
+   {
+    "h": "7196b84ea8647a57f9877b077a40342d49768f816285d073788f2f6b7d6f4325",
+    "p": 4,
+    "t": "The sun is yellow.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/7196b84ea8647a57f9877b077a40342d49768f816285d073788f2f6b7d6f4325.wav",
+    "sec": 2.03
+   },
+   {
+    "h": "0952f334e982a20d8dbdecc428024f8c745f95d902cbfb49cf93dc3900e83c43",
+    "p": 5,
+    "t": "My hat is green.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/0952f334e982a20d8dbdecc428024f8c745f95d902cbfb49cf93dc3900e83c43.wav",
+    "sec": 2.33
+   },
+   {
+    "h": "9e0b5b4f1e337eb6a026b967aeca0ac5b3d90185c6d5ed17f1322c25d9df6554",
+    "p": 6,
+    "t": "My egg is white.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/9e0b5b4f1e337eb6a026b967aeca0ac5b3d90185c6d5ed17f1322c25d9df6554.wav",
+    "sec": 2.87
+   },
+   {
+    "h": "03b6650359f4838bda10ca73856397d86d043a4b2fc08a05d19eae2c7fdd6b85",
+    "p": 7,
+    "t": "And Pip is pink!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/03b6650359f4838bda10ca73856397d86d043a4b2fc08a05d19eae2c7fdd6b85.wav",
+    "sec": 2.45
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-colors/p1.png",
+   "2": "art-src/game/story/unit-fit-colors/p2.png",
+   "3": "art-src/game/story/unit-fit-colors/p3.png",
+   "4": "art-src/game/story/unit-fit-colors/p4.png",
+   "5": "art-src/game/story/unit-fit-colors/p5.png",
+   "6": "art-src/game/story/unit-fit-colors/p6.png",
+   "7": "art-src/game/story/unit-fit-colors/p7.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-numbers": {
+  "book": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+  "pages": 6,
+  "sentences": [
+   {
+    "h": "0be202b2abc64213d892bb16fafc7950ebfab8d4f0aba025eaabb0006012be35",
+    "p": 1,
+    "t": "I see one sun.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/0be202b2abc64213d892bb16fafc7950ebfab8d4f0aba025eaabb0006012be35.wav",
+    "sec": 3.5
+   },
+   {
+    "h": "c38b28014a92bc6f40a4408be2db039f2b33d4d10922ebe95c26cc5f2e4f5f11",
+    "p": 2,
+    "t": "I see two stars.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/c38b28014a92bc6f40a4408be2db039f2b33d4d10922ebe95c26cc5f2e4f5f11.wav",
+    "sec": 2.88
+   },
+   {
+    "h": "6a885934fe0fa7d076f021f524c45093776d6a62538715720d46e72f187612cd",
+    "p": 3,
+    "t": "I see three cups.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/6a885934fe0fa7d076f021f524c45093776d6a62538715720d46e72f187612cd.wav",
+    "sec": 2.48
+   },
+   {
+    "h": "17ac68c13f138186bd441fb5b940d27a2fa8051346894f4d5ff34461b0014200",
+    "p": 4,
+    "t": "Here are two green hats.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/17ac68c13f138186bd441fb5b940d27a2fa8051346894f4d5ff34461b0014200.wav",
+    "sec": 3.53
+   },
+   {
+    "h": "a15e149fd3dc03782fcdeb09b4cdc14af3f31182c5474cbdf0c98ab0663dd792",
+    "p": 5,
+    "t": "Here is one egg.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/a15e149fd3dc03782fcdeb09b4cdc14af3f31182c5474cbdf0c98ab0663dd792.wav",
+    "sec": 2.28
+   },
+   {
+    "h": "e5cae08c1585f31690c7f3d9750472ec501c6dfa86a8e20894e1d0eb8456da22",
+    "p": 6,
+    "t": "Here are two eggs!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/e5cae08c1585f31690c7f3d9750472ec501c6dfa86a8e20894e1d0eb8456da22.wav",
+    "sec": 3.04
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-numbers/p1.png",
+   "2": "art-src/game/story/unit-fit-numbers/p2.png",
+   "3": "art-src/game/story/unit-fit-numbers/p3.png",
+   "4": "art-src/game/story/unit-fit-numbers/p4.png",
+   "5": "art-src/game/story/unit-fit-numbers/p5.png",
+   "6": "art-src/game/story/unit-fit-numbers/p6.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-animals": {
+  "book": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+  "pages": 7,
+  "sentences": [
+   {
+    "h": "f6b992147065ae375da245536ef4c018d8e0df113f8c242b9d67c99cb84b6e04",
+    "p": 1,
+    "t": "I see an orange cat.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/02ddcb49-75c0-4e76-9ce9-0c4445373927/clear/f6b992147065ae375da245536ef4c018d8e0df113f8c242b9d67c99cb84b6e04.wav",
+    "sec": 3.02
+   },
+   {
+    "h": "dd22cce6df2a8e83b404ab129ddadf1736b49b7eef129cb22a6b83c399b038d7",
+    "p": 2,
+    "t": "I see a brown dog.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/02ddcb49-75c0-4e76-9ce9-0c4445373927/clear/dd22cce6df2a8e83b404ab129ddadf1736b49b7eef129cb22a6b83c399b038d7.wav",
+    "sec": 3.05
+   },
+   {
+    "h": "2d1bd07f50d9c9b9caca7ee7bc39f165a6d9c5d94bf9b82c3342f9e6536e1bed",
+    "p": 3,
+    "t": "I see a yellow bird.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/02ddcb49-75c0-4e76-9ce9-0c4445373927/clear/2d1bd07f50d9c9b9caca7ee7bc39f165a6d9c5d94bf9b82c3342f9e6536e1bed.wav",
+    "sec": 3.02
+   },
+   {
+    "h": "0bd062a8ecfd0f1463faeaa54b999002b99b81490b7baf93935a5b1de79c3ccd",
+    "p": 4,
+    "t": "I see a black and white cow.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/02ddcb49-75c0-4e76-9ce9-0c4445373927/clear/0bd062a8ecfd0f1463faeaa54b999002b99b81490b7baf93935a5b1de79c3ccd.wav",
+    "sec": 3.58
+   },
+   {
+    "h": "573cbfc3c713dd76ab66ecf871f72c27274a92aed0fda833a17f8fa788976073",
+    "p": 5,
+    "t": "Is it a bird?",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/02ddcb49-75c0-4e76-9ce9-0c4445373927/clear/573cbfc3c713dd76ab66ecf871f72c27274a92aed0fda833a17f8fa788976073.wav",
+    "sec": 1.43
+   },
+   {
+    "h": "41acc86ce0de96d9a5938d79e60adcc881a66c63b3d586fe0443884843c59bde",
+    "p": 6,
+    "t": "It is a fish!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/02ddcb49-75c0-4e76-9ce9-0c4445373927/clear/41acc86ce0de96d9a5938d79e60adcc881a66c63b3d586fe0443884843c59bde.wav",
+    "sec": 1.73
+   },
+   {
+    "h": "5af95043c576edaeed4ac1d84be6f699b6abe718da4176cf382b31eae8027fdd",
+    "p": 7,
+    "t": "And here is my brown bear!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/02ddcb49-75c0-4e76-9ce9-0c4445373927/clear/5af95043c576edaeed4ac1d84be6f699b6abe718da4176cf382b31eae8027fdd.wav",
+    "sec": 3.01
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-animals/p1.png",
+   "2": "art-src/game/story/unit-fit-animals/p2.png",
+   "3": "art-src/game/story/unit-fit-animals/p3.png",
+   "4": "art-src/game/story/unit-fit-animals/p4.png",
+   "5": "art-src/game/story/unit-fit-animals/p5.png",
+   "6": "art-src/game/story/unit-fit-animals/p6.png",
+   "7": "art-src/game/story/unit-fit-animals/p7.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-my-room": {
+  "book": "a674b938-46e9-47fd-bc27-786ca062b036",
+  "pages": 6,
+  "sentences": [
+   {
+    "h": "788a1f9703c4c864b337caf0dbeb90f7445efb46641e2f454c9cab28f5e1038f",
+    "p": 1,
+    "t": "Here is my door.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/788a1f9703c4c864b337caf0dbeb90f7445efb46641e2f454c9cab28f5e1038f.wav",
+    "sec": 1.99
+   },
+   {
+    "h": "64a3f31c8e388f28d4d1b6ca3212a214174a18f4d8de58f7a7d1de9ea8fb7c76",
+    "p": 2,
+    "t": "Here is my bed.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/64a3f31c8e388f28d4d1b6ca3212a214174a18f4d8de58f7a7d1de9ea8fb7c76.wav",
+    "sec": 2.15
+   },
+   {
+    "h": "ab50a4c538b995957b6bb4a0ec49b062a18a47709bf45d244893c25536c15843",
+    "p": 3,
+    "t": "Here is my green bag.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/ab50a4c538b995957b6bb4a0ec49b062a18a47709bf45d244893c25536c15843.wav",
+    "sec": 2.38
+   },
+   {
+    "h": "55c3b939d6345d7d841328188be5e17be489b2e9ed58e84e713ed1c59e516b7e",
+    "p": 4,
+    "t": "Here is my box.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/55c3b939d6345d7d841328188be5e17be489b2e9ed58e84e713ed1c59e516b7e.wav",
+    "sec": 2
+   },
+   {
+    "h": "253cc202869d428eed21e05bc2f189c1296dee076e88c3e26dd957d7e8a990bd",
+    "p": 5,
+    "t": "I see my box and a cat!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/253cc202869d428eed21e05bc2f189c1296dee076e88c3e26dd957d7e8a990bd.wav",
+    "sec": 4.13
+   },
+   {
+    "h": "06b0e9fedc944e067d6a7ef0e9553a8f7d44dc18817bb520031ecc0af920c0a1",
+    "p": 6,
+    "t": "It is my orange cat!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/06b0e9fedc944e067d6a7ef0e9553a8f7d44dc18817bb520031ecc0af920c0a1.wav",
+    "sec": 2.44
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-my-room/p1.png",
+   "2": "art-src/game/story/unit-fit-my-room/p2.png",
+   "3": "art-src/game/story/unit-fit-my-room/p3.png",
+   "4": "art-src/game/story/unit-fit-my-room/p4.png",
+   "5": "art-src/game/story/unit-fit-my-room/p5.png",
+   "6": "art-src/game/story/unit-fit-my-room/p6.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-body-friends": {
+  "book": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+  "pages": 7,
+  "sentences": [
+   {
+    "h": "eba554646764e5d83c381e57362610757f384e84c1a9790cf7dffde03ca47d90",
+    "p": 1,
+    "t": "This is my head.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6/clear/eba554646764e5d83c381e57362610757f384e84c1a9790cf7dffde03ca47d90.wav",
+    "sec": 1.93
+   },
+   {
+    "h": "67f54e242311a79f7fa0649d4741f079cbfe3672669adad5d96a1151839debea",
+    "p": 2,
+    "t": "Here are my two eyes.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6/clear/67f54e242311a79f7fa0649d4741f079cbfe3672669adad5d96a1151839debea.wav",
+    "sec": 2.86
+   },
+   {
+    "h": "c9cfc9a0f44f3cee1bd2677030b345b10183cec9cda411e94c23ab91ca4be435",
+    "p": 3,
+    "t": "This is my ear.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6/clear/c9cfc9a0f44f3cee1bd2677030b345b10183cec9cda411e94c23ab91ca4be435.wav",
+    "sec": 1.98
+   },
+   {
+    "h": "712b9bed0ca7ce9fe9fa90d7dca36787fd3cfb59dbd9b6ccef3b33e48947f1ee",
+    "p": 4,
+    "t": "This is my mouth.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6/clear/712b9bed0ca7ce9fe9fa90d7dca36787fd3cfb59dbd9b6ccef3b33e48947f1ee.wav",
+    "sec": 2.7
+   },
+   {
+    "h": "48e927e7cc4be0bbe1a024087b40688c7cdfa27137e4e3a9da12740609623a38",
+    "p": 5,
+    "t": "This is my hand.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6/clear/48e927e7cc4be0bbe1a024087b40688c7cdfa27137e4e3a9da12740609623a38.wav",
+    "sec": 2.01
+   },
+   {
+    "h": "af9e62e09089024bd8bfb1d5e15bbf603f092e1fd0139ebe603aa42a2b4a6bd8",
+    "p": 6,
+    "t": "This is my foot.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6/clear/af9e62e09089024bd8bfb1d5e15bbf603f092e1fd0139ebe603aa42a2b4a6bd8.wav",
+    "sec": 1.93
+   },
+   {
+    "h": "2130177854954aabf4117be8984abedcd64bf049a11b5e3e91184ac474af008c",
+    "p": 7,
+    "t": "I see my hand and my foot!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6/clear/2130177854954aabf4117be8984abedcd64bf049a11b5e3e91184ac474af008c.wav",
+    "sec": 3.6
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-body-friends/p1.png",
+   "2": "art-src/game/story/unit-fit-body-friends/p2.png",
+   "3": "art-src/game/story/unit-fit-body-friends/p3.png",
+   "4": "art-src/game/story/unit-fit-body-friends/p4.png",
+   "5": "art-src/game/story/unit-fit-body-friends/p5.png",
+   "6": "art-src/game/story/unit-fit-body-friends/p6.png",
+   "7": "art-src/game/story/unit-fit-body-friends/p7.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-my-family": {
+  "status": "no-bundle",
+  "pages": 6
+ },
+ "unit-fit-breakfast": {
+  "book": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+  "pages": 7,
+  "sentences": [
+   {
+    "h": "7eb71aa198ceec827e25c71ea5cb6aa679f9523c95318c5813c9bbb42e2c58f7",
+    "p": 1,
+    "t": "Here is my bread.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/7eb71aa198ceec827e25c71ea5cb6aa679f9523c95318c5813c9bbb42e2c58f7.wav",
+    "sec": 1.75
+   },
+   {
+    "h": "547d26cdad2be8b9bb412cf88fac6f0f6a4adf2d45b398a7c0dfaff61427cbba",
+    "p": 2,
+    "t": "Here is my rice.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/547d26cdad2be8b9bb412cf88fac6f0f6a4adf2d45b398a7c0dfaff61427cbba.wav",
+    "sec": 2.32
+   },
+   {
+    "h": "e327699a9f1d6679c85c7af69853cd2f669bd69dc96cffd649f568b6210a578a",
+    "p": 3,
+    "t": "Here is my milk.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/e327699a9f1d6679c85c7af69853cd2f669bd69dc96cffd649f568b6210a578a.wav",
+    "sec": 2.16
+   },
+   {
+    "h": "83aa754141ed98c441b3fc88fc0a7007a8400b8454fa27d213e92123de7c29c1",
+    "p": 4,
+    "t": "Here is my egg.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/83aa754141ed98c441b3fc88fc0a7007a8400b8454fa27d213e92123de7c29c1.wav",
+    "sec": 2.11
+   },
+   {
+    "h": "5d3d8145dd7e21854b38b9fce36736c81581b76d588ffc35181af5b9ec646b6c",
+    "p": 5,
+    "t": "Here is my water.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/5d3d8145dd7e21854b38b9fce36736c81581b76d588ffc35181af5b9ec646b6c.wav",
+    "sec": 1.69
+   },
+   {
+    "h": "63ec530733bb4106d9d1f130b7dfcb18afb72e0367da53de3db549473a2e4f75",
+    "p": 6,
+    "t": "Is it my cake?",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/63ec530733bb4106d9d1f130b7dfcb18afb72e0367da53de3db549473a2e4f75.wav",
+    "sec": 1.98
+   },
+   {
+    "h": "942a4fa02ffb0f115cdb265285624355cd6f5f8fa83d9b3bd259a125817d080f",
+    "p": 7,
+    "t": "It is our cake!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/942a4fa02ffb0f115cdb265285624355cd6f5f8fa83d9b3bd259a125817d080f.wav",
+    "sec": 1.92
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-breakfast/p1.png",
+   "2": "art-src/game/story/unit-fit-breakfast/p2.png",
+   "3": "art-src/game/story/unit-fit-breakfast/p3.png",
+   "4": "art-src/game/story/unit-fit-breakfast/p4.png",
+   "5": "art-src/game/story/unit-fit-breakfast/p5.png",
+   "6": "art-src/game/story/unit-fit-breakfast/p6.png",
+   "7": "art-src/game/story/unit-fit-breakfast/p7.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-move-together": {
+  "book": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+  "pages": 6,
+  "sentences": [
+   {
+    "h": "e128d8cd6fbf366e2d817ca86ac7e88cc309b04c45f2a9b5359a1df413fb1aba",
+    "p": 1,
+    "t": "Up, up, up!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/e128d8cd6fbf366e2d817ca86ac7e88cc309b04c45f2a9b5359a1df413fb1aba.wav",
+    "sec": 1.77
+   },
+   {
+    "h": "4758b3515a8867b14e0854bc03f51043dc550cc3da0284e230890f7e9cd16331",
+    "p": 2,
+    "t": "I run and run!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/4758b3515a8867b14e0854bc03f51043dc550cc3da0284e230890f7e9cd16331.wav",
+    "sec": 2.02
+   },
+   {
+    "h": "d0d59ba83cb244f64926c9976436f62b70b628243fabc89129d4c2791a1d7297",
+    "p": 3,
+    "t": "Down, down, down!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/d0d59ba83cb244f64926c9976436f62b70b628243fabc89129d4c2791a1d7297.wav",
+    "sec": 2.41
+   },
+   {
+    "h": "f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0",
+    "p": 4,
+    "t": "I sit down.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0.wav",
+    "sec": 1.31
+   },
+   {
+    "h": "9afec3ad22faf1e57fe999094a0b9aec59bd15a321143dd568479be24ece94fb",
+    "p": 5,
+    "t": "I eat my bread.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/9afec3ad22faf1e57fe999094a0b9aec59bd15a321143dd568479be24ece94fb.wav",
+    "sec": 2.91
+   },
+   {
+    "h": "f731e560c01f6dbb3d3d6459442402ee3fb241e0bf6237bf8a6ca5a0440102fc",
+    "p": 6,
+    "t": "Here is Mom, and I sleep.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/f731e560c01f6dbb3d3d6459442402ee3fb241e0bf6237bf8a6ca5a0440102fc.wav",
+    "sec": 4.26
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-move-together/p1.png",
+   "2": "art-src/game/story/unit-fit-move-together/p2.png",
+   "3": "art-src/game/story/unit-fit-move-together/p3.png",
+   "4": "art-src/game/story/unit-fit-move-together/p4.png",
+   "5": "art-src/game/story/unit-fit-move-together/p5.png",
+   "6": "art-src/game/story/unit-fit-move-together/p6.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-big-small": {
+  "book": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+  "pages": 7,
+  "sentences": [
+   {
+    "h": "c17131e109697658a86c6a0d0d30f1d13456497aceb871ab79507041a45a7bbe",
+    "p": 1,
+    "t": "I see a big horse.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/b5f483d0-292d-4297-be6d-2c16bd661f02/clear/c17131e109697658a86c6a0d0d30f1d13456497aceb871ab79507041a45a7bbe.wav",
+    "sec": 3.14
+   },
+   {
+    "h": "739d345a7b73b82264bd85e02925b0ba66c13026c94316df40bfd4fdccc66112",
+    "p": 2,
+    "t": "I see a big tree.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/b5f483d0-292d-4297-be6d-2c16bd661f02/clear/739d345a7b73b82264bd85e02925b0ba66c13026c94316df40bfd4fdccc66112.wav",
+    "sec": 2.72
+   },
+   {
+    "h": "0d3d7eb64368cc5860a60dd90383226f97f3a495655844ade37e0aed7c99b4d2",
+    "p": 3,
+    "t": "I see a small mouse.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/b5f483d0-292d-4297-be6d-2c16bd661f02/clear/0d3d7eb64368cc5860a60dd90383226f97f3a495655844ade37e0aed7c99b4d2.wav",
+    "sec": 3.12
+   },
+   {
+    "h": "67bc5600863faa0812416dcf31fcb63601940cda7b9dfdff0c77027e71bb6fac",
+    "p": 4,
+    "t": "I see a red car.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/b5f483d0-292d-4297-be6d-2c16bd661f02/clear/67bc5600863faa0812416dcf31fcb63601940cda7b9dfdff0c77027e71bb6fac.wav",
+    "sec": 2.67
+   },
+   {
+    "h": "79ebaf1500bf7d5ed26510c442110ea4296d98968cf1532161d49db24f0795ad",
+    "p": 5,
+    "t": "Here is a big box.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/b5f483d0-292d-4297-be6d-2c16bd661f02/clear/79ebaf1500bf7d5ed26510c442110ea4296d98968cf1532161d49db24f0795ad.wav",
+    "sec": 3.14
+   },
+   {
+    "h": "de132c4d1e050559b21bc932719df443662d97766c5e426bcea9202d66c72166",
+    "p": 6,
+    "t": "Here is a small box.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/b5f483d0-292d-4297-be6d-2c16bd661f02/clear/de132c4d1e050559b21bc932719df443662d97766c5e426bcea9202d66c72166.wav",
+    "sec": 2.68
+   },
+   {
+    "h": "f1d20ceffeb8b6e6973f5bd2634e55e445a2d7062c6959fedd83b5c66b6ca1be",
+    "p": 7,
+    "t": "I see a horse and a mouse!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/b5f483d0-292d-4297-be6d-2c16bd661f02/clear/f1d20ceffeb8b6e6973f5bd2634e55e445a2d7062c6959fedd83b5c66b6ca1be.wav",
+    "sec": 3.43
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-big-small/p1.png",
+   "2": "art-src/game/story/unit-fit-big-small/p2.png",
+   "3": "art-src/game/story/unit-fit-big-small/p3.png",
+   "4": "art-src/game/story/unit-fit-big-small/p4.png",
+   "5": "art-src/game/story/unit-fit-big-small/p5.png",
+   "6": "art-src/game/story/unit-fit-big-small/p6.png",
+   "7": "art-src/game/story/unit-fit-big-small/p7.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-dress-up": {
+  "book": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+  "pages": 6,
+  "sentences": [
+   {
+    "h": "4f12f4bc51247d6369166735ee89b8b0418338b9fcdc74361e571425b3b76c2c",
+    "p": 1,
+    "t": "This is my brown hair.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/4f12f4bc51247d6369166735ee89b8b0418338b9fcdc74361e571425b3b76c2c.wav",
+    "sec": 3.06
+   },
+   {
+    "h": "bbba8f66689fa1d5ae387788eee2587b1b2007307f18e9856253ee01c576ad9a",
+    "p": 2,
+    "t": "This is my green hat.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/bbba8f66689fa1d5ae387788eee2587b1b2007307f18e9856253ee01c576ad9a.wav",
+    "sec": 3.62
+   },
+   {
+    "h": "e0345a4d3d0a85194b45aef8c4671a9511c9b04ee26f193e24e3794e47af1032",
+    "p": 3,
+    "t": "This is my yellow shoe.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/e0345a4d3d0a85194b45aef8c4671a9511c9b04ee26f193e24e3794e47af1032.wav",
+    "sec": 2.56
+   },
+   {
+    "h": "76b5fc819ccb7fb7e1cc0937ff4f57136449d15ae5a64d40d971d6ccbc8105b8",
+    "p": 4,
+    "t": "I see two yellow shoes.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/76b5fc819ccb7fb7e1cc0937ff4f57136449d15ae5a64d40d971d6ccbc8105b8.wav",
+    "sec": 3.24
+   },
+   {
+    "h": "5193efb4c4ef66b83e6d5b8ae7a25786e72137d447253e8d7858eba0d5c01221",
+    "p": 5,
+    "t": "This is my green bag.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/5193efb4c4ef66b83e6d5b8ae7a25786e72137d447253e8d7858eba0d5c01221.wav",
+    "sec": 3.21
+   },
+   {
+    "h": "9f18d0f81ab55866b40b2840f68b1353af80b76661311721f411b2d6f9cc4e0b",
+    "p": 6,
+    "t": "Here are my hat and my shoe!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/9f18d0f81ab55866b40b2840f68b1353af80b76661311721f411b2d6f9cc4e0b.wav",
+    "sec": 3.94
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-dress-up/p1.png",
+   "2": "art-src/game/story/unit-fit-dress-up/p2.png",
+   "3": "art-src/game/story/unit-fit-dress-up/p3.png",
+   "4": "art-src/game/story/unit-fit-dress-up/p4.png",
+   "5": "art-src/game/story/unit-fit-dress-up/p5.png",
+   "6": "art-src/game/story/unit-fit-dress-up/p6.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-warm-cold": {
+  "book": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+  "pages": 6,
+  "sentences": [
+   {
+    "h": "6690acfd5270c5d3ab6edc5d48eb9cbe1532edde3e387e4f50d927df682bd6d4",
+    "p": 1,
+    "t": "My red cup is hot.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/6690acfd5270c5d3ab6edc5d48eb9cbe1532edde3e387e4f50d927df682bd6d4.wav",
+    "sec": 3.2
+   },
+   {
+    "h": "739cfe237d19d96b47781006a61f9ce690ddfd9106a11764025cd5bf10980116",
+    "p": 2,
+    "t": "I am cold in my blue hat.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/739cfe237d19d96b47781006a61f9ce690ddfd9106a11764025cd5bf10980116.wav",
+    "sec": 3.47
+   },
+   {
+    "h": "3c8acffe5f2ec7766275faa945ff9d4d8c394265ddfc5286b9f35854a22fc774",
+    "p": 3,
+    "t": "I see the sun and a hot cup.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/3c8acffe5f2ec7766275faa945ff9d4d8c394265ddfc5286b9f35854a22fc774.wav",
+    "sec": 3.98
+   },
+   {
+    "h": "4266a6106a21b7b75815ef2d93fb19181735bc60c79748e2f735628e0bec3c3a",
+    "p": 4,
+    "t": "I see the moon, and I am cold.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/4266a6106a21b7b75815ef2d93fb19181735bc60c79748e2f735628e0bec3c3a.wav",
+    "sec": 3.72
+   },
+   {
+    "h": "cec7406e19839c3f93ae33f27b9deb81eab07b0590c731c45fa49baa5a70a6bf",
+    "p": 5,
+    "t": "I see two hot cups.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/cec7406e19839c3f93ae33f27b9deb81eab07b0590c731c45fa49baa5a70a6bf.wav",
+    "sec": 3
+   },
+   {
+    "h": "5465d75d782cdeac25427ef4345e8cc73242c6e70ed661f71722b974487ff48f",
+    "p": 6,
+    "t": "I see Mom and a hot cup!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/5465d75d782cdeac25427ef4345e8cc73242c6e70ed661f71722b974487ff48f.wav",
+    "sec": 2.73
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-warm-cold/p1.png",
+   "2": "art-src/game/story/unit-fit-warm-cold/p2.png",
+   "3": "art-src/game/story/unit-fit-warm-cold/p3.png",
+   "4": "art-src/game/story/unit-fit-warm-cold/p4.png",
+   "5": "art-src/game/story/unit-fit-warm-cold/p5.png",
+   "6": "art-src/game/story/unit-fit-warm-cold/p6.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-feelings": {
+  "book": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+  "pages": 6,
+  "sentences": [
+   {
+    "h": "08e7467d96d280fdf220232d218fd4eb3d5875cc805aedcaf95924bc27bf00d7",
+    "p": 1,
+    "t": "I am happy.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/08e7467d96d280fdf220232d218fd4eb3d5875cc805aedcaf95924bc27bf00d7.wav",
+    "sec": 2.11
+   },
+   {
+    "h": "ed1a35f51ce9be12c047cd7fce91b2522d3a1e94666fac6f17d35591b5140c34",
+    "p": 2,
+    "t": "I see the sun, and I am happy.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/ed1a35f51ce9be12c047cd7fce91b2522d3a1e94666fac6f17d35591b5140c34.wav",
+    "sec": 4.76
+   },
+   {
+    "h": "555ee7cc3e05cdffb56b2cadf413c2a77d822d637f1a547820a267754d6c8f0f",
+    "p": 3,
+    "t": "I see rain, and I am sad.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/555ee7cc3e05cdffb56b2cadf413c2a77d822d637f1a547820a267754d6c8f0f.wav",
+    "sec": 3.96
+   },
+   {
+    "h": "b65147d6f01c1fd99434fe1693f876e5779b91ea4c00b8968b46b65e8f590581",
+    "p": 4,
+    "t": "Mom, I am sad.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/b65147d6f01c1fd99434fe1693f876e5779b91ea4c00b8968b46b65e8f590581.wav",
+    "sec": 2.54
+   },
+   {
+    "h": "8ff92d68c84817832110f50e998798fa1a2b1fbd986297b66603b62836b36c03",
+    "p": 5,
+    "t": "I see Mom and a cake!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/8ff92d68c84817832110f50e998798fa1a2b1fbd986297b66603b62836b36c03.wav",
+    "sec": 3.33
+   },
+   {
+    "h": "12aa75a740a41b49c5d4bad4306b6f4540d4158728c2b1cfa2319897a3c979e9",
+    "p": 6,
+    "t": "Here is a cake, and I am happy!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/12aa75a740a41b49c5d4bad4306b6f4540d4158728c2b1cfa2319897a3c979e9.wav",
+    "sec": 4.11
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-feelings/p1.png",
+   "2": "art-src/game/story/unit-fit-feelings/p2.png",
+   "3": "art-src/game/story/unit-fit-feelings/p3.png",
+   "4": "art-src/game/story/unit-fit-feelings/p4.png",
+   "5": "art-src/game/story/unit-fit-feelings/p5.png",
+   "6": "art-src/game/story/unit-fit-feelings/p6.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-hands-help": {
+  "book": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+  "pages": 6,
+  "sentences": [
+   {
+    "h": "f11556dee8afdb9b9cbfb41eefd2d7ff9e005f646f14a3e1961790308edc506e",
+    "p": 1,
+    "t": "This is my arm.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/f11556dee8afdb9b9cbfb41eefd2d7ff9e005f646f14a3e1961790308edc506e.wav",
+    "sec": 2
+   },
+   {
+    "h": "5ad862c9fb7430c393cd2ceedd44426b4e593e55944e52b7164a359aa9d500ac",
+    "p": 2,
+    "t": "I see my arm and my hand.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/5ad862c9fb7430c393cd2ceedd44426b4e593e55944e52b7164a359aa9d500ac.wav",
+    "sec": 3.86
+   },
+   {
+    "h": "ec4bfc08f41f5a6d572e234c79e51fd5aa591eb0f72970d026f65c0aaa046808",
+    "p": 3,
+    "t": "Up, up, my arm is up!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/ec4bfc08f41f5a6d572e234c79e51fd5aa591eb0f72970d026f65c0aaa046808.wav",
+    "sec": 3.34
+   },
+   {
+    "h": "e3bbb5e954ec42b27cd75a22403a159c65cbdfb598b170d2f39f1a06a4138666",
+    "p": 4,
+    "t": "I see my arm and a cup.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/e3bbb5e954ec42b27cd75a22403a159c65cbdfb598b170d2f39f1a06a4138666.wav",
+    "sec": 2.77
+   },
+   {
+    "h": "eed49850fc2630b810487e1b8521f17eb360ca676e3034a5a73e8eaa5dbb6218",
+    "p": 5,
+    "t": "I see my arm and a cake.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/eed49850fc2630b810487e1b8521f17eb360ca676e3034a5a73e8eaa5dbb6218.wav",
+    "sec": 2.91
+   },
+   {
+    "h": "1716d27cb717d4e85bae4db6f7681ad2716ee41b0bec6a6a3206dbc6dcfcb861",
+    "p": 6,
+    "t": "Here is my arm, and I am happy!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/1716d27cb717d4e85bae4db6f7681ad2716ee41b0bec6a6a3206dbc6dcfcb861.wav",
+    "sec": 4.53
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-hands-help/p1.png",
+   "2": "art-src/game/story/unit-fit-hands-help/p2.png",
+   "3": "art-src/game/story/unit-fit-hands-help/p3.png",
+   "4": "art-src/game/story/unit-fit-hands-help/p4.png",
+   "5": "art-src/game/story/unit-fit-hands-help/p5.png",
+   "6": "art-src/game/story/unit-fit-hands-help/p6.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ },
+ "unit-fit-feet-go": {
+  "book": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+  "pages": 6,
+  "sentences": [
+   {
+    "h": "af33a4593226beffcbf1eda17c5cd323cd19a314d2642eabe630a22da5205683",
+    "p": 1,
+    "t": "This is my leg.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/af33a4593226beffcbf1eda17c5cd323cd19a314d2642eabe630a22da5205683.wav",
+    "sec": 1.87
+   },
+   {
+    "h": "742091b4d31fe5a017881b016b33ff2acca3548a52afc8968632a01ab4da8b30",
+    "p": 2,
+    "t": "I see my leg and my foot.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/742091b4d31fe5a017881b016b33ff2acca3548a52afc8968632a01ab4da8b30.wav",
+    "sec": 3.97
+   },
+   {
+    "h": "4eb9b2b25e55c6dab90efd7c2611431d8fd47263bb51af6e1f45cd06c62bfdc5",
+    "p": 3,
+    "t": "My shoe is blue.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/4eb9b2b25e55c6dab90efd7c2611431d8fd47263bb51af6e1f45cd06c62bfdc5.wav",
+    "sec": 2.25
+   },
+   {
+    "h": "d4ffd105276fdecf06dc3a3c95fc8cfcfb7651f52f3d31536853c3d7b3fd2eb9",
+    "p": 4,
+    "t": "Here is my leg, and I can run!",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/d4ffd105276fdecf06dc3a3c95fc8cfcfb7651f52f3d31536853c3d7b3fd2eb9.wav",
+    "sec": 3.92
+   },
+   {
+    "h": "07ee3cfe5cbf3d6c4408a7ae5283d6ea9db40cba53128507c87d5a02b06cb431",
+    "p": 5,
+    "t": "Here is a horse with four legs.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/07ee3cfe5cbf3d6c4408a7ae5283d6ea9db40cba53128507c87d5a02b06cb431.wav",
+    "sec": 3.4
+   },
+   {
+    "h": "f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0",
+    "p": 6,
+    "t": "I sit down.",
+    "u": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0.wav",
+    "sec": 1.31
+   }
+  ],
+  "complete": true,
+  "png": {
+   "1": "art-src/game/story/unit-fit-feet-go/p1.png",
+   "2": "art-src/game/story/unit-fit-feet-go/p2.png",
+   "3": "art-src/game/story/unit-fit-feet-go/p3.png",
+   "4": "art-src/game/story/unit-fit-feet-go/p4.png",
+   "5": "art-src/game/story/unit-fit-feet-go/p5.png",
+   "6": "art-src/game/story/unit-fit-feet-go/p6.png"
+  },
+  "root": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/art-src/game/story"
+ }
+}

@@ -1,0 +1,32 @@
+/* apps/web/src/components/kids/pip-demo.css */
+/* 핍 시범 겹침 층(PipDemoLayer). 층과 손은 pointer 입력을 받지 않는다 — 아이의 누름은 아래 활동에 그대로 닿는다.
+   건너뛰기 단추만 입력을 받는다(56px · 보이는 focus). 움직임 줄이기에서는 손이 옮겨 다니지 않고 대상 자리에 페이드로 나타난다. */
+.pip-demo-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.pip-demo-layer[hidden] { display: none; }
+.pip-demo-hand {
+  position: absolute; left: 0; top: 0; margin: -6px 0 0 -24px;
+  color: #183e60; pointer-events: none; opacity: 0;
+  filter: drop-shadow(0 4px 0 rgba(24, 62, 96, .18));
+  transition: transform var(--dur-slow, 420ms) var(--ease-out, cubic-bezier(0, 0, .2, 1)), opacity var(--dur-normal, 240ms) ease;
+}
+.pip-demo-hand[data-shown="true"] { opacity: 1; }
+.pip-demo-hand svg { display: block; fill: #fffaf0; transition: transform var(--dur-fast, 160ms) ease; transform-origin: 40% 10%; }
+.pip-demo-hand[data-pressed="true"] svg { transform: scale(.86); }
+.pip-demo-ring {
+  position: absolute; left: 24px; top: 6px; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  border: 4px solid #98cba9; border-radius: 50%; opacity: 0; transform: scale(.4);
+}
+.pip-demo-hand[data-pressed="true"] .pip-demo-ring { animation: pip-demo-ring var(--dur-slow, 420ms) var(--ease-out, cubic-bezier(0, 0, .2, 1)) both; }
+@keyframes pip-demo-ring { from { opacity: .85; transform: scale(.4); } to { opacity: 0; transform: scale(1.15); } }
+.pip-demo-skip { position: absolute; top: 104px; right: 24px; min-width: 56px; min-height: 56px; pointer-events: auto; }
+.pip-demo-skip:focus-visible { outline: 5px solid #183e60; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .pip-demo-hand { transition: opacity var(--dur-normal, 240ms) ease; }
+  .pip-demo-hand svg { transition: none; }
+  .pip-demo-hand[data-pressed="true"] svg { transform: none; }
+  .pip-demo-hand[data-pressed="true"] .pip-demo-ring { animation: none; opacity: .7; transform: scale(1); }
+}
+html[data-reduced-motion=on] .pip-demo-hand { transition: opacity var(--dur-normal, 240ms) ease; }
+html[data-reduced-motion=on] .pip-demo-hand svg { transition: none; }
+html[data-reduced-motion=on] .pip-demo-hand[data-pressed="true"] svg { transform: none; }
+html[data-reduced-motion=on] .pip-demo-hand[data-pressed="true"] .pip-demo-ring { animation: none; opacity: .7; transform: scale(1); }

@@ -1,0 +1,464 @@
+{
+  "canvas": [
+    2006,
+    2006
+  ],
+  "unit": "px (조립 캔버스)",
+  "scale_note": "조립 키 약 1600px = 화면 표시 키의 2배 기준",
+  "parts": {
+    "tail": {
+      "file": "tail.png",
+      "size": [
+        480,
+        507
+      ],
+      "center": [
+        1336,
+        1264
+      ],
+      "rotation_deg": 0,
+      "z": 0,
+      "parent": "body",
+      "joint": [
+        1184,
+        1408
+      ]
+    },
+    "leg-upper-l": {
+      "file": "leg-upper-l.png",
+      "size": [
+        177,
+        287
+      ],
+      "center": [
+        800,
+        1496
+      ],
+      "rotation_deg": 0,
+      "z": 1,
+      "parent": "body",
+      "joint": [
+        800,
+        1408
+      ]
+    },
+    "leg-upper-r": {
+      "file": "leg-upper-r.png",
+      "size": [
+        177,
+        295
+      ],
+      "center": [
+        1128,
+        1496
+      ],
+      "rotation_deg": 0,
+      "z": 1,
+      "parent": "body",
+      "joint": [
+        1128,
+        1408
+      ]
+    },
+    "leg-lower-l": {
+      "file": "leg-lower-l.png",
+      "size": [
+        227,
+        315
+      ],
+      "center": [
+        784,
+        1672
+      ],
+      "rotation_deg": 0,
+      "z": 2,
+      "parent": "leg-upper-l",
+      "joint": [
+        800,
+        1576
+      ]
+    },
+    "leg-lower-r": {
+      "file": "leg-lower-r.png",
+      "size": [
+        227,
+        315
+      ],
+      "center": [
+        1144,
+        1672
+      ],
+      "rotation_deg": 0,
+      "z": 2,
+      "parent": "leg-upper-r",
+      "joint": [
+        1128,
+        1576
+      ]
+    },
+    "arm-upper-l": {
+      "file": "arm-upper-l.png",
+      "size": [
+        142,
+        267
+      ],
+      "center": [
+        752,
+        1120
+      ],
+      "rotation_deg": 10,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        768,
+        1040
+      ]
+    },
+    "arm-upper-r": {
+      "file": "arm-upper-r.png",
+      "size": [
+        142,
+        268
+      ],
+      "center": [
+        1174,
+        1120
+      ],
+      "rotation_deg": -10,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        1158,
+        1040
+      ]
+    },
+    "arm-lower-l": {
+      "file": "arm-lower-l.png",
+      "size": [
+        161,
+        320
+      ],
+      "center": [
+        723,
+        1280
+      ],
+      "rotation_deg": 8,
+      "z": 6.5,
+      "parent": "arm-upper-l",
+      "joint": [
+        736,
+        1208
+      ],
+      "note": "18회차: 옛 둥근 손을 손목에서 잘라 둥근 끝으로(손가락 손이 그 아래 이어진다)"
+    },
+    "arm-lower-r": {
+      "file": "arm-lower-r.png",
+      "size": [
+        161,
+        316
+      ],
+      "center": [
+        1203,
+        1280
+      ],
+      "rotation_deg": -8,
+      "z": 6.5,
+      "parent": "arm-upper-r",
+      "joint": [
+        1190,
+        1208
+      ],
+      "note": "18회차: 옛 둥근 손을 손목에서 잘라 둥근 끝으로(손가락 손이 그 아래 이어진다)"
+    },
+    "body": {
+      "file": "body.png",
+      "size": [
+        710,
+        779
+      ],
+      "center": [
+        963,
+        1280
+      ],
+      "rotation_deg": 0,
+      "z": 5,
+      "parent": null,
+      "joint": [
+        963,
+        1408
+      ]
+    },
+    "gill-l1": {
+      "file": "gill-l1.png",
+      "size": [
+        451,
+        312
+      ],
+      "center": [
+        480,
+        528
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "head",
+      "joint": [
+        632,
+        600
+      ]
+    },
+    "gill-l2": {
+      "file": "gill-l2.png",
+      "size": [
+        480,
+        209
+      ],
+      "center": [
+        424,
+        712
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "head",
+      "joint": [
+        608,
+        720
+      ]
+    },
+    "gill-l3": {
+      "file": "gill-l3.png",
+      "size": [
+        451,
+        272
+      ],
+      "center": [
+        480,
+        872
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "head",
+      "joint": [
+        640,
+        840
+      ]
+    },
+    "gill-r1": {
+      "file": "gill-r1.png",
+      "size": [
+        451,
+        318
+      ],
+      "center": [
+        1448,
+        528
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "head",
+      "joint": [
+        1296,
+        600
+      ]
+    },
+    "gill-r2": {
+      "file": "gill-r2.png",
+      "size": [
+        480,
+        211
+      ],
+      "center": [
+        1504,
+        712
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "head",
+      "joint": [
+        1320,
+        720
+      ]
+    },
+    "gill-r3": {
+      "file": "gill-r3.png",
+      "size": [
+        451,
+        257
+      ],
+      "center": [
+        1448,
+        872
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "head",
+      "joint": [
+        1288,
+        840
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "size": [
+        941,
+        741
+      ],
+      "center": [
+        966,
+        752
+      ],
+      "rotation_deg": 0,
+      "z": 7,
+      "parent": "body",
+      "joint": [
+        966,
+        1024
+      ]
+    },
+    "eyes-open": {
+      "file": "eyes-open.png",
+      "size": [
+        941,
+        741
+      ],
+      "center": [
+        966,
+        752
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        966,
+        1024
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "eyes-closed": {
+      "file": "eyes-closed.png",
+      "size": [
+        941,
+        741
+      ],
+      "center": [
+        966,
+        752
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        966,
+        1024
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "mouth-closed": {
+      "file": "mouth-closed.png",
+      "size": [
+        941,
+        741
+      ],
+      "center": [
+        966,
+        752
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        966,
+        1024
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "mouth-open": {
+      "file": "mouth-open.png",
+      "size": [
+        941,
+        741
+      ],
+      "center": [
+        966,
+        752
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        966,
+        1024
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "beanie": {
+      "file": "beanie.png",
+      "size": [
+        998,
+        739
+      ],
+      "center": [
+        960,
+        344
+      ],
+      "rotation_deg": 0,
+      "z": 9,
+      "parent": "head",
+      "joint": [
+        966,
+        528
+      ]
+    },
+    "hand-l": {
+      "file": "hand-l.png",
+      "size": [
+        152,
+        210
+      ],
+      "center": [
+        707,
+        1335
+      ],
+      "rotation_deg": 8,
+      "z": 6.4,
+      "parent": "arm-lower-l",
+      "joint": [
+        721,
+        1292
+      ],
+      "note": "18회차 손가락 있는 손 — 손목 이음 원 중심 = 관절점 · 아래팔 뒤에 겹쳐 둥근 팔 끝이 원을 덮는다"
+    },
+    "hand-r": {
+      "file": "hand-r.png",
+      "size": [
+        152,
+        210
+      ],
+      "center": [
+        1219,
+        1337
+      ],
+      "rotation_deg": -8,
+      "z": 6.4,
+      "parent": "arm-lower-r",
+      "joint": [
+        1205,
+        1294
+      ],
+      "note": "18회차 손가락 있는 손 — 손목 이음 원 중심 = 관절점 · 아래팔 뒤에 겹쳐 둥근 팔 끝이 원을 덮는다"
+    }
+  },
+  "face_sets": {
+    "eyes": [
+      "eyes-open",
+      "eyes-closed"
+    ],
+    "mouth": [
+      "mouth-closed",
+      "mouth-open"
+    ]
+  }
+}

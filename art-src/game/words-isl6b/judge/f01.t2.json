@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "word": "engine",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 2,
+   "word": "furniture",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 3,
+   "word": "pattern",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 4,
+   "word": "press",
+   "shows_meaning": false,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": false,
+   "fix": "Remove the otter body and show only a fuzzy pointing paw-shaped glove pressing the red button."
+  },
+  {
+   "n": 5,
+   "word": "valley",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 6,
+   "word": "",
+   "shows_meaning": false,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": false,
+   "clean_edge": true,
+   "pass": false,
+   "fix": "Add the intended felt vocabulary picture."
+  },
+  {
+   "n": 7,
+   "word": "",
+   "shows_meaning": false,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": false,
+   "clean_edge": true,
+   "pass": false,
+   "fix": "Add the intended felt vocabulary picture."
+  },
+  {
+   "n": 8,
+   "word": "",
+   "shows_meaning": false,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": false,
+   "clean_edge": true,
+   "pass": false,
+   "fix": "Add the intended felt vocabulary picture."
+  },
+  {
+   "n": 9,
+   "word": "",
+   "shows_meaning": false,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": false,
+   "clean_edge": true,
+   "pass": false,
+   "fix": "Add the intended felt vocabulary picture."
+  }
+ ]
+}

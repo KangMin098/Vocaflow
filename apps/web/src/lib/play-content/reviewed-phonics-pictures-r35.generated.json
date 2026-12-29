@@ -1,0 +1,118 @@
+[
+  {
+    "word": "case",
+    "meanings": [
+      "상자"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-08.webp",
+      "x": 1,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/expansion/words-1.svg",
+      "x": 2,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2"
+  },
+  {
+    "word": "course",
+    "meanings": [
+      "경주 길"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-14.webp",
+      "x": 1,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/track.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+    "pictureCue": "route"
+  },
+  {
+    "word": "far",
+    "meanings": [
+      "멀리"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-13.webp",
+      "x": 2,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r35/far.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+    "pictureCue": "distance",
+    "comparisonPicture": {
+      "src": "/kids/media/phonics-island/words-09.webp",
+      "x": 2,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    }
+  },
+  {
+    "word": "pay",
+    "meanings": [
+      "돈을 내다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-10.webp",
+      "x": 0,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/customer.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+    "pictureCue": "payment"
+  },
+  {
+    "word": "voice",
+    "meanings": [
+      "목소리"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-15.webp",
+      "x": 2,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/words-06.webp",
+      "x": 0,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+    "pictureCue": "voice"
+  }
+]

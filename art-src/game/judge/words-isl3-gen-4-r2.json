@@ -1,0 +1,29 @@
+{
+  "sheet": "isl3-gen-4",
+  "k": 2,
+  "verdict": "pass",
+  "pass_words": [
+    "note"
+  ],
+  "cells": [
+    {
+      "word": "note",
+      "pass": true,
+      "note": "냉장고 문에 초록색 자석 하나로 붙인 노란 메모지에 파란 물결선이 정확히 3개, 빨간 하트가 1개 보인다. 글자는 없다.",
+      "fix": null
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": true,
+    "no-text": true
+  },
+  "fix": null,
+  "note": "첫 칸이 장면 조건과 기준 그림체를 충족하며 나머지 15칸은 비어 있다.",
+  "judged_verdict": "pass",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24"
+  }
+}

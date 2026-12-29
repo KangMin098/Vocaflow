@@ -1,0 +1,42 @@
+{
+ "id": "thing.sun",
+ "word": "sun",
+ "renders": {
+  "front": "80f5b10b1941945c30d83f137d8e8b381ad34d2cddf431b65d936524b21bc12b",
+  "side": "6d71d9b81287acc754c9406db6038e075a0fa8f87bec2a96b70d917c7c8c35db",
+  "top": "12ed07d5706e892f3a57b7b6528b8520d3d19686d210f57acb49526cc6a3be81",
+  "back": "d9d76ea47ea728012372644c22d532f4bd7f6d37b8f4a6f80afea5af0e64c66f"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": false,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "sun",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt disc with cut felt rays and hanging loop; ornament-like felt craft.",
+   "confusable_with": "star",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "해로 잘 읽히지만 위쪽 고리 때문에 장식품처럼 보이고 뒷면은 앞면과 차이가 커 덜 다듬어 보인다.",
+   "fix": "걸이 고리를 없애 단독 해 모양으로 만든다.",
+   "blind_key": "x10"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "색과 종이 질감은 맞지만 3D는 빛살이 끝이 뾰족한 가는 막대이고 고리가 달린 장식품 형태라 원화의 둥근 패들형 빛살과 형태 언어가 조금 다르다."
+  }
+ },
+ "at": "2026-12-25T03:46:05.014Z",
+ "pass": false
+}

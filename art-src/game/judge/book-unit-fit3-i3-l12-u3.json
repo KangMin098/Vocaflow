@@ -1,0 +1,433 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:01:30.619Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l12-u3",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "장미는 6쪽에만 있고 2·7쪽에는 없다. 연필(노랑·분홍 지우개)·종이 더미·해(같은 종이 해 모양)·아기 아홀로틀·연두 들판·하늘색 하늘이 모든 쪽에서 같다.",
+      "question": {
+        "prompt_ko": "장미는 어느 그림에 있었나요?",
+        "target": "rose",
+        "choicePages": [
+          2,
+          6,
+          7
+        ],
+        "answerPage": 6
+      },
+      "look": [
+        "paper = one small neat stack of plain white drawing paper sheets (blank)",
+        "pencil = one long yellow paper pencil with a pink eraser",
+        "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+        "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+        "road = one long curving grey paper road",
+        "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빈 흰 종이 한 더미와 분홍 지우개 달린 노란 연필 하나만 있고 손·그림·해가 없다.",
+          "image": "story/unit-fit3-i3-l12-u3/p1.png",
+          "image_sha256": "df0dcf6693c861fee0df276845f7cef1437c328267b8ef00502277542a650084",
+          "list": {
+            "must": [
+              "paper: 1 small stack of blank white sheets",
+              "pencil, exactly 1, yellow with pink eraser"
+            ],
+            "not": [
+              "any drawing on the paper",
+              "hands",
+              "crayons or other pencils",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "크고 평평한 노란 종이 해 하나이며 둘레 조각은 9쪽과 같은 해 모양의 일부로 빛줄기·번짐은 없다.",
+          "image": "story/unit-fit3-i3-l12-u3/p2.png",
+          "image_sha256": "5fc17fbdfd641a48e88471ed7a4ecd3aa50c3aa9998a6e16f5406137b6897062",
+          "list": {
+            "must": [
+              "sun (sun master), exactly 1, flat yellow cut-paper object, large",
+              "same flat light-blue sky, no glow"
+            ],
+            "not": [
+              "rose",
+              "a glowing halo or light beams",
+              "paper or pencil",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "sun rays, glow or a bright corner around the sun"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "들판 위 크고 높은 나무 하나만 있고 열매·두 번째 나무가 없다.",
+          "image": "story/unit-fit3-i3-l12-u3/p3.png",
+          "image_sha256": "cb1e016241feab5ec4063d1124df7058c6479f75ae45f8d2791e4949146d9791",
+          "list": {
+            "must": [
+              "tree (tree master), exactly 1, big and tall, on the meadow"
+            ],
+            "not": [
+              "a second tree",
+              "fruit",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빨간 자동차 하나를 옆에서 보며 안이 비었고 길·운전자가 없다.",
+          "image": "story/unit-fit3-i3-l12-u3/p4.png",
+          "image_sha256": "dec705a25af41c40029ef96c6689ccdaa89b94bc14b49a6778eae26771f96e9e",
+          "list": {
+            "must": [
+              "car (car master shape), exactly 1, all red, side view, empty"
+            ],
+            "not": [
+              "Dad or any driver",
+              "a road",
+              "a second car",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "길고 굽은 회색 길 하나만 있고 차·표지판이 없다.",
+          "image": "story/unit-fit3-i3-l12-u3/p5.png",
+          "image_sha256": "dad66177c2c746fbf79f5f6217a23203de0d09f5da6e9f707bd288b3f3ab9ed9",
+          "list": {
+            "must": [
+              "road, 1, long and curving, grey, empty"
+            ],
+            "not": [
+              "a car on the road",
+              "road signs",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "겹꽃잎 빨간 장미 하나에 초록 줄기·잎이 있고 꽃병·다른 꽃이 없다.",
+          "image": "story/unit-fit3-i3-l12-u3/p6.png",
+          "image_sha256": "a1018a3cfc23884e4d8458288a2ac0ce5375b54500cc1479be9e2ce63b9600ec",
+          "list": {
+            "must": [
+              "rose, exactly 1, red layered petals, green stem and leaves"
+            ],
+            "not": [
+              "other flowers",
+              "a vase",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "앉아 웃는 아기 아홀로틀 하나가 빈손이며 핍 의상·장미·연필이 없고 보는 대상이 없는 쪽이다.",
+          "image": "story/unit-fit3-i3-l12-u3/p7.png",
+          "image_sha256": "2ada47011388c6890e683234b4afac72084dd43ca43ee7c05d2b4a918033f919",
+          "list": {
+            "must": [
+              "baby (baby master), exactly 1, sitting, smiling, empty hands"
+            ],
+            "not": [
+              "rose",
+              "a pencil",
+              "paper",
+              "grown-up characters",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 아기가 머리와 눈을 오른쪽 연필로 돌려 보고 있고 연필은 1쪽과 같은 노란 연필 하나다.",
+          "image": "story/unit-fit3-i3-l12-u3/p8.png",
+          "image_sha256": "5fcc43f6b61e9d75f5d4dece5110159390f00ba8376badef78d9e2aa1d59d8a8",
+          "list": {
+            "must": [
+              "baby (baby master), left, looking at the pencil (not at the viewer)",
+              "the yellow pencil (l12u3-pencil master), exactly 1, right"
+            ],
+            "not": [
+              "paper",
+              "any drawing",
+              "a second pencil",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽에 앉은 아기가 고개를 들어 오른쪽 위 해를 보고, 오른쪽에 빈 흰 종이 더미가 있으며 연필·그림이 없다.",
+          "image": "story/unit-fit3-i3-l12-u3/p9.png",
+          "image_sha256": "c13594116c003548c47519428a557fc5f274805be03c81e945cc6f47daff1ba6",
+          "list": {
+            "must": [
+              "baby (baby master), left, sitting, looking up at the sun (not at the viewer)",
+              "paper stack (l12u3-paper master), blank white, on the meadow, right",
+              "the sun (sun master), exactly 1, high in the sky"
+            ],
+            "not": [
+              "a sun drawn on the paper",
+              "a pencil",
+              "any drawing on the paper",
+              "other characters",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "sun rays, glow or a bright corner around the sun"
+            ],
+            "look": [
+              "paper = one small neat stack of plain white drawing paper sheets (blank)",
+              "pencil = one long yellow paper pencil with a pink eraser",
+              "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+              "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+              "road = one long curving grey paper road",
+              "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

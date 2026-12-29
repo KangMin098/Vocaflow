@@ -4,8 +4,8 @@
   "version": "1.2",
   "adopted": "2026-10-20",
   "mode": "AUTO_CONTINUE",
-  "development_policy_source": "D:/workspace/Vocaflow-AI-Control/config/dev-mode.json#development_policy",
-  "required_checks_scope": "원격 GITHUB PR 병합에 적용한다. LOCAL_FAST 일반 개발은 중앙 development_policy의 L1~L4 영향 범위 검증과 TASK 없는 로컬 통합을 사용한다.",
+  "development_policy_source": "agents/config/dev-mode.json#development_policy",
+  "required_checks_scope": "원격 GITHUB PR 병합에 적용한다. LOCAL_FAST 일반 개발은 저장소 development_policy의 L1~L4 영향 범위 검증과 TASK 없는 로컬 통합을 사용한다.",
   "approval_required": {
     "db_change": "DB 구조(테이블 · 컬럼 · 제약 · 인덱스) · 마이그레이션 적용 · RPC · 함수 · 트리거 · RLS · 권한 · 데이터 의미를 바꾸는 대량 변환",
     "data_deletion": "기존 사용자 · 시험 · 학습 · 콘텐츠 데이터 삭제 · DROP · TRUNCATE · 대량 DELETE · 기록을 잃는 초기화 · 재적재 · 덮어쓰기",

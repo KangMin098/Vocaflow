@@ -35,7 +35,7 @@ const arg = (n, d = null) => {
 }
 const NOW = arg('now')
 if (!NOW || Number.isNaN(Date.parse(NOW))) throw new Error('--now <ISO 시각> 이 필요하다(시각은 주입한다)')
-const A2 = path.resolve(arg('root', 'D:/workspace/work-f-data/research/a2'))
+const A2 = path.resolve(arg('root', 'D:/workspace/projects/_workspace-materials/work-f-data/research/a2'))
 // --out 으로 다른 폴더에 다시 만들 수 있다(이미 적재한 판의 원본 폴더를 덮지 않고 도구 수정을 대조할 때)
 const OUT = path.resolve(arg('out', path.join(A2, 'new-version')))
 const BUNDLES = new Set(String(arg('bundles', 'major,sample,l2')).split(',').map((s) => s.trim()).filter(Boolean))

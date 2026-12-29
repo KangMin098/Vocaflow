@@ -1,0 +1,41 @@
+{
+ "id": "thing.box",
+ "word": "box",
+ "renders": {
+  "front": "c64153148a91235e6df5cc4409cf51589ebdd0a4cf177f977eb56c2d6b9ec664",
+  "side": "70f6d53b8e3520483f8df652453b64bdcfc2a68e14e0023cb160f9f5e03c06af",
+  "top": "7117460b5200c1bca9a7d8ce7ae63bc829ec3e3d29b1ba90aa5f7132e8e6516b",
+  "back": "4dce4d418be6949f22ec4570ca85cdb3d4e0985888d7a9327d65b416051de587"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "box",
+   "papercraft_ok": true,
+   "papercraft_note": "종이 상자 접기 느낌과 질감이 잘 살아있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "열린 상자의 형태와 판지 질감이 직관적이고 깔끔하게 표현되었습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "2D 원화는 골판지 단면의 물결무늬와 종이 질감이 세밀하게 표현된 반면, 3D 모델은 매끄러운 주황빛 단색 종이 느낌으로 단순화되어 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:38:40.940Z",
+ "pass": true
+}

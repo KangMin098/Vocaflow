@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l11-u5-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "종이 질감의 흑백 축구공 한 개가 잔디밭 중앙에 크고 선명하게 놓여 있으며, 뒤편에 작은 골대 외에 불필요한 동물이나 군더더기 없이 문장 및 장면 설계에 완벽히 부합합니다.",
+    "seen": [
+      "soccer ball 1",
+      "soccer goal 1",
+      "grass field",
+      "sky"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-24T23:55:35.632Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p1.r3.png",
+    "image_sha256": "ee675ad719c64149bbe7cf7a228e2e6aa929dbd3d1c8c019c670b3e21c6104d1",
+    "seconds": 7,
+    "tokens": 8733
+  }
+}

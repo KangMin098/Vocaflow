@@ -7,6 +7,8 @@ import { ChoiceActivity } from './ChoiceActivity'
 import { Next } from './Next'
 import type { KidsActivityProps as Props, OfKind } from './types'
 import { useAudioSequence } from './useAudioSequence'
+import { usePaperScreen } from '../papercut/screen-context'
+import { PaperLetterTiles } from '../papercut/PaperLetterTiles'
 
 /** 빠진 글자: 그림과 낱말(한 칸 빈)을 보고 글자를 고른다. 도움 사다리는 고르기 틀과 같다. */
 export function MissingLetterActivity(props: Props & { activity: OfKind<'missing-letter'> }) { return <ChoiceActivity {...props} /> }
@@ -28,6 +30,7 @@ export function LetterTilesActivity({ activity, play, onComplete, onFeedback, pl
   const first = useRef<boolean | null>(null), firstResponse = useRef<string[] | null>(null)
   const prompt = useRef<HTMLButtonElement>(null)
   const blend = useAudioSequence(play, playingAudio)
+  const paperScreen = usePaperScreen()
   const blendSounds = [...placed.map(index => activity.tiles[index].audio).filter((src): src is string => !!src), activity.target.audio]
   function place(tile: number) {
     if (solved || placed.includes(tile)) return
@@ -46,6 +49,16 @@ export function LetterTilesActivity({ activity, play, onComplete, onFeedback, pl
   }
   // 두 번 틀린 뒤: 다음 칸에 맞는 글자 가운데 아직 안 놓은 타일 하나를 비춘다.
   const hint = mistakes >= 2 && !solved ? activity.tiles.findIndex((tile, index) => !placed.includes(index) && tile.letter === word[placed.length]) : -1
+  const status = solved ? '낱말을 만들었어요! 다음 화살표를 눌러요.' : hint >= 0 ? '반짝이는 글자를 눌러 봐요.' : mistakes ? '칸을 비웠어요. 소리를 다시 듣고 차례로 놓아 봐요.' : activity.instruction
+  const finish = () => onComplete({ independent: true, activityId: activity.id, kind: activity.kind, firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })
+  const sounding = (position: number) => solved && blend.index !== null && activity.tiles[placed[position]]?.audio === blendSounds[blend.index]
+  const blendButton = blendSounds.length > 2 && <button type="button" className="kids-button kids-blend" disabled={blend.index !== null} aria-label={`글자 소리를 이어 붙여 ${word} 듣기`} onClick={() => blend.start(blendSounds)}><AudioLines size={34} aria-hidden="true" /></button>
+  // 「펼치는 책 세상」 활동 화면 안이면 종이 무대로 그린다(27차 조율 22:40) — 판정·기록·도움은 위 그대로.
+  if (paperScreen === 'activity') {
+    return <PaperLetterTiles activity={activity} placed={placed} hint={hint} solved={solved} mistakes={mistakes} speaking={playingAudio === activity.target.audio} promptRef={prompt}
+      sounding={sounding} status={status} onReplay={() => play(activity.target.audio)} onPlace={place} onReset={() => setPlaced([])}
+      next={solved && <>{blendButton}<Next onClick={finish} /></>} />
+  }
   return <div className="kids-choice-scene kids-activity-board kids-letter-tiles" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
     <button ref={prompt} className="kids-prompt" data-speaking={playingAudio === activity.target.audio} aria-label={`${activity.target.ko} 소리 듣기`} onClick={() => play(activity.target.audio)}>
       <span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={150} /></span><Volume2 size={32} aria-hidden="true" />

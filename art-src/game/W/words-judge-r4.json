@@ -1,0 +1,21 @@
+{
+  "small": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "three, big",
+    "fix": "Show ONE tiny object as the clear focus: a single small felt pebble (or tiny mouse-sized item) beside ONE large one, the small one centered and highlighted, large one partly cropped/soft; no row of three; bright warm dawn light and saturated pastel colors like the reference props, not dim grey photographic lighting.",
+    "note": "세 개의 회색 펠트 돌이 큰→작은 순으로 나란히 놓여 아이가 개수(three)로 읽기 쉽고, 화면에서 가장 크고 먼저 보이는 것이 큰 돌이라 big 으로도 읽힐 수 있다(개미는 작아 초점이 약함). 가장자리는 초록 바탕 합성·확대에서 흰 테·구멍 없이 깨끗하나, 어둡고 채도 낮은 사진풍 측광이 기준 재료의 밝은 파스텔 종이 공예와 맞지 않는다."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent",
+    "round": "words-r4",
+    "date": "2026-12-22"
+  }
+}

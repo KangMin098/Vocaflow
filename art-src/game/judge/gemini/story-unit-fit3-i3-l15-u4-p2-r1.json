@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u4-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "연필 1자루",
+    "fix": null,
+    "note": "문장에 제시된 대로 뾰족한 심(point)과 분홍 지우개가 달린 노란 연필 1자루가 화면 중앙에 선명하게 표현되었으며, 앞 쪽(p1)과 동일한 배경 톤과 종이 공예 질감을 완벽히 유지하고 있습니다.",
+    "seen": [
+      "노란 연필 1자루",
+      "연두색 종이 풀밭",
+      "하늘색 종이 하늘"
+    ],
+    "gaze": "인물 없음 (정지된 연필 1자루)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:22:36.433Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p2.r1.png",
+    "image_sha256": "72dcde4bdd9040e193a0be13836fd4b9fd548b31682c561d7e6e160d183a208a",
+    "seconds": 9,
+    "tokens": 10201
+  }
+}

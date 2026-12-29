@@ -275,7 +275,7 @@ export default async function ArcadePage({
             <span className="hidden lg:block">떠올리고, 만들고, 추론하며 단어를 익혀요.</span>
           </p>
           </div>
-          <Image src="/illustrations/tines/scene-arcade-lab-v1.webp" alt="" width={1536} height={1024} sizes="(min-width: 1024px) 440px, 50vw" className="reference-scene hidden lg:block" />
+          <Image src="/illustrations/tines/scene-arcade-lab-v1.webp" alt="" width={1536} height={1024} sizes="(min-width: 1024px) 440px, 50vw" className="reference-scene vf-illo hidden lg:block" />
         </header>
 
         <FlowGate kind="arcade" />

@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l12-u6-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 형태·색상이 완벽히 일치하는 종이 공예 기차가 철길 위에 정갈하게 놓여 있으며 앞 쪽의 풀밭·하늘 배경과 완벽히 일치합니다.",
+    "seen": [
+      "train 1",
+      "railroad track 1"
+    ],
+    "gaze": "무생물 기차 단독 제시로 시선 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:38:55.570Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p2.r1.png",
+    "image_sha256": "9ba36e958c2ccb5778999f6420fab996a376530b6614f632e3c596f187fca226",
+    "seconds": 8,
+    "tokens": 11010
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l11-u6-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "피자 및 수프 원화와 정확히 일치하는 피자 한 조각과 김이 나는 수프 한 그릇이 탁자 위에 나란히 배치되어 문장에 완벽히 부합합니다.",
+    "seen": [
+      "pizza slice 1",
+      "bowl of hot soup 1",
+      "steam ribbons 3"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:31:41.245Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p4.r1.png",
+    "image_sha256": "ea65b97e7f743d3f467ae702bb2c0bb571153be1b9d00798fc8621a583dbfa29",
+    "seconds": 10,
+    "tokens": 12266
+  }
+}

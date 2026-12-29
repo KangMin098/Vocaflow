@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-numbers-p3.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "3",
+    "fix": "Match the cup master’s shape and proportions: use a deeper, less tapered red cup with a larger loop handle. Keep exactly three empty cups side by side on the plain tabletop.",
+    "note": "종이 결과 두께는 보이고 컵 세 개만 있어 문장에는 맞습니다. 다만 컵 원화보다 컵 몸통이 더 짧고 좁으며 손잡이 비율도 달라 match는 false입니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

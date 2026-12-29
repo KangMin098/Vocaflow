@@ -1,0 +1,397 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "042d36eeee471f9d3d3b2a7791c6ea3bb159fb0b560bfbe1ff97fd91dd6043de",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "8건의 의미·품질을 원본 PNG와 WebP, 145px 밝고 어두운 바탕 및 실제 보기 맥락 기준으로 독립 판정. 앱·전체 책·사람 검수는 아니다.",
+  "items": [
+    {
+      "word": "buy",
+      "meaning": "사다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/buy.png",
+      "source_png_sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/buy.webp",
+      "input_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+      "verdict": "PASS",
+      "reason": "손님이 동전을 건넨 후 같은 가게에서 상품 가방을 받는 두 장면으로 구매 관계가 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "손님이 동전을 건넨 후 같은 가게에서 상품 가방을 받는 두 장면으로 구매 관계가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 카드 화풍이 기준 그림과 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 피사체와 소품의 연결 및 외곽이 읽히며 의미를 가리는 겹침이나 눈에 띄는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 가게·동전·가방과 두 인물이 겹침 없이 구분된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG와 512 WebP의 파일 SHA 및 알파를 확인했다. 변환 화면에서 주 피사체가 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴, 읽히는 글자·숫자·상표 또는 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "call",
+      "meaning": "부르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/call.png",
+      "source_png_sha256": "bb49d854c812c035e5c7c26a9e76f4ea328baae354f4ecb8bc4a307412f1467a",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/call.webp",
+      "input_sha256": "284557cd64e5c1ee03e01da56cab8c23bec0c348f58b39590e2b87c00b36c692",
+      "verdict": "PASS",
+      "reason": "개가 소리낸 뒤 등을 보이던 먼 고양이가 돌아보는 전후가 보여 부르는 대상과 반응이 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "개가 소리낸 뒤 등을 보이던 먼 고양이가 돌아보는 전후가 보여 부르는 대상과 반응이 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 카드 화풍이 기준 그림과 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 피사체와 소품의 연결 및 외곽이 읽히며 의미를 가리는 겹침이나 눈에 띄는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 위아래 장면의 개·고양이 및 돌아본 자세가 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG와 512 WebP의 파일 SHA 및 알파를 확인했다. 변환 화면에서 주 피사체가 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴, 읽히는 글자·숫자·상표 또는 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "chance",
+      "meaning": "기회",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/chance.png",
+      "source_png_sha256": "054cd40161f3a7ccf91b6f9daeb7bde048cca25d72858934d6aa9f4edc04bf80",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/chance.webp",
+      "input_sha256": "128a2f3aa142b621df60b1c46c668d30eff1c6d6829f51547307598537463b6b",
+      "verdict": "PASS",
+      "reason": "참여하지 못하던 동물이 새 의자에 앉아 말판에 참여하는 변화가 드러나 단순 대기와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "참여하지 못하던 동물이 새 의자에 앉아 말판에 참여하는 변화가 드러나 단순 대기와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 카드 화풍이 기준 그림과 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 피사체와 소품의 연결 및 외곽이 읽히며 의미를 가리는 겹침이나 눈에 띄는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 위아래 장면의 참여자와 새로 앉은 파란 동물이 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG와 512 WebP의 파일 SHA 및 알파를 확인했다. 변환 화면에서 주 피사체가 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴, 읽히는 글자·숫자·상표 또는 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "change",
+      "meaning": "바꾸다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/change.png",
+      "source_png_sha256": "9c31294f2857f4034e4db0840e2f0ba2ae3f0379c921276b0d70c79edad215cf",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/change.webp",
+      "input_sha256": "1f95b12c04bfd54c754cef89a202c4937e74f4bcacc805ec3df51275071308bd",
+      "verdict": "PASS",
+      "reason": "같은 동물의 빨간 모자에서 파란 모자로 이어지는 전후가 분명하다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 동물의 빨간 모자에서 파란 모자로 이어지는 전후가 분명하다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 카드 화풍이 기준 그림과 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 피사체와 소품의 연결 및 외곽이 읽히며 의미를 가리는 겹침이나 눈에 띄는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 모자의 색과 순서 화살표가 또렷하다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG와 512 WebP의 파일 SHA 및 알파를 확인했다. 변환 화면에서 주 피사체가 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴, 읽히는 글자·숫자·상표 또는 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "cheap",
+      "meaning": "값싼",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/cheap.png",
+      "source_png_sha256": "399dd37dcdcf64e85cc87e8ab523e16e10648f89ef65092928ee0d4e24076340",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/cheap.webp",
+      "input_sha256": "237c6626c7ce3884f5c6531ebc2741eb96e5ba00dd15cdf602a0602787f4c166",
+      "verdict": "PASS",
+      "reason": "같은 초콜릿을 동전 두 개와 세 개로 비교하고 적은 쪽을 이중 테두리로 지목한다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 초콜릿을 동전 두 개와 세 개로 비교하고 적은 쪽을 이중 테두리로 지목한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 카드 화풍이 기준 그림과 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 피사체와 소품의 연결 및 외곽이 읽히며 의미를 가리는 겹침이나 눈에 띄는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 동전 두 개와 세 개 및 강조 대상이 작게도 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG와 512 WebP의 파일 SHA 및 알파를 확인했다. 변환 화면에서 주 피사체가 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴, 읽히는 글자·숫자·상표 또는 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "check",
+      "meaning": "확인하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/check.png",
+      "source_png_sha256": "cb4cc3979de2b3965f134bb5d5f69e1942aec3bc6850e68aa768697549ae336a",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/check.webp",
+      "input_sha256": "6431aa8ed56b97d8c97a367a107e84ff1dfe2642c006b40b58aad41d49673291",
+      "verdict": "PASS",
+      "reason": "대조할 사과 기준과 실제 사과를 함께 두고 동물이 돋보기로 살피는 관계가 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "대조할 사과 기준과 실제 사과를 함께 두고 동물이 돋보기로 살피는 관계가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 카드 화풍이 기준 그림과 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 피사체와 소품의 연결 및 외곽이 읽히며 의미를 가리는 겹침이나 눈에 띄는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 기준 사과와 실제 사과, 동물의 돋보기가 나뉘어 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG와 512 WebP의 파일 SHA 및 알파를 확인했다. 변환 화면에서 주 피사체가 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴, 읽히는 글자·숫자·상표 또는 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "clever",
+      "meaning": "영리한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/clever.png",
+      "source_png_sha256": "3d17271ee3952f3f0b49c0fd48b8820964020ee01e85e427f0daf7ae5ddb51cd",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/clever.webp",
+      "input_sha256": "423d7ae2c91c93e534fbcafeb48843e80569e44ba053be6370353b04ef89b306",
+      "verdict": "PASS",
+      "reason": "닿지 않는 사과를 도구로 집어 해결하는 전후가 연결돼 문제 해결 행동이 드러난다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "닿지 않는 사과를 도구로 집어 해결하는 전후가 연결돼 문제 해결 행동이 드러난다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 카드 화풍이 기준 그림과 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 피사체와 소품의 연결 및 외곽이 읽히며 의미를 가리는 겹침이나 눈에 띄는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 닿지 않는 사과와 도구로 잡은 사과가 두 장면에서 식별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG와 512 WebP의 파일 SHA 및 알파를 확인했다. 변환 화면에서 주 피사체가 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴, 읽히는 글자·숫자·상표 또는 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "climb",
+      "meaning": "오르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/climb.png",
+      "source_png_sha256": "7f4acde3797968c845ade5afa4c06ba0002ad74ff8f562edd4575b2964362fe9",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/climb.webp",
+      "input_sha256": "028c94db97ccc007975e81f22da65c6945b58cc930a763dcf6f0549766e55586",
+      "verdict": "PASS",
+      "reason": "사다리 앞의 동물이 다음 장면에서 사다리 발판을 잡고 올라간다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "사다리 앞의 동물이 다음 장면에서 사다리 발판을 잡고 올라간다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 카드 화풍이 기준 그림과 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 피사체와 소품의 연결 및 외곽이 읽히며 의미를 가리는 겹침이나 눈에 띄는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 발판에 오른 동물과 위쪽 목적지가 식별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG와 512 WebP의 파일 SHA 및 알파를 확인했다. 변환 화면에서 주 피사체가 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴, 읽히는 글자·숫자·상표 또는 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/buy.png",
+      "sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/buy.webp",
+      "sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/buy.png",
+      "sha256": "737d015e8b77214e6b9f5fd2cf266635836a18c4e3d39e50024f48b8bb5c6432"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/call.png",
+      "sha256": "bb49d854c812c035e5c7c26a9e76f4ea328baae354f4ecb8bc4a307412f1467a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/call.webp",
+      "sha256": "284557cd64e5c1ee03e01da56cab8c23bec0c348f58b39590e2b87c00b36c692"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/chance.png",
+      "sha256": "054cd40161f3a7ccf91b6f9daeb7bde048cca25d72858934d6aa9f4edc04bf80"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/chance.webp",
+      "sha256": "128a2f3aa142b621df60b1c46c668d30eff1c6d6829f51547307598537463b6b"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/change.png",
+      "sha256": "9c31294f2857f4034e4db0840e2f0ba2ae3f0379c921276b0d70c79edad215cf"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/change.webp",
+      "sha256": "1f95b12c04bfd54c754cef89a202c4937e74f4bcacc805ec3df51275071308bd"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/cheap.png",
+      "sha256": "399dd37dcdcf64e85cc87e8ab523e16e10648f89ef65092928ee0d4e24076340"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/cheap.webp",
+      "sha256": "237c6626c7ce3884f5c6531ebc2741eb96e5ba00dd15cdf602a0602787f4c166"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/check.png",
+      "sha256": "cb4cc3979de2b3965f134bb5d5f69e1942aec3bc6850e68aa768697549ae336a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/check.webp",
+      "sha256": "6431aa8ed56b97d8c97a367a107e84ff1dfe2642c006b40b58aad41d49673291"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/clever.png",
+      "sha256": "3d17271ee3952f3f0b49c0fd48b8820964020ee01e85e427f0daf7ae5ddb51cd"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/clever.webp",
+      "sha256": "423d7ae2c91c93e534fbcafeb48843e80569e44ba053be6370353b04ef89b306"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.png",
+      "sha256": "7f4acde3797968c845ade5afa4c06ba0002ad74ff8f562edd4575b2964362fe9"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.webp",
+      "sha256": "028c94db97ccc007975e81f22da65c6945b58cc930a763dcf6f0549766e55586"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

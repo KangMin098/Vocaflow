@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "model": "unconfirmed",
+    "reviewer": "sol",
+    "independent": true,
+    "review_type": "ai_review",
+    "input_sha256": "f04f385dadf522061e05f6a62493d44bc1e740fbad168a54e7ec679394ed3b77",
+    "input": "art-src/game/I3/_wip/island3-level-map.r1.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "verdict": "FAIL",
+  "scope": "원본 배경에서 보이는 해안부터 상징물까지의 학습 경로와 다섯 구역",
+  "checks": {
+    "papercraft_material": true,
+    "midday": true,
+    "island3_identity": true,
+    "waterfall_and_stream": true,
+    "xylophone_bridge": true,
+    "five_open_areas": true,
+    "single_continuous_route": false,
+    "stream_crossings_connected": true,
+    "decoration_clear": false,
+    "no_text_or_human_faces": true,
+    "no_visible_brand_likeness": true,
+    "no_baked_progress_markers_characters": true
+  },
+  "note": "맑고 밝은 한낮의 파란 하늘, 골판지 단면, 겹친 색지 물결과 소용돌이 잎이 기준 그림과 어울린다. 폭포와 개울 위 무지개 실로폰은 기존 섬 3의 상징을 보존한다. 좌하단, 우하단, 좌중단, 좌상단, 우상단에 넓은 잔디가 있으나 부두에서 상징물로 가는 경로가 끊기고 갈라진다.",
+  "findings": [
+    {
+      "xy": [
+        390,
+        692
+      ],
+      "note": "왼쪽 아래 부두에서 따라간 크림색 길이 잔디 안에서 뾰족하게 끝난다. 오른쪽 아래로 도는 길의 서쪽 끝은 약 (600,875)의 붉은 꽃 아래에 있다. 두 끝 사이 약 280px에 길이 보이지 않는다.",
+      "fix": "두 끝을 잔디 위에서 같은 폭의 완만한 곡선으로 잇고 꽃을 길 바깥으로 옮긴다."
+    },
+    {
+      "xy": [
+        695,
+        357
+      ],
+      "note": "작은 나무다리를 지나 올라오면 길이 왼쪽 위 초지와 오른쪽 실로폰 쪽으로 갈라진다. 왼쪽 길은 (530,182) 부근에서 끝난다. 실로폰 너머에도 오른쪽 굽이가 이어져 상징물에 도달하기 위한 순서가 불분명하다.",
+      "fix": "왼쪽 위 초지를 경유한 길이 분기 없이 실로폰으로 이어지게 하고, 오른쪽 위 구역까지 한 줄의 동선에 포함한다."
+    }
+  ],
+  "placement": "구역마다 여섯 자리씩 총 30개의 중심 좌표와 터치 간격은 앱에서 별도 검증한다. 이번 판정은 배경 길의 실제 단절과 분기에 근거한다."
+}

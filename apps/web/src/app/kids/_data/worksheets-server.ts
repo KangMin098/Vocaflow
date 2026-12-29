@@ -40,7 +40,7 @@ async function documents(childId: string, requestedId?: string): Promise<Workshe
   if (row.series !== 'everyen-play' || row.band !== 0 || typeof row.status !== 'string' || !Array.isArray(row.failed_checks) || row.failed_checks.some(value => typeof value !== 'string')) throw new Error('Invalid worksheet source')
   if (row.status !== 'published' || row.brand_fingerprint !== brandFingerprint() || row.failed_checks.length) return []
   if (!row.colophon || typeof row.colophon !== 'object' || !('playWorksheet' in row.colophon)) return []
-  const entries = parsePlayWorksheetEntries(row.colophon), catalog = await loadPlayCatalog()
+  const entries = parsePlayWorksheetEntries(row.colophon), catalog = await loadPlayCatalog(childId)
   if (!catalog.bundle) throw new Error('Active published release required')
   const candidates = entries.flatMap(entry => {
     if (requestedId && `${entry.unitId}-${entry.artifactRevision}` !== requestedId) return []

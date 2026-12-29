@@ -97,7 +97,6 @@
 .play-st-title-ribbon .play-st-dot:nth-of-type(2) { left: auto; right: 15px; top: auto; bottom: 3px; }
 .play-st-badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .play-st-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; background: #fff; color: var(--st-soft); box-shadow: inset 0 0 0 1px var(--st-line); }
-.play-st-badge[data-tone='time'] { color: #9c3a30; }
 .play-st-badge[data-tone='stamp'] { color: var(--st-accent-ink); }
 
 .play-st-waiting { min-height: 48px; padding: 8px 14px; border: 0; border-radius: 16px; background: #fff1d6; color: #7a4a00; font-weight: 800; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 2px #ffb84d; }

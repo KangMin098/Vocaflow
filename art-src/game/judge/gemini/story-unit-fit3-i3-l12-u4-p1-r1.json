@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u4-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장과 설계에 맞게 삼각대 위에 세워진 파란 종이 카메라 하나가 민트색 벽과 바닥 위에 깨끗하고 정확하게 표현되었습니다.",
+    "seen": [
+      "blue paper camera on a three-legged stand: 1"
+    ],
+    "gaze": "no character; camera lens faces to the right",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:20:00.638Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p1.r1.png",
+    "image_sha256": "7c3267be25213cf2e4c9ba4dc026b295147941eb4e5c5f180098ac812e5fdcc9",
+    "seconds": 9,
+    "tokens": 8726
+  }
+}

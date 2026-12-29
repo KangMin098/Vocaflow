@@ -1,0 +1,41 @@
+{
+ "id": "thing.tree",
+ "word": "tree",
+ "renders": {
+  "front": "93d54f238f110de66becc85145a1896562f20e8f7d5c79a65ca6a0131c192144",
+  "side": "b96567d8de4795b1857a1d54c60be1d053d935c1e10df194276f36d116d65861",
+  "top": "468c13e3ceeabb4f663978e6506e160e56b7fa1221ee26646cfe99d607901de2",
+  "back": "cf86f0364fd34dcf750fb9084b746ba2132af5a15132b5c79a4b3d66753760db"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "tree",
+   "papercraft_ok": true,
+   "papercraft_note": "종이/펠트 레이어를 겹쳐 만든 듯한 핸드메이드 느낌이 잘 드러납니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "나무 잎사귀 표현이 앞면에만 얇은 판 형태로 겹쳐져 있고 뒷면은 너무 평평하여 두께감이 부자연스럽습니다.",
+   "fix": "나뭇잎 덩어리를 사방에서 보았을 때 풍성하고 균일한 입체감이 느껴지도록 둥글게 볼륨을 채워주세요."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델은 2D 원작의 소용돌이 모양 종이 잎과 감싸인 줄기 표현을 잘 구현했으나, 나뭇가지의 갈라짐과 잎의 입체적인 말림이 2D에 비해 단순화되어 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:41:23.788Z",
+ "pass": true
+}

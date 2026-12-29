@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { activeToken, lineTokens, validReadAlong } from '../activities/readAlong'
 import { KidsActivityView } from '../Activities'
 import { KidsBookReplay } from '../KidsJourney'
+import { PapercutRoot } from '../papercut/PapercutRoot'
+import { GameArtSwitchContext } from '../papercut/game-art/context'
 import type { KidsActivity, KidsWord } from '../contracts'
 
 const sun = { word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio: '/kids/media/t/sun.wav' } as unknown as KidsWord
@@ -55,5 +57,16 @@ describe('KidsBookReplay read-along (library · replay · magazine)', () => {
     const activity = { id: 'b', kind: 'book', instruction: 'x', instructionAudio: '/kids/media/t/i.wav', pages: [page] } as unknown as Extract<KidsActivity, { kind: 'book' }>
     await act(async () => root.render(<KidsBookReplay activity={activity} play={vi.fn()} onClose={vi.fn()} playingAudio={page.audio} audioPosition={() => 0.5} />))
     expect(host.querySelector('[data-lit=true]')?.textContent?.trim()).toBe('sun')
+  })
+
+  it('puts the next-scene button straight into the tools row (19차: a span wrapper left it at the scene corner under the picture)', async () => {
+    vi.stubGlobal('requestAnimationFrame', () => 0); vi.stubGlobal('cancelAnimationFrame', () => undefined)
+    const page = { image: '/kids/media/t/p.webp', imageAlt: '장면', audio: '/kids/media/t/p.wav', words: [sun, moon], hotspots: [], line }
+    const activity = { id: 'b2', kind: 'book', instruction: 'x', instructionAudio: '/kids/media/t/i.wav', pages: [page, page] } as unknown as KidsActivity
+    await act(async () => root.render(<PapercutRoot screen="activity"><GameArtSwitchContext.Provider value={true}><KidsActivityView activity={activity} play={vi.fn()} onComplete={vi.fn()} playingAudio={null} audioPosition={() => 0} /></GameArtSwitchContext.Provider></PapercutRoot>))
+    expect(host.querySelector('.pb-tools')).not.toBeNull()
+    const next = host.querySelector('button[aria-label="다음 장면"]')
+    expect(next).not.toBeNull()
+    expect(next?.parentElement?.classList.contains('pb-tools')).toBe(true)
   })
 })

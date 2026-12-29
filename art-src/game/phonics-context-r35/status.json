@@ -1,0 +1,98 @@
+{
+  "round": 35,
+  "scope": "Exact current local 30 units/150 courses/30 quizzes; meanings, contrasts and display-only existing-art reuse; no DB publication audit",
+  "meaning_designs_reviewed": 114,
+  "meaning_designs_approved_both": 114,
+  "initial_candidates": 19,
+  "existing_picture_reuse_completed": 5,
+  "existing_picture_reuse_words": [
+    "case",
+    "course",
+    "far",
+    "pay",
+    "voice"
+  ],
+  "candidate_not_accepted": 14,
+  "no_existing_exact_candidate": 95,
+  "display_cue_completed": 4,
+  "old_file_copied_without_reencoding": 1,
+  "image_generation_calls": 0,
+  "original_image_bytes_modified": 0,
+  "independent_design_review_pending": 0,
+  "independent_art_review_pending": 0,
+  "independent_app_review_pending": 0,
+  "delivered_bindings": 5,
+  "preserved_previous_bindings": 81,
+  "cumulative_resolved_bindings": 86,
+  "physical_original_empty_bindings": 195,
+  "physical_empty_sources_unchanged": true,
+  "unresolved_display_bindings": 109,
+  "new_context_visual_required": 109,
+  "new_individual_original_image_count": null,
+  "new_art_count_note": "109 unresolved word requests require their specified contrast/sequence/diagram; this is not 109 new individual drawings. Existing insufficient candidates are preserved and not accepted. No batch generation authorized or started.",
+  "remaining": "art-src/game/phonics-context-r35/remaining.json",
+  "meanings": "art-src/game/phonics-context-r35/input-final.json",
+  "delivery": "art-src/game/phonics-context-r35/delivery.json",
+  "app_reviews": [
+    {
+      "path": "art-src/game/phonics-context-r35/judge/sol-app.json",
+      "sha256": "ec7a514f83bebae3fe10678d498d0b84cd26b99d82147801c3178e226e5653b5",
+      "git_sha256": "ec7a514f83bebae3fe10678d498d0b84cd26b99d82147801c3178e226e5653b5",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/phonics-context-r35/judge/terra-app-final.json",
+      "sha256": "49b0f0fc8e8639df8fd1a1043754361a393d3985086ee8790f1b11d8503f253e",
+      "git_sha256": "b793c3081228109ed31f46550c61ba5c8e4f2116390d6473f5521488ae8d5615",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "affected_local_reference_occurrences": 63,
+  "learning_reference_occurrences": 52,
+  "assessment_reference_occurrences": 11,
+  "affected_local_courses": 26,
+  "affected_local_activities": 50,
+  "affected_local_quizzes": 5,
+  "app_scope": "Five accepted pictures in both tablet galleries; actual pay spell-pick, case letter-tiles and one pay book page. course/far/voice gallery only. Not whole-book acceptance.",
+  "verification": {
+    "browser_configurations": 21,
+    "cue_size_regression_configurations": 6,
+    "failures": 0,
+    "page_errors": 0,
+    "unexpected_missing": 0,
+    "network_writes": 0,
+    "unit_component_tests": 29,
+    "review_gate_tests": 2,
+    "web_typecheck": "PASS",
+    "eslint_errors": 0,
+    "ai_style_findings": 0,
+    "unavailable_activity_kinds": [
+      "listen",
+      "read-pick",
+      "word-change",
+      "repeat",
+      "read-match"
+    ],
+    "unavailable_reason": "No fully resolved authored activity using a new binding for these kinds; other existing blank references remain. Not tested or counted as PASS.",
+    "evidence": "output/phonics-context/r35/browser/results.json",
+    "cue_evidence": "output/phonics-context/r35/cue-regression/results.json",
+    "fixture_only": true,
+    "authenticated_live_save_verified": false,
+    "microphone_recording_verified": false
+  },
+  "initial_app_failure": {
+    "path": "art-src/game/phonics-context-r35/judge/terra-app.json",
+    "status": "FAIL_PRESERVED",
+    "reason": "Legacy card-art SVG rule scaled annotations to80%; corrected with exact cue-only CSS. Original artwork and final meaning-review input unchanged."
+  },
+  "production_data_answers_unchanged": true,
+  "not_performed": [
+    "DB writes",
+    "Storage writes",
+    "main integration",
+    "push",
+    "other worktree edits"
+  ]
+}

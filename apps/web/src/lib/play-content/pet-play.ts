@@ -7,6 +7,7 @@
 import type { CompanionId } from './companions'
 import type { CareId } from './pet-care'
 import type { Phrase } from './companion-phrases'
+import { normalizeQuotes } from './word-tokens'
 
 // ── 간식 영어 한 마디 ─────────────────────────────────────────
 
@@ -315,10 +316,13 @@ export const COMMAND_WORDS: Record<PetAction, readonly string[]> = {
   dance: ['dance', 'dances', 'dancing', 'danced'],
 }
 
-/** 인식된 글을 낱말로 나눈다(소문자 · 영문자와 ' 만) */
+/**
+ * 인식된 글을 낱말로 나눈다(소문자 · 영문자와 ' 만). 명령 낱말 찾기용 겉 낱말 — 앎 판정이 아니라 줄임꼴은 풀지 않는다(let's 그대로),
+ * 굽은 따옴표(’ ‘ ʼ)만 곧은 ' 로 바꾼다.
+ */
 export function spokenWords(transcript: string): string[] {
   if (typeof transcript !== 'string') return []
-  return transcript.toLowerCase().replace(/’/g, "'").split(/[^a-z']+/).map(word => word.replace(/^'+|'+$/g, '')).filter(Boolean)
+  return normalizeQuotes(transcript.toLowerCase()).split(/[^a-z']+/).map(word => word.replace(/^'+|'+$/g, '')).filter(Boolean)
 }
 
 /**

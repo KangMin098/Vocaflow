@@ -1,0 +1,82 @@
+{
+  "input_sha256": "41dd18bfc60590452dea9c59ac5706cfab05fdb8f4d850c20664773d0a3214e9",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "verdict": "HOLD",
+  "display_checks": {
+    "phone_telephone": {
+      "verdict": "PASS",
+      "findings": "두 듣기 카드에 같은 새 전화 그림이 보이며 기존 평면 전화기와의 마감 차이는 해소됐다. 정지 화면은 개별 음원이나 답 ID의 동작을 증명하지 않는다."
+    },
+    "tomato_choices": {
+      "verdict": "HOLD",
+      "findings": "정답 토마토와 다른 선택지, 오답 흐림과 정답 체크가 보인다. 다만 1024 초기·완료 화면에서 토마토 아랫부분이 카드 하단 테두리를 넘어가며 손 배지와 근접해 선택 카드 안의 배치가 깔끔하지 않다."
+    },
+    "overall_r41": {
+      "verdict": "HOLD",
+      "findings": "입체 토마토와 같은 선택 줄에 평면 골대와 곰 그림이 함께 있어 화면 전체의 재질·깊이 일관성이 R41 참조 수준으로 통일됐다고 보기 어렵다."
+    },
+    "sha_binding": {
+      "verdict": "PASS",
+      "mismatches": []
+    }
+  },
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/final-pairing-0.jpg",
+      "sha256": "d6943710a35abdb5c137f86272d8a8e3c945c9f6df8677a767ee75fe0d5270a4"
+    }
+  ],
+  "inspected_details": [
+    {
+      "path": "output/course-r43/r2/duet/1024-phone-0-1.jpg",
+      "sha256": "e6b2f8e057f585e8dc031461c8fd553b98bc0d213c81524d637a87b609e33127"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "1b3cfb5a0713deb216010451a3a943a29010970a280abfd2526530463c163ca5"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "08fca573c2225b1a9fe3f2127a0b74d494c6c7b09ef36d973dffda834536716e"
+    }
+  ],
+  "capture_bindings": [
+    {
+      "path": "output/course-r43/r2/duet/1024-phone-0-1.jpg",
+      "sha256": "e6b2f8e057f585e8dc031461c8fd553b98bc0d213c81524d637a87b609e33127"
+    },
+    {
+      "path": "output/course-r43/r2/duet/1180-phone-0-1.jpg",
+      "sha256": "3e802bf0d56be7529913e477bb87e8f652052df17ce5bc12a2e5d00fd0f5a306"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "1b3cfb5a0713deb216010451a3a943a29010970a280abfd2526530463c163ca5"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "84f76da27ff0e5218730f704c8832e5572cf416277118d54348c94620b42b7ca"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "08fca573c2225b1a9fe3f2127a0b74d494c6c7b09ef36d973dffda834536716e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "6757c6aeacd9fc5be3168099e0b795d4074d8f35b1c135ce5165708b9ee354ce"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "0e24ed0311dda8f925f377e48276b60079d52ee1f4e892615eff5a22ad0f1969"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "7191a0f57d3e5ace4e5a4a147a4024426b12e7fbfa2e3dbd5e05e520fc71d456"
+    }
+  ],
+  "limitations": [
+    "8개 정지 화면 표시 판정. 실제 음원, 터치, 채점과 별도 답 ID 동작은 검증하지 않았다."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "c8a98fefda3fb3a819c43802071db0f2af5b2283ab2a9d458833832dd8aaaba5",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "sing",
+      "png_sha256": "3ed89b2bfa50350368f60cdb9728a39c0d75f28c47f9bdfe87b39472d79c92a3",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "입을 둥글게 벌리고 턱을 들어 눈을 감은 수달이 가슴에 한 손을 대고 다른 손으로 박자를 짚는다. 입 옆의 청록·산호·청록 음표 세 덩이가 커지며 올라간다. 말하기 원본의 입 앞 노란 파형과 달리 노래 선율이 즉시 읽히고 외침과 구별된다. 손끝 옆 두 획은 동작에 붙는다. 종이 수염·주둥이·앞발 겹과 음표 두께가 작은 크기에서도 분리되고 양 바탕에서 테두리 잘림과 흰 번짐이 보이지 않는다. 글자·숫자·사람 얼굴·상표가 없다.",
+      "art_only": true
+    },
+    {
+      "word": "hike",
+      "png_sha256": "40470147cb60e0a200860557e5275ff1c9958653bfcb99c7835e6479ddccc045",
+      "webp_sha256": "9237da51e9c8178bb7a6ea755894c975c3a208965ad05f5c7720c453c41640fd",
+      "verdict": "PASS",
+      "reason": "왼쪽 아래에서 오른쪽 위로 이어지는 바위 비탈에서 등산화 앞발이 높은 단을 딛고 지팡이도 앞쪽 지면에 닿는다. 어깨 끈과 붉은 짐, 말아 묶은 침낭과 먼 설산이 있어 평지 산책과 산행을 구분한다. 다리 사이에 자전거 바퀴나 페달이 없다. 같은 갈색 곰과 파란 반바지, 종이의 접힌 면·끈과 버클·발밑 접촉 그림자가 유지된다. 꽃과 수풀이 지팡이 끝과 등산화 접점을 가리지 않는다. 두 바탕에서 뜬 테두리·활자·사람·로고가 없다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r43.generated.json",
+      "sha256": "144b985b7b08d7abf124dcdcc1a75aba4829adfe64323217320314474c5fa732"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "af906342812ee5fde97ffdebf8b023544a55b521bf64981c71980a4a9e296497"
+    },
+    {
+      "path": "art-src/game/quality-r43/sing.png",
+      "sha256": "3ed89b2bfa50350368f60cdb9728a39c0d75f28c47f9bdfe87b39472d79c92a3"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r43/sing.webp",
+      "sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d"
+    },
+    {
+      "path": "art-src/game/words-isl3/_wip/r22/out/pics/say.webp",
+      "sha256": "f8a99ae8230029da6704130383d0adfb8702f2ec505fa7538a14f3554214c200"
+    },
+    {
+      "path": "art-src/game/quality-r43/hike.png",
+      "sha256": "40470147cb60e0a200860557e5275ff1c9958653bfcb99c7835e6479ddccc045"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r43/hike.webp",
+      "sha256": "9237da51e9c8178bb7a6ea755894c975c3a208965ad05f5c7720c453c41640fd"
+    },
+    {
+      "path": "art-src/game/phonics-new-r34/_wip/walk.webp",
+      "sha256": "25e98ae329e9aec18c414030294ce0da08b91a478e69b4eb4b8d8ab98ada6894"
+    }
+  ],
+  "scope": "R41 사용자 첨부 원본과 기준, 입력별 편집 전후 낱말 원화와 압축본만 독립 심사했다. 뜻·주체·대조, 재료, 입체·조명, 색·구도, 동작·접합, 바이트·금지요소·독창성을 대조했고 화면 통합은 후속이다.",
+  "visual_checks": "두 원본 PNG 1254×1254 및 WebP 512×512를 각각 열어 원본 say 및 walk와 비교했다. 원화·변환본을 크림색과 짙은 남색에 각각 96·140·145·220px로 확인했다. WebP 알파 128 이상 경계의 좌·상·우·하 여백은 sing 35·47·15·64px, hike 15·15·6·8px이며 실제 조합의 흰 단차와 잔여물을 육안으로 확인했다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": false,
+  "whole_book_accepted": false
+}

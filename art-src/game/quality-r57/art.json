@@ -1,0 +1,311 @@
+{
+  "prompt": "Refinish the four supplied original vocabulary icons into one square 2 by 2 transparent sprite sheet. Preserve their precise concepts, silhouettes, colors and simple proportions while upgrading their surface to the hand-made, tactile, miniature felt style of the fifth image. Do NOT draw the fifth image. Exactly four completely separate icons. In each quadrant leave a 12% fully transparent margin on each side. Top left: three translucent frosty bluish ice cubes, two on bottom, one on top, rounded, refracting sparkling white light, slightly melted glints and ice fissures to distinguish from blocks. Top right: same cute blue felt bear choosing from two fruits, lifting the chosen red apple in one paw above its empty dish, leaving the banana on the other plate. Gaze and tiny gold emphasis rays directed at the chosen apple. Bottom left: the same blue bear just arriving home with the yellow suitcase on wheels, standing right on the threshold of its open front door of a little cream house with a red roof. Show a short row of muddy paw prints leading up to the stoop from outside, ending at the bear. Bottom right: single wedge of warm yellow cheese with distinctive irregular round holes through it. Soft warm key light on the upper left, visible needle felt fibers and rich occlusion depth. All original. No shadows crossing between quadrants. No frames or outside scene, no words, letters, numbers, human characters, faces of humans, speech bubbles, arrows, check marks or brand marks.",
+  "source": {
+    "path": "art-src/game/quality-r57/learning.png",
+    "sha256": "ccfa46c6f924f01b2faf2375ee30dd2c86b2d661ab3f8817757ed8d6ee0eef11"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "items": [
+    {
+      "word": "ice",
+      "baseline": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/ice.webp",
+        "sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450"
+      },
+      "binding": {
+        "word": "ice",
+        "meanings": [
+          "얼음"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 3,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "picture": {
+          "src": "/kids/media/phonics-island/pics/ice.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 1,
+          "rows": 1
+        },
+        "source_sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450"
+      },
+      "image": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/ice.webp",
+        "sha256": "84bbb7c8c1d66cd6b3c8f22d5282e72adb54543a03589f3d9c4e824f0ac79eb9"
+      },
+      "questions": [
+        [
+          "i3-l13-u2",
+          "i3-l13-u2-check-1",
+          [
+            "knife",
+            "like",
+            "ice"
+          ]
+        ],
+        [
+          "i3-l13-u2",
+          "i3-l13-u2-check-2",
+          [
+            "ice",
+            "arrive",
+            "decide"
+          ]
+        ],
+        [
+          "i3-l13-u2",
+          "i3-l13-u2-check-5",
+          [
+            "life",
+            "kind",
+            "ice"
+          ]
+        ],
+        [
+          "i3-l13-u3",
+          "i3-l13-u3-check-3",
+          [
+            "ice",
+            "alone",
+            "arrive"
+          ]
+        ],
+        [
+          "i3-l13-u4",
+          "i3-l13-u4-check-1",
+          [
+            "use",
+            "compute",
+            "ice"
+          ]
+        ]
+      ]
+    },
+    {
+      "word": "decide",
+      "baseline": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+        "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      },
+      "binding": {
+        "word": "decide",
+        "meanings": [
+          "정하다"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-09.webp",
+          "x": 1,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "picture": {
+          "src": "/kids/media/phonics-island/pics/decide.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 1,
+          "rows": 1
+        },
+        "source_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      },
+      "image": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/decide.webp",
+        "sha256": "7778829be3d9f33d544a05e23e3a9d6eec18d6deb2909f9cfe0428bfe4f22e5b"
+      },
+      "questions": [
+        [
+          "i3-l13-u2",
+          "i3-l13-u2-check-2",
+          [
+            "ice",
+            "arrive",
+            "decide"
+          ]
+        ],
+        [
+          "i3-l13-u2",
+          "i3-l13-u2-check-3",
+          [
+            "fine",
+            "decide",
+            "hike"
+          ]
+        ],
+        [
+          "i3-l13-u3",
+          "i3-l13-u3-check-4",
+          [
+            "decide",
+            "hike",
+            "phone"
+          ]
+        ],
+        [
+          "i3-l13-u4",
+          "i3-l13-u4-check-2",
+          [
+            "arrive",
+            "introduce",
+            "decide"
+          ]
+        ],
+        [
+          "i3-l13-u5",
+          "i3-l13-u5-check-3",
+          [
+            "space",
+            "decide",
+            "hike"
+          ]
+        ]
+      ]
+    },
+    {
+      "word": "arrive",
+      "baseline": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/arrive.webp",
+        "sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55"
+      },
+      "binding": {
+        "word": "arrive",
+        "meanings": [
+          "도착하다"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-09.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "picture": {
+          "src": "/kids/media/phonics-island/pics/arrive.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 1,
+          "rows": 1
+        },
+        "source_sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55"
+      },
+      "image": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/arrive.webp",
+        "sha256": "41d347daf272b37173d7bea1a9cbd31657913f20ef163a349780856deaecfcfa"
+      },
+      "questions": [
+        [
+          "i3-l13-u2",
+          "i3-l13-u2-check-2",
+          [
+            "ice",
+            "arrive",
+            "decide"
+          ]
+        ],
+        [
+          "i3-l13-u3",
+          "i3-l13-u3-check-3",
+          [
+            "ice",
+            "alone",
+            "arrive"
+          ]
+        ],
+        [
+          "i3-l13-u4",
+          "i3-l13-u4-check-2",
+          [
+            "arrive",
+            "introduce",
+            "decide"
+          ]
+        ],
+        [
+          "i3-l13-u5",
+          "i3-l13-u5-check-2",
+          [
+            "skate",
+            "arrive",
+            "game"
+          ]
+        ]
+      ]
+    },
+    {
+      "word": "cheese",
+      "baseline": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/cheese.webp",
+        "sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e"
+      },
+      "binding": {
+        "word": "cheese",
+        "meanings": [
+          "치즈"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-11.webp",
+          "x": 1,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "picture": {
+          "src": "/kids/media/phonics-island/pics/cheese.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 1,
+          "rows": 1
+        },
+        "source_sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e"
+      },
+      "image": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/cheese.webp",
+        "sha256": "36afa8451312f1ce9bcff68ccd375447bf5c205417c674ead219080dfee4778f"
+      },
+      "questions": [
+        [
+          "i3-l14-u2",
+          "i3-l14-u2-check-2",
+          [
+            "deep",
+            "compute",
+            "cheese"
+          ]
+        ],
+        [
+          "i3-l14-u2",
+          "i3-l14-u2-check-3",
+          [
+            "meet",
+            "introduce",
+            "cheese"
+          ]
+        ],
+        [
+          "i3-l14-u6",
+          "i3-l14-u6-check-2",
+          [
+            "textbook",
+            "wait",
+            "cheese"
+          ]
+        ],
+        [
+          "i3-l14-u6",
+          "i3-l14-u6-check-4",
+          [
+            "textbook",
+            "cook",
+            "cheese"
+          ]
+        ]
+      ]
+    }
+  ]
+}

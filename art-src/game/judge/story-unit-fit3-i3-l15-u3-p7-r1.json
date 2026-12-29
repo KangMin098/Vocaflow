@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l15-u3-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "둥근 모서리·크림색 쪽 묶음의 책 하나가 초록 표지를 위로 하고 닫혀 놓여 있어 'green cover'가 분명하다. 표지에 글자 없음; 원화는 펼친 책이지만 장면 설계대로 닫아 표지를 보이게 한 같은 모양의 책으로 읽힌다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "초록 표지 책 1(닫힘)"
+    ],
+    "gaze": "인물·동물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p7.r1.png",
+    "image_sha256": "a7c9830a6dbb81b1b78c873bfa66070ead4400726fdd42e8049a69df4a108876",
+    "list": {
+      "must": [
+        "exactly one book with a green cover clearly visible"
+      ],
+      "not": [
+        "letters or a title on the cover",
+        "a stack of books",
+        "a library building",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+        "sock = one blue sock",
+        "shoe = the shoe master shape, colored all yellow",
+        "jacket = one blue zip-up jacket",
+        "hat = the hat master shape, colored all green",
+        "bag = the bag master shape, colored all green (teal-green)",
+        "book = the book master, open, green cover",
+        "bus = one yellow paper bus, no number, no letters",
+        "door = the door master (closed wooden front door) in a small pale-cream house front",
+        "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "모자는 어느 그림에 있었나요?",
+      "target": "hat",
+      "choicePages": [
+        4,
+        5,
+        8
+      ],
+      "answerPage": 5
+    }
+  }
+}

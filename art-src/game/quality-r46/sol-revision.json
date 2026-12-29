@@ -1,0 +1,69 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "54777b03b462ffb0ddd3f23f88c2d968cdae7bef96b1a070c03994233f8f57e8",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "nice",
+      "png_sha256": "6fb51645a684cdc2370ac0f1b278c0c38c8a7261bd3cbdb0b5eaf43c026f6b01",
+      "webp_sha256": "f19899cf878871341b98ca4ea6f0170e92f2858276a17815117426f36d88e3c0",
+      "verdict": "PASS",
+      "reason": "왼쪽 수달이 넓게 웃고 손을 뻗어 그늘 아래 깨끗한 의자와 푹신한 쿠션을 지목한다. 밖은 밝은 호숫가이고 잎 아래 앉는 자리는 그늘져 있어 좋은 장소의 근거가 구체적이다. 상단 햇빛 주위가 곡선을 그리며 여백 안에서 닫혀 이전 직선 경계가 사라졌다. 좌판·나뭇잎·산책로의 접점이 작은 크기에도 남는다.",
+      "art_only": true
+    },
+    {
+      "word": "dad",
+      "png_sha256": "8bd8e969817fa424a8d2ff6f5b7c17c5f40f14087306b885c10dd91ceefdb7ed",
+      "webp_sha256": "024467ca5d28dd1089e5b44092fa785e3488f83367c2c6cf1bb3d947adf313c1",
+      "verdict": "PASS",
+      "reason": "큰 도롱뇽이 무릎을 낮추고 같은 볼과 아가미의 작은 아이 머리를 감싸며 다른 손도 맞잡는다. 노란 가방을 멘 아이가 그를 올려다보고 빨간 화살표는 어른의 정수리만 지목한다. 혼자 서 있던 버전에서 빠진 부모와 자녀의 관계가 보인다. 110px에서도 동물의 크기 차와 손 연결, 안경과 가방이 분리된다. 등·팔과 다리 이음, 꽃과 발밑 그림자가 온전하다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r46/nice-r2.png",
+      "sha256": "6fb51645a684cdc2370ac0f1b278c0c38c8a7261bd3cbdb0b5eaf43c026f6b01"
+    },
+    {
+      "path": "art-src/game/quality-r46/nice-r2.webp",
+      "sha256": "f19899cf878871341b98ca4ea6f0170e92f2858276a17815117426f36d88e3c0"
+    },
+    {
+      "path": "art-src/game/quality-r46/nice.png",
+      "sha256": "e1c03b47ced6b5072ff30248d27fd398e1be5c156073b78dcd81c8ebc276891e"
+    },
+    {
+      "path": "art-src/game/quality-r46/dad-r2.png",
+      "sha256": "8bd8e969817fa424a8d2ff6f5b7c17c5f40f14087306b885c10dd91ceefdb7ed"
+    },
+    {
+      "path": "art-src/game/quality-r46/dad-r2.webp",
+      "sha256": "024467ca5d28dd1089e5b44092fa785e3488f83367c2c6cf1bb3d947adf313c1"
+    },
+    {
+      "path": "art-src/game/W/words/dad.png",
+      "sha256": "808ddf7337e9e08b3118c38d87eb155029dfd3e5f85d1195c071cdb69d14b436"
+    },
+    {
+      "path": "art-src/game/phonics-context-r35/input-final.json",
+      "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+    }
+  ],
+  "scope": "R46 nice·dad 보정본의 뜻과 가장자리·완성도 판정에 한정한다. 이전 보류 기록은 각 당시 바이트에 남아 있다.",
+  "visual_checks": "R41 사용자 참조, 기존 구도와 수정 PNG 두 장 및 WebP 두 장을 각각 직접 보았다. 크림색과 짙은 남색 배경에서 두 형식의 110px와 145px를 대조했다. 512px WebP 두 장의 알파 128 이상 최소 여백은 nice 18px, dad 9px이다. 눈에 띄는 잘림과 테두리·잔여물·실제 글자·사람 얼굴·로고가 보이지 않는다. nice의 해와 광선도 최종 외곽 안쪽에 있다. 그림의 가독성과 윤곽을 평가했으며 제작 지문의 투명 여백 6%는 충족되지 않는다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

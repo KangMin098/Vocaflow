@@ -1,0 +1,39 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 9, "date": "2026-12-22" },
+  "stage-pond-island1": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is an opaque 1536x1024 RGB stage, the same size as the passed line and cave stages. It shows a big round teal paper pond with exactly six large empty lily pads in two rows of three. Each pad is a thick cut-card disc with a notch and pressed veins, and there is nothing on them, so the pads themselves form the empty play area for the UI. The banks have a layered green felt-paper edge with a thin corrugated-card rim. Curled-paper trees frame the upper corners, with paper flowers, grass tufts and paper rocks in the lower corners. There is a peach dawn sky with paper clouds and the sun at the upper left. Zoomed at 4x, the fruit are the same ribbed round red paper fruit on short twig stems used in the passed stage-line-island1 and stage-cave-island1.r2. They are fruit, not bells, and there are no footprints, characters or text. The material, palette and tree design match the passed island-1 stages, with very little stitching. Minor and not failing: the fruit stems are a little longer than in the line stage, but they are the same fruit design used in cave.r2."
+  },
+  "pip-mouth-e.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Registration is exact. Against B/pip-pose-idle.png the alpha mask IoU at alpha>127 is 1.0000. Only 3,677 pixels differ by more than 8 in any channel, and all of them lie inside x566-727 y481-542, the mouth region only. The bbox, gills, beanie, eyes, cheeks, vest, compass and tail are pixel-identical to idle, so there will be no jitter during lip-sync. The idle U-shaped smile is fully erased. At about 4x zoom, the pink felt fibre texture runs continuously across the patch, with no rectangle, seam, colour shift or smudge. The new mouth is a wider, nearly flat dark-brown cut-paper strip with rounded ends and a very slight upturn, and it shows no teeth. It reads as an 'ee' spread next to the idle smile, and it sits centred between the eyes at the same height. The silhouette is unchanged, so there is no edge risk (semi-transparent share 4.7% of visible pixels, the same as idle; border alpha 0)."
+  },
+  "pip-sheet-walk-jump.r2": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Re-run the cell alignment so that no frame is pushed past the cell top. Either clamp each cell's vertical shift so that the top of the frame's alpha bbox is at least 2-3 px below the cell edge, or uniformly scale all 16 frames down about 4% (keeping the 0.94 bottom-centre anchor) before placing them. Do not apply the walk-frame bottom shift to the airborne jump frames 10-11. Then confirm that row 0 of every cell has no pixels with alpha>8.",
+    "note": "The content is good. All 16 frames are the same Pip in side view: green beanie with two cream stripes and a yellow shell, pink frond gills, yellow vest with the compass pendant, navy shorts with toggle buttons, a thick curled tail and a dot-eye smile, all consistent. The walk frames have a steady height (alpha>127 h 291-294 px) and a common baseline (y 294 in every walk cell). The width changes only with the stride (215-234 px), so the loop will not pop in size or position. Frames 0-3 and 4-7 form a readable stride cycle. The jump reads clearly: crouch (8), push-off (9), airborne with arms up (10-11, open happy mouth in 11), descent (12), landing crouch (13) and recovery to standing (14-15). On a #111 background the edges are acceptable at sprite size, with only a faint speckled light rim on the tail at 3x and no solid white fringe. Semi-transparent pixels are 3.4% of visible pixels. The defect is cropping. The source cells start at y 5-12 and the applied shift is -9 to -12 px (r2.json), so the yellow beanie shell is clipped flat at the top of cells 3, 4, 5, 6, 7, 10, 11 and 12. Opaque pixels sit on the cell's row 0 across 5-33 px of width, and the sheet's border alpha reaches 140. At 6x zoom the shell's scalloped top is cut to a straight line in these frames, worst in the airborne frames 10-11 (33 px). Because the clipping hits some frames and not others, the shell top will also flicker during the walk loop (frames 0-2 intact, 3-7 clipped)."
+  },
+  "prop-snail": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is exactly the brief: one small friendly snail in side view, crawling to the right. Its spiral shell is made of layered orange and cream paper strips, it has a soft lime-green layered felt-paper body, and it has two short antennae with round disc tips. The face is a simple dot eye, a small curved smile and a pink cheek disc, all cut-paper, with no realistic eye and no teeth, which the style allows. It is matte felt or paper with a faint edge stitch only, the same material as prop-star and prop-footprint. It is a generic paper snail and does not resemble a known brand character. The alpha is clean: 1254x1254, 58.1% transparent, semi-transparent pixels 5.1% of visible, and border alpha 1. The bbox margins are L8.5 T19.0 R6.2 B15.7%, so nothing is cropped, and the wide shape explains the larger top and bottom margins. Zoomed at 2x on both teal and white, the antennae tips and tail edge show no halo or fringe. There is only a soft contact shadow."
+  },
+  "prop-flower": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This matches the brief: five rounded coral-pink petals around a round raised yellow centre disc, on a short curled green paper stem with two leaves, standing upright. The petals are thick felt card with pressed vein creases and a slightly lighter cut edge. It is the same flower family as the paper flowers on the island-1 stages, so it sits well with the passed props. There is no face, no text, and it is a generic design. The alpha is clean: 62.8% transparent, semi-transparent pixels 4.1% of visible, and border alpha 1. The margins are L13.2 T4.9 R15.2 B4.8%. Those are tight at the top and bottom but not cropped, and the scale is close to prop-star (5-6.5%). Zoomed at 2x on teal, the light rim on the left petal is the paper's own cut edge inside the opaque area, not a matte halo. On white, the leaves show no dark fringe."
+  },
+  "prop-sun": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This matches the brief: a warm yellow felt-paper disc with an orange rim, facing the viewer. Around it is a ring of 16 short rounded rays in alternating yellow and orange, each folded down the centre with a visible crease. The face is two brown dot eyes, a small curved smile and pink cheek discs, all flat cut-paper, with no realistic eyes or teeth, which is within the style. The only shadow is a faint soft floating shadow below. The material and stitch level match prop-star. It is a generic smiling paper sun and does not resemble any brand mascot. The alpha is clean: 46.3% transparent, semi-transparent pixels 3.6% of visible, and border alpha 1. The margins are L5.5 T3.0 R6.1 B8.5%, so the top ray clears the edge, and the scale is close to prop-star. Zoomed at 2x on teal and white, the ray tips and the gaps between rays are clean, with no halo or fringe."
+  }
+}

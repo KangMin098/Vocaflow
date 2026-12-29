@@ -1,0 +1,80 @@
+{
+  "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+  "bundle_id": "81cd9c89-faa3-4ac1-8366-abf7be4e0cff",
+  "revision": 3,
+  "elements_sha256": "f70d43057ec25de3524bbbd4426b2b610fe23441755c893614f6260ff626aeb8",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "This is my brown hair.",
+      "sceneStart": 0,
+      "start": 0.9333333333333333,
+      "end": 3.996208333333333,
+      "sceneEnd": 4.8,
+      "sha256": "4f12f4bc51247d6369166735ee89b8b0418338b9fcdc74361e571425b3b76c2c",
+      "art": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162",
+      "accent": 2.3833333333333333
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "This is my green hat.",
+      "sceneStart": 4.8,
+      "start": 5.733333333333333,
+      "end": 9.350791666666666,
+      "sceneEnd": 10.133333333333333,
+      "sha256": "bbba8f66689fa1d5ae387788eee2587b1b2007307f18e9856253ee01c576ad9a",
+      "art": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29",
+      "accent": 7.273333333333333
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "This is my yellow shoe.",
+      "sceneStart": 10.133333333333333,
+      "start": 11.066666666666666,
+      "end": 13.622291666666667,
+      "sceneEnd": 14.433333333333334,
+      "sha256": "e0345a4d3d0a85194b45aef8c4671a9511c9b04ee26f193e24e3794e47af1032",
+      "art": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b",
+      "accent": 12.466666666666667
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "I see two yellow shoes.",
+      "sceneStart": 14.433333333333334,
+      "start": 15.366666666666667,
+      "end": 18.608333333333334,
+      "sceneEnd": 19.4,
+      "sha256": "76b5fc819ccb7fb7e1cc0937ff4f57136449d15ae5a64d40d971d6ccbc8105b8",
+      "art": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a",
+      "accent": 16.446666666666665
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "This is my green bag.",
+      "sceneStart": 19.4,
+      "start": 20.333333333333332,
+      "end": 23.540041666666667,
+      "sceneEnd": 24.333333333333332,
+      "sha256": "5193efb4c4ef66b83e6d5b8ae7a25786e72137d447253e8d7858eba0d5c01221",
+      "art": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b",
+      "accent": 21.71333333333333
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "Here are my hat and my shoe!",
+      "sceneStart": 24.333333333333332,
+      "start": 25.266666666666666,
+      "end": 29.203,
+      "sceneEnd": 30,
+      "sha256": "9f18d0f81ab55866b40b2840f68b1353af80b76661311721f411b2d6f9cc4e0b",
+      "art": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c",
+      "accent": 26.326666666666664
+    }
+  ]
+}

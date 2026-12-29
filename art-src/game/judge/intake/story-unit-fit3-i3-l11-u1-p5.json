@@ -1,0 +1,55 @@
+{
+  "id": "story-unit-fit3-i3-l11-u1-p5",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u1/p5.png",
+  "sha256": "a159fc441ebd13d5fc7f28cc1513af4cfb37f372758a27d61bbf70bbcab49e83",
+  "must_show": [
+    "truck, 1, orange, side view, empty cargo bed, on the pier"
+  ],
+  "must_not_show": [
+    "any ship or boat",
+    "driver",
+    "cargo",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "주황 트럭 1대(빈 짐칸)",
+    "나무 부두 바닥",
+    "청록 종이 바다",
+    "연파랑 하늘"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u1-p5-r3.json",
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

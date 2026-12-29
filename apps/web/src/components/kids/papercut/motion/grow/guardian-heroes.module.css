@@ -1,0 +1,4 @@
+/* apps/web/src/components/kids/papercut/motion/grow/guardian-heroes.module.css */
+.row { display: block; width: 100%; height: auto; }
+.hero { position: relative; display: inline-grid; width: min(100%, 240px); aspect-ratio: 4 / 5; box-sizing: border-box; place-items: end center; padding: 10px 14px 16px; border: 6px solid #fffaf0; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 60% at 50% 104%, #8cc63f 0 46%, #a9d866 47% 60%, transparent 61%), linear-gradient(#bfe4f2, #f3f6e4); box-shadow: 0 6px 0 -1px #5a402026; }
+.who { width: 100%; }

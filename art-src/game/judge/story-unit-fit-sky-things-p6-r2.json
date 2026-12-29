@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-sky-things-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 동일한 빨간 표지와 빈 크림색 종이의 펼친 책이 화면 중앙에 크게 보인다. 종이의 결, 두께, 그림자가 자연스럽고 하늘과 언덕 외에 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

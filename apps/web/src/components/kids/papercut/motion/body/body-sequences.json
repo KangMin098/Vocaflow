@@ -1,0 +1,7 @@
+{
+  "show": { "seq": "show", "ms": 4100, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 860, "part": "lens", "move": "come", "sound": "swish" },
+    { "at": 1640, "part": "lens", "move": "dock", "sound": "lift" },
+    { "at": 2150, "part": "body", "move": "act", "sound": "rustle" } ] }
+}

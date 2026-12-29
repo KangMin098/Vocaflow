@@ -133,7 +133,9 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 .book-title-card__art--image { background: #e7e7e5; }
 .book-title-card--landscape .book-title-card__art { aspect-ratio: 4 / 3; }
 .book-title-card__art::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid #0000000d; border-radius: inherit; }
-.book-title-card__backdrop { object-fit: cover; filter: blur(25px); transform: scale(1.25); opacity: .6; }
+.book-title-card__backdrop { object-fit: cover; filter: blur(25px); transform: scale(1.25); opacity: .6; transition: transform var(--dur-slow, 600ms) var(--ease-out-quint), opacity var(--dur-slow, 600ms) var(--ease-out-quint); }
+/* 두 층 깊이 — 손을 올리면 흐린 배경은 천천히 더 다가오고(1.25→1.4) 표지는 조금만 커진다. 다르게 움직여 표지가 떠 보인다. */
+.book-title-card__main:is(:hover, :focus-visible) .book-title-card__backdrop { transform: scale(1.4); opacity: .75; }
 .book-title-card__cover { position: absolute; inset: 0; }
 .book-title-card__cover img { object-fit: contain; filter: drop-shadow(0 6px 10px #0004); transition: transform var(--dur-normal) var(--ease); }
 .book-title-card__main:hover .book-title-card__cover img { transform: scale(1.035); }
@@ -304,6 +306,8 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .book-title-card__main:hover .book-title-card__cover img { transform: none; }
+  .book-title-card__backdrop { transition: none; }
+  .book-title-card__main:is(:hover, :focus-visible) .book-title-card__backdrop { transform: scale(1.25); opacity: .6; }
   .book-spotlight__mural { top: -12%; transform: none; }
   .book-spotlight__mural-track { animation-name: book-spotlight-reveal; animation-duration: var(--dur-loop-slow); animation-direction: alternate; will-change: opacity; }
   .book-spotlight__pagination { transform: none; left: auto; position: static; }
@@ -337,3 +341,5 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
   .book-quick-picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .book-quick-picks > * { flex: 0 0 auto; }
 }
+
+[data-reduced-motion='on'] .book-title-card__backdrop { transition: none; }

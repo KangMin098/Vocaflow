@@ -1,0 +1,596 @@
+{
+ "plan_sha": "44f3fcb5fb91d070fb45fc14cdcb14058a42f29f78b7a2b555776b225bd91a33",
+ "rows": [
+  {
+   "id": "own-cast-zig",
+   "bookId": "3653603d-26e9-404b-bb5e-12c5097d5fcf",
+   "revision": 1,
+   "ok": true,
+   "why": [],
+   "sentences": 17,
+   "before_sha": "005b3d3cd231e8aa523bd24fec6a4afedd9c97a342e6ee09cd52c91429e7c328"
+  },
+  {
+   "id": "own-cast-lum",
+   "bookId": "1b8e569a-1795-4400-93e8-f5fbac0b5724",
+   "revision": 1,
+   "ok": false,
+   "why": [
+    "already_clear"
+   ],
+   "sentences": 0,
+   "before_sha": "754a2d681641dc8fd58372d9ed0f4bd633d5c6fffe9f2f3b6ffe2940a4ec1839"
+  },
+  {
+   "id": "own-cast-vox",
+   "bookId": "73aabd9e-db8c-4a27-97dc-c22baeeb0f53",
+   "revision": 1,
+   "ok": false,
+   "why": [
+    "already_clear"
+   ],
+   "sentences": 0,
+   "before_sha": "970a53b386454f6592c101b1f94d522f8ce0973fb21b7df43ba18274e5f17d59"
+  }
+ ],
+ "plan": [
+  {
+   "bookId": "3653603d-26e9-404b-bb5e-12c5097d5fcf",
+   "expected_revision": 1,
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 1,
+    "sound": {
+     "note": "소리 길 결정 전(36차) — 소리 만들지 않음",
+     "since": "2026-12-28T00:12:27Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "boat",
+     "paper",
+     "lake",
+     "water",
+     "sand",
+     "wind"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "morning",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [],
+     "names": [
+      "Zig",
+      "Fen"
+     ],
+     "words": []
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       7,
+       9
+      ],
+      "prompt_ko": "바람이 종이배를 밀어 준 그림은 어느 것인가요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       6,
+       9
+      ],
+      "prompt_ko": "「sand」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "open"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        7,
+        9
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "The wind pushes the boat.",
+        "illustration": 7
+       },
+       "prompt_ko": "바람이 종이배를 밀어 준 그림은 어느 것인가요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-28T00:12:27Z",
+       "sha": "bc9ecbe0e1c9c9a6006b174a595e78e984c7ff6652dd8df0810fd875febe87fc",
+       "kind": "ai_review",
+       "note": "36차 우리 글 — 열린 바다 혼자 읽기(open) · 섬 1~6 을 마친 아이",
+       "actor": "claude-own-art8-r36",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-28T00:12:27Z",
+       "sha": "e20a8e29040e5f078a8630a54d23b21120421e46b5a127a75182526cdd2999f5",
+       "kind": "ai_review",
+       "note": "36차 우리 글 — 정답·보기 그림을 모두 열어 봄",
+       "actor": "claude-own-art8-r36",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-28T00:12:27Z",
+       "sha": "bc9ecbe0e1c9c9a6006b174a595e78e984c7ff6652dd8df0810fd875febe87fc",
+       "kind": "ai_review",
+       "note": "36차 우리 글 — 모든 쪽 글·그림 대조(어긋난 쪽 0)",
+       "actor": "claude-own-art8-r36",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a boat.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "schema": "vocaflow/play-narration@2",
+      "book_id": "own-cast-zig",
+      "title": "Zig and the Paper Boat",
+      "flavor": "everyday",
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "narrator": "warm",
+      "pace": "normal",
+      "characters": [],
+      "sentences": [
+       {
+        "id": "p01s1",
+        "page": 1,
+        "text": "It is morning.",
+        "say_text": "It is morning.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p01s2",
+        "page": 1,
+        "text": "Zig dances and turns.",
+        "say_text": "Zig dances and turns.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p02s1",
+        "page": 2,
+        "text": "A pinwheel is on Zig's head.",
+        "say_text": "A pinwheel is on Zig's head.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p03s1",
+        "page": 3,
+        "text": "Zig and Fen make a paper boat.",
+        "say_text": "Zig and Fen make a paper boat.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p04s1",
+        "page": 4,
+        "text": "They walk to the lake.",
+        "say_text": "They walk to the lake.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p04s2",
+        "page": 4,
+        "text": "The boat is ready.",
+        "say_text": "The boat is ready.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p05s1",
+        "page": 5,
+        "text": "The boat stays in one place.",
+        "say_text": "The boat stays in one place.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p05s2",
+        "page": 5,
+        "text": "The water is quiet.",
+        "say_text": "The water is quiet.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p06s1",
+        "page": 6,
+        "text": "Zig waits.",
+        "say_text": "Zig waits.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p06s2",
+        "page": 6,
+        "text": "The pinwheel is quiet.",
+        "say_text": "The pinwheel is quiet.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p07s1",
+        "page": 7,
+        "text": "Zig dances on the sand.",
+        "say_text": "Zig dances on the sand.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p07s2",
+        "page": 7,
+        "text": "The pinwheel turns!",
+        "say_text": "The pinwheel turns!",
+        "kind": "exclaim",
+        "speaker": "narrator",
+        "style": "A happy little exclamation, bright but gentle."
+       },
+       {
+        "id": "p08s1",
+        "page": 8,
+        "text": "The wind pushes the boat.",
+        "say_text": "The wind pushes the boat.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p08s2",
+        "page": 8,
+        "text": "Go, boat, go!",
+        "say_text": "Go, boat, go!",
+        "kind": "exclaim",
+        "speaker": "narrator",
+        "style": "A happy little exclamation, bright but gentle."
+       },
+       {
+        "id": "p09s1",
+        "page": 9,
+        "text": "Zig turns and says, \"I am the wind!\"",
+        "say_text": "Zig turns and says, \"I am the wind!\"",
+        "kind": "exclaim",
+        "speaker": "narrator",
+        "style": "A happy little exclamation, bright but gentle."
+       },
+       {
+        "id": "p10s1",
+        "page": 10,
+        "text": "In the evening, Zig sleeps.",
+        "say_text": "In the evening, Zig sleeps.",
+        "kind": "statement",
+        "speaker": "narrator"
+       },
+       {
+        "id": "p10s2",
+        "page": 10,
+        "text": "The wind is quiet.",
+        "say_text": "The wind is quiet.",
+        "kind": "statement",
+        "speaker": "narrator"
+       }
+      ],
+      "refrains": [],
+      "say_as": [],
+      "grade": "B",
+      "status": "draft",
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "It is morning.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/35d51c5d88a22502f5c1.wav",
+        "sha256": "5497c842ad17be89cf586390ba1926b537446ac2885be1ad018cef5580202165",
+        "seconds": 2.2,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p01s2",
+       "page": 1,
+       "text": "Zig dances and turns.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3474f72e2dcff7901a67.wav",
+        "sha256": "fe53803e5a7be5bdf6d582cea0877a69f55cdc82b42c8d8c1a12430a3905062f",
+        "seconds": 2.5,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "A pinwheel is on Zig's head.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0d495e164ab685e43674.wav",
+        "sha256": "a54eea6266ca7b1f954c3148d7961f44453959bfeb04c947fa501d56a4d10c09",
+        "seconds": 2.8,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "Zig and Fen make a paper boat.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4f18535b0985d07c3cfe.wav",
+        "sha256": "ab2d9d7f350908ce9d273eec1205420b11b2c2aed8c73cabfa619b24dbb5f93a",
+        "seconds": 3,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "They walk to the lake.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/df20752a377e5801fb9e.wav",
+        "sha256": "858d73d455b7447e14d8ce07118ecf1584e96b2973d65fdd99941aa62043f898",
+        "seconds": 2.45,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p04s2",
+       "page": 4,
+       "text": "The boat is ready.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c95fbb1253fe27648983.wav",
+        "sha256": "ab91ce95e7f7ecbb32537c6bd8f1d957ab58db92d488e93481cc5da98079013d",
+        "seconds": 2.3,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "The boat stays in one place.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/72a466c7b7d30ac78217.wav",
+        "sha256": "7e1e03dc26fee612a7f368f201da624771ce5822e64bbc86ecb4cc38cdeee805",
+        "seconds": 2.75,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p05s2",
+       "page": 5,
+       "text": "The water is quiet.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d839ce6b5410e4ef98c1.wav",
+        "sha256": "8c99adb24b9bff44259488591b785dce760dcf49a765327077b3d408d6214095",
+        "seconds": 2.55,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Zig waits.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/aa550b085439b0a05cd8.wav",
+        "sha256": "4f97d729a96eb94907c2d25a91b1ab02a9a77627a24d07eb6ba3a6c4f667394e",
+        "seconds": 1.45,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p06s2",
+       "page": 6,
+       "text": "The pinwheel is quiet.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/93d680ef96e54908baa6.wav",
+        "sha256": "52299f514a8b9bee84b143cec67fd8bd95a6a067cd949c0999cd4ca421fbda60",
+        "seconds": 2.25,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "Zig dances on the sand.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/502ff54f9af123f90aee.wav",
+        "sha256": "5a9819f35710619b908ff0fc0b24292d189506d82a12e27819e16691c76c81ce",
+        "seconds": 2.3,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p07s2",
+       "page": 7,
+       "text": "The pinwheel turns!",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4258386c3a877991c59e.wav",
+        "sha256": "9078bbe964c4ffbece6abbd8cadfb2920130756cdf275053c207f3785911dc4a",
+        "seconds": 2.5,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p08s1",
+       "page": 8,
+       "text": "The wind pushes the boat.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d1b97c215445e1090d43.wav",
+        "sha256": "c63576c361b9a5e47c39afda6a9303174eee7fa2511cc5802a02ecaa7d7fb733",
+        "seconds": 2.1,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p08s2",
+       "page": 8,
+       "text": "Go, boat, go!",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9722063ff1e9eba2378a.wav",
+        "sha256": "2159f20211c3248baa2bb1cf585dc43e11a4848b467f6cfc43058a7a2d211299",
+        "seconds": 2.65,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p09s1",
+       "page": 9,
+       "text": "Zig turns and says, \"I am the wind!\"",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/947344efcc27f9c04c91.wav",
+        "sha256": "285fc3d1dfb5f42585d5c67ecd807ae9544a92cff6e3e616fa664e604abc6c58",
+        "seconds": 3.05,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p10s1",
+       "page": 10,
+       "text": "In the evening, Zig sleeps.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/84a6ae32cdd33c600d32.wav",
+        "sha256": "8d6bc15b66edf190f48ba1453e711d5601407553a67744bea2f7a133f2fb04c5",
+        "seconds": 2.75,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      },
+      {
+       "id": "p10s2",
+       "page": 10,
+       "text": "The wind is quiet.",
+       "speaker": "narrator",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/554f3aa98a461a575542.wav",
+        "sha256": "767edb67ad8a436030ff7a3bc56f79203d4950622379036609d3bce56feac711",
+        "seconds": 2.05,
+        "model": "gpt-4o-mini-tts",
+        "voice": "cedar",
+        "style": "narration",
+        "made_at": "2026-12-28",
+        "audio_source": "openai_tts"
+       }
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ]
+   }
+  }
+ ]
+}

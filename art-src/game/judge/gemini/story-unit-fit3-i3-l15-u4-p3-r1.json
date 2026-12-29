@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u4-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화(tree master)의 형태와 색감을 충실히 따른 녹색 나무 한 그루가 종이 공예 질감으로 잘 배치되었으며, 문장에 없는 새나 추가 요소 없이 깔끔합니다.",
+    "seen": [
+      "green tree 1"
+    ],
+    "gaze": "해당 없음 (인물 및 동물 없음)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:22:48.178Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p3.r1.png",
+    "image_sha256": "c7fc8b290d40f1cbccd4939654ae0255a871c05f02f232a94b61fd34bfa1d8c0",
+    "seconds": 9,
+    "tokens": 11135
+  }
+}

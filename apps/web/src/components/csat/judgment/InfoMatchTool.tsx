@@ -29,7 +29,7 @@ import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import s from './InfoMatchTool.module.css'
-import { lureAsk, lureAskAny, trapLabel } from '@/lib/csat/method/lure-names'
+import { lureAsk, lureAskAny, trapSay } from '@/lib/csat/method/lure-names'
 
 const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧']
 const MARKS: Mark[] = ['match', 'conflict', 'absent']
@@ -216,7 +216,7 @@ function InfoMatchToolBody({ item, reveal }: JudgmentToolProps) {
             {shown.answerLocus?.reasoning && <p className={js.note}><RefText text={shown.answerLocus.reasoning} units={units} active={refFocus} onRef={(u) => setRefFocus([u])} /></p>}
             {cmp && (
               <div className={s.cmp} data-compare={choice}>
-                <h4>{CIRCLED[choice - 1]} 해설 판정: {cmp.textMatches === null ? (cmp.verdict === 'correct' ? '정답 선지' : '오답 선지') : cmp.textMatches ? '원문과 일치' : '원문과 어긋남'}{cmp.trap ? ` · 함정: ${trapLabel(cmp.trap)}` : ''}</h4>
+                <h4>{CIRCLED[choice - 1]} 해설 판정: {cmp.textMatches === null ? (cmp.verdict === 'correct' ? '정답 선지' : '오답 선지') : cmp.textMatches ? '원문과 일치' : '원문과 어긋남'}{cmp.trap ? ` · 함정: ${trapSay(cmp.trap)}` : ''}</h4>
                 <p className={s.explain}><RefText text={cmp.explain} units={units} active={refFocus} onRef={(u) => setRefFocus([u])} /></p>
                 <dl className={s.cmpList}>
                   <dt>해설 근거 중 내가 연결한 문장</dt>

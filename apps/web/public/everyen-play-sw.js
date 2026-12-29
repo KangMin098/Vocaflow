@@ -2,6 +2,7 @@
 /* Public opt-in shell/media cache only. Authenticated pages and APIs never enter this cache. */
 const PLAY_CACHE = 'everyen-play-offline-public-v1'
 const PLAY_SHELL = '/everyen/play/offline'
+const DAY_CACHE = 'everyen-play-day-v1' // 하루 미리 받기(lib/play-device/day-prefetch.ts)
 const GUIDE_BOOK_CACHE = 'everyen-play-guide-books-v1' // 이끎 책 클립(최근 20권, lib/play-device/book-store.ts)
 function playPublicPath(path) {
   return /^\/kids\/media\/[a-zA-Z0-9/_-]+\.(mp3|m4a|mp4|wav|webp|png|svg)$/.test(path) || (/^\/_next\/static\/[a-zA-Z0-9_./()%+-]+\.(js|css|woff2?)$/.test(path) && !path.split('/').includes('..') && !/%(?:2e|2f|5c)/i.test(path))
@@ -26,7 +27,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin || (url.search && !(url.pathname.startsWith('/_next/static/') && /^\?v=\d+$/.test(url.search)))) return
   if (playPublicPath(url.pathname)) {
     event.respondWith((async () => {
-      const response = (await (await caches.open(PLAY_CACHE)).match(url.pathname)) ?? (await (await caches.open(GUIDE_BOOK_CACHE)).match(url.pathname))
+      const response = (await (await caches.open(PLAY_CACHE)).match(url.pathname)) ?? (await (await caches.open(GUIDE_BOOK_CACHE)).match(url.pathname)) ?? (await (await caches.open(DAY_CACHE)).match(url.pathname))
       if (!response) return fetch(request)
       const range = request.headers.get('range')
       return range ? playRange(response, range) : response

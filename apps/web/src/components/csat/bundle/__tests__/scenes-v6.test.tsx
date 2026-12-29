@@ -50,7 +50,7 @@ describe('장면 — 시안 언어', () => {
   it('움직이는 환경에서는 조각이 다 꽂히기 전 정답 번호를 보이지 않고, 다 꽂힌 뒤 잠근다', () => {
     vi.useFakeTimers()
     vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }))
-    const { getByTestId } = render(<AnswerScene reveal={reveal} answer={2} sentences={[40, 50, 30, 60, 20]} />)
+    const { getByTestId } = render(<AnswerScene reveal={reveal} answer={2} sentences={[40, 50, 30, 60, 20]} caption={null} />)
     expect(getByTestId('bundle-answer').textContent).toBe('')
     act(() => vi.advanceTimersByTime(600 + 1400))
     // 접힘 + 첫 조각 — 아직 잠기지 않음. 이동은 화면 읽기 프로그램에 문장으로 읽히고, 띠에는 강의 문장만(강의가 없으면 빈 띠 · 지시문 7 §2)
@@ -66,6 +66,12 @@ describe('장면 — 시안 언어', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }))
     const { getByTestId } = render(<AnswerScene reveal={reveal} answer={2} />)
     expect(getByTestId('bundle-answer').textContent).toBe('②')
+  })
+
+  it('강의가 붙지 않은 장면은 빈 자막 띠를 그리지 않고 「다시 보기」만 둔다', () => {
+    const { container } = render(<AnswerScene reveal={reveal} answer={2} />)
+    expect(container.querySelector('[data-testid="bundle-scene-caption"]')).toBeNull()
+    expect([...container.querySelectorAll('button')].map((b) => b.textContent?.trim())).toContain('다시 보기')
   })
 
   it('자막의 「 」 은 속말 — 따로 표시된다', () => {

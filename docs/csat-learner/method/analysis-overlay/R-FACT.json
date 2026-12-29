@@ -1990,6 +1990,146 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2306#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "지문은 After Kidd resigned his position 으로 임명 시점을 사임 뒤로 못 박는데, 선지는 그 한 자리만 갈아 John Kidd의 사임 전에 그의 후임자로 임명되었다 로 놓았다. was appointed his successor 라는 나머지 성분은 글자 그대로 같아서, 뒷부분만 대조하면 일치로 보인다.",
+     "confirmed_at": {
+      "note": "4번 문장 while attending John Kidd’s lectures 가 Kidd 가 아직 재직 중이던 시기를 따로 두어, 사임과 임명의 순서를 한 번 더 확인해 준다",
+      "sentence_index": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "두 성분이 한 문장에 겹쳐 하나가 틀렸을 것 같다.",
+     "how_to_reject": "2번 문장 태어난 곳·화석 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "강의를 들은 주체가 바뀐 듯 보인다.",
+     "how_to_reject": "4번 문장 attending 의 주어가 그라 같아 참이다."
+    },
+    {
+     "n": 4,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "둘 중 하나만 옮겨 빠진 것 같다.",
+     "how_to_reject": "6번 문장 and 병렬이라 하나만 말해도 같아 참이다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "명명 이야기가 빠져 범위가 달라 보인다.",
+     "how_to_reject": "7번 문장 연도·행동·대상이 같아 참이다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 4번 한 성분 바꾸기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2209#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "지문 He achieved financial success from his hard work 에는 부정어가 없는데 선지는 경제적으로 성공을 거두지 못했다 로 술어의 극성만 갈았다. 경제라는 대상(financial)과 주체(He)는 그대로라 낱말만 대조하면 일치로 보인다.",
+     "confirmed_at": {
+      "note": "같은 문장 뒤 절 established the Henry Moore Foundation to support education and promotion of the arts 가 재단 설립 자금의 존재를 함의해 성공을 한 번 더 확인한다",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "일곱 번째라는 차례 말이 다른 뜻 같다.",
+     "how_to_reject": "1번 문장 seventh 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "재능을 보인 때가 넓게 잡혀 보인다.",
+     "how_to_reject": "2번 문장 학교 때로 한정돼 같아 참이다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "학위를 받은 곳이 there 로만 적혀 있다.",
+     "how_to_reject": "4번 문장 there 가 바로 앞 학교를 받아 같아 참이다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "삽입구가 길어 주절이 달라 보인다.",
+     "how_to_reject": "5번 문장 삽입구를 빼면 주절이 같아 참이다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 3번 받을 말 없이 잇기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2606#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "2번 문장 중학생 때 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "만난 때 값이 바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ② 「1964년에 동물학으로 박사 학위를 받았다」의 '동물학으로' 가 4번 문장의 'in science education' 자리를 바꿔 낀 성분이다. '1964년'·'박사 학위'는 4번 문장과 같고, zoology 는 3번 문장의 master's degree 에만 붙어 있다.",
+     "confirmed_at": {
+      "note": "3번 문장이 zoology 의 실제 소속(석사)을 보여 준다",
+      "sentence_index": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "6번 문장 directed 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "감독했다는 옮긴 말이 원문과 달라 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "8번 문장 연도·행동·제목이 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "연도·제목 값이 많아 하나는 틀렸을 것 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "10번 문장 평가 자리에 대면 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "선도적 이라는 평가 말이 과해 보인다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 3번 겉모양으로 낚기→한 성분 바꾸기"
   }
  ]
 }

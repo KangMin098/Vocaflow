@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u1-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "숫자나 눈금이 없는 둥근 빨간 종이 시계가 벽 중앙에 알맞게 걸려 있고, 카운터와 배경 벽이 앞 쪽(p1)과 완벽하게 일치합니다.",
+    "seen": [
+      "round red paper clock 1",
+      "empty light-wood counter",
+      "cream wall"
+    ],
+    "gaze": "인물 없음(시계 정면 단독 배치)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:40:25.862Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u1/p6.r1.png",
+    "image_sha256": "0b425fdf398b1d9e1c5ac4f124bb43267dcfa7698a5f27621c9c3ad357c55f23",
+    "seconds": 9,
+    "tokens": 10087
+  }
+}

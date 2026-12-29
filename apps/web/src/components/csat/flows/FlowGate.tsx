@@ -20,7 +20,8 @@ export const FLOW_TITLE: Record<FlowKind, string> = {
 export const FLOW_CTA: Record<FlowKind, { label: string; href: string }> = {
   // 오늘 꼭지가 있으면 「길」 이 그 꼭지를 맨 위에 둔다 — 대문은 그 자리로 보낸다(실제 꼭지 연결은 다음 차수)
   map: { label: '오늘 꼭지 열기', href: '/csat/goal' },
-  kice: { label: '첫 문항 열기', href: '/csat/dissect' },
+  // 첫 문항 = 이어서 할 묶음(seq 12 A1 — 옛 /csat/dissect 길 정리)
+  kice: { label: '첫 문항 열기', href: '/csat/bundle' },
   library: { label: '내 수준 책 고르기', href: '/library/books' },
   wordvault: { label: '오늘의 단어 시작', href: '/wordvault/study' },
   arcade: { label: '오늘의 한 판', href: '/arcade#bay-today' },

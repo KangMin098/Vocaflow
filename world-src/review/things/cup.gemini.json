@@ -1,0 +1,41 @@
+{
+ "id": "thing.cup",
+ "word": "cup",
+ "renders": {
+  "front": "1adf7e57dd8575a20dc6664f05f24a118f4d1552599066ba03b5a43e7d5d64fa",
+  "side": "bcc3f3303ae77aab74c2e726cb4102ff5d12ce10847516df56bd3a1a2d0ba2b9",
+  "top": "08faa07404ccbe5100fc9ea75be7c98186aff289a4be003cf1b1603fe7af30e3",
+  "back": "c77f89748ac8dfcb901c56b0a309a8462e1cbd52cea82acff21515844f4d9929"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cup",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt/papercraft matte texture with subtle seams and handcrafted feel.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "단순하고 선명한 빨간색 펠트 공예 컵으로 형태가 매우 뚜렷합니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "붉은 종이 질감과 이음새 표현이 매우 유사하지만, 3D 모델의 손잡이 단면이 원작보다 더 둥글고 컵 전체의 비율이 조금 더 슬림합니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:37:17.821Z",
+ "pass": true
+}

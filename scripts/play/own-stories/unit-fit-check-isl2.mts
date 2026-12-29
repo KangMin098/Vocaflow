@@ -6,6 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { readAloudChoice, READ_ALOUD_FUNCTION_WORDS } from '../../../../Vocaflow-play-method/apps/web/src/lib/play-content/read-aloud-fit'
+import { knowledgeWords, surfaceWords } from '../../../apps/web/src/lib/play-content/word-tokens'
 
 type Page = { n: number; picture: { words?: string[]; scene?: string; focus?: string }; text: string }
 type Q = { prompt_ko: string; choices: number[]; answer: number; evidence: { illustration: number; basis: 'text' | 'picture'; quote?: string } }
@@ -22,7 +23,9 @@ const HERE = path.resolve('../../../Vocaflow-play-method-admin/scripts/play/own-
 const S = JSON.parse(fs.readFileSync(path.join(HERE, 'unit-fit-steps-isl23.json'), 'utf8')) as { units: { island: number; unitNo: number; unitInIsland: number; unit: string; new_words: string[]; learned_through: string[]; courses: number[] }[]; steps: { n: number; island: number; unitNo: number; unitInIsland: number; day: number; learned: string[] }[] }
 const packetFile = pi >= 0 ? args[pi + 1] : 'C:/Users/kille/AppData/Local/Temp/claude/409945cbfe235030/b5384fb1-8a39-419d-be38-567e22a37b41/scratchpad/r11/packet2/packet.json'
 const packet = JSON.parse(fs.readFileSync(packetFile, 'utf8')) as { words: Record<string, string | null> }
-const tokens = (t: string) => t.toLowerCase().replace(/[’']/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) ?? []
+// 길이(쪽·문장 낱말 수)는 겉 낱말(surfaceWords · don't 한 낱말), 새 낱말 판정은 앎 판정(knowledgeWords · don't → do·not).
+const tokens = (t: string) => surfaceWords(t)
+const knowTokens = (t: string) => knowledgeWords(t)
 const knownIn = (w: string, k: Set<string>) => k.has(w) || (w.endsWith('es') && k.has(w.slice(0, -2))) || (w.endsWith('s') && k.has(w.slice(0, -1)))
 /** 문장 나누기: 끝 부호(. ! ?) 뒤 공백 또는 끝. */
 export const sentencesOf = (t: string) => t.trim().split(/(?<=[.!?])\s+/).filter(Boolean)
@@ -47,7 +50,7 @@ export function checkStory(s: Story) {
   const premeet = (s.premeet ?? []).map((w) => w.toLowerCase())
   if (premeet.length > 3) issues.push(`premeet>3:${premeet.length}`)
   const fresh = new Set<string>()
-  for (const p of pages) for (const w of tokens(p.text)) {
+  for (const p of pages) for (const w of knowTokens(p.text)) {
     if (READ_ALOUD_FUNCTION_WORDS.has(w) || knownIn(w, learned)) continue
     fresh.add(w)
     if (!premeet.some((m) => knownIn(w, new Set([m])))) issues.push(`word:${w}`)
@@ -69,7 +72,7 @@ export function checkStory(s: Story) {
   const unitMatch = !!first && first.unitNo === u.unitNo
   if (first && addsWords && !unitMatch) issues.push(`unit_mismatch:${first.island}-${first.unitInIsland}`)
   if (first && !addsWords && first.unitNo > u.unitNo) issues.push(`late:${first.island}-${first.unitInIsland}`)
-  const unitWordsUsed = [...new Set(pages.flatMap((p) => tokens(p.text)).filter((w) => u.new_words.some((n) => knownIn(w, new Set([n])))))]
+  const unitWordsUsed = [...new Set(pages.flatMap((p) => knowTokens(p.text)).filter((w) => u.new_words.some((n) => knownIn(w, new Set([n])))))]
   return { id: s.id, unitNo: s.unitNo, ok: issues.length === 0, issues, first, unitMatch, addsWords, fresh: [...fresh], unitWordsUsed, pages: pages.length }
 }
 

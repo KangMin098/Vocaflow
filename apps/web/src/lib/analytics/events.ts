@@ -33,7 +33,7 @@ export type PublicEvent =
   | { name: 'course_viewed'; props: { enrolled: boolean; priority: 'plan' | 'course' | 'unavailable' } }
   | { name: 'course_action'; props: { action: 'register' | 'open' | 'next' | 'pause' | 'skip'; budget: 20 | 40 | 60 } }
   | { name: 'kids_viewed'; props: { surface: 'home' | 'course' | 'complete' | 'offline' } }
-  | { name: 'kids_action'; props: { action: 'start' | 'resume' | 'listen' | 'answer' | 'advance' | 'exit' | 'adult_open' | 'profile_preview' | 'complete' | 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit' | 'device_open' | 'device_sound' | 'device_record' | 'device_replay' | 'device_install' | 'space_open' | 'map_open' | 'assessment_open' | 'guardian_schedule' | 'guardian_preview' | 'guardian_accessibility' | 'guardian_notifications' | 'guardian_worksheets' | 'guardian_export' | 'magazine_open' | 'magazine_select' | 'chant_select' | 'story_select' | 'free_choice_open' | 'free_choice_select' | 'challenge_open' | 'challenge_complete' | 'read_aloud_open' | 'read_aloud_replay' | 'offline_prepare' | 'offline_unlock' | 'offline_sync' | 'guardian_account' | 'friends_open' | 'review_listen' | 'once_more' | 'word_find_open' | 'chant_sing' | 'letter_play_open' | 'open_video_open' | 'open_video_right' | 'open_video_retry' | 'open_video_complete'; activity: 'none' | 'listen' | 'trace' | 'initial' | 'repeat' | 'book' | 'listen-order' | 'listen-color' | 'listen-find' | 'sound-compare' | 'listen-move' | 'picture-card' | 'picture-match' | 'word-find' | 'word-bingo' | 'chant' | 'final' | 'case-match' | 'missing-letter' | 'letter-tiles' | 'spell-pick' | 'sentence-picture' | 'rhyme-match' | 'read-pick' | 'scene-order' | 'sentence-blank' | 'odd-one-out' | 'word-change' | 'sentence-build' | 'read-match' | 'word-sort' | 'sight-pop' | 'initial-sort' | 'learned-listen' | 'learned-read' | 'learned-say' | 'minimal-pair' | 'listen-story' | 'read-alone' | 'say-picture' | 'say-frame' | 'write-picture' | 'write-frame' } }
+  | { name: 'kids_action'; props: { action: 'start' | 'resume' | 'listen' | 'answer' | 'advance' | 'exit' | 'adult_open' | 'profile_preview' | 'complete' | 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit' | 'device_open' | 'device_sound' | 'device_record' | 'device_replay' | 'device_install' | 'space_open' | 'map_open' | 'assessment_open' | 'guardian_schedule' | 'guardian_preview' | 'guardian_accessibility' | 'guardian_notifications' | 'guardian_worksheets' | 'guardian_export' | 'magazine_open' | 'magazine_select' | 'chant_select' | 'story_select' | 'free_choice_open' | 'free_choice_select' | 'challenge_open' | 'challenge_complete' | 'read_aloud_open' | 'read_aloud_replay' | 'offline_prepare' | 'offline_unlock' | 'offline_sync' | 'guardian_account' | 'friends_open' | 'review_listen' | 'once_more' | 'word_find_open' | 'chant_sing' | 'letter_play_open' | 'open_video_open' | 'open_video_right' | 'open_video_retry' | 'open_video_complete' | 'scene_shown' | 'scene_late' | 'scene_art' | 'scene_wrong' | 'scene_story'; activity: 'none' | 'listen' | 'trace' | 'initial' | 'repeat' | 'book' | 'listen-order' | 'listen-color' | 'listen-find' | 'sound-compare' | 'listen-move' | 'picture-card' | 'picture-match' | 'word-find' | 'word-bingo' | 'chant' | 'final' | 'case-match' | 'missing-letter' | 'letter-tiles' | 'spell-pick' | 'sentence-picture' | 'rhyme-match' | 'read-pick' | 'scene-order' | 'sentence-blank' | 'odd-one-out' | 'word-change' | 'sentence-build' | 'read-match' | 'word-sort' | 'sight-pop' | 'initial-sort' | 'learned-listen' | 'learned-read' | 'learned-say' | 'minimal-pair' | 'listen-story' | 'read-alone' | 'listen-read' | 'say-picture' | 'say-frame' | 'write-picture' | 'write-frame' } }
   | { name: 'csat_summary_opened'; props: { evidence_count: number; conditions_count: number } }
   | { name: 'csat_summary_explored'; props: { action: 'stage' | 'evidence' | 'condition'; index: number } }
   /** `/fit` 진입 — 퍼널의 분모 */
@@ -443,6 +443,8 @@ export type PublicEvent =
   // 자리 · 정오 · 점수 · 등급 · 회차 · 낱말 · 답 · 강의 문장은 싣지 않는다(csat-guide-events.test.ts 가 고정).
   // DB 허용 목록은 supabase/migrations/20261205162000_funnel_events_csat_guide.sql(개발 DB 적용 · 2026-12-05).
   | { name: 'csat_guide_film'; props: { how: 'ended' | 'skipped'; scene: number } }
+  /** 각인 층(seq 12) — 대문 필름 · 손동작 · 유형 관문 · 각인판. root = 뿌리(R1~R4 · 없으면 none) · 판정 정오는 싣지 않는다 */
+  | { name: 'csat_imprint'; props: { part: 'film' | 'hand' | 'gate' | 'board'; act: 'shown' | 'ended' | 'skipped' | 'done' | 'replay' | 'open' | 'recalled' | 'first_item'; root: 'R1' | 'R2' | 'R3' | 'R4' | 'none' } }
   | { name: 'csat_guide_sheet_scene'; props: { how: 'completed' | 'skipped'; first_sheet: boolean } }
   | { name: 'csat_guide_first_action'; props: { seconds: number; key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
   | { name: 'csat_guide_next_step'; props: { key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
@@ -670,6 +672,9 @@ export type PublicEvent =
     }
   /** Play 소리 해시 대조 실패(B5) — 이유 · 클립 종류만. 클립 id·책 id 는 보내지 않는다. */
   | { name: 'play_stem_step'; props: { step: number; island: number } }
+  /** 보완 10.4 섬 3 끝 「New words!」 — 열림(몇 번째) · 끝(맞은 수 0~10 · 통과). 낱말·아이 id 는 보내지 않는다. */
+  | { name: 'play_decode_check_opened'; props: { attempt: number } }
+  | { name: 'play_decode_check_done'; props: { attempt: number; correct: number; passed: boolean } }
   | { name: 'play_clip_check'; props: { result: 'mismatch' | 'fetch'; kind: 'guide' | 'word' | 'narration' | 'other' } }
   /**
    * 파닉스(`/phonics`, 초등 V1~V2) — 단원 표 진입. `units` 는 낱말이 한 개 이상인 단원 수(사전 실측).
@@ -913,6 +918,7 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_goal_plan_saved: true,
   csat_goal_plan_kept: true,
   csat_guide_film: true,
+  csat_imprint: true,
   csat_guide_sheet_scene: true,
   csat_guide_first_action: true,
   csat_guide_next_step: true,
@@ -944,6 +950,8 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   play_kid_action: true,
   play_clip_check: true,
   play_stem_step: true,
+  play_decode_check_opened: true,
+  play_decode_check_done: true,
   phonics_viewed: true,
   phonics_board_action: true,
   start_viewed: true,
@@ -1026,5 +1034,5 @@ export function kidsPropsValid(name: string, props: unknown): boolean | null {
   if (name === 'course_viewed') return Object.keys(values).length === 2 && typeof values.enrolled === 'boolean' && typeof values.priority === 'string' && ['plan', 'course', 'unavailable'].includes(values.priority)
   if (name === 'course_action') return Object.keys(values).length === 2 && typeof values.action === 'string' && ['register', 'open', 'next', 'pause', 'skip'].includes(values.action) && typeof values.budget === 'number' && [20, 40, 60].includes(values.budget)
   if (name === 'kids_viewed') return Object.keys(values).length === 1 && ['home', 'course', 'complete', 'offline'].includes(String(values.surface))
-  return Object.keys(values).length === 2 && ['start', 'resume', 'listen', 'answer', 'advance', 'exit', 'adult_open', 'profile_preview', 'complete', 'room_open', 'room_buy', 'room_equip', 'guardian_report', 'guardian_limit', 'device_open', 'device_sound', 'device_record', 'device_replay', 'device_install', 'space_open', 'map_open', 'assessment_open', 'guardian_schedule', 'guardian_preview', 'guardian_accessibility', 'guardian_notifications', 'guardian_worksheets', 'guardian_export', 'magazine_open', 'magazine_select', 'chant_select', 'story_select', 'free_choice_open', 'free_choice_select', 'challenge_open', 'challenge_complete', 'read_aloud_open', 'read_aloud_replay', 'offline_prepare', 'offline_unlock', 'offline_sync', 'guardian_account', 'friends_open', 'review_listen', 'once_more', 'word_find_open', 'chant_sing', 'letter_play_open', 'open_video_open', 'open_video_right', 'open_video_retry', 'open_video_complete'].includes(String(values.action)) && ['none', 'listen', 'trace', 'initial', 'repeat', 'book', 'listen-order', 'listen-color', 'listen-find', 'sound-compare', 'listen-move', 'picture-card', 'picture-match', 'word-find', 'word-bingo', 'chant', 'final', 'case-match', 'missing-letter', 'letter-tiles', 'spell-pick', 'sentence-picture', 'rhyme-match', 'read-pick', 'scene-order', 'sentence-blank', 'odd-one-out', 'word-change', 'sentence-build', 'read-match', 'word-sort', 'sight-pop', 'initial-sort', 'learned-listen', 'learned-read', 'learned-say', 'minimal-pair', 'listen-story', 'read-alone', 'say-picture', 'say-frame', 'write-picture', 'write-frame'].includes(String(values.activity))
+  return Object.keys(values).length === 2 && ['start', 'resume', 'listen', 'answer', 'advance', 'exit', 'adult_open', 'profile_preview', 'complete', 'room_open', 'room_buy', 'room_equip', 'guardian_report', 'guardian_limit', 'device_open', 'device_sound', 'device_record', 'device_replay', 'device_install', 'space_open', 'map_open', 'assessment_open', 'guardian_schedule', 'guardian_preview', 'guardian_accessibility', 'guardian_notifications', 'guardian_worksheets', 'guardian_export', 'magazine_open', 'magazine_select', 'chant_select', 'story_select', 'free_choice_open', 'free_choice_select', 'challenge_open', 'challenge_complete', 'read_aloud_open', 'read_aloud_replay', 'offline_prepare', 'offline_unlock', 'offline_sync', 'guardian_account', 'friends_open', 'review_listen', 'once_more', 'word_find_open', 'chant_sing', 'letter_play_open', 'open_video_open', 'open_video_right', 'open_video_retry', 'open_video_complete', 'scene_shown', 'scene_late', 'scene_art', 'scene_wrong', 'scene_story'].includes(String(values.action)) && ['none', 'listen', 'trace', 'initial', 'repeat', 'book', 'listen-order', 'listen-color', 'listen-find', 'sound-compare', 'listen-move', 'picture-card', 'picture-match', 'word-find', 'word-bingo', 'chant', 'final', 'case-match', 'missing-letter', 'letter-tiles', 'spell-pick', 'sentence-picture', 'rhyme-match', 'read-pick', 'scene-order', 'sentence-blank', 'odd-one-out', 'word-change', 'sentence-build', 'read-match', 'word-sort', 'sight-pop', 'initial-sort', 'learned-listen', 'learned-read', 'learned-say', 'minimal-pair', 'listen-story', 'read-alone', 'listen-read', 'say-picture', 'say-frame', 'write-picture', 'write-frame'].includes(String(values.activity))
 }

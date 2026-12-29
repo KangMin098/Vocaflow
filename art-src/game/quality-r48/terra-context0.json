@@ -1,0 +1,66 @@
+{
+  "input_sha256": "e689cdb2fa07fcc9c404844d4bb23fb894421c37b6182bd6f7662d348b55b83f",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "return",
+      "png_sha256": "19916298e872cb8c1217582db69d4392252aec19ee2e3e5cc05600904875256e",
+      "webp_sha256": "e62c75b131c134c4eb571b9191f0c5edc13a703626842cfeabe472a561cc8ad2",
+      "verdict": "PASS",
+      "reason": "같은 집에서 사과나무를 거쳐 집 쪽으로 돌아오는 경로와 화살표가 보인다."
+    },
+    {
+      "word": "slow",
+      "png_sha256": "5da78d37d4859f438020770f13d04bfae45d16b3c6bce08314e3dfcc1204c6af",
+      "webp_sha256": "77adf55cdc9196b2e3c15b3359c0e006e5cac1874b2fa1c4dde981ee18d414e5",
+      "verdict": "PASS",
+      "reason": "같은 경주 구간에서 앞선 토끼와 덜 이동한 수달을 비교하며 화살표가 수달을 지목한다."
+    },
+    {
+      "word": "kind",
+      "png_sha256": "e72bac3f08cb76116e032ffceacc989982990c6dfdc9432e34cc2e4b35f09030",
+      "webp_sha256": "d66307731eddd910bcf338ae8244d50edcdb76b299be2d2fbf8420c539955b83",
+      "verdict": "PASS",
+      "reason": "손이 닿지 않는 토끼를 위해 곰이 병을 내려 건네는 전후가 구분된다."
+    },
+    {
+      "word": "future",
+      "png_sha256": "bdeb83a0f905279d13a099ec015e97fa20872eb95d7ae6834b17a86d0d7d77ee",
+      "webp_sha256": "200e896c7d8b89a8c8edd19bb01d45f1e4badec855c45c941bd60b3d778e5a32",
+      "verdict": "PASS",
+      "reason": "묘목에서 열매 맺은 나무로 향하는 화살표와 예상 장면이 앞으로의 성장을 나타낸다."
+    },
+    {
+      "word": "late",
+      "png_sha256": "372cecb393fb724483f9430c643420d8bce4e9b326a43adff18422ecdf670c44",
+      "webp_sha256": "0d4f1ed8b537b7993fe02bfeca4bdbd56990e3c101b18390a0e1d170ff3ef8d4",
+      "verdict": "HOLD",
+      "reason": "친구들이 떠난 뒤 도착하는 순서는 읽히지만 두 장면의 배경·동물·식탁이 굵은 평면 윤곽과 단색 위주여서 R41의 종이 재질·두께·빛과 깊이 하한에 미달한다."
+    },
+    {
+      "word": "stay",
+      "png_sha256": "cad2bc8584e24c505055bba287e34041b1726284879c2ad00b4a1c467a413c3f",
+      "webp_sha256": "cf6fc7045f4099792c035ddfd37b5a06f2a93317656b5909ad942d2a27ba443d",
+      "verdict": "PASS",
+      "reason": "낮과 밤에 같은 침대·장소에 계속 있는 모습이 보인다."
+    },
+    {
+      "word": "thirst",
+      "png_sha256": "aa66261277f92a7175e7ce651eb96dc86fbd07a77879e91632a531e384f1eb1f",
+      "webp_sha256": "0db8952974b481e8a15e40e099511c3d6afaee50cff7b0becddbf68617bbb497",
+      "verdict": "PASS",
+      "reason": "땀 흘리는 동물이 빈 물병을 들고 물을 떠올려 목마름이 읽힌다."
+    },
+    {
+      "word": "life",
+      "png_sha256": "7030f555562059c0cfaf000b65f90167571ccadd0435739c26e3968e96f7d045",
+      "webp_sha256": "0e04f7630a4accd680e03fdda0dc1c2d3747b6be7fe48ed2a3c7c2dcdeea36f1",
+      "verdict": "PASS",
+      "reason": "같은 동물의 아기·성체·노년이 화살표로 이어져 생애 흐름이 보인다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "원본 PNG 및 WebP를 직접 보고 110px 밝은 배경과 145px 어두운 배경에서 뜻·가독성·R41 품질을 검토했다. 앱 표시와 동작은 별도다."
+}

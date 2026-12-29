@@ -1831,6 +1831,351 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2017#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "2번 문장의 reactions ... are mixed 가 (A) do not weigh tourism’s environmental influences identically(똑같이 평가하지 않는다)로, 6번 문장의 variations in residents’ feelings 가 (B) take dissimilar postures(서로 다른 태도를 취한다)로 바뀐다.",
+     "confirmed_at": {
+      "note": "(A)는 2번 문장(1번 not all residents 가 보조), (B)는 6번 문장. (A)만 확정하면 ①②③, (B)만 확정하면 ③만 남는다.",
+      "sentence_index": [
+       2,
+       6
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 commonly 가 '흔히 같은'으로 읽힌다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 commonly 는 경제 영향 얘기이고 환경 반응은 엇갈린다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "긍정과 우려가 함께 나와 균형 잡힌 태도로 읽힌다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 일부와 일부가 서로 다른 입장을 취한다는 말이지 한 사람이 균형 잡는 말이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(B) favorable 이 일부 긍정 반응과 맞는다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 인식만 다루고 주민이 영향을 통제한다는 말은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(B) conflicting 이 mixed 와 뜻이 가깝다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 원인을 돌리는 인식 동사와 통제는 같은 뜻이 아니다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 1번 한 성분 바꾸기→방향·극성 뒤집기"
+  },
+  {
+   "item_id": "2022#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "confirms": "(A) least 는 'a minimal number of generalizations' + 'the more economical … the deeper' 의 비교급을 그대로 옮긴다. (B) patterns 는 마지막 문장의 regularities 를 바꿔 쓴 말이고, 요약문의 'drawn from individual phenomena' 는 'This view sees the explanation of individual events as primary, with the explanation of generalizations flowing from them' 과 일치한다.",
+     "why_correct": "(A) 칸: 요약문의 '(A) number of principles covering all observations' 는 첫째 견해를 받는데, 그 견해 문장이 'under a minimal number of generalizations' 로 수를 최소화하는 쪽이고 이어지는 'the more economical the systematization, the deeper our understanding' 이 적을수록 낫다는 비교급으로 방향을 못박으므로 least 다 — fixed·limited 는 이 비교급을 담지 못한다. (B) 칸: 다른 문장이 준다 — 마지막 문장 'the explanation of scientific generalizations comes from the causal mechanisms that produce the regularities' 의 regularities 와 'sees the explanation of individual events as primary' 가 개별 현상에서 끌어낸 규칙성을 가리키므로 general patterns 다.",
+     "confirmed_at": {
+      "note": "(A)는 minimal 과 the more economical 두 자리가 함께 확정하고, (B)는 마지막 문장의 regularities 가 단독으로 확정한다 — (A)가 정답과 같은 오답 ⑤ least … assumptions 가 있으므로 (B)를 마지막 문장에서 따로 확인해야 한다",
+      "sentence_index": [
+       2,
+       4,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "fixed 가 법칙 틀과 어울려 보인다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 더 줄일수록 좋다는 비교급이라 고정과 뜻이 다르다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "under a minimal number of generalizations",
+     "why_tempting": "limited 가 minimal 의 바꿔 쓰기처럼 들린다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 제한은 상한일 뿐 최소로 줄인다는 뜻을 담지 못한다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "an economical framework of laws or generalizations",
+     "why_tempting": "laws 가 지문 낱말처럼 느껴진다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 laws 는 첫 견해 자리 낱말이고 둘째 견해는 규칙성이다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 가정이 과학철학에 자연스럽다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 규칙성이라 했지 가정이라 하지 않았다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 2번 한 성분 바꾸기→지문 밖에서 끌어오기 · 3번 한 성분 바꾸기→부분을 전체로 올리기"
+  },
+  {
+   "item_id": "M2509#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "(A) represents 는 2번 문장 one call for one message 의 대응 관계(울음 하나가 메시지 하나를 나타냄)를 동사로 바꾼 것이고, (B) finite 는 인용의 a restricted number of sounds 의 restricted number 를 set 앞 형용사로 옮긴 것이다.",
+     "confirmed_at": {
+      "note": "(A) 자리는 symbolizes·expresses 도 성립하므로 판별 칸은 (B)다.",
+      "sentence_index": [
+       2,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(A) symbolizes 가 그럴듯하다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 언어마다 소리 수를 말할 뿐 보편성은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "fixed 가 정해진 개수와 겹친다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 울음은 메시지를 그대로 나타내 왜곡과 뜻이 다르다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A) expresses 가 맞고 novel 이 무한 메시지 인상과 맞다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 새 소리를 들여오는 것은 동물 체계의 성질이다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "사람 말이 훨씬 우월하다는 인상과 이어진다.",
+     "how_to_reject": "(B) 낱말 방향을 맞대면 지문은 소리 집합이 적다는 점을 강조해 복잡하다와 반대다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 3번 한 성분 바꾸기→없는 서술 얹기"
+  },
+  {
+   "item_id": "M1809#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "confirms": "(A) loose 는 첫 문장의 they lack input as well as outreach 와 둘째 문장의 for lack of ties to possible allies elsewhere in the city 를 받는다(요약문의 한정어가 ties to the outside 이므로 바깥과의 유대가 기준이다). (B) profit 은 다섯째 문장의 members benefit from a constant flow of new information 을 받는다.",
+     "why_correct": "(A) 칸: 2번째 문장 'for lack of ties to possible allies elsewhere in the city' 가 결속이 강한 동네의 바깥 연결을 lack 으로 규정하므로 'whose (A) ties to the outside' 에는 loose 가 온다 — close 를 넣으면 같은 요약문의 'restrict them within their boundaries' 라는 결과가 나오지 않는다. (B) 칸: 다른 문장이 준다 — 5번째 문장 'But members benefit from a constant flow of new information' 이 요약문의 '(B) from exposure to new information' 과 전치사 from 까지 같은 모양이라 benefit 에 해당하는 profit 이다. stem 은 from 이 맞아도 이득이 아니라 기원을 말하게 된다.",
+     "confirmed_at": {
+      "note": "(A)만 같은 오답 ②③(loose … stem / withdraw)이 있으므로 (B)는 5번째 문장의 benefit 에서 따로 확인해야 한다",
+      "sentence_index": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 stem from 숙어가 자동으로 떠오른다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 이득을 얻는다고 해 비롯된다와 뜻이 다르다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "결속이 약하다는 부정 문장이 있다.",
+     "how_to_reject": "(B) 낱말 방향을 지문과 맞대면 But 뒤에서 이득을 얻는다고 해 물러난다와 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 맞고 결속이 높다는 문장이 있다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 긴밀한 것은 안쪽 결속이고 칸은 바깥 유대를 꾸민다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "neighborhoods with the highest levels of solidarity",
+     "why_tempting": "강한 결속과 형성의 인상과 어울린다.",
+     "how_to_reject": "두 칸 모두 대응 문장과 뜻이 달라, (A)는 바깥 유대가 아니고 (B)는 이득을 담지 못한다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 5번 한 성분 바꾸기→방향·극성 뒤집기"
+  },
+  {
+   "item_id": "M2006#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "confirms": "(A) pretended 는 첫 문장의 wanted to be seen as pro-environmental but who did not really intend to change their behavior 와 둘째 문장의 a public relations term 을 받는다. (B) actualize 는 셋째 문장 use the term in a serious manner 와 마지막 문장의 폐기물·오염·탄소 배출 감축 과제를 받는다.",
+     "why_correct": "(A) 칸: 첫 문장 'wanted to be seen as pro-environmental but who did not really intend to change their behavior' 가 초기 사용자를 보이기만 하고 행동할 뜻은 없던 쪽으로 규정하므로 'who (A) to be eco-conscious' 에는 pretended 가 온다 — attempted 로는 but 뒤의 did not really intend 가 설명되지 않는다. (B) 칸: 다른 문장이 준다 — 3번째 문장 'started to use the term in a serious manner' 와 마지막 문장 'making the company more efficient by reducing wastes and pollution' 이 뒤 시기 사용자가 생각을 실제 업무로 옮겼음을 보이므로 actualize 다.",
+     "confirmed_at": {
+      "note": "(A)만 같은 오답 ② pretended … disregard 가 있으므로 (B)는 3·5번째 문장에서 따로 확인해야 한다",
+      "sentence_index": [
+       1,
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 앞의 냉소 어조가 이어질 듯하다.",
+     "how_to_reject": "(B) 낱말 방향을 지문과 맞대면 뒤 시기는 진지하게 실제 감축을 맡아 부정 동사와 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "but who did not really intend to change their behavior",
+     "why_tempting": "(B)가 맞아 절반이 같다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 그렇게 보이길 원했다고 해 거부했다와 뜻이 다르다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "but who did not really intend to change their behavior",
+     "why_tempting": "강한 두 낱말이 대비를 선명하게 한다.",
+     "how_to_reject": "(A)는 보이길 원했다와 다르고, (B)도 구체적 감축 과제와 같은 뜻이 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "attempted 가 wanted 와 겹쳐 보인다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 되려고 시도했다는 뜻이라 바꿀 뜻이 없었다와 부딪친다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 4번 한 성분 바꾸기→방향·극성 뒤집기"
+  },
+  {
+   "item_id": "M2406#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "코알라 먹이 예에서 diet 가 끌려 나온다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 지문은 제약이라 개선과 반대이고, 먹이는 한 예의 세부다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "(A) obstacle 은 인용의 constraints 와 5번 문장 constrain 을 적응력에 대한 장애로 옮겼고, (B) surroundings 는 인용의 its environment 를 바꿔 쓴 것이다.",
+     "confirmed_at": {
+      "note": "두 열 모두 정답과 같은 뜻의 오답 낱말이 없어 한 칸만 확인해도 ②로 닫힌다.",
+      "sentence_index": [
+       4,
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "genes 가 첫 문장 낱말이다.",
+     "how_to_reject": "(A) 낱말의 좋고 나쁨을 맞대면 성공처럼 보여도 제약이라는 반전을 놓쳤다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "전문어라 틀린 데가 없어 보인다.",
+     "how_to_reject": "(A) 조절자는 제한의 뜻을 담지 못하고 (B) 기제는 지문에 없으며 자리는 환경이다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "traits 가 characteristics 와 같은 뜻이다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 특성은 제약을 주는 쪽이지 맞춤이 일어나는 자리가 아니다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 4번 한 성분 바꾸기→지문 밖에서 끌어오기"
+  },
+  {
+   "item_id": "2022#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "confirms": "(A) least 는 'a minimal number of generalizations' + 'the more economical … the deeper' 의 비교급을 그대로 옮긴다. (B) patterns 는 마지막 문장의 regularities 를 바꿔 쓴 말이고, 요약문의 'drawn from individual phenomena' 는 'This view sees the explanation of individual events as primary, with the explanation of generalizations flowing from them' 과 일치한다.",
+     "why_correct": "(A) 칸: 요약문의 '(A) number of principles covering all observations' 는 첫째 견해를 받는데, 그 견해 문장이 'under a minimal number of generalizations' 로 수를 최소화하는 쪽이고 이어지는 'the more economical the systematization, the deeper our understanding' 이 적을수록 낫다는 비교급으로 방향을 못박으므로 least 다 — fixed·limited 는 이 비교급을 담지 못한다. (B) 칸: 다른 문장이 준다 — 마지막 문장 'the explanation of scientific generalizations comes from the causal mechanisms that produce the regularities' 의 regularities 와 'sees the explanation of individual events as primary' 가 개별 현상에서 끌어낸 규칙성을 가리키므로 general patterns 다.",
+     "confirmed_at": {
+      "note": "(A)는 minimal 과 the more economical 두 자리가 함께 확정하고, (B)는 마지막 문장의 regularities 가 단독으로 확정한다 — (A)가 정답과 같은 오답 ⑤ least … assumptions 가 있으므로 (B)를 마지막 문장에서 따로 확인해야 한다",
+      "sentence_index": [
+       2,
+       4,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "fixed 가 법칙 틀과 어울려 보인다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 더 줄일수록 좋다는 비교급이라 고정과 뜻이 다르다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "under a minimal number of generalizations",
+     "why_tempting": "limited 가 minimal 의 바꿔 쓰기처럼 들린다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 제한은 상한일 뿐 최소로 줄인다는 뜻을 담지 못한다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "an economical framework of laws or generalizations",
+     "why_tempting": "laws 가 지문 낱말처럼 느껴진다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 laws 는 첫 견해 자리 낱말이고 둘째 견해는 규칙성이다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 가정이 과학철학에 자연스럽다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 규칙성이라 했지 가정이라 하지 않았다."
+    }
+   ],
+   "basis": "오답 이름 재판정 3차(2026-12-23 13:06 승인) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
   }
  ]
 }

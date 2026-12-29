@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u2-p1.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Remove the visible sun glow; keep the cream paper wall plain and evenly lit, with no other objects.",
+    "note": "엄마는 원화와 같은 연보라색 옷과 흰 꽃을 하고 탁자 뒤에서 웃고 있습니다. 하지만 배경에 해처럼 보이는 빛 번짐이 있고, 목록은 눈에 보이는 해나 하늘의 해빛을 금지합니다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": true,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "엄마 1명",
+      "연보라색 옷",
+      "흰 꽃 1개",
+      "빈 나무 탁자 1개",
+      "크림색 배경",
+      "해처럼 보이는 밝은 빛 번짐"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u2/p1.r1.png",
+    "image_sha256": "00372e7354b8d5d1b5faf4e6799aca05fcab7eaad85635618a616d1c3a566d70",
+    "list": {
+      "must": [
+        "Mom (mom master), waist up, behind the table, smiling",
+        "the table is empty"
+      ],
+      "not": [
+        "any food",
+        "Pip",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Mom = the mom master (light-purple dress, white flower)",
+        "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+        "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+        "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+        "soup = one round blue bowl of orange-red soup with white steam ribbons",
+        "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+        "cookie = the cookie master",
+        "cake = the cake master, one single cake"
+      ]
+    },
+    "question": {
+      "prompt_ko": "피자는 어느 그림에 있었나요?",
+      "target": "pizza",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 2
+    }
+  }
+}

@@ -1847,6 +1847,104 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2021#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "웃기지 않은 사고를 길게 서술한다.",
+     "how_to_reject": "처음엔 화를 부른 사건도 되풀이해 말하면 유머가 된다는 앞 문장의 사례라 축 안에 있다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "생략이 많고 인용이 끼어 있다.",
+     "how_to_reject": "공유된 사건이 첫 문장의 웃음을 되받고 소속감이 뒤 문장으로 이어진다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "정답 문장은 humor·humorous elements 로 소재를 유지하지만, 효과가 capture people’s attention 이고 무대가 commercials 여서 문장 5(②)의 a sense of belonging, 문장 7(④)의 bonds among organization members 같은 구성원 사이의 관계를 말하지 않는다. 떼어 읽으면 참인 상식이라 틀린 진술 찾기로는 걸리지 않는다.",
+     "confirmed_at": {
+      "note": "⑤ 선지 문자열 끝에 각주(* subservient)가 붙어 있으나 원문 선지는 membership in the organization 에서 끝난다.",
+      "sentence_index": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "앞 주장을 중간에 되풀이하는 듯하다.",
+     "how_to_reject": "이 문장의 결속이 앞의 소속감을 일반화하고 뒤 문장의 구성원 자격으로 이어진다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "요구된다·배지 같은 과장된 표현이 있다.",
+     "how_to_reject": "even 이 앞 문장의 결속에서 한 걸음 더 나간 강화를 표시해 고리가 이어진다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 1번 차례 거꾸로 놓기→지문 밖에서 끌어오기 · 5번 겉모양으로 낚기→부분을 전체로 올리기"
+  },
+  {
+   "item_id": "M2606#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "정의에서 온난화로 갑자기 넘어간다.",
+     "how_to_reject": "정의 문장이 이미 녹음과 축소를 끌어들여 추세로 이어진다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "역사 기록 이야기가 문화사 같다.",
+     "how_to_reject": "This 가 앞의 빙하 감소를 받고 지금 크기와 비교하는 증거다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "새 관측 수단과 지명이 나온다.",
+     "how_to_reject": "앞 기록 증거에 두 번째 증거를 더해 축을 받친다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "정답 문장의 주어 rocks and minerals contained in glaciers 는 빙하 소재를 유지하지만, 술어 have become a popular subject of science projects in schools 는 빙하가 줄어드는지·얼마나 빨리 줄어드는지에 대해 아무것도 말하지 않는다. 문장 3~5·7의 술어가 모두 감소를 말하는 것과 대조된다.",
+     "confirmed_at": {
+      "note": "시간 표지 유무는 판별 근거가 아니다 — 문장 4(②)에도 시간 표지가 없다. 근거는 술어가 감소 추세를 말하는지 여부다. 원문의 두 단 배열을 문항 블록에서 읽어 지문과 선지를 확인했다.",
+      "sentence_index": [
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "미래 예측이라 성격이 달라 보인다.",
+     "how_to_reject": "현재 온난화 추세가 앞의 따뜻해지는 기후를 받고 결과를 맺는다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 3번 겉모양으로 낚기→지문 밖에서 끌어오기"
   }
  ]
 }

@@ -1,0 +1,379 @@
+{
+ "rule": "표지 = 그 책의 첫 장면 그림 쪽(글자 없음)을 가리킨다. 열린 바다 12권·주인공 없는 첫 쪽 7권은 새 표지(new/*.webp)를 따로 그렸다(new_cover:true)",
+ "items": [
+  {
+   "island": 5,
+   "story": "unit-fit5-i5-l21-u1",
+   "book": "b276e0ac-088d-4162-97da-aa716de8d1e0",
+   "cover": "art-src/game/story-isl45/unit-fit5-i5-l21-u1/p1.png",
+   "branch": "D1 papercut(읽기만)",
+   "exists": true
+  },
+  {
+   "island": 5,
+   "story": "unit-fit5-i5-l21-u5",
+   "book": "cb4ef8d3-faf1-403e-a815-b0de853c5363",
+   "cover": "art-src/game/story-isl45/unit-fit5-i5-l21-u5/p1.png",
+   "branch": "D1 papercut(읽기만)",
+   "exists": true
+  },
+  {
+   "island": 5,
+   "story": "unit-fit5-i5-l23-u6",
+   "book": "bb73ecb0-8a19-4196-8529-ede4e8567176",
+   "cover": "art-src/game/story-isl45/unit-fit5-i5-l23-u6/p1.png",
+   "branch": "D1 papercut(읽기만)",
+   "exists": true
+  },
+  {
+   "island": 5,
+   "story": "unit-fit5-i5-l25-u3",
+   "book": "f7940790-6100-4053-bf39-146c37b14d44",
+   "cover": "art-src/game/story-isl45/unit-fit5-i5-l25-u3/p1.png",
+   "branch": "D1 papercut(읽기만)",
+   "exists": true
+  },
+  {
+   "island": 5,
+   "story": "unit-fit5-i5-l25-u4",
+   "book": "57937eda-4288-4168-a00c-deed30003acf",
+   "cover": "art-src/game/covers-56/new/i5-l25-u4.webp",
+   "branch": "D1 papercut(읽기만)",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "86521bedf2bf888c0992fda3789939effbf2e73457ca0ad573f152f22a62c68f"
+  },
+  {
+   "island": 5,
+   "story": "unit-fit5-i5-l25-u6",
+   "book": "6b19ece6-39f4-453e-bf84-ffd006f68585",
+   "cover": "art-src/game/story-isl45/unit-fit5-i5-l25-u6/p1.png",
+   "branch": "D1 papercut(읽기만)",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l26-u2",
+   "book": "786a3d9c-519a-4e4d-8094-1a46b8fd393b",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l26-u2/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l26-u3",
+   "book": "15a0b87b-9d02-429b-984e-bce124f9fb47",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l26-u3/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l26-u4",
+   "book": "d5e007e1-bc1f-4116-95d0-221023d81ad1",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l26-u4/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l26-u6",
+   "book": "c1a800fc-a780-42ac-9d95-6e305bfff4aa",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l26-u6/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l27-u1",
+   "book": "181cab0e-087a-4a2c-a266-ffdf8034bf34",
+   "cover": "art-src/game/covers-56/new/i6-l27-u1.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "3618a951fce7c6746440588217a7c99228d63122335f3716720a2e504bd65bc0"
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l27-u2",
+   "book": "0e5be467-75e7-4e1a-aeab-9d65087e1a41",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l27-u2/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l27-u3",
+   "book": "d8085aed-d858-4af0-a818-57eb4d172450",
+   "cover": "art-src/game/covers-56/new/i6-l27-u3.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "5a395382073521e5a380116a0887d5e7547d3ce71f34129e2fd938d08d109e51"
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l27-u4",
+   "book": "de9797dd-1d02-49da-8ee0-f0604a4e4f4a",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l27-u4/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l27-u5",
+   "book": "81ab0f51-427a-4f32-9d61-09438ea28b2f",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l27-u5/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l28-u1",
+   "book": "7ade447b-0a61-41df-9e96-4043c3891025",
+   "cover": "art-src/game/covers-56/new/i6-l28-u1.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "e1150a0342fc5c6269521e243caa78204594b5e7854f028100ae019ffcdbcc08"
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l28-u2",
+   "book": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+   "cover": "art-src/game/covers-56/new/i6-l28-u2.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "b1d13701d4f73143a03e846e520e438e385b8a3c022fac3e2b1fcf8f5c030c9d"
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l28-u3",
+   "book": "5482ab47-211f-44f5-a249-173b465647c4",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l28-u3/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l28-u4",
+   "book": "0146d265-3a5a-4931-9fde-d0b057429da6",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l28-u4/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l28-u5",
+   "book": "10b08213-1d30-4acd-9de8-cd2b5135e584",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l28-u5/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l28-u6",
+   "book": "6d8e3e0a-117c-4083-8a0f-b4b20fa9dd4b",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l28-u6/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l29-u1",
+   "book": "8950cce7-64b4-44d7-b3fc-23b8e20401eb",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l29-u1/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l29-u2",
+   "book": "13f1b73c-6609-493d-88b6-9f49ca9ccdae",
+   "cover": "art-src/game/covers-56/new/i6-l29-u2.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "91c273d45fb67c7b6875f056a9a6c1fcd8a844db21f274e891211fb7749ea59c"
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l29-u6",
+   "book": "eaa069f6-14cc-449a-bf80-48aa81c44a8d",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l29-u6/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l30-u1",
+   "book": "80743106-3c9d-4ba0-9f08-9ea9ff317e2e",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l30-u1/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l30-u2",
+   "book": "80627327-0164-4b6e-b161-39431ba14846",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l30-u2/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l30-u3",
+   "book": "8bdefc0a-5cb5-4d2b-a8e3-360271f73ae3",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l30-u3/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l30-u4",
+   "book": "d9a0a204-3e85-49c2-9c43-f73f06096b65",
+   "cover": "art-src/game/covers-56/new/i6-l30-u4.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "d1e93fbd5cfd9986a028b94823d29978608cb9381de1fb5202a51274f2426b45"
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l30-u5",
+   "book": "dc3739ac-f1ec-49f6-af84-6b6b71328c48",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l30-u5/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": 6,
+   "story": "unit-fit6-i6-l30-u6",
+   "book": "3ea0414b-11c2-44f7-a420-17cbe081dd76",
+   "cover": "art-src/game/story-isl6/unit-fit6-i6-l30-u6/p1.webp",
+   "branch": "D3 world-b",
+   "exists": true
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-a-1",
+   "title": "The Last Bus",
+   "cover": "art-src/game/covers-56/new/own4-a-1.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "6241da007e9f2f6d84b93201ff92e4300c18078fc463e817b6ee32c8407485d3"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-a-2",
+   "title": "The Little Red Ferry",
+   "cover": "art-src/game/covers-56/new/own4-a-2.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "149e8343b8d5b20626ffffffc15a4524decc0bb02305b48bc3d017df0d7fd8ad"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-a-3",
+   "title": "Ari's First Train",
+   "cover": "art-src/game/covers-56/new/own4-a-3.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "cfa1286b499f0a5d0d375d6eca6e7c9a4d4f5c60ab4496b5209f0dacad6cc089"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-b-1",
+   "title": "Rain Soup",
+   "cover": "art-src/game/covers-56/new/own4-b-1.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "3003d8d6462d2b5c3c7fd07ef5bd57ff458a610449a0f008093da197a8aaba9d"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-b-2",
+   "title": "The List That Changed",
+   "cover": "art-src/game/covers-56/new/own4-b-2.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "4b6f2a878b9dc20ed21b1b6faa8393b8a7df4ba942628fccfd523602fdde9e59"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-b-3",
+   "title": "Who Is Up Early?",
+   "cover": "art-src/game/covers-56/new/own4-b-3.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "b52575d32080657484b3fe51e5e92cfc383946444f334fb1560ac49eaa020c76"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-c-1",
+   "title": "Mina Draws a Map",
+   "cover": "art-src/game/covers-56/new/own4-c-1.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "6148bc6611d47d27f13b64e1b83b2373706765fc3d40b2e563936fe447927af7"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-c-2",
+   "title": "The Shadow Clock",
+   "cover": "art-src/game/covers-56/new/own4-c-2.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "5d0ef03875bd155976ea2f392dfdedfd5190f942f4e6c89d307fce526f70f3e8"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-c-3",
+   "title": "Sora's Bean Diary",
+   "cover": "art-src/game/covers-56/new/own4-c-3.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "536cc76413be2c24649175445f57595a3273f008192e6b4639d5b47bb2b39dae"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-d-1",
+   "title": "The Tiny Helpers at Night",
+   "cover": "art-src/game/covers-56/new/own4-d-1.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "b87a4f0c5280055fa19fac712067e4635247163f5ac0627fea8bd47dd7a562ef"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-d-2",
+   "title": "Kapi and the River Friend",
+   "cover": "art-src/game/covers-56/new/own4-d-2.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "db9d032de468efbbdc7d69d8aa8201624f12d351d71cdd1f65d4c6df5305fb90"
+  },
+  {
+   "island": "open-sea",
+   "story": "own4-d-3",
+   "title": "Heungbu and the Little Swallow",
+   "cover": "art-src/game/covers-56/new/own4-d-3.webp",
+   "branch": "D3 world-b",
+   "exists": true,
+   "new_cover": true,
+   "sha256": "7a2590f180f21e15dd6cbd6035df0ad9c20713d73c9cc64d2b984ccb4e17732a"
+  }
+ ]
+}

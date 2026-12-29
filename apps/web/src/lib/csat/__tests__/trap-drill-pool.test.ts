@@ -14,10 +14,9 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { DRILL_SIZE, loadTrapDrill } from '../drill-loader'
-// 풀은 옛 함정 이름으로 굽는다 — 갈래로 합치기 전 원본 줄과 맞댄다
-import { RAW_TRAPS as TRAPS, UNIVERSAL_MIN_TYPES } from '../trap-atlas'
+import { RAW_TRAPS as TRAPS, UNIVERSAL_MIN_TYPES, isUniversal, wideTypes } from '../trap-atlas'
 
-const UNIVERSAL = TRAPS.filter((t) => t.types >= UNIVERSAL_MIN_TYPES)
+const UNIVERSAL = TRAPS.filter(isUniversal)
 import { OPTION_COUNT, leaksAnswer, type DrillCard } from '../trap-drill'
 
 const POOL = path.join(process.cwd(), 'src/lib/csat/drill-data/pool.json')
@@ -29,7 +28,7 @@ const raw = JSON.parse(fs.readFileSync(POOL, 'utf8')) as {
 }
 
 describe('구운 풀', () => {
-  it('충분히 크고 함정 아홉을 다 덮는다', () => {
+  it('충분히 크고 범용 함정을 다 덮는다', () => {
     expect(raw.cards.length).toBeGreaterThan(200)
     const covered = new Set(raw.cards.map((c) => c.answer))
     for (const t of UNIVERSAL) expect(`${t.key}:${covered.has(t.key)}`).toBe(`${t.key}:true`)
@@ -44,7 +43,7 @@ describe('구운 풀', () => {
     // 그 값이 여기와 어긋나면 풀에 범용 아닌 함정이 섞이거나 빠진다.
     const minTypes = Math.min(...[...new Set(raw.cards.map((c) => c.answer))].map((k) => {
       const t = TRAPS.find((x) => x.key === k)
-      return t ? t.types : 0
+      return t ? wideTypes(t) : 0
     }))
     expect(minTypes).toBeGreaterThanOrEqual(UNIVERSAL_MIN_TYPES)
   })

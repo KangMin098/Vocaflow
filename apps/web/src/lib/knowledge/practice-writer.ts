@@ -14,6 +14,11 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { HelpLevel, PracticePhase } from './practice'
 
+/** 기록이 받는 학습 단계 — 기존 화면(PracticePhase)에 교재 뷰어의 혼자 하기(post) · 다시 만나기(delayed)를 더한다. 화면마다의 입력 검사는 그대로다 */
+export type WritePhase = PracticePhase | 'post' | 'delayed'
+/** 기록이 받는 도움 수준 — DB 가 받는 'hint' 를 더한다. 기존 화면의 parseClientMeta 는 여전히 'hint' 를 거절한다 */
+export type WriteHelpLevel = HelpLevel | 'hint'
+
 export interface AttemptWrite {
   userId: string
   taskKey: string
@@ -22,8 +27,8 @@ export interface AttemptWrite {
   contentHash: string
   /** 학습 활동 — practice(원리 연습) · theater(기출 문항 화면의 확인 과제) */
   activity: 'practice' | 'theater'
-  phase: PracticePhase
-  helpLevel: HelpLevel
+  phase: WritePhase
+  helpLevel: WriteHelpLevel
   synthetic: boolean
   clientMutationId: string
   clientSessionId: string

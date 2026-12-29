@@ -1,0 +1,234 @@
+{
+  "input_sha256": "d4377cc26080803063dddb083879fff4d2b036b6aa4a52c13589f3f87d98e0e1",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "late_verdict": "PASS",
+  "late_findings": "네 활동의 두 폭 모음에서 late 그림이 표시되고 답 선택지와 잘림 없이 구별된다. 원화의 앞선 독립 판정에 묶인 WebP SHA와 현재 바이트가 일치한다.",
+  "ring_bytes_verdict": "PASS",
+  "ring_bytes_findings": "현재 ring WebP SHA가 판정된 최종 셀 및 picture.json의 sheetSha256과 일치한다. 이 검사는 바이트 결속이며 실제 수업 화면에서 ring이 보였다는 판정이 아니다.",
+  "ring_display_verdict": "NOT_VERIFIED",
+  "screen_verdict": "HOLD",
+  "screen_findings": "제시된 38개 화면의 공통 조작부는 두 폭에서 눈에 띄는 잘림이나 겹침 없이 보이나, i3-l13-u1 평가에 name 빈 보기 칸이 있다. 그림 내용 누락 때문에 전체 표시 PASS로 세지 않는다. 일부 기존 평면 그림은 종이 무대와 재질 차이가 있으므로 모든 그림의 R41 전체 품질 수용도 아니다.",
+  "name_blank": {
+    "verdict": "HOLD",
+    "captures": [
+      "output/course-r43/shuffled/i3-l13-u1/1024x768-reduced-quiz-4.jpg",
+      "output/course-r43/shuffled/i3-l13-u1/1180x820-normal-quiz-4.jpg"
+    ]
+  },
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/check500.jpg",
+      "sha256": "4817950c6031f520c0c4bf0ede5b1d6eaa32cdc13d4d56a6b514ef0892e7fef2"
+    },
+    {
+      "path": "output/course-r43/r2/check5012.jpg",
+      "sha256": "e1afd496765f3634f3586695ee4324d986c297191c032b445ef1effeb2fb65e4"
+    },
+    {
+      "path": "output/course-r43/r2/check5024.jpg",
+      "sha256": "f4653fb90533c3e32d92f55f628f89a5a64869127a945d052d987bc7943e416e"
+    },
+    {
+      "path": "output/course-r43/r2/check5036.jpg",
+      "sha256": "91eb39fcaaff8c79aa8cc38fe0cb645d4c0903f139ee52beff3c83433ecb9e55"
+    }
+  ],
+  "capture_bindings": [
+    {
+      "path": "output/course-r43/r2/late/1024-late0-1.jpg",
+      "sha256": "4ca107950bdc90d48564affa75a4368276322e67be4d80cdc8266c9162e11679"
+    },
+    {
+      "path": "output/course-r43/r2/late/1024-late1-1.jpg",
+      "sha256": "27cee8945be44634b003ffb4ec90301f1e8a96924cb8553c2909c4c04207ce29"
+    },
+    {
+      "path": "output/course-r43/r2/late/1024-late2-1.jpg",
+      "sha256": "571a501b8c2716fd0b62a0d25bb7965b804f7aba8b177a3891884cdc5b351bed"
+    },
+    {
+      "path": "output/course-r43/r2/late/1024-late3-1.jpg",
+      "sha256": "2be94ebf75d29c36baff35fde2d5b349e2148145a3df60bb903fd30ffc7d267a"
+    },
+    {
+      "path": "output/course-r43/r2/late/1180-late0-1.jpg",
+      "sha256": "f9bd1739950caad92caaacd2f6e4d414ad8e9715a24f5e4f479db00c4f81c6cd"
+    },
+    {
+      "path": "output/course-r43/r2/late/1180-late1-1.jpg",
+      "sha256": "53b43e4fc1d2a20f07dacb54514f0498cd24136a60406dd19d87b01ae524c3c4"
+    },
+    {
+      "path": "output/course-r43/r2/late/1180-late2-1.jpg",
+      "sha256": "16b542dd7acba3f13741c1444c8836e875bf99f2f9e6fd3c99dd8dfac891977e"
+    },
+    {
+      "path": "output/course-r43/r2/late/1180-late3-1.jpg",
+      "sha256": "b469129c5b1fc98e383515bcb7051c89b6a2b37852e9bee46b8bc08133c60b27"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1024x768-reduced-quiz-0.jpg",
+      "sha256": "e0b698c9f93d2a9e4721c8430b02f3db49ab1784983767b3aa835a14b7311e76"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1024x768-reduced-quiz-1.jpg",
+      "sha256": "159122b27968ab8989aefa8e7c1843d7f9938103c66fb89f1c1f05b99bc7b6db"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1024x768-reduced-quiz-2.jpg",
+      "sha256": "825b7c00b348575c622bb45f045f0a03de055794240b8179547f4dbbb7f65feb"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1024x768-reduced-quiz-3.jpg",
+      "sha256": "a1af14cbd59945d19c05aea75ff8f1de3a2eb4af41e6905c9279b7af2df5ae57"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1024x768-reduced-quiz-4.jpg",
+      "sha256": "14ea51bd509af7f5c0749611c0a42805a3bcf04f7adf7c5fa77cccd4ce384b3a"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1180x820-normal-quiz-0.jpg",
+      "sha256": "df2eb0e3a8e9bbcfb42759460b97c4b28128a32168871ef49817c9d333864dce"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1180x820-normal-quiz-1.jpg",
+      "sha256": "2fcd8e7cda34029c67b9fd4496148ba622fe1756e000257ba4f9e7c4bf1996ea"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1180x820-normal-quiz-2.jpg",
+      "sha256": "25de78075585b4b7eb5ecff4cf23d024f1b3d28b6a0a52a92546cec1c2208d41"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1180x820-normal-quiz-3.jpg",
+      "sha256": "9f383e5ce7a41611176818d235ec0a98217581ff34dfbea683e6b1a541100183"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/1180x820-normal-quiz-4.jpg",
+      "sha256": "5e22cab40baa2d7c4e8e362b219261891d7cbfa104da8d099c32e50d7dc5795f"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1024x768-reduced-quiz-0.jpg",
+      "sha256": "203c358aa95a68dedac3516d6473f99474a6d728067729080e8cb26e410e5952"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1024x768-reduced-quiz-1.jpg",
+      "sha256": "d886ebafe040951843b74aca0125b75ca912fe98d10673651623d750ea28d20f"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1024x768-reduced-quiz-2.jpg",
+      "sha256": "19593529d1265c6dfae299756bf41ab0dbaea4bac12180f72c00542aa174def4"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1024x768-reduced-quiz-3.jpg",
+      "sha256": "f27f78a275a0f7c1548125cadcbcf3b9fae5333099a48fefe794c06868c63595"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1024x768-reduced-quiz-4.jpg",
+      "sha256": "6015513363de3c01bb8e9e84314138085bd06db21750db363db643ff7cbe7458"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1180x820-normal-quiz-0.jpg",
+      "sha256": "5517b7d0d0c753d16c4cb1be9c71ef98acb617d51cd21f52ba1179f9dfa59281"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1180x820-normal-quiz-1.jpg",
+      "sha256": "21a203696dab033d224ef50d919d7a4d846a329c4325f65e9d7734d89cd5fa91"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1180x820-normal-quiz-2.jpg",
+      "sha256": "6d87e39a5bccd7610d2b51e07b9f341cefa3bd722cfd03bcf77105e34c73ccb0"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1180x820-normal-quiz-3.jpg",
+      "sha256": "31b38a67404897c2c0f4f2c5f2225d2df91372f54391d85c2fa542582f157938"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/1180x820-normal-quiz-4.jpg",
+      "sha256": "fc99bcb15350a23fec4517bc3d571275b4c7922d512191204fa312c88b8f06aa"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1024x768-reduced-quiz-0.jpg",
+      "sha256": "2f7783a398f0676e9ffe3f086758726292f65f1aeafd6807bd05f6e32c07359d"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1024x768-reduced-quiz-1.jpg",
+      "sha256": "78794bc27a6503c451d4a4c8b99b4db5d4f053b9aa60ae0e96dbcca7d1fb2299"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1024x768-reduced-quiz-2.jpg",
+      "sha256": "9bd89ffc16c6f925ac731895908dd282220c73fa339ae257285ecc4ed9e911a5"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1024x768-reduced-quiz-3.jpg",
+      "sha256": "5b645f244c8a3ecdba0ef4b94d3eb9bf0fa9b19085327b55e40e85c5a6af8739"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1024x768-reduced-quiz-4.jpg",
+      "sha256": "4b82af790153e1e5d23372e66f1d6f92f014f603f8880cf8d4e0b1228f6c9c0d"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1180x820-normal-quiz-0.jpg",
+      "sha256": "7b765debe1ed19305032f0b36dd71f436c8ff353223b3f4aba1c2eda520bbc18"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1180x820-normal-quiz-1.jpg",
+      "sha256": "9ec28b310e9c9fc5bb03bfde260ef93a6fdc2f707495fee011295c3a75a6e7b1"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1180x820-normal-quiz-2.jpg",
+      "sha256": "4cf6b7a9bc6571995a88737c8829df90f97706750cb3236bbae87db5b62f6c7d"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1180x820-normal-quiz-3.jpg",
+      "sha256": "f34adeca885a1443fa1ab3731d45aa975f2645a707211490cc80d799ea2b068a"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/1180x820-normal-quiz-4.jpg",
+      "sha256": "741f98b00d2fa0243554be460da6328f2d6057440c7da41e074df221fe2a2aec"
+    }
+  ],
+  "verified_sources": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "32850fa301fac3fe6ffdfcfe2f8d73662e166f9dc13d587cf849d08879ea4211"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r50.generated.json",
+      "sha256": "3ba32bfc8ea5020a95fd2fd142b4f7a335e9ba1c853487fed4f8cb65e3c6197f"
+    },
+    {
+      "path": "scripts/play/reviews/blend/ring.picture.json",
+      "sha256": "fbdf3268ef972fec0750e44b644f2188363d3d33b58efee6caef0d58416deada"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r50/late.webp",
+      "sha256": "7e75b1998696ff8ce541f6a53af8a4e09e89f0596352a2fd5121d34ff65a0afe"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r50/ring.webp",
+      "sha256": "052cbda3a96e45837ba5fc3640a402b79494982ddcee857d5c99d73013bfc6a1"
+    },
+    {
+      "path": "output/course-r43/r2/late/results.json",
+      "sha256": "5ed2377f91ba1234faacab2b5a7adbbd82c932c50f0715b3cba489a0bd770d52"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u4/results.json",
+      "sha256": "4ff2b75f1180ffdd403039eecc7af5d6d090c0d30b1f6d5fdc392e962f4122c2"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l11-u6/results.json",
+      "sha256": "655fcb3dcfcf6151e3c6d0115a10c1379496dd755577fcc72a4c850d92fd4f63"
+    },
+    {
+      "path": "output/course-r43/shuffled/i3-l13-u1/results.json",
+      "sha256": "6793328cc7254d03c03192253470ccb02a898e60d12291ecbc6607d6d71099c3"
+    }
+  ],
+  "limitations": [
+    "38개 화면은 4장 모음으로 직접 확인했다.",
+    "실제 음성 재생, 터치·채점, 계정과 실기기는 이번 화면 판정 범위 밖이다."
+  ]
+}

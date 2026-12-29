@@ -1,0 +1,38 @@
+{
+  "input": "art-src/game/I3/home/_wip/home3-mid.r2.webp",
+  "input_sha256": "9e56e45184503193143038eb1622b65a04b2f5c7ef05f68d6e97ec1af6991013",
+  "source_png": "art-src/game/I3/home/_wip/home3-mid.r2.png",
+  "source_png_sha256": "3a20ae47741dd62787acb53b5f94d09288c4f6a33799cf6be3258fb66f28a1e9",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "R2 원화와 인코딩 검토. 실제 앱 표시 재검증은 하지 않았다.",
+  "checks": {
+    "waterfall_revision": {
+      "verdict": "FAIL",
+      "findings": "R1보다 폭포와 받침이 위로 올라갔으나 물보라의 실제 위치는 대략 y=423–464로, 떨어지는 물과 흰 물보라를 모두 y=300–410에 두라는 보정 기준을 충족하지 못한다. R1의 물보라 하단 약 y=526에서 약 60여 픽셀 이동해 요구된 110–120 픽셀보다 작다. 실제 앱 가림 여부는 별도 검증해야 한다."
+    },
+    "path_terrain": {
+      "verdict": "PASS",
+      "findings": "폭포 아래 작은 받침과 왼쪽으로 사라지는 개울 외에 길과 하단 지형 및 중앙 공간은 시각적으로 유지된다. 물길은 길과 교차하지 않는다."
+    },
+    "materials_edges": {
+      "verdict": "PASS",
+      "findings": "종이·펠트 풀, 골판지 받침, 물보라 재질이 기존에 어울린다. PNG 및 WebP는 실제 투명 영역이 있으며 alpha 범위 0–254, 알파 채널 픽셀별 차이 0이다. 눈에 띄는 윤곽 손상은 없다."
+    },
+    "prohibited": {
+      "verdict": "PASS",
+      "findings": "사람·동물·얼굴·캐릭터·문자·로고·표식은 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP의 SHA와 1536×1024 크기를 확인했으며 WebP에서 길과 폭포 형상이 유지된다."
+    }
+  },
+  "verdict": "FAIL"
+}

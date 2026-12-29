@@ -34,7 +34,7 @@ export async function preparePlayOffline(childId: string, now = new Date()): Pro
   let next: PlayOfflinePreparation['next'] = null
   if (!state.promotionLevelId && (state.status === 'course' || state.status === 'done_today') && state.courseId) {
     if (state.status === 'course' && (!rewards || rewards.state.timeBudget.mayContinueCourse)) {
-      const available = await loadKidsCourse(state.courseId, state.courseRevision)
+      const available = await loadKidsCourse(state.courseId, state.courseRevision, childId)
       if (!available.course) throw new PlayOfflineError(503)
       current = { course: available.course, initialIndex: state.activityIndex }
     }
@@ -42,7 +42,7 @@ export async function preparePlayOffline(childId: string, now = new Date()): Pro
     const index = catalog.courses.findIndex(course => course.id === state.courseId)
     const candidate = catalog.courses[index + 1]
     if (index >= 0 && candidate && candidate.unitId === catalog.courses[index].unitId) {
-      next = (await loadKidsCourse(candidate.id, state.courseRevisions?.[candidate.id])).course
+      next = (await loadKidsCourse(candidate.id, state.courseRevisions?.[candidate.id], childId)).course
     }
   }
   const paths = [...new Set([...(current ? courseAssets(current.course) : []), ...(next ? courseAssets(next) : []), ...['start', 'pending', 'error', 'connect'].map(name => `/kids/media/expansion/offline-${name}-v1.wav`)])].sort()
@@ -62,7 +62,7 @@ export async function syncPlayOffline(input: PlayOfflineSyncInput, now = new Dat
   if (!playBundlesEnabled()) throw new PlayOfflineError(503)
   const context = await kidsCurriculumContext(input.childId, now)
   if (context.guardianId !== input.guardianId) throw new PlayOfflineError(403)
-  const available = await loadKidsCourse(input.courseId, input.revision)
+  const available = await loadKidsCourse(input.courseId, input.revision, input.childId)
   if (!available.course) throw new PlayOfflineError(409)
   const course = available.course
   const entries = input.attempts.map((entry, index) => {

@@ -12,6 +12,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { draftDirection } from '../../../apps/web/src/lib/play-content/narration'
+import { normalizeQuotes } from '../../../apps/web/src/lib/play-content/word-tokens'
 import { loadConfig } from '../../kids/voice/queue/config.mjs'
 import { buildScope, scopeSha } from '../../kids/voice/queue/cli.mjs'
 import { totals } from '../../kids/voice/queue/assemble.mjs'
@@ -71,7 +72,8 @@ for (const s of passed.stories) {
     uploads.push({ local: file, object, sha256: h, bytes: buf.length })
     ill.push({ idx: i, url: `${STORAGE}/${object}`, alt: p.text, sha256: h, ...(p.picture.focus ? { focus: p.picture.focus } : {}), ...(p.picture.words ? { words: p.picture.words } : {}) })
   }
-  const words = s.pages.map((p) => p.text).join(' ').match(/[A-Za-z]+(?:'[a-z]+)?/g)?.length ?? 0
+  // 겉 낱말 수 — 서버 play_record_book_read 와 같게(굽은 따옴표 정리 뒤 don't 한 낱말 · build-books.mts 와 같은 식).
+  const words = normalizeQuotes(s.pages.map((p) => p.text).join(' ')).match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)?.length ?? 0
   const meta = { own_story: { round: ROUND, kind: 'unit_fit', story_id: s.id, unit: s.unit, unit_no: s.unitNo, title_ko: s.title_ko ?? null, premeet: s.premeet ?? [], first_course: s.first_course ?? null, question: s.question, review: s.review ?? null, passed_file_sha256: sha(passedRaw) } }
   rows.push(`  (${q(id)}::uuid, ${q('manual')}, ${q(`${PREFIX}${s.unit}`)}, ${q(s.title)}, 'en', ${q('Vocaflow original (own work)')}, true, 'ready', 'kids', 'Vocaflow', ${words}, ${q(JSON.stringify(ill))}::jsonb, ${q(JSON.stringify(meta))}::jsonb)`)
   rowObjs.push({ id, source: 'manual', source_id: `${PREFIX}${s.unit}`, title: s.title, language: 'en', license: 'Vocaflow original (own work)', copyright_safe_in_kr: true, status: 'ready', age_band: 'kids', author: 'Vocaflow', word_count: words, illustrations: ill, curation_metadata: meta })

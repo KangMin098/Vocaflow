@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-animal-homes-p5.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": "2",
+    "fix": "Draw a true mirrored left-and-right pair: the left shoe's toe points left and the right shoe is its mirror image with the toe pointing right (or both toes facing the viewer, mirrored), NOT two identical copies facing the same way.",
+    "note": "원화와 같은 노란 신발 두 짝이고 개수는 2로 맞지만, 두 짝이 똑같이 복제되어 앞코가 모두 왼쪽을 향한 같은 쪽 신발 두 짝이다(한 켤레가 아님).",
+    "gills": null,
+    "shoes": "same-side",
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

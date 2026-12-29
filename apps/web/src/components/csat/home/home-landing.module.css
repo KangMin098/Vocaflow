@@ -78,3 +78,15 @@
 .suggestBadge { margin-left:auto; }
 .map { margin-top:0; }
 @media(max-width:640px) { .suggest { padding:16px; } }
+
+/* 「오늘」 맨 위 세 카드(TodayTopV3)는 옛 띠 위에 떠 있던 카드(home.card · absolute · 화면 한가운데)를 그대로 쓴다 —
+   흐름 안으로 내린다(2026-12-23 실서버 확인: 셋이 한 자리에 겹쳐 대문 필름 위에 떠 있었다). */
+.canvas [data-testid='today-v3'] { margin: 18px 26px 0; }
+.canvas [data-testid='today-v3'] section { position: static; left: auto; top: auto; width: auto; transform: none; }
+
+/* 작업면 양옆 여백(2026-12-25 실제 화면 확인: 카드와 제목이 화면 끝과 메뉴에 붙어 있었다) — 안쪽 카드는 제 바깥 여백을 두지 않는다 */
+.main { padding-inline: clamp(16px, 2.4vw, 36px); }
+.canvas { gap: 20px; }
+.canvas [data-testid='today-v3'] { margin-inline: 0; }
+.explore { margin-inline: 0; }
+.suggest { border: 1px solid var(--bd); border-radius: 18px; }

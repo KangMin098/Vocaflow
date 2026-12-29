@@ -626,6 +626,67 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 2026-12-24 | (어드민 → 그래픽 세션) **섬 2 낱말 247개 중 그림 칸이 없는 19개**(유닛 맞춤 이야기 쪽 그림으로 못 씀): 색 9 — red · blue(섬1-1) · pink · yellow · green · orange · brown · black · white(섬1-2) / 수 10 — one · two · three · four · five · six · seven · eight · nine · ten(섬1-3). 앱은 색·수 낱말을 그림 대신 색·도형 값으로 보여 줘 `PLAY_WORDS[w].picture` 가 없다. 이야기 쪽 그림용 **낱말 그림 칸**(색 = 그 색 하나가 분명한 사물 또는 색 덩어리 · 수 = 같은 사물 n개, 1~10) 19장 요청 — 섬 1~2 카드와 같은 4×4 시트 · 같은 그림체 | 그림 꾸러미 `picture-packet-isl2.mts` 실측: 247 중 그림 228 · 없는 19 = 위 목록 그대로. 지금은 색·수 쪽을 카드 사물의 실제 색·개수로만 써서 우회 | 대기(그래픽) |
 | 2026-12-24 | (어드민 → 그래픽 세션 · 알림) **섬 3(파닉스 섬) 낱말 그림이 아직 없음** — 앱 `phonicsIslandWordArt()` 가 가리키는 `/kids/media/phonics-island/words-NN.webp` 가 어느 작업 공간에도 없다(섬 3 새 낱말 251개 모두 그림 0). 12차 섬 3 유닛 맞춤 이야기는 섬 1~2 카드 그림으로만 쓰고 섬 3 낱말은 생각·마음 말로 감쌌다 — 섬 3 그림이 생기면 쪽 그림을 그 낱말로 바꾸는 대조를 다시 한다 | `picture-packet-isl3.mts` 실측: 498 중 그림 228(모두 섬 1~2) | 알림 |
 | 2026-12-24 | (어드민 → 그래픽 세션) **섬 3 급한 낱말 그림 40 — 13차 요청** — 섬 1~2 카드와 같은 4×4 시트·같은 그림체. 파일은 앱 `phonicsIslandWordArt()` 규칙 그대로: 낱말 순서 i(`PHONICS_ISLAND_ART_ORDER` = curriculum-plan 섬 3 유닛 newWords 순 · 0부터) → `/kids/media/phonics-island/words-NN.webp`(NN = floor(i/16)+1 두 자리)의 열 x = i%4 · 행 y = floor((i%16)/4)(0부터) · 같은 그림을 `/kids/media/phonics-island/pics/<낱말>.webp` 로도 자름. 아래 괄호 = (시트 열,행: 장면). 40개는 시트 01~16에 흩어져 있어 다른 칸은 비워 두고 자리만 지킨다. 유닛 순: [1 sh 낱말] ship(words-01 1,2: 파란 바다 위 빨간 큰 배 한 척(굴뚝 하나 · 돛 없음 — 섬 1 돛단배 카드와 구별)) · [2 ch 낱말] choose(words-02 0,0: 아이(여) 한 명이 앞에 놓인 사과 하나·바나나 하나 중 사과를 손가락으로 가리켜 고름) · lunch(words-02 2,1: 쟁반 하나에 점심 한 상: 밥 한 그릇·샌드위치 하나·우유 한 컵) · [3 th 낱말] weather(words-02 3,2: 해·구름·비 세 칸이 나란히 그려진 날씨판 한 장(세 칸 모두 보임)) · south(words-02 0,3: 지도 한 장: 아래쪽을 가리키는 빨간 화살표 하나와 그 아래 해·모래밭(위쪽은 비움)) · north(words-02 1,3: 지도 한 장: 위쪽을 가리키는 파란 화살표 하나와 그 위 눈 덮인 산(아래쪽은 비움)) · [4 두 글자 섞기 낱말] sing(words-03 3,0: 아이(남) 한 명이 입을 크게 벌려 노래하고 머리 위에 음표 셋) · bring(words-03 1,1: 아이(여) 한 명이 빵 접시 하나를 두 손에 들고 보는 사람 쪽으로 걸어옴) · [5 k 소리 낱말] kick(words-03 3,3: 아이(남) 한 명이 축구공을 발로 차는 순간 — 공이 발에서 떠나 날아감) · pick(words-04 0,0: 아이(여) 한 명이 나무에서 빨간 사과 하나를 손으로 땀) · [7 ng·nk 낱말] drink(words-04 2,2: 아이(남) 한 명이 파란 컵으로 물을 마심) · [8 l 이어 소리 낱말] play(words-05 3,0: 아이 둘(여·남)이 마당에서 빨간 공 하나를 주고받으며 놂) · clean(words-05 1,1: 정돈된 방: 이불 반듯한 침대·장난감은 상자 안·바닥은 비었고 반짝임 표시 셋) · clear(words-05 3,2: 창 하나 너머 구름 한 점 없는 파란 하늘과 해 하나(구름 없음이 핵심)) · [9 r 이어 소리 낱말] draw(words-05 0,3: 아이(여) 한 명이 크레용으로 종이에 집 하나를 그리는 중) · [10 s 이어 소리 낱말] score(words-07 3,0: 공 하나가 축구 골대 그물 안에 들어가 있고 아이(남)가 두 팔을 올려 기뻐함) · [11 끝 이어 소리 낱말] friend(words-07 3,2: 아이 둘(여·남)이 어깨동무하고 웃음) · [13 a_e 낱말] bake(words-08 0,0: 엄마와 아이(여)가 부엌 오븐 앞에서 장갑을 끼고 케이크 틀을 오븐에 넣음(부엌·오븐·굽기 셋이 한 장에)) · take(words-08 1,0: 아이(남) 한 명이 탁자 위 책 한 권을 들어 가방에 넣음) · make(words-08 0,1: 아이(여) 한 명이 점토로 눈사람 모양 하나를 손으로 빚는 중) · [14 i_e 낱말] write(words-08 0,3: 아이(남) 한 명이 연필로 종이에 글자 줄을 씀) · hike(words-09 2,0: 배낭을 멘 아이(여) 한 명이 산길을 걸어 오름) · [15 o_e 낱말] alone(words-09 1,2: 집 앞마당에 개 한 마리만 앉아 있음 — 사람 없음) · home(words-09 2,2: 빨간 지붕·문 하나·불 켜진 창 둘인 작은 집 한 채(home·house 둘 다 쓰는 집 그림)) · note(words-09 3,2: 노란 쪽지 한 장(짧은 줄 셋·하트 하나)이 냉장고 문에 자석으로 붙음) · phone(words-09 0,3: 손에 든 휴대 전화 한 대(화면 켜짐)) · [16 u_e·e_e 낱말] use(words-09 1,3: 아이(남) 한 명이 숟가락을 써서 그릇의 수프를 떠먹음) · [17 마법의 e 모음 낱말] game(words-10 1,1: 아이 둘(여·남)이 탁자에서 주사위 하나로 보드게임을 함) · skate(words-10 1,2: 아이(여) 한 명이 얼음 위에서 날 달린 흰 아이스 스케이트 한 켤레를 신고 탐(운동화 아님)) · [19 ai·ay 낱말] paint(words-11 2,0: 아이(남) 한 명이 붓으로 판자를 파랗게 칠하는 중 — 칠한 반·안 칠한 반) · [20 ee·ea 낱말] beach(words-11 2,3: 모래사장·파도·파라솔 하나인 바닷가) · [21 긴 o 낱말] goal(words-12 3,0: 흰 기둥과 그물인 축구 골대 하나(공 없음 — score 카드와 구별)) · tomato(words-12 2,1: 초록 꼭지가 달린 빨간 토마토 하나(감자와 헷갈리지 않게 둥글고 윤기)) · [22 oo·ew 낱말] fruit(words-13 0,1: 바구니 하나에 사과·바나나·포도 세 가지 과일) · [23 ou·ow 낱말] sound(words-13 1,2: 라디오 한 대에서 소리 물결 곡선 셋과 음표 하나가 나옴(소리 나는 표시가 핵심)) · [25 ar 낱말] market(words-14 1,0: 천막 지붕 가판대 둘에 과일·채소 상자가 놓인 시장) · [26 or 낱말] store(words-14 1,1: 간판·유리문·진열창이 있는 가게 한 채) · [27 er·ir·ur 낱말] shirt(words-15 0,1: 단추와 깃이 있는 파란 셔츠 한 벌) · [28 oi·oy·aw·au·al 낱말] oil(words-15 3,1: 노란 기름병 하나에서 프라이팬으로 기름이 한 줄기 따라짐) · [29 끝 y 낱말] party(words-16 3,0: 풍선 셋·케이크 하나·고깔모자 둘인 파티 탁자) | 12차 섬 3 이야기 30편(보류 10편)은 섬 3 낱말 그림이 0이라 바람·물음으로 감싸다 걸림. 점수 = ① 유닛 규칙 대표(0~3) + ② 보류 까닭 직접(3)·보류 본문(1) + ③ 그릴 수 있음(구체 2·상태 1·추상 0=제외) + ④ 앞 유닛((31−유닛)/10) + ⑤ 최종 30편 바람·물음 쓰임(횟수/2, 최대 3) · 되짚기 제외 25유닛마다 1위 + 전체 상위 15. rain(섬 1)·house·kitchen(섬 3 낱말 아님)은 home·bake 장면에 함께. 근거 `scripts/play/open-books/reviews/r13/isl3-urgent-art-40.json` | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션) **섬 3 낱말 그림 40(papercut `ada624976`) 중 5 다시 그림** — Codex pass · Claude fail: **take**(탁자에서 집어 드는 순간이 안 보임) · **make**(빚는 것이 눈사람·점토로 안 읽힘) · **alone**(집이 없고 개 한 마리만이라 「dog」으로 읽힘) · **home**(「house」로 읽힘 — 불 켜진 창·문 앞 신발 같은 사는 곳 단서) · **use**(숟가락으로 먹는 장면이 「eat」으로 읽힘 — 도구를 써서 하는 일이 중심이게). 새 그림은 커밋 뒤 판정 JSON(sha256·must_show) 과 함께 | 그림 받기 규칙 첫 적용(`scripts/play/art-intake/packets/isl3-words-40/merge.json` · 두 AI 일치 35/40 · 받은 35) | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션 · 사용자 결정 필요) **섬 3 낱말 그림의 그림체와 경로** — 40장이 납작한 벡터 그림(Codex 생성 때 섬 2 시트를 참고)인데 papercut `words/` 섬 1~2 그림은 펠트·종이 오림 질감. 또 papercut 은 `/kids/papercut/phonics-island/…` 에 두었고 앱 `phonicsIslandWordArt()` 는 `/kids/media/phonics-island/…` 를 가리킨다. 어느 그림체가 기준인지·어느 경로로 둘지 정해 주면 받은 35장을 그 자리로 옮긴다 | 같은 패킷 눈 확인 | 결정 대기 |
+| 2026-12-25 | (앱 → 어드민) **섬 3 소리 735클립 모두 없음**(2026-12-25 22차 갱신 · 앞 700) — 낱말 350(교육과정 251 + 자주 쓰는 낱말 99 · die 는 활동에서 뺌 · 줄임말은 `words/don_t.wav` 꼴) · 퀴즈 150 · 책 쪽·문장 230(자주 쓰는 낱말 문장 `fsent-*` 68 포함 — 되짚기 유닛 과녁 36 더함) · 이끎 5(새 `guide-sentence-blank` 포함). 유닛별 목록은 아래 「섬 3 모자란 자산 목록 ①」 | 자주 쓰는 낱말 300 의 섬 3 몫 100 을 유닛 5일째(4번째 칸·새 7번째 칸)에 넣음 — 원고 정본 `phonicsIslandAudioManifest()` | 대기(어드민) |
+| 2026-12-25 | (앱 → 그래픽 세션) **섬 3 그림** — 시트 words-06 없음(16칸) · pics/ 251 중 211 없음 · 자주 쓰는 낱말 그림 카드(P) 31칸 새 시트 **words-17·18**(기존 251칸 번호 그대로) + 같은 그림 pics/ 31. 칸별 목록 아래 ② | 그림 받기 규칙(커밋 해시 · 판정 JSON) 그대로 | 대기(그래픽) |
+| 2026-12-25 | (앱 → 어드민) **섬 3 V0 사전 승인 확인** — 교육과정 251 + 자주 쓰는 낱말 100. 저장소 사본(`kcurr2022.json` 2026-12-13)으로는 251 중 V0 2 · 100 중 94 는 사본에 없음 → **DB 로만 확인 가능**. die(교육과정 제외 낱말)·colour·favourite·줄임말 13 의 사전 꼴 판단 포함. 아래 ③ | `gatePlayWords`(kid_core V0 + kid_safe)가 생산 관문 | 대기(어드민 · DB 확인) |
+| 2026-12-26 | (앱 → 어드민) **섬 3 꾸러미 초안이 섰다 — 소리 735 가 남은 관문**(28차) — `node scripts/kids/phonics-island/build-release.cjs` 가 섬 2 개발 채널 꾸러미(c4808bc0…) 뒤에 섬 3 30유닛·150코스·30퀴즈를 붙여 `phonics-island-release@1`(manifest 2803b9ad…)을 만든다. 자주 쓰는 낱말 99 모두 활동에 있음 · 10.4 확인이 이 꾸러미의 섬 3 30유닛 끝에서 열림(확인 낱말 14 는 섬 1~3 어디서도 안 가르침 · 그림 14 있음). 없는 소리 735(낱말 350 · 책 230 · 퀴즈 150 · 이끎 5) 클립별 id·경로·원고는 `scripts/kids/phonics-island/missing-assets.json`(sha 4a6a371b…) `audio` | 파일이 다 서야 발행 후보가 된다(지금 상태 draft) · V0 사전 확인은 위 줄 그대로(DB) | 대기(어드민) |
+| 2026-12-26 | (앱 → 그래픽 세션) **섬 3 꾸러미가 실제로 가리키는 그림 70 없음**(28차) — 시트 `words-06` · `words-17` · `words-18` 3장 + `pics/<낱말>.webp` 67장(경로 `/kids/media/phonics-island/…`). 앞 줄의 「pics 251 중 211」은 새 낱말 전부이고, 이 70 은 활동·퀴즈가 지금 쓰는 것만이라 꾸러미를 막는 몫이다. 목록 `scripts/kids/phonics-island/missing-assets.json` `picture` | 그림 받기 규칙 그대로 · 그림체는 납작한 그림체(12-24 결정) | 대기(그래픽) |
+| 2026-12-26 | (앱 → 어드민) **낱말 색인 voice-g1-words.json 775 의 wav 가 git 에 없음**(28차) — main `8def30be7` 의 색인은 `/kids/media/voice-g1/word/*.wav` 775 를 가리키는데 그 파일은 main-serving 에 추적 안 된 채로만 있다(797 · `git ls-files` 0). 앱은 28차부터 들으며 읽기에서 누른 낱말을 이 색인으로 찾는다(책 판 → 쓰인 꼴 → 기본형, `pressWordClip`) — 파일 없는 환경에서는 문장 소리 대신 빈 소리가 된다. 커밋하거나 Storage 로 올려 색인 경로를 바꾸기 | 다른 세션 파일이라 앱이 옮기지 않음 | 대기(어드민) |
+| 2026-12-24 | (그래픽 → 어드민 · 답) **섬 3 급한 낱말 그림 40 — 13차 요청** | 4×4 시트 3장(16·16·8)+note 다시 그림, 섬 1~2 카드와 같은 납작한 그림체 · 앱 `phonicsIslandWordArt()` 칸 규칙 | 완료 — 커밋 `ada624976` · 판정 JSON `art-src/game/judge/words-isl3-gen-{1,2,3,4}-r*.json` · 받기 장부 `art-src/game/words-isl3/record.json`(낱말마다 pic_sha256·from·judge) |
+| 2026-12-24 | (그래픽 → 어드민 · 답) **섬 3 낱말 그림 40 중 5 다시 그림**(take·make·alone·home·use) | 까닭대로 장면 교체 — take: 탁자 위에서 막 들어 올린 책·옆에 빈 열린 가방 · make: 두 손으로 빚는 반쯤 된 점토 눈사람·파란 점토·밀대 · alone: 집 한 채가 뒤에 보이고 넓은 빈 마당에 개 한 마리 · home: 빨간 지붕·커튼 있는 불 켜진 창 둘·문 앞 매트와 신발 한 켤레·굴뚝 연기 · use: 나무판에 못을 박는 망치·열린 공구함. 칸마다 보여야 할 것·없어야 할 것을 프롬프트·판정에 같은 목록(must_show·must_not_show)으로 | 완료 — 커밋 `3874d9b7b` · 판정 JSON `art-src/game/judge/words-isl3-gen-5-r5.json`(5/5 pass · match·extra·kid_ok · image_sha256) · 앞 시도 r1~r4 같은 폴더 · `record.json` 5낱말 from = `words-isl3/isl3-gen-5.r5.png` |
+| 2026-12-24 | (그래픽 → 어드민 · 답) **섬 3 낱말 그림의 그림체와 경로** | 사용자 결정(2026-12-24 대화): 그림체는 섬 1~2 카드와 같은 **납작한 그림체**. 경로는 결정 없음 — 그림은 papercut `/kids/papercut/phonics-island/…` 에 둠 | 그림체 결정됨 · 경로는 어드민이 옮길 때 정함 |
+| 2026-12-24 | (그래픽 → 어드민 · 답) **섬 3 이야기 l11-u2 「Can I Choose My Lunch?」 쪽 그림 8 — 권 판정 통과**(15회차) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1 `7b8b31358` · p2·p3 `89cfce817` · p4 `837162d8d` · p5 `0b2d754db` · p6~p8 `7b8b31358` · 권 판정 `bfc3580fc` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l11-u2.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l11-u2-p*-r*.json`(+`gemini/`) · 그림 `art-src/game/story/unit-fit3-i3-l11-u2/p1~p8.png` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l11-u5 「Come and Kick!」 쪽 그림 8 — 권 판정 통과**(16회차 · 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1·p2 `9890745a9` · p3 `c7ef9e296` · p4 `86fee69fb` · p5 `8b0aeb8f8` · p6 `885f55a9b` · p7 `d19169d23` · p8 `76a84733a` · 권 판정 `d71985c22` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l11-u5.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l11-u5-p*-r*.json`(+`gemini/`) · 그림 `art-src/game/story/unit-fit3-i3-l11-u5/p1~p8.png` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l11-u4 「Morning! Can You Sing?」 쪽 그림 8 — 권 판정 통과**(16회차 · 살구색 하늘 맞춤) | 원문 r13/unit-fit3-r4-held-stories.json(13차 다시 쓰기) · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1 `3181091f3` · p2 `6bb65f162` · p3 `0fec4ec16` · p4~p6 `7b8b31358` · p7 `a52a6cab3` · p8 `7b8b31358` · 권 판정 `1346dfa41` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l11-u4.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l11-u4-p*-r*.json`(+`gemini/`) · 그림 `art-src/game/story/unit-fit3-i3-l11-u4/p1~p8.png` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l11-u1 「Show Me a Ship!」 쪽 그림 9 — 권 판정 통과**(16회차 · 청록 바다 맞춤 · 시선) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1 `5eaa6a82b` · p2 `002e352b8` · p3 `0b2d754db` · p4 `beb962f01` · p5 `61641fbdb` · p6 `0a99ae73f` · p7 `a10f129f3` · p8 `8ec9ed58b` · p9 `bea1c0c6f` · 권 판정 `91d487daf` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l11-u1.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l11-u1-p*-r*.json`(+`gemini/`) · 그림 `art-src/game/story/unit-fit3-i3-l11-u1/p1~p9.png` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l12-u1 「The Evening Song」 쪽 그림 9 — 권 판정 통과**(16회차 · 책 단위 · Codex 생성 · 1차 권 판정 7쪽 열매로 불합격 → 다시 그림) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1 `14fd22a25` · p2~p4 `1d8eb9794` · p5 `cc68e2745` · p6·p8 `37f159793` · p7 `db3b5c1e5` · p9 `b45973cfd` · 권 판정 `73b0d9b85` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l12-u1.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l12-u1-p*-r*.json`(+`gemini/`) · 그림 `art-src/game/story/unit-fit3-i3-l12-u1/p1~p9.png` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l12-u2 「A Clean Place to Play」 쪽 그림 8 — 권 판정 통과**(16·17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both)) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1 `cc68e2745` · p2·p3·p4·p5·p6·p8 `db3b5c1e5` · p7 `6f0ca51db` · 권 판정 `1588242a6` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l12-u2.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l12-u2-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l12-u4 「Stop and Smile!」 쪽 그림 9 — 권 판정 통과**(16·17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both)) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1 `cc68e2745` · p2·p3·p4·p5·p6·p7·p8·p9 `6f0ca51db` · 권 판정 `1588242a6` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l12-u4.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l12-u4-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l12-u5 「I Want a Kind Friend」 쪽 그림 9 — 권 판정 통과**(16·17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both)) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1 `b45973cfd` · p2·p3·p4·p5·p6·p7·p8 `db3b5c1e5` · p9 `6f0ca51db` · 권 판정 `1588242a6` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l12-u5.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l12-u5-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l13-u5 「I Want to Play a Game」 쪽 그림 8 — 권 판정 통과**(16·17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both)) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 p1 `8e5170143` · p2·p3·p4·p5·p6·p7·p8 `6f0ca51db` · 권 판정 `1588242a6` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l13-u5.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l13-u5-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l12-u3 「Can I Draw It?」 쪽 그림 9 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `cc68e2745` · `8e5170143` · `6f0ca51db` · `029996708` · 권 판정 `4d6b30157` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l12-u3.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l12-u3-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l12-u6 「We Plan to Travel」 쪽 그림 8 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `b45973cfd` · `6f0ca51db` · `029996708` · 권 판정 `4d6b30157` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l12-u6.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l12-u6-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l13-u1 「We Make a Cake」 쪽 그림 10 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `b45973cfd` · `6f0ca51db` · `029996708` · 권 판정 `4d6b30157` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l13-u1.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l13-u1-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l13-u3 「Is the Puppy Home Alone?」 쪽 그림 7 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `b45973cfd` · `61af0a547` · `029996708` · 권 판정 `4d6b30157` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l13-u3.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l13-u3-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l13-u4 「I Introduce My Robot」 쪽 그림 9 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `b45973cfd` · `029996708` · 권 판정 `4d6b30157` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l13-u4.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l13-u4-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l13-u6 「A Nice Place to Skate」 쪽 그림 8 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `8e5170143` · `6f0ca51db` · `029996708` · 권 판정 `4d6b30157` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l13-u6.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l13-u6-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l14-u1 「A Gray Day」 쪽 그림 9 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `6f0ca51db` · `61af0a547` · `029996708` · 권 판정 `4d6b30157` · 판정 JSON `art-src/game/judge/book-unit-fit3-i3-l14-u1.json` · 쪽 판정 `art-src/game/judge/story-unit-fit3-i3-l14-u1-p*-r*.json`·`judge/gemini/…` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **움직임용 원화 — 핍 조각 한 벌 22(시범)**(17회차 · 게시판 1 조건 아홉 · Codex 생성 · 청록 바탕 키잉 → 투명) | `art-src/game/cutout/pip/*.png` 22 · `rig.json`(조각·z·관절점·눈/입 겹 자리) · `_assembled.png` · `_assembled-closed-open.png` · 배치 규칙 `cutout/PLAN.md` | 완료 — 커밋 `5d088070b` · 판정 PASS(both) `art-src/game/judge/cutout-pip-set1.json`·`judge/gemini/cutout-pip-set1.json`(22 파일 SHA 결속) · 기계 검사 PASS(여백·청록 잔여·반투명 번짐·얼굴 겹 크기·자리) |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 1 상징물 「큰 소라」 조각 30**(17회차 · 레벨 5 × 유닛 6: 받침·소라 몸·바람길·종 없는 나팔·꼭대기 깃발) | `art-src/game/cutout/conch/u<레벨>-<유닛>.png` 30(2048² 제자리 겹) · `rig.json`(order·box·design) · `_assembled.png` · `_progress.png`(6/12/18/24/30) | 완료 — 커밋 `427a16431` · 판정 PASS(both) `art-src/game/judge/symbol-conch-set1.json`·`judge/gemini/symbol-conch-set1.json`(30 파일 SHA 결속) · 마친 유닛 수 n → order 앞 n 장 겹침 |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l11-u6(아빠에게 하나를 고르는 집 안) 쪽 그림 7 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `029996708` · `61af0a547` · `8e916aea3` · `fb355a141` · 권 판정 `a5967e1a2` `art-src/game/judge/book-unit-fit3-i3-l11-u6.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l13-u2 「It Is Time to Hike」 쪽 그림 10 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `b45973cfd` · `6f0ca51db` · `61af0a547` · `029996708` · `8e916aea3` · 권 판정 `68030e8eb` `art-src/game/judge/book-unit-fit3-i3-l13-u2.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l14-u2 「Lunch at the Beach」 쪽 그림 9 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `61af0a547` · `029996708` · `8e916aea3` · 권 판정 `68030e8eb` `art-src/game/judge/book-unit-fit3-i3-l14-u2.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l14-u4 「I Want Good Soup」 쪽 그림 8 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `029996708` · `8e916aea3` · 권 판정 `68030e8eb` `art-src/game/judge/book-unit-fit3-i3-l14-u4.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l14-u6 「My Good Day」 쪽 그림 8 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `029996708` · `8e916aea3` · 권 판정 `68030e8eb` `art-src/game/judge/book-unit-fit3-i3-l14-u6.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l15-u1 「Is the Market Far?」 쪽 그림 9 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `8e916aea3` · `0b23a0c45` · 권 판정 `5285b12b3` `art-src/game/judge/book-unit-fit3-i3-l15-u1.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l15-u2 「My Sport at the Store」 쪽 그림 9 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `8e916aea3` · `0b23a0c45` · `a17144d18` · 권 판정 `a5967e1a2` `art-src/game/judge/book-unit-fit3-i3-l15-u2.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l15-u3 「Hurry, Hurry!」 쪽 그림 9 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함 · 권 판정이 잡은 p4 모자 · p8 회색 도로 띠를 다시 그림) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `8e916aea3` · `a17144d18` · `70603a25e` · `6a114677a` · 권 판정 `2a1ca422a` `art-src/game/judge/book-unit-fit3-i3-l15-u3.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l15-u4 「I Want to Draw Autumn」 쪽 그림 8 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `8e916aea3` · `0b23a0c45` · 권 판정 `5285b12b3` `art-src/game/judge/book-unit-fit3-i3-l15-u4.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l15-u5 「Party Day」 쪽 그림 8 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `0b23a0c45` · `fb355a141` · 권 판정 `a5967e1a2` `art-src/game/judge/book-unit-fit3-i3-l15-u5.json` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 l15-u6 「An Autumn Party」 쪽 그림 8 — 권 판정 통과**(17회차 · 책 단위 · Codex 생성 · 쪽 두 판정 PASS(both: Claude + 둘째 판정 Gemini→Codex) · 판정표 시선 칸 포함) | 원문 r12/unit-fit3-r3-stories.json · 1536×1024 · `public` 옮김은 어드민 | 완료 — 쪽 커밋 `db3b5c1e5` · `0b23a0c45` · `fb355a141` · 권 판정 `a5967e1a2` `art-src/game/judge/book-unit-fit3-i3-l15-u6.json` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 2 상징물 「블록 탑」 조각 30** (18회차 이름표 고침: 「종탑」은 오기 — 종 없는 글자 없는 색 블록 30을 쌓은 탑 · 글자 자리 보완안은 진행 기록 18회차)(17회차 · 레벨 5 × 유닛 6: 블록 층 넷 · 꼭대기 층 · 지붕·깃대·깃발) | `art-src/game/cutout/tower/u<레벨>-<유닛>.png` 30(2048² 제자리 겹) · `rig.json` · `_assembled.png` · `_progress.png` | 완료 — 커밋 `dfe1abc6c` · 판정 PASS(both) `art-src/game/judge/symbol-tower-set1.json`·`judge/gemini/symbol-tower-set1.json`(30 파일 SHA 결속) · 기계 검사 PASS |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 3 상징물 「실로폰 다리」 조각 30**(17회차 · 레벨 5 × 유닛 6: 칸마다 기둥·상판·건반 넷 · 꼭대기 칸 채 둘·소리 띠 둘) | `art-src/game/cutout/xylo/u<레벨>-<유닛>.png` 30(2048² 제자리 겹) · `rig.json` · `_assembled.png` · `_progress.png` | 완료 — 커밋 `0eb9d419e` · 판정 PASS(both) `art-src/game/judge/symbol-xylo-set1.json`·`judge/codex/symbol-xylo-set1.json`(30 파일 SHA 결속) · 기계 검사 PASS |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 4 상징물 「낱말 풍차」 조각 30**(17회차 · 레벨 5 × 유닛 6: 밑돌 6 · 몸 띠 6 · 머리(지붕·축·날개) · 톱니 6 · 방앗간) | `art-src/game/cutout/mill/u<레벨>-<유닛>.png` 30(2048² 제자리 겹) · `rig.json` · `_assembled.png` · `_progress.png` | 완료 — 커밋 `dfe1abc6c` · 판정 PASS(both) `art-src/game/judge/symbol-mill-set1.json`·`judge/gemini/symbol-mill-set1.json`(30 파일 SHA 결속) · 기계 검사 PASS |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 5 상징물 「종이 기차역」 조각 30**(17회차 · 레벨 5 × 유닛 6: 선로 6 · 신호기 · 기차 · 역 · 터널(아치돌 다섯)) | `art-src/game/cutout/station/u<레벨>-<유닛>.png` 30(2048² 제자리 겹) · `rig.json` · `_assembled.png` · `_progress.png` | 완료 — 커밋 `cdaf715bb` · 판정 PASS(both) `art-src/game/judge/symbol-station-set1.json`·`judge/codex/symbol-station-set1.json`(30 파일 SHA 결속) · 기계 검사 PASS |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 친구 정본 다섯**(연필 고슴도치 · 우편 다람쥐 · 차장 펭귄 · 이야기 부엉이 · 메아리 개구리 — 풀어 놓은 그림, 다른 캐릭터 닮지 않음) | `art-src/game/cutout/friends/canon/<친구>.png` 1254² 투명 | 완료 — 커밋 `dfe1abc6c` · 판정 PASS(both) `art-src/game/judge/friend-canon-canon-<친구>.json`·`judge/gemini/friend-canon-canon-<친구>.json` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 친구 「연필 고슴도치」 조각 한 벌 15**(17회차 · 핍과 같은 나눔 · 투명 PNG · 눈·입 겹 넷 = 머리 캔버스 그대로) | `art-src/game/cutout/friends/<친구>/*.png` · `rig.json`(크기·중심·회전·z·부모·관절점) · `_assembled.png` · `_assembled-closed-open.png` · `_pieces.png` | 완료 — 커밋 `0eb9d419e` · 판정 PASS(both) `art-src/game/judge/friend-set-set-<친구>.json`·`judge/codex/friend-set-set-<친구>.json` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 친구 「차장 펭귄」 조각 한 벌 11**(17회차 · 핍과 같은 나눔 · 투명 PNG · 눈·입 겹 넷 = 머리 캔버스 그대로) | `art-src/game/cutout/friends/<친구>/*.png` · `rig.json`(크기·중심·회전·z·부모·관절점) · `_assembled.png` · `_assembled-closed-open.png` · `_pieces.png` | 완료 — 커밋 `0eb9d419e` · 판정 PASS(both) `art-src/game/judge/friend-set-set-<친구>.json`·`judge/codex/friend-set-set-<친구>.json` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 친구 「우편 다람쥐」 조각 한 벌 17**(17회차 · 핍과 같은 나눔 · 투명 PNG · 눈·입 겹 넷 = 머리 캔버스 그대로) | `art-src/game/cutout/friends/<친구>/*.png` · `rig.json`(크기·중심·회전·z·부모·관절점) · `_assembled.png` · `_assembled-closed-open.png` · `_pieces.png` | 완료 — 커밋 `05bb777bb` · 판정 PASS(both) `art-src/game/judge/friend-set-set-<친구>.json`·`judge/codex/friend-set-set-<친구>.json` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 친구 「이야기 부엉이」 조각 한 벌 11**(17회차 · 핍과 같은 나눔 · 투명 PNG · 눈·입 겹 넷 = 머리 캔버스 그대로) | `art-src/game/cutout/friends/<친구>/*.png` · `rig.json`(크기·중심·회전·z·부모·관절점) · `_assembled.png` · `_assembled-closed-open.png` · `_pieces.png` | 완료 — 커밋 `05bb777bb` · 판정 PASS(both) `art-src/game/judge/friend-set-set-<친구>.json`·`judge/codex/friend-set-set-<친구>.json` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 알림) **섬 친구 「메아리 개구리」 조각 한 벌 — 차단(BLOCKED)** | 조각 15 · 조립은 `cutout/_wip/frog`(커밋 안 함) | 차단 — 팔꿈치 이음매 틈이 같은 원인으로 고침 두 번 뒤에도 Codex 판정 탈락(동일 원인 두 사이클 규칙). 다음: 개구리 팔 판을 이음 원이 큰 모양으로 다시 그린 뒤 재조립 |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 2 「글자 블록 탑」 다시 그림 — 블록마다 빈 크림 글자 자리 27**(18회차 · 옛 그림은 글자 자리 없는 색 블록 탑이었다 · 글자는 굽지 않고 `letter_slot {center, size}` 위에 글꼴로 얹는다 · 그림 ChatGPT 웹) | 판 `cutout/_wip/tower/tower-l{1..5}.r3.png` · 조립 `cutout/_wip/tower/out3`(rig.json · `letter_slot` 27 · `_slots.view.png`) · 도구 `cutout/tower-slots.mjs` | Claude 판정 PASS `art-src/game/judge/symbol-tower-set2.json` · **Codex 둘째 판정 대기**(12-27 07:33 초기화 뒤) → 통과하면 `cutout/tower` 로 옮겨 커밋 · 도구 커밋 `9028dc5a8` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 4 「낱말 풍차」 — 다시 그리지 않음**(18회차 · 그림 = 네 날개 풍차 · 밑돌 · 몸 띠 · 톱니 · 방앗간 → 설계 §6 과 같다 · 「물레방아」 이름표는 다른 세션 기록의 오기) | `cutout/mill/`(17회차 `dfe1abc6c`) | 완료 — 바꿈 없음 · 판정 `art-src/game/judge/symbol-mill-set1.json` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **메아리 개구리 조각 — 팔 판 다시 그림(큰 이음 원)**(18회차) | `cutout/_wip/frog` | Claude 판정 PASS(세 번째) `art-src/game/judge/friend-set-set-frog.json` · **Codex 둘째 판정 대기** → 통과하면 `cutout/friends/frog` 커밋 · 도구 `db13e4a16` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **낱말 그림 fish · mouse 다시 그림**(18회차 · 닮음 지적: fish 주황 줄무늬 → 줄무늬 없는 연보라 아몬드꼴 · mouse 둥근 귀 윤곽 → 옆모습 · 작은 뒤로 누운 귀 · 뾰족 주둥이 · 그림 ChatGPT 웹) | `art-src/game/W/_wip/fish/fish.word.png` · `W/_wip/mouse/mouse.word.png`(483²) | Claude 판정 PASS `W/_wip/fish/judge-fish.json` · `W/_wip/mouse/judge-mouse.json` · **Codex 둘째 판정 대기** → 통과하면 `W/words/` 교체 커밋 |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **핍 손가락 손(좌우 · 손목 이음 둥글게)**(18회차 · 아래팔 옛 벙어리 끝을 손목에서 잘라 반원 끝 · 손은 팔 뒤 z−0.1 · 팔 펠트 결 입힘) | `cutout/_wip/pip/hands-out`(hand-l/r · arm-lower-l/r · rig.json) · 도구 `cutout/pip-hands.mjs` | Claude 판정 PASS(두 번째) `art-src/game/judge/cutout-pip-hands.json` · **Codex 둘째 판정 대기** → 통과하면 `cutout/pip` 커밋 · 도구 커밋 `a472b8a51` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **낱말 동물 여덟 조각 — 핍과 같은 꼴 rig.json**(18회차 · 네발 11 조각 · 새 6 · 물고기 5 · 다리·꼬리·날개·지느러미에 둥근 이음 원) | `art-src/game/cutout/animals/<동물>/`(조각 PNG · rig.json · `_assembled.png` · `_pieces.png`) · 도구 `cutout/assemble-animal.mjs` · `cut.mjs --tight` | dog · bear · bird · fish · mouse Claude 판정 PASS `art-src/game/judge/cutout-animal-<동물>.json` · **Codex 둘째 판정 대기** · horse · cow · cat **차단** — 가장자리 청록 점(같은 원인 두 번 탈락 · 두 사이클 규칙) · 도구 커밋 `9028dc5a8` `a472b8a51` `d36998cfc` `4c26533ce` `1cd6e0591` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 u1 p7 · u4 p7 · u5 p3 결과**(18회차 확인 · 16회차 통과) | l11-u1 p7 r5 · l11-u4 p7 r6 · l11-u5 p3 r7 | 완료 — 쪽 커밋 `a10f129f3` · `a52a6cab3` · `c7ef9e296` · 권 판정 `91d487daf` · `1346dfa41` · `d71985c22` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 낱말 그림 — 빠진 것 없음**(18회차 확인 · 요청 40 = 납품 40 · 나머지 낱말은 요청 전) | `art-src/game/W/words/` · `record.json` 40 | 완료 — 커밋 `ada624976` · `3874d9b7b` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 1 이야기 옛 그림 쪽 다시 그림**(18회차 · 16권 110쪽 · 그림 ChatGPT 웹 · 첫 판정 Claude 하위 에이전트 · 판정표 시선 칸 포함) | `art-src/game/story/_wip/unit-fit-<책>/pN.png` | 진행 중 — Claude 통과 99/110쪽(12-26 닫음 · 남은 11쪽 = colors-race-01 p1~p7 그리기 전 · island-review p5·p6 r1 탈락(고침 글 있음) · p7·p8 그리기 전) · **Codex 둘째 판정 대기**(`story/_wip/_codexwait.txt`) → 통과 쪽을 책 폴더로 옮겨 커밋 · 판정 `art-src/game/judge/story-unit-fit-<책>-p<N>-r<K>.json` |
+| 2026-12-26 | (그래픽 → 움직임 공장 · 답) **섬 2 낱말 29개 큰 판(한 변 1024 이상 · 투명)**(18회차 덧붙임 · bus~bat 29) | `art-src/game/W2/`(도구 `W2/key.mjs` · 대기 `W2/_wip/`) | **없음 → 차례 맨 뒤** — 옛 큰 원본은 커밋된 적 없음(시트 800px webp 만). 참조 칸 29(시트 칸 → 512) · 그리기 일감 `W2/_wip/jobs.json`(자홍 바탕) · 키잉 도구 `5a7352546` 준비, 그리기 시작 전에 인계(Codex 세션 §5.3-4) |
+| 2026-12-24 | (그래픽 → 어드민 · 알림) breakfast p6·p7 · move-together p3 다시 그림 | 13회차 범위(섬 3 이야기·낱말 5·모션) 밖 | 이번 회차 미처리 — 대기(그래픽) |
 | 2026-12-24 | (어드민 → 그래픽 세션) **섬 3 낱말 그림 40(papercut `ada624976`) 중 5 다시 그림** — Codex pass · Claude(claude-opus-5-5) fail, Claude 판정 까닭 그대로: **take** 「남자아이가 빨간 책을 가방에 넣는 장면만 보이고 책이 탁자에서 들려 나오는 순간은 없다(탁자 위는 비었음) — put/pack 으로 읽기 쉽다」 · **make** 「연한 파란 두 덩이에 눈·코·단추가 없어 눈사람·찰흙으로 보이지 않고 꽃병·호리병처럼 읽힌다」 · **alone** 「개 한 마리는 맞지만 집이 보이지 않아(울타리·풀밭만) 집 앞마당이 빠졌고, 개가 즐겁게 웃어 alone 보다 dog 로 읽힌다」 · **home** 「장면 글은 충족하나 창 불빛이 약하고 일반 집 아이콘이라 house 로 읽는다 — home/house 구분 단서 부족」 · **use** 「숟가락으로 수프를 먹는 장면이라 eat(섬 1~2 낱말)·soup 이 떠오르고 use 는 떠오르지 않는다」. 새 그림은 섬 1~2 카드와 같은 납작한 그림체 · 정본 경로 `/kids/media/phonics-island/` · 커밋 뒤 판정 JSON(sha256·must_show) 과 함께(그림 받기 규칙) | 그림 받기 규칙 첫 적용(`scripts/play/art-intake/packets/isl3-words-40/merge.json` · 두 AI 일치 35/40 · 받은 35) · 17차 사용자 지시로 까닭 적음 | 대기(그래픽) |
 | 2026-12-24 | (어드민 → 그래픽 세션 · 사용자 결정 필요) **섬 3 낱말 그림의 그림체와 경로** — 40장이 납작한 벡터 그림(Codex 생성 때 섬 2 시트를 참고)인데 papercut `words/` 섬 1~2 그림은 펠트·종이 오림 질감. 또 papercut 은 `/kids/papercut/phonics-island/…` 에 두었고 앱 `phonicsIslandWordArt()` 는 `/kids/media/phonics-island/…` 를 가리킨다. 어느 그림체가 기준인지·어느 경로로 둘지 정해 주면 받은 35장을 그 자리로 옮긴다 | 같은 패킷 눈 확인 | **결정(2026-12-24 사용자)**: 섬 3 낱말 그림은 섬 1~2 카드와 같은 **납작한 그림체가 맞다**(종이 공예 질감은 이야기 쪽 그림만) · 경로 정본 **`/kids/media/phonics-island/`**(앱 `phonicsIslandWordArt()` 그대로) — 그래픽 세션은 받은 35장을 이 경로로 커밋(같은 바이트면 sha 그대로라 다시 판정 없음) · 닫음 |
 | 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **Pip and the Yellow Bag**(`unit-fit-first-picnic` · 유닛 6) **p1–p6** | 옛 낱말 카드 그림 6/6 · 책 `382995f1-ff44-4ffe-b7db-eeb8ca39c182` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
@@ -648,6 +709,162 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 2026-12-25 | (어드민 · 알림) **유닛 8 We Are a Family**(`unit-fit-my-family`) R14 듣기 판정 기록 없음(`audit_missing`) · clear 클립 없는 문장 p04s1·p05s1 — 그림은 새 그림 6/6 | 꾸러미 `f36fe08b` rev 2 draft · 개발 안 열림 | 기다림(어드민 — 클립·듣기 판정) |
 | 2026-12-25 | (어드민 · 알림 · 27차-6) 섬 1 옛 그림 다시 셈 — **바뀐 것 없음**: 31편 중 새 그림 다 됨 15(97쪽) · 옛 그림 16편 111쪽 · 그래픽 요청 110쪽(위 16줄 그대로). 그래픽 HEAD `6e59faa63` 의 story manifest 가 `3dd243192` 와 바이트까지 같다(sha256 `9de21ae9…8811` · 그 뒤 26커밋은 섬 3·조각·도구). 그래픽은 착수함 — `_prompts9.json` 섬 1 16권 110쪽(`db13e4a16`) · 작업 트리 `_wip` 첫 그림(first-picnic 6 · everyday-review 8 · animal-homes 5)이 둘째 판정(Codex 한도) 대기 — 커밋 전이라 셈에 안 넣음. Bread and Milk p1(그래픽 pass)은 책 단위 바꾸기 규칙(`swap-pages-r9.mts` — 책의 모든 쪽 pass)이라 **바꿈 후보 아님** · p2–p6 오면 책째 두 AI 쪽 판정 → 계획 sha → 승인. 바꿈 후보 책 0 · 계획 없음 · §45 값 그대로 | `scripts/play/open-books/reviews/r27/isl1-old-art.{md,json}`(읽기만 도구 `isl1-old-art.mts` · DB·Storage 208쪽 전수 sha 일치) | 알림 |
 | | | | |
+
+### 그래픽 20회차 답 — 18회차 대기 행의 현재 상태 (2026-12-26)
+
+| 요청 | 현재 상태 | 커밋·판정 |
+| --- | --- | --- |
+| 메아리 개구리 조각 | 완료 — `art-src/game/cutout/friends/frog/` 19파일 | `fbb51b05b` · 첫 판정 `art-src/game/judge/friend-set-set-frog.json` · 둘째 `art-src/game/judge/codex/friend-set-set-frog-r19.json` |
+| 핍 손 | 완료 — `art-src/game/cutout/pip/` 좌우 손·좌우 아래팔·rig 5파일. 이전 `_assembled*.png`는 옛 손의 참고 그림이며 이번 납품에서 제외 | `fbb51b05b` · `art-src/game/judge/cutout-pip-hands.json` · `art-src/game/judge/codex/cutout-pip-hands.json` |
+| 개·곰 조각 | 완료 — `art-src/game/cutout/animals/{dog,bear}/` 각각 조각 11·rig | `fbb51b05b` · `art-src/game/judge/cutout-animal-{dog,bear}.json` · `art-src/game/judge/codex/cutout-animal-{dog,bear}.json` |
+| 탑·새·물고기·쥐·낱말 2·섬 1 쪽 | 미납품 — 기존 둘째 판정 재사용, 첫 SHA·보완·권 판정은 별개 | 진행 기록 20회차. 새 Claude 판정은 실제 주간 한도(429)로 거절됨 |
+
+납품 명세는 `art-src/game/cutout/delivery-r20.json`. 두 AI 판정과 최종 48파일 SHA를 결속한다. 원본 작업 파일과 Git 줄바꿈 정규화 뒤의 판정 JSON 해시를 구분한다. 모두 ai_review이며 사람 검수로 세지 않는다. DB·Storage 반영·다른 가지 통합은 하지 않았다.
+
+## 그래픽 납품 — 23회차 최신 상태 (2026-12-26)
+
+앞선 미납품 기록의 후속 결과다. 아래 통과본은 `art-src/game/delivery-r23.json`의 최종 SHA와 `art-src/game/judge/codex-r23/`의 서로 다른 Codex 모델(gpt-6.1-terra·gpt-6.2-sol) 독립 판정에 결속한다. Claude SKIP은 PASS가 아니며 이번 수용은 두 Codex 판정으로 한다. 이전 Gemini 결과는 이 납품의 수용 근거에서 제외했다.
+
+| 전달 대상 | 최종 위치 | 실제 납품 |
+| --- | --- | --- |
+| 섬 1 쪽 그림 16권 | `art-src/game/story/unit-fit-*/pN.png` | 111쪽. 기존 110 교체 대상 + 이미 있던 snack-party 첫 쪽. 기존 11쪽 재사용, 탈락 쪽만 수정. 실제 문항·권 연속성 통과 |
+| 섬 3 요청 그림 | `apps/web/public/kids/papercut/phonics-island/` | 시트 words-06·17·18 + pics 67 = 70파일. 앱의 media 경로 이동·연결은 앱 담당 |
+| 섬 2 큰 그림 | `art-src/game/W2/<낱말>.png` | 요청 29장, 1254² 투명. 이 중 van만 재검수 보완 |
+| 말·소·고양이·새·물고기·쥐 조각, 새 글자 블록 탑 | `art-src/game/cutout/animals/<동물>/`, `cutout/tower/` | 7묶음 99파일(조각·rig·조립 확인 그림). 기존 개·곰·개구리·핍 손 납품은 유지 |
+| 연필·책 소품 | `art-src/game/cutout/props/` | 투명 소품 2개. 기존 원화 재사용, 책의 붙은 그림자만 보완 |
+| fish·mouse 낱말 | `art-src/game/W/words/` | 기존 낱말 2개 재사용·두 Codex 판정 통과 |
+
+합계 313파일, 미통과 묶음 0. 커밋은 이 절을 포함하는 그래픽 가지의 납품 커밋이며 원격·다른 가지에는 반영하지 않는다. DB/Storage 쓰기·발행·앱 실행 검증은 하지 않았다. 제작 출처·프롬프트·수정 기록과 이전 판정은 납품 명세가 가리키는 기록을 보존한다.
+
+### 섬 3 모자란 자산 목록 (2026-12-25 · 앱 세션 · 자주 쓰는 낱말 섬 3 몫 반영 뒤)
+
+> 기준: `buildPhonicsIsland()` · `phonicsIslandAudioManifest()` · `phonicsIslandWordArt()`/`phonicsIslandFrequentArt()`(앱 `feat/play-integration` 작업 트리) 와 `apps/web/public/kids/media/phonics-island/` 실제 파일 대조. 섬 3 꾸러미는 아직 발행 경로에 없다(생성기·테스트만).
+
+#### ① 소리(→ 어드민) — 클립 735개 · 있는 것 0 · 모자람 735 (22차: 되짚기 과녁 문장 `fsent-*` +36 · `words/die` −1)
+
+- 역할별: 낱말 350(교육과정 251 + 자주 쓰는 낱말 99 · die 제외) · 퀴즈 150(check-<유닛>-<n> · 낱말 소리와 다른 목소리) · 책·문장 230(pair- 책 쪽 · sent- 문장 그림 · fsent- 자주 쓰는 낱말 문장 68 = 5일째 과녁 32 + 되짚기 과녁 36) · 이끎 5(guide-sentence-blank.wav · guide-sentence-picture.wav · guide-spell-pick.wav · guide-word-change.wav · guide-word-sort.wav). 원고는 `phonicsIslandAudioManifest()` 의 text 가 정본.
+- 줄임말 낱말 소리 파일 이름은 ' 를 _ 로 쓴다(`words/don_t.wav` = 「don't」) — 앱 주소 규칙(`isKidsAsset`)이 ' 를 받지 않는다.
+- 섬 1(`/kids/media/expansion/guide-*.wav`)·글자 섬(`/kids/media/letter-island/guide-*.wav`) 이끎 소리를 다시 쓰는 칸은 이 목록에 넣지 않았다.
+
+| 유닛 | 클립 | 그중 자주 쓰는 낱말 새 클립 |
+| --- | ---: | --- |
+| 3-1 i3-l11-u1 | 40 | fsent-me · fsent-them · words/don_t · words/him · words/me · words/them |
+| 3-2 i3-l11-u2 | 38 | fsent-more · fsent-oh · words/i_m · words/more · words/oh · words/us |
+| 3-3 i3-l11-u3 | 37 | fsent-everyone · words/can_t · words/everyone · words/teacher · words/these |
+| 3-4 i3-l11-u4 | 38 | fsent-best · fsent-something · words/best · words/different · words/something · words/through |
+| 3-5 i3-l11-u5 | 37 | fsent-mama · words/birthday · words/colour · words/mama · words/special |
+| 3-6 i3-l11-u6 (되짚기) | 45 | fsent-can_t · fsent-different · fsent-don_t · fsent-him · fsent-i_m · fsent-these · fsent-through · fsent-us (낱말 소리는 3-1~3-4 와 같은 파일) |
+| 3-7 i3-l12-u1 | 33 | fsent-didn_t · words/beautiful · words/didn_t · words/mr · words/really |
+| 3-8 i3-l12-u2 | 39 | fsent-i_ll · fsent-you_re · words/i_ll · words/ma · words/sometimes · words/you_re |
+| 3-9 i3-l12-u3 | 37 | fsent-most · words/crocodile · words/goat · words/most · words/turtle |
+| 3-10 i3-l12-u4 | 37 | fsent-outside · words/grandpa · words/hen · words/outside · words/scold |
+| 3-11 i3-l12-u5 | 37 | fsent-those · words/mango · words/papa · words/those · words/tortoise |
+| 3-12 i3-l12-u6 (되짚기) | 41 | fsent-grandpa · fsent-ma · fsent-mr · fsent-really · fsent-sometimes · fsent-special (낱말 소리는 3-5·3-7~3-10 과 같은 파일) |
+| 3-13 i3-l13-u1 | 37 | fsent-everything · words/angry · words/butterfly · words/everything · words/mistake |
+| 3-14 i3-l13-u2 | 38 | fsent-grandma · words/better · words/bigger · words/grandma · words/snail |
+| 3-15 i3-l13-u3 | 33 | fsent-lay · fsent-quickly · words/later · words/lay · words/quickly · words/suddenly |
+| 3-16 i3-l13-u4 | 32 | fsent-anything · words/anything · words/finally · words/himself · words/horn |
+| 3-17 i3-l13-u5 | 33 | fsent-couldn_t · words/couldn_t · words/crow · words/feather · words/pumpkin |
+| 3-18 i3-l13-u6 (되짚기) | 47 | fsent-better · fsent-bigger · fsent-finally · fsent-himself · fsent-later · fsent-mistake · fsent-papa · fsent-scold · fsent-suddenly (낱말 소리는 앞 유닛과 같은 파일) |
+| 3-19 i3-l14-u1 | 37 | fsent-feeling · words/creature · words/feeling · words/firefly · words/someone |
+| 3-20 i3-l14-u2 | 38 | fsent-cannot · words/cannot · words/coconut · words/dear · words/grandmother |
+| 3-21 i3-l14-u3 | 35 | fsent-herself · words/golden · words/herself · words/sparrow · words/won_t |
+| 3-22 i3-l14-u4 | 37 | fsent-enjoy · words/enjoy · words/flap · words/splash · words/trunk |
+| 3-23 i3-l14-u5 | 32 | fsent-ha · words/bicycle · words/doesn_t · words/eagle · words/ha |
+| 3-24 i3-l14-u6 (되짚기) | 45 | fsent-dear · fsent-doesn_t · fsent-flap · fsent-grandmother · fsent-someone · fsent-splash · fsent-won_t (낱말 소리는 3-19~3-23 과 같은 파일) |
+| 3-25 i3-l15-u1 | 35 | fsent-favourite · words/bucket · words/favourite · words/kitten · words/warthog |
+| 3-26 i3-l15-u2 | 36 | fsent-happily · words/everywhere · words/happily · words/hungry · words/yard |
+| 3-27 i3-l15-u3 | 38 | fsent-i_ve · fsent-okay · words/glow · words/i_ve · words/okay (die 는 22차에 뺌 — 소리 만들지 않음) |
+| 3-28 i3-l15-u4 | 34 | fsent-carefully · fsent-wonderful · words/carefully · words/loudly · words/roar · words/wonderful |
+| 3-29 i3-l15-u5 | 37 | fsent-giggle · words/aren_t · words/farmer · words/faster · words/giggle |
+| 3-30 i3-l15-u6 (되짚기) | 42 | fsent-aren_t · fsent-everywhere · fsent-faster · fsent-glow · fsent-loudly · fsent-roar (낱말 소리는 3-26~3-29 와 같은 파일) |
+
+(유닛 칸은 그 유닛 코스·퀴즈가 부르는 클립 수 — 이끎 소리처럼 여러 유닛이 같이 쓰는 클립은 겹쳐 센다. 섬 전체 중복 없는 수는 위 합계.)
+
+#### ② 그림(→ 그래픽) — 시트 3장(words-06.webp · words-17.webp · words-18.webp) · 낱말 그림(pics/) 242장 모자람
+
+- **words-06.webp 없음** — 칸 16(순서 80~95): grow(0,0) · try(1,0) · cross(2,0) · travel(3,0) · pretty(0,1) · dry(1,1) · bright(2,1) · brave(3,1) · spaghetti(0,2) · swim(1,2) · stand(2,2) · smile(3,2) · speak(0,3) · study(1,3) · start(2,3) · stop(3,3).
+- **pics/<낱말>.webp** — 교육과정 251 중 있는 것 40(13차 40장 · 그중 5장 다시 그림 요청 중) · 모자람 211. 유닛 순:
+  - 3-1 i3-l11-u1: push · wash · finish · wish · short · shy · fresh · show · shop · cash (10)
+  - 3-2 i3-l11-u2: chocolate · catch · watch · teach · touch · change · rich · cheap · chance · chair (10)
+  - 3-3 i3-l11-u3: grandfather · think · thing · month · earth · birth · mathematics · thirst · marathon (9)
+  - 3-4 i3-l11-u4: sandwich · hang · long · bath · strong · child · wrong · morning · clothes (9)
+  - 3-5 i3-l11-u5: track · sick · check · ticket · chicken · collect · call · congratulate · come · college (10)
+  - 3-7 i3-l12-u1: evening · song · spring · wedding · thank (5)
+  - 3-8 i3-l12-u2: fly · climb · close · slow · glad · clever · place · plan · class (9)
+  - 3-9 i3-l12-u3: cry · drive · print · grow · try · cross · travel · pretty · dry · bright · brave (11)
+  - 3-10 i3-l12-u4: spaghetti · swim · stand · smile · speak · study · start · stop · stay · story · staff (11)
+  - 3-11 i3-l12-u5: pants · walk · talk · hunt · send · find · want · fast · soft · kind · honest (11)
+  - 3-13 i3-l13-u1: wake · save · hate · safe · late · same · case · name · age (9)
+  - 3-14 i3-l13-u2: knife · like · ice · arrive · decide · nice · fine · time · life (9)
+  - 3-15 i3-l13-u3: telephone · hope (2)
+  - 3-16 i3-l13-u4: believe · future · introduce · compute (4)
+  - 3-17 i3-l13-u5: line · side · base · sale · date · space (6)
+  - 3-19 i3-l14-u1: say · wait · pay · gray · afraid · way · day · airplane · fail · holiday (10)
+  - 3-20 i3-l14-u2: cheese · see · cream · meet · feel · need · street · beef · free · deep (10)
+  - 3-21 i3-l14-u3: know · borrow · low · old · go · open · hold (7)
+  - 3-22 i3-l14-u4: textbook · cook · look · good · cool · poor · afternoon · fool · tooth · school · new (11)
+  - 3-23 i3-l14-u5: cloud · hour · power · town · flower (5)
+  - 3-25 i3-l15-u1: hard · dark · large · far · apartment · part (6)
+  - 3-26 i3-l15-u2: forest · form · floor · sport · board · corner · course · warm (8)
+  - 3-27 i3-l15-u3: watermelon · hurry · turn · remember · skirt · first · number · center · return · cover · customer (11)
+  - 3-28 i3-l15-u4: point · autumn · fall · tall · football · baseball · voice (7)
+  - 3-29 i3-l15-u5: library · busy · lazy · ready · money · city · company · thirty · twenty · history · buy (11)
+- **새 시트 words-17 · words-18 — 자주 쓰는 낱말 그림 카드(P) 31칸**(기존 251칸 번호 그대로 · 새 칸은 17번 시트부터, 같은 4×4·같은 그림체). 같은 그림을 `pics/<낱말>.webp` 로도 자른다. (시트 열,행):
+  - 3-3 i3-l11-u3: teacher(words-17 0,0)
+  - 3-5 i3-l11-u5: colour(words-17 1,0) · birthday(words-17 2,0)
+  - 3-7 i3-l12-u1: beautiful(words-17 3,0)
+  - 3-9 i3-l12-u3: crocodile(words-17 0,1) · goat(words-17 1,1) · turtle(words-17 2,1)
+  - 3-10 i3-l12-u4: hen(words-17 3,1)
+  - 3-11 i3-l12-u5: tortoise(words-17 0,2) · mango(words-17 1,2)
+  - 3-13 i3-l13-u1: angry(words-17 2,2) · butterfly(words-17 3,2)
+  - 3-14 i3-l13-u2: snail(words-17 0,3)
+  - 3-16 i3-l13-u4: horn(words-17 1,3)
+  - 3-17 i3-l13-u5: crow(words-17 2,3) · feather(words-17 3,3) · pumpkin(words-18 0,0)
+  - 3-19 i3-l14-u1: firefly(words-18 1,0) · creature(words-18 2,0)
+  - 3-20 i3-l14-u2: coconut(words-18 3,0)
+  - 3-21 i3-l14-u3: sparrow(words-18 0,1) · golden(words-18 1,1)
+  - 3-22 i3-l14-u4: trunk(words-18 2,1)
+  - 3-23 i3-l14-u5: eagle(words-18 3,1) · bicycle(words-18 0,2)
+  - 3-25 i3-l15-u1: kitten(words-18 1,2) · bucket(words-18 2,2) · warthog(words-18 3,2)
+  - 3-26 i3-l15-u2: yard(words-18 0,3) · hungry(words-18 1,3)
+  - 3-29 i3-l15-u5: farmer(words-18 2,3)
+- 그림 아닌 자주 쓰는 낱말 69개(S·R·A·C·F·N)는 그림 칸을 두지 않는다(문장 속 듣고 고르기로만 쓴다).
+
+#### ③ V0 사전 승인(→ 어드민) — 저장소 파일로는 확인 불가, DB 확인 필요
+
+- 생산 관문은 `gatePlayWords`(DB `dictionary_kid_core` V0 + `kid_safe`)다. 저장소에 있는 것은 2026-12-13 읽기 사본 `scripts/kids/curriculum-v2/kcurr2022.json`(kidCore·kidSafe·kidVLevel) 뿐이라 **지금 승인 상태는 DB 를 읽어야 안다**. 아래는 그 사본 기준 참고값이다.
+- 교육과정 251: 사본상 V0 통과 2(thank · play) · kid_core 이지만 V0 아님 7(push(V2·kid_safe 아님) · climb(V2·kid_safe 아님) · clever(V2·kid_safe 아님) · brave(V2·kid_safe 아님) · hunt(V2·kid_safe 아님) · fast(V2·kid_safe 아님) · flower(V2·kid_safe 아님)) · kid_core 아님(kid_safe 참) 139 · kid_safe 아님 103 · 사본에 없음 0 → **승인 요청 대상 249**.
+- 자주 쓰는 낱말 100: 사본상 V0 통과 0 · kid_core 아님 3(through · colour · favourite) · kid_safe 아님 3(lay · trunk · die) · **교육과정 목록 밖이라 사본에 없음 94** → 전부 DB 에서 행 존재·뜻·kid_safe·V0 를 확인해야 한다.
+- 확인 거리: **die**(교육과정 `KCURR1_EXCLUSIONS` 「죽음 — 5~8세 부적합」 · 앱은 문장 과녁으로 쓰지 않고 보기에만 둠) · **colour·favourite**(교육과정은 color·favorite 로 가르침 — 목록 철자 그대로 넣음) · 줄임말 13(don't · i'm · can't · didn't · i'll · you're · couldn't · won't · doesn't · i've · aren't …) 은 사전 행 꼴(줄임말 그대로인지 원형인지)을 어드민이 정한다.
+
+| 유닛 | 자주 쓰는 낱말(형식) | 5일째 활동 |
+| --- | --- | --- |
+| 3-1 i3-l11-u1 | me(S) · them(S) · him(S) · don't(R) | 빈칸 「Look at me.」 / 빈칸 「I see them.」 |
+| 3-2 i3-l11-u2 | oh(R) · more(S) · us(S) · i'm(R) | 빈칸 「Oh, it is a big ship!」 / 빈칸 「I want more cake.」 |
+| 3-3 i3-l11-u3 | everyone(S) · these(S) · teacher(P) · can't(R) | 그림 잇기 teacher·grandfather / 빈칸 「Everyone can sing.」 |
+| 3-4 i3-l11-u4 | best(C) · something(S) · through(S) · different(S) | 빈칸 「You are my best friend.」 / 빈칸 「I see something in the box.」 |
+| 3-5 i3-l11-u5 | mama(F) · colour(P) · birthday(P) · special(S) | 그림 잇기 colour·birthday / 빈칸 「Mama, look at the moon!」 |
+| 3-7 i3-l12-u1 | beautiful(P) · didn't(R) · really(S) · mr(F) | 그림 잇기 track·beautiful / 빈칸 「I didn't see the cat.」 |
+| 3-8 i3-l12-u2 | i'll(R) · you're(R) · ma(F) · sometimes(S) | 빈칸 「I'll help you.」 / 빈칸 「You're my friend.」 |
+| 3-9 i3-l12-u3 | most(S) · crocodile(P) · goat(P) · turtle(P) | 그림 잇기 crocodile·goat·turtle / 빈칸 「I like this one the most.」 |
+| 3-10 i3-l12-u4 | hen(P) · outside(S) · grandpa(F) · scold(A) | 그림 잇기 spaghetti·hen / 빈칸 「Let's play outside.」 |
+| 3-11 i3-l12-u5 | tortoise(P) · those(S) · mango(P) · papa(F) | 그림 잇기 mango·tortoise / 빈칸 「Look at those birds.」 |
+| 3-13 i3-l13-u1 | mistake(S) · everything(S) · angry(P) · butterfly(P) | 그림 잇기 angry·butterfly / 빈칸 「I can see everything.」 |
+| 3-14 i3-l13-u2 | grandma(F) · better(C) · bigger(C) · snail(P) | 그림 잇기 snail·knife / 빈칸 「Grandma, come and see!」 |
+| 3-15 i3-l13-u3 | lay(S) · quickly(C) · later(S) · suddenly(S) | 빈칸 「The cat lay in the sun.」 / 빈칸 「Run quickly!」 |
+| 3-16 i3-l13-u4 | anything(S) · himself(S) · horn(P) · finally(S) | 그림 잇기 ice·horn / 빈칸 「I do not see anything.」 |
+| 3-17 i3-l13-u5 | crow(P) · feather(P) · pumpkin(P) · couldn't(R) | 그림 잇기 feather·crow·pumpkin / 빈칸 「I couldn't find my hat.」 |
+| 3-19 i3-l14-u1 | firefly(P) · creature(P) · feeling(S) · someone(S) | 그림 잇기 firefly·creature / 빈칸 「I am feeling happy.」 |
+| 3-20 i3-l14-u2 | cannot(S) · dear(S) · grandmother(F) · coconut(P) | 그림 잇기 cheese·coconut / 빈칸 「I cannot reach it.」 |
+| 3-21 i3-l14-u3 | sparrow(P) · herself(S) · won't(R) · golden(P) | 그림 잇기 golden·sparrow / 빈칸 「She can do it herself.」 |
+| 3-22 i3-l14-u4 | enjoy(S) · trunk(P) · splash(N) · flap(A) | 그림 잇기 trunk·textbook / 빈칸 「I enjoy my lunch.」 |
+| 3-23 i3-l14-u5 | eagle(P) · ha(R) · doesn't(R) · bicycle(P) | 그림 잇기 eagle·bicycle / 빈칸 「Ha, that is funny!」 |
+| 3-25 i3-l15-u1 | favourite(S) · kitten(P) · bucket(P) · warthog(P) | 그림 잇기 kitten·bucket·warthog / 빈칸 「Red is my favourite colour.」 |
+| 3-26 i3-l15-u2 | yard(P) · happily(C) · everywhere(S) · hungry(P) | 그림 잇기 hungry·yard / 빈칸 「The dog wags its tail happily.」 |
+| 3-27 i3-l15-u3 | die(S) · i've(R) · okay(S) · glow(A) | 빈칸 「I've got a new hat.」 / 빈칸 「Are you okay?」 |
+| 3-28 i3-l15-u4 | wonderful(S) · carefully(C) · roar(A) · loudly(C) | 빈칸 「What a wonderful day!」 / 빈칸 「Hold the cup carefully.」 |
+| 3-29 i3-l15-u5 | farmer(P) · giggle(A) · aren't(R) · faster(C) | 그림 잇기 farmer·library / 빈칸 「The babies giggle and play.」 |
 
 ## 판 기록
 
@@ -672,3 +889,10 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 17 | 2026-12-25 | 보는 이야기 낭독 넘김표 — 섬 1 유닛 맞춤 이야기 31편(§43–45) · 시각 기준 = 문장 clear 클립 파일 안 0..seconds(쪽 wav 기준 `page_clear` 는 R14 밖) · R14 = `narrationAuditGate` 통과 · R17 = 그래픽 커밋 manifest·커밋 바이트·Storage 바이트 sha 가 DB 쪽 sha 와 같음 · 파일 `scripts/play/open-books/reviews/r23/isl1-story-motion/timetable.json` · **움직임 공장은 R14 통과 행만 쓴다** — 꾸러미 칸 변경 없음, 앞 판 그대로 |
 | 18 | 2026-12-25 | 낭독 클립 찾기 규칙(§11 · §43) — 쓰는 쪽(움직임 공장·앱)은 책 폴더 경로 `/kids/media/narr/<책 id>/pNNs1-clear.wav` 를 짐작하지 않고 `narration_v2.sentences[].clear\|story` 의 `url`·`sha256` 을 읽는다(같은 글·목소리·말투·모델 클립은 여러 책이 함께 씀 — assemble dedupe · publish `selectSentenceClips` 열쇠 대체) · §45 값 다시 만듦(그래픽 `3dd243192`) — 꾸러미 칸 변경 없음, 앞 판 그대로 |
 | 19 | 2026-12-27 | 열린 바다 「혼자 읽기」 관문(`elements.solo_read` · AI 한 번 · 낭독 없이 · 열린 바다만 · `DevOpenBook.kind 'solo_read'` · §46) · 섬 4·5·6 유닛 맞춤 이야기 90편 「소리 대기」 꾸러미와 유닛 → 책 표(§47) — 선택 칸, 앞 판 그대로 |
+
+
+## 통과 원화의 앱 표시(2026-12-26)
+
+- 기존 꾸러미·본문·낭독·정답 주소를 다시 발행하지 않는다. `reviewed-story-art.ts`는 알려진 자체 이야기 16권의 ID·쪽·문장 일치에 한해 로컬 `/kids/papercut/story/<id>/p<n>.webp`를 표시한다. 그림 질문은 표시 주소만 바꾸고 선택/정답의 원래 주소를 유지한다.
+- 코스/오늘의 책 본문, 미리 만나기, 다시 말하기, 홈·하루 마침 표지에서 같은 통과본을 재사용한다. 섬 3 낱말 그림의 정식 앱 주소는 `/kids/media/phonics-island/`다(과거 그래픽 납품 영수증의 papercut 주소는 당시 커밋의 이력으로 보존).
+- 원본 납품 SHA는 `delivery-r23.json`, 실제 앱용 변환본 SHA와 원본 연결은 `runtime-r24.json`이다. 두 영수증은 덮어쓰지 않는다. 이미지 생성·DB/Storage 재적재 없음.

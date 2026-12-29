@@ -1,0 +1,223 @@
+{
+  "input_sha256": "92bf0ae69aafa32495f8e5dd8ba7191d71e7bd73deb4a30e9856d40683c47a87",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "layout_verdict": "PASS",
+  "screen_verdict": "HOLD",
+  "scope": "R45 문장 빈칸 68활동에 대해 두 해상도에서 초기 화면 136개와 U4 두 문항의 재시도·완료 8개를 모음 12장으로 전수 검토했다. 긴 문장, 응답 상태, 문제가 보인 선택지 등 18장은 개별 화면도 직접 확인했다.",
+  "layout_reason": "영문 텍스트 선택지가 종이 카드 가운데 짙은 청록으로 표시되고 같은 갈색 네모가 반복되던 현상이 사라졌다. 1024×768과 1180×820에서 긴 단어와 축약어를 포함한 보기 세 개가 한 줄씩 읽힌다. 청록·금색 테두리, 종이의 두께와 그림자가 나무판과 맞는다. 문장과 다시 듣기·세 카드·다음 발자국의 중심이 구별된다. U4 5번과 7번은 오답에서 점선과 빈칸을 유지하고 완료 때 각각 best, something을 강조한 문장과 체크, 원형 발자국이 보인다.",
+  "issues": [
+    {
+      "area": "existing_choice_art",
+      "verdict": "HOLD",
+      "activity_id": "i3-l13-u1-day-5-activity-7",
+      "word": "bake",
+      "reason": "두 규격 모두 첫 번째 보기의 오븐 앞에 사람 얼굴 두 개가 보인다. R41 금지 조건에 해당한다. 이번 영어 전용 보기와 별개인 기존 그림 경로다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/sentences/1024-i3-l13-u1-day-5-activity-7-1.jpg",
+          "sha256": "8e2553289e735e5ebc428c7a9cf72d8156f0a26cffa61771c9d160ab1efad3a4"
+        },
+        {
+          "path": "output/course-r43/r2/sentences/1180-i3-l13-u1-day-5-activity-7-1.jpg",
+          "sha256": "726869a1dc7546d8b0d779450ce2987c05574e26fcee10e0e59ccd7a59f08307"
+        }
+      ],
+      "source_file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+      "source_sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a"
+    },
+    {
+      "area": "existing_choice_art",
+      "verdict": "HOLD",
+      "activity_id": "i3-l14-u3-day-5-activity-7",
+      "word": "know",
+      "reason": "두 규격의 세 번째 보기 위에 그림이 없고 작은 know만 하단에 남는다. 실제 지정된 4×4 시트의 (0,0)에서 알파 127 초과 픽셀이 0개이다. 파일이 불러와져도 그림을 볼 수 없다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/sentences/1024-i3-l14-u3-day-5-activity-7-1.jpg",
+          "sha256": "9d2e1750866483e9f2293124ddb9a4ba54b2cca35604b0e5714c0b4cc3d735db"
+        },
+        {
+          "path": "output/course-r43/r2/sentences/1180-i3-l14-u3-day-5-activity-7-1.jpg",
+          "sha256": "f0639a79c4a039e50e22752bd779394c8e74144fbe297b81f4488ef1f6822ac9"
+        }
+      ],
+      "source_file": "apps/web/public/kids/media/phonics-island/words-12.webp",
+      "source_sha256": "8620cf88f88344110531d11f2b29996c55263901b78bf0cd3f96cd547cee0dec"
+    },
+    {
+      "area": "decorative_overlap",
+      "verdict": "NON_BLOCKING",
+      "reason": "1024에서 길이가 긴 문장 일부는 오른쪽 아래 마스코트의 모자·귀가 마지막 카드의 손 배지 가장자리를 덮는다. 글자, 빈칸, 카드 중앙, 다음 발자국은 보이며 조작부 공통 배치 판정에서는 비차단으로 보았다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/sentences/1024-i3-l11-u4-day-5-activity-5-1.jpg",
+          "sha256": "241f08edc00cfcc13cb59aed245818193f3636befcf06b129374eca77ff75f2b"
+        },
+        {
+          "path": "output/course-r43/r2/sentences/1024-i3-l11-u4-day-5-activity-7-retry.jpg",
+          "sha256": "b56bd4197a688c5f7dc88230db43b6e1db7dbaf9eaa66622a3ccb8a9ee7a547e"
+        },
+        {
+          "path": "output/course-r43/r2/sentences/1024-i3-l13-u6-day-3-activity-7-1.jpg",
+          "sha256": "f03c73fd0e26f86bfd2c138a7bd4d952f9439edab67371d0ccd47447678e23d5"
+        }
+      ]
+    }
+  ],
+  "report": {
+    "path": "output/course-r43/r2/sentences/results.json",
+    "sha256": "fc60729170df243b3277098cbf8e5aa4dde4a8412ca3bb541bb08a8b303f60ed"
+  },
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/sentences/grid-0.jpg",
+      "sha256": "5780acc7180061d5a1cbcd3b05fbd5fdc3ca001e79710618573c4d5ea0cb6207"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-12.jpg",
+      "sha256": "000500657a74960f928d9ce1be10e19a69d1342de6447c706912617509d1fa38"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-24.jpg",
+      "sha256": "baf77bb19d6bebb7cb191ba8677dc47114fa591c0ef875af95989be76618a56e"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-36.jpg",
+      "sha256": "e4b225e142d1053e26c145f0ac1a645440afd052e02444b3407f90261fb88d5b"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-48.jpg",
+      "sha256": "863649db62e807cb90a326a8a800cfb56c77ae99a266cb19b9e368e99cc3fcb5"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-60.jpg",
+      "sha256": "729f00541f9823b02ba214434159e03b507fb1a39d09f62ed072d2ad1a1b9eb2"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-72.jpg",
+      "sha256": "2515178c666162c0b3deb0b520586eed06c6cb78c221b31b2b61072f363b65a8"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-84.jpg",
+      "sha256": "47781285c71cb1e10df42a4d807d3c0689c4c4d53d0c9a3f243c5bcfd091aca4"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-96.jpg",
+      "sha256": "6a2281063fe42be57fabbd9354eff83595878c63c32302c22ab7231cf1fdce0b"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-108.jpg",
+      "sha256": "40537d84db5345236a2f706145d6345f6899789cd19b7be165da18b5b24e3847"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-120.jpg",
+      "sha256": "b26e8214d4d3a0879db805d66e029ac8af1de450e0c96bcf9a70b3ee1f808fab"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-132.jpg",
+      "sha256": "6c468b04ab34c0aaba4269ee3e2921c886626647e3f28ad37d75eba1145d20bf"
+    }
+  ],
+  "individual_screens": [
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l11-u2-day-5-activity-5-1.jpg",
+      "sha256": "a86188ec82495c0d2621d6b9ff9c9a88c44054429b36fdcdda96d24a3462fa62"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l11-u4-day-5-activity-5-1.jpg",
+      "sha256": "241f08edc00cfcc13cb59aed245818193f3636befcf06b129374eca77ff75f2b"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l11-u4-day-5-activity-5-retry.jpg",
+      "sha256": "e391032e517c6912aeea89d1edc36e3d7c04bad8e736019c1c41a7b6dcbd6a35"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l11-u4-day-5-activity-5-solved.jpg",
+      "sha256": "36caa54f3e6821d11c56248cf496fe4303d0c270b48b5a3ee522e387aae69b01"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l11-u4-day-5-activity-7-1.jpg",
+      "sha256": "816fca710ff9787d797a9a41d77f3a63e77f5a25734f16166d623ca2e6c79757"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l11-u4-day-5-activity-7-retry.jpg",
+      "sha256": "b56bd4197a688c5f7dc88230db43b6e1db7dbaf9eaa66622a3ccb8a9ee7a547e"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l11-u4-day-5-activity-7-solved.jpg",
+      "sha256": "9d0a47e318a3b456725e08ce4c49a5b63b68b2f4a5fe38d09c2667918c250a9b"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l12-u3-day-5-activity-7-1.jpg",
+      "sha256": "c8d68b5139c6d3f203968aebc9cc6c1e2e3f285957b5b23efb971292c8fb4df0"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l13-u1-day-5-activity-7-1.jpg",
+      "sha256": "8e2553289e735e5ebc428c7a9cf72d8156f0a26cffa61771c9d160ab1efad3a4"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l13-u6-day-3-activity-7-1.jpg",
+      "sha256": "f03c73fd0e26f86bfd2c138a7bd4d952f9439edab67371d0ccd47447678e23d5"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l14-u3-day-5-activity-7-1.jpg",
+      "sha256": "9d2e1750866483e9f2293124ddb9a4ba54b2cca35604b0e5714c0b4cc3d735db"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1180-i3-l11-u4-day-5-activity-5-1.jpg",
+      "sha256": "a84cb73c5738a7bdda0b4a1509c7313e95eb2293aa2dedaebb5796ec639c4c58"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1180-i3-l11-u4-day-5-activity-5-retry.jpg",
+      "sha256": "a674981e138a365310561393bca6676c01daaa95d708828b629a1bb99e0996ef"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1180-i3-l11-u4-day-5-activity-5-solved.jpg",
+      "sha256": "294dcd12f0c329a8fb69a5d2c764d4a34a377bbd4afca008334b585fc6f567c4"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1180-i3-l11-u4-day-5-activity-7-1.jpg",
+      "sha256": "992d528c44c247db80466564ef477409a741754ca379844f597e4d9d224bd012"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1180-i3-l11-u4-day-5-activity-7-solved.jpg",
+      "sha256": "f4b07a7b2c1834b871fd9f457b58e53bbbde50eaa818276dd24d7950942dc752"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1180-i3-l13-u1-day-5-activity-7-1.jpg",
+      "sha256": "726869a1dc7546d8b0d779450ce2987c05574e26fcee10e0e59ccd7a59f08307"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1180-i3-l14-u3-day-5-activity-7-1.jpg",
+      "sha256": "f0639a79c4a039e50e22752bd779394c8e74144fbe297b81f4488ef1f6822ac9"
+    }
+  ],
+  "capture_hashes_verified": 144,
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "source_hashes_verified": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "25d8dcc578edffad19a7f44e1d6c81c8c5be0f4477a7d662dcb634794cbc604d"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "sha256": "3a30a10ed750eb1789355364563bbe4575110b5bd8ca4b6bcefa7445bd041c36"
+    },
+    {
+      "path": "apps/web/src/components/kids/__tests__/pick-frames.test.tsx",
+      "sha256": "cafb750de8237610dff6e7e3780a8ddeabcff8c3645ad4535dd509ef8e89f47f"
+    }
+  ],
+  "checker_at_capture": {
+    "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+    "sha256": "a478117aa7e4c5ed0a262e60bb085390cb38989a1f9d08fdf6525bdacb540b7c"
+  },
+  "checker_worktree_sha256": "d6332886cd67ed9d50df136b072841c914315318f001453fa64bdb41ffdb6988",
+  "limitations": [
+    "입력은 검사기 보완 전 화면에 결속된다. 현재 검사기의 바이트가 입력과 달라 기존 캡처와 보고서를 판정 대상으로 삼았다. UI 관련 소스 세 개는 입력과 일치했다.",
+    "브라우저 보고서의 오류·실패·누락·쓰기 0건과 별도로 실제 보이는 그림을 판정했다. 재시도·완료는 명시된 두 문항 화면만 확인했다. 실기기 터치·계정·실음성·책 전체 미검증이다."
+  ]
+}

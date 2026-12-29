@@ -1,0 +1,24 @@
+{
+  "word": "sing",
+  "ko": "노래하다",
+  "original": {
+    "src": "/kids/media/phonics-island/words-03.webp",
+    "x": 3,
+    "y": 0,
+    "columns": 4,
+    "rows": 4
+  },
+  "file": "apps/web/public/kids/media/phonics-island/reviewed-r43/sing.webp",
+  "sheetSha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+  "frame": {
+    "src": "/kids/media/phonics-island/reviewed-r43/sing.webp",
+    "x": 0,
+    "y": 0,
+    "columns": 1,
+    "rows": 1
+  },
+  "cellSha256": "5e2b5722236c2926029e214a425d33d2b7249b0ff55733e03ce5c30d9912facd",
+  "judge": "sol",
+  "verdict": "PASS",
+  "standard": "R41"
+}

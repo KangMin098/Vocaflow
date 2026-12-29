@@ -1,0 +1,56 @@
+{
+  "id": "story-unit-fit3-i3-l11-u4-p3",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u4/p3.png",
+  "sha256": "50aadf18a431c3da88314ae4e918379cb2cb098dfc7bcf244dd2d65484957079",
+  "must_show": [
+    "axolotl queen, 1, gold crown with round jewels, long purple gown, smiling, on the meadow"
+  ],
+  "must_not_show": [
+    "the king",
+    "throne",
+    "music notes",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "아홀로틀 여왕 1",
+    "금관 1(둥근 보석 7)",
+    "긴 보라 드레스 1",
+    "초록 풀밭 언덕",
+    "살구빛 하늘"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u4-p3-r6.json",
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

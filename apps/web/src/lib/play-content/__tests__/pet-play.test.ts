@@ -261,6 +261,10 @@ describe('말해서 부르기 — 인식된 글에서 명령 낱말 찾기(채�
     expect(heardCommand('', cards)).toBeNull()
     expect(spokenWords(undefined as unknown as string)).toEqual([])
   })
+  it('인식된 글의 굽은 따옴표(’ ‘ ʼ)는 곧은 따옴표와 같다 — 명령 찾기용 겉 낱말이라 줄임꼴은 풀지 않는다', () => {
+    expect(spokenWords('Let’s spin! Donʼt jump‘')).toEqual(spokenWords("Let's spin! Don't jump'"))
+    expect(spokenWords('Let’s spin!')).toEqual(["let's", 'spin'])
+  })
   it('카드에 없는 명령은 고르지 않는다(Fly 가 없는 동료 · 아직 배우지 않은 재주)', () => {
     expect(heardCommand('fly', commandsFor('sera'))).toBeNull()
     expect(heardCommand('fly', commandsFor('nova'))?.action).toBe('fly')

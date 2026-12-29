@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l14-u1-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장과 설계에 맞게 부드러운 풀밭 위로 굽이치는 회색 종이 도로 하나만 깔끔하고 선명하게 표현되었으며, 앞 쪽과도 배경 질감과 색조가 완벽히 일치합니다.",
+    "seen": [
+      "gray paper road 1",
+      "green paper meadow",
+      "blue paper sky"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:45:05.831Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p2.r1.png",
+    "image_sha256": "96b02ad67522e4419d8552699c018bca56927b6a42687874039ae0238543679f",
+    "seconds": 7,
+    "tokens": 9876
+  }
+}

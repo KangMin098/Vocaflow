@@ -11,6 +11,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it, vi } from 'vitest'
+import { storyImagePreloads } from '../image-preloads'
 import { readerWebpEvidence } from '@/lib/reader/__tests__/reader-delivery-evidence'
 
 import {
@@ -362,7 +363,7 @@ describe('signed-in reader packet', () => {
     expect((await run(f)).status).toBe('ready')
     expect(rpcNames(f)).toContain('story_read_unit')
     const anon = fake({ user: null })
-    await run(anon)
+    expect(storyImagePreloads(await run(anon), RK)).toEqual([])
     expect(rpcNames(anon)).not.toContain('story_reader_unit_packet')
   })
 })
@@ -408,11 +409,19 @@ describe('source caption reader media boundary', () => {
     try {
       const f = fake({ rpc: { story_unit_media: () => ok({ release_key: RK, unit_index: 1,
         format: null, fps: null, attribution: null, cues: [], illustrations: [image, { ...image, asset_id: 'illustration-2' }] }) } })
-      expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { media: {
+      const current = await reader(f, '1')
+      expect(current).toMatchObject({ status: 'ready', unit: { media: {
         illustrations: [{ inherited: true, sha256: hash, url: expect.stringMatching(/^https:\/\/example\.supabase\.co\/.+-720\.webp$/) }],
       } } })
+      expect(storyImagePreloads(current, RK)).toEqual([expect.stringMatching(/-720\.webp$/)])
+      expect(storyImagePreloads(current, RK_SIB)).toEqual([])
+      if (current.status !== 'ready' || !current.unit?.media) throw new Error('expected authorized unit')
+      current.unit.media.illustrations[0]!.url = 'https://example.org/another.webp'
+      expect(storyImagePreloads(current, RK)).toEqual([])
       const revoked = fake({ rpc: { story_unit_media: () => dbError('story:release_unavailable') } })
-      expect((await reader(revoked, '1')).status).toBe('unavailable')
+      const denied = await reader(revoked, '1')
+      expect(denied.status).toBe('unavailable')
+      expect(storyImagePreloads(denied, RK)).toEqual([])
     } finally { vi.unstubAllEnvs() }
   })
   const captionText = '[man] Who was there?\n\n[thunder rumbling]'

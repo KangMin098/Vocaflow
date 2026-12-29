@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import directionsFile from '../narration-directions.json'
 import { queueDirections } from '../queue-directions'
 import {
-  CLEAR_STYLE, NARRATION_MODEL, NARRATION_SCHEMA, draftDirection, narrationGate, narrationPlan, pickClip, readNarrationV2,
+  CLEAR_STYLE, NARRATION_MODEL, NARRATION_SCHEMA, draftDirection, listenVoiceSet, narrationGate, narrationPlan, pickClip, readNarrationV2,
   sentenceKind, splitSentences, synthesisInput, type BookNarrationV2,
 } from '../narration'
 
@@ -107,5 +107,29 @@ describe('narration 미리보기 도움', () => {
     expect(playQueue(list, 'story')).toEqual(['p01s1', 'p01s2'])
     expect(playQueue(list, 'story', 'p01s2')).toEqual(['p01s2'])
     expect(coverage(list)).toEqual({ sentences: list.length, story: 2, clear: 1 })
+  })
+})
+
+describe('listenVoiceSet — 계약 판 9 §25 이야기 벌이 없으면 또렷한 벌', () => {
+  const c = (n: string) => ({ url: `https://example.org/${n}.wav`, sha256: 'd'.repeat(64), seconds: 1 })
+  const el = (s: { story?: boolean; clear?: boolean }[], sets?: unknown) => ({
+    narration_v2: { schema: 'vocaflow/play-narration@2', direction: {}, sentences: s.map((x, i) => ({ id: `s${i}`, page: 1, text: 't', ...(x.story ? { story: c(`st${i}`) } : {}), ...(x.clear ? { clear: c(`cl${i}`) } : {}) })) },
+    ...(sets !== undefined ? { narration_sets: sets } : {}),
+  })
+  it('두 벌 모두 모든 문장 → story', () => expect(listenVoiceSet(el([{ story: true, clear: true }, { story: true, clear: true }]))).toBe('story'))
+  it('이야기 벌이 모자라고 또렷한 벌이 다 있으면 clear', () => expect(listenVoiceSet(el([{ story: true, clear: true }, { clear: true }]))).toBe('clear'))
+  it('이야기 벌만 모든 문장 → story(또렷한 벌 일부여도 듣기는 이야기)', () => expect(listenVoiceSet(el([{ story: true, clear: true }, { story: true }]))).toBe('story'))
+  it('어느 벌도 모든 문장에 없으면 null(앞 판 그대로 문장마다)', () => expect(listenVoiceSet(el([{ story: true }, { clear: true }]))).toBeNull())
+  it('narration_sets 칸이 story 를 품지 않으면 clear, 칸 없음은 다시 센 값', () => {
+    expect(listenVoiceSet(el([{ story: true, clear: true }], ['clear']))).toBe('clear')
+    expect(listenVoiceSet(el([{ story: true, clear: true }], ['clear', 'story']))).toBe('story')
+    expect(listenVoiceSet(el([{ story: true, clear: true }], []))).toBe('clear')
+  })
+  it('narration_v2 가 없거나 해시가 틀린 클립은 없는 것', () => {
+    expect(listenVoiceSet({})).toBeNull()
+    expect(listenVoiceSet({ narration_v2: { sentences: [{ id: 'a', story: { ...c('x'), sha256: 'nope' }, clear: c('y') }] } })).toBe('clear')
+  })
+  it('pickClip 처음 듣기는 story 없으면 clear', () => {
+    expect(pickClip({ clear: c('only') } as never, 'first_listen')?.url).toBe(c('only').url)
   })
 })

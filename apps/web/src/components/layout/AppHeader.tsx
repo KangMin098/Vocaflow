@@ -37,9 +37,11 @@ import atlas from '@/components/curriculum/atlas.module.css'
 import { Sun, Map, Library, Layers, ChartNoAxesColumn, ArrowRight, ArrowUpRight, ChevronDown, type LucideIcon } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { navigationPrefetch } from './navigation-prefetch'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
+import { CastEntryScene } from '@/components/csat/nav/CastEntryScene'
 import { LogoMark } from '@/components/marketing/site/LogoMark'
 import { SearchButton } from '@/components/marketing/site/SearchDialog'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
@@ -153,6 +155,7 @@ export function AppHeader({ band = null }: AppHeaderProps) {
           오른쪽 끝 진한 모노 대문자 알약 + 검색 원 · 아래 가는 선은 틀 폭 안에서만. */}
       <div data-app-nav-row className="mx-auto flex h-[72px] w-full max-w-[1360px] items-center gap-6 border-b border-[color-mix(in_srgb,var(--ju)_16%,transparent)] px-4 lg:px-10">
         <Link
+          prefetch={navigationPrefetch(pathname)}
           href="/hub"
           aria-label="everyEn 홈"
           className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full transition-opacity duration-[var(--dur-normal)] hover:opacity-90 ${FOCUS}`}
@@ -168,6 +171,7 @@ export function AppHeader({ band = null }: AppHeaderProps) {
         >
           {nav.bar.map((e) => (
             <BarEntry
+              prefetch={navigationPrefetch(pathname)}
               key={e.key}
               entry={e}
               current={current}
@@ -185,6 +189,7 @@ export function AppHeader({ band = null }: AppHeaderProps) {
             가운데 다섯에 끼우지 않는다. */}
         <div className="flex shrink-0 items-center justify-end gap-3">
           <Link
+            prefetch={navigationPrefetch(pathname)}
             href={role.kind === 'link' ? role.item.href : '/teacher'}
             aria-current={role.kind === 'link' && current === role.item.href ? 'page' : undefined}
             aria-label={role.kind === 'link' ? role.item.ariaLabel : undefined}
@@ -197,6 +202,7 @@ export function AppHeader({ band = null }: AppHeaderProps) {
           </Link>
           {/* 프로필 메뉴 — 설정 · 전체 보기. 막대 칸이 아니라 계정의 일이다. */}
           <BarEntry
+            prefetch={navigationPrefetch(pathname)}
             entry={nav.profile}
             current={current}
             hereKey={hereKey}
@@ -255,6 +261,7 @@ function entryHolding(entries: readonly TopEntry[], current: string | null): str
 
 // ── 막대 한 칸 — 링크이거나, 패널을 여는 단추이거나 ─────────────────────────
 interface BarEntryProps {
+  prefetch: false | undefined
   entry: TopEntry
   current: string | null
   hereKey: string | null
@@ -270,6 +277,7 @@ const sectionIcons: Partial<Record<string, LucideIcon>> = {
 }
 
 function BarEntry({
+  prefetch,
   entry,
   current,
   hereKey,
@@ -291,6 +299,7 @@ function BarEntry({
   if (entry.kind === 'link') {
     return (
       <Link
+        prefetch={prefetch}
         href={entry.item.href}
         aria-current={current === entry.item.href ? 'page' : undefined}
         aria-label={entry.item.ariaLabel ?? entry.label}
@@ -472,7 +481,9 @@ function Feature({
         {feature.title}
       </span>
       <span className="mt-1.5 block break-keep font-body text-[12.5px] leading-snug opacity-90">{feature.body}</span>
-      {feature.art && (
+      {feature.item.href === '/csat' ? (
+        <CastEntryScene />
+      ) : feature.art && (
         <Image
           loading="eager"
           src={`${ILLO}/${feature.art}.webp`}

@@ -1,0 +1,8 @@
+{
+  "paint": { "seq": "paint", "ms": 3300, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 860, "part": "brush", "move": "raise", "sound": "swish" },
+    { "at": 1240, "part": "paint", "move": "sweep", "sound": "water" },
+    { "at": 2500, "part": "things", "move": "hop", "sound": "lift" },
+    { "at": 2500, "part": "pip", "move": "cheer" } ] }
+}

@@ -1,0 +1,26 @@
+/* 「성문 다리」 누름 층 — 그림은 모두 캔버스가 그린다 */
+.gb-root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #a9d9f5; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.gb-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.gb-stage > * { pointer-events: auto; }
+.gb-hit { position: absolute; border: 0; padding: 0; background: transparent; border-radius: 28px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gb-hit:disabled { cursor: default; }
+.gb-hit:focus-visible, .gb-bird:focus-visible, .gb-start:focus-visible { outline: 6px solid #fff; outline-offset: 4px; }
+.gb-bird { position: absolute; left: 24px; top: 20px; width: 128px; height: 140px; border: 0; padding: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gb-bird img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 3px rgb(40 70 90 / .28)); }
+.gb-bird i { position: absolute; left: 64px; top: 62px; width: 90px; height: 90px; margin: -45px; border-radius: 50%; border: 7px solid #fff; opacity: 0; }
+.gb-bird[data-speaking] i { animation: gb-ring .8s ease-out infinite; }
+.gb-bird[data-speaking] i + i { animation-delay: .28s; }
+.gb-bird:active:not(:disabled) img { transform: scale(.94); }
+@keyframes gb-ring { from { opacity: .85; transform: scale(.6); } to { opacity: 0; transform: scale(2.1); } }
+.gb-word { position: absolute; left: 50%; top: 40px; min-width: 220px; padding: 6px 44px 14px; transform: translateX(-50%) scale(.6); opacity: 0; border-radius: 26px; background: #fff8e6; color: #3b3247; text-align: center; font: 700 78px/1.15 var(--pc-font-read, 'Andika', 'Baloo 2', ui-rounded, system-ui, sans-serif); box-shadow: 0 6px 0 #e3cfa2, 0 12px 14px rgb(40 70 90 / .22); pointer-events: none; transition: transform .22s cubic-bezier(.3, 1.6, .6, 1), opacity .15s; }
+.gb-word[data-on] { opacity: 1; transform: translateX(-50%) scale(1); }
+.gb-word:not([data-on]) { transition: opacity .15s; }
+.gb-skip { position: absolute; inset: 0; border: 0; background: transparent; -webkit-tap-highlight-color: transparent; }
+.gb-start { position: absolute; left: 50%; top: 46%; width: 148px; height: 148px; margin: -74px; border: 0; border-radius: 50%; background: #ffcf47; box-shadow: inset 0 0 0 10px #fff1c2, 0 8px 0 #d99b2b, 0 16px 18px rgb(40 70 90 / .3); cursor: pointer; }
+.gb-start:active { transform: translateY(5px); box-shadow: inset 0 0 0 10px #fff1c2, 0 3px 0 #d99b2b; }
+.gb-start svg { width: 100%; height: 100%; fill: #fff; stroke: #fff; stroke-width: 8; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .gb-bird[data-speaking] i { animation: none; opacity: .7; } .gb-word { transition: none; } }
+.gb-yes { left: auto; right: 20px; top: auto; bottom: 14px; width: 112px; height: 112px; margin: 0; animation: gb-in .4s cubic-bezier(.2, 1.7, .4, 1) both; }
+.gb-yes svg { fill: none; stroke-width: 13; stroke-linecap: round; }
+@keyframes gb-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .gb-yes { animation: none; } }

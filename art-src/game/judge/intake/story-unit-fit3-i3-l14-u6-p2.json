@@ -1,0 +1,55 @@
+{
+  "id": "story-unit-fit3-i3-l14-u6-p2",
+  "image": "art-src/game/story/unit-fit3-i3-l14-u6/p2.png",
+  "sha256": "c944c3bfa4e99d8dadee1c4372c0ffdd923570bfd3739eab542eb2a4ba0918c6",
+  "must_show": [
+    "one gray road clearly visible",
+    "the road is empty"
+  ],
+  "must_not_show": [
+    "cars or vehicles on the road",
+    "anyone walking on the road",
+    "road signs or painted lane numbers",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "gray road x1 (empty)",
+    "light-wood ground strip",
+    "butter-yellow backdrop"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l14-u6-p2-r1.json",
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

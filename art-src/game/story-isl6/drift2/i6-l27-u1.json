@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 2,
+ "last": 8,
+ "drift": true,
+ "what": "Ren’s head looks smaller relative to his body, and the headband and tuft appear altered.",
+ "fix": "Enlarge Ren’s head to restore the sheet’s 1:2.4 head-to-body proportion, and match the left page’s star band and upright tuft while keeping the same cloak shape."
+}

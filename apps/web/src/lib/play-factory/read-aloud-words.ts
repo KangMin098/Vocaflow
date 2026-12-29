@@ -4,6 +4,7 @@
 // 원형은 규칙만 쓴다(사전 없음): 소유격 's 떼기 · -ies→-y · -ches/-shes/-sses/-xes/-zes 의 -es 떼기 · 규칙 복수 -s 떼기. -ed·-ing 은 그대로 둔다(불규칙 오판 방지).
 // 한계: buses→buse 처럼 -s 로 끝나는 낱말의 -es 복수는 틀린다 — 아는 낱말과 대조할 때 굴절(-s/-es)을 한 번 더 맞춰야 한다.
 // 앱은 이 목록을 아이의 아는 낱말과 대 「아는 뜻 낱말 비율」을 잰다(known-ratio.mjs readAloudRatio 와 같은 기준).
+import { knowledgeWords } from '../play-content/word-tokens'
 
 /** 읽어 주기 적합도에서 빼는 기능어 — 정본 JSON 과 같은 39낱말. */
 export const READ_ALOUD_FUNCTION_WORDS: ReadonlySet<string> = new Set([
@@ -31,7 +32,8 @@ export function lemmaOf(token: string): string {
 export function meaningLemmas(texts: readonly string[]): string[] {
   const seen = new Set<string>()
   for (const t of texts) {
-    for (const raw of String(t).toLowerCase().replace(/[’']/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) ?? []) {
+    // 앎 판정 낱말 — 굽은 따옴표 정리 · 줄임꼴 풀기(don't → do + not: do 는 기능어로 빠지고 not 은 뜻 낱말로 남는다).
+    for (const raw of knowledgeWords(String(t))) {
       if (READ_ALOUD_FUNCTION_WORDS.has(raw)) continue
       const l = lemmaOf(raw)
       if (l && !READ_ALOUD_FUNCTION_WORDS.has(l)) seen.add(l)

@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { playRequest } from '@/lib/play-api/context'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import type { KidsAttempt, KidsCourse, KidsProfile } from '@/components/kids/contracts'
-import { buildReceiptResponse, PRIOR_RECEIPT_COLUMNS, seenMaterial, stairOfCourse, type PriorReceiptRow } from './_data/receipt-response'
+import { buildReceiptResponse, PRIOR_RECEIPT_COLUMNS, seenMaterialIfComplete, stairOfCourse, type PriorReceiptRow } from './_data/receipt-response'
 import { guardianClient, KIDS_PROFILE_COOKIE, ownedChild } from './_data/profiles'
 import { loadKidsCourse } from './_data/load-course'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -69,7 +69,7 @@ export async function saveKidsProgress(childId: string, courseId: string, revisi
   }
   const context = await kidsCurriculumContext(childId)
   const { guardianId, state, progress } = context
-  const { course } = await loadKidsCourse(courseId, revision)
+  const { course } = await loadKidsCourse(courseId, revision, childId)
   if (!course || course.id !== courseId || course.revision !== revision || !Number.isInteger(activityIndex) || activityIndex < 0 || activityIndex > course.activities.length) throw new Error('코스와 진행 위치를 확인하지 못했습니다.')
   const previous = progress.find(row => row.course_id === courseId)
   if (previous && previous.revision === revision && activityIndex <= previous.activity_index) return
@@ -105,9 +105,23 @@ async function priorMaterial(db: unknown, guardianId: string, childId: string, c
   try {
     const client = db as SupabaseClient | undefined
     if (!client) return null
-    const result = await client.from('play_activity_receipts').select(PRIOR_RECEIPT_COLUMNS).eq('child_id', childId).eq('guardian_id', guardianId).range(0, 9999)
-    if (result.error || !Array.isArray(result.data)) return null
-    return seenMaterial(result.data as PriorReceiptRow[], [...courses, ...history])
+    const rows: PriorReceiptRow[] = []
+    // Compare every page with the exact count: a server may cap pages below
+    // 1,000, or another request may add a receipt while pages are being read.
+    let expected: number | null = null
+    while (rows.length < 10000) {
+      const from = rows.length
+      const result = await client.from('play_activity_receipts').select(PRIOR_RECEIPT_COLUMNS, { count: 'exact' }).eq('child_id', childId).eq('guardian_id', guardianId)
+        .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, from + 999)
+      if (result.error || !Array.isArray(result.data) || result.count === null || !Number.isSafeInteger(result.count) || result.count < 0 || result.count >= 10000) return null
+      if (expected !== null && expected !== result.count) return null
+      expected = result.count
+      rows.push(...result.data as PriorReceiptRow[])
+      if (rows.length > expected) return null
+      if (rows.length === expected) return seenMaterialIfComplete(rows, [...courses, ...history])
+      if (result.data.length === 0) return null
+    }
+    return null
   } catch { return null }
 }
 

@@ -6,7 +6,8 @@
  * 모션 줄이기: 이동 · 회전 · 늘이기 없이 끝 상태(Scenes.tsx 가 박자를 끝까지 놓는다).
  */
 
-.scene {
+/* .lureSet: 장면 상자 밖의 「n번이 어긋난 곳」 단추도 같은 색을 쓴다(없으면 번호 배경이 사라져 흰 글자만 남는다) */
+.scene, .lureSet {
   --sc-ink: #16161d;
   --sc-sub: #5d5d6b;
   --sc-line: #dcdbe3;
@@ -21,6 +22,8 @@
   --sc-inner: #ffd9a8;
   --sc-ease: cubic-bezier(.2, .8, .2, 1);
   --sc-pop: cubic-bezier(.2, 1.4, .4, 1);
+}
+.scene {
   display: grid;
   gap: 12px;
   margin: 0;
@@ -32,11 +35,16 @@
 /* 자막 띠 — 지금 일어나는 한 문장 */
 .cap { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; border-radius: 16px; background: var(--sc-ink); color: #fff; }
 .who { flex: none; width: 40px; font-size: 12px; line-height: 1.3; color: #ffffff99; }
+/* 첫 박자의 뿌리 동작 아이콘(seq 12 A2) — 검은 띠 위라 남색 대신 밝은 색 */
+.whoGlyph { flex: none; width: 44px; --im-ask: var(--csat-ask-soft, #b9b3ff); --im-past: #ffffff66; --im-twist: #ff9a52; }
 .say { flex: 1; font-size: clamp(15px, 2vw, 18px); font-weight: 600; line-height: 1.45; }
 .say b { color: var(--csat-ask-soft); }
 .inner { quotes: '「' '」'; color: var(--sc-inner); font-weight: 500; }
 .replay { flex: none; min-height: 44px; padding: 0 16px; border: 1.5px solid #ffffff55; border-radius: 999px; background: transparent; color: #fff; font-weight: 600; cursor: pointer; }
 .replay:focus-visible { outline: 3px solid var(--csat-ask-soft); outline-offset: 2px; }
+/* 강의 없는 장면의 「다시 보기」 — 띠 없이 단추만 */
+.replayPlain { justify-self: end; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--sc-line); border-radius: 999px; background: #fff; color: var(--sc-ink); font-size: 14px; font-weight: 700; cursor: pointer; }
+.replayPlain:focus-visible { outline: 3px solid var(--csat-ask); outline-offset: 2px; }
 
 /* 지문 · 선지 두 칸 */
 .duo { display: grid; grid-template-columns: minmax(0, 1.15fr) 72px minmax(0, 1fr); align-items: start; }

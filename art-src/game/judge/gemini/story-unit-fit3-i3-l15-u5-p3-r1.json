@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u5-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 bank",
+    "fix": null,
+    "note": "문장과 설계에 맞게 글자 없는 금화 엠블럼과 기둥을 갖춘 종이공예 은행 건물 단독 디오라마가 기준 배경 위에 정확하게 표현되었습니다.",
+    "seen": [
+      "small papercraft bank building 1"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:34:37.987Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p3.r1.png",
+    "image_sha256": "1cab202378f92fabbdfa48e3471814f53a961f318fafc5521b42a1083a416746",
+    "seconds": 8,
+    "tokens": 9969
+  }
+}

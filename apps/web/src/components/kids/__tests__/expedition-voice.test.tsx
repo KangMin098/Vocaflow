@@ -11,6 +11,7 @@ import { TRIP_CUT_ART_IDS } from '../PlayExpeditionArt'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
 import { postcardVoiceKey, TRIP_CUTS, tripCuts, WORLD_BADGE, type AlbumCard, type PlaceId } from '@/lib/play-content/expedition'
 import type { PlayGrowth } from '@/lib/play-content/growth'
+vi.mock('@/lib/play-content/speak', () => import('./speak-test-double'))
 
 vi.mock('@/lib/play-content/sfx', () => ({ sfx: () => {} }))
 
@@ -96,12 +97,12 @@ describe('PlayExpedition far places', () => {
     render(<PlayExpedition growth={growth(10)} childId="kid-1" companion={buddy} today={TODAY} />)
     const spots = [...host.querySelectorAll<HTMLButtonElement>('.play-isle-spot')]
     expect(spots).toHaveLength(10)
-    const garden = spots.find(spot => spot.textContent?.includes('무지개 정원'))!
+    const garden = spots.find(spot => spot.textContent?.includes('Rainbow Garden'))!
     expect(garden.hasAttribute('data-locked')).toBe(true)
     expect(garden.hasAttribute('data-far')).toBe(true)
-    expect(garden.getAttribute('aria-label')).toContain('기억 낱말 60개 (10/60)')
-    expect(host.querySelector('.play-trip-next')?.textContent).toContain('무지개 정원')
-    expect(host.querySelector('.play-trip-next')?.textContent).toContain('10/60')
+    expect(garden.getAttribute('aria-label')).toBe('Rainbow Garden, locked')
+    expect(host.querySelector('.play-trip-next')?.textContent).toContain('Rainbow Garden')
+    expect(host.querySelector('.play-trip-next')?.textContent).not.toMatch(/\d+\s*\/\s*\d+/) // 남은 수는 보이지 않는다(검수 07)
   })
 
   it('remembers a far place once opened and keeps it open when the record comes back lower', async () => {
@@ -110,17 +111,17 @@ describe('PlayExpedition far places', () => {
     expect(JSON.parse(localStorage.getItem(KEY)!).opened).toContain('rainbow-garden')
     act(() => { root.unmount() }); host.remove()
     render(<PlayExpedition growth={growth(0, 0)} childId="kid-1" companion={buddy} today={TODAY} />)
-    const garden = [...host.querySelectorAll<HTMLButtonElement>('.play-isle-spot')].find(spot => spot.textContent?.includes('무지개 정원'))!
+    const garden = [...host.querySelectorAll<HTMLButtonElement>('.play-isle-spot')].find(spot => spot.textContent?.includes('Rainbow Garden'))!
     expect(garden.hasAttribute('data-locked')).toBe(false)
     act(() => { garden.click() })
-    act(() => { [...host.querySelectorAll('button')].find(button => button.textContent?.includes('출발!'))!.click() })
+    act(() => { [...host.querySelectorAll('button')].find(button => button.textContent?.includes('Go!'))!.click() })
     expect(JSON.parse(localStorage.getItem(KEY)!).trip).toMatchObject({ place: 'rainbow-garden' })
   })
 
   it('keeps the World Explorer chip for the first six places', () => {
     localStorage.setItem(KEY, JSON.stringify({ trip: null, album: [] }))
     render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
-    expect(host.querySelector('.play-trip-badges')?.textContent).toContain(WORLD_BADGE.name)
+    expect(host.querySelector('.play-trip-badges')?.textContent).toContain(WORLD_BADGE.en)
   })
 })
 
@@ -130,7 +131,7 @@ describe('PlayExpedition postcard scene cuts', () => {
     localStorage.setItem(KEY, JSON.stringify({ trip: null, album: [fresh] }))
     render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
     const cuts = [...host.querySelectorAll<HTMLButtonElement>('.play-trip-album .play-postcard-cut')]
-    expect(cuts.map(cut => cut.querySelector('.play-postcard-cut-tag')?.textContent)).toEqual(['읽기 4번', '쓰기 2번', '듣기 1번'])
+    expect(cuts.map(cut => cut.querySelector('.play-postcard-cut-tag')?.textContent)).toEqual(['Read ×4', 'Write ×2', 'Listen ×1'])
     expect(cuts[0].querySelector('svg.play-trip-cut-art')).not.toBeNull()
     const expected = tripCuts(fresh)
     act(() => { cuts[0].click() })
@@ -175,16 +176,16 @@ describe('PlayExpedition postcard read-aloud recording (device only)', () => {
     expect(records[0].getAttribute('aria-label')).toContain('It is dark here.')
     await act(async () => { records[0].click() })
     await flush()
-    expect(records[0].getAttribute('aria-label')).toBe('녹음 끝내기')
+    expect(records[0].getAttribute('aria-label')).toBe('Stop recording')
     await act(async () => { records[0].click() })
     await flush()
-    expect([...host.querySelectorAll('button')].some(button => button.getAttribute('aria-label') === '방금 녹음한 내 목소리 듣기')).toBe(true)
+    expect([...host.querySelectorAll('button')].some(button => button.getAttribute('aria-label') === 'Play my voice')).toBe(true)
     expect(voices.writes).toHaveLength(1)
     expect(voices.writes[0].childId).toBe(postcardVoiceKey('kid-1'))
     expect(voices.writes[0].clips[0]).toMatchObject({ place: 'echo-cave', card: 2, createdAt: NOW })
     // 보호자 목소리 기록(같은 저장소의 다른 칸)은 건드리지 않는다
     expect(guardian.writes).toHaveLength(0)
-    expect(host.querySelector('.play-postcard-voice-note')?.textContent).toContain('이 기기에 보관했어요')
+    expect(host.querySelector('.play-postcard-voice-note')?.textContent).toContain('Saved on this device')
   })
 
   it('does not ask for the microphone until the guardian turns voice keeping on: no record button, a short note only', async () => {
@@ -201,7 +202,7 @@ describe('PlayExpedition postcard read-aloud recording (device only)', () => {
     </PlayLocalRecordingsProvider>)
     await flush()
     expect(host.querySelector('.play-postcard-record')).toBeNull()
-    expect(host.querySelector('.play-postcard-voice-off')?.textContent).toContain('보호자가 켜면 쓸 수 있어요')
+    expect(host.querySelector('.play-postcard-voice-off')?.textContent).toContain('Ask a grown-up')
     for (const button of host.querySelectorAll<HTMLButtonElement>('button')) await act(async () => { button.click() })
     await flush()
     expect(getUserMedia).not.toHaveBeenCalled()
@@ -233,11 +234,11 @@ describe('PlayExpedition postcard read-aloud recording (device only)', () => {
     await flush()
     const pairs = host.querySelectorAll('.play-postcard-thennow .play-then-now')
     expect(pairs).toHaveLength(1)
-    expect(pairs[0].textContent).toContain('9일')
+    expect(pairs[0].textContent).toContain('9 days')
     expect(pairs[0].querySelectorAll('button')).toHaveLength(2)
     // 녹음이 하나뿐이거나 7일이 안 된 곳은 지난 목소리 하나와 안내
     const last = host.querySelector('.play-postcard-voice-last')!
-    expect(last.textContent).toContain('지난번 내 목소리')
-    expect(last.textContent).toContain('일주일 뒤')
+    expect(last.textContent).toContain('My last voice')
+    expect(last.textContent).toContain('next week')
   })
 })

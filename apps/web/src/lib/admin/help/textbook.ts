@@ -73,7 +73,7 @@ export const TBP_HELP: HelpRegistry = {
         drain: {
           what: '주문 하나를 실제 글로 바꾸는 집행 — scripts/source-order/order-run.mjs 가 주문 ↔ 요청 파일 ↔ 결과를 잇고, 판정 · 집필은 에이전트가 기존 도구로 돌립니다.',
           prerequisites: [
-            '대기(queued) 주문이 있어야 합니다. 이 worktree 에 apps/web/.env.local 이 없으면 cwd 를 D:/workspace/Vocaflow-main-serving 으로 두고 스크립트를 절대 경로로 부릅니다(기존 로더가 cwd 의 .env.local 을 읽음).',
+            '대기(queued) 주문이 있어야 합니다. 이 worktree 에 apps/web/.env.local 이 없으면 cwd 를 D:/workspace/projects/vocaflow/main 으로 두고 스크립트를 절대 경로로 부릅니다(기존 로더가 cwd 의 .env.local 을 읽음).',
             '모든 명령은 기본 미리보기 — 쓰려면 --commit.',
           ],
           procedure: [

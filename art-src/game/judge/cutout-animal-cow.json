@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:35:08.535Z",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/cow/rig.json": "aa0f74e4694ab1ecab913d1d2eb6e61b4f617feb872186dc035148ab640266b6",
+      "cutout/animals/cow/body.png": "0adcf211b2661c3ff00d00b0ea295c3e8a6d40f7fdb2198c67cd3dff52d51c80",
+      "cutout/animals/cow/head.png": "fe25d2cb0c42e98b63527e8543c34460894c4c2e1b5184661c1b2bd82ed06558",
+      "cutout/animals/cow/tail.png": "483708130ed03240813463b7947d3fe23d5151ba8527b180bf0117c6dfc1ada6",
+      "cutout/animals/cow/leg-upper-front-near.png": "b8c8fa3497222ef502ca9c6d3258690f2bad339c84ef3559182b1ca7414dedfa",
+      "cutout/animals/cow/leg-upper-front-far.png": "9fdc3162c57804a4541878419eafe32dc593d103a8e13c4eea0fa4a1a9b6e744",
+      "cutout/animals/cow/leg-upper-back-near.png": "36a773afced8af4d22f27b2bb50781a1a5205678c43cba141957f38fb2ca214b",
+      "cutout/animals/cow/leg-upper-back-far.png": "a73098cd2ddad930ac5b478ef4c5c24307460521ee5700e7b0a064ed8c2ff27e",
+      "cutout/animals/cow/leg-lower-front-near.png": "af067d4b9a0fa18768175ac712480802fc3fdaf2a9ae3fdf221daa8542785ce8",
+      "cutout/animals/cow/leg-lower-front-far.png": "e9e6186b14bd79ea5867e3d0979e53d51e0dc21e79bf124329921801ee81c6b5",
+      "cutout/animals/cow/leg-lower-back-near.png": "1bde5c918c6cf4518562d08c3f4b892f186af64c003a2601e923373b0ae4687b",
+      "cutout/animals/cow/leg-lower-back-far.png": "64a6a529dd1ef89b32404a4d32b6124d9147bdbe4184811b56734d5645c164e1"
+    }
+  },
+  "verdict": "fail",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": false
+  },
+  "fix": "Clean the matte on all pieces: a dotted cyan/teal fringe and pale cyan-white rim (e.g. RGB ~234,252,243 and ~100,127,127 at alpha 255, 2-3px inside the edge) outlines the cream pieces and is clearly visible at zoom along leg joint circles, leg shafts and body. Erode ~2px or recolour edge-ring pixels from the interior felt.",
+  "note": "젖소 정체·11조각·둥근 이음 원·완성 자세는 맞다. 확대하면 크림색 조각 테두리를 따라 청록 점선과 옅은 흰 테가 뚜렷해 가장자리 기준에서 떨어진다.",
+  "seen": [
+    "완성: 크림 바탕에 짙은 갈색 얼룩 젖소, 분홍 코, 뿔·귀, 갈색 발굽, 끝이 술인 꼬리",
+    "조각 그림: 머리·몸·꼬리(원 달림)·윗다리 4·아랫다리 4 = 11개, 모두 분리",
+    "모든 다리·꼬리에 둥근 이음 원, 완성에서 틈 없이 겹침; 꼬리 원은 엉덩이 위로 솟음",
+    "낱말 그림 젖소와 색·얼룩·얼굴 일치(방향만 반대)",
+    "확대(6x): 다리 원과 다리 몸통 경계에 청록 점선, 몸 가장자리에 옅은 청백 테; 조각마다 불투명 청록 픽셀 144~360개로 셋 중 가장 많음",
+    "글자·숫자 없음, 알려진 캐릭터와 닮지 않음"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l14-u2-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 piece of meat",
+    "fix": null,
+    "note": "흰 지방 테두리가 있는 붉은 소고기 스테이크 한 조각이 흰 종이 위에 깔끔히 놓여 있으며, 모래사장·바다·하늘 배경이 앞 쪽과 정확히 일치합니다.",
+    "seen": [
+      "1 raw red beef steak on a white paper sheet",
+      "sand beach",
+      "sea",
+      "sky"
+    ],
+    "gaze": "대상만 있는 정물 장면으로 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:14:09.610Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u2/p5.r1.png",
+    "image_sha256": "cafd2e60e407a893719dcd54b5037c84c30dcd84e2e77f366c15e140ee55739a",
+    "seconds": 9,
+    "tokens": 9952
+  }
+}

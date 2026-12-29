@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u1-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화(tree master)의 형태와 질감, 색상에 완벽히 부합하며 문장대로 단 하나의 초록 나무만 깔끔하게 배치되어 있습니다.",
+    "seen": [
+      "green paper tree 1"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:19:06.440Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u1/p4.r1.png",
+    "image_sha256": "f9a527f51132abfea01bd1a4a4d311ae59f0b320994a4f6fc47806e932c6f878",
+    "seconds": 19,
+    "tokens": 11204
+  }
+}

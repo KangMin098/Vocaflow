@@ -1,0 +1,103 @@
+{
+  "animal": "fish",
+  "canvas": [
+    2006,
+    2006
+  ],
+  "unit": "px (조립 캔버스)",
+  "scale_note": "긴 변 약 1600px = 화면 표시의 2배 기준(핍과 같은 캔버스)",
+  "word_art": "W/words/fish.png",
+  "view": "옆 · 왼쪽을 본다",
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "size": [
+        1423,
+        748
+      ],
+      "center": [
+        796,
+        957
+      ],
+      "rotation_deg": 0,
+      "z": 5,
+      "parent": null,
+      "joint": [
+        796,
+        957
+      ]
+    },
+    "tail": {
+      "file": "tail.png",
+      "size": [
+        587,
+        672
+      ],
+      "center": [
+        1558,
+        957
+      ],
+      "rotation_deg": 0,
+      "z": 4,
+      "parent": "body",
+      "joint": [
+        1353,
+        957
+      ]
+    },
+    "fin-back": {
+      "file": "fin-back.png",
+      "size": [
+        635,
+        345
+      ],
+      "center": [
+        941,
+        712
+      ],
+      "rotation_deg": 0,
+      "z": 4,
+      "parent": "body",
+      "joint": [
+        772,
+        770
+      ]
+    },
+    "fin-side": {
+      "file": "fin-side.png",
+      "size": [
+        552,
+        401
+      ],
+      "center": [
+        897,
+        1132
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        736,
+        1032
+      ]
+    },
+    "fin-belly": {
+      "file": "fin-belly.png",
+      "size": [
+        311,
+        422
+      ],
+      "center": [
+        855,
+        1262
+      ],
+      "rotation_deg": 0,
+      "z": 4,
+      "parent": "body",
+      "joint": [
+        855,
+        1156
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input": "art-src/game/I3/stage/_wip/stage-stump-island3.r1.webp",
+  "input_sha256": "59b8ef2a6e812baa858d3d46e6a0618d14acd1fe400eb39bda63ca9c71c247f7",
+  "source_png": "art-src/game/I3/stage/_wip/stage-stump-island3.r1.png",
+  "source_png_sha256": "e04ba95e4fff651efccf5722926b98c86f3ca75d1c5995a42885d41810dbc4ae",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "scope": "독립 원화·최종 인코딩 판정이며 앱 표시와 터치 판정은 아니다.",
+  "checks": {
+    "stump": {
+      "verdict": "PASS",
+      "findings": "기존 그루터기와 빈 타원 상판의 위치·크기·원근 및 단면이 유지되고 상판은 비어 있다."
+    },
+    "water": {
+      "verdict": "PASS",
+      "findings": "작은 폭포와 개울은 오른쪽 먼 언덕에 있으며 상판을 침범하지 않는다. 섬 3 지도의 물과 재질이 조화롭다."
+    },
+    "style": {
+      "verdict": "PASS",
+      "findings": "푸른 한낮 하늘과 종이 나무, 펠트 같은 풀, 골판지 단면이 기준 그림과 어울린다."
+    },
+    "prohibited": {
+      "verdict": "PASS",
+      "findings": "사람·얼굴·캐릭터·글자·숫자·상표·진행 표시는 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP는 모두 1536×1024 불투명이며 상판과 폭포가 읽힌다. 실제 SHA를 확인했다."
+    }
+  },
+  "verdict": "PASS"
+}

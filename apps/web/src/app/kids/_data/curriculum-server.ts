@@ -15,7 +15,7 @@ export async function kidsCurriculumContext(childId: string, now = new Date()) {
   if (!kidsCurriculumEnabled()) throw new Error(CURRICULUM_ERROR)
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
-  const catalog = await loadPlayCatalog()
+  const catalog = await loadPlayCatalog(childId)
   const [progressResult, quizResult] = await Promise.all([
     db.from('kids_curriculum_progress').select('child_id,guardian_id,course_id,revision,ordinal,activity_index,completed_at', { count: 'exact' }).eq('child_id', childId).eq('guardian_id', guardianId).order('ordinal'),
     db.from('kids_curriculum_quiz_receipts').select('id,child_id,guardian_id,unit_id,revision,attempt_no,answers,score,assisted,submitted_at,support_answers,support_completed_at', { count: 'exact' }).eq('child_id', childId).eq('guardian_id', guardianId).order('attempt_no'),
@@ -74,11 +74,11 @@ export async function kidsCurriculumContext(childId: string, now = new Date()) {
   }
   if (state.status === 'quiz' || state.status === 'support') {
     const prior = quizzes.filter(row => row.unit_id === state.unitId).at(-1)
-    const available = await loadKidsUnitQuiz(state.unitId!, prior?.revision)
+    const available = await loadKidsUnitQuiz(state.unitId!, prior?.revision, childId)
     if (!available.quiz) throw new Error(CURRICULUM_ERROR)
     state.quiz = available.quiz
   } else if (state.courseId) {
-    const available = await loadKidsCourse(state.courseId, state.courseRevision)
+    const available = await loadKidsCourse(state.courseId, state.courseRevision, childId)
     if (!available.course) throw new Error(CURRICULUM_ERROR)
   }
   return { db, guardianId, progress, quizzes, state, catalog }

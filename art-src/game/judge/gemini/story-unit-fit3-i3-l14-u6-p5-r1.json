@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l14-u6-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "초록 티셔츠를 입고 인사하는 행복한 아홀로틀 소년이 양쪽 3개씩의 아가미를 갖추고 중앙에 잘 표현되어 있으며 문장에 없는 불필요한 소품 없이 깔끔합니다.",
+    "seen": [
+      "happy axolotl boy in green t-shirt 1"
+    ],
+    "gaze": "초록 티셔츠를 입은 아홀로틀 소년이 정면(독자)을 보며 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:37:49.209Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p5.r1.png",
+    "image_sha256": "0d29a912a41bc524a2707c5411ad3de6a2c130f1bd38a689336f36ee4b972f38",
+    "seconds": 9,
+    "tokens": 10190
+  }
+}

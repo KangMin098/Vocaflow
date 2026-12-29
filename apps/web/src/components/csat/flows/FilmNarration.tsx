@@ -12,7 +12,8 @@ export function filmCueText(n: number): string | null {
   return cue ? cue.segments.map((g) => g.text).join(' ') : null
 }
 
-function speak(text: string) {
+/** 한국어 음성으로 한 번 읽는다(WebSpeech · 없으면 조용히) — 각인 층 자막도 같은 길을 쓴다 */
+export function speak(text: string) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
   try {
     window.speechSynthesis.cancel()

@@ -65,7 +65,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('requests',type=Path,help='local directory containing create-N.json receipts')
     ap.add_argument('out',type=Path)
-    ap.add_argument('--corpus',type=Path,default=Path('D:/workspace/textbook-corpus/corpus.db'))
+    ap.add_argument('--corpus',type=Path,default=Path('D:/workspace/projects/_workspace-materials/textbook-corpus/corpus.db'))
     ap.add_argument('--store',type=Path,default=Path(__file__).resolve().parents[2]/'work/everyen-studio')
     args=ap.parse_args()
     db=sqlite3.connect(args.corpus.resolve().as_uri()+'?mode=ro',uri=True)

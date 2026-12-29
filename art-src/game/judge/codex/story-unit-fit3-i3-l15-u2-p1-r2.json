@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u2-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 같은 닫힌 아치형 나무문이 중앙에 크게 보이고, 연민트색 벽 앞 오른쪽에 빈 진열대가 있다. 종이 질감과 색상이 기준에 부합하며 불필요한 대상이나 글자가 없다.",
+    "seen": [
+      "닫힌 나무문 1개",
+      "노란 문손잡이 1개",
+      "빈 낮은 진열대 1개",
+      "연민트색 벽",
+      "나무 바닥"
+    ],
+    "gaze": "인물이나 동물이 없어 시선 판정 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:51:52.852Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u2/p1.r2.png",
+    "image_sha256": "939c19c478fbc04b1961069f41ba8b4051d0e50075edfda44718ace400938d75",
+    "seconds": 17
+  }
+}

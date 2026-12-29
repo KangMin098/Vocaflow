@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-snack-party-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "가족 3 · 빵 3",
+    "fix": null,
+    "note": "엄마(연보라 원피스·흰 꽃)·오빠(파란 티)·언니(노란 원피스)가 원화대로 나란히 서서 각자 손으로 토스트 한 장씩 들고 베어 먹는다. 빵은 bread 원화와 같은 모양, 접시·컵·핍 없음, 손은 뭉툭한 둥근 손.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25"
+  }
+}

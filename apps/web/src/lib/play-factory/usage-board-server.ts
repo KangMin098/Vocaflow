@@ -9,6 +9,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { createAdminClient } from '@/lib/supabase/admin'
 
+import { knowledgeWords } from '../play-content/word-tokens'
 import { ISLAND_WORDS } from './guide-words'
 import { ladderNewWords, type CoverageRow } from './usage-draft'
 
@@ -58,7 +59,8 @@ export async function loadUsageBoard(client: SupabaseClient = createAdminClient(
   let publishedWords: string[] = []
   if (pubIds.size) {
     const lb = (await (client.from('library_books').select('id,illustrations').in('id', [...pubIds]) as unknown as Promise<Rows>))
-    if (!lb.error) publishedWords = [...new Set((lb.data ?? []).flatMap((b) => (Array.isArray(b.illustrations) ? b.illustrations : []).flatMap((i: { alt?: unknown }) => (typeof i?.alt === 'string' ? i.alt.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [] : []))))]
+    // 발행 책이 쓰는 낱말 = 관문 낱말 덮개 판정(앎)용 — knowledgeWords(굽은 따옴표 정리 · 줄임꼴 풀기: don't → do + not).
+    if (!lb.error) publishedWords = [...new Set((lb.data ?? []).flatMap((b) => (Array.isArray(b.illustrations) ? b.illustrations : []).flatMap((i: { alt?: unknown }) => (typeof i?.alt === 'string' ? knowledgeWords(i.alt) : []))))]
   }
   const gatedWords = gated.map((r) => String(r.word))
   // 책 사다리(§3.4) — 입고된 책의 쪽 글로 단계별 새 낱말 수를 센다. 아는 낱말 = 섬 1~3 낱말 + 관문 통과 낱말.

@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u4-p1.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show one axolotl child with a clearly visible big smile and both arms spread wide; keep the meadow simple and remove the extra curled tail.",
+    "note": "종이 결·두께와 부드러운 조명은 기준 재료와 잘 맞습니다. 아이는 빨간 티셔츠를 입고 있지만 입이 크게 웃는 모양은 아니며, 문장·목록에 없는 큰 꼬리가 보여 장면 조건을 어깁니다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": null,
+    "hand": "stubby",
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": true,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "분홍 아홀로틀 아이 1",
+      "빨간 티셔츠 1",
+      "양팔을 벌린 자세 1",
+      "초록 풀밭",
+      "하늘",
+      "큰 분홍 꼬리 1"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p1.r1.png",
+    "image_sha256": "d8feab8875e9886173c4685fe49c0109e617469926b4a0a3ff084b175571d964",
+    "list": {
+      "must": [
+        "axolotl child, 1, red t-shirt, both arms spread wide, big smile, on the meadow"
+      ],
+      "not": [
+        "Pip",
+        "music notes",
+        "a microphone",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

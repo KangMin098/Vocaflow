@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "model": "gpt-6.1-terra",
+    "review_type": "ai_review",
+    "independent": true,
+    "input_sha256": "09f828b1652ade7e1bba40a6f930cf10e569aaec2f30cd1cd6d75e4374a1500a"
+  },
+  "cards": {
+    "reviewed_ids": [
+      "pic:baseball",
+      "pic:chicken",
+      "pic:long",
+      "pic:low",
+      "pic:new",
+      "pic:ready",
+      "words-06:travel",
+      "words-06:stop"
+    ],
+    "pass_ids": [
+      "pic:baseball",
+      "pic:chicken",
+      "pic:long",
+      "pic:low",
+      "pic:new",
+      "pic:ready",
+      "words-06:travel",
+      "words-06:stop"
+    ],
+    "fail": [],
+    "defer_ids": [],
+    "criteria": [
+      "의미 일치",
+      "원래의 평면 카드 화풍",
+      "흰 표면 불투명",
+      "알파·가장자리와 잘림·잔조각 없음",
+      "사람 얼굴·문자·상표 없음",
+      "독창적 형태"
+    ]
+  },
+  "large": {
+    "reviewed_ids": [
+      "large:van"
+    ],
+    "pass_ids": [
+      "large:van"
+    ],
+    "fail": [],
+    "defer_ids": [],
+    "criteria": [
+      "참고 이미지와 대상 일치",
+      "평면 화풍 및 1024 이상",
+      "흰 차체 불투명·깨끗한 투명 가장자리",
+      "바닥 그림자 및 사람 얼굴·문자·상표 없음",
+      "독창적 형태"
+    ]
+  },
+  "props": [
+    {
+      "id": "prop:book",
+      "verdict": "pass",
+      "failed_checks": [],
+      "note": "빈 책 한 개의 실제 원본 및 명암 배경과 아래쪽 확대를 확인. 붙은 바닥 그림자가 보이지 않으며 가장자리와 투명 배경이 깨끗하고 손·문자·상표가 없음.",
+      "fix": ""
+    }
+  ]
+}

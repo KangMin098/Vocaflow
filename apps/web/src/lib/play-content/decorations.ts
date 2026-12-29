@@ -24,7 +24,8 @@ export type DecorPlace = 'wear' | 'home' | 'garden'
 export const PLACE_LABEL: Record<DecorPlace, string> = { wear: '착용', home: '집', garden: '정원' }
 
 /** place: 쓰는 곳 · wear: 착용 자리(place 가 wear 일 때만) · cheer: 착용했을 때 동료가 하는 말 */
-export interface Decoration { id: DecorationId; name: string; rule: Rule; tier: DecorationTier; cheer: string; place: DecorPlace; wear?: WearSlot }
+/** en: 아이 화면에 보이는 영어 이름(name 은 보호자 화면용 한국어) */
+export interface Decoration { id: DecorationId; en: string; name: string; rule: Rule; tier: DecorationTier; cheer: string; place: DecorPlace; wear?: WearSlot }
 
 /** 착용 자리 — 한 자리에는 하나만(새로 쓰면 같은 자리 것을 벗는다) */
 export type WearSlot = 'head' | 'back' | 'face' | 'neck' | 'side'
@@ -32,34 +33,34 @@ export type WearSlot = 'head' | 'back' | 'face' | 'neck' | 'side'
 export const MAX_EQUIPPED = 4
 
 export const DECORATIONS: readonly Decoration[] = [
-  { id: 'star-lamp', name: '별 등불', rule: { kind: 'words', at: 10 }, tier: 1, cheer: '반짝반짝, 밤에도 환해!', place: 'home' },
-  { id: 'ribbon-cushion', name: '리본 방석', rule: { kind: 'days', at: 3 }, tier: 1, cheer: '푹신푹신, 여기 앉을래', place: 'home' },
-  { id: 'flower-pot', name: '꽃 화분', rule: { kind: 'skill', skill: 'read', at: 10 }, tier: 1, cheer: '꽃 냄새 좋다!', place: 'home' },
-  { id: 'mic-flag', name: '마이크 깃발', rule: { kind: 'skill', skill: 'speak', at: 10 }, tier: 1, cheer: '마이크다! 크게 말해 볼까?', place: 'garden' },
-  { id: 'pencil-fence', name: '연필 울타리', rule: { kind: 'skill', skill: 'write', at: 10 }, tier: 1, cheer: '연필 울타리 멋지다', place: 'garden' },
-  { id: 'note-mobile', name: '음표 모빌', rule: { kind: 'skill', skill: 'listen', at: 20 }, tier: 2, cheer: '딩동딩동, 노래 같아', place: 'home' },
-  { id: 'rainbow-mat', name: '무지개 매트', rule: { kind: 'words', at: 30 }, tier: 2, cheer: '무지개 위에서 뒹굴뒹굴', place: 'home' },
-  { id: 'book-tower', name: '책 탑', rule: { kind: 'skill', skill: 'read', at: 30 }, tier: 2, cheer: '책이 이렇게 높아!', place: 'home' },
-  { id: 'star-cape', name: '별 망토', rule: { kind: 'skill', skill: 'speak', at: 30 }, tier: 2, cheer: '망토 펄럭, 별이 쏟아져', wear: 'back', place: 'wear' },
-  { id: 'moon-bell', name: '달 종', rule: { kind: 'skill', skill: 'listen', at: 60 }, tier: 3, cheer: '달 종소리가 들려', place: 'home' },
-  { id: 'crown', name: '반짝 왕관', rule: { kind: 'words', at: 60 }, tier: 3, cheer: '왕관이다! 어울려?', wear: 'head', place: 'wear' },
-  { id: 'treasure', name: '보석 보관함', rule: { kind: 'words', at: 100 }, tier: 4, cheer: '보석이 훤히 다 보이는 보관함이야, 반짝반짝!', place: 'home' },
-  { id: 'explorer-hat', name: '탐험 모자', rule: { kind: 'days', at: 7 }, tier: 1, cheer: '모험 갈 준비 완료!', wear: 'head', place: 'wear' },
-  { id: 'red-glasses', name: '빨간 안경', rule: { kind: 'skill', skill: 'read', at: 20 }, tier: 1, cheer: '글씨가 또렷하게 보여', wear: 'face', place: 'wear' },
-  { id: 'green-scarf', name: '줄무늬 목도리', rule: { kind: 'skill', skill: 'write', at: 20 }, tier: 1, cheer: '따뜻하다, 고마워', wear: 'neck', place: 'wear' },
-  { id: 'abc-bag', name: 'ABC 가방', rule: { kind: 'words', at: 20 }, tier: 1, cheer: '낱말 카드 넣고 출발!', wear: 'side', place: 'wear' },
-  { id: 'headphones', name: '음표 헤드폰', rule: { kind: 'skill', skill: 'listen', at: 40 }, tier: 2, cheer: '영어 노래가 쏙쏙 들려', wear: 'head', place: 'wear' },
-  { id: 'wizard-hat', name: '달 마법 모자', rule: { kind: 'words', at: 80 }, tier: 3, cheer: '낱말 마법을 부려 볼까?', wear: 'head', place: 'wear' },
-  { id: 'laurel', name: '금빛 월계관', rule: { kind: 'days', at: 30 }, tier: 3, cheer: '한 달 모험가의 증표야', wear: 'head', place: 'wear' },
-  { id: 'tiara', name: '무지개 티아라', rule: { kind: 'words', at: 150 }, tier: 4, cheer: '전설의 낱말 왕이다!', wear: 'head', place: 'wear' },
-  { id: 'blossom-crown', name: '벚꽃 화관', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '봄바람에 꽃향기가 솔솔', wear: 'head', place: 'wear' },
-  { id: 'straw-hat', name: '조개 밀짚모자', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '햇볕 쨍쨍, 바닷가 가자!', wear: 'head', place: 'wear' },
-  { id: 'maple-scarf', name: '단풍 목도리', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '단풍처럼 포근해', wear: 'neck', place: 'wear' },
-  { id: 'snow-beanie', name: '눈꽃 털모자', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '눈 오는 날에도 따뜻해', wear: 'head', place: 'wear' },
-  { id: 'moon-lantern', name: '보름달 등불', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '한가위 달빛이 환해', place: 'home' },
-  { id: 'new-year-kite', name: '새해 방패연', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '연이 하늘 높이 올라가!', place: 'garden' },
-  { id: 'holiday-tree', name: '별빛 트리', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '트리에 별이 반짝', place: 'garden' },
-  { id: 'pumpkin-lantern', name: '보라 호박등', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '호박등 친구 안녕!', place: 'garden' },
+  { id: 'star-lamp', en: 'Star lamp', name: '별 등불', rule: { kind: 'words', at: 10 }, tier: 1, cheer: '반짝반짝, 밤에도 환해!', place: 'home' },
+  { id: 'ribbon-cushion', en: 'Ribbon cushion', name: '리본 방석', rule: { kind: 'days', at: 3 }, tier: 1, cheer: '푹신푹신, 여기 앉을래', place: 'home' },
+  { id: 'flower-pot', en: 'Flower pot', name: '꽃 화분', rule: { kind: 'skill', skill: 'read', at: 10 }, tier: 1, cheer: '꽃 냄새 좋다!', place: 'home' },
+  { id: 'mic-flag', en: 'Mic flag', name: '마이크 깃발', rule: { kind: 'skill', skill: 'speak', at: 10 }, tier: 1, cheer: '마이크다! 크게 말해 볼까?', place: 'garden' },
+  { id: 'pencil-fence', en: 'Pencil fence', name: '연필 울타리', rule: { kind: 'skill', skill: 'write', at: 10 }, tier: 1, cheer: '연필 울타리 멋지다', place: 'garden' },
+  { id: 'note-mobile', en: 'Music mobile', name: '음표 모빌', rule: { kind: 'skill', skill: 'listen', at: 20 }, tier: 2, cheer: '딩동딩동, 노래 같아', place: 'home' },
+  { id: 'rainbow-mat', en: 'Rainbow mat', name: '무지개 매트', rule: { kind: 'words', at: 30 }, tier: 2, cheer: '무지개 위에서 뒹굴뒹굴', place: 'home' },
+  { id: 'book-tower', en: 'Book tower', name: '책 탑', rule: { kind: 'skill', skill: 'read', at: 30 }, tier: 2, cheer: '책이 이렇게 높아!', place: 'home' },
+  { id: 'star-cape', en: 'Star cape', name: '별 망토', rule: { kind: 'skill', skill: 'speak', at: 30 }, tier: 2, cheer: '망토 펄럭, 별이 쏟아져', wear: 'back', place: 'wear' },
+  { id: 'moon-bell', en: 'Moon bell', name: '달 종', rule: { kind: 'skill', skill: 'listen', at: 60 }, tier: 3, cheer: '달 종소리가 들려', place: 'home' },
+  { id: 'crown', en: 'Shiny crown', name: '반짝 왕관', rule: { kind: 'words', at: 60 }, tier: 3, cheer: '왕관이다! 어울려?', wear: 'head', place: 'wear' },
+  { id: 'treasure', en: 'Jewel box', name: '보석 보관함', rule: { kind: 'words', at: 100 }, tier: 4, cheer: '보석이 훤히 다 보이는 보관함이야, 반짝반짝!', place: 'home' },
+  { id: 'explorer-hat', en: 'Explorer hat', name: '탐험 모자', rule: { kind: 'days', at: 7 }, tier: 1, cheer: '모험 갈 준비 완료!', wear: 'head', place: 'wear' },
+  { id: 'red-glasses', en: 'Red glasses', name: '빨간 안경', rule: { kind: 'skill', skill: 'read', at: 20 }, tier: 1, cheer: '글씨가 또렷하게 보여', wear: 'face', place: 'wear' },
+  { id: 'green-scarf', en: 'Striped scarf', name: '줄무늬 목도리', rule: { kind: 'skill', skill: 'write', at: 20 }, tier: 1, cheer: '따뜻하다, 고마워', wear: 'neck', place: 'wear' },
+  { id: 'abc-bag', en: 'ABC bag', name: 'ABC 가방', rule: { kind: 'words', at: 20 }, tier: 1, cheer: '낱말 카드 넣고 출발!', wear: 'side', place: 'wear' },
+  { id: 'headphones', en: 'Music headphones', name: '음표 헤드폰', rule: { kind: 'skill', skill: 'listen', at: 40 }, tier: 2, cheer: '영어 노래가 쏙쏙 들려', wear: 'head', place: 'wear' },
+  { id: 'wizard-hat', en: 'Moon wizard hat', name: '달 마법 모자', rule: { kind: 'words', at: 80 }, tier: 3, cheer: '낱말 마법을 부려 볼까?', wear: 'head', place: 'wear' },
+  { id: 'laurel', en: 'Gold laurel', name: '금빛 월계관', rule: { kind: 'days', at: 30 }, tier: 3, cheer: '한 달 모험가의 증표야', wear: 'head', place: 'wear' },
+  { id: 'tiara', en: 'Rainbow tiara', name: '무지개 티아라', rule: { kind: 'words', at: 150 }, tier: 4, cheer: '전설의 낱말 왕이다!', wear: 'head', place: 'wear' },
+  { id: 'blossom-crown', en: 'Blossom crown', name: '벚꽃 화관', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '봄바람에 꽃향기가 솔솔', wear: 'head', place: 'wear' },
+  { id: 'straw-hat', en: 'Shell straw hat', name: '조개 밀짚모자', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '햇볕 쨍쨍, 바닷가 가자!', wear: 'head', place: 'wear' },
+  { id: 'maple-scarf', en: 'Maple scarf', name: '단풍 목도리', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '단풍처럼 포근해', wear: 'neck', place: 'wear' },
+  { id: 'snow-beanie', en: 'Snow beanie', name: '눈꽃 털모자', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '눈 오는 날에도 따뜻해', wear: 'head', place: 'wear' },
+  { id: 'moon-lantern', en: 'Full moon lantern', name: '보름달 등불', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '한가위 달빛이 환해', place: 'home' },
+  { id: 'new-year-kite', en: 'New Year kite', name: '새해 방패연', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '연이 하늘 높이 올라가!', place: 'garden' },
+  { id: 'holiday-tree', en: 'Starry tree', name: '별빛 트리', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '트리에 별이 반짝', place: 'garden' },
+  { id: 'pumpkin-lantern', en: 'Purple pumpkin lantern', name: '보라 호박등', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '호박등 친구 안녕!', place: 'garden' },
 ]
 
 export function placeOf(id: DecorationId): DecorPlace {

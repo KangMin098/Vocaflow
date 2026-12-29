@@ -1,0 +1,44 @@
+[
+  {
+    "word": "choose",
+    "meanings": [
+      "고르다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-02.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/decide.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+  },
+  {
+    "word": "pick",
+    "meanings": [
+      "고르다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-04.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/decide.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+  }
+]

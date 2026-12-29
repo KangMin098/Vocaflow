@@ -1,0 +1,90 @@
+{
+  "round": 38,
+  "scope": "Thirteen scene bindings and two exact existing-picture replacements; no complete-book or live-learning acceptance",
+  "accepted_words": [
+    "close",
+    "college",
+    "company",
+    "congratulate",
+    "cool",
+    "dark",
+    "day",
+    "evening",
+    "finish",
+    "fresh",
+    "push",
+    "show",
+    "shy",
+    "choose",
+    "pick"
+  ],
+  "counts_this_delivery": {
+    "exact_reuse_completed": 2,
+    "existing_art_correction_completed": 1,
+    "new_original_completed": 12,
+    "independently_accepted": 15,
+    "app_connected": 15,
+    "delivered": 15
+  },
+  "cumulative_display_overrides": 131,
+  "physical_original_empty_bindings": 195,
+  "cumulative_original_empty_bindings_resolved": 129,
+  "remaining_original_empty_bindings": 66,
+  "remaining_legacy_human_face_bindings": 21,
+  "app_input": {
+    "path": "art-src/game/phonics-finish-r36/unit-app-r38-r2.input.json",
+    "sha256": "acff77736c1f8060faf6a723ed41286580b2f317fb0f53c1b01d2dbb599d8196"
+  },
+  "app_reviews": [
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/sol-unit-app-r38-r2.json",
+      "sha256": "6eb79c25209f984fc7d0d143080df5f42e0f2e31945140b925ee01376105a519",
+      "git_sha256": "6eb79c25209f984fc7d0d143080df5f42e0f2e31945140b925ee01376105a519",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/terra-unit-app-r38-r2.json",
+      "sha256": "53cdd1866ea1d8f1745c2a0faaabdc666c061494d034a1149e7c8099d3d167a0",
+      "git_sha256": "7d0269ee235764cc42f20997c021a746043ba52c3c80ebfaf75b29577adc3d17",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "actual_activity_words": [
+    "finish",
+    "fresh",
+    "push",
+    "show",
+    "shy"
+  ],
+  "other_ten_gallery_only": true,
+  "prior_hold_review": {
+    "path": "art-src/game/phonics-finish-r36/judge/terra-unit-app-r38.json",
+    "sha256": "e52716b0db48eb4b10c7447248cd0748c096d1087eb5286852399f8014b94c97"
+  },
+  "book_scope": "Five authored word-art books, 25 ordered pages displayed and forward callbacks checked; whole-book narration/content acceptance not claimed",
+  "external_pending": {
+    "missing_quiz_audio": [
+      "/kids/media/phonics-island/check-i3-l11-u1-1.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-2.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-3.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-4.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-5.wav"
+    ],
+    "narration_alignment_not_verified": true,
+    "whole_book_content_accepted": false,
+    "physical_pad_touch": false,
+    "live_auth_and_microphone": false
+  },
+  "verification": {
+    "gate_tests": 4,
+    "related_component_tests": 51,
+    "landscape_configurations": 114,
+    "scoped_types": "PASS",
+    "scoped_lint_errors": 0,
+    "existing_img_lint_warning": 1,
+    "ai_style_findings": 0,
+    "full_web_types": "NOT_PASSED: memory exhausted at 4GB and 5GB; relevant scoped types passed"
+  }
+}

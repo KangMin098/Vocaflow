@@ -60,6 +60,7 @@ import { examConfidence } from '@/lib/csat/cause-probe/server'
 import { judgeFirstInScope, parseJudgeEntry } from '@/lib/csat/attempts/entry'
 import { loadItemAnswers } from '@/lib/csat/attempts/item-answer'
 import { recheckFlowOf } from '@/lib/csat/recheck/flow'
+import { getGateLecture } from '@/lib/csat/method/gate-lectures'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -156,7 +157,7 @@ export default async function CsatItemTheaterPage({
       )
       return (
         <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 문항</>} firstStep={!flowRecheck(first(sp.phase), first(sp.src), slug) && getCriteria(flowDef.typeId) != null}>
-          <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} recheck={flowRecheck(first(sp.phase), first(sp.src), slug)} after={transfer} />
+          <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} recheck={flowRecheck(first(sp.phase), first(sp.src), slug)} after={transfer} gateLecture={getGateLecture(flow.typeId)} />
           {/* 전이 연결은 공개 뒤 「한 줄」 다음에만(ItemFlow after) — 제출 전에 다른 문항으로 새지 않게(FULL_WALK) */}
         </CsatShell>
       )

@@ -8,21 +8,21 @@
 import { PLAY_WORDS } from './words'
 
 export const SPECIMEN_TOPICS = [
-  { id: 'animal', ko: '동물', words: 'animal ant bee bug butterfly camel chicken crab deer dinosaur dolphin duck eagle elephant fox frog giraffe goat hamster hippo insect kangaroo kitten koala ladybug lamb lion monkey octopus owl panda parrot penguin pet pig puppy rabbit seal shark sheep snail snake spider squirrel swan tiger turtle whale wolf zebra' },
-  { id: 'food', ko: '음식', words: 'apple banana bean breakfast butter candy carrot cereal cheese chocolate coffee cookie corn dinner donut food fruit grape hamburger honey ice cream jam juice kimchi lemon lunch meat melon noodle noodles onion pancake peach pear pie pizza popcorn potato salad salt sandwich sausage snack soup strawberry sugar tea tomato vegetable watermelon' },
-  { id: 'place', ko: '장소', words: 'airport bakery bank bathroom bedroom bridge city classroom country farm gym home hospital hotel house kitchen library market museum office park playground pool restaurant room school shop station store street theater town village zoo' },
-  { id: 'action', ko: '움직임', words: 'build buy carry catch clap climb come cook cry dance draw drink drive give go help hop hug jump kick laugh learn listen look make open paint play pull push read ride say see sell shout sing skip smile speak stand stop study swim take talk teach tell think throw walk wash write' },
-  { id: 'feeling', ko: '마음', words: 'afraid angry bored excited fun glad hungry lonely love nervous proud scared shy sick sleepy sorry surprised thirsty tired upset worried' },
-  { id: 'describe', ko: '모습', words: 'bad beautiful cute difficult dirty dry easy empty fast full good great heavy huge little long loud new old pretty quiet round short slow soft strong tall tiny warm weak wet young' },
-  { id: 'nature', ko: '자연', words: 'cloud cloudy earth fire flower forest grass hill ice island lake leaf mountain ocean plant rainbow rainy river rock sand sea sky snow snowy stone sunny weather wind windy' },
-  { id: 'body', ko: '몸', words: 'body cheek chin elbow face finger knee lip neck nose shoulder stomach teeth toe tongue tooth' },
-  { id: 'people', ko: '사람', words: 'aunt boy child cousin daughter doctor driver farmer father firefighter friend girl grandfather grandma grandmother grandpa king kid man mother nurse parent parents people person pilot police prince princess queen singer son student teacher uncle woman' },
-  { id: 'clothes', ko: '옷', words: 'boots cap clothes coat dress glove gloves jacket jeans pajamas pants scarf shirt shorts skirt sock socks sweater uniform' },
-  { id: 'transport', ko: '탈것', words: 'airplane bicycle bike boat bus helicopter motorcycle plane rocket ship subway taxi train truck' },
-  { id: 'school', ko: '학교', words: 'alphabet art backpack class crayon desk english eraser glue homework lesson map math music notebook page paper pen pencil ruler science scissors story test word' },
-  { id: 'home', ko: '집 안 물건', words: 'basket blanket bottle bowl camera candle chair computer fork key knife lamp mirror phone picture pillow plate radio soap sofa spoon table toothbrush towel umbrella window' },
-  { id: 'toy', ko: '놀이', words: 'ball balloon baseball basketball doll drum game gift guitar kite party piano puzzle robot soccer song sport swing team tennis toy violin' },
-  { id: 'time', ko: '때', words: 'afternoon autumn birthday day evening friday holiday hour minute monday month morning night noon saturday season spring summer sunday thursday time today tomorrow tuesday wednesday week weekend winter year yesterday' },
+  { id: 'animal', en: 'Animal', ko: '동물', words: 'animal ant bee bug butterfly camel chicken crab deer dinosaur dolphin duck eagle elephant fox frog giraffe goat hamster hippo insect kangaroo kitten koala ladybug lamb lion monkey octopus owl panda parrot penguin pet pig puppy rabbit seal shark sheep snail snake spider squirrel swan tiger turtle whale wolf zebra' },
+  { id: 'food', en: 'Food', ko: '음식', words: 'apple banana bean breakfast butter candy carrot cereal cheese chocolate coffee cookie corn dinner donut food fruit grape hamburger honey ice cream jam juice kimchi lemon lunch meat melon noodle noodles onion pancake peach pear pie pizza popcorn potato salad salt sandwich sausage snack soup strawberry sugar tea tomato vegetable watermelon' },
+  { id: 'place', en: 'Place', ko: '장소', words: 'airport bakery bank bathroom bedroom bridge city classroom country farm gym home hospital hotel house kitchen library market museum office park playground pool restaurant room school shop station store street theater town village zoo' },
+  { id: 'action', en: 'Action', ko: '움직임', words: 'build buy carry catch clap climb come cook cry dance draw drink drive give go help hop hug jump kick laugh learn listen look make open paint play pull push read ride say see sell shout sing skip smile speak stand stop study swim take talk teach tell think throw walk wash write' },
+  { id: 'feeling', en: 'Feeling', ko: '마음', words: 'afraid angry bored excited fun glad hungry lonely love nervous proud scared shy sick sleepy sorry surprised thirsty tired upset worried' },
+  { id: 'describe', en: 'Describing', ko: '모습', words: 'bad beautiful cute difficult dirty dry easy empty fast full good great heavy huge little long loud new old pretty quiet round short slow soft strong tall tiny warm weak wet young' },
+  { id: 'nature', en: 'Nature', ko: '자연', words: 'cloud cloudy earth fire flower forest grass hill ice island lake leaf mountain ocean plant rainbow rainy river rock sand sea sky snow snowy stone sunny weather wind windy' },
+  { id: 'body', en: 'Body', ko: '몸', words: 'body cheek chin elbow face finger knee lip neck nose shoulder stomach teeth toe tongue tooth' },
+  { id: 'people', en: 'People', ko: '사람', words: 'aunt boy child cousin daughter doctor driver farmer father firefighter friend girl grandfather grandma grandmother grandpa king kid man mother nurse parent parents people person pilot police prince princess queen singer son student teacher uncle woman' },
+  { id: 'clothes', en: 'Clothes', ko: '옷', words: 'boots cap clothes coat dress glove gloves jacket jeans pajamas pants scarf shirt shorts skirt sock socks sweater uniform' },
+  { id: 'transport', en: 'Ride', ko: '탈것', words: 'airplane bicycle bike boat bus helicopter motorcycle plane rocket ship subway taxi train truck' },
+  { id: 'school', en: 'School', ko: '학교', words: 'alphabet art backpack class crayon desk english eraser glue homework lesson map math music notebook page paper pen pencil ruler science scissors story test word' },
+  { id: 'home', en: 'Home', ko: '집 안 물건', words: 'basket blanket bottle bowl camera candle chair computer fork key knife lamp mirror phone picture pillow plate radio soap sofa spoon table toothbrush towel umbrella window' },
+  { id: 'toy', en: 'Toy', ko: '놀이', words: 'ball balloon baseball basketball doll drum game gift guitar kite party piano puzzle robot soccer song sport swing team tennis toy violin' },
+  { id: 'time', en: 'Time', ko: '때', words: 'afternoon autumn birthday day evening friday holiday hour minute monday month morning night noon saturday season spring summer sunday thursday time today tomorrow tuesday wednesday week weekend winter year yesterday' },
 ] as const
 
 export type SpecimenTopicId = (typeof SPECIMEN_TOPICS)[number]['id']
@@ -52,6 +52,8 @@ export const TOPIC_OF: ReadonlyMap<string, SpecimenTopicId> = new Map(ENTRIES)
 /** 분류별 낱말 목록(검사·안내용) */
 export const topicWords = (id: SpecimenTopicId): string[] => [...TOPIC_OF].filter(([, topic]) => topic === id).map(([word]) => word)
 export const topicName = (id: SpecimenTopicId): string => SPECIMEN_TOPICS.find(topic => topic.id === id)!.ko
+/** 아이 화면에 쓰는 분류 영어 이름 */
+export const topicNameEn = (id: SpecimenTopicId): string => SPECIMEN_TOPICS.find(topic => topic.id === id)!.en
 
 export type Specimen =
   | { kind: 'picture'; word: string }

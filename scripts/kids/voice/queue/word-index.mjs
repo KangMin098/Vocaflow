@@ -53,7 +53,8 @@ export function wordIndex(ledger, queue, { revision = 'voice-g1', fileSha = () =
     }
   }
   const sort = (m) => Object.fromEntries(Object.keys(m).sort().map((k) => [k, m[k]]))
-  const index = { version: WORD_INDEX_VERSION, revision, word: sort(word), sha256: sort(sha256) }
+  // audio_source — 소리 출처(apps/web/src/lib/play-factory/audio-provenance.ts · R34): 이 색인은 모두 Gemini TTS. 결과 sha 에는 넣지 않는다.
+  const index = { version: WORD_INDEX_VERSION, revision, audio_source: 'gemini_tts', word: sort(word), sha256: sort(sha256) }
   const seen = new Set()
   const uniq = skipped.filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true))).sort((a, b) => a.id.localeCompare(b.id))
   return { index, sha: wordIndexSha(index), skipped: uniq }

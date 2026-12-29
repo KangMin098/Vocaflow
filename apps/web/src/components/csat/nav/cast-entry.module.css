@@ -1,0 +1,17 @@
+/* apps/web/src/components/csat/nav/cast-entry.module.css — 네 동작이 8초에 한 바퀴(동작마다 2초 창) */
+.scene { position: absolute; left: 14px; bottom: 16px; width: 150px; height: auto; pointer-events: none; overflow: visible; }
+.move { animation: castMove 8s cubic-bezier(.6, 0, .2, 1) infinite; }
+.flip { transform-box: fill-box; transform-origin: center; animation: castFlip 8s cubic-bezier(.6, 0, .2, 1) infinite; }
+.draw { stroke-dasharray: 1; animation: castDraw 8s ease-out infinite; }
+.snap { animation: castSnap 8s cubic-bezier(.6, 0, .2, 1) infinite; }
+.g1, .g2, .g3, .g4 { animation: castLit 8s linear infinite; }
+.g2 { animation-delay: 2s; } .g3 { animation-delay: 4s; } .g4 { animation-delay: 6s; }
+@keyframes castLit { 0%, 25% { opacity: 1; } 30%, 95% { opacity: .45; } 100% { opacity: 1; } }
+@keyframes castMove { 0% { transform: translateX(-14px); } 14%, 100% { transform: none; } }
+@keyframes castFlip { 0%, 25% { transform: rotate(180deg); } 39%, 100% { transform: none; } }
+@keyframes castDraw { 0%, 50% { stroke-dashoffset: 1; } 64%, 100% { stroke-dashoffset: 0; } }
+@keyframes castSnap { 0%, 75% { transform: translateY(-7px); opacity: .3; } 89%, 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .move, .flip, .draw, .snap, .g1, .g2, .g3, .g4 { animation: none; }
+  .draw { stroke-dashoffset: 0; }
+}

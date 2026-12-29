@@ -1,0 +1,78 @@
+{
+  "sheet": "isl3-gen-3",
+  "k": 2,
+  "verdict": "pass",
+  "pass_words": [
+    "tomato",
+    "fruit",
+    "sound",
+    "market",
+    "store",
+    "shirt",
+    "oil",
+    "party"
+  ],
+  "cells": [
+    {
+      "word": "tomato",
+      "pass": true,
+      "note": "둥근 빨간 토마토와 초록색 꼭지가 선명하다. 광택은 약하다.",
+      "fix": null
+    },
+    {
+      "word": "fruit",
+      "pass": true,
+      "note": "바구니에 사과, 바나나, 포도가 모두 보인다.",
+      "fix": null
+    },
+    {
+      "word": "sound",
+      "pass": true,
+      "note": "라디오에서 곡선 음파 세 줄과 음표 하나가 나온다.",
+      "fix": null
+    },
+    {
+      "word": "market",
+      "pass": true,
+      "note": "천막을 씌운 가판대 두 곳에 과일과 채소가 진열되어 있다.",
+      "fix": null
+    },
+    {
+      "word": "store",
+      "pass": true,
+      "note": "빈 간판과 유리문, 진열창이 있는 상점이 명확하다.",
+      "fix": null
+    },
+    {
+      "word": "shirt",
+      "pass": true,
+      "note": "파란 셔츠의 옷깃과 단추가 뚜렷하다.",
+      "fix": null
+    },
+    {
+      "word": "oil",
+      "pass": true,
+      "note": "노란 기름병에서 프라이팬으로 가느다란 기름 줄기가 흐른다.",
+      "fix": null
+    },
+    {
+      "word": "party",
+      "pass": true,
+      "note": "파티 테이블에 풍선 세 개, 케이크 한 개, 고깔모자 두 개가 정확히 보인다.",
+      "fix": null
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": true,
+    "no-text": true
+  },
+  "fix": null,
+  "note": "앞 8칸 모두 장면 요건을 충족하며 기준 그림체와 일관되고 나머지 8칸은 비어 있다.",
+  "judged_verdict": "pass",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l11-u4-p5.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": "돼지 0마리, 오리 1마리",
+    "fix": "Replace the yellow duck with exactly one round pink paper pig with a round snout, curly tail and a smile, standing side-on in the center of the meadow. No other animals or objects.",
+    "note": "문장에서 요구하는 분홍 돼지가 없고 노란 오리 한 마리가 그려져 있다. 종이 공예 질감과 배경은 적합하지만 돼지와 오리를 혼동하게 만드는 그림이다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": true,
+      "kid_ok": false,
+      "consistent": false,
+      "question_ok": true
+    },
+    "seen": [
+      "노란 오리 1마리",
+      "초록 풀밭",
+      "살구색 하늘"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p5.r1.png",
+    "image_sha256": "b4066d7e0214b67aa13582d1d4b3c88d8553049e15d88601cfe479ee69cdd7c4",
+    "list": {
+      "must": [
+        "pig, 1, round pink, round snout, curly tail, smiling, on the meadow"
+      ],
+      "not": [
+        "mud",
+        "fence",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

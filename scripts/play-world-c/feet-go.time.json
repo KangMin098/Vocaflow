@@ -1,0 +1,80 @@
+{
+  "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+  "bundle_id": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
+  "revision": 3,
+  "elements_sha256": "3444f4660ae3af2f01d8364ff710c3f994f478451a7a3afcda904eb419cf4b75",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "This is my leg.",
+      "sceneStart": 0,
+      "start": 1.2,
+      "end": 3.0690833333333334,
+      "sceneEnd": 4.066666666666666,
+      "sha256": "af33a4593226beffcbf1eda17c5cd323cd19a314d2642eabe630a22da5205683",
+      "art": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103",
+      "accent": 2.4299999999999997
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "I see my leg and my foot.",
+      "sceneStart": 4.066666666666666,
+      "start": 5.266666666666667,
+      "end": 9.235666666666667,
+      "sceneEnd": 10.233333333333333,
+      "sha256": "742091b4d31fe5a017881b016b33ff2acca3548a52afc8968632a01ab4da8b30",
+      "art": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5",
+      "accent": 8.576666666666666
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "My shoe is blue.",
+      "sceneStart": 10.233333333333333,
+      "start": 11.433333333333334,
+      "end": 13.684666666666667,
+      "sceneEnd": 14.7,
+      "sha256": "4eb9b2b25e55c6dab90efd7c2611431d8fd47263bb51af6e1f45cd06c62bfdc5",
+      "art": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c",
+      "accent": 13.043333333333333
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "Here is my leg, and I can run!",
+      "sceneStart": 14.7,
+      "start": 15.9,
+      "end": 19.81925,
+      "sceneEnd": 20.833333333333332,
+      "sha256": "d4ffd105276fdecf06dc3a3c95fc8cfcfb7651f52f3d31536853c3d7b3fd2eb9",
+      "art": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212",
+      "accent": 19.17
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "Here is a horse with four legs.",
+      "sceneStart": 20.833333333333332,
+      "start": 22.033333333333335,
+      "end": 25.43725,
+      "sceneEnd": 26.466666666666665,
+      "sha256": "07ee3cfe5cbf3d6c4408a7ae5283d6ea9db40cba53128507c87d5a02b06cb431",
+      "art": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc",
+      "accent": 24.793333333333337
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "I sit down.",
+      "sceneStart": 26.466666666666665,
+      "start": 27.666666666666668,
+      "end": 28.972458333333332,
+      "sceneEnd": 30,
+      "sha256": "f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0",
+      "art": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754",
+      "accent": 28.526666666666667
+    }
+  ]
+}

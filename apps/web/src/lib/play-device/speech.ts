@@ -3,6 +3,8 @@
 // 웹(브라우저)은 쓰지 않는다 — 브라우저 음성인식은 소리를 회사 서버로 보내기 때문이다. 패드 앱만 기기 안 인식기를 꽂는다.
 // 채점이 아니다: 맞으면 반짝임·별 소리, 못 알아들으면 「한 번 더 들어 볼까?」. 숙달·정답 기록에 넣지 않는다.
 
+import { normalizeQuotes } from '../play-content/word-tokens'
+
 export interface SpeechDriver {
   available: () => Promise<boolean>
   /** 한 번 듣고, 알아들은 후보(가능성 높은 순)를 돌려준다. 아무 말도 없으면 빈 배열. */
@@ -14,7 +16,8 @@ let driver: SpeechDriver | null = null
 export function configureSpeech(next: SpeechDriver | null): void { driver = next }
 export function speechDriver(): SpeechDriver | null { return driver }
 
-const clean = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim()
+// 겉 꼴 대조 — 굽은 따옴표를 곧은 ' 로 먼저(don’t 목표와 인식기의 don't 가 같게).
+const clean = (text: string) => normalizeQuotes(text).toLowerCase().normalize('NFKD').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim()
 
 function editDistance(a: string, b: string): number {
   const row = Array.from({ length: b.length + 1 }, (_, i) => i)

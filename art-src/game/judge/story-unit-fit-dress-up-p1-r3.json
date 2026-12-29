@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-dress-up-p1.r3": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show the same monkey Momo as the reference, from the shoulders up, with the whole head and face visible. Make a large, clearly focused tuft of brown paper hair on top of the head against a plain soft cream paper backdrop. No hat or other objects.",
+    "note": "종이 결·두께와 따뜻한 조명은 기준 재료와 잘 맞고 글자나 화면 결함은 보이지 않습니다. 하지만 모모의 얼굴과 머리만 크게 보여 갈색 머리카락이 분명히 읽히는 원화 맞춤 장면이어야 하는데, 현재 그림은 머리만 있고 얼굴 일부가 잘려 있으며 머리카락 초점도 뚜렷하지 않습니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r3",
+    "date": "2026-12-23"
+  }
+}

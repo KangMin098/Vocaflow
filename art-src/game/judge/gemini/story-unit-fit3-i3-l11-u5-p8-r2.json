@@ -1,0 +1,40 @@
+{
+  "story-unit-fit3-i3-l11-u5-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "1 horse, 1 medal",
+    "fix": null,
+    "note": "원화와 형태·색감이 일치하는 말 한 마리와 나무 기둥에 걸린 빨간 리본의 금메달 하나가 문장에 맞게 종이 질감으로 깔끔하게 표현되었습니다.",
+    "seen": [
+      "1 brown horse",
+      "1 gold medal with red ribbon on a wooden post"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T01:37:16.830Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p8.r2.png",
+    "image_sha256": "a78efe7df7bb9fe36179a0b4bb63c1f00a45d4c145693a7a7cac58dc36e26eda",
+    "seconds": 7,
+    "tokens": 9595
+  }
+}

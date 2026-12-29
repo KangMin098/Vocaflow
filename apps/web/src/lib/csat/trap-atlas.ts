@@ -6,7 +6,8 @@
 // 지금까지 이 제품의 기출 화면은 **유형 26개를 1급 시민**으로 두었다. 유형을 고르면 그 유형의
 // 절차와 함정이 나온다. 그러면 학습자가 들고 가야 할 것은 **26벌의 절차**다.
 //
-// 그런데 3,208개 오답 선지를 전부 세어 보면 그렇게 생기지 않았다 (실측 2026-09-15):
+// 그런데 오답 선지를 전부 세어 보면 그렇게 생기지 않았다. 아래는 옛 이름으로 센 첫 실측(2026-09-15)이고,
+// 지금은 화면 도장과 같은 열 갈래로 센다 — 위 다섯 갈래가 73%(3,148개 중 2,300개 · 2026-12-23):
 //
 //   상위 9가지 함정 = 1,935개 (60.3%) · 각각 **26유형 중 13~17유형**에 걸쳐 나온다
 //   10위부터는 갑자기 **4~5유형**으로 떨어진다 ← 여기에 틈이 있다
@@ -51,14 +52,23 @@ export const TRAPS: TrapEntry[] = [
 /**
  * 「유형을 가로지른다」의 경계.
  *
- * 임의로 고른 수가 아니다 — 실측 분포에 **틈이 있다**: 9위(인과 역전)가 13유형인데
- * 10위(지시어 선행사 절단)는 4유형이다. 그 사이 어디를 끊어도 같은 아홉이 나온다.
+ * 임의로 고른 수가 아니다 — 실측 분포에 **틈이 있다**(2026-12-23 · 화면 도장과 같은 이름으로 셈): 위 다섯은
+ * 14~21유형, 나머지 다섯은 4~7유형이다. 그 사이 어디를 끊어도 같은 다섯이 나온다.
  * 분포가 바뀌어 틈이 사라지면 이 상수가 아니라 화면의 이야기를 다시 써야 한다 —
  * `__tests__/trap-atlas.test.ts` 가 틈이 아직 있는지 지킨다.
  */
 export const UNIVERSAL_MIN_TYPES = 10
+/**
+ * 「그 유형에도 나온다」고 칠 하한 — 한 유형에서 네 번(`standoutFor` 의 `minN` 과 같은 값).
+ * 한두 번 섞인 유형까지 세면 유형에 묶인 요령도 열 유형 가까이로 부풀어 경계가 흐려진다
+ * (실측 2026-12-23: 전부 세면 19·10·9 로 붙고, 네 번 이상만 세면 14~21 과 4~7 로 갈린다).
+ */
+export const WIDE_MIN_N = 4
+/** 함정이 **거듭** 나오는 유형의 수 */
+export const wideTypes = (t: Pick<TrapEntry, 'by_type'>): number => Object.values(t.by_type).filter((n) => n >= WIDE_MIN_N).length
+export const isUniversal = (t: Pick<TrapEntry, 'by_type'>): boolean => wideTypes(t) >= UNIVERSAL_MIN_TYPES
 
-export const UNIVERSAL: TrapEntry[] = TRAPS.filter((t) => t.types >= UNIVERSAL_MIN_TYPES)
+export const UNIVERSAL: TrapEntry[] = TRAPS.filter(isUniversal)
 
 /**
  * 갈래마다 「어떻게 잡는가」 한 줄 — 원장 오답 물음(`lure_questions.ask`)을 읽는다. 손으로 쓴 문장은 없다(INBOX 18:15 ⓑ#7).
@@ -123,7 +133,7 @@ export function rankFor(typeId: string | null, recentOnly = false): Rank {
     n: pick(t),
     pct: total > 0 ? (100 * pick(t)) / total : 0,
     types: t.types,
-    universal: t.types >= UNIVERSAL_MIN_TYPES,
+    universal: isUniversal(t),
     detector: BRANCH_DETECTOR[t.key] ?? null,
     // 유형을 고르면 **그 유형의 예시만** 내민다. 다른 유형 예시를 보여 주면 학습자가
     // 「이 유형에서 이렇게 나온다」로 잘못 읽는다. 없으면 전체 예시로 되돌아간다.
@@ -162,7 +172,7 @@ export function rankFromCounts(counts: Record<string, number>): Rank {
       n: counts[t.key]!,
       pct: total > 0 ? (100 * counts[t.key]!) / total : 0,
       types: t.types,
-      universal: t.types >= UNIVERSAL_MIN_TYPES,
+      universal: isUniversal(t),
       detector: BRANCH_DETECTOR[t.key] ?? null,
       examples: t.examples,
     }))
@@ -220,6 +230,6 @@ export function universalCoverage(): { kinds: number; n: number; pct: number; mi
     kinds: UNIVERSAL.length,
     n,
     pct: (100 * n) / CORPUS.distractors,
-    minTypes: Math.min(...UNIVERSAL.map((t) => t.types)),
+    minTypes: Math.min(...UNIVERSAL.map(wideTypes)),
   }
 }

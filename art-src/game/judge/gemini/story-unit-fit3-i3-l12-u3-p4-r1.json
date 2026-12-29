@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l12-u3-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 car",
+    "fix": null,
+    "note": "원화와 일치하는 형태의 빨간 자동차 1대가 중앙에 명확히 표현되었고, 앞 쪽과 일관된 배경에 불필요한 요소나 텍스트 없이 종이 공예 질감을 잘 구현했습니다.",
+    "seen": [
+      "1 red car",
+      "green meadow",
+      "blue sky"
+    ],
+    "gaze": "사물 단독으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:29:40.047Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u3/p4.r1.png",
+    "image_sha256": "dec705a25af41c40029ef96c6689ccdaa89b94bc14b49a6778eae26771f96e9e",
+    "seconds": 10,
+    "tokens": 11191
+  }
+}

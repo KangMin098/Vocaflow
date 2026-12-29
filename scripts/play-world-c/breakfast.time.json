@@ -1,0 +1,92 @@
+{
+  "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+  "bundle_id": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+  "revision": 2,
+  "elements_sha256": "d44dd83657207f7575829b02c02cbf3aa37f62643f683af6eb82f42baaeb7681",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "Here is my bread.",
+      "sceneStart": 0,
+      "start": 1.2333333333333334,
+      "end": 2.9823333333333335,
+      "sceneEnd": 4.033333333333333,
+      "sha256": "7eb71aa198ceec827e25c71ea5cb6aa679f9523c95318c5813c9bbb42e2c58f7",
+      "art": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3",
+      "accent": 2.413333333333333
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "Here is my rice.",
+      "sceneStart": 4.033333333333333,
+      "start": 5.266666666666667,
+      "end": 7.590625,
+      "sceneEnd": 8.666666666666666,
+      "sha256": "547d26cdad2be8b9bb412cf88fac6f0f6a4adf2d45b398a7c0dfaff61427cbba",
+      "art": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e",
+      "accent": 6.706666666666667
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "Here is my milk.",
+      "sceneStart": 8.666666666666666,
+      "start": 9.9,
+      "end": 12.05625,
+      "sceneEnd": 13.133333333333333,
+      "sha256": "e327699a9f1d6679c85c7af69853cd2f669bd69dc96cffd649f568b6210a578a",
+      "art": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c",
+      "accent": 11.22
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "Here is my egg.",
+      "sceneStart": 13.133333333333333,
+      "start": 14.366666666666667,
+      "end": 16.47225,
+      "sceneEnd": 17.533333333333335,
+      "sha256": "83aa754141ed98c441b3fc88fc0a7007a8400b8454fa27d213e92123de7c29c1",
+      "art": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca",
+      "accent": 15.736666666666668
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "Here is my water.",
+      "sceneStart": 17.533333333333335,
+      "start": 18.766666666666666,
+      "end": 20.452708333333334,
+      "sceneEnd": 21.533333333333335,
+      "sha256": "5d3d8145dd7e21854b38b9fce36736c81581b76d588ffc35181af5b9ec646b6c",
+      "art": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39",
+      "accent": 19.866666666666667
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "Is it my cake?",
+      "sceneStart": 21.533333333333335,
+      "start": 22.766666666666666,
+      "end": 24.745333333333335,
+      "sceneEnd": 25.8,
+      "sha256": "63ec530733bb4106d9d1f130b7dfcb18afb72e0367da53de3db549473a2e4f75",
+      "art": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9",
+      "accent": 24.146666666666665
+    },
+    {
+      "page": 7,
+      "id": "p07s1",
+      "text": "It is our cake!",
+      "sceneStart": 25.8,
+      "start": 27.033333333333335,
+      "end": 28.952166666666667,
+      "sceneEnd": 30,
+      "sha256": "942a4fa02ffb0f115cdb265285624355cd6f5f8fa83d9b3bd259a125817d080f",
+      "art": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8",
+      "accent": 28.373333333333335
+    }
+  ]
+}

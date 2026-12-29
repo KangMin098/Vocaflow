@@ -1,0 +1,60 @@
+/* apps/web/src/components/kids/papercut/paper-tree.css */
+/* 영어 나무(핍의 집 장) — 게임 그림이 켜졌을 때만 밤하늘 판을 종이 디오라마 판으로 갈아입힌다.
+   나무 화면(PlayGrowthTree)의 구조·동작·기록은 그대로 두고 색·모서리·그림자만 바꾼다(소유 범위 밖 컴포넌트 — 겉모습만). */
+.pc-root[data-game-art='on'] .pc-sheet .play-growth {
+  --tree-paper: var(--pc-paper, #FFF8EC);
+  --tree-ink: var(--pc-ink, #2A2340);
+  --tree-edge: var(--pc-edge-dark, rgba(122, 86, 54, 0.35));
+  background: color-mix(in srgb, var(--tree-paper) 82%, transparent);
+  color: var(--tree-ink);
+  border-radius: 36px;
+  box-shadow: 0 8px 0 var(--tree-edge), 0 24px 40px rgba(42, 35, 64, 0.18);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.pc-root[data-game-art='on'] .pc-sheet .play-growth :is(h1, h2, h3, p, b, small, span, summary, label, .play-growth-title, .play-growth-words, .play-growth-stage) { color: var(--tree-ink); }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-growth-words b { color: var(--pc-accent-deep, #C2462E); }
+
+/* 판 안의 어두운 칸 → 오린 종이 조각(둥근 모서리 + 아래 그림자) */
+.pc-root[data-game-art='on'] .pc-sheet .play-growth :is(.play-tree-stage-box, .play-growth-stage-path, .play-tree-gauge, .play-growth-today, .play-companion-age, .play-hub-tabs, .play-hub-panel, .play-hub-stats > li, details, summary) {
+  background: var(--tree-paper);
+  border-color: transparent;
+  box-shadow: 0 4px 0 var(--tree-edge);
+}
+.pc-root[data-game-art='on'] .pc-sheet .play-growth :is(.play-tree-stage-box, .play-hub-panel, .play-hub-tabs) { border-radius: 32px; }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth :is(.play-growth-stage-path, .play-tree-gauge, .play-growth-today, .play-companion-age, summary) { border-radius: 999px; }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-growth-stage-path > li { background: transparent; }
+
+/* 나무 그림 상자 — 밤 그림 대신 아침 섬 빛이 비치게 */
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-tree-stage-box { background: color-mix(in srgb, var(--pc-sky-top, #FFD9B8) 60%, var(--tree-paper)); }
+
+/* 낱개 카드·단추 — 둥근 종이 칩 */
+.pc-root[data-game-art='on'] .pc-sheet .play-growth :is(.play-hub-panel li, .play-hub-panel button:not(.play-growth-branch)) {
+  background: var(--tree-paper);
+  color: var(--tree-ink);
+  border-radius: 28px;
+  border-color: transparent;
+  box-shadow: 0 5px 0 var(--tree-edge);
+}
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-hub-tab[aria-selected='true'] { background: var(--pc-a-yellow, #FFD34E); border-radius: 999px; }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-hub-tab { border-radius: 999px; }
+
+/* 잠긴 표시(선 자물쇠) — 선 아이콘 대신 작은 종이 점 */
+.pc-root[data-game-art='on'] .pc-sheet .play-growth svg.lucide { color: var(--tree-ink); }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth svg.lucide.play-badge-mark { background: color-mix(in srgb, var(--pc-retry, #D9CBB5) 70%, var(--tree-paper)); border-radius: 50%; }
+
+/* 색 가지(듣기·말하기·읽기·쓰기)는 제 색 종이 그대로, 글자만 흰 종이 위로 */
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-growth-branch { border-radius: 999px; }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-growth-branch :is(b, span, small) { color: #fff; }
+
+/* 아래 받침(물 주기·다음 놀이) — 밤색 띠 대신 종이 판 빛 */
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-hub-hero .play-hub-dock { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--tree-paper) 92%, transparent) 10px); }
+/* 오늘 점·희귀 꼬리표 — 흰 반투명 대신 종이 위에서 보이는 색 */
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-today-goal-dots i { background: color-mix(in srgb, var(--pc-retry, #D9CBB5) 70%, var(--tree-paper)); box-shadow: none; }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-today-goal-dots i[data-on] { background: #22b573; box-shadow: 0 0 0 2px var(--tree-paper); }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-today-goal { background: var(--tree-paper); color: var(--tree-ink); }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth :is(.play-companions, .play-decor-list) { background: transparent; color: var(--tree-ink); }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-decor-tier,
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-hub-panel .play-decor-list button:disabled .play-decor-tier { background: color-mix(in srgb, var(--pc-retry, #D9CBB5) 55%, var(--tree-paper)); color: var(--tree-ink); }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-decor-list li[data-tier='2'] .play-decor-tier { background: #5ec8ff; color: #10304a; }
+.pc-root[data-game-art='on'] .pc-sheet .play-growth .play-decor-list li[data-tier='3'] .play-decor-tier { background: #ffd23f; color: #4a3500; }

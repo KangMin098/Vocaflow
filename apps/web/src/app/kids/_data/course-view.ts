@@ -8,6 +8,10 @@ import { loadKidsAccount } from './profiles'
 import { loadKidsProgress } from '../actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled } from './rewards-server'
+import { loadUnitCheckFor } from './unit-check-server'
+import { loadPlayMotionView, playMotionEnabled } from './motion-server'
+import { playFriendsEnabled } from './friends-server'
+import { loadStoryBookId } from './story-day-server'
 
 export async function loadPlayCourse(): Promise<PlayCourseData> {
   const account = await loadKidsAccount()
@@ -23,10 +27,21 @@ export async function loadPlayCourse(): Promise<PlayCourseData> {
   if (state.promotionLevelId) return { view: 'redirect', to: `${PLAY_APP_PATH}/assessment?kind=promotion&level=${encodeURIComponent(state.promotionLevelId)}` }
   if (state.status === 'quiz' && state.quiz) return { view: 'quiz', key: `${child}:${state.quiz.id}:${state.quiz.revision}:${state.quizAttemptNo}`, childId: child, quiz: state.quiz, attemptNo: state.quizAttemptNo }
   if (state.status === 'support' && state.quiz && state.lastQuiz) return { view: 'support', key: `${child}:${state.quiz.id}:${state.quiz.revision}:${state.lastQuiz.attemptId}:${state.supportIndex ?? 0}`, childId: child, quiz: state.quiz, supportIndex: state.supportIndex, lastQuiz: state.lastQuiz }
-  const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined, state.courseRevision)
+  // 섬 2~3 유닛 들머리 확인(§3.5) — 뜨는 아이·때만. 읽기 실패·표 없음이면 끈다(코스가 바로 열린다).
+  const check = await loadUnitCheckFor(child, state)
+  if (check.due) return { view: 'unit-check', key: `${child}:${check.due.quiz.id}:${check.due.quiz.revision}`, childId: child, quiz: check.due.quiz }
+  const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined, state.courseRevision, child)
   if (!availability.course) return { view: 'home', availability, curriculum: state }
   const course = availability.course
-  const shared = { key: `${child}:${course.id}:${course.revision}`, childId: child, course, rewardsEnabled: kidsRewardsEnabled() }
+  // 움직임 공장 부품(PLAY_MOTION_ENABLED): 꺼져 있으면 motion 키를 넣지 않는다 — 스냅샷이 지금과 같다.
+  const motion = playMotionEnabled() ? { motion: await playMotion(child, state.completedCourseIds, course.id) } : {}
+  const shared = { key: `${child}:${course.id}:${course.revision}`, childId: child, course, rewardsEnabled: kidsRewardsEnabled(), ...motion, ...(playFriendsEnabled() ? { friends: true as const } : {}) }
   if (state.status === 'done_today' || state.status === 'complete') return { view: 'complete', ...shared }
   return { view: 'player', ...shared, initialProgress: state.activityIndex }
+}
+
+/** 코스 화면 움직임 설정 + 오늘의 책 이야기(있을 때만 키를 싣는다 — 없으면 지금과 같은 값) */
+async function playMotion(child: string, completedCourseIds: readonly string[], courseId: string) {
+  const [view, storyBookId] = await Promise.all([loadPlayMotionView(child, completedCourseIds, courseId), loadStoryBookId(child, courseId, new Date())])
+  return storyBookId ? { ...view, storyBookId } : view
 }

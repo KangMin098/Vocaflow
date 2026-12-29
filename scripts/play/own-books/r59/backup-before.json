@@ -1,0 +1,125 @@
+{
+ "bundle_id": "5a3f3dc3-3839-4005-9b50-124ffa38e3e0",
+ "book_id": "3653603d-26e9-404b-bb5e-12c5097d5fcf",
+ "revision": 1,
+ "status": "draft",
+ "elements_sha256": "005b3d3cd231e8aa523bd24fec6a4afedd9c97a342e6ee09cd52c91429e7c328",
+ "elements": {
+  "try": {
+   "kind": "repeat",
+   "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+  },
+  "level": 1,
+  "sound": {
+   "note": "소리 길 결정 전(36차) — 소리 만들지 않음",
+   "since": "2026-12-28T00:12:27Z",
+   "status": "waiting"
+  },
+  "story": {
+   "source": "original"
+  },
+  "words": [
+   "boat",
+   "paper",
+   "lake",
+   "water",
+   "sand",
+   "wind"
+  ],
+  "schema": "vocaflow/play-book-bundle@1",
+  "opening": {
+   "word": "morning",
+   "illustration": 0
+  },
+  "premeet": {
+   "met": [],
+   "names": [
+    "Zig",
+    "Fen"
+   ],
+   "words": []
+  },
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     2,
+     7,
+     9
+    ],
+    "prompt_ko": "바람이 종이배를 밀어 준 그림은 어느 것인가요?"
+   },
+   {
+    "answer": 1,
+    "choices": [
+     0,
+     6,
+     9
+    ],
+    "prompt_ko": "「sand」 그림이 있는 쪽은 어디인가요?"
+   }
+  ],
+  "solo_read": {
+   "bands": [
+    "open"
+   ],
+   "sound": "waiting",
+   "version": 1,
+   "questions": [
+    {
+     "answer": 1,
+     "choices": [
+      2,
+      7,
+      9
+     ],
+     "evidence": {
+      "basis": "text",
+      "quote": "The wind pushes the boat.",
+      "illustration": 7
+     },
+     "prompt_ko": "바람이 종이배를 밀어 준 그림은 어느 것인가요?"
+    }
+   ],
+   "point_only": [],
+   "usage_judges": [
+    {
+     "at": "2026-12-28T00:12:27Z",
+     "sha": "bc9ecbe0e1c9c9a6006b174a595e78e984c7ff6652dd8df0810fd875febe87fc",
+     "kind": "ai_review",
+     "note": "36차 우리 글 — 열린 바다 혼자 읽기(open) · 섬 1~6 을 마친 아이",
+     "actor": "claude-own-art8-r36",
+     "model": "claude-opus-5-5",
+     "verdict": "agree"
+    }
+   ],
+   "question_judges": [
+    {
+     "at": "2026-12-28T00:12:27Z",
+     "sha": "e20a8e29040e5f078a8630a54d23b21120421e46b5a127a75182526cdd2999f5",
+     "kind": "ai_review",
+     "note": "36차 우리 글 — 정답·보기 그림을 모두 열어 봄",
+     "actor": "claude-own-art8-r36",
+     "model": "claude-opus-5-5",
+     "verdict": "agree"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "at": "2026-12-28T00:12:27Z",
+     "sha": "bc9ecbe0e1c9c9a6006b174a595e78e984c7ff6652dd8df0810fd875febe87fc",
+     "kind": "ai_review",
+     "note": "36차 우리 글 — 모든 쪽 글·그림 대조(어긋난 쪽 0)",
+     "actor": "claude-own-art8-r36",
+     "model": "claude-opus-5-5",
+     "verdict": "agree"
+    }
+   ]
+  },
+  "talk_card": {
+   "answer_en": "I see a boat.",
+   "question_ko": "이야기에서 무엇을 보았나요?"
+  },
+  "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요."
+ }
+}

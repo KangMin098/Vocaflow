@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),{createRequire}=require('node:module');
 const root=path.resolve(__dirname,'../..'),web=createRequire(path.join(root,'apps/web/package.json'));
 let remotion=createRequire(path.join(root,'packages/video-factory/package.json'));
-try{remotion.resolve('@remotion/renderer')}catch{remotion=createRequire('D:/workspace/Vocaflow-main-serving/packages/video-factory/package.json')}
+try{remotion.resolve('@remotion/renderer')}catch{remotion=createRequire('D:/workspace/projects/vocaflow/main/packages/video-factory/package.json')}
 const {build}=createRequire(web.resolve('vitest/package.json'))('esbuild'),{bundle}=remotion('@remotion/bundler'),renderer=remotion('@remotion/renderer');
 const out=path.join(root,'docs/design/shots/goal-analysis-path-20261127'),entry=path.join(root,'tmp/goal-evidence-film-entry.js');
 async function run(){

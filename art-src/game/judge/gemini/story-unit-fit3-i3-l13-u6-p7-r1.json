@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "sister 원화 및 앞 쪽(p1)의 눈 배경과 정확히 일치하며, 아가미 3쌍과 노란 드레스, 뭉툭한 손과 신발 등 모든 요소가 요구사항대로 정확하게 표현되었습니다.",
+    "seen": [
+      "girl axolotl 1",
+      "pine trees 4",
+      "snow ground"
+    ],
+    "gaze": "아홀로틀 소녀가 정면을 바라보며 서 있다",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:44:48.400Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u6/p7.r1.png",
+    "image_sha256": "252835dea4e514eebf101d611b35b7107cff41df3ab7966c1fc8a39d46db1b5d",
+    "seconds": 9,
+    "tokens": 11154
+  }
+}

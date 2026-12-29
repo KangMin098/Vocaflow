@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const argv = process.argv.slice(2)
 const arg = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null }
 const flag = (k) => argv.includes(`--${k}`)
-const E_CHUNKS = arg('e-chunks') ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_h/write/chunks'
+const E_CHUNKS = arg('e-chunks') ?? 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_h/write/chunks'
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n') }
 

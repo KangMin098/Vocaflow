@@ -11,7 +11,7 @@
 //
 // 두 단계(2주 점검은 서버 시계를 옮겨야 보인다 — work-f-goal-loop 과 같은 방식):
 //   1단계: CSAT_MAP_ENGINE=v5 CSAT_MAP_CELL_MIX=1 CSAT_MAP_BAND_FIT=1 CSAT_GOAL_TEST_NOW=<실제−15일> NEXT_DIST_DIR=.next-workf npx next dev -p 3150
-//          WORKF_WALK_PHASE=p1 WORKF_WALK_DIR=D:/workspace/work-f-data/f2/walk PLAYWRIGHT_BASE_URL=http://localhost:3150 npx playwright test tests/e2e/work-f-walk-20261119.spec.ts
+//          WORKF_WALK_PHASE=p1 WORKF_WALK_DIR=D:/workspace/projects/_workspace-materials/work-f-data/f2/walk PLAYWRIGHT_BASE_URL=http://localhost:3150 npx playwright test tests/e2e/work-f-walk-20261119.spec.ts
 //   2단계: 같은 스위치에서 CSAT_GOAL_TEST_NOW 만 빼고 다시 띄운 뒤 WORKF_WALK_PHASE=p2
 // 스위치는 **로컬 개발 서버 환경 변수로만** 켠다(공개 아님 · 코드 기본값 · DB 공개 상태 무변경). 고1 기준을 걷기 위해 CSAT_GOAL_KICE3_ONLY 는 켜지 않는다.
 // 학평 문항 화면(판단 먼저 스위치)은 켜지 않고 열지 않는다 — 이 걷기는 「분석할 문항」 링크가 있는지만 본다.
@@ -28,7 +28,7 @@ import { freshAccount } from './utils/fresh-account'
 import { BASE, KEYS, arrowSelect, axeViolations, daysAgo, inMonths, muteAnalytics, overflowCulprits, overflowX, realNow, sheetOf, typeDate, type Storage } from './work-f-helpers'
 
 const PHASE = process.env.WORKF_WALK_PHASE
-const DIR = process.env.WORKF_WALK_DIR || 'D:/workspace/work-f-data/f2/walk'
+const DIR = process.env.WORKF_WALK_DIR || 'D:/workspace/projects/_workspace-materials/work-f-data/f2/walk'
 const SHOTS = path.join(DIR, 'shots')
 const LOG = path.join(DIR, `walk-${PHASE ?? 'none'}.jsonl`)
 const WIDE = { width: 1440, height: 900 }
@@ -1929,7 +1929,7 @@ test.describe('고3 새 판 연기 확인', () => {
   test.skip(PHASE !== 'k3smoke', 'WORKF_WALK_PHASE=k3smoke 서버에서만 돈다(건너뜀은 통과가 아니다)')
   test('8유형 첫 꼭지 — 정답 · 오답 번갈아 제출', async ({ browser }) => {
     test.setTimeout(1_200_000)
-    const plan = JSON.parse(fs.readFileSync(process.env.SMOKE_PLAN ?? 'D:/workspace/work-f-data/f19/smoke-lessons.json', 'utf8')) as { what: string; product: string; lesson: string; items: { id: string; type: string; answer: number }[] }[]
+    const plan = JSON.parse(fs.readFileSync(process.env.SMOKE_PLAN ?? 'D:/workspace/projects/_workspace-materials/work-f-data/f19/smoke-lessons.json', 'utf8')) as { what: string; product: string; lesson: string; items: { id: string; type: string; answer: number }[] }[]
     const acc = await freshAccount(browser, 'wf-k3smoke')
     const ctx = await browser.newContext({ storageState: acc.storageState, viewport: { width: 1440, height: 900 }, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
     await muteAnalytics(ctx)

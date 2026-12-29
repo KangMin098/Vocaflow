@@ -2,6 +2,10 @@
 
 브랜드와 앱 표기: [everyEn · everyEn Play](docs/BRANDING.md).
 
+대표 개발 경로는 `D:/workspace/projects/vocaflow/main`의 로컬 `main`입니다.
+`D:/workspace/Vocaflow-main-serving`은 기존 실행 도구를 위한 호환 경로로 유지합니다.
+공유 Git 이력은 `D:/workspace/projects/vocaflow/repository/.git` 진입점으로 접근합니다. 다른 worktree와 함께 사용하며 기존 경로도 유지하므로 삭제하지 않습니다.
+
 > 영어 스크립트 기반 9 모듈 종합 학습 플랫폼. 한국 고등학생~성인 대상.
 > Web (Next.js 14) + iOS/Android (React Native Expo, Phase 2).
 
@@ -172,3 +176,5 @@ docs/             ← Claude Project attachment 후보 (16 영역)
 - Supabase project: `jajenrevcbmrpaliomxv` (vocaflow-dev)
 - License: ISC
 - CEFR-J Wordlist v1.6 Citation: Yukio Tono, Tokyo University of Foreign Studies
+
+중앙 AI-Control 제어 기능과 예약 자동화는 2026-12-26 사용자 결정으로 폐기했습니다. 개발 설정은 `agents/config/dev-mode.json`, 통합은 `agents/scripts/local-merge.mjs`를 사용합니다. 목표 정본·미커밋 변경·기존 상태는 `D:/workspace/projects/_workspace-archive/retired-vocaflow-20261226`에 복구용으로 보존합니다.

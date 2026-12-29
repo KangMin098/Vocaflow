@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l14-u4-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "앞 쪽(p1)과 완벽히 일치하는 부엌 조리대 위에 문장대로 하늘색 종이 숟가락 하나만 깔끔하게 놓여 있으며, 군더더기 없는 종이 공예 질감입니다.",
+    "seen": [
+      "spoon 1",
+      "countertop",
+      "window",
+      "wall"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:36:42.540Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u4/p4.r1.png",
+    "image_sha256": "8f0bf7ce42acd7352d54fe0022796386c064759721923900be529ddef6634562",
+    "seconds": 8,
+    "tokens": 10221
+  }
+}

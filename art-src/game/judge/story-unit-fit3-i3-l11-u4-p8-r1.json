@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l11-u4-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "radio 1; knobs 2; antenna 1",
+    "fix": null,
+    "note": "둥근 모서리의 주홍 레트로 라디오 한 대가 풀밭 가운데에 크게 놓여 있고, 둥근 스피커 망·노란 손잡이 두 개·짧은 안테나가 보인다. 글자·음표·소리선·기타·해·다른 대상은 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "주홍 라디오 1(손잡이 2·안테나 1)",
+      "초록 풀밭 언덕",
+      "옅은 분홍 하늘(해 없음)"
+    ]
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p8.r1.png",
+    "image_sha256": "c0a66d92575b920b6c84b651b3682e4af0cd7e39053b5b0fdc265191fc067815",
+    "list": {
+      "must": [
+        "radio, exactly 1, small rounded red-orange retro radio, round grille, two knobs, short antenna, on the meadow"
+      ],
+      "not": [
+        "music notes or sound lines",
+        "text on the radio",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

@@ -36,6 +36,10 @@ describe('PlayGuideMailCard', () => {
     await act(async () => (host!.querySelector('.guide-mail-didit') as HTMLButtonElement).click())
     expect(onDidIt).toHaveBeenCalledTimes(1)
     expect(host!.querySelector('.guide-mail-didit')).toBeNull()
-    expect(host!.textContent).toContain('한 일')
+    // 한 일 표시는 그림(체크) — 한국어는 화면 읽기(aria-label)로만(방법 정렬 3차 §5)
+    expect(host!.querySelector('.guide-mail-done')?.getAttribute('aria-label')).toBe('한 일')
+    const shown = host!.querySelector('.guide-mail-card')!.cloneNode(true) as Element
+    shown.querySelectorAll('.kids-sr').forEach(node => node.remove())
+    expect(shown.textContent).not.toMatch(/[가-힣]/)
   })
 })

@@ -108,12 +108,13 @@ export function classifySql(sql) {
   return { read: true }
 }
 
-// D:/workspace/Vocaflow · 그 아래 · 형제 worktree(이름이 Vocaflow- 로 시작)와 그 아래만. 구분자·대소문자·끝 슬래시·.. 를 정규화한다.
+// 기존 Vocaflow 경로와 projects/vocaflow 아래의 대표 main·worktree·자료에서도 같은 DB 승인 규칙을 적용한다.
 export function inScope(cwd) {
   if (typeof cwd !== 'string' || !cwd) return false
   const p = path.win32.normalize(cwd).split(path.win32.sep).join('/').replace(/^\/\/[?.]\//, '').replace(/\/+$/, '')
     .toLowerCase().replace(/^\/([a-z])(?=\/|$)/, '$1:')
   return /^d:\/workspace\/vocaflow(-[^/]*)?(\/|$)/.test(p)
+    || /^d:\/workspace\/projects\/vocaflow(\/|$)/.test(p)
 }
 
 const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex')

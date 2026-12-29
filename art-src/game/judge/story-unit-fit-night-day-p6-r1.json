@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-night-day-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "bed 원화(노란 나무 침대·파란 이불·흰 베개)·p5 와 같은 침대에서 핍이 눈 감고 잔다. 둥근 창 안 초승달은 moon 원화와 같고 별 없음. 아가미 한쪽 세 가닥씩, 비니·조개·노란 민소매 확인.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

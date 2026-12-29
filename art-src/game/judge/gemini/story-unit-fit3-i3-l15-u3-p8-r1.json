@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u3-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "노란 버스 한 대가 글자나 승객 없이 깔끔하게 종이 공예로 잘 표현되었으며, 앞 쪽(p1)의 하늘·잔디 배경과 화풍이 완벽하게 일치합니다.",
+    "seen": [
+      "yellow bus 1"
+    ],
+    "gaze": "인물 없음(정물)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:22:14.783Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p8.r1.png",
+    "image_sha256": "f65b7da605c93eb463c3303b9b13dab114e1315fb4181a170ea43aa58dca95a3",
+    "seconds": 10,
+    "tokens": 9972
+  }
+}

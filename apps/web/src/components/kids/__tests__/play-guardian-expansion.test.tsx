@@ -113,17 +113,17 @@ describe('guardian expansion reports and writes', () => {
   it('shows the child home photos redrawn from on-device layout records — no image upload, no comparison (H9)', async () => {
     localStorage.clear()
     await render()
-    const empty = host.querySelector('section[aria-label="아이가 꾸민 집 사진"]')!
+    const empty = host.querySelector('section[aria-labelledby="play-home-guardian-album-title"]')!
     expect(empty.querySelector('figure')).toBeNull()
     expect(empty.textContent).toContain('아직 찍은 집 사진이 없어요')
     await act(async () => root.unmount()); root = createRoot(host)
     const shot = { id: '12:room:abc', day: 12, played: 9, room: 'room', items: [[1, 'moon-window', '', 0], [10, 'cloud-bed', 'blue', 0]] }
     localStorage.setItem('everyen-play-home:child-a', JSON.stringify({ layout: 2, owned: [], placed: {}, album: [shot] }))
     await render()
-    const album = host.querySelector('section[aria-label="아이가 꾸민 집 사진"]')!
+    const album = host.querySelector('section[aria-labelledby="play-home-guardian-album-title"]')!
     const figure = album.querySelector('figure')!
-    expect(figure.getAttribute('aria-label')).toBe('내 방 사진 — 달빛 창문, 구름 침대')
-    expect(figure.querySelector('figcaption')?.textContent).toBe('내 방 · 논 날 9일째')
+    expect(figure.getAttribute('aria-label')).toBe('My room photo: window, bed')
+    expect(figure.querySelector('figcaption')?.textContent).toBe('My room · Day 9')
     expect([...figure.querySelectorAll('img')].map(img => img.getAttribute('src'))).toEqual(['/kids/home-moon-window.webp', '/kids/home-cloud-bed.webp'])
     expect(album.textContent).toContain('다른 아이와 견주거나 바깥으로 공유하지 않아요')
     expect(album.querySelector('a, button')).toBeNull()

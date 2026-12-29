@@ -1,0 +1,964 @@
+[
+ {
+  "word": "sun",
+  "ok": true,
+  "file": "W/words/sun.png",
+  "box": [
+   62,
+   51,
+   527,
+   532
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "moon",
+  "ok": true,
+  "file": "W/words/moon.png",
+  "box": [
+   711,
+   70,
+   452,
+   505
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "rain",
+  "ok": true,
+  "file": "W/words/rain.png",
+  "box": [
+   45,
+   680,
+   563,
+   547
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "star",
+  "ok": true,
+  "file": "W/words/star.png",
+  "box": [
+   677,
+   683,
+   516,
+   493
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "book",
+  "ok": true,
+  "file": "W/words/book.png",
+  "box": [
+   132,
+   84,
+   390,
+   474
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "cup",
+  "ok": true,
+  "file": "W/words/cup.png",
+  "box": [
+   721,
+   139,
+   468,
+   418
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "hat",
+  "ok": true,
+  "file": "W/words/hat.png",
+  "box": [
+   39,
+   744,
+   589,
+   399
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "egg",
+  "ok": true,
+  "file": "W/words/egg.png",
+  "box": [
+   688,
+   735,
+   496,
+   413
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "red",
+  "ok": true,
+  "file": "W/words/red.png",
+  "box": [
+   68,
+   97,
+   498,
+   459
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "blue",
+  "ok": true,
+  "file": "W/words/blue.png",
+  "box": [
+   694,
+   97,
+   500,
+   459
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "pink",
+  "ok": true,
+  "file": "W/words/pink.png",
+  "box": [
+   66,
+   724,
+   501,
+   458
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "yellow",
+  "ok": true,
+  "file": "W/words/yellow.png",
+  "box": [
+   695,
+   724,
+   499,
+   458
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "green",
+  "ok": true,
+  "file": "W/words/green.png",
+  "box": [
+   64,
+   87,
+   483,
+   463
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "orange",
+  "ok": true,
+  "file": "W/words/orange.png",
+  "box": [
+   692,
+   88,
+   483,
+   461
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "brown",
+  "ok": true,
+  "file": "W/words/brown.png",
+  "box": [
+   65,
+   716,
+   483,
+   460
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "black",
+  "ok": true,
+  "file": "W/words/black.png",
+  "box": [
+   692,
+   716,
+   483,
+   460
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "white",
+  "ok": true,
+  "file": "W/words/white.png",
+  "box": [
+   89,
+   94,
+   462,
+   450
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "one",
+  "ok": true,
+  "file": "W/words/one.png",
+  "box": [
+   717,
+   114,
+   407,
+   423
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "two",
+  "ok": true,
+  "file": "W/words/two.png",
+  "box": [
+   98,
+   728,
+   412,
+   425
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "three",
+  "ok": true,
+  "file": "W/words/three.png",
+  "box": [
+   718,
+   729,
+   422,
+   424
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "four",
+  "ok": true,
+  "file": "W/words/four.png",
+  "box": [
+   86,
+   79,
+   452,
+   464
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "five",
+  "ok": true,
+  "file": "W/words/five.png",
+  "box": [
+   715,
+   79,
+   452,
+   463
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "six",
+  "ok": true,
+  "file": "W/words/six.png",
+  "box": [
+   86,
+   702,
+   452,
+   468
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "seven",
+  "ok": true,
+  "file": "W/words/seven.png",
+  "box": [
+   714,
+   702,
+   452,
+   468
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "eight",
+  "ok": true,
+  "file": "W/words/eight.png",
+  "box": [
+   80,
+   78,
+   458,
+   467
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "nine",
+  "ok": true,
+  "file": "W/words/nine.png",
+  "box": [
+   708,
+   79,
+   458,
+   466
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "ten",
+  "ok": true,
+  "file": "W/words/ten.png",
+  "box": [
+   79,
+   705,
+   458,
+   466
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "bear",
+  "ok": true,
+  "file": "W/words/bear.png",
+  "box": [
+   721,
+   668,
+   411,
+   543
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "bird",
+  "ok": true,
+  "file": "W/words/bird.png",
+  "box": [
+   117,
+   131,
+   442,
+   396
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "cat",
+  "ok": true,
+  "file": "W/words/cat.png",
+  "box": [
+   771,
+   94,
+   385,
+   453
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "cow",
+  "ok": true,
+  "file": "W/words/cow.png",
+  "box": [
+   54,
+   701,
+   545,
+   455
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "dog",
+  "ok": true,
+  "file": "W/words/dog.png",
+  "box": [
+   716,
+   729,
+   427,
+   431
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "fish",
+  "ok": true,
+  "file": "W/words/fish.png",
+  "box": [
+   117,
+   128,
+   447,
+   407
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "bag",
+  "ok": true,
+  "file": "W/words/bag.png",
+  "box": [
+   693,
+   94,
+   457,
+   461
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "bed",
+  "ok": true,
+  "file": "W/words/bed.png",
+  "box": [
+   81,
+   705,
+   510,
+   476
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "box",
+  "ok": true,
+  "file": "W/words/box.png",
+  "box": [
+   726,
+   716,
+   430,
+   457
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "door",
+  "ok": true,
+  "file": "W/words/door.png",
+  "box": [
+   99,
+   76,
+   438,
+   472
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "hand",
+  "ok": true,
+  "file": "W/words/hand.png",
+  "box": [
+   689,
+   72,
+   448,
+   479
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "foot",
+  "ok": true,
+  "file": "W/words/foot.png",
+  "box": [
+   162,
+   685,
+   319,
+   518
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "ear",
+  "ok": true,
+  "file": "W/words/ear.png",
+  "box": [
+   762,
+   688,
+   334,
+   504
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "eye",
+  "ok": true,
+  "file": "W/words/eye.png",
+  "box": [
+   85,
+   114,
+   479,
+   386
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "head",
+  "ok": true,
+  "file": "W/words/head.png",
+  "box": [
+   664,
+   145,
+   542,
+   341
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "mouth",
+  "ok": true,
+  "file": "W/words/mouth.png",
+  "box": [
+   87,
+   787,
+   458,
+   320
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "mom",
+  "ok": true,
+  "file": "W/words/mom.png",
+  "box": [
+   698,
+   661,
+   487,
+   536
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "dad",
+  "ok": true,
+  "file": "W/words/dad.png",
+  "box": [
+   90,
+   33,
+   452,
+   563
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "brother",
+  "ok": true,
+  "file": "W/words/brother.png",
+  "box": [
+   722,
+   64,
+   425,
+   530
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "sister",
+  "ok": true,
+  "file": "W/words/sister.png",
+  "box": [
+   110,
+   678,
+   407,
+   530
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "baby",
+  "ok": true,
+  "file": "W/words/baby.png",
+  "box": [
+   739,
+   773,
+   368,
+   400
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "family",
+  "ok": true,
+  "file": "W/words/family.png",
+  "box": [
+   16,
+   165,
+   604,
+   304
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "bread",
+  "ok": true,
+  "file": "W/words/bread.png",
+  "box": [
+   732,
+   179,
+   448,
+   302
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "rice",
+  "ok": true,
+  "file": "W/words/rice.png",
+  "box": [
+   75,
+   767,
+   486,
+   422
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "milk",
+  "ok": true,
+  "file": "W/words/milk.png",
+  "box": [
+   751,
+   712,
+   421,
+   471
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "water",
+  "ok": true,
+  "file": "W/words/water.png",
+  "box": [
+   102,
+   64,
+   415,
+   532
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "cake",
+  "ok": true,
+  "file": "W/words/cake.png",
+  "box": [
+   718,
+   44,
+   457,
+   546
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "run",
+  "ok": true,
+  "file": "W/words/run.png",
+  "box": [
+   38,
+   702,
+   543,
+   501
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "sit",
+  "ok": true,
+  "file": "W/words/sit.png",
+  "box": [
+   742,
+   666,
+   396,
+   550
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "eat",
+  "ok": true,
+  "file": "W/words/eat.png",
+  "box": [
+   123,
+   43,
+   412,
+   516
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "sleep",
+  "ok": true,
+  "file": "W/words/sleep.png",
+  "box": [
+   638,
+   160,
+   563,
+   355
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "up",
+  "ok": true,
+  "file": "W/words/up.png",
+  "box": [
+   173,
+   643,
+   296,
+   573
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "down",
+  "ok": true,
+  "file": "W/words/down.png",
+  "box": [
+   753,
+   671,
+   321,
+   552
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "big",
+  "ok": true,
+  "file": "W/words/big.png",
+  "box": [
+   48,
+   41,
+   586,
+   544
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "small",
+  "ok": true,
+  "file": "W/words/small.png",
+  "box": [
+   833,
+   299,
+   245,
+   166
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "tree",
+  "ok": true,
+  "file": "W/words/tree.png",
+  "box": [
+   59,
+   654,
+   543,
+   561
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "mouse",
+  "ok": true,
+  "file": "W/words/mouse.png",
+  "box": [
+   732,
+   749,
+   397,
+   429
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "horse",
+  "ok": true,
+  "file": "W/words/horse.png",
+  "box": [
+   41,
+   48,
+   548,
+   511
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "car",
+  "ok": true,
+  "file": "W/words/car.png",
+  "box": [
+   673,
+   152,
+   534,
+   393
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "shoe",
+  "ok": true,
+  "file": "W/words/shoe.png",
+  "box": [
+   44,
+   762,
+   544,
+   362
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "hair",
+  "ok": true,
+  "file": "W/words/hair.png",
+  "box": [
+   666,
+   680,
+   535,
+   501
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "hot",
+  "ok": true,
+  "file": "W/words/hot.png",
+  "box": [
+   71,
+   38,
+   486,
+   562
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "cold",
+  "ok": true,
+  "file": "W/words/cold.png",
+  "box": [
+   708,
+   174,
+   468,
+   417
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "happy",
+  "ok": true,
+  "file": "W/words/happy.png",
+  "box": [
+   83,
+   698,
+   460,
+   486
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "sad",
+  "ok": true,
+  "file": "W/words/sad.png",
+  "box": [
+   694,
+   697,
+   468,
+   487
+  ],
+  "cellEdge": false,
+  "touch": 0
+ },
+ {
+  "word": "arm",
+  "ok": true,
+  "file": "W/words/arm.png",
+  "box": [
+   477,
+   96,
+   317,
+   280
+  ],
+  "cellEdge": true,
+  "touch": 185
+ },
+ {
+  "word": "leg",
+  "ok": true,
+  "file": "W/words/leg.png",
+  "box": [
+   1000,
+   56,
+   503,
+   520
+  ],
+  "cellEdge": true,
+  "touch": 160
+ }
+]

@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l13-u5-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "선이나 낙서가 없는 깨끗한 흰 종이 한 장과 파란 펜 한 자루가 풀밭 위에 알맞게 배치되어 문장 및 책의 일관성을 완벽히 충족합니다.",
+    "seen": [
+      "white paper 1",
+      "blue pen 1"
+    ],
+    "gaze": "사물만 있어 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:43:11.409Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u5/p4.r1.png",
+    "image_sha256": "657fd776cf6f57c7e141063885ed9ad62b3e14bc873a714e7bb8b3739fcb0c3c",
+    "seconds": 7,
+    "tokens": 9911
+  }
+}

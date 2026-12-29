@@ -1,0 +1,455 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T07:11:20.010Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l11-u1",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "9쪽 모두 같은 밝은 나무 종이 부두·청록 겹종이 바다(남색·코발트 없음)·해·빛 없는 고른 하늘색 하늘이고, 아빠(갈색 콧수염·청록 셔츠)·돛배(주황 나무 몸체·흰 삼각 돛)가 1·9쪽, 8·9쪽에서 같은 모양이다. 4쪽 바다는 물결선이 조금 덜 또렷한 붓결 느낌이지만 색은 같은 청록이라 실패로 보지 않았다. 오리는 정답 3쪽에만 있고 보기 2·5쪽에는 없다.",
+      "question": {
+        "prompt_ko": "오리는 어느 그림에 있었나요?",
+        "target": "duck",
+        "choicePages": [
+          2,
+          3,
+          5
+        ],
+        "answerPage": 3
+      },
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "fish = the fish master",
+        "duck = one small round bright yellow paper duck with an orange beak",
+        "train = red engine with a round chimney + two small blue cars, black round wheels",
+        "truck = one orange truck, rounded cab, open empty cargo bed",
+        "shoe = the shoe master shape, colored all yellow",
+        "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+        "boat = one small wooden sailboat with one white triangle sail",
+        "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+        "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "아빠 한 명이 부두 위 전신으로 옆모습을 보이며 머리·몸·눈이 빈 바다 쪽을 향하고 배는 없다.",
+          "image": "story/unit-fit3-i3-l11-u1/p1.png",
+          "image_sha256": "4deefad4ae8d57801027ed0ff3cdd00ef70fcaf61c41c92ef3025a912a99f28b",
+          "list": {
+            "must": [
+              "Dad (dad master), 1, full body, on the pier, body and head turned toward the sea, eyes looking out over the water (not at the viewer)",
+              "empty calm sea"
+            ],
+            "not": [
+              "any ship or boat",
+              "Pip",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "물고기 한 마리가 부두 옆 바다에서 물방울을 튀기며 조금 뛰어오르고 배·다른 대상은 없다.",
+          "image": "story/unit-fit3-i3-l11-u1/p2.png",
+          "image_sha256": "270af195229484314ba1020098861607f62a96b7260b622d53b3601c96af3f70",
+          "list": {
+            "must": [
+              "the fish (fish master), 1, leaping a little out of the sea beside the pier"
+            ],
+            "not": [
+              "any ship or boat",
+              "a second fish",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "둥근 노란 오리 한 마리(주황 부리)가 부두 기둥 옆 바다에 떠 있고 새끼·배는 없다.",
+          "image": "story/unit-fit3-i3-l11-u1/p3.png",
+          "image_sha256": "a7b55edf04d9fa5efebb38c09925845f0bd6419dacbcdd24a76bc9ca85318968",
+          "list": {
+            "must": [
+              "duck, 1, small round bright yellow, orange beak, floating on the sea by the pier"
+            ],
+            "not": [
+              "any ship or boat",
+              "ducklings or a second duck",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빨간 기관차와 파란 화차 두 칸이 짧은 나무 선로 위 부두에 있고 승객·기관사는 없다(바다 물결선이 다른 쪽보다 덜 또렷함).",
+          "image": "story/unit-fit3-i3-l11-u1/p4.png",
+          "image_sha256": "22e7463b10ba9df4f8f129b27d966224997d8ef616896d17f58cdb96aba7f0eb",
+          "list": {
+            "must": [
+              "toy train, 1: red engine + 2 blue cars, on a short wooden track, on the pier"
+            ],
+            "not": [
+              "any ship or boat",
+              "passengers or driver",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "둥근 운전칸의 주황 트럭 한 대가 옆모습으로 부두에 있고 짐칸은 비어 있으며 운전자는 없다.",
+          "image": "story/unit-fit3-i3-l11-u1/p5.png",
+          "image_sha256": "a159fc441ebd13d5fc7f28cc1513af4cfb37f372758a27d61bbf70bbcab49e83",
+          "list": {
+            "must": [
+              "truck, 1, orange, side view, empty cargo bed, on the pier"
+            ],
+            "not": [
+              "any ship or boat",
+              "driver",
+              "cargo",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "끈까지 온통 노란 신발 한 짝이 부두 위에 있고 두 번째 신발·발은 없다.",
+          "image": "story/unit-fit3-i3-l11-u1/p6.png",
+          "image_sha256": "fb78849a37b2d23b4f9df49cb8502e3b3ca0bca0eb2e8f362984180e57beaaa4",
+          "list": {
+            "must": [
+              "shoe, exactly 1, shoe-master shape, all yellow, on the pier"
+            ],
+            "not": [
+              "any ship or boat",
+              "a second shoe",
+              "a foot inside",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "짙은 초콜릿 칩이 박힌 둥근 황갈색 쿠키 한 개가 접시 없이 부두 위에 있다.",
+          "image": "story/unit-fit3-i3-l11-u1/p7.png",
+          "image_sha256": "05484f69a7b5496e0b3d159a02187f97753efff308afa18acd9d03f972a614f7",
+          "list": {
+            "must": [
+              "cookie, 1, round golden-brown with dark chocolate chips, on the pier"
+            ],
+            "not": [
+              "any ship or boat",
+              "plate",
+              "a second cookie",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "흰 삼각 돛 하나의 작은 나무 돛배 한 척이 부두 옆에 떠 있고 큰 배·탄 사람은 없다.",
+          "image": "story/unit-fit3-i3-l11-u1/p8.png",
+          "image_sha256": "7a93b51ce0f3d13a151c2d60939c42e0c4fe4b0d9072f7da0dae87a9baa136e1",
+          "list": {
+            "must": [
+              "boat, 1, small wooden sailboat with one white triangle sail, floating by the pier"
+            ],
+            "not": [
+              "a big ship",
+              "anyone in the boat",
+              "a second boat",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 부두의 아빠가 머리를 오른쪽 돛배 쪽으로 돌려 내려다보고(정면 응시 아님) 오른쪽 바다에 같은 돛배 한 척이 있다.",
+          "image": "story/unit-fit3-i3-l11-u1/p9.png",
+          "image_sha256": "021e0f0e6d88d3d8553d950a2b085328365af69fa21d83d78b563831c9626a2d",
+          "list": {
+            "must": [
+              "Dad (dad master) on the pier, left",
+              "the boat (boat master) on the sea, right",
+              "Dad looking at the boat"
+            ],
+            "not": [
+              "a big ship",
+              "Pip",
+              "a second boat",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "fish = the fish master",
+              "duck = one small round bright yellow paper duck with an orange beak",
+              "train = red engine with a round chimney + two small blue cars, black round wheels",
+              "truck = one orange truck, rounded cab, open empty cargo bed",
+              "shoe = the shoe master shape, colored all yellow",
+              "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+              "boat = one small wooden sailboat with one white triangle sail",
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

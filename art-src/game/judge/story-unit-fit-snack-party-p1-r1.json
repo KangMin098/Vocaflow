@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-snack-party-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 황금빛 식빵 한 장이 중앙에 크게 놓여 있고, 빵 외의 주제 대상은 보이지 않습니다. 종이 결·두께와 따뜻한 조명도 기준 재료와 일치합니다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l13-u4-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "moon: 1, star: 1",
+    "fix": null,
+    "note": "문장에 명시된 달 1개와 원화와 일치하는 별 1개가 앞 쪽 배경과 동일한 무대의 하늘 위에 군더더기 없이 종이 공예로 완벽하게 표현되었습니다.",
+    "seen": [
+      "달 1개",
+      "별 1개",
+      "초록 풀밭",
+      "연보라 하늘"
+    ],
+    "gaze": "없음(사물/배경만 있음)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:34:40.638Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u4/p7.r1.png",
+    "image_sha256": "95240405bf7276cfb5eee0007e56058add5237319d6a6d3caecc56cbc677e0ec",
+    "seconds": 10,
+    "tokens": 11337
+  }
+}

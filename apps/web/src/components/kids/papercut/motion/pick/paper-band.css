@@ -1,0 +1,3 @@
+/* 남색 띠 대신 종이 테이프 한 줄. 쓰는 법: 제목에 pk-band 를 더한다 — <h2 className="play-growth-title pk-band"> */
+.kids-root .pk-band.pk-band { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 0; width: auto; margin: 6px auto 14px; padding: 8px 30px 10px; color: #3b3247; background: linear-gradient(180deg, #fffaf0, #f6ebd3); border: 0; border-radius: 4px; box-shadow: 0 2px 0 #e4d3b4, 0 6px 12px #5a34163a; transform: rotate(-0.8deg); clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 17%, 100% 34%, calc(100% - 7px) 50%, 100% 67%, calc(100% - 7px) 84%, 100% 100%, 0 100%, 7px 84%, 0 67%, 7px 50%, 0 34%, 7px 17%); }
+.kids-root .pk-band.pk-band svg { color: #3f8f4f; }

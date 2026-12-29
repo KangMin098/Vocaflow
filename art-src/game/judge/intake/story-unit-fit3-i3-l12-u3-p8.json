@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l12-u3-p8",
+  "image": "art-src/game/story/unit-fit3-i3-l12-u3/p8.png",
+  "sha256": "5fcc43f6b61e9d75f5d4dece5110159390f00ba8376badef78d9e2aa1d59d8a8",
+  "must_show": [
+    "baby (baby master), left, looking at the pencil (not at the viewer)",
+    "the yellow pencil (l12u3-pencil master), exactly 1, right"
+  ],
+  "must_not_show": [
+    "paper",
+    "any drawing",
+    "a second pencil",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "baby axolotl 1 (left)",
+    "yellow pencil 1 (right)"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l12-u3-p8-r1.json",
+    "question": {
+      "prompt_ko": "장미는 어느 그림에 있었나요?",
+      "target": "rose",
+      "choicePages": [
+        2,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

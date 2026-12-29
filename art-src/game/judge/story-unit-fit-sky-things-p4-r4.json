@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-sky-things-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "파란 종이 빗방울이 화면 중앙과 하늘 전반에 뚜렷하게 표현되어 문장과 일치한다. 종이의 결·접힌 입체감·가장자리 그림자가 기준 재료와 조화롭고, 낮은 초록 언덕 외에 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r4",
+    "date": "2026-12-23"
+  }
+}

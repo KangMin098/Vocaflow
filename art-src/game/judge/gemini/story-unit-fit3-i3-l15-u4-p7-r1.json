@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u4-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 엄마 아홀로틀이 상반신 구도로 명확히 표현되었으며, 질문을 경청하듯 시선을 아래 앞쪽으로 기울인 모습이 문장과 설계 의도에 잘 부합합니다. 군더더기 없는 완벽한 종이 공예 질감입니다.",
+    "seen": [
+      "mom axolotl 1"
+    ],
+    "gaze": "Mom looks gently down toward the front-left as if listening to someone",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:33:56.193Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p7.r1.png",
+    "image_sha256": "9386b71a4a02e39b5e28e643c9f0756de7d5aa5482706d18bc5f209215d35a7a",
+    "seconds": 10,
+    "tokens": 11179
+  }
+}

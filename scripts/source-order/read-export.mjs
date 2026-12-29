@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url'
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1] }
 const has = (k) => process.argv.includes('--' + k)
-const CENSUS = path.resolve(arg('census', 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census'))
+const CENSUS = path.resolve(arg('census', 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_g/census'))
 const reqFile = arg('request')
 if (!reqFile) throw new Error('--request <READ_REQUEST.json> required')
 const imp = (f) => import(pathToFileURL(path.join(CENSUS, 'tools', f)).href)

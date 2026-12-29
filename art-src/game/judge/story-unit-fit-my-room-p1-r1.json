@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-my-room-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "화면 중앙에 노란 손잡이가 달린 아치형 문 하나가 온전히 보이며, 벽과 바닥 외에 불필요한 대상이 없다. 종이의 결, 겹친 가장자리와 따뜻한 빛이 기준 재료와 잘 어울린다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

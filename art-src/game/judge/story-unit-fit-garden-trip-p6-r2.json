@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-garden-trip-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍이 웃으며 몸과 시선을 오른쪽 노란 신발 한 짝으로 향해 손을 내밀지만 들거나 신지 않았다. 신발은 원화(끈 리본·크림 밑창)와 같고 화자 앞 가까이 있어 my 단서도 맞다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25"
+  }
+}

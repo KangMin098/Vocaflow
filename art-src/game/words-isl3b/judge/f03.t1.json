@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "word": "chocolate",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  },
+  {
+   "n": 2,
+   "word": "city",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  },
+  {
+   "n": 3,
+   "word": "class",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  },
+  {
+   "n": 4,
+   "word": "clever",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  },
+  {
+   "n": 5,
+   "word": "climb",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  },
+  {
+   "n": 6,
+   "word": "close",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  },
+  {
+   "n": 7,
+   "word": "clothes",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  },
+  {
+   "n": 8,
+   "word": "collect",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  },
+  {
+   "n": 9,
+   "word": "college",
+   "shows_meaning": false,
+   "text_free": false,
+   "no_human_face": false,
+   "no_lookalike": false,
+   "felt_style": false,
+   "clean_edge": false,
+   "pass": false,
+   "fix": "Please reattach the contact sheet so I can inspect this cell."
+  }
+ ]
+}

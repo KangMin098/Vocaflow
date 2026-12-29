@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l14-u2-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 모양의 초록 가방 하나가 모래 위 가운데에 크고 닫혀 있다. 같은 바다·하늘, 음식·인물·해 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "green bag 1 (closed)",
+      "sand",
+      "sea",
+      "sky"
+    ],
+    "gaze": "인물 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u2/p3.r1.png",
+    "image_sha256": "704eb172a1c0c8d0964517f6d0155501af6498619d9e245a898159451e56dba4",
+    "list": {
+      "must": [
+        "bag, exactly 1, bag-master shape, all green, on the sand"
+      ],
+      "not": [
+        "food coming out of the bag",
+        "a second bag",
+        "any character",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "bag = the bag master shape coloured all green",
+        "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+        "cake = the cake master with white cream on top",
+        "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+        "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "고기는 어느 그림에 있었나요?",
+      "target": "meat",
+      "choicePages": [
+        4,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

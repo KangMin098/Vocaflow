@@ -1,0 +1,117 @@
+{
+  "stage": "9419dd62d075e5a5de4810baaad431f63b7da044",
+  "integration": "922441f6103d21e7f525372c951828a9192663c2",
+  "files": [
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/Instrument.tsx",
+      "sha256": "e32033f2dd8bc5ca5984f4b333e38708c9e7865af15783034ba7bf03911f2077",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/Kitchen.tsx",
+      "sha256": "5f02e4abe5d81c9b61a333f7892a6c0b9d7679a8f22df6b287db100f4e6d0c50",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/Workshop.tsx",
+      "sha256": "b7cd6dbbaa921f9d92ade5f83e335c0e864e4d3c2496d631d253a39daaced46c",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/kitchen-motion.ts",
+      "sha256": "8498efd02715a9a51a78bc7f813bbef4b8b4b4b1c8b32aa8ed81bfe66cb45192",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/instrument.css",
+      "sha256": "02c2398b81982b01d5ae4ca820df4667d901a40228835e5d81265ffc5483b83a",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/stage.css",
+      "sha256": "913f73d9a6c7873dfe6ffaecfcde0ab4b396fd53bd83b8a781eac4ecf8e1c687",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/SoundMeaning.tsx",
+      "sha256": "f2f22844cbf1f7fb03ec71bb1a975f39b41982e82fb43a8d6b060ed28a37b7e8",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/session.ts",
+      "sha256": "f71b6c92f9f3d0e7dd110848e419dc7da8b9663b55fd502c127bce5eacc56880",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/blend-b/listen.ts",
+      "sha256": "1496254f2ba69b58c86f27ba864f3738eaddea44947fe3c12512fae114c908bf",
+      "app": null,
+      "graphics": null
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-stump-island1.webp",
+      "sha256": "eaf2ee54b5560cfe2fc54c5ede2058fc954ce7d79de1764969bda2afbb78b699",
+      "app": "eaf2ee54b5560cfe2fc54c5ede2058fc954ce7d79de1764969bda2afbb78b699",
+      "graphics": "eaf2ee54b5560cfe2fc54c5ede2058fc954ce7d79de1764969bda2afbb78b699"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/home1-front.webp",
+      "sha256": "8c7962424217a7fd9d95ad11dc0ebcfcccc9b9a867f11ef9dcde18c99de08cfc",
+      "app": "8c7962424217a7fd9d95ad11dc0ebcfcccc9b9a867f11ef9dcde18c99de08cfc",
+      "graphics": "8c7962424217a7fd9d95ad11dc0ebcfcccc9b9a867f11ef9dcde18c99de08cfc"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/friends/squirrel-atlas.webp",
+      "sha256": "f8077c42ee7e2dec09a2b801bfb7a84e99165cbb32eb290e1645126e942e7151",
+      "app": "f8077c42ee7e2dec09a2b801bfb7a84e99165cbb32eb290e1645126e942e7151",
+      "graphics": "e4ef5fbb984b78b1bea5de1cbf623bf24739524baeafefb21e80eb7a3a7e1d03"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/PixiStage.tsx",
+      "sha256": "f5d27f812e64970b4bef159f59326d76a12b3eb9cf5def359bb678ca5adec1c4",
+      "app": "f5d27f812e64970b4bef159f59326d76a12b3eb9cf5def359bb678ca5adec1c4",
+      "graphics": "f5d27f812e64970b4bef159f59326d76a12b3eb9cf5def359bb678ca5adec1c4"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/rig/friend-rig.ts",
+      "sha256": "d97f731c2c7d675232c5f672fba77951dc7814553824ceceafee87a8c1982d46",
+      "app": "d97f731c2c7d675232c5f672fba77951dc7814553824ceceafee87a8c1982d46",
+      "graphics": "8e162e43f4973205edf13651a261fb4f0c278a181bb3a46ec833b94da2e5e91e"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/rig/joints.ts",
+      "sha256": "1e203b5e9448d4302f4d29dc00ae6809aa2c443972e9f4082e5b16875d2daecd",
+      "app": "1e203b5e9448d4302f4d29dc00ae6809aa2c443972e9f4082e5b16875d2daecd",
+      "graphics": "3c2143f55b934d7411081407cf5e38ae4e1e17251450a7c81700520a1c4a40c6"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/rig/friends.json",
+      "sha256": "3b0ba5eb4a3fa3322bb7076d2cff3cfd0c0e0dd00d755ced6131636dc25cde60",
+      "app": "3b0ba5eb4a3fa3322bb7076d2cff3cfd0c0e0dd00d755ced6131636dc25cde60",
+      "graphics": "add548847c83389c54e6174c272ed28fd07a97439d2d562914e52a87c518854c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/hold.ts",
+      "sha256": "1415f02a52635eb25853e13822fd5e4b353e94885e528c97638e183d4b417675",
+      "app": "1415f02a52635eb25853e13822fd5e4b353e94885e528c97638e183d4b417675",
+      "graphics": "27a8c9395c447ca8d1d2af017c369720f4cba963f97eb609392c6ea8f4c66b69"
+    }
+  ],
+  "missing": 9,
+  "preexistingMismatch": 0,
+  "recheckWithGraphics": [
+    "apps/web/public/kids/papercut/friends/squirrel-atlas.webp",
+    "apps/web/src/components/kids/papercut/motion/rig/friend-rig.ts",
+    "apps/web/src/components/kids/papercut/motion/rig/joints.ts",
+    "apps/web/src/components/kids/papercut/motion/rig/friends.json",
+    "apps/web/src/components/kids/papercut/game-art/hold.ts"
+  ]
+}

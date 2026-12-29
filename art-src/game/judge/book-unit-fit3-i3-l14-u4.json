@@ -1,0 +1,388 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:47:33.606Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l14-u4",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "민트 벽·밝은 나무 조리대·크림 테 창문이 모든 쪽에 같고, 창밖은 1~6쪽 연하늘, 7~8쪽 짙은 밤색이며 같은 파란 그릇 수프·노란 초승달이 이어진다. 당근은 3쪽에만 있고 2·4쪽에는 없다.",
+      "question": {
+        "prompt_ko": "당근은 어느 그림에 있었나요?",
+        "target": "carrot",
+        "choicePages": [
+          2,
+          3,
+          4
+        ],
+        "answerPage": 3
+      },
+      "look": [
+        "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+        "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+        "clock = one round red-rimmed clock on the wall, tick marks only",
+        "soup = the soup master with white steam ribbons",
+        "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+        "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "나무 찬장·조리대·개수대, 빨간 냄비 하나가 놓인 화덕, 민트 벽과 연하늘 창문, 인물·채소·김 없음.",
+          "image": "story/unit-fit3-i3-l14-u4/p1.png",
+          "image_sha256": "6d15dc6fe1ffb370edbb958332d2d036ca737034a52d581f3ac7bfb678452e1c",
+          "list": {
+            "must": [
+              "kitchen with light-wood cupboards, countertop and sink",
+              "one stove with one red pot",
+              "mint-green wall and one window with pale-blue sky"
+            ],
+            "not": [
+              "any character cooking",
+              "a carrot or other vegetables",
+              "a clock",
+              "the moon",
+              "steam",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+              "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+              "clock = one round red-rimmed clock on the wall, tick marks only",
+              "soup = the soup master with white steam ribbons",
+              "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+              "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "조리대 위 갈색 감자 하나, 칼·도마·당근 없음.",
+          "image": "story/unit-fit3-i3-l14-u4/p2.png",
+          "image_sha256": "7476cb3605bb5d2b99ca197f12d9a1d1576f23deb45c9b0ff1d515339b0864aa",
+          "list": {
+            "must": [
+              "potato, exactly 1, brown, on the countertop"
+            ],
+            "not": [
+              "a carrot",
+              "soup or a pot",
+              "a second potato",
+              "knife or board",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+              "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+              "clock = one round red-rimmed clock on the wall, tick marks only",
+              "soup = the soup master with white steam ribbons",
+              "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+              "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "조리대 위 초록 잎 달린 주황 당근 하나, 감자·숟가락 없음.",
+          "image": "story/unit-fit3-i3-l14-u4/p3.png",
+          "image_sha256": "ab2e8040296d0147b89efacab7286ea2ea04a4c0631e8a7df9921b0d3cfe4b94",
+          "list": {
+            "must": [
+              "carrot, exactly 1, orange, green leaves, on the countertop"
+            ],
+            "not": [
+              "the potato",
+              "a second carrot",
+              "knife or board",
+              "the spoon",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+              "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+              "clock = one round red-rimmed clock on the wall, tick marks only",
+              "soup = the soup master with white steam ribbons",
+              "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+              "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "조리대 위 하늘색 숟가락 하나, 냄비·포크 없음.",
+          "image": "story/unit-fit3-i3-l14-u4/p4.png",
+          "image_sha256": "8f0bf7ce42acd7352d54fe0022796386c064759721923900be529ddef6634562",
+          "list": {
+            "must": [
+              "spoon, exactly 1, light blue, on the countertop"
+            ],
+            "not": [
+              "a carrot",
+              "a pot or bowl",
+              "a second spoon or fork",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+              "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+              "clock = one round red-rimmed clock on the wall, tick marks only",
+              "soup = the soup master with white steam ribbons",
+              "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+              "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "벽에 숫자 없이 눈금과 바늘 두 개인 빨간 테 둥근 시계 하나, 조리대는 비어 있다.",
+          "image": "story/unit-fit3-i3-l14-u4/p5.png",
+          "image_sha256": "91f4276dfb81c2056cd18b3a75c30fd6fbacf313200c759f265766d36b217886",
+          "list": {
+            "must": [
+              "clock, exactly 1, round, red rim, two hands, tick marks only, on the wall",
+              "empty countertop"
+            ],
+            "not": [
+              "numbers on the clock face",
+              "food or a pot",
+              "the moon",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+              "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+              "clock = one round red-rimmed clock on the wall, tick marks only",
+              "soup = the soup master with white steam ribbons",
+              "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+              "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "흰 김 리본이 오르는 수프 한 그릇, 숟가락·냄비·달 없음.",
+          "image": "story/unit-fit3-i3-l14-u4/p6.png",
+          "image_sha256": "aef937f2cdfe176769da079698cbdd375ec01301d6b28405f241c256a5bca08b",
+          "list": {
+            "must": [
+              "soup, exactly 1 bowl (soup master)",
+              "white steam ribbons rising (hot)"
+            ],
+            "not": [
+              "the moon",
+              "spoon or pot",
+              "a second bowl",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+              "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+              "clock = one round red-rimmed clock on the wall, tick marks only",
+              "soup = the soup master with white steam ribbons",
+              "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+              "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "짙은 밤하늘 창에 연노랑 초승달 하나, 별·시계·음식 없고 조리대 비어 있음.",
+          "image": "story/unit-fit3-i3-l14-u4/p7.png",
+          "image_sha256": "39054175d1d2fe3c08a4292af1248d7ed7a450581818272855730db655720307",
+          "list": {
+            "must": [
+              "crescent moon, 1, pale yellow, in the window",
+              "night-blue sky in the window",
+              "empty countertop"
+            ],
+            "not": [
+              "soup or food",
+              "stars",
+              "any character",
+              "a clock",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+              "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+              "clock = one round red-rimmed clock on the wall, tick marks only",
+              "soup = the soup master with white steam ribbons",
+              "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+              "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 위 창에 같은 초승달, 오른쪽에 김 나는 수프 한 그릇, 별·숟가락 없음.",
+          "image": "story/unit-fit3-i3-l14-u4/p8.png",
+          "image_sha256": "b17af4d10b78f7b7be1494ac3df93b1c7d412a92c79ad72cde932ea4fa80e422",
+          "list": {
+            "must": [
+              "crescent moon (l14u4-moon master) in the window, upper left",
+              "soup, exactly 1 bowl (soup master) with steam, right"
+            ],
+            "not": [
+              "stars",
+              "a second bowl",
+              "spoon",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+              "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+              "clock = one round red-rimmed clock on the wall, tick marks only",
+              "soup = the soup master with white steam ribbons",
+              "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+              "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

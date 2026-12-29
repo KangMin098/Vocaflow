@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-move-together-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "기준 핍의 아가미 세 쌍과 의상, 나침반이 정확히 유지되며 종이 질감과 색감도 일치한다. 달리는 자세와 뒤쪽 움직임 선 두 개가 문장을 분명하게 표현하며 불필요한 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

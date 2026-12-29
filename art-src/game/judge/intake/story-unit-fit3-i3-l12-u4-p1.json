@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l12-u4-p1",
+  "image": "art-src/game/story/unit-fit3-i3-l12-u4/p1.png",
+  "sha256": "7c3267be25213cf2e4c9ba4dc026b295147941eb4e5c5f180098ac812e5fdcc9",
+  "must_show": [
+    "camera, exactly 1, blue with round black lens, on a three-legged stand",
+    "mint wall and wood floor visible"
+  ],
+  "must_not_show": [
+    "any character",
+    "photos or a flash burst",
+    "a second camera",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "파란 카메라 1",
+    "세 다리 받침대 1"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l12-u4-p1-r1.json",
+    "question": {
+      "prompt_ko": "물고기는 어느 그림에 있었나요?",
+      "target": "fish",
+      "choicePages": [
+        3,
+        4,
+        5
+      ],
+      "answerPage": 4
+    }
+  }
+}

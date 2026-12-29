@@ -2,7 +2,7 @@
 
 **2026-11-09 코드 종료 적용**: 일반 코드는 구현→변경 소스 리뷰→관련 테스트·필요한 범위 타입/lint→기존 공식 수용·로컬 통합으로 닫는다. LOW/MEDIUM에 추가 Root ACK·브라우저/스크린샷·전체 회귀·다른 TASK 완료를 기본으로 붙이지 않는다. 중앙 `development_policy.code_completion`을 따른다. 기존 고유/독립 수용 계약은 공식 개정 전 유지하며 CODE_DONE/INTEGRATED와 실제 Auth/DB·권리·출시·학습 효과 수용은 별도다. 상대 세션의 실제 수신은 증거 없이 주장하지 않는다.
 
-일반 개발은 `D:/workspace/Vocaflow-AI-Control/config/dev-mode.json`의 `development_policy`와 `operating_mode: VF-DEV-FIRST`를 따른다. 아래 교대·큐·worker 절차는 실제 지속 분담 시에만 사용한다. 기존 Lead/owner는 한 기능을 구현·수정·검증·로컬 통합까지 연속 처리하고, Root는 목표·중요 설계·차단 의존성·고위험 수용에 집중한다. 단일 세션·일회성 읽기 전용 자문에 새 등록·교대 양식·반대 AI 검토를 요구하지 않는다. DB/SQL SHA·권리·공식 도구 권한·기존 등록 수용·Git 잠금·다른 작업 보호는 유지한다.
+일반 개발은 `agents/config/dev-mode.json`의 `development_policy`와 `operating_mode: VF-DEV-FIRST`를 따른다. 아래 교대·큐·worker 절차는 실제 지속 분담 시에만 사용한다. 기존 Lead/owner는 한 기능을 구현·수정·검증·로컬 통합까지 연속 처리하고, Root는 목표·중요 설계·차단 의존성·고위험 수용에 집중한다. 단일 세션·일회성 읽기 전용 자문에 새 등록·교대 양식·반대 AI 검토를 요구하지 않는다. DB/SQL SHA·권리·공식 도구 권한·기존 등록 수용·Git 잠금·다른 작업 보호는 유지한다.
 
 **2026-11-05 필수 적용**: 중앙 `operating_mode.continuous_delivery`가 대기·재개·통합 기준이다. LOW/MEDIUM 일반 변경에 Root 재승인·owner 재결속·중복 ACK를 추가하지 않고 기존 owner가 영향 검증과 로컬 통합까지 연속 수행한다. HIGH 및 명시된 VFC 독립 수용은 유지한다. 재시작은 현재 체크포인트·실행자·잠금·승인만 확인하고 유효한 동일 SHA 증거를 재사용한다. 통합 가능한 결과는 다른 TASK나 전체 팀을 기다리지 않는다. 정책 변경 자체에 새 운영 TASK를 만들지 않으며 기존 승인 계약(T-0195 포함)과 도구 거부를 우회하지 않는다. 다른 활성 대화의 적용은 실제 수신 증거 없이 주장하지 않는다.
 
@@ -26,8 +26,8 @@
 - **자동 Codex 리뷰는 없다**(2026-10-10 사용자 결정 · RP-2026-10-10.2). Stop 훅·커밋·task submit·DB 게이트·PR·머지 어디서도 Codex 리뷰를 자동으로 부르지 않는다.
 - 교차 검토는 **실제 필요하거나 명시적 요청·독립 검토 계약이 있을 때만** 선택한다 — Claude가 쓴 기능은 `node agents/scripts/review.mjs`(정본 [goal-review.md](./goal-review.md)), Codex가 쓴 기능은 Claude 세션의 `/code-review`. 일반 작업의 자동 선행 조건으로 만들지 않으며 실패 시 재시도를 반복하지 않는다.
 - 일반 개발은 재승인 없이 로컬 통합까지 진행하고 DB 구조·실데이터 변경 적용·삭제·중대 보안 변경은 `agents/policies/PR_AUTOMATION_POLICY.md`의 승인 통제를 따른다. 원격 main 병합만 범위 계약을 받은 `safe-merge.mjs`를 사용하며 `.env`는 출력하지 않는다.
-- 실행 모드는 중앙 `Vocaflow-AI-Control/config/dev-mode.json`을 먼저 읽는다. LOCAL_FAST 일반 개발은 TASK 등록 없이 [WORKTREE §2](../docs/WORKTREE.md)의 기존 잠금·검증 SHA 병합을 사용한다. 등록 작업만 `bin/local-integrate.mjs --task <ID>`를 사용한다. 단계별 TASK·PR·새 공간·인계를 만들지 않는다.
-- 원격은 기존 백업과 일일 동기화 실행기 `bin/main-sync.mjs`로 분리한다. 미반영 변경만 하루 PR 하나로 모아 `VFC_DEV_MODE=GITHUB`의 필수 CI·safe-merge를 거친다. 원격 실패로 독립적인 로컬 개발을 중단하지 않는다. 호스트 실행을 강제 보안 통제의 우회 경로로 사용하지 않는다.
+- 2026-12-26 사용자 결정: 중앙 제어·TASK 큐·예약 자동화는 폐기했다. 로컬 통합은 main의 `agents/scripts/local-merge.mjs`, 검증은 `agents/config/dev-mode.json`을 따른다. 원격은 명시적 요청과 기존 보호 조건이 있을 때만 수행한다.
+- 2026-12-26 사용자 결정: 중앙 제어·TASK 큐·예약 자동화는 폐기했다. 로컬 통합은 main의 `agents/scripts/local-merge.mjs`, 검증은 `agents/config/dev-mode.json`을 따른다. 원격은 명시적 요청과 기존 보호 조건이 있을 때만 수행한다.
 
 ## 2. 같은 워크트리를 동시에 쓰지 않는다
 

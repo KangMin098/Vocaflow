@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u4-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "4",
+    "fix": null,
+    "note": "원화와 일치하는 네 명의 아홀로틀 가족이 사진관 배경에서 나란히 서서 웃고 있으며, 불필요한 요소 없이 문장과 완벽히 부합합니다.",
+    "seen": [
+      "아홀로틀 4마리 (엄마, 아빠, 아들, 딸)"
+    ],
+    "gaze": "아홀로틀 네 가족 모두 카메라(정면)를 바라보며 활짝 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:38:12.396Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p7.r1.png",
+    "image_sha256": "335d6c7a84ab1059f831cb4abe8e95109ada4f4b27dbd96e0dc91431e3dcbee8",
+    "seconds": 8,
+    "tokens": 11194
+  }
+}

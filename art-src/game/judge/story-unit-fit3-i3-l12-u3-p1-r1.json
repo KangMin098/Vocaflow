@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l12-u3-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "종이 한 묶음 1 · 연필 1",
+    "fix": null,
+    "note": "왼쪽에 아무것도 그려지지 않은 흰 종이 몇 장 묶음 하나, 오른쪽에 분홍 지우개 달린 노란 연필 하나가 연초록 풀밭 위에 크게 놓여 있고 위쪽에 연한 하늘색 하늘이 보인다. 손·그림·크레용·글자·해가 없고 종이 공예 질감이다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "흰 종이 묶음 1",
+      "노란 연필 1(분홍 지우개)"
+    ],
+    "gaze": "인물 없음 — 대상만 있음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u3/p1.r1.png",
+    "image_sha256": "df0dcf6693c861fee0df276845f7cef1437c328267b8ef00502277542a650084",
+    "list": {
+      "must": [
+        "paper: 1 small stack of blank white sheets",
+        "pencil, exactly 1, yellow with pink eraser"
+      ],
+      "not": [
+        "any drawing on the paper",
+        "hands",
+        "crayons or other pencils",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "paper = one small neat stack of plain white drawing paper sheets (blank)",
+        "pencil = one long yellow paper pencil with a pink eraser",
+        "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+        "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+        "road = one long curving grey paper road",
+        "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "장미는 어느 그림에 있었나요?",
+      "target": "rose",
+      "choicePages": [
+        2,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

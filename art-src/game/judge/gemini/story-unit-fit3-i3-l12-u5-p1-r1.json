@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l12-u5-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "파란 티셔츠를 입은 분홍 아홀로틀 소년이 혼자 풀밭에 서서 손을 흔드는 모습이 문장 및 설계와 정확히 일치하며 종이 질감과 아가미 개수(좌우 3쌍)도 기준에 부합합니다.",
+    "seen": [
+      "파란 티셔츠를 입은 아홀로틀 소년 1명",
+      "풀밭 언덕",
+      "연노랑 하늘"
+    ],
+    "gaze": "아홀로틀 소년이 정면을 바라보며 손을 흔들고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:21:56.163Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u5/p1.r1.png",
+    "image_sha256": "aebbcc49c60434fbf0a8467d3e2368e45bf5b44705fdb368272c3c3771bb90e5",
+    "seconds": 8,
+    "tokens": 9089
+  }
+}

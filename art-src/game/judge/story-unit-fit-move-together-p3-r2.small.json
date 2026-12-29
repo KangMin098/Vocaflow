@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-move-together-p3.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show Pip clearly descending toward the ground: place Pip low above the hills with a downward-tilted body, arms raised, bent legs, and three short vertical motion lines above. Use warm upper-left lighting and the reference paper-craft camera and texture.",
+    "note": "종이 공예와 핍의 정체 요소는 대체로 맞고 화면도 깨끗합니다. 핍은 공중에 떠 있지만 내려오는 자세나 방향이 분명하지 않고, 기준 재료보다 빛이 차갑고 채도가 높아 문장·재료 일치에 실패합니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

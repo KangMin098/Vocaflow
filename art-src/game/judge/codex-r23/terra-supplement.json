@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "model": "gpt-6.1-terra",
+    "review_type": "ai_review",
+    "input_sha256": "c9f96986caf6d973f05f5d67b2019f59f4fef6843c0ccab34c8acfb24c1db187",
+    "independent": true
+  },
+  "cards": {
+    "reviewed_ids": [
+      "word:fish",
+      "word:mouse"
+    ],
+    "pass_ids": [
+      "word:fish",
+      "word:mouse"
+    ],
+    "fail": [],
+    "defer_ids": [],
+    "criteria": [
+      "단일 동물·종이공예·독창·문자 및 사람 얼굴 없음·깨끗한 가장자리·붙은 바닥 그림자 없음"
+    ]
+  },
+  "cutouts": [
+    {
+      "id": "fish",
+      "verdict": "pass",
+      "failed_checks": [],
+      "note": "라일락 몸에 줄무늬 없는 물고기 기준 원화와 조립·5부품·rig를 비교. 관절이 겹치고 붙은 바닥 그림자와 글자·사람 얼굴이 보이지 않음.",
+      "fix": ""
+    },
+    {
+      "id": "mouse",
+      "verdict": "pass",
+      "failed_checks": [],
+      "note": "뾰족한 주둥이와 뒤로 누운 귀가 있는 옆모습 기준 원화와 조립·11부품·rig를 비교. 둥근 관절이 겹치고 붙은 바닥 그림자와 글자·사람 얼굴이 보이지 않음.",
+      "fix": ""
+    }
+  ]
+}

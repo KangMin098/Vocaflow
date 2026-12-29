@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l12-u1-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "달 1개",
+    "fix": null,
+    "note": "노란 초승달이 원화와 같은 모양·비율·색·위치로 하늘 높이 크게 있고, 하늘은 별·해·구름 없이 고르게 밝은 연보라 종이(실측 약 #A193CF, 기준 #9C93CF에 가까움), 아래는 단순한 진초록 종이 풀밭(약 #1F5628)이다. 보풀 결이 보이는 두꺼운 종이 질감에 가장자리 그림자가 있어 원화와 같은 세계이고, 인물·음표·글자·다른 물건이 없어 색 기준 쪽으로 쓰기에 알맞다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "노란 초승달 1",
+      "연보라 저녁 하늘(별 없음)",
+      "진초록 풀밭 1"
+    ],
+    "gaze": "인물·동물이 없어 시선 해당 없음(대상 하나만 있는 쪽)"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p1.r1.png",
+    "image_sha256": "403ddc2b9a30d2ecc412a72e05e43cfe4d1a224a3b3b2d601edf5c5f3aa1c12d",
+    "list": {
+      "must": [
+        "moon (moon master), 1, high in the dusk-lavender evening sky",
+        "the dark-green meadow below"
+      ],
+      "not": [
+        "any character or animal",
+        "stars",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "moon = the moon master; bird = the bird master shape colored all yellow; king = the king master (gold three-point crown, long red cape)",
+        "ring = one gold ring with one round blue jewel, on a small round red cushion; cup = the cup master shape colored all red",
+        "cat = the cat master; baby = one tiny axolotl baby in a white onesie",
+        "place = the same simple dark-green paper meadow on every page",
+        "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; no stars; the moon only where the sentence names it"
+      ]
+    },
+    "question": {
+      "prompt_ko": "반지는 어느 그림에 있었나요?",
+      "target": "ring",
+      "choicePages": [
+        2,
+        4,
+        6
+      ],
+      "answerPage": 4
+    }
+  }
+}

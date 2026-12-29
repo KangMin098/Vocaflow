@@ -11,7 +11,7 @@ function reader(opts: { table?: string; rows?: Row[]; count?: number | null; err
     const q = {
       select: () => q,
       eq: (key: string, value: unknown) => { filters.push([key, value]); return q },
-      not: () => q, in: () => q, limit: () => q,
+      not: () => q, or: () => q, in: () => q, limit: () => q,
       then(resolve: (v: unknown) => unknown) {
         const data = table === 'csat_items' ? opts.items ?? [{ exam_id: '2022', no: 20, passage: 'candidate' }] : table === opts.table ? opts.rows ?? [] : []
         return Promise.resolve({ data, count: table === opts.table && 'count' in opts ? opts.count : data.length, error: table === opts.table ? opts.error ?? null : null }).then(resolve)

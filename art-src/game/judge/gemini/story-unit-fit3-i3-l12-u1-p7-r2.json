@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l12-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 cat",
+    "fix": null,
+    "note": "원화와 일치하는 주황색 고양이가 작은 나무 아래에 앉아 나뭇가지를 올려다보고 있으며, 불필요한 요소(음표, 달 등) 없이 문장과 배경 규격을 완벽하게 충족합니다.",
+    "seen": [
+      "orange cat 1",
+      "small paper tree 1",
+      "green meadow",
+      "lavender sky"
+    ],
+    "gaze": "고양이가 나무 위쪽 나뭇가지를 올려다보고 있습니다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:27:59.319Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p7.r2.png",
+    "image_sha256": "8d4caa75656ba6ff6b76cb925795f5d5bbd09faf8903bf6c4873bab06e0a8027",
+    "seconds": 10,
+    "tokens": 11364
+  }
+}

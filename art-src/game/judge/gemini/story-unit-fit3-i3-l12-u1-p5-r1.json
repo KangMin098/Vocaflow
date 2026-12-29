@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l12-u1-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화의 왕과 반지가 충실하게 반영되었고, 왕의 시선도 반지를 향하고 있어 문장과 지침에 완벽히 부합합니다.",
+    "seen": [
+      "1 axolotl king with crown and red cape",
+      "1 gold ring with blue jewel on red cushion and stump",
+      "dark-green paper meadow",
+      "dusk-lavender paper sky"
+    ],
+    "gaze": "The king is looking happily toward the ring on the right.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:19:30.692Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p5.r1.png",
+    "image_sha256": "0ba54cafa6e5e5a83e7145008f39629aebaf905c781ee279357a724265ce70a2",
+    "seconds": 9,
+    "tokens": 12173
+  }
+}

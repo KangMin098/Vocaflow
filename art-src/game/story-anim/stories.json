@@ -1,0 +1,435 @@
+{
+ "schema": "play-watch-story/1",
+ "note": "보는 이야기(책이 아님, R15). 자막은 굽지 않았다. 시각은 영상 처음부터의 ms.",
+ "stories": [
+  {
+   "storyId": "unit-fit-move-together",
+   "title": "I Run and I Sit",
+   "bookId": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "file": "i-run-and-i-sit-2d-v3.mp4",
+   "sha256": "3e33befe9d7dd5c11c86b389e6fffd4dc90135a8fadc76870ee2715e109d04ed",
+   "bytes": 5244177,
+   "durationMs": 20723,
+   "width": 1152,
+   "height": 768,
+   "fps": 30,
+   "sentences": [
+    {
+     "n": 1,
+     "text": "Up, up, up!",
+     "sceneStartMs": 0,
+     "speechStartMs": 600,
+     "speechEndMs": 2366,
+     "sceneEndMs": 2700,
+     "clip": "narr/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/p01s1-clear.wav"
+    },
+    {
+     "n": 2,
+     "text": "I run and run!",
+     "sceneStartMs": 2700,
+     "speechStartMs": 3300,
+     "speechEndMs": 5320,
+     "sceneEndMs": 5700,
+     "clip": "narr/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/p02s1-clear.wav"
+    },
+    {
+     "n": 3,
+     "text": "Down, down, down!",
+     "sceneStartMs": 5700,
+     "speechStartMs": 6250,
+     "speechEndMs": 8657,
+     "sceneEndMs": 9000,
+     "clip": "narr/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/p03s1-clear.wav"
+    },
+    {
+     "n": 4,
+     "text": "I sit down.",
+     "sceneStartMs": 9000,
+     "speechStartMs": 9600,
+     "speechEndMs": 10906,
+     "sceneEndMs": 11400,
+     "clip": "narr/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/p04s1-clear.wav"
+    },
+    {
+     "n": 5,
+     "text": "I eat my bread.",
+     "sceneStartMs": 11400,
+     "speechStartMs": 11850,
+     "speechEndMs": 14756,
+     "sceneEndMs": 14967,
+     "clip": "narr/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/p05s1-clear.wav"
+    },
+    {
+     "n": 6,
+     "text": "Here is Mom, and I sleep.",
+     "sceneStartMs": 14967,
+     "speechStartMs": 15717,
+     "speechEndMs": 19978,
+     "sceneEndMs": 20700,
+     "clip": "narr/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/p06s1-clear.wav"
+    }
+   ],
+   "retimedFrom": "i-run-and-i-sit-2d-v2.mp4",
+   "maxGapMs": 961
+  },
+  {
+   "storyId": "unit-fit-big-small",
+   "title": "A Horse and a Mouse",
+   "bookId": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+   "file": "a-horse-and-a-mouse-2d-v2.mp4",
+   "sha256": "089b554c572daf486c5aaa8dcc0b48d77a27c313bcd4017f5e4b693132e01738",
+   "bytes": 7392485,
+   "durationMs": 27923,
+   "width": 1152,
+   "height": 768,
+   "fps": 30,
+   "sentences": [
+    {
+     "n": 1,
+     "text": "I see a big horse.",
+     "sceneStartMs": 0,
+     "speechStartMs": 600,
+     "speechEndMs": 3739,
+     "sceneEndMs": 4100,
+     "clip": "narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p01s1-clear.wav"
+    },
+    {
+     "n": 2,
+     "text": "I see a big tree.",
+     "sceneStartMs": 4100,
+     "speechStartMs": 4700,
+     "speechEndMs": 7418,
+     "sceneEndMs": 7800,
+     "clip": "narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p02s1-clear.wav"
+    },
+    {
+     "n": 3,
+     "text": "I see a small mouse.",
+     "sceneStartMs": 7800,
+     "speechStartMs": 8350,
+     "speechEndMs": 11474,
+     "sceneEndMs": 11833,
+     "clip": "narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p03s1-clear.wav"
+    },
+    {
+     "n": 4,
+     "text": "I see a red car.",
+     "sceneStartMs": 11833,
+     "speechStartMs": 12433,
+     "speechEndMs": 15107,
+     "sceneEndMs": 15500,
+     "clip": "narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p04s1-clear.wav"
+    },
+    {
+     "n": 5,
+     "text": "Here is a big box.",
+     "sceneStartMs": 15500,
+     "speechStartMs": 16050,
+     "speechEndMs": 19190,
+     "sceneEndMs": 19600,
+     "clip": "narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p05s1-clear.wav"
+    },
+    {
+     "n": 6,
+     "text": "Here is a small box.",
+     "sceneStartMs": 19600,
+     "speechStartMs": 20150,
+     "speechEndMs": 22827,
+     "sceneEndMs": 23167,
+     "clip": "narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p06s1-clear.wav"
+    },
+    {
+     "n": 7,
+     "text": "I see a horse and a mouse!",
+     "sceneStartMs": 23167,
+     "speechStartMs": 23767,
+     "speechEndMs": 27198,
+     "sceneEndMs": 27900,
+     "clip": "narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p07s1-clear.wav"
+    }
+   ],
+   "retimedFrom": "a-horse-and-a-mouse-2d-v1.mp4",
+   "maxGapMs": 961
+  },
+  {
+   "storyId": "unit-fit-my-family",
+   "title": "We Are a Family",
+   "bookId": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+   "file": "we-are-a-family-2d-v2.mp4",
+   "sha256": "a5181e47e7518dd3e421f616c89cd99e25aa71fda6dd8f49b8298897c6e98364",
+   "bytes": 6528233,
+   "durationMs": 25323,
+   "width": 1152,
+   "height": 768,
+   "fps": 30,
+   "sentences": [
+    {
+     "n": 1,
+     "text": "This is my mom.",
+     "sceneStartMs": 0,
+     "speechStartMs": 550,
+     "speechEndMs": 2891,
+     "sceneEndMs": 3233,
+     "clip": "narr/6190d0d2-5380-49ac-8a23-82cc6ab38dda/p01s1-clear.wav"
+    },
+    {
+     "n": 2,
+     "text": "This is my dad.",
+     "sceneStartMs": 3233,
+     "speechStartMs": 3833,
+     "speechEndMs": 6230,
+     "sceneEndMs": 6633,
+     "clip": "narr/6190d0d2-5380-49ac-8a23-82cc6ab38dda/p02s1-clear.wav"
+    },
+    {
+     "n": 3,
+     "text": "My brother is in blue.",
+     "sceneStartMs": 6633,
+     "speechStartMs": 7183,
+     "speechEndMs": 10241,
+     "sceneEndMs": 10633,
+     "clip": "narr/6190d0d2-5380-49ac-8a23-82cc6ab38dda/p03s1-clear.wav"
+    },
+    {
+     "n": 4,
+     "text": "My sister is in yellow.",
+     "sceneStartMs": 10633,
+     "speechStartMs": 11183,
+     "speechEndMs": 14253,
+     "sceneEndMs": 14600,
+     "clip": "narr/6190d0d2-5380-49ac-8a23-82cc6ab38dda/p04s1-clear.wav"
+    },
+    {
+     "n": 5,
+     "text": "One, two, three, four in my family.",
+     "sceneStartMs": 14600,
+     "speechStartMs": 15200,
+     "speechEndMs": 20867,
+     "sceneEndMs": 21200,
+     "clip": "narr/6190d0d2-5380-49ac-8a23-82cc6ab38dda/p05s1-clear.wav"
+    },
+    {
+     "n": 6,
+     "text": "We are five with the baby!",
+     "sceneStartMs": 21200,
+     "speechStartMs": 21800,
+     "speechEndMs": 24586,
+     "sceneEndMs": 25300,
+     "clip": "narr/6190d0d2-5380-49ac-8a23-82cc6ab38dda/p06s1-clear.wav"
+    }
+   ],
+   "retimedFrom": "we-are-a-family-2d-v1.mp4",
+   "maxGapMs": 953
+  },
+  {
+   "storyId": "unit-fit-dress-up",
+   "title": "My Hat and My Shoe",
+   "bookId": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+   "file": "my-hat-and-my-shoe-2d-v2.mp4",
+   "sha256": "d417a2517916c93bc1d40a35ff06066e3e7770b8ee20dce087be9216f6e46b62",
+   "bytes": 5533371,
+   "durationMs": 25723,
+   "width": 1152,
+   "height": 768,
+   "fps": 30,
+   "sentences": [
+    {
+     "n": 1,
+     "text": "This is my brown hair.",
+     "sceneStartMs": 0,
+     "speechStartMs": 600,
+     "speechEndMs": 3663,
+     "sceneEndMs": 4067,
+     "clip": "narr/c40d48bb-ce9c-45f9-968b-bddc945ef124/p01s1-clear.wav"
+    },
+    {
+     "n": 2,
+     "text": "This is my green hat.",
+     "sceneStartMs": 4067,
+     "speechStartMs": 4617,
+     "speechEndMs": 8234,
+     "sceneEndMs": 8634,
+     "clip": "narr/c40d48bb-ce9c-45f9-968b-bddc945ef124/p02s1-clear.wav"
+    },
+    {
+     "n": 3,
+     "text": "This is my yellow shoe.",
+     "sceneStartMs": 8634,
+     "speechStartMs": 9184,
+     "speechEndMs": 11740,
+     "sceneEndMs": 12234,
+     "clip": "narr/c40d48bb-ce9c-45f9-968b-bddc945ef124/p03s1-clear.wav"
+    },
+    {
+     "n": 4,
+     "text": "I see two yellow shoes.",
+     "sceneStartMs": 12234,
+     "speechStartMs": 12684,
+     "speechEndMs": 15926,
+     "sceneEndMs": 16334,
+     "clip": "narr/c40d48bb-ce9c-45f9-968b-bddc945ef124/p04s1-clear.wav"
+    },
+    {
+     "n": 5,
+     "text": "This is my green bag.",
+     "sceneStartMs": 16334,
+     "speechStartMs": 16884,
+     "speechEndMs": 20091,
+     "sceneEndMs": 20301,
+     "clip": "narr/c40d48bb-ce9c-45f9-968b-bddc945ef124/p05s1-clear.wav"
+    },
+    {
+     "n": 6,
+     "text": "Here are my hat and my shoe!",
+     "sceneStartMs": 20301,
+     "speechStartMs": 21051,
+     "speechEndMs": 24987,
+     "sceneEndMs": 25701,
+     "clip": "narr/c40d48bb-ce9c-45f9-968b-bddc945ef124/p06s1-clear.wav"
+    }
+   ],
+   "retimedFrom": "my-hat-and-my-shoe-2d-v1.mp4",
+   "maxGapMs": 960
+  },
+  {
+   "storyId": "unit-fit-warm-cold",
+   "title": "A Hot Cup",
+   "bookId": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+   "file": "a-hot-cup-2d-v2.mp4",
+   "sha256": "a87d1abc409edf77813ff2dc5a6795d72a493036752bffb8569ec0bdaf2df03f",
+   "bytes": 4151437,
+   "durationMs": 26090,
+   "width": 1152,
+   "height": 768,
+   "fps": 30,
+   "sentences": [
+    {
+     "n": 1,
+     "text": "My red cup is hot.",
+     "sceneStartMs": 0,
+     "speechStartMs": 550,
+     "speechEndMs": 3752,
+     "sceneEndMs": 4133,
+     "clip": "narr/9ddd2935-7d35-46c0-93f0-87e5cafca759/p01s1-clear.wav"
+    },
+    {
+     "n": 2,
+     "text": "I am cold in my blue hat.",
+     "sceneStartMs": 4133,
+     "speechStartMs": 4683,
+     "speechEndMs": 8154,
+     "sceneEndMs": 8600,
+     "clip": "narr/9ddd2935-7d35-46c0-93f0-87e5cafca759/p02s1-clear.wav"
+    },
+    {
+     "n": 3,
+     "text": "I see the sun and a hot cup.",
+     "sceneStartMs": 8600,
+     "speechStartMs": 9100,
+     "speechEndMs": 13084,
+     "sceneEndMs": 13467,
+     "clip": "narr/9ddd2935-7d35-46c0-93f0-87e5cafca759/p03s1-clear.wav"
+    },
+    {
+     "n": 4,
+     "text": "I see the moon, and I am cold.",
+     "sceneStartMs": 13467,
+     "speechStartMs": 14017,
+     "speechEndMs": 17734,
+     "sceneEndMs": 18167,
+     "clip": "narr/9ddd2935-7d35-46c0-93f0-87e5cafca759/p04s1-clear.wav"
+    },
+    {
+     "n": 5,
+     "text": "I see two hot cups.",
+     "sceneStartMs": 18167,
+     "speechStartMs": 18667,
+     "speechEndMs": 21670,
+     "sceneEndMs": 22000,
+     "clip": "narr/9ddd2935-7d35-46c0-93f0-87e5cafca759/p05s1-clear.wav"
+    },
+    {
+     "n": 6,
+     "text": "I see Mom and a hot cup!",
+     "sceneStartMs": 22000,
+     "speechStartMs": 22600,
+     "speechEndMs": 25335,
+     "sceneEndMs": 26067,
+     "clip": "narr/9ddd2935-7d35-46c0-93f0-87e5cafca759/p06s1-clear.wav"
+    }
+   ],
+   "retimedFrom": "a-hot-cup-2d-v1.mp4",
+   "maxGapMs": 946
+  },
+  {
+   "storyId": "unit-fit-feelings",
+   "title": "Rain or Sun, I Am Happy",
+   "bookId": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "file": "rain-or-sun-2d-v2.mp4",
+   "sha256": "969b5ab768b33c8f33229ee145a7ad5fe50d6ad6edd6ca4ac408ef59f731aa92",
+   "bytes": 6140533,
+   "durationMs": 26890,
+   "width": 1152,
+   "height": 768,
+   "fps": 30,
+   "sentences": [
+    {
+     "n": 1,
+     "text": "I am happy.",
+     "sceneStartMs": 0,
+     "speechStartMs": 600,
+     "speechEndMs": 2706,
+     "sceneEndMs": 3200,
+     "clip": "narr/c0617b0c-42ad-476f-8770-0495faa7c6ab/p01s1-clear.wav"
+    },
+    {
+     "n": 2,
+     "text": "I see the sun, and I am happy.",
+     "sceneStartMs": 3200,
+     "speechStartMs": 3650,
+     "speechEndMs": 8411,
+     "sceneEndMs": 8767,
+     "clip": "narr/c0617b0c-42ad-476f-8770-0495faa7c6ab/p02s1-clear.wav"
+    },
+    {
+     "n": 3,
+     "text": "I see rain, and I am sad.",
+     "sceneStartMs": 8767,
+     "speechStartMs": 9367,
+     "speechEndMs": 13324,
+     "sceneEndMs": 13734,
+     "clip": "narr/c0617b0c-42ad-476f-8770-0495faa7c6ab/p03s1-clear.wav"
+    },
+    {
+     "n": 4,
+     "text": "Mom, I am sad.",
+     "sceneStartMs": 13734,
+     "speechStartMs": 14284,
+     "speechEndMs": 16824,
+     "sceneEndMs": 17167,
+     "clip": "narr/c0617b0c-42ad-476f-8770-0495faa7c6ab/p04s1-clear.wav"
+    },
+    {
+     "n": 5,
+     "text": "I see Mom and a cake!",
+     "sceneStartMs": 17167,
+     "speechStartMs": 17767,
+     "speechEndMs": 21092,
+     "sceneEndMs": 21434,
+     "clip": "narr/c0617b0c-42ad-476f-8770-0495faa7c6ab/p05s1-clear.wav"
+    },
+    {
+     "n": 6,
+     "text": "Here is a cake, and I am happy!",
+     "sceneStartMs": 21434,
+     "speechStartMs": 22034,
+     "speechEndMs": 26144,
+     "sceneEndMs": 26867,
+     "clip": "narr/c0617b0c-42ad-476f-8770-0495faa7c6ab/p06s1-clear.wav"
+    }
+   ],
+   "retimedFrom": "rain-or-sun-2d-v1.mp4",
+   "maxGapMs": 960
+  }
+ ]
+}

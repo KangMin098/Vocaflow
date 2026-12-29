@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u2-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 동일한 형태의 노란 신발 한 짝이 앞 쪽(p2)과 동일한 연민트색 벽과 나무 탁자 위에 깔끔하게 잘 배치되어 있습니다.",
+    "seen": [
+      "노란 신발 1개",
+      "나무색 받침대 탁자",
+      "연민트색 배경 벽"
+    ],
+    "gaze": "인물이나 동물이 없는 사물 단독 컷으로 시선 일치 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:21:01.573Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u2/p7.r1.png",
+    "image_sha256": "d41a60cb15b1be717f450bdd969ef0b5c8139dcf71a1eb65158a3201bf7b43b6",
+    "seconds": 8,
+    "tokens": 11094
+  }
+}

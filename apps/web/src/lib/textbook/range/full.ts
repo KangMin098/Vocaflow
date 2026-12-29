@@ -1,3 +1,4 @@
+import {miniEdition,miniSource} from './mini34'
 import {pictureDraft} from './picture-draft'
 import {apexAudit} from './apex33'
 import {patternAudit} from './pattern-audit'
@@ -201,9 +202,11 @@ export async function full(root:string,uid:string,input:Record<string,unknown>){
   required(typeof kind==='number'&&Number.isInteger(kind)&&catalog[kind-1]?.id===kind,'studio_kinds')
   const profile=catalog[kind-1]!
   const custom=input.units!==undefined
+  const mini=input.edition==='reading-mini'
+  required(input.edition===undefined||(mini&&kind===34&&!custom),'studio_fields')
   if(custom)required(input.original===true&&input.transfer==='claude-review-only'&&text(input.source)&&input.source.length>=6&&input.source.length<=180,'studio_originals')
-  const source=custom?String(input.source):'everyEN · 자체 개발 원고'
-  const units=custom?input.units as Unit[]:fullUnits(kind)
+  const source=mini?miniSource:custom?String(input.source):'everyEN · 자체 개발 원고'
+  const units=mini?miniEdition(fullUnits(37)):custom?input.units as Unit[]:fullUnits(kind)
   const report=inspectVolume(kind,units,source)
   if(report.blockers.length)return {status:'blocked',report,scope}
   const digest=makeDigest({profile,source,units})

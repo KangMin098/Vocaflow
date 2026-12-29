@@ -114,6 +114,7 @@ export function FragmentPlayer({
       return
     }
     setAt(i)
+    setState(null)
     setAnswer(null)
     setMode('playing')
     const adapter = await (voiceRef.current ? makeAdapter : silentAdapter)()
@@ -193,7 +194,9 @@ export function FragmentPlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [externalPick?.seq])
 
-  const cue = parts && state ? parts[at]?.cues[state.index] : null
+  // 말이 시작되기 전에는 첫 문장, 토막이 끝나 되묻는 동안에는 마지막 문장 — 빈 띠를 두지 않는다
+  const cuesNow = parts?.[at]?.cues ?? []
+  const cue = cuesNow[Math.min(Math.max(state?.index ?? 0, 0), cuesNow.length - 1)] ?? null
   const pause = parts?.[at]?.pause ?? null
   const accepts = pause ? pauseAccepts(pause) : []
   // 자막은 한 번에 한 문장(지시문 9 §2) — 큐 길이를 문장 글자 수로 나눠 차례로 넘긴다
@@ -212,7 +215,7 @@ export function FragmentPlayer({
   useEffect(() => {
     if (onCaption && captionNode) onCaption(captionNode)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [at, state?.index, line, onCaption != null])
+  }, [parts, at, state?.index, line, onCaption != null])
 
   return (
     <section className={styles.lecture} aria-label={title} data-testid={testId} data-mode={mode}>

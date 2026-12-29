@@ -1,8 +1,9 @@
 // apps/web/src/lib/factory/source-slots/__tests__/genre-shortfall.test.ts
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 // 스크립트 쪽 정본(_shortfall.mjs)과 같은 결과인지 대 본다.
 import * as Mjs from '../../../../../../../scripts/source-genre/_shortfall.mjs'
-import confusionJson from '../../../../../../../scripts/source-genre/work/ledger-300-bundle-confusion.json'
 import {
   baselineRatios, BUNDLE_CONFUSION, BUNDLE_CONFUSION_SAMPLE, bundleOf, genreCell, genreCountsBySlot, haveByBundle, slotShortfall,
 } from '../genre-shortfall'
@@ -20,10 +21,16 @@ const rows = [
   { type_id: 'R-CHART', mode: 'chart', register: 'news' },
 ]
 
+// 혼동표 파일은 work/(gitignore) 산출물이라 저장소에 없을 수 있다 — 있으면 상수와 대 보고, 없으면 그 대조만 건너뛴다(건너뜀은 통과가 아니다).
+const CONFUSION_FILE = path.resolve(__dirname, '../../../../../../../scripts/source-genre/work/ledger-300-bundle-confusion.json')
+const confusionJson: Record<string, Record<string, number>> | null = fs.existsSync(CONFUSION_FILE) ? JSON.parse(fs.readFileSync(CONFUSION_FILE, 'utf8')) : null
+
 describe('스크립트(_shortfall.mjs)와 같은 셈', () => {
-  it('보정 계수 상수 = 혼동표 파일 · 표본 299', () => {
+  it.runIf(confusionJson)('보정 계수 상수 = 혼동표 파일', () => {
     expect(BUNDLE_CONFUSION).toEqual(confusionJson)
-    const total = Object.values(confusionJson as Record<string, Record<string, number>>).flatMap((r) => Object.values(r)).reduce((a, b) => a + b, 0)
+  })
+  it('보정 계수 상수 · 표본 299', () => {
+    const total = Object.values(BUNDLE_CONFUSION as Record<string, Record<string, number>>).flatMap((r) => Object.values(r)).reduce((a, b) => a + b, 0)
     expect(total).toBe(BUNDLE_CONFUSION_SAMPLE)
   })
   it('bundleOf · baselineRatios · haveByBundle · slotShortfall', () => {
@@ -35,7 +42,7 @@ describe('스크립트(_shortfall.mjs)와 같은 셈', () => {
     expect(ts['R-CLAIM'].ratio).toEqual(js['R-CLAIM'].ratio)
     expect(ts['R-CLAIM'].judged).toBe(3)
     const have = { expository: 100, argumentative: 30, other: 5, weird: 7 }
-    expect(haveByBundle(have)).toEqual(M.haveByBundle(have, confusionJson))
+    expect(haveByBundle(have)).toEqual(M.haveByBundle(have, BUNDLE_CONFUSION))
     expect(haveByBundle(have, null)).toEqual(M.haveByBundle(have, null))
     const h = haveByBundle(have)
     expect(slotShortfall({ needed: 90, ratio: ts['R-CLAIM'].ratio, have: h })).toEqual(M.slotShortfall({ needed: 90, ratio: js['R-CLAIM'].ratio, have: h }))

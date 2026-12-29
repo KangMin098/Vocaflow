@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l13-u1-p6",
+  "image": "art-src/game/story/unit-fit3-i3-l13-u1/p6.png",
+  "sha256": "0b425fdf398b1d9e1c5ac4f124bb43267dcfa7698a5f27621c9c3ad357c55f23",
+  "must_show": [
+    "clock, exactly 1, round red with white face, two hands, no numbers"
+  ],
+  "must_not_show": [
+    "numbers on the clock",
+    "banana",
+    "cake",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "clock 1 (red rim, white face, 2 hands, no numbers)",
+    "empty counter",
+    "cream wall"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l13-u1-p6-r1.json",
+    "question": {
+      "prompt_ko": "바나나는 어느 그림에 있었나요?",
+      "target": "banana",
+      "choicePages": [
+        4,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

@@ -6,6 +6,7 @@
 // - draftDirection: 쪽 글만으로 연출표 초안(큐레이터 확정 전 B 등급). narrationPlan: 생성 계획(클립·글자·초·금액) — 소리를 만들지 않는다.
 // 출발값은 여기와 scripts/kids/voice/cast.json 두 곳에만 둔다.
 
+
 export const NARRATION_SCHEMA = 'vocaflow/play-narration@2' as const
 export const NARRATION_MODEL = 'gemini-3.8-flash-tts' as const
 /** 오디오 출력 $9 / 1M 토큰 · 초당 25토큰(2026-12-15 공식 가격표·실측 usage). */
@@ -289,4 +290,38 @@ export function readNarrationV2(elements: unknown): BookNarrationV2 | null {
 export function pickClip(s: NarrationSentenceAudio, use: 'first_listen' | 'replay' | 'repeat' | 'dictation'): NarrationClip | null {
   if (use === 'first_listen') return s.story ?? s.clear ?? null
   return s.clear ?? null
+}
+
+/**
+ * 듣기(처음 듣기·읽어 주기·듣기만)에 쓸 벌 — 계약 판 9 §25 「이야기 벌이 없으면 듣기도 또렷한 벌」.
+ * 벌의 완성은 narration_v2 의 문장 클립에서 다시 센다(narrationStateOf — 연출표 문장 전부, 되풀이 문장은 원 문장 클립).
+ * - 'story': 이야기 벌이 모든 문장에 있다(narration_sets 칸이 있으면 'story' 를 품을 때만 — 칸 없음은 「모름」이라 다시 센 값을 따른다).
+ * - 'clear': 이야기 벌은 모자라고 또렷한 벌이 모든 문장에 있다 → 이야기 클립을 쓰지 않는다(한 책 안에서 두 목소리를 섞지 않는다).
+ * - null: 어느 벌도 모든 문장에 있지 않거나 narration_v2 가 없다 → 앞 판 그대로(문장마다 story ?? clear).
+ */
+export function listenVoiceSet(elements: unknown): 'story' | 'clear' | null {
+  const state = narrationStateOf(elements)
+  if (!state || state.sentences <= 0) return null
+  const declared = (elements as { narration_sets?: unknown } | null)?.narration_sets
+  if (state.storyDone === state.sentences && (!Array.isArray(declared) || declared.includes('story'))) return 'story'
+  return state.clearDone === state.sentences ? 'clear' : null
+}
+
+/** 벌 완성 셈의 결과(play-factory/band-stock 이 다시 내보낸다) */
+export interface NarrationState { sentences: number; clearDone: number; storyDone: number }
+
+/** 꾸러미 narration_v2 → 문장 수·두 벌 통과 수. 연출표 문장(direction.sentences)이 있으면 그것이 「모든 문장」이다. */
+export function narrationStateOf(elements: unknown): NarrationState | null {
+  const n = (elements as { narration_v2?: { direction?: { sentences?: { id?: string; refrain_of?: string }[] }; sentences?: { id?: string; clear?: unknown; story?: unknown }[] } } | null)?.narration_v2
+  if (!n || !Array.isArray(n.sentences)) return null
+  const ok = (c: unknown) => { const x = c as { url?: unknown; sha256?: unknown; seconds?: unknown } | null; return !!x && typeof x.url === 'string' && /^[0-9a-f]{64}$/.test(String(x.sha256 ?? '')) && typeof x.seconds === 'number' && x.seconds > 0 }
+  const byId = new Map(n.sentences.filter((s) => typeof s?.id === 'string').map((s) => [s.id as string, s]))
+  const ids = Array.isArray(n.direction?.sentences) && n.direction!.sentences!.length ? n.direction!.sentences!.map((s) => String(s?.id ?? '')) : [...byId.keys()]
+  if (!ids.length) return null
+  // 되풀이 문장(refrain_of)은 원 문장 클립을 다시 쓴다 — 자기 클립이 없으면 원 문장 클립으로 센다.
+  const refrain = new Map((n.direction?.sentences ?? []).filter((d) => typeof d?.refrain_of === 'string').map((d) => [String(d.id), String(d.refrain_of)]))
+  const has = (id: string, set: 'clear' | 'story') => { const s = byId.get(id); if (s && ok(s[set])) return true; const src = refrain.get(id); return !!src && !!byId.get(src) && ok(byId.get(src)![set]) }
+  let clearDone = 0, storyDone = 0
+  for (const id of ids) { if (has(id, 'clear')) clearDone++; if (has(id, 'story')) storyDone++ }
+  return { sentences: ids.length, clearDone, storyDone }
 }

@@ -1,0 +1,121 @@
+{
+  "animal": "bird",
+  "canvas": [
+    2006,
+    2006
+  ],
+  "unit": "px (조립 캔버스)",
+  "scale_note": "긴 변 약 1600px = 화면 표시의 2배 기준(핍과 같은 캔버스)",
+  "word_art": "W/words/bird.png",
+  "view": "3/4 왼쪽",
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "size": [
+        1124,
+        1490
+      ],
+      "center": [
+        722,
+        824
+      ],
+      "rotation_deg": 0,
+      "z": 5,
+      "parent": null,
+      "joint": [
+        722,
+        824
+      ]
+    },
+    "wing-near": {
+      "file": "wing-near.png",
+      "size": [
+        864,
+        836
+      ],
+      "center": [
+        1106,
+        1167
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        890,
+        923
+      ]
+    },
+    "wing-far": {
+      "file": "wing-far.png",
+      "size": [
+        701,
+        770
+      ],
+      "center": [
+        1010,
+        899
+      ],
+      "rotation_deg": 0,
+      "z": 2,
+      "parent": "body",
+      "joint": [
+        834,
+        675
+      ]
+    },
+    "tail": {
+      "file": "tail.png",
+      "size": [
+        812,
+        814
+      ],
+      "center": [
+        1414,
+        948
+      ],
+      "rotation_deg": 0,
+      "z": 1,
+      "parent": "body",
+      "joint": [
+        1143,
+        948
+      ]
+    },
+    "leg-l": {
+      "file": "leg-l.png",
+      "size": [
+        470,
+        701
+      ],
+      "center": [
+        562,
+        1509
+      ],
+      "rotation_deg": 0,
+      "z": 1.5,
+      "parent": "body",
+      "joint": [
+        628,
+        1345
+      ]
+    },
+    "leg-r": {
+      "file": "leg-r.png",
+      "size": [
+        468,
+        701
+      ],
+      "center": [
+        750,
+        1511
+      ],
+      "rotation_deg": 0,
+      "z": 1.5,
+      "parent": "body",
+      "joint": [
+        816,
+        1345
+      ]
+    }
+  }
+}

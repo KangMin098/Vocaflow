@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p5.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show only Pip’s clearly visible arm and the cake on a simple wooden table; remove the extra visible arm and hand.",
+    "note": "종이 공예 표현과 핍, 케이크의 모양·색은 기준에 맞습니다. 문장은 팔 하나를 말하지만 양쪽 팔이 모두 보여 sentence 기준을 충족하지 않습니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

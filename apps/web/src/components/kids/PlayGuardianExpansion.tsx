@@ -14,10 +14,13 @@ import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayLearningPlan } from './PlayLearningPlan'
 import { PlayCurriculumPreview } from './PlayCurriculumPreview'
 import { PlayAccessibilitySettings } from './PlayAccessibilitySettings'
+import { PlayListenOnlySetting } from './PlayListenOnlySetting'
 import { PlayGuardianWorksheets } from './PlayGuardianWorksheets'
 import { PlayWeeklyReport } from './PlayWeeklyReport'
 import { GuideWeekReport, type GuideWeekData } from './guide/GuideWeekReport'
 import { loadGuardianGuideLines } from '@/app/kids/_data/guide-actions'
+import { PlayGuardianHeroNotes } from './PlayGuardianHeroNotes'
+import { PlayAiMadeNote } from './PlayAiMadeNote'
 
 const guideWeekLoaders = new Map<string, () => Promise<GuideWeekData>>()
 /** 자녀마다 한 벌(렌더마다 새로 만들면 다시 불러오기가 돈다) */
@@ -27,6 +30,7 @@ function guideWeekLoader(childId: string): () => Promise<GuideWeekData> {
   return found
 }
 import { PlayMonthlyCollection } from './PlayMonthlyCollection'
+import { PlayGuardianStartLower } from './PlayGuardianStartLower'
 import { PlayHomeGuardianAlbum } from './PlayHome'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import './play-guardian-planning.css'
@@ -39,10 +43,12 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
   async function save(kind:string,run:(id:string)=>Promise<unknown>){if(pending.current)return;pending.current=true;setBusy(true);setMessage('');request.current=request.current?.kind===kind?request.current:{kind,id:crypto.randomUUID()};try{await run(request.current.id);request.current=null;setMessage('저장했어요.');router.refresh()}catch{setMessage('저장하지 못했어요. 같은 단추로 다시 시도해 주세요.')}finally{pending.current=false;setBusy(false)}}
   const independentlySelected=new Set([...(month?.independentCorrectWords??[]),...(rewards?.report.lastWeek.independentCorrectWords??[])])
   return <div className="play-guardian-expansion" aria-label="보호자 추가 관리">
-    {rewards?.available && <PlayWeeklyReport name={childName ?? '우리 아이'} report={rewards.report} reviews={bindings.reviewWeek} growth={growth} />}
+    {rewards?.available && <PlayWeeklyReport name={childName ?? '우리 아이'} report={rewards.report} reviews={bindings.reviewWeek} growth={growth} childId={bindings.childId} />}
     <GuideWeekReport load={guideWeekLoader(bindings.childId)} />
+    <PlayGuardianHeroNotes childId={bindings.childId} completedUnitIds={bindings.completedUnitIds} currentUnitId={bindings.currentUnitId} heroServer={bindings.heroServer} friends={bindings.friends} />
     <PlayMonthlyCollection key={`month-${bindings.childId}`} childId={bindings.childId}/>
     <PlayAccessibilitySettings />
+    <PlayListenOnlySetting />
     <PlayOfflinePreparationPanel key={`offline-${bindings.childId}`} childId={bindings.childId}/>
     <PlayLearningPlan state={bindings.learningSchedule} onSave={bindings.onSaveSchedule}/>
     <PlayCurriculumPreview preview={bindings.curriculumPreview} currentUnitId={bindings.currentUnitId}/>
@@ -56,11 +62,13 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
     <section aria-label="영어가 처음이에요"><h3>영어가 처음이에요</h3><p>시작 위치 찾기를 건너뛰고 섬 1 첫 묶음부터 시작합니다. 첫날에는 스스로 한 수 대신 오늘 만난 낱말을 보여 줍니다.</p>{freshAsk
       ? <div role="group" aria-label="처음부터 시작 확인"><p>섬 1 첫 묶음으로 옮길까요? 지금까지의 응답과 완료 기록은 그대로 남습니다.</p><button disabled={busy} onClick={()=>{setFreshAsk(false);const first=bindings.islands[0]?.levels[0]?.id;if(first)void save(`level-${first}`,id=>bindings.onLevel(first,id))}}>네, 처음부터</button><button disabled={busy} onClick={()=>setFreshAsk(false)}>그대로 둘게요</button></div>
       : <button disabled={busy||!bindings.islands[0]?.levels[0]} onClick={()=>setFreshAsk(true)}>처음부터 시작하기</button>}</section>
+    <PlayGuardianStartLower childId={bindings.childId} islands={bindings.islands} adjustments={bindings.state.adjustments}/>
     <section><h3>여행 위치 조정</h3><p>학습 난이도는 V-Level을 따릅니다. 소리 섬 안의 다섯 묶음은 코스 위치입니다. 위치를 옮겨도 이전 응답을 지우거나 완료 기록을 만들지 않습니다.</p><label>시작할 코스 묶음<select value={level} onChange={event=>setLevel(event.target.value)} disabled={busy}><option value="">선택하세요</option>{bindings.islands.flatMap((i,index)=>i.levels.map(item=><option key={item.id} value={item.id}>{item.title} · V{item.vLevel} · {zoneAgeLine(Math.min(6,index+1) as 1)}</option>))}</select></label><button disabled={busy||!level} onClick={()=>void save(`level-${level}`,id=>bindings.onLevel(level,id))}>이 위치에서 이어가기</button><button disabled={busy} onClick={()=>router.push(`${PLAY_APP_PATH}/assessment?kind=placement`)}>배치 소리 찾기 다시 하기</button></section>
     <PlayHomeGuardianAlbum childId={bindings.childId}/>
     <PlayLocalRecordingPanel/>
     <PlayPraiseRecorder childId={bindings.childId}/>
     <PlayInterestPicker childId={bindings.childId}/>
+    <PlayAiMadeNote />
     {message&&<p role="status">{message}</p>}
   </div>
 }

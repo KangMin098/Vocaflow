@@ -1,0 +1,39 @@
+{
+  "story-unit-fit3-i3-l15-u5-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "밝은 주황색 오렌지주스가 담긴 투명한 종이컵 한 개가 화면 중앙에 크게 보인다. 종이의 결과 두께, 연분홍 배경과 회색 바닥이 앞쪽 그림과 일관되며 불필요한 대상이나 글자가 없다.",
+    "seen": [
+      "오렌지주스가 담긴 투명한 컵 1개"
+    ],
+    "gaze": "인물이나 동물 없이 오렌지주스 한 잔만 있어 시선 판정 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:38:24.383Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p6.r1.png",
+    "image_sha256": "997ec10a72319cc4c641dfba3602e3ae752a07c901dcd51a59f09064b91a4d76",
+    "seconds": 13
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "input_sha256": "155219ba8489dc2b4943585568befd66baca35bc22041353b3eb5d949dfdd118",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "verdict": "HOLD",
+  "checks": {
+    "frames_and_transitions": {
+      "verdict": "HOLD",
+      "findings": "30개 시트의 900개 프레임을 축소된 모음으로 확인했다. 약 4.7~4.9초 고양이→개, 9.6~9.8초 개→새 넘김에서 두 동물의 얼굴·몸 부분이 페이지 경계 양쪽에 동시에 보이고, 약 25.5초 물고기→곰에서도 꼬리와 곰 몸이 잠시 한 실루엣처럼 섞인다."
+    },
+    "question_reveal": {
+      "verdict": "PASS",
+      "findings": "시각 프레임과 제공 타임라인상 질문 종료 21.33초까지 창 속 부분 이미지가 유지되고, 22초대 이후 가림 전환과 물고기 전체 공개가 이어진다. 질문 전 보이는 부분 단서 자체의 의도는 정본 그림 범위다. 음성 실제 재생과의 싱크는 미확인."
+    },
+    "audio": {
+      "verdict": "NOT_VERIFIED",
+      "findings": "voice.wav 출력은 시도했으나 현재 응답 환경에서 오디오 입력을 지원하지 않아 청취할 수 없었다. 발음·무음·싱크는 판정하지 않았다."
+    },
+    "sha_binding": {
+      "verdict": "PASS",
+      "mismatches": []
+    }
+  },
+  "inspected_sheets": [
+    {
+      "path": "output/course-r43/r57/film/001.jpg",
+      "sha256": "48a5ad66fb06466f3bb84081f5706610dfd5fc5216f700ccc2c9fed034750cee"
+    },
+    {
+      "path": "output/course-r43/r57/film/002.jpg",
+      "sha256": "7783155390efa397c1a6a93e3fe2cc523b0441472a8bb653c6efdd900dbcb22d"
+    },
+    {
+      "path": "output/course-r43/r57/film/003.jpg",
+      "sha256": "a384e3b722c663aec284700e43821bd878949e308298a7486749f8b271121304"
+    },
+    {
+      "path": "output/course-r43/r57/film/004.jpg",
+      "sha256": "d76405f6863d50bd68b77ba672bc18bc293b2e3b717698ae34e09916fbb397a8"
+    },
+    {
+      "path": "output/course-r43/r57/film/005.jpg",
+      "sha256": "0c0fef35b42bb5c33968532c39bb4193cdf9b294b2b21ef28807517ed19041f0"
+    },
+    {
+      "path": "output/course-r43/r57/film/006.jpg",
+      "sha256": "b505bacc033d7883494c9fe771e800918f3e0f1ba6fadf3efba389e06e8d6319"
+    },
+    {
+      "path": "output/course-r43/r57/film/007.jpg",
+      "sha256": "4b7f6e700e1ce16a4cdc867f104937afedf5ada48035eee4c1f83ff425aae023"
+    },
+    {
+      "path": "output/course-r43/r57/film/008.jpg",
+      "sha256": "f5d5a5e447cc32fa10fe463c611672c36bc9d517784613fd211e3a8286db5e43"
+    },
+    {
+      "path": "output/course-r43/r57/film/009.jpg",
+      "sha256": "ccbb2407804407102a7a77f40523493eefcb26279d4d0956829e88b6e016b5a6"
+    },
+    {
+      "path": "output/course-r43/r57/film/010.jpg",
+      "sha256": "014b55d4e4911e9d0ccc2ef5b23118909f91b0c434717c22049f786b1967d425"
+    },
+    {
+      "path": "output/course-r43/r57/film/011.jpg",
+      "sha256": "eea40d9300ccaaad522ff0545ac919401a486c4bd601017b849cd7a3b25444a3"
+    },
+    {
+      "path": "output/course-r43/r57/film/012.jpg",
+      "sha256": "a4c53edf408ffa1e48de558764213a55bc21360925d3bd8cc2c16d22698ec66a"
+    },
+    {
+      "path": "output/course-r43/r57/film/013.jpg",
+      "sha256": "96f8bfc1d3fcc7c686c85892e40290d4cd0680c6473753edfefc314cb237a18d"
+    },
+    {
+      "path": "output/course-r43/r57/film/014.jpg",
+      "sha256": "ec24d0104ef42c59f10abd141f2ac688b4780b0e2e14b5bae97a266990cdc07b"
+    },
+    {
+      "path": "output/course-r43/r57/film/015.jpg",
+      "sha256": "d300709adbc3498819b41e2f86403391633ef4d68804f12ed2298ea85cb11216"
+    },
+    {
+      "path": "output/course-r43/r57/film/016.jpg",
+      "sha256": "397a553f4c8d889ee22a02a46b826217398cee2a9a05133f5bab5c6f6af43d0a"
+    },
+    {
+      "path": "output/course-r43/r57/film/017.jpg",
+      "sha256": "ca4daee6bee332278b400000cb72e30e99454994319dfda2b927bf81cb6e0adc"
+    },
+    {
+      "path": "output/course-r43/r57/film/018.jpg",
+      "sha256": "2ffee9f5a03ec28bd9d8cc3a9409bde04e340c93f67678cbf3e71e8e97193355"
+    },
+    {
+      "path": "output/course-r43/r57/film/019.jpg",
+      "sha256": "eb33aaa316697b436856a497c82b79a614e4e208c02cb9ab0064defd82a747a8"
+    },
+    {
+      "path": "output/course-r43/r57/film/020.jpg",
+      "sha256": "0bd7be9a3d41858ecc5bd244e24c6ad96cb9d772be8ab901e49e22fdfda5fc45"
+    },
+    {
+      "path": "output/course-r43/r57/film/021.jpg",
+      "sha256": "a09b90b59d7ef85e47527f1be45a6f4e2c874778ed31ef7d8116193d58d413f2"
+    },
+    {
+      "path": "output/course-r43/r57/film/022.jpg",
+      "sha256": "4f74ce85ea6581a3043ada4723f5ab7dbbc969cf9cf02af4e480fbe49392269f"
+    },
+    {
+      "path": "output/course-r43/r57/film/023.jpg",
+      "sha256": "45ca932218e3943947e5beae9fa8af558720248335352ada4f49c8a9e1a42fe7"
+    },
+    {
+      "path": "output/course-r43/r57/film/024.jpg",
+      "sha256": "590ca9b0ea0a1512dee94c30b8201f6f951d9de56c822eb4c96d0cb6381a83b5"
+    },
+    {
+      "path": "output/course-r43/r57/film/025.jpg",
+      "sha256": "94c7aa1f0c01987f005b9a2e650e582daf2ba518ba538aa0cf4c459929a81524"
+    },
+    {
+      "path": "output/course-r43/r57/film/026.jpg",
+      "sha256": "1dc5cf0b01a46beb6effa02c22210fb0c6817be0ce1716f82790d671c0fdf373"
+    },
+    {
+      "path": "output/course-r43/r57/film/027.jpg",
+      "sha256": "4379cbe53442d5907c2510b6b97428360de4852f9d99acc314c4b0f1bb859cbf"
+    },
+    {
+      "path": "output/course-r43/r57/film/028.jpg",
+      "sha256": "b3fcd6d302803bd8ae10aaa410dd6c33fdf62e3d4dda9297178cbc57981d0f44"
+    },
+    {
+      "path": "output/course-r43/r57/film/029.jpg",
+      "sha256": "2c3ac3637009dc692c6dbe8ab548483f7961e422fb18358b733577a7447d2a0e"
+    },
+    {
+      "path": "output/course-r43/r57/film/030.jpg",
+      "sha256": "e308ed7afd1023d0c85f3c363d098d854edceeb7d1fd3ded9e5d8e3723cbe4f7"
+    }
+  ],
+  "source": {
+    "path": "../Vocaflow-play-world-c/art-src/game/story-c-next/animals-review-v5/animals.mp4",
+    "sha256": "9b5b8c8c9dca398904253514be4553ede7e4ff58cd133b3a8d9e4b14c13af37c"
+  },
+  "audio": {
+    "path": "output/course-r43/r57/film/voice.wav",
+    "sha256": "598685e84a1589f0ffe2d4be847022b66d4447ead71ea477412b63ae0b30ac1c"
+  },
+  "timing": {
+    "path": "../Vocaflow-play-world-c/scripts/play-world-c/animals.time.json",
+    "sha256": "e167cb5bc48724fda950af68743efe26dd24db19f2cb108f7db62fdbdf1d1da2"
+  },
+  "limitations": [
+    "실제 재생·음원 청취 및 프레임 모음보다 큰 해상도의 전체 감상은 미확인.",
+    "공개·출시 승인이 아니다."
+  ]
+}

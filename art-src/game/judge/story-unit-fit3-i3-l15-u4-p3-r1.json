@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l15-u4-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 소용돌이 잎·꼬인 줄기의 초록 나무 하나가 가운데 크게 서 있다. 원화의 해빛 번짐은 없어졌고 새·그림·단풍 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "초록 나무 1"
+    ],
+    "gaze": "인물·동물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p3.r1.png",
+    "image_sha256": "c7fc8b290d40f1cbccd4939654ae0255a871c05f02f232a94b61fd34bfa1d8c0",
+    "list": {
+      "must": [
+        "exactly one green tree"
+      ],
+      "not": [
+        "a bird in the tree",
+        "a drawing of a tree",
+        "autumn-coloured leaves",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "paper = a small neat stack of three light-blue paper sheets, blank",
+        "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+        "tree = the tree master (green)",
+        "bird = the bird master shape, colored all yellow",
+        "sun = the sun master (flat paper object, only on page 5)",
+        "soccer ball = the soccer master",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "새는 어느 그림에 있었나요?",
+      "target": "bird",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

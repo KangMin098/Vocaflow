@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l13-u3-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 house, 1 puppy",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 집과 강아지가 배치되어 있으며, 입을 벌려 웃는 표정으로 happy 상태를 잘 나타냈습니다. 군더더기 요소 없이 문장에 충실합니다.",
+    "seen": [
+      "집 1채",
+      "입을 벌려 웃는 강아지 1마리"
+    ],
+    "gaze": "강아지가 정면을 향해 활짝 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:33:25.736Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u3/p7.r1.png",
+    "image_sha256": "46e0b662a5ed58c2e362d04550d59d39f16bbba00b7b1be89f0d309685133a94",
+    "seconds": 10,
+    "tokens": 12498
+  }
+}

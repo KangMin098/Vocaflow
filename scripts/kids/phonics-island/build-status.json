@@ -1,0 +1,53 @@
+{
+  "release": {
+    "id": "phonics-island-release",
+    "revision": "1",
+    "manifest_sha256": "e1ff9f495ed8fc6a65c84e3e8c73c41fb046c35f5abfdd02360cf04687f4d2da",
+    "state": "draft — 없는 파일이 있어 발행 후보가 아니다"
+  },
+  "base": {
+    "file": "scripts/play/bundle/dev-channel/letter-island-release.sense-fix.manifest.json",
+    "id": "letter-island-release",
+    "revision": "1",
+    "manifest_sha256": "3c473d16634def4b68e4e87a87507244b1c25b1be9b955187e8464fb084d73d9"
+  },
+  "added": {
+    "units": 30,
+    "courses": 150,
+    "quizzes": 30
+  },
+  "totals": {
+    "units": 91,
+    "courses": 455,
+    "quizzes": 91,
+    "words": 597,
+    "island3Words": 389
+  },
+  "frequent": {
+    "words": 99,
+    "missingFromActivities": []
+  },
+  "decode": {
+    "island3Units": 30,
+    "sameAsAppended": true,
+    "offerBeforeLastUnit": false,
+    "offerAfterAllUnits": true,
+    "poolTaughtSomewhere": [],
+    "poolPicturesMissing": []
+  },
+  "assets": {
+    "island3": 835,
+    "missing": 735,
+    "byKind": {
+      "audio": 735
+    },
+    "audioClips": {
+      "total": 735,
+      "missing": 735
+    },
+    "sheetsMissing": []
+  },
+  "notChecked": [
+    "V0 사전 승인(dictionary_kid_core · kid_safe) — DB 를 읽어야 한다(발행 SQL 이 낱말마다 막는다)"
+  ]
+}

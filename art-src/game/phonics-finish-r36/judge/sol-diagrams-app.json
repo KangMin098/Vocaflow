@@ -1,0 +1,667 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "scope": "R36 기존 교육용 SVG 도식 18개의 독립 앱 표시 판정. 1180×820 및 1024×768의 reduced 캡처를 해상도마다 갤러리 두 장과 현행 활동 일곱 장씩 직접 열어 대조했다. 실제 활동에서는 short, date, same, side 네 낱말을 확인했다. 나머지 열네 낱말은 앱 갤러리 표시 범위다.",
+  "excluded": [
+    "listen은 이번 연결로 필요한 그림이 모두 준비된 기존 사례가 없어 미검증",
+    "이어 읽은 한 쪽 이외의 책 내용 및 나머지 활동",
+    "외부 통신, DB, Auth, 정답·채점, 터치, 음성·녹음, 마이크, 자동 브라우저 검사"
+  ],
+  "verdict": "PASS",
+  "dimensions": [
+    "1180x820-reduced",
+    "1024x768-reduced"
+  ],
+  "capture_count": 18,
+  "display_bindings": 18,
+  "checks": {
+    "gallery-0": {
+      "verdict": "PASS",
+      "findings": "첫 15개의 그림이 각 표기 위에 온전히 노출된다. first·form·part는 최종본의 지목 방향, 색과 크기를 유지한다."
+    },
+    "gallery-1": {
+      "verdict": "PASS",
+      "findings": "나머지 세 그림에서 날짜 한 칸과 한 달 전체, 한 시간 구간이 구별된다. 오른쪽 여백은 갤러리 마지막 줄의 여유 공간이다."
+    },
+    "read-pick": {
+      "verdict": "PASS",
+      "findings": "clothes의 세 보기 중 왼쪽 short의 두 연필과 오른쪽 짧은 쪽 표식이 모두 보이고, 가운데 그림 및 오른쪽 의류 보기와 구별된다."
+    },
+    "spell-pick": {
+      "verdict": "PASS",
+      "findings": "date의 한 칸 표식과 달력 전체가 안내 카드 안에 보인다. 음성 아이콘과 아래 철자 보기 세 개도 분리된다."
+    },
+    "word-change": {
+      "verdict": "PASS",
+      "findings": "기존 활동이 시작 낱말 name과 목표 same의 그림을 함께 표시한다. name은 두 화면에서 세로로 배열된다. 바꿀 n의 표시, s·z 보기와 같은 원 두 개의 묶음이 모두 읽힌다."
+    },
+    "letter-tiles": {
+      "verdict": "PASS",
+      "findings": "side의 왼쪽 원과 그 주변 점선이 받침 위에 온전히 남아 있다. 새와 네 조각 및 조각 자리 네 칸이 도식을 가리지 않는다."
+    },
+    "repeat": {
+      "verdict": "PASS",
+      "findings": "두 원을 감싼 점선과 삼각형이 음성 아이콘 왼쪽에 보이고 마이크 버튼과 떨어져 있다."
+    },
+    "read-match": {
+      "verdict": "PASS",
+      "findings": "date·space·skate 중 date가 강조되며 우측의 작은 달력에서도 한 칸을 가리키는 표식이 보인다. 우주·스케이팅과 구분된다."
+    },
+    "book-resume": {
+      "verdict": "PASS",
+      "findings": "이어 읽은 한 쪽의 오른편에서 길이가 다른 두 연필, 짧은 쪽 점선과 화살표가 보인다. 책장 가장자리나 왼쪽 동물과 겹치지 않는다."
+    }
+  },
+  "blocking_display_findings": [],
+  "binding_check": "18건의 승인 기록과 입력·납품·앱 대응표의 낱말 및 한국어 뜻, 원래 좌표, 소스와 공개 SVG 파일을 대조했다. 새 대응표의 각 그림은 1×1 전체 영역이다. 기존 57·24·5행 대응표의 바이트 해시가 납품 기록과 같고 추가 18개 낱말과 중복이 없다. first에 내장된 물고기의 참조 시트도 대조했다.",
+  "hash_method": "sha256은 작업 파일 바이트의 SHA-256이다. lf_sha256은 UTF-8의 CRLF를 LF로 정규화한 뒤 계산한 SHA-256이다. SVG는 승인 당시 실제 바이트를 기준으로 비교했다.",
+  "input_sha256": "01efa98cfe019b142bb9192cf743f1c60be2b2707b06dffddac8441d89aec2fd",
+  "delivery_sha256": "61fd954c01d359dec22623cef262800341e0c6d3b7337d305f404cef0fc234fb",
+  "generated_sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d",
+  "delivery": {
+    "path": "art-src/game/phonics-finish-r36/diagrams-delivery.json",
+    "sha256": "61fd954c01d359dec22623cef262800341e0c6d3b7337d305f404cef0fc234fb",
+    "lf_sha256": "61fd954c01d359dec22623cef262800341e0c6d3b7337d305f404cef0fc234fb"
+  },
+  "input": {
+    "path": "art-src/game/phonics-finish-r36/diagrams-final-input.json",
+    "sha256": "01efa98cfe019b142bb9192cf743f1c60be2b2707b06dffddac8441d89aec2fd",
+    "lf_sha256": "01efa98cfe019b142bb9192cf743f1c60be2b2707b06dffddac8441d89aec2fd"
+  },
+  "context": {
+    "path": "art-src/game/phonics-finish-r36/judge/sol-diagrams-final.json",
+    "sha256": "bad325131adee40d9e43a01567ba5a5a41dd46c40bff09ea555e90e4af7e4a22",
+    "lf_sha256": "bad325131adee40d9e43a01567ba5a5a41dd46c40bff09ea555e90e4af7e4a22"
+  },
+  "generated": {
+    "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+    "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d",
+    "lf_sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+  },
+  "sources": [
+    {
+      "word": "base",
+      "meaning": "바탕",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/base.svg",
+      "source_sha256": "24a89a5de5d556c3d168eb72e2fa9da9fcc8bd0394c417067afcd7b18f36170a",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/base.svg",
+      "runtime_sha256": "24a89a5de5d556c3d168eb72e2fa9da9fcc8bd0394c417067afcd7b18f36170a",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "세 블록 중 지지하는 가장 아래쪽만 주황색 및 점선으로 강조되고 하단 화살표가 받침에 닿는다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "center",
+      "meaning": "가운데",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/center.svg",
+      "source_sha256": "6eae977476d33c57f15361d0094a13de2c4c2811f6133e6fe7c78bacc9e6a6dd",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/center.svg",
+      "runtime_sha256": "6eae977476d33c57f15361d0094a13de2c4c2811f6133e6fe7c78bacc9e6a6dd",
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "세 대상의 크기가 같고 가운데 하나를 화살표와 점선이 지목한다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "corner",
+      "meaning": "모퉁이",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/corner.svg",
+      "source_sha256": "f34162fc0fbc6058bae41b227826a75d9c0e654087b5a6cea186bdc2658cac31",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/corner.svg",
+      "runtime_sha256": "f34162fc0fbc6058bae41b227826a75d9c0e654087b5a6cea186bdc2658cac31",
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "직각으로 꺾이는 지점에 원과 화살표가 모여 한 모퉁이가 표시된다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "deep",
+      "meaning": "깊은",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/deep.svg",
+      "source_sha256": "84cc002c9398f42083ec7c28a61a838ab4f9347971e099691a3814c1b3d85486",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/deep.svg",
+      "runtime_sha256": "84cc002c9398f42083ec7c28a61a838ab4f9347971e099691a3814c1b3d85486",
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "두 웅덩이의 수면 높이가 맞고 오른쪽에서 아래를 향하는 화살표가 더 깊은 곳을 가리킨다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "first",
+      "meaning": "첫째인",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/first.r2.svg",
+      "source_sha256": "a5cdb49d01be81cf2e9a15a963a4163f375d16c2e98cc931ecdebcd6d3c051cd",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/first.svg",
+      "runtime_sha256": "a5cdb49d01be81cf2e9a15a963a4163f375d16c2e98cc931ecdebcd6d3c051cd",
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/curriculum/objects.svg",
+          "sha256": "cdedce6237fc3a9d86d301841788a35b8a01aad42cdb4dc5bde5d102d4bcd418",
+          "picture": {
+            "src": "/kids/media/curriculum/objects.svg",
+            "x": 1,
+            "y": 3,
+            "columns": 4,
+            "rows": 4
+          }
+        }
+      ],
+      "verdict": "PASS",
+      "findings": "같은 크기의 세 물고기가 모두 오른쪽을 향한다. 진행 화살표와 선두인 오른쪽 물고기의 점선이 일치한다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "floor",
+      "meaning": "바닥",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/floor.svg",
+      "source_sha256": "ec65fb9d514c00d7a94d04faaf87faace5a5a37993316ad174a98f235cd3bcc3",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/floor.svg",
+      "runtime_sha256": "ec65fb9d514c00d7a94d04faaf87faace5a5a37993316ad174a98f235cd3bcc3",
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "실내의 벽과 바닥 면이 구분되고 아래의 화살표가 주황색 바닥을 가리킨다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "form",
+      "meaning": "모양",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/form.r2.svg",
+      "source_sha256": "411a82fe609d03f01576cae69f540753afbe7f3873e5e7efe9392d34913782e6",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/form.svg",
+      "runtime_sha256": "411a82fe609d03f01576cae69f540753afbe7f3873e5e7efe9392d34913782e6",
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "동일한 남색과 굵기의 원·삼각형·사각형이 같은 높이로 나란히 보인다. 색상으로 한 형태가 두드러지지 않는다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "line",
+      "meaning": "줄",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/line.svg",
+      "source_sha256": "9884823019780dc3d1a65294888693bab65e83d13f3ec8b87719dac791330110",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/line.svg",
+      "runtime_sha256": "9884823019780dc3d1a65294888693bab65e83d13f3ec8b87719dac791330110",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "두 끝이 표시된 주황 곡선 한 가닥에 화살표가 향한다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "part",
+      "meaning": "부분",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/part.r2.svg",
+      "source_sha256": "5d9db389eec471a04cf2214c6d6846cc86c7f89121cd1d32751c107b3dedba80",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/part.svg",
+      "runtime_sha256": "5d9db389eec471a04cf2214c6d6846cc86c7f89121cd1d32751c107b3dedba80",
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "분리한 주황 조각과 비어 있는 점선 칸의 폭과 높이가 같고, 왼쪽을 향한 화살표가 한쪽 끝에서 빈칸으로 이어진다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "same",
+      "meaning": "같은",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/same.svg",
+      "source_sha256": "f81461cd3d5167af44316bd4f871b38235f0bbdfa8a0b106952a140db88084e7",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/same.svg",
+      "runtime_sha256": "f81461cd3d5167af44316bd4f871b38235f0bbdfa8a0b106952a140db88084e7",
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "색과 모양, 크기가 같은 두 원만 같은 점선 안에 있고 삼각형은 밖에 있다.",
+      "seen_in": [
+        "gallery-0",
+        "word-change",
+        "repeat"
+      ]
+    },
+    {
+      "word": "side",
+      "meaning": "옆",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/side.svg",
+      "source_sha256": "5d8beecdc47e3ec5794eb3ce85ed3a2fff541c6fc2b61db310e7cd8932d0a581",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/side.svg",
+      "runtime_sha256": "5d8beecdc47e3ec5794eb3ce85ed3a2fff541c6fc2b61db310e7cd8932d0a581",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "중앙 직사각형 바로 왼쪽의 원을 화살표와 점선이 지목하며 오른쪽 원도 보여 옆의 위치가 읽힌다.",
+      "seen_in": [
+        "gallery-0",
+        "letter-tiles"
+      ]
+    },
+    {
+      "word": "short",
+      "meaning": "짧은",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/short.svg",
+      "source_sha256": "952f515cb0a5f770853c221dd80a90f1ee9eba731970ade9f78e21c3aeeecda9",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/short.svg",
+      "runtime_sha256": "952f515cb0a5f770853c221dd80a90f1ee9eba731970ade9f78e21c3aeeecda9",
+      "original": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "폭과 밑선이 같은 연필 중 오른쪽의 짧은 쪽만 점선과 화살표로 표시된다.",
+      "seen_in": [
+        "gallery-0",
+        "read-pick",
+        "book-resume"
+      ]
+    },
+    {
+      "word": "number",
+      "meaning": "수",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/number.svg",
+      "source_sha256": "fbeb650313308f385586fa2e5652cf629f510500a2f68639595a454c4f1270b6",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/number.svg",
+      "runtime_sha256": "fbeb650313308f385586fa2e5652cf629f510500a2f68639595a454c4f1270b6",
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "원 5개에 대응하는 화살표 5개와 총수를 하나로 묶는 괄호가 겹치지 않는다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "twenty",
+      "meaning": "스물",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/twenty.svg",
+      "source_sha256": "4e96382a0bfa61b27c883292993c09e9fea48913106d21826850a6e88e381ccc",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/twenty.svg",
+      "runtime_sha256": "4e96382a0bfa61b27c883292993c09e9fea48913106d21826850a6e88e381ccc",
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "각 묶음은 2열 5행으로 10개다. 두 묶음을 모두 세어 20개를 확인했다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "thirty",
+      "meaning": "서른",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/thirty.svg",
+      "source_sha256": "897a92a2788c52e8d95c94690346b5fbabb6bfcbeb3d900b130d855eb0f1c5f0",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/thirty.svg",
+      "runtime_sha256": "897a92a2788c52e8d95c94690346b5fbabb6bfcbeb3d900b130d855eb0f1c5f0",
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "각각 2열 5행인 점선 묶음이 세 개로 총 30개다. twenty와 함께 보일 때도 경계별 수량을 구별할 수 있다.",
+      "seen_in": [
+        "gallery-0"
+      ]
+    },
+    {
+      "word": "date",
+      "meaning": "날짜",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/date.svg",
+      "source_sha256": "afceaaa02d0611abd0bf178cac4422ccaecc20252efa5954b20325457e14ed9f",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/date.svg",
+      "runtime_sha256": "afceaaa02d0611abd0bf178cac4422ccaecc20252efa5954b20325457e14ed9f",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "31칸 중 3행 4열 한 칸이 점선으로 표시된다. 화살표 몸통이 위 칸 일부를 지나지만 화살촉은 한 칸을 지목한다.",
+      "seen_in": [
+        "gallery-1",
+        "spell-pick",
+        "read-match"
+      ]
+    },
+    {
+      "word": "month",
+      "meaning": "달(한 달)",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/month.svg",
+      "source_sha256": "f496b37c2b97b985a7031a8a38b0dffdc81eade7538c39271dee570b9c5c10f2",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/month.svg",
+      "runtime_sha256": "f496b37c2b97b985a7031a8a38b0dffdc81eade7538c39271dee570b9c5c10f2",
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "상단 띠 아래 7·7·7·7·3칸을 포함한 31칸 전체가 한 테두리에 담겨 date의 한 칸과 다르다.",
+      "seen_in": [
+        "gallery-1"
+      ]
+    },
+    {
+      "word": "hour",
+      "meaning": "시간(한 시간)",
+      "source_file": "art-src/game/phonics-finish-r36/_wip/diagrams/hour.svg",
+      "source_sha256": "595eba21b6902c7d9f763b93861bdcd56aad73c2a734438409c5280378872ae7",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/hour.svg",
+      "runtime_sha256": "595eba21b6902c7d9f763b93861bdcd56aad73c2a734438409c5280378872ae7",
+      "original": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "references": [],
+      "verdict": "PASS",
+      "findings": "전후 시계에서 분침은 모두 위를 향한다. 시계 방향 회전 표시와 함께 짧은 시침이 3시에서 4시로 한 눈금 이동한 것이 보인다.",
+      "seen_in": [
+        "gallery-1"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-gallery-0.png",
+      "sha256": "97cb3fbbdf6edf26fd2e4bb0aadcc4e055ba94e6d86b77c39fe0dac7311552dc"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-gallery-1.png",
+      "sha256": "57560f6dc73297898dcc99bc7bdac9cea8b350d769bac47dda60970df460d3f9"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-read-pick.png",
+      "sha256": "e5419a3ce912fa3a518112637d8ec3ffddca85392953bd2a7e4f1baff3a3d0b5"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-spell-pick.png",
+      "sha256": "49f18285aec613b49ff2243f8b2d5d2f839af34d8d1c4c5887cad7bac86b3ad5"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-word-change.png",
+      "sha256": "e64969290335cb9923f17b09935e0fce22b55ad55252529190dc00edf1bc20a1"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-letter-tiles.png",
+      "sha256": "7b3bcb0f8cfc512109a11ba9e075bf916f82a397baaf8b15089e0e88bf6e3136"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-repeat.png",
+      "sha256": "794c2174bab816b5cc4bfef3b8040cfbcfaae4b658db7cb2c21153024c902b90"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-read-match.png",
+      "sha256": "44a91a8957445f83c7c8f9870e720929c8cc1a9708633f50559e6b8c20f41e54"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-book-resume.png",
+      "sha256": "f5f6f2a92dc5dcf38821f29e5640bceb2590ee35e3cd4e092f283c9cc370c505"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-gallery-0.png",
+      "sha256": "3df2db8b8a249d7e6fcdff90278a2a6df5fc970a46c1fd53525c0b78780698e4"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-gallery-1.png",
+      "sha256": "f50f5b3cd97a999c1cad095304d7c4089e1d99cff1235e86f61c572d2986c7ee"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-read-pick.png",
+      "sha256": "390423c6bf102f4874c9bd5e221324293865442e4f73aec15889c7d4a9047dd1"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-spell-pick.png",
+      "sha256": "9dfd46aa14b4f7c141d15ff3ffd66da45908832d45430c1da0e1e2dff8f72a92"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-word-change.png",
+      "sha256": "2ec168677b77e76688b4f4ac50c5d3b0f473500a65f53ed8b51e8f2aa09266ba"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-letter-tiles.png",
+      "sha256": "e4f34b23f503b5638e4993300dbe25db3e979d44c202a9f092959650b63fb127"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-repeat.png",
+      "sha256": "93c6aa9a7256d294510ef10d54338f152715b7c49ede3957d20d7ac4d69e19b1"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-read-match.png",
+      "sha256": "545f4136b27f07696ca90743d669581ef1422bd616436dc65a1495583302bcd5"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-book-resume.png",
+      "sha256": "58d00e63dd908994e1186576462c56c00e38952e52aaa42edd463e96b76a3f34"
+    }
+  ],
+  "renderers": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "1db27690e110fd9dd0c8b1f280e720a7a9044471a14a4db93b662e17e74a6ef2",
+      "lf_sha256": "1db27690e110fd9dd0c8b1f280e720a7a9044471a14a4db93b662e17e74a6ef2"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+      "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d",
+      "lf_sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8",
+      "lf_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148",
+      "lf_sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c",
+      "lf_sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484",
+      "lf_sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484"
+    },
+    {
+      "path": "apps/web/src/components/kids/WordPictureCue.tsx",
+      "sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496",
+      "lf_sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/flat-art.ts",
+      "sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e",
+      "lf_sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/words.ts",
+      "sha256": "bbf2bd163aec6e6686858b17f6ad680bac0c920c7bdefde9ab60935952ae90a8",
+      "lf_sha256": "bbf2bd163aec6e6686858b17f6ad680bac0c920c7bdefde9ab60935952ae90a8"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperComplete.tsx",
+      "sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc",
+      "lf_sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "8b1ffd7fd0c73e41bb0e1f4f173befb439ce94ff6bf4ff9be37f28fa1fe1ddbe",
+      "lf_sha256": "8b1ffd7fd0c73e41bb0e1f4f173befb439ce94ff6bf4ff9be37f28fa1fe1ddbe"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperLetterTiles.tsx",
+      "sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7",
+      "lf_sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "69e2422ef6da6bde59abba88222e483310d18d005a2cec3ddfb6278f70f8e695",
+      "lf_sha256": "69e2422ef6da6bde59abba88222e483310d18d005a2cec3ddfb6278f70f8e695"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/RepeatActivity.tsx",
+      "sha256": "3a9cd74bd3f13edd06cd2b593be02090e8adf3ed5788a9ffb3dbe20597c7a272",
+      "lf_sha256": "3a9cd74bd3f13edd06cd2b593be02090e8adf3ed5788a9ffb3dbe20597c7a272"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-tablet.css",
+      "sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966",
+      "lf_sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966"
+    },
+    {
+      "path": "apps/web/src/components/kids/word-picture-cue.css",
+      "sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6",
+      "lf_sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/expansion.css",
+      "sha256": "80e88347ee2f05aab2e2253892d140b0c9d6dd0564b6571cc69516a0013a2147",
+      "lf_sha256": "80e88347ee2f05aab2e2253892d140b0c9d6dd0564b6571cc69516a0013a2147"
+    },
+    {
+      "path": "apps/web/src/components/kids/play-screens.css",
+      "sha256": "cf468c94fc315655ff65be68424890a4d876a14ed6aaceb4ee7ca776d1b05cda",
+      "lf_sha256": "cf468c94fc315655ff65be68424890a4d876a14ed6aaceb4ee7ca776d1b05cda"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-letter-tiles.css",
+      "sha256": "b5ddb7ffb38f9eb431dc89e66d894ee725086357782cba720f3a4a8034e07a43",
+      "lf_sha256": "b5ddb7ffb38f9eb431dc89e66d894ee725086357782cba720f3a4a8034e07a43"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book.css",
+      "sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c",
+      "lf_sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity.css",
+      "sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29",
+      "lf_sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity-stage.css",
+      "sha256": "9faa8d30b57bd69097c257fc4ae8d032092783f1c67d4c40a3aceb64cc55162f",
+      "lf_sha256": "9faa8d30b57bd69097c257fc4ae8d032092783f1c67d4c40a3aceb64cc55162f"
+    }
+  ]
+}

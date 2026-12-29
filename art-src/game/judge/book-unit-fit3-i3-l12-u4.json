@@ -1,0 +1,407 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T08:10:25.030Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l12-u4",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "모든 쪽이 같은 민트 벽·연한 나무색 바닥이고 창·해가 없으며, 아홀로틀 가족·아기·아이가 같은 분홍 몸·아가미 모양으로 그려졌다. 물고기는 4쪽에만 있고 3·5쪽에는 없다.",
+      "question": {
+        "prompt_ko": "물고기는 어느 그림에 있었나요?",
+        "target": "fish",
+        "choicePages": [
+          3,
+          4,
+          5
+        ],
+        "answerPage": 4
+      },
+      "look": [
+        "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+        "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+        "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+        "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+        "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "파란 카메라 하나가 검은 둥근 렌즈와 세 다리 받침 위에 있고 민트 벽·바닥이 보이며 인물·플래시가 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p1.png",
+          "image_sha256": "7c3267be25213cf2e4c9ba4dc026b295147941eb4e5c5f180098ac812e5fdcc9",
+          "list": {
+            "must": [
+              "camera, exactly 1, blue with round black lens, on a three-legged stand",
+              "mint wall and wood floor visible"
+            ],
+            "not": [
+              "any character",
+              "photos or a flash burst",
+              "a second camera",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "줄무늬 주황 고양이 한 마리가 앉아 웃고 있으며 물고기·카메라가 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p2.png",
+          "image_sha256": "8bdad2ee142696f9e3253b4cf86e9a044afa182e90b92c35f89410985485dc89",
+          "list": {
+            "must": [
+              "cat (cat master), exactly 1, sitting, smiling"
+            ],
+            "not": [
+              "fish or a fishbowl",
+              "the camera",
+              "other animals",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "갈색 개 한 마리가 서서 행복하게 웃고 있으며 고양이·물고기·카메라가 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p3.png",
+          "image_sha256": "4aed772b170dc3273dee3fac77e58dcd13b9499756807c23bd73bd4a0d12744d",
+          "list": {
+            "must": [
+              "dog (dog master), exactly 1, standing, happy smile"
+            ],
+            "not": [
+              "fish or a fishbowl",
+              "the cat",
+              "the camera",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "웃는 물고기 한 마리가 투명한 둥근 어항 물속에서 헤엄치고 다른 동물·카메라가 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p4.png",
+          "image_sha256": "04556a264f707cdcf3b93fd0802f666983034fa450ae8484f023c6dda0a63e5b",
+          "list": {
+            "must": [
+              "fish (fish master), exactly 1, smiling, swimming in one round clear fishbowl of water"
+            ],
+            "not": [
+              "a second fish",
+              "the cat or other animals",
+              "the camera",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "베이지 얼굴의 갈색 원숭이 한 마리가 앉아 웃고 있으며 바나나·나무가 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p5.png",
+          "image_sha256": "0118e7c0268614e26def6163be18c3869fbb9365534e3eaa5e42a3b3b0efebd3",
+          "list": {
+            "must": [
+              "monkey, exactly 1, brown with beige face, sitting, smiling"
+            ],
+            "not": [
+              "fish or a fishbowl",
+              "banana",
+              "tree",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "긴 귀의 흰 토끼 한 마리가 서서 웃고 있으며 당근·카메라가 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p6.png",
+          "image_sha256": "e6763696e1a2044136a476a0eb3473afa7a7aa1cea56f21beb022e1cd0b13bbd",
+          "list": {
+            "must": [
+              "rabbit, exactly 1, white, long ears, standing up, smiling"
+            ],
+            "not": [
+              "carrot",
+              "other animals",
+              "the camera",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "아홀로틀 넷이 한 줄로 서서 모두 웃고 있고 핍의 비니·나침반이 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p7.png",
+          "image_sha256": "335d6c7a84ab1059f831cb4abe8e95109ada4f4b27dbd96e0dc91431e3dcbee8",
+          "list": {
+            "must": [
+              "family (family4 master), exactly 4 axolotls, standing in a row, all smiling"
+            ],
+            "not": [
+              "a fifth member",
+              "animals",
+              "the camera",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "아홀로틀 아기 하나가 앉아 크게 웃고 있으며 어른·장난감·말풍선이 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p8.png",
+          "image_sha256": "085c882427a5a9af095a53a2f8fc65341094f48e9cab7151bb3a309f5a17b201",
+          "list": {
+            "must": [
+              "baby (baby master), exactly 1, sitting, big happy smile"
+            ],
+            "not": [
+              "grown-up characters",
+              "toys",
+              "speech bubble",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빨간 옷의 아홀로틀 아이 얼굴 근접 하나가 크게 웃고 있으며 핍 장식·카메라가 없다.",
+          "image": "story/unit-fit3-i3-l12-u4/p9.png",
+          "image_sha256": "bbad1c3241e804eba61bee2befdb60cdce2ff56843e43430d1515ea355b3620c",
+          "list": {
+            "must": [
+              "kid (kid master) face close-up, exactly 1, big wide smile"
+            ],
+            "not": [
+              "Pip",
+              "other characters",
+              "the camera",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+              "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+              "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+              "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+              "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

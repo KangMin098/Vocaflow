@@ -46,7 +46,7 @@ export type KidsActivity =
   | ActivityKinds<'listen-find' | 'listen-move' | 'word-find', { target: KidsWord; choices: KidsWord[] }>
   | ActivityKinds<'listen-order' | 'picture-match' | 'word-bingo', { sequence: KidsWord[]; choices: KidsWord[] }>
   | (ActivityBase & { kind: 'listen-color'; target: KidsWord; palette: { id: string; color: string; audio: string; ko: string }[]; answer: string })
-  | (ActivityBase & { kind: 'sound-compare'; pair: [KidsWord, KidsWord] })
+  | (ActivityBase & { kind: 'sound-compare'; pair: [KidsWord, KidsWord]; /** 화면 전용(R16): 같은·다른 단추 좌우 — 발행본에는 없다. */ sides?: ['same', 'different'] | ['different', 'same'] })
   | ActivityKinds<'picture-card' | 'chant', { words: KidsWord[] }>
   | (ActivityBase & { kind: 'book'; ageBand?: 'kids'; credit?: { text: string; license: string }; guardian?: { talkKo: string; answerEn: string; missionKo: string }; pages: { image: string; imageAlt: string; audio: string; wordArt?: boolean; words: KidsWord[]; hotspots: { wordIndex: number; x: number; y: number }[]; line?: ReadAlongLine }[] })
 
@@ -80,6 +80,17 @@ export type KidsAvailability = { course: KidsCourse | null; reason: 'ready' | 'c
 export type KidsAttempt = { activityId: string; kind: KidsActivity['kind']; firstCorrect: boolean | null; assisted: boolean; firstResponse?: string[]; independent?: boolean }
 /** 모범을 먼저 주는 틀 — 서버가 independent 를 거짓으로 강제한다(PLAY_MOTTO §1.1). */
 export const MODEL_FIRST_KINDS: ReadonlySet<KidsActivity['kind']> = new Set(['repeat', 'trace', 'chant', 'picture-card', 'picture-match', 'word-bingo', 'book'])
+
+/**
+ * 58차: 책 맞춤(오늘의 책 고르기)에서 「배운 낱말」로 세는 낱말(소문자) — activityWords 의 낱말 + 사이트 낱말 터뜨리기(sight-pop)의 정답 낱말.
+ * sight-pop 은 섬 4~6 에서 for · not · too · now 같은 기능어를 가르치지만 activityWords 에 없어(사전 관문·복습·소리 자산이 쓰는 목록)
+ * 가르친 낱말이 모르는 낱말로 세어졌다. 거품(오답) 낱말은 세지 않는다. 복습·근거·보상·읽은 양에는 쓰지 않는다 — 책 맞춤 셈 전용.
+ */
+export function activityReadWords(activity: KidsActivity): string[] {
+  const words = activityWords(activity).map(word => word.word.toLowerCase())
+  if (activity.kind === 'sight-pop' && typeof activity.answer === 'string' && /^[a-z]+(?:'[a-z]+)?$/i.test(activity.answer.trim())) words.push(activity.answer.trim().toLowerCase())
+  return words
+}
 
 export function activityWords(activity: KidsActivity): KidsWord[] {
   if (activity.kind === 'listen' || activity.kind === 'listen-find' || activity.kind === 'listen-move' || activity.kind === 'word-find') return [activity.target, ...activity.choices]

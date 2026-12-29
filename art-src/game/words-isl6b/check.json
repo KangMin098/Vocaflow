@@ -1,0 +1,66 @@
+{
+ "f01.t1": {
+  "engine": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.43
+  },
+  "furniture": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.43
+  },
+  "pattern": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.26
+  },
+  "press": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.47
+  },
+  "valley": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.59
+  }
+ },
+ "f01.t2": {
+  "engine": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "furniture": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "pattern": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "press": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "valley": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  }
+ }
+}

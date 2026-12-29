@@ -1480,6 +1480,46 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2026#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "위치·세계 시장 표현이 어울려 보인다.",
+     "how_to_reject": "딜레마나 그 해소는 어느 문장에도 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "2문장의 'ties between service work and particular places can be disconnected' 에서 particular places 와의 결속이 끊긴다는 것이 선지의 spatial flexibility 로, service work 가 conducting business 로 대응한다. 3문장 'geographically non-proximate work' 가 그 해제를 공간 차원으로 못박고, 밑줄의 less(sticky) 와 선지의 elevated 가 같은 방향의 증감이다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "여러 도시와 먼 노동 시장이 지역 사업으로 읽힌다.",
+     "how_to_reject": "지문은 지리적으로 먼 일이 가능해진다는 쪽이라 지역에 묶인다는 방향과 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "규제·세금 미준수가 그대로 있다.",
+     "how_to_reject": "그것은 결속이 끊긴 뒤의 결과 하나이고, 완화가 아니라 지켜지지 않는다는 말이다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "클릭 몇 번이 덜 복잡한 채용과 겹친다.",
+     "how_to_reject": "전환의 간편함은 결과 중 하나라 밑줄 범위를 곁가지로 바꿨다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 한 성분 바꾸기→전체를 부분으로 줄이기"
   }
  ]
 }

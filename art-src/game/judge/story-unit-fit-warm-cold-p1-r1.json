@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-warm-cold-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 빨간 종이컵의 형태와 손잡이, 종이 질감이 잘 유지되었다. 흰색 김 리본 세 줄이 뜨거운 상태를 분명히 나타내며 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

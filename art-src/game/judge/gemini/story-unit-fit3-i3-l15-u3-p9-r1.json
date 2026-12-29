@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l15-u3-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 닫힌 나무 문과 집 외벽, 잔디밭이 지침대로 군더더기 없이 정확하게 표현되었습니다.",
+    "seen": [
+      "closed wooden door 1",
+      "house front wall",
+      "green lawn",
+      "blue sky"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:22:25.379Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p9.r1.png",
+    "image_sha256": "af4c3e2ab2ea8e4425078238bca9cfd95acbc4fd8c239f7fa381cb27ed6c95e0",
+    "seconds": 9,
+    "tokens": 11253
+  }
+}

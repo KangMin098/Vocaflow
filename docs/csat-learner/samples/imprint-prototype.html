@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기출 각인 모션 시안</title>
+<meta name="claude:search" content="기출분석공간의 각인 설계를 보여 주는 움직이는 시안. 유형 스물여섯 개가 네 가지 손동작으로 모이는 대문 필름, 손으로 직접 해 보는 네 동작, 출제자 시점의 유형 관문, 한 줄을 다시 떠올리는 각인판을 눌러 볼 수 있다. 밝은 바탕에 남색 근거 조각과 주황 비틀림, 검은 자막 띠로 그렸다. 수능 영어 기출 학습 화면 프로토타입.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 배치: 좁은 한 단 세로 흐름 · 장면마다 무대 하나 + 아래 검은 자막 띠 하나. 색의 뜻은 셋(남색=근거 · 회색=이미 놓인 말 · 주황=바뀐 곳) */
+:root{--bg:#f6f5f2;--panel:#ffffff;--ink:#15161b;--soft:#676973;--line:#e2e0da;--ask:#3d32c8;--ask-soft:#e9e7fb;--twist:#d9631a;--twist-soft:#fdeadb;--past:#b6b7be;--cap:#15161b;--cap-ink:#f4f3ef;--font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101115;--panel:#191a20;--ink:#f1f0ec;--soft:#a2a4ad;--line:#2d2e36;--ask:#a29bff;--ask-soft:#27254d;--twist:#ff9a52;--twist-soft:#3d2614;--past:#5d5f68;--cap:#000000;--cap-ink:#f4f3ef}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101115;--panel:#191a20;--ink:#f1f0ec;--soft:#a2a4ad;--line:#2d2e36;--ask:#a29bff;--ask-soft:#27254d;--twist:#ff9a52;--twist-soft:#3d2614;--past:#5d5f68;--cap:#000000;--cap-ink:#f4f3ef}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ask);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 80px;display:flex;flex-direction:column;gap:44px}
+.top h1{font-size:30px;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.top p{margin:0;color:var(--soft);max-width:62ch}
+.note{font-size:13px;color:var(--soft)}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:21px;margin:0;letter-spacing:-.015em}
+.where{font-size:13px;color:var(--soft)}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.cap{background:var(--cap);color:var(--cap-ink);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between;min-height:58px}
+.cap b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.cap small{font-size:11px;opacity:.6;line-height:1.2;flex:none}
+.go{background:transparent;border:1px solid rgba(255,255,255,.4);color:var(--cap-ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;flex:none;min-height:40px}
+.go:hover{background:rgba(255,255,255,.12)}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--panel);white-space:nowrap}
+</style>
+<div class="wrap">
+<div class="top">
+  <h1>기출은 스물여섯 유형이 아니라 네 가지 손동작입니다</h1>
+  <p>지금 기출분석공간의 방법 원장(뿌리 4 · 유형 26 · 가져갈 한 줄 26)을 그대로 써서, 학습자 머릿속에 남는 순서로 다시 세운 네 장면입니다. 장면마다 「재생」을 누르거나 직접 눌러 보세요.</p>
+  <p class="note">영어 예문은 시안용으로 지은 문장입니다. 한 줄 · 걸음 이름 · 오답 이유는 원장 v2.2 글자 그대로입니다.</p>
+</div>
+
+<!-- ───────── 1. 대문 필름 ───────── -->
+<style>
+#pile{display:flex;flex-wrap:wrap;gap:8px;min-height:0}
+#pile:not(:empty){margin-bottom:18px}
+.roots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.root{border:1px solid var(--line);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;transition:opacity .5s}
+.root.dim{opacity:.25}
+.root h3{margin:0;font-size:16px;letter-spacing:-.01em}
+.root svg{width:100%;height:46px;display:block}
+.root .types{display:flex;flex-wrap:wrap;gap:6px}
+.root .chip{font-size:13px;padding:3px 9px}
+.g-ask{fill:var(--ask)}.g-line{stroke:var(--past);stroke-width:2;fill:none}.g-askline{stroke:var(--ask);stroke-width:2.5;fill:none;stroke-linecap:round}.g-twist{fill:var(--twist)}.g-past{fill:var(--past)}.g-hole{fill:none;stroke:var(--ask);stroke-width:1.5;stroke-dasharray:3 3}
+.root.act .mv{animation:mv 1.1s cubic-bezier(.6,0,.2,1) both}
+@keyframes mv{from{transform:translate(-64px,0)}to{transform:none}}
+.root.act .flip{animation:flip .9s cubic-bezier(.6,0,.2,1) both;transform-origin:50px 23px}
+@keyframes flip{from{transform:rotate(-180deg)}to{transform:none}}
+.root.act .draw{stroke-dasharray:90;animation:draw 1s ease-out both}
+@keyframes draw{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}
+.root.act .snap{animation:snap .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes snap{from{transform:translate(0,-14px);opacity:.3}to{transform:none;opacity:1}}
+@media (max-width:720px){.roots{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:400px){.roots{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="film">
+  <header><h2>1. 대문 필름</h2><span class="where">/csat 첫 방문 · 40초 · 접히면 한 줄 띠</span></header>
+  <div class="stage">
+    <div id="pile" aria-hidden="true"></div>
+    <div class="roots" id="roots"></div>
+  </div>
+  <div class="cap"><small>장면<br>자막</small><b id="filmCap" aria-live="polite">유형이 달라도 손은 같습니다. 이 넷을 몸에 붙입니다.</b><button class="go" id="filmGo" type="button">재생</button></div>
+</section>
+
+<!-- ───────── 2. 손동작 해 보기 ───────── -->
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;min-height:44px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab.done::after{content:" ✓"}
+.hand{display:none;flex-direction:column;gap:18px;min-height:210px}
+.hand.on{display:flex}
+.do{font-size:14px;color:var(--soft);margin:0}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;line-height:1.9;margin:0}
+.frag{font:inherit;font-style:italic;border:1.5px solid var(--ask);background:var(--ask-soft);color:var(--ask);border-radius:8px;padding:1px 8px;transition:background .3s,color .3s}
+.frag.ghost{background:transparent;border-style:dashed}
+.frag.hit{background:var(--ask);color:#fff}
+.opt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px;font-weight:600}
+.slot{display:inline-block;min-width:120px;min-height:34px;border:1.5px dashed var(--ask);border-radius:8px;padding:2px 10px;text-align:center;color:var(--ask)}
+.slot.full{border-style:solid;background:var(--ask);color:#fff}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.o{border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:16px;transition:opacity .5s,border-color .5s}
+.o.out{opacity:.3;text-decoration:line-through}
+.o.keep{border-color:var(--ask);color:var(--ask);font-weight:700}
+.arrow{display:inline-block;font-size:26px;font-style:normal;line-height:1;color:var(--past);transition:transform .7s cubic-bezier(.6,0,.2,1),color .7s;vertical-align:-3px}
+.arrow.up{transform:scaleY(-1);color:var(--ask)}
+#h3 .box{position:relative}
+#h3 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#h3 path{stroke:var(--ask);stroke-width:2.5;fill:none;stroke-linecap:round}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px;max-width:420px}
+.rows dt{color:var(--soft)}.rows dd{margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bad{background:var(--twist-soft);color:var(--twist);border:1.5px solid var(--twist);border-radius:8px;padding:0 8px;font-weight:700}
+.fly{position:fixed;z-index:9;margin:0;pointer-events:none}
+</style>
+<section class="sec" id="hands">
+  <header><h2>2. 손으로 해 보는 네 동작</h2><span class="where">대문 바로 아래 · 동작마다 10초 · 눌러서 끝냄</span></header>
+  <div class="tabs" role="tablist" aria-label="네 가지 손동작">
+    <button class="tab" role="tab" aria-selected="true" data-h="h1" type="button">뜻을 옮긴다</button>
+    <button class="tab" role="tab" aria-selected="false" data-h="h2" type="button">방향부터 정한다</button>
+    <button class="tab" role="tab" aria-selected="false" data-h="h3" type="button">이음을 맞춘다</button>
+    <button class="tab" role="tab" aria-selected="false" data-h="h4" type="button">하나씩 맞댄다</button>
+  </div>
+  <div class="stage">
+    <div class="hand on" id="h1">
+      <p class="do">지문에서 선지와 같은 뜻인 조각을 눌러 보세요.</p>
+      <p class="en">People who eat together talk longer. Over shared meals, even strangers <button class="frag" id="h1f" type="button">begin to trust each other</button>.</p>
+      <div class="opt">선지 ③ 함께 먹는 자리는 <span class="slot" id="h1s"></span></div>
+    </div>
+    <div class="hand" id="h2">
+      <p class="do">뒤집는 말을 눌러 방향을 먼저 정해 보세요.</p>
+      <p class="en">The plan looked cheap <span class="arrow" id="h2a" aria-hidden="true">↘</span> . <button class="frag" id="h2f" type="button">But</button> its hidden costs ______ .</p>
+      <div class="opts"><span class="o" id="h2x">soon disappeared</span><span class="o" id="h2k">kept growing</span></div>
+    </div>
+    <div class="hand" id="h3">
+      <p class="do">단락 첫머리의 받는 말을 눌러 받을 말까지 이어 보세요.</p>
+      <div class="box">
+        <p class="en">주어진 글 … farmers invented <span class="frag ghost" id="h3t">iron plows and wheels</span>.</p>
+        <p class="en">(B) <button class="frag" id="h3f" type="button">These tools</button> changed how much land one family could work.</p>
+        <svg aria-hidden="true"><path id="h3p" d=""/></svg>
+      </div>
+    </div>
+    <div class="hand" id="h4">
+      <p class="do">선지에서 값 하나를 눌러 안내문 같은 항목에 대 보세요.</p>
+      <dl class="rows"><dt>대상</dt><dd>초등학생</dd><dt>시간</dt><dd id="h4row">토요일 오전 10시</dd><dt>참가비</dt><dd>무료</dd></dl>
+      <div class="opt">선지 ④ 토요일 <button class="frag" id="h4f" type="button">오후</button>에 열린다</div>
+    </div>
+  </div>
+  <div class="cap"><small>장면<br>자막</small><b id="handCap" aria-live="polite">정답은 지문의 말을 다른 말로 옮긴 것.</b><button class="go" id="handReset" type="button">처음부터</button></div>
+</section>
+
+<!-- ───────── 3. 유형 관문 ───────── -->
+<style>
+.gate{display:flex;flex-direction:column;gap:14px}
+.gate .en{font-size:18px}
+.made{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.blank{position:relative;display:inline-block}
+.blank .word{display:inline-block;font-family:Georgia,serif;font-style:italic;font-size:18px;background:var(--ask);color:#fff;border-radius:8px;padding:2px 12px}
+.blank .cover{position:absolute;inset:-2px;background:var(--panel);border-bottom:3px solid var(--ink);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.blank.open .cover{transform:scaleX(0)}
+.walk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.step{border:1.5px solid var(--ink);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px;transition:opacity .5s,transform .5s}
+.step.wait{opacity:0;transform:translateY(8px)}
+.lock{border:1px dashed var(--past);color:var(--soft);border-radius:10px;padding:6px 12px;font-size:14px}
+</style>
+<section class="sec" id="gate">
+  <header><h2>3. 유형 관문 · 빈칸 추론</h2><span class="where">그 유형 첫 문항 앞 · 20초 · 출제자 자리에서 본다</span></header>
+  <div class="stage gate">
+    <p class="en">① Strangers who share a meal <span class="frag ghost gf">talk longer</span>.<br>② Teams that eat together <span class="frag ghost gf">report fewer conflicts</span>.<br>③ Even rivals <span class="frag ghost gf">soften over food</span>.</p>
+    <div class="made"><span class="en">In short,</span>
+      <span class="blank" id="blank"><span class="word" id="gw">eating together builds trust</span><span class="cover"></span></span><span class="en">.</span></div>
+    <div class="walk"><span class="step">1 방향부터</span><span aria-hidden="true">→</span><span class="step">2 같은 뜻 문장 찾기</span>
+      <span class="lock">오답이 만들어지는 법 · 가져갈 한 줄은 내가 먼저 판단한 뒤에 열려요</span></div>
+  </div>
+  <div class="cap"><small>장면<br>자막</small><b id="gateCap" aria-live="polite">출제자는 지문 여러 곳의 말을 한 말로 합쳐 빈칸에 비워 만든다.</b><button class="go" id="gateGo" type="button">재생</button></div>
+</section>
+
+<!-- ───────── 4. 각인판 ───────── -->
+<style>
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.col h3{margin:0 0 8px;font-size:15px}
+.col{display:flex;flex-direction:column;gap:6px}
+.t{display:flex;flex-direction:column;gap:5px;align-items:stretch;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:14px;min-height:44px}
+.t[data-s="0"]{color:var(--soft);border-style:dashed}
+.t .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.t .bar i{height:4px;border-radius:2px;background:var(--line)}
+.t[data-s="1"] .bar i:nth-child(-n+1),.t[data-s="2"] .bar i:nth-child(-n+2),.t[data-s="3"] .bar i{background:var(--ask)}
+.t.due{border-color:var(--ask);box-shadow:0 0 0 0 var(--ask);animation:due 1.8s ease-out infinite}
+@keyframes due{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ask) 50%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.t[aria-pressed="true"]{background:var(--ask-soft)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-bottom:14px}
+.recall{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+.line{font-size:24px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hole{display:inline-block;min-width:110px;border-bottom:3px solid var(--ask);color:var(--ask);text-align:center;transition:background .4s}
+.hole.full{border-bottom-color:transparent}
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+.pick{border:1.5px solid var(--ask);color:var(--ask);background:var(--panel);border-radius:10px;padding:8px 14px;font-weight:700;min-height:44px}
+.pick.back{animation:back .5s}
+@keyframes back{30%{transform:translateY(-12px)}60%{transform:translateX(6px)}100%{transform:none}}
+.pick[disabled]{opacity:.3}
+.why{margin:0;color:var(--soft);font-size:15px;min-height:24px}
+@media (max-width:720px){.board{grid-template-columns:repeat(2,1fr)}.line{font-size:20px}}
+@media (max-width:400px){.board{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="board">
+  <header><h2>4. 각인판</h2><span class="where">/csat 홈 맨 위 · 한 줄 26개가 쌓이는 자리 · 예시 상태</span></header>
+  <div class="stage">
+    <div class="legend"><span>막대 한 칸 = 한 줄을 채움</span><span>두 칸 = 새 문항에 혼자 씀</span><span>세 칸 = 며칠 뒤 다시 떠올림</span><span>점선 = 아직 만나지 않음</span></div>
+    <div class="board" id="boardGrid"></div>
+    <div class="recall" id="recall" hidden>
+      <p class="line" id="rLine"></p>
+      <div class="picks" id="rPicks"></div>
+      <p class="why" id="rWhy" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="cap"><small>장면<br>자막</small><b id="boardCap" aria-live="polite">테두리가 뛰는 유형은 오늘 다시 떠올릴 차례예요. 눌러 보세요.</b></div>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms))
+function flip(els,mutate,dur=800,stagger=18){
+  const first=els.map(e=>e.getBoundingClientRect());mutate()
+  els.forEach((e,i)=>{const l=e.getBoundingClientRect(),dx=first[i].left-l.left,dy=first[i].top-l.top
+    if(!calm&&(dx||dy))e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:dur,delay:i*stagger,easing:'cubic-bezier(.6,0,.2,1)',fill:'backwards'})})
+}
+function fly(from,to,text){return new Promise(res=>{
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect()
+  if(calm)return res()
+  const c=from.cloneNode(true);c.removeAttribute('id');c.className='frag hit fly';if(text)c.textContent=text
+  Object.assign(c.style,{left:a.left+'px',top:a.top+'px'});document.body.appendChild(c)
+  c.animate([{transform:'none'},{transform:`translate(${(b.left-a.left)/2}px,${(b.top-a.top)/2-36}px) scale(1.08)`,offset:.5},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px)`}],{duration:850,easing:'cubic-bezier(.6,0,.2,1)'}).onfinish=()=>{c.remove();res()}
+})}
+
+/* 1. 대문 필름 — 뿌리 · 유형은 원장 roots.json 의 home 그대로 */
+const ROOTS=[
+ {id:'R1',name:'뜻을 옮긴다',say:'글의 중심을 잡고, 그 뜻을 다른 말로 옮긴 선지를 고른다.',types:['빈칸 추론','요지','주제','제목','필자 주장','글의 목적','함축 의미','요약문 완성','심경 · 분위기','무관한 문장','장문 빈칸','장문 제목'],
+  svg:'<rect class="g-past" x="6" y="13" width="30" height="20" rx="6" opacity=".35"/><rect class="g-ask mv" x="64" y="13" width="30" height="20" rx="6"/>'},
+ {id:'R2',name:'방향부터 정한다',say:'But · not 같은 말로 방향을 먼저 정하고, 어긋난 선지를 거른다.',types:['어휘','빈칸 두 개','장문 어휘','장문 빈칸 두 개'],
+  svg:'<g class="flip"><path class="g-askline" d="M26 23H74M62 13l12 10-12 10"/></g>'},
+ {id:'R3',name:'이음을 맞춘다',say:'받는 말을 짚고 받을 말까지 고리를 이어 차례를 세운다.',types:['글의 순서','문장 삽입','장문 순서'],
+  svg:'<circle class="g-past" cx="12" cy="30" r="6"/><circle class="g-ask" cx="88" cy="16" r="6"/><path class="g-askline draw" d="M18 30C40 30 60 16 82 16"/>'},
+ {id:'R4',name:'하나씩 맞댄다',say:'선지를 성분으로 쪼개 원문 그 자리에 하나씩 댄다.',types:['안내문 일치','내용 일치','도표','어법','지칭 추론','장문 내용 일치','장문 지칭'],
+  svg:'<rect class="g-past" x="8" y="26" width="24" height="9" rx="3"/><rect class="g-past" x="38" y="26" width="24" height="9" rx="3"/><rect class="g-past" x="68" y="26" width="24" height="9" rx="3"/><g class="snap"><rect class="g-ask" x="8" y="12" width="24" height="9" rx="3"/><rect class="g-twist" x="38" y="12" width="24" height="9" rx="3"/><rect class="g-ask" x="68" y="12" width="24" height="9" rx="3"/></g>'}]
+$('#roots').innerHTML=ROOTS.map(r=>`<div class="root" data-r="${r.id}"><h3>${r.name}</h3><svg viewBox="0 0 100 46" aria-hidden="true">${r.svg}</svg><div class="types">${r.types.map(t=>`<span class="chip" data-r="${r.id}">${t}</span>`).join('')}</div></div>`).join('')
+let filming=false
+$('#filmGo').onclick=async()=>{
+  if(filming)return;filming=true
+  const cap=$('#filmCap'),chips=$$('#roots .chip'),pile=$('#pile'),roots=$$('.root')
+  roots.forEach(r=>r.classList.remove('act'))
+  const mixed=[...chips].sort((a,b)=>a.textContent.length*7%5-b.textContent.length*7%5||a.textContent.localeCompare(b.textContent))
+  flip(chips,()=>{mixed.forEach(c=>pile.appendChild(c));roots.forEach(r=>r.classList.add('dim'))},600,0)
+  cap.textContent='유형은 스물여섯 개로 보입니다.';await wait(2000)
+  cap.textContent='그런데 푸는 손은 넷뿐입니다.'
+  flip(chips,()=>{chips.forEach(c=>$(`.root[data-r="${c.dataset.r}"] .types`).appendChild(c));roots.forEach(r=>r.classList.remove('dim'))},900,22)
+  await wait(1900)
+  for(const r of ROOTS){const el=$(`.root[data-r="${r.id}"]`);roots.forEach(x=>x.classList.toggle('dim',x!==el));el.classList.add('act');cap.textContent=`${r.name}. ${r.say}`;await wait(2600)}
+  roots.forEach(x=>x.classList.remove('dim'));cap.textContent='유형이 달라도 손은 같습니다. 이 넷을 몸에 붙입니다.';filming=false
+}
+
+/* 2. 손동작 */
+const HCAP={h1:['지문에서 같은 뜻 조각을 찾아 누르세요.','정답은 지문의 말을 다른 말로 옮긴 것.'],h2:['뒤집는 말이 어디 있나요?','방향을 먼저 정하면 반대쪽 선지가 지워진다.'],h3:['These 가 받는 말은 어디에 있나요?','받는 말은 받을 말이 있어야 이어진다.'],h4:['선지의 값을 같은 항목에 대 보세요.','어긋난 선지는 값 하나만 바꾼다.']}
+let hNow='h1';const hDone={}
+function showHand(id){hNow=id;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.h===id));$$('.hand').forEach(h=>h.classList.toggle('on',h.id===id));$('#handCap').textContent=HCAP[id][hDone[id]?1:0]}
+function doneHand(id){hDone[id]=1;$(`.tab[data-h="${id}"]`).classList.add('done');$('#handCap').textContent=HCAP[id][1]}
+$$('.tab').forEach(t=>t.onclick=()=>showHand(t.dataset.h))
+$('#h1f').onclick=async e=>{if(hDone.h1)return;const s=$('#h1s');await fly(e.currentTarget,s);e.currentTarget.classList.add('ghost');s.textContent='믿음을 만든다';s.classList.add('full');doneHand('h1')}
+$('#h2f').onclick=e=>{e.currentTarget.classList.add('hit');$('#h2a').classList.add('up');$('#h2x').classList.add('out');$('#h2k').classList.add('keep');doneHand('h2')}
+$('#h3f').onclick=e=>{const box=$('#h3 .box').getBoundingClientRect(),a=e.currentTarget.getBoundingClientRect(),b=$('#h3t').getBoundingClientRect()
+  const x1=a.left-box.left+a.width/2,y1=a.top-box.top,x2=b.left-box.left+b.width/2,y2=b.bottom-box.top,p=$('#h3p')
+  p.setAttribute('d',`M${x1} ${y1}C${x1} ${y1-26} ${x2} ${y2+26} ${x2} ${y2}`);const L=p.getTotalLength()
+  if(!calm)p.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:800,easing:'ease-out'})
+  e.currentTarget.classList.add('hit');$('#h3t').classList.remove('ghost');doneHand('h3')}
+$('#h4f').onclick=async e=>{if(hDone.h4)return;const row=$('#h4row');await fly(e.currentTarget,row);row.insertAdjacentHTML('beforeend','<span class="bad">≠ 오후</span>');e.currentTarget.classList.add('ghost');doneHand('h4')}
+$('#handReset').onclick=()=>{for(const k in hDone)delete hDone[k];$$('.tab').forEach(t=>t.classList.remove('done'))
+  $('#h1f').classList.remove('ghost');$('#h1s').textContent='';$('#h1s').classList.remove('full')
+  $('#h2f').classList.remove('hit');$('#h2a').classList.remove('up');$('#h2x').classList.remove('out');$('#h2k').classList.remove('keep')
+  $('#h3f').classList.remove('hit');$('#h3t').classList.add('ghost');$('#h3p').setAttribute('d','')
+  $('#h4f').classList.remove('ghost');$('#h4row').querySelector('.bad')?.remove();showHand('h1')}
+showHand('h1');$('#handCap').textContent=HCAP.h1[0]
+
+/* 3. 유형 관문 — 자막 · 걸음 이름은 원장 R-BLANK essence · method.say */
+let gating=false
+$('#gateGo').onclick=async()=>{
+  if(gating)return;gating=true
+  const cap=$('#gateCap'),blank=$('#blank'),steps=$$('#gate .step'),fr=$$('.gf')
+  blank.classList.add('open');$('#gw').style.opacity=0;steps.forEach(s=>s.classList.add('wait'));fr.forEach(f=>f.classList.remove('ghost'))
+  cap.textContent='지문 곳곳에 같은 쪽을 가리키는 말이 흩어져 있습니다.';await wait(1800)
+  cap.textContent='출제자는 그 말들을 한 말로 합칩니다.'
+  await Promise.all(fr.map((f,i)=>wait(i*220).then(()=>fly(f,$('#gw'))).then(()=>f.classList.add('ghost'))))
+  $('#gw').style.opacity=1;await wait(1300)
+  cap.textContent='그리고 그 자리를 비웁니다. 빈칸은 이렇게 만들어집니다.';blank.classList.remove('open');await wait(2000)
+  cap.textContent='그러니 푸는 손은 거꾸로 갑니다. 방향부터, 그다음 같은 뜻 문장.'
+  for(const s of steps){s.classList.remove('wait');await wait(600)}
+  await wait(1600);cap.textContent='출제자는 지문 여러 곳의 말을 한 말로 합쳐 빈칸에 비워 만든다.';gating=false
+}
+
+/* 4. 각인판 — 한 줄 · 고를 조각 · 아닌 이유는 원장 takeaway.fill 그대로. 상태 수는 예시 */
+const FILL={
+ '빈칸 추론':{pre:'빈칸은 지문 여러 곳의 말을 ',hole:'한 말로 합친',post:' 자리. But · not 같은 말로 방향을 잡고 같은 뜻 문장에 맞댄다.',decoys:[['주제문 하나를 옮긴','빈칸이 늘 주제문 자리는 아니에요. 여러 문장에 흩어진 말을 합친 자리일 때가 많아요.'],['그럴듯한 말로 채운','그럴듯한 말은 지문에 없는 뜻을 들여오기 쉬워요. 지문의 같은 뜻 문장에 맞대요.']]},
+ '글의 순서':{pre:'단락 첫머리가 받을 말은 ',hole:'앞 단락 끝',post:'에 있다. this · they가 받을 말을 찾고 However 같은 이음말로 방향을 맞춘다.',decoys:[['시간 순서','시간 순서는 단서 중 하나일 뿐이에요. 단락 머리가 앞 단락 끝의 무엇을 받는지가 먼저예요.'],['첫 단어','첫 단어만 보면 내용 이음매를 놓쳐요. 앞 단락 끝과 이 단락 머리를 맞대요.']]},
+ '어휘':{pre:'어긋난 낱말은 글 흐름과 ',hole:'거꾸로 가는',post:' 하나. 앞뒤로 방향을 정하고 결론과 같은 쪽인지 가른다.',decoys:[['사전 뜻과 다른','사전 뜻이 맞아도 문맥이 요구하는 쪽과 거꾸로면 어긋난 낱말이에요. 문맥의 방향을 먼저 봐요.'],['어려운','어려운 낱말이 답인 게 아니에요. 쉬운 낱말도 방향이 거꾸로면 답이에요.']]}}
+const STATE={'빈칸 추론':2,'요지':3,'주제':1,'글의 목적':3,'필자 주장':1,'어휘':1,'글의 순서':2,'문장 삽입':1,'안내문 일치':3,'내용 일치':2}
+const DUE=['빈칸 추론','어휘','글의 순서']
+$('#boardGrid').innerHTML=ROOTS.map(r=>`<div class="col"><h3>${r.name}</h3>${r.types.map(t=>`<button type="button" class="t${DUE.includes(t)?' due':''}" data-s="${STATE[t]||0}" data-t="${t}" aria-pressed="false"><span>${t}</span><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span></button>`).join('')}</div>`).join('')
+$$('.t').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.t,f=FILL[t],box=$('#recall'),cap=$('#boardCap')
+  $$('.t').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#rWhy').textContent=''
+  if(b.dataset.s==='0'){box.hidden=true;cap.textContent=`${t}은 아직 만나지 않았어요. 한 줄은 첫 문항을 판단한 뒤에 생겨요.`;return}
+  if(!f){box.hidden=true;cap.textContent=`${t}의 한 줄은 채운 상태예요. 다시 떠올릴 날이 되면 테두리가 뜁니다.`;return}
+  box.hidden=false;cap.textContent='한 줄을 보여 주지 않습니다. 먼저 떠올려 고르세요.'
+  $('#rLine').innerHTML=`${f.pre}<span class="hole" id="rHole">&nbsp;</span>${f.post}`
+  const picks=[[f.hole,null],...f.decoys].sort((a,b)=>a[0].length-b[0].length)
+  $('#rPicks').innerHTML=picks.map((p,i)=>`<button type="button" class="pick" data-i="${i}">${p[0]}</button>`).join('')
+  $$('.pick').forEach(p=>p.onclick=async()=>{const [txt,why]=picks[p.dataset.i]
+    if(why){p.classList.remove('back');void p.offsetWidth;p.classList.add('back');$('#rWhy').textContent=why;return}
+    const hole=$('#rHole');await fly(p,hole);hole.textContent=txt;hole.classList.add('full');$$('.pick').forEach(x=>x.disabled=true)
+    $('#rWhy').textContent='';b.classList.remove('due');b.dataset.s=Math.min(3,+b.dataset.s+1);cap.textContent='떠올렸습니다. 막대가 한 칸 찼고, 다음 차례는 더 멀리 잡힙니다.'})
+})
+</script>
+</body>
+</html>

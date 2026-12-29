@@ -54,7 +54,7 @@ function once(name: string) {
 
 // ─── 환경(비밀값 출력 금지) ─────────────────────────────────────
 const config = parseEnv(readFileSync(resolve(REPO, 'apps/web/.env.local'), 'utf8'))
-const credentials = parseEnv(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local', 'utf8'))
+const credentials = parseEnv(readFileSync('D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local', 'utf8'))
 function env() {
   assert(new URL(config.NEXT_PUBLIC_SUPABASE_URL ?? '').hostname === DEV_HOST, '개발 프로젝트가 아닙니다')
   assert(credentials.VFC_STORY_DEV_COHORT === COHORT, '개발 검수 계정 묶음이 다릅니다')

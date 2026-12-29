@@ -8,13 +8,11 @@
 
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { BookOpen } from 'lucide-react'
 
 import { BundleFlow } from '@/components/csat/bundle/BundleFlow'
 import { CsatShell } from '@/components/csat/home/CsatShell'
-import { loadBoundJudgmentItem } from '@/app/api/csat/item/[slug]/judgment/bound-item'
 import { judgeFirstEligible } from '@/lib/csat/attempts/answer-server'
 import { bundleEntries, bundlesEnabled, getBundle, publicBundleOf, type ItemServerInfo } from '@/lib/csat/bundles/load'
 import { itemRevealDecision } from '@/lib/csat/embargo-gate'
@@ -26,7 +24,7 @@ import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadCsatItemExplain } from '@/lib/csat/learner'
 import { railExams } from '@/lib/csat/rail-data'
 import { teachingModelOf } from '@/lib/csat/teaching-contract'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { getGateLecture } from '@/lib/csat/method/gate-lectures'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -45,7 +43,6 @@ export default async function CsatBundlePage({ params }: { params: Promise<{ id:
 
   const viewer = await (await createClient()).auth.getUser().then((r) => r.data.user?.id ?? null).catch(() => null)
   const gate = await itemRevealDecision(def.items.map((x) => x.id))
-  const admin = createAdminClient() as unknown as SupabaseClient
   const info: Record<string, ItemServerInfo> = {}
   // 왼쪽 원문 열(기기 문제지) — 문항 화면과 같은 카탈로그(글자 없음 · D15). 빠진 문항 · 회차 · 문제지 주소만 보탠다
   let catalog: LearnerCatalog = (await loadSessionCatalog()).catalog
@@ -67,7 +64,6 @@ export default async function CsatBundlePage({ params }: { params: Promise<{ id:
     const held = gate.failed || gate.held.has(ref.id)
     // 첫 응답용 지도 — 문장 길이만(answer-split 의 initial). 보류 문항은 읽지 않는다
     const loaded = held ? null : await loadTheaterAnswer(item)
-    const bound = held ? null : await loadBoundJudgmentItem(admin, item.id, item.analysis_version ?? null)
     info[ref.id] = {
       label: `${item.exam_label} ${item.no}번`,
       analysisVersion: item.analysis_version ?? null,
@@ -80,7 +76,7 @@ export default async function CsatBundlePage({ params }: { params: Promise<{ id:
 
   return (
     <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 묶음</>}>
-      <BundleFlow bundle={bundle} signedIn={viewer != null} paperCatalog={catalog} entries={bundleEntries()} />
+      <BundleFlow bundle={bundle} signedIn={viewer != null} paperCatalog={catalog} entries={bundleEntries()} gateLecture={getGateLecture(bundle.typeId)} />
     </CsatShell>
   )
 }

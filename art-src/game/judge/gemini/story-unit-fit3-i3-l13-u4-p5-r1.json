@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u4-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 camera",
+    "fix": null,
+    "note": "문장에서 소개하는 파란색 카메라 하나만 화면 중앙에 종이 질감으로 깔끔하게 표현되었으며, 앞 쪽과 동일한 배경 규격 및 톤을 잘 유지하고 있습니다.",
+    "seen": [
+      "blue paper camera 1"
+    ],
+    "gaze": "사물 단독으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:34:14.614Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u4/p5.r1.png",
+    "image_sha256": "aaf9fd914d446c42b5d0fd59c54b794aae11ddddee96ba8a99dafe571f668bac",
+    "seconds": 9,
+    "tokens": 10007
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "story-unit-fit-feelings-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 양쪽 아가미가 각각 세 가닥이며 발은 발가락 구분 없는 둥근 형태다. 화면 안에 온전히 들어온 회색 비구름과 원화에 맞는 파란 종이 빗방울, 핍의 처진 입과 눈물 한 방울이 문장을 분명하게 표현한다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r4",
+    "date": "2026-12-24"
+  }
+}

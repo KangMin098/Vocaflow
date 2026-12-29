@@ -29,7 +29,10 @@ describe('soloReadGate — 낭독 없이', () => {
   it('모두 채우면 통과(낭독 칸이 없어도)', () => expect(soloReadGate(base())).toEqual({ ok: true, reasons: [] }))
   it('조건마다 따로 막는다', () => {
     expect(soloReadGate({ ...base(), kidsRightsOk: false }).reasons).toEqual(['kids_rights'])
-    expect(soloReadGate({ ...base(), layer: { ...layer, bands: ['5-6'] } }).reasons).toEqual(['usage'])
+    expect(soloReadGate({ ...base(), layer: { ...layer, bands: ['moon'] } }).reasons).toEqual(['usage'])
+    expect(soloReadGate({ ...base(), layer: { ...layer, bands: [] } }).reasons).toEqual(['usage'])
+    // 56차 §69: 섬 구간(자체 유닛 이야기)도 혼자 읽기 쓰임 구간이다
+    expect(soloReadGate({ ...base(), layer: { ...layer, bands: ['5-6'] } })).toEqual({ ok: true, reasons: [] })
     expect(soloReadGate({ ...base(), layer: { ...layer, usage_judges: [] } }).reasons).toEqual(['usage'])
     expect(soloReadGate({ ...base(), layer: { ...layer, point_only: [] } }).reasons).toEqual(['premeet.point_only'])
     expect(soloReadGate({ ...base(), layer: { ...layer, text_picture_judges: [j(pagesSha, 'reject')] } }).reasons).toEqual(['text_picture'])
@@ -74,5 +77,31 @@ describe('재고 — 혼자 읽기 책은 열린 바다에만', () => {
   })
   it('관문으로 개발 발행되지 않았으면 gate 로 막힌다', () => {
     expect(unmet(sb({ devGates: [] }), 'dev')).toEqual(['gate'])
+  })
+})
+
+describe('56차 §69 — 섬 구간 혼자 읽기(섬 4~6 자체 유닛 이야기 · 소리 전)', () => {
+  const sb = (over: Partial<StockBook> = {}): StockBook => ({
+    bookId: 'u1', title: 'Help Me Find a Crayon', island: 4, status: 'draft', release: 'dev', ageBand: 'kids', licenseOk: true, narration: null, usage: null, seaStage: null, wordCount: 40,
+    open: { kind: 'solo_read', ok: true, reasons: [] }, soloBands: ['3-4'], devGates: ['solo_read'], meaningLemmas: ['crayon'], premeetWords: [], nameWords: [], ...over,
+  })
+  it('그 섬 구간 줄에 들고 그 섬 아이에게만 고를 수 있다(열린 바다에는 들지 않는다)', () => {
+    expect(bandsOf(sb())).toEqual(['da'])
+    const [d] = devOpenOf([sb()])
+    expect(d).toMatchObject({ kind: 'solo_read', narrationSets: [], usageBands: ['3-4'], groups: ['다'] })
+    expect(devOpenForIsland([d], 4)).toHaveLength(1)
+    expect(devOpenForIsland([d], 5)).toEqual([])
+    expect(devOpenForIsland([d], 3)).toEqual([])
+  })
+  it('섬 6 책은 5-6 구간 · 라(섬 6) 줄', () => {
+    const [d] = devOpenOf([sb({ island: 6, soloBands: ['5-6'] })])
+    expect(bandsOf(sb({ island: 6, soloBands: ['5-6'] }))).toEqual(['ra_island'])
+    expect(devOpenForIsland([d], 6)).toHaveLength(1)
+  })
+  it('층 구간이 그 섬과 맞지 않으면 어느 섬 줄에도 들지 않는다', () => {
+    expect(bandsOf(sb({ island: 4, soloBands: ['5-6'] }))).toEqual([])
+  })
+  it('운영 기준으로는 열리지 않는다(낭독 조건 그대로)', () => {
+    expect(unmet(sb({ release: 'prod', status: 'approved' }), 'prod')).toContain('narration')
   })
 })

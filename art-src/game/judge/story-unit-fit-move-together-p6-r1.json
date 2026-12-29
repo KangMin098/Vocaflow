@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-move-together-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍이 눈을 감고 침대에 누워 자며 엄마가 곁에 서 있어 문장과 일치한다. 엄마와 침대의 모양·색이 원화와 일치하고 종이 공예 질감도 자연스럽다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

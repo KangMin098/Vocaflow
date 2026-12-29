@@ -1,0 +1,74 @@
+{
+  "story-unit-fit3-i3-l12-u4-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "baby 원화와 같은 흰 배내옷 아기 아홀로틀이 앉아 두 팔을 들고 입을 크게 벌려 웃는다. 장난감·말풍선·어른 없음, 바탕만 민트 벽·나무 바닥으로 바뀜.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "baby axolotl 1"
+    ],
+    "gaze": "아기가 정면을 보고 웃음 — 대상이 하나뿐인 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p8.r1.png",
+    "image_sha256": "085c882427a5a9af095a53a2f8fc65341094f48e9cab7151bb3a309f5a17b201",
+    "list": {
+      "must": [
+        "baby (baby master), exactly 1, sitting, big happy smile"
+      ],
+      "not": [
+        "grown-up characters",
+        "toys",
+        "speech bubble",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+        "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+        "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+        "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+        "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+      ]
+    },
+    "question": {
+      "prompt_ko": "물고기는 어느 그림에 있었나요?",
+      "target": "fish",
+      "choicePages": [
+        3,
+        4,
+        5
+      ],
+      "answerPage": 4
+    }
+  }
+}

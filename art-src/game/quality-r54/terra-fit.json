@@ -1,0 +1,49 @@
+{
+  "input_sha256": "64fe0988dd19b6a02a35d59fac9ee6ca2a0a75f3b9735c971b32b056807fb277",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "display_verdict": "PASS",
+  "screen_r41_verdict": "HOLD",
+  "checks": {
+    "tomato_fit": "양쪽 크기 초기·재시도·완료 6장 모두 토마토가 카드 안에 들어오며 하단 테두리와 손 배지를 가리지 않고 식별된다.",
+    "feedback_visual": "재시도에서 선택 카드가 흐려지고 완료에서 정답 체크가 표시된다. 정지 화면 관찰이다.",
+    "r41": "평면 곰과 골대가 입체 토마토 옆에 있어 화면 전체 재료·깊이의 통일성은 보류한다.",
+    "binding_mismatches": []
+  },
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/tomato-fit/fit-0.jpg",
+      "sha256": "344d6d853dd4dd6b61429ef72f5fe287907f2bf6d3cc2d3ca5543020300eb8c9"
+    }
+  ],
+  "capture_bindings": [
+    {
+      "path": "output/course-r43/r2/tomato-fit/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "9603683f270a910a8e93f115786240a077f8caa7f1bbf8b5128a4a0e551b77c5"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-fit/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "aab1c2f089b94c1a4e158e216551166858b718115c872d69e8859c923567f891"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-fit/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "b01e4bbdcb2ac99b200a888e1bf2954e97814f79e66f8e862b7bd3a14aac1569"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-fit/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "530d682377dcb3e51ada6bc3abe1cef7fbf67ad568e87e79607d2f43ec1df866"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-fit/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "79984f075f43aa3ee65166d9e9b23936cd3f67c3ad9ccae770cda84beb3ae5a4"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-fit/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "f2b39a390e0c41df82d585d5166c94bbc3600f9961f2d5c612e487b6c9dd7f40"
+    }
+  ],
+  "limitations": [
+    "6개 정지 화면 표시 검토이며 실제 터치·채점·음성·계정·실기기 검증은 아니다."
+  ]
+}

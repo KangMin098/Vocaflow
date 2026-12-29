@@ -1,6 +1,6 @@
 // apps/web/src/components/csat/TrapAtlas.tsx
 //
-// **오답 지도 — 「평가원은 오답을 아홉 가지 방법으로 만든다」를 세어서 보여 주는 조작면.**
+// **오답 지도 — 「평가원은 오답을 몇 가지 방법으로 만드는가」를 세어서 보여 주는 조작면.**
 //
 // ── 이 화면이 대체하는 것 ─────────────────────────────────────────────
 // 전에는 `/csat` 첫 화면이 유형 카드 26장이었고, 카드마다 분석 산문 두 줄이 잘려 들어 있었다.
@@ -362,7 +362,7 @@ export function TrapAtlas({
         </p>
       ) : (
         <p className="mt-3 break-keep text-xs leading-relaxed text-[var(--t3)]">
-          <span aria-hidden>◆</span> 는 {cover.minTypes}개 이상의 유형에 걸쳐 나오는 함정입니다 — 유형을 바꿔도
+          <span aria-hidden>◆</span> 는 {cover.minTypes}개 이상의 유형에서 거듭 나오는 함정입니다 — 유형을 바꿔도
           같은 수법이 옵니다. <span aria-hidden>◇</span> 는 몇몇 유형에만 나옵니다.
           {base
             ? ' 오른쪽 배수는 전체 기출의 오답 분포와 견준 값입니다 — ×가 클수록 이 유형에서 유난한 함정입니다.'

@@ -210,10 +210,10 @@ async function checkSystemForms(page, origin, out, width, actions, fail, phase) 
 }
 try {
   if (process.env.GOAL_LIVE_URL) {
-    req('dotenv').config({ path: 'D:/workspace/Vocaflow-main-serving/apps/web/.env.local', quiet: true })
+    req('dotenv').config({ path: 'D:/workspace/projects/vocaflow/main/apps/web/.env.local', quiet: true })
     for (const file of [
-      'D:/workspace/Vocaflow-main-serving/.env.lcp-story-dev-e2e.local',
-      'D:/workspace/Vocaflow-main-serving/apps/web/.env.lcp-story-dev-e2e.local',
+      'D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local',
+      'D:/workspace/projects/vocaflow/main/apps/web/.env.lcp-story-dev-e2e.local',
     ])
       if (fs.existsSync(file)) req('dotenv').config({ path: file, quiet: true })
     let state = process.env.GOAL_LIVE_STATE

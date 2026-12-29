@@ -1,0 +1,280 @@
+{
+  "previous": "reviews-35.json",
+  "reviewScope": "Visual samples only. No independent continuous audio verification or confirmed public rights. Unchanged decisions inherited. Not an upload instruction.",
+  "actualModels": [
+    null,
+    null
+  ],
+  "films": [
+    {
+      "storyId": "unit-fit-move-together",
+      "sha256": "e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2",
+      "object": "v1/i-run-and-i-sit-2d-v2.mp4",
+      "priorSha": "e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "Original. Enlarged view shows bread top meeting mouth and bite marks. Independent judgment of contact over time pending.",
+      "release": false,
+      "edition": {
+        "bookId": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+        "bundleId": "eae9a5ef-4f65-473a-8efd-3d2b53cef777",
+        "revision": 2,
+        "elementsSha256": "9d2ba960e355ebd740e7812adba3a046d2a160ee4204b93d7ecf67ec79313866"
+      }
+    },
+    {
+      "storyId": "unit-fit-big-small",
+      "sha256": "07012745a068514145db502c303620b9b123f27b09486d0a20893307797b55d3",
+      "object": "v1/big-small-r2-07012745a0685141.mp4",
+      "priorSha": "42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "v1. Small box brought into focus on landing. Check airborne interval and cropped horse legs at 28–30 s.",
+      "release": false,
+      "edition": {
+        "bookId": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+        "bundleId": "80ccc3b8-83f8-4a1a-bb2d-a7c6d78790f4",
+        "revision": 2,
+        "elementsSha256": "4dd6383b64948c2569391d2164a90da0077c2a4842f68ec0d7a9a47043694096"
+      }
+    },
+    {
+      "storyId": "unit-fit-my-family",
+      "sha256": "a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda",
+      "object": "v1/we-are-a-family-2d-v1.mp4",
+      "priorSha": "a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "4·5쪽 clear 없음. 발화가 들려도 판본 근거로 대체 불가.",
+      "release": false,
+      "edition": {
+        "bookId": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+        "bundleId": "f36fe08b-a9d0-4ad4-94cb-1f2e1c19b69a",
+        "revision": 2,
+        "elementsSha256": "ea2a4b279a5b2414d8347db245e56162210b76013fb3d67d9258625167243cef"
+      }
+    },
+    {
+      "storyId": "unit-fit-dress-up",
+      "sha256": "08cfb16fb9f1a60b158b68e298866aff18173380d7b9efef8b832517b1865cfe",
+      "object": "v1/dress-up-r3-08cfb16fb9f1a60b.mp4",
+      "priorSha": "08cfb16fb9f1a60b158b68e298866aff18173380d7b9efef8b832517b1865cfe",
+      "intermediateSha": null,
+      "priority": true,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "Hat and two yellow shoes legible separately before page turns. Chrome 1x, 6 lines, 19 s heard, 30 s shown.",
+      "release": false,
+      "edition": {
+        "bookId": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+        "bundleId": "81cd9c89-faa3-4ac1-8366-abf7be4e0cff",
+        "revision": 3,
+        "elementsSha256": "f70d43057ec25de3524bbbd4426b2b610fe23441755c893614f6260ff626aeb8"
+      }
+    },
+    {
+      "storyId": "unit-fit-warm-cold",
+      "sha256": "52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea",
+      "object": "v1/a-hot-cup-2d-v1.mp4",
+      "priorSha": "52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "10.3–14.3 컵과 해, 21.3–24.3 두 컵 구분.",
+      "release": false,
+      "edition": {
+        "bookId": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+        "bundleId": "816bd532-5ef9-4404-8be2-cfb9e18961e1",
+        "revision": 2,
+        "elementsSha256": "5802d8bb7342c56f2495367142aa012244d0315652016f2551f5563fbe1a7b54"
+      }
+    },
+    {
+      "storyId": "unit-fit-feelings",
+      "sha256": "679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217",
+      "object": "v1/rain-or-sun-2d-v1.mp4",
+      "priorSha": "679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "10.9–14.9 비와 표정, 26.1–30.2 케이크와 미소 대응.",
+      "release": false,
+      "edition": {
+        "bookId": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+        "bundleId": "543fbe82-b1be-41e5-867d-6efe77081037",
+        "revision": 2,
+        "elementsSha256": "e8413cbac196c3d45e913340ad6062916dbdc387ff3ea193fd5c2668d1427940"
+      }
+    },
+    {
+      "storyId": "unit-fit-animals",
+      "sha256": "62dd9fd5be86cc79dc28dcdf8a6e1d55c6327b384f2bcb398e1bdc6c01ecd52b",
+      "object": "v1/animals-r2-62dd9fd5be86cc79.mp4",
+      "priorSha": "46319bec09be59f1eea4701b8fb49cb0ab9d76f739f32c575a2702f0368e6803",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "FAIL",
+      "evidence": "v4. Two visual reviews identify one fish by scale pattern and tail. Fold starts after question, but page turn changes framing and tail may disclose answer early. Retain prior FAIL.",
+      "release": false,
+      "edition": {
+        "bookId": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+        "bundleId": "dfd4dfa3-e39c-45a5-85c4-70a4dff459b1",
+        "revision": 2,
+        "elementsSha256": "8ee0e82330480fb18f951b8e04396a6a8cb8f1fec1ad47281b817e7fe74c4c52"
+      }
+    },
+    {
+      "storyId": "unit-fit-body-friends",
+      "sha256": "9217e039c749553f2ac43171454b079ad9fae0d57a90e7cd3fccab7c13a8104a",
+      "object": "v1/body-friends-r2-9217e039c749553f.mp4",
+      "priorSha": "6d819ef3db0d43ce8f365ad603f690fd36b6e39431441b20a13ab94b45c7d02f",
+      "intermediateSha": "867fe70a6f388f5b72cce99113a9fb38c064b34fec0641cee09008fab4a05eea",
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "v3. Blink and paired light distinguish eyes. Mouth closer, eyes still visible. Check hand to foot occlusion through turn.",
+      "release": false,
+      "edition": {
+        "bookId": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+        "bundleId": "41a90264-4611-4687-9355-d65511dbab5d",
+        "revision": 2,
+        "elementsSha256": "55f2a6d62948c3685d35d216246daab7ee9108c2b27ddc93472d7963bd615068"
+      }
+    },
+    {
+      "storyId": "unit-fit-breakfast",
+      "sha256": "beab56ee35ec278226c62b65cb6df184996ff6e31d800d1a9422dcef23679dc1",
+      "object": "v1/breakfast-r2-beab56ee35ec2782.mp4",
+      "priorSha": "54faae10f73ebb224832d319a2dc798a413a295a1162236b3d7fd1d9097372b2",
+      "intermediateSha": "a100ee24f336234c18b98627d2c407aac2a4a71238f8fef2fbb13b20632fa98e",
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "v4. Table visible through drinking water. Two reviewers distinguish it from milk. Horizontal boundary conspicuous. Solo and shared cake distinct.",
+      "release": false,
+      "edition": {
+        "bookId": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+        "bundleId": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+        "revision": 2,
+        "elementsSha256": "d44dd83657207f7575829b02c02cbf3aa37f62643f683af6eb82f42baaeb7681"
+      }
+    },
+    {
+      "storyId": "unit-fit-colors",
+      "sha256": "e44d8e72883abe32a182ba3f363c5afb7b6feb9df76bd1a1fa9757ae88c82dec",
+      "object": "v1/colors-r2-e44d8e72883abe32.mp4",
+      "priorSha": "3308a1f485882b3d7080102e1d5fbd466d5564a58357cb49a4ae7a783bdabb4e",
+      "intermediateSha": "b739e0d2b94ceed45787bd84a4f2f22b298c5bfead3e4321da8e392528e8a804",
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "v4. Ordered moving reflections, including grey band across white. Independent listening to confirm timing outstanding.",
+      "release": false,
+      "edition": {
+        "bookId": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+        "bundleId": "e62cd349-880e-436f-9483-640fa0ab0930",
+        "revision": 2,
+        "elementsSha256": "4cd83d73685be5dad8cac7d6f7000e30b0b1ae34a88abf9f5012169389205707"
+      }
+    },
+    {
+      "storyId": "unit-fit-feet-go",
+      "sha256": "0f277777d0b8325c938e1aee9527316cd1fb14e9e510cb97b22248d24d7a7b89",
+      "object": "v1/feet-go-r3-0f277777d0b8325c.mp4",
+      "priorSha": "2eb3bf7d913a5a3e610da76942655c111a66a510784f193639dac4564e617b88",
+      "intermediateSha": "5aa2e876e5d033348da61e1a914adb987d66e12264a7c8e58c1e8baa268e023b",
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "v3. Alternating strides replace fixed leading foot. Overlap hides one foot, supporting leg not consistently evident in samples.",
+      "release": false,
+      "edition": {
+        "bookId": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+        "bundleId": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
+        "revision": 3,
+        "elementsSha256": "3444f4660ae3af2f01d8364ff710c3f994f478451a7a3afcda904eb419cf4b75"
+      }
+    },
+    {
+      "storyId": "unit-fit-hands-help",
+      "sha256": "f3999fb7742c855c8a4a5eb126079625b50578bcd27533585a322c0dc7f9ccfd",
+      "object": "v1/hands-help-r3-f3999fb7742c855c.mp4",
+      "priorSha": "646d4c8c074c46ff821cb73ef9cf41afd66fd325b18c3f4617637fede7496dae",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "v3. Arm rises in two phases. Samples support direction, not full elbow continuity. No grasp added to seeing cup or cake.",
+      "release": false,
+      "edition": {
+        "bookId": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+        "bundleId": "2e299f40-080c-4ed7-952f-747a3f737144",
+        "revision": 3,
+        "elementsSha256": "ea64278e6c4023162b3e160455212310906e9f0e5f5e88111232a2fba3c361ff"
+      }
+    },
+    {
+      "storyId": "unit-fit-my-room",
+      "sha256": "b9de6fd08822ee3d04cf32bd48ee5506d0525b6585694751c315cc586667d089",
+      "object": "v1/my-room-r3-b9de6fd08822ee3d.mp4",
+      "priorSha": "b9de6fd08822ee3d04cf32bd48ee5506d0525b6585694751c315cc586667d089",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "19.8–23.93 상자와 고양이, 26.4–28.84 고양이 단독 식별.",
+      "release": false,
+      "edition": {
+        "bookId": "a674b938-46e9-47fd-bc27-786ca062b036",
+        "bundleId": "954f1ec1-1db4-45ff-bd97-483093181559",
+        "revision": 3,
+        "elementsSha256": "40d63c6ae40e9f42f976f87d35e78de3f768567db6ef13d9536ed5be6b4389ca"
+      }
+    },
+    {
+      "storyId": "unit-fit-numbers",
+      "sha256": "4a36267b27896735775feaf4c5dae92d62bf123ef553255a0a4b5c1d300451df",
+      "object": "v1/numbers-r3-4a36267b27896735.mp4",
+      "priorSha": "4a36267b27896735775feaf4c5dae92d62bf123ef553255a0a4b5c1d300451df",
+      "intermediateSha": null,
+      "priority": true,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "v7. Two sample reviews distinguish silhouettes, contact shadows and counts. Chrome 1x, 6 lines, 17 s heard, 30 s shown.",
+      "release": false,
+      "edition": {
+        "bookId": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+        "bundleId": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+        "revision": 3,
+        "elementsSha256": "fa2349b81f1761a62725eb76d22bf18bbfa9ecc33cd21541aaf1d11f678dc84f"
+      }
+    },
+    {
+      "storyId": "unit-fit-sky-things",
+      "sha256": "21a5ddab644f65f07f7a656a6e19cbc839e24b4961c7dbbc9b727b8b719676f5",
+      "object": "v1/sky-things-r3-21a5ddab644f65f0.mp4",
+      "priorSha": "21a5ddab644f65f07f7a656a6e19cbc839e24b4961c7dbbc9b727b8b719676f5",
+      "intermediateSha": null,
+      "priority": false,
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "24.07–25.59 밤의 달걀, 27.4–29.23 낮의 달걀로 질문과 답 분리.",
+      "release": false,
+      "edition": {
+        "bookId": "09153631-171d-4fcd-9961-f96d77b0f49c",
+        "bundleId": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+        "revision": 3,
+        "elementsSha256": "be5e4c77db5ff0d6e499e389c43afa57071c2a05dcb2f8359b1710966fc51895"
+      }
+    }
+  ]
+}

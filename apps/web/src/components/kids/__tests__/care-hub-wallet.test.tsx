@@ -82,7 +82,7 @@ describe('동료 돌보기 — 허브 한 지갑', () => {
   it('허브 밖에서는 돌보기 제목 옆에 금화가 보이고, 허브 안에서는 숨는다', () => {
     const growth = growthWith(0)
     act(() => root.render(<Buddy growth={growth} />))
-    expect(host.querySelector('#play-care-title em')!.textContent).toContain('금화')
+    expect(host.querySelector('#play-care-title em')!.textContent).toContain('Coins')
     act(() => root.render(<HubWalletProvider shown><Buddy growth={growth} /></HubWalletProvider>))
     expect(host.querySelector('#play-care-title em')).toBeNull()
     // 간식 가격표는 그대로

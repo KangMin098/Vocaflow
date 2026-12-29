@@ -1,0 +1,57 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 11, "date": "2026-12-22" },
+  "prop-rainbow": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Five felt/cardstock bands with visible thickness and two thick felt clouds; warm soft top light consistent with ref-props. Alpha is one main component (only 1px alpha=1 specks at the border); clean on teal and dark. Ground shadow under clouds is slightly pale beige (alpha <=60), barely visible on dark only."
+  },
+  "prop-tag": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Thick cream cardstock tag with visible edge thickness, punched hole and twisted red string; face is fully blank. Rendering is a bit more photographic than ref-props but light and saturation fit. 10 tiny extra components are alpha<=5 dust, invisible; edges clean on teal and dark, hole is properly transparent."
+  },
+  "prop-ribbon": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Torn cream paper tape with fibrous ragged ends and a lit top edge, blank. Single main component (4 one-pixel specks). The thin bright line on the long top edge reads as lit paper thickness rather than a matte halo; fibrous white at the torn ends is natural."
+  },
+  "paper-grain": {
+    "verdict": "fail",
+    "checks": { "paper": false, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "grain-crop: do not build the tile from four flipped copies; make it seamless with an offset-and-crossfade (or larger crop wrapped with a soft blend), and widen contrast to about 225-255 (sd ~5) so the grain is visible under multiply.",
+    "note": "Wrap seams are numerically zero, but the tile is an exact left-right and top-bottom mirror (mirror diff 0.000), so the 2x2 tiling shows a kaleidoscope cross/diamond motif and a darker band along the tile boundary (row mean 244.1 vs 246.0 centre). Contrast is only 241-248 (sd 0.9), so under multiply it is almost a flat 4% grey tint and does not read as paper grain."
+  },
+  "prop-gull": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Folded cream felt-paper gull with layered grey wing tips, yellow beak, dot eye; visible creases and layer thickness. Exactly one alpha component, none touching the border; clean on dark background."
+  },
+  "prop-crab": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Layered coral-red cardstock crab with segmented legs, raised waving claw, stalk eyes; generic friendly design, not a known character. Edges clean on dark and teal; the small separate components are intentional sand crumbs at the feet (largest 439px) forming a ground contact, not floating debris."
+  },
+  "prop-fruit": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Red felt/cardstock apple built from overlapping gores with visible cut edges, rolled kraft-paper stem and felt leaf; matte, no shine. Single alpha component, dark soft contact shadow, clean edges at 3x."
+  },
+  "prop-bookblank": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Front cover is a flat, square-on, completely blank cream rectangle suitable for an overlaid cover image; red cloth spine on the left, stacked page edges top/right, felt grass mound with thickness. Clean edges on teal and dark (only alpha=1 specks at the border)."
+  },
+  "map-sea-bg7.r2": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Regenerate the sea from scratch instead of inpainting over the old discs: open papercraft sea with continuous wave layers, the cream dotted route passing seven unmarked empty places, no circles, rings, patches or outlines of any kind.",
+    "note": "The mint discs were removed but faint pale ring outlines remain at all seven spots, and the fill shows vertical seams where wave lines break and misalign through the old disc centres (clearly visible at 2x). Some route dots fade into the ghost rings, so the redraw is not a clean open sea."
+  }
+}

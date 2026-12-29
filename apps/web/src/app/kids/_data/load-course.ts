@@ -3,11 +3,12 @@ import 'server-only'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createClient } from '@/lib/supabase/server'
-import { activityWords, courseAssets, isCourseReady, isKidsAsset, isQuizReady, quizAssets, type KidsAvailability, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
+import { activityWords, isCourseReady, isKidsAsset, isQuizReady, type KidsAvailability, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
 import { publicKidsQuiz, publicQuizQuestion } from './quiz-catalog'
 import { loadPlayCatalog } from './bundle-server'
 import { catalogCourse, catalogQuiz } from './bundles'
 import { withReadAlong } from './read-along-overlay'
+import { courseGateAssets, courseMediaReady, mediaGateOf, mediaPresent, quizGateAssets, type MediaGate } from './media-gate'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 /** 따라 읽기 표(service role 전용)는 표시 보강만 — 실패하면 원래 코스 그대로. */
@@ -22,6 +23,12 @@ export interface KidsDictionarySource {
       }
     }
   }
+}
+
+/** 파일 관문: 기본은 모든 소리·그림이 있어야 연다. 개발 채널은 소리 없는 자리를 조용히 두고 연다(그림·형식은 그대로 요구). */
+function mediaReady(assets: readonly string[], gate: MediaGate): boolean {
+  if (!assets.every(isKidsAsset)) return false
+  return courseMediaReady(assets.filter(asset => !mediaPresent(asset, a => existsSync(join(process.cwd(), 'public', a)))), gate)
 }
 
 /** Both query-side restriction and result-side assertion are intentional. NULL is not approved. */
@@ -48,23 +55,23 @@ async function selectSafeCourses(source: KidsDictionarySource, courses: readonly
 }
 
 /** A shelf uses the same live approval/media gate in two batched dictionary reads. */
-export async function loadKidsCourses(courseIds: readonly string[], revisions: ReadonlyMap<string,string> = new Map()): Promise<KidsCourse[]> {
+export async function loadKidsCourses(courseIds: readonly string[], revisions: ReadonlyMap<string,string> = new Map(), childId?: string): Promise<KidsCourse[]> {
   const requested = new Set(courseIds)
   try {
-    const catalog = await loadPlayCatalog()
-    const candidates = catalog.courses.filter(course=>requested.has(course.id)).map(course=>catalogCourse(catalog,course.id,revisions.get(course.id))).filter((course):course is KidsCourse=>!!course).filter(course=>courseAssets(course).every(asset=>isKidsAsset(asset)&&existsSync(join(process.cwd(),'public',asset))))
+    const catalog = await loadPlayCatalog(childId)
+    const candidates = catalog.courses.filter(course=>requested.has(course.id)).map(course=>catalogCourse(catalog,course.id,revisions.get(course.id))).filter((course):course is KidsCourse=>!!course).filter(course=>mediaReady(courseGateAssets(course),mediaGateOf(catalog.channel)))
     if (!candidates.length) return []
     return await withReadAlong((await selectSafeCourses(await createClient() as unknown as KidsDictionarySource, candidates)).courses, readAlongSource)
   }
   catch { return [] }
 }
 
-export async function loadKidsCourse(courseId?: string, revision?: string): Promise<KidsAvailability> {
+export async function loadKidsCourse(courseId?: string, revision?: string, childId?: string): Promise<KidsAvailability> {
   if (courseId !== undefined && !courseId) return { course: null, reason: 'content_pending' }
   try {
-    const catalog = await loadPlayCatalog()
+    const catalog = await loadPlayCatalog(childId)
     const candidates = courseId ? [catalogCourse(catalog, courseId, revision)].filter((course): course is KidsCourse => !!course) : catalog.courses
-    const withMedia = candidates.filter(course => courseAssets(course).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset))))
+    const withMedia = candidates.filter(course => mediaReady(courseGateAssets(course), mediaGateOf(catalog.channel)))
     if (withMedia.length === 0) return { course: null, reason: 'content_pending' }
     const result = await selectSafeCourse(await createClient() as unknown as KidsDictionarySource, withMedia)
     return result.course ? { ...result, course: (await withReadAlong([result.course], readAlongSource))[0] } : result
@@ -90,12 +97,13 @@ export async function selectSafeQuiz(source: KidsDictionarySource, quiz: KidsUni
   } catch { return { quiz: null, reason: 'source_unavailable' } }
 }
 
-export async function loadKidsUnitQuiz(unitId: string, revision?: string): Promise<QuizAvailability> {
+export async function loadKidsUnitQuiz(unitId: string, revision?: string, childId?: string): Promise<QuizAvailability> {
   try {
-  const authored = catalogQuiz(await loadPlayCatalog(), unitId, revision)
+  const catalog = await loadPlayCatalog(childId)
+  const authored = catalogQuiz(catalog, unitId, revision)
   if (!authored) return { quiz: null, reason: 'content_pending' }
   const quiz = publicKidsQuiz(authored)
-  if (!quizAssets(quiz).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset)))) return { quiz: null, reason: 'content_pending' }
+  if (!mediaReady(quizGateAssets(quiz), mediaGateOf(catalog.channel))) return { quiz: null, reason: 'content_pending' }
   return await selectSafeQuiz(await createClient() as unknown as KidsDictionarySource, quiz)
   } catch { return { quiz: null, reason: 'source_unavailable' } }
 }

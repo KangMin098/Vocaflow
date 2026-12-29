@@ -18,10 +18,8 @@ import { Award, ChevronLeft, ChevronRight, Landmark, Lock, Mic, Route, Sparkles,
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { seoulDay, type PlayGrowth } from '@/lib/play-content/growth'
 import { balancedColumns, buildMuseum, compactDonated, compactSeen, curatorLine, donatedFromSeenSlots, donationBatch, donationCheck, donationPlaced, donationSpeech, dropTarget, goalLine, hallAwaiting, hallClaimable, hallNeighbors, hallOfWord, hallSeenId, markSeen, museumDonatedKey, museumGoal, museumPreview, museumQuiz, museumRevivedKey, museumSeenKey, museumSentence, museumTour, newlyCompleted, newlyDonated, newlyFilled, openHalls, parseRevived, parseSeen, reviveQuestion, reviveWord, serializeRevived, stripEdges, swipeStep, visibleSlotCount, walkDirection, WING_ROW, type MuseumHall, type MuseumHallId, type MuseumSlot, type SentenceCheck, type TourQuestion } from '@/lib/play-content/museum'
-import { specimenCaption } from '@/lib/play-content/museum-specimen'
 import { PLAY_WORDS } from '@/lib/play-content/words'
 import type { CompanionState } from '@/lib/play-content/companions'
-import { josa } from '@/lib/play-content/josa'
 import { wordAct, type WordAct } from '@/lib/play-content/pet-play'
 import { canSpeakEnglish, speakEnglish, subscribeVoices } from '@/lib/play-content/speak'
 import { MuseumOwl, SpecimenArt } from './MuseumSpecimen'
@@ -66,17 +64,16 @@ const reducedMotion = () => { try { return window.matchMedia?.('(prefers-reduced
  * 빛이 바랜 전시물(faded)은 그림을 흐리게, 낱말 이름을 감춰 두고 누르면 「다시 만나기」로 간다. 오늘 되찾은 전시물은 반짝인다.
  */
 function ExhibitCase({ slot, order, fresh, faded, revived, relit, pending, delay, active, onPick }: { slot: MuseumSlot; order: number; fresh: boolean; faded: boolean; revived: boolean; relit: boolean; pending: boolean; delay?: CSSProperties; active: boolean; onPick: () => void }) {
-  const caption = slot.word ? specimenCaption(slot.word) : null
   const art = <SpecimenArt word={slot.word} size={72} filled={slot.filled} />
   const inspectable = slot.filled && !!slot.word
   const label = pending
-    ? `${slot.word} — 기증 카드를 받침대에 놓으러 가기`
-    : faded ? `빛이 바랜 전시물 ${order}번 — 듣고 다시 찾기` : `${slot.word}${caption ? ` ${caption}` : ''}${relit ? ' 기억 기록된 전시물' : revived ? ' 다시 반짝이는 전시물' : ''} 살펴보기`
+    ? `${slot.word} — place card`
+    : faded ? `Faded stand ${order} — listen and find` : `${slot.word}${relit || revived ? ' — shining' : ' — look'}`
   // 직접 기증 전(pending): 받침대는 비어 있고 진열품 자리만 점선 — 아이가 의식에서 카드를 놓아야 진열이 확정된다
   if (pending) return <li className="play-museum-case" data-pending style={delay}>
     <button type="button" className="play-museum-case-art" aria-label={label} onClick={onPick}>{art}</button>
     <span className="play-museum-plinth" aria-hidden="true" />
-    <span className="play-museum-label play-museum-label-empty break-keep"><span lang="en">{slot.word}</span><small className="play-museum-ko">기증을 기다려요</small></span>
+    <span className="play-museum-label play-museum-label-empty break-keep"><span lang="en">{slot.word}</span><small className="play-museum-ko" lang="en">Place me!</small></span>
   </li>
   return <li className="play-museum-case" data-filled={slot.filled || undefined} data-dim={faded || undefined} data-revived={revived || undefined} data-relit={relit || undefined} data-reveal={fresh || undefined} data-active={active || undefined} style={delay}>
     {relit && <span className="play-museum-relight" aria-hidden="true" />}
@@ -88,12 +85,12 @@ function ExhibitCase({ slot, order, fresh, faded, revived, relit, pending, delay
       : <span className="play-museum-case-art" aria-hidden="true">{art}</span>}
     <span className="play-museum-plinth" aria-hidden="true" />
     {faded
-      ? <span className="play-museum-label play-museum-label-dim break-keep"><small className="play-museum-ko">빛이 바랜 전시물</small></span>
+      ? <span className="play-museum-label play-museum-label-dim break-keep"><small className="play-museum-ko" lang="en">Faded</small></span>
       : inspectable
-        ? <span className="play-museum-label"><span lang="en">{slot.word}</span>{relit ? <small className="play-museum-recorded break-keep">기억 기록</small> : revived ? <small className="play-museum-ko break-keep">다시 반짝여요</small> : caption && <small className="play-museum-ko break-keep">{caption}</small>}</span>
+        ? <span className="play-museum-label"><span lang="en">{slot.word}</span>{relit ? <small className="play-museum-recorded break-keep" lang="en">Remembered</small> : revived && <small className="play-museum-ko break-keep" lang="en">Shining!</small>}</span>
         : slot.filled
-          ? <span className="play-museum-label break-keep"><small className="play-museum-ko">기억한 낱말</small></span>
-          : <span className="play-museum-label play-museum-label-empty break-keep">{slot.word ? '아직 못 만난 낱말' : '빈 받침대'}</span>}
+          ? <span className="play-museum-label break-keep"><small className="play-museum-ko">Remembered</small></span>
+          : <span className="play-museum-label play-museum-label-empty break-keep"><span lang="en">{slot.word ? 'Not yet' : 'Empty'}</span></span>}
   </li>
 }
 
@@ -103,7 +100,7 @@ function ExhibitSentence({ word, canSpeak }: { word: string; canSpeak: boolean }
   if (!sentence) return null
   return <p className="play-museum-sentence">
     <span lang="en">{sentence}</span>
-    {canSpeak && <button type="button" className="play-museum-listen break-keep" onClick={() => speakEnglish(sentence)}><Volume2 size={20} aria-hidden="true" /> 예문 듣기</button>}
+    {canSpeak && <button type="button" className="play-museum-listen break-keep" onClick={() => speakEnglish(sentence)}><Volume2 size={20} aria-hidden="true" /> <span lang="en">Listen</span></button>}
   </p>
 }
 
@@ -147,21 +144,21 @@ function ReviveDetail({ hall, word, say, recall, onRevived, onRecorded, onOpen, 
     if (choice === word) { setSolved(true); sfx('chime'); onRevived(word) }
     else { setWrong(list => list.includes(choice) ? list : [...list, choice]); sfx('tap') }
   }
-  return <div className="play-museum-detail play-museum-revive" role="region" aria-label="빛이 바랜 전시물 다시 만나기" data-record={record ?? undefined}>
+  return <div className="play-museum-detail play-museum-revive" role="region" aria-label="Faded stand" data-record={record ?? undefined}>
     <div className="play-museum-detail-head">
-      <p className="play-museum-revive-title break-keep"><b>빛이 바랜 전시물</b>{mode === 'listen'
-        ? '오랜만이라 흐려졌을 뿐, 전시물은 그대로예요. 소리를 듣고 이 진열품을 찾아 주면 다시 반짝여요.'
+      <p className="play-museum-revive-title break-keep"><b lang="en">Faded</b><span lang="en">{mode === 'listen'
+        ? 'Listen and find it. It will shine again.'
         : mode === 'read'
-          ? '오랜만이라 흐려졌을 뿐, 전시물은 그대로예요. 낱말을 읽고 맞는 그림을 찾아 주면 다시 반짝여요.'
-          : '오랜만이라 흐려졌을 뿐, 전시물은 그대로예요. 놀이에서 이 낱말을 다시 만나면 반짝여요.'}</p>
-      {mode === 'listen' && say && <button type="button" className="play-museum-listen break-keep" onClick={() => say(word)}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>}
-      <button type="button" className="play-museum-close break-keep" onClick={onClose}>닫기</button>
+          ? 'Read and find the picture. It will shine again.'
+          : 'Play with this word again to make it shine.'}</span></p>
+      {mode === 'listen' && say && <button type="button" className="play-museum-listen break-keep" onClick={() => say(word)}><Volume2 size={20} aria-hidden="true" /> <span lang="en">Again</span></button>}
+      <button type="button" className="play-museum-close break-keep" onClick={onClose} lang="en">Close</button>
     </div>
     {mode === 'read' && <p className="play-museum-revive-word" lang="en">{word}</p>}
     {question && mode && <div className="play-museum-tour-choices">
       {question.choices.map((choice, index) => {
         const state = solved && choice === word ? 'right' : wrong.includes(choice) ? 'wrong' : undefined
-        const label = pictureOnly ? `${index + 1}번 그림 ${PLAY_WORDS[choice]?.ko ?? ''}`.trim() : choice
+        const label = pictureOnly ? `Picture ${index + 1}` : choice
         return <button key={choice} type="button" data-choice={choice} data-state={state} aria-label={label} disabled={solved && choice !== word} onClick={() => pick(choice)}>
           <SpecimenArt word={choice} size={88} />
           {!pictureOnly && <span className="sr-only" lang="en">{choice}</span>}
@@ -169,49 +166,47 @@ function ReviveDetail({ hall, word, say, recall, onRevived, onRecorded, onOpen, 
       })}
     </div>}
     <p className="play-museum-feedback break-keep" role="status">{solved
-      ? <>{record === 'remembered' ? '기억하고 있었네요! ' : '다시 반짝여요! '}<b lang="en">{word}</b> — 오늘 하루 불이 켜져 있어요.</>
-      : wrong.length ? (record === 'retry' ? '괜찮아요, 전시물은 그대로예요. 한 번 더 들어 보고 골라 봐요.' : '다시 들어 보고 골라 봐요.') : ''}</p>
+      ? <span lang="en">{record === 'remembered' ? 'You remembered! ' : 'Shining again! '}<b>{word}</b></span>
+      : wrong.length ? <span lang="en">Listen again and pick.</span> : ''}</p>
     {(record === 'remembered' || record === 'retry') && <p className="play-museum-record break-keep" data-record={record}>
-      <span className="play-museum-recorded">{record === 'remembered' ? '기억 기록' : '기록됨'}</span>
-      {record === 'remembered' ? '첫 답이 다시 만나기 기록에 남았어요.' : '첫 답을 다시 만나기 기록에 남겼어요. 틀려도 잃는 건 없어요.'}
+      <span className="play-museum-recorded"><span lang="en">{record === 'remembered' ? 'Remembered' : 'Saved'}</span></span>
     </p>}
-    {solved && <div className="play-museum-tour-actions"><button type="button" className="break-keep" data-primary onClick={onOpen}>진열품 살펴보기</button></div>}
-    {(!recall || record === 'none') && <p className="play-museum-tour-note break-keep">연습이라 성장 기록·금화에는 들어가지 않아요.</p>}
+    {solved && <div className="play-museum-tour-actions"><button type="button" className="break-keep" data-primary onClick={onOpen} lang="en">Look</button></div>}
+    {(!recall || record === 'none') && <p className="play-museum-tour-note break-keep" lang="en">Just practice!</p>}
   </div>
 }
 
 /** 진열품 살펴보기: 듣기 + 예문 + 고르기 한 문제(되짚기 연습 — 성장·숙달에 넣지 않는다) */
 function ExhibitDetail({ hall, word, pool, say, canSpeak, onClose }: { hall: MuseumHallId; word: string; pool: readonly string[]; say: ((word: string) => void) | null; canSpeak: boolean; onClose: () => void }) {
-  const quiz = useMemo(() => museumQuiz(hall, word, w => PLAY_WORDS[w]?.ko, pool), [hall, word, pool])
+  const quiz = useMemo(() => museumQuiz(hall, word, w => (PLAY_WORDS[w] ? w : undefined), pool), [hall, word, pool])
   const [picked, setPicked] = useState<string | null>(null)
   useEffect(() => { setPicked(null) }, [word])
   const right = picked !== null && picked === quiz?.answer
-  const caption = specimenCaption(word)
-  return <div className="play-museum-detail" role="region" aria-label={`${word} 살펴보기`}>
+  return <div className="play-museum-detail" role="region" aria-label={word}>
     <div className="play-museum-detail-head">
       <strong lang="en">{word}</strong>
-      {say && <button type="button" className="play-museum-listen break-keep" onClick={() => say(word)}><Volume2 size={20} aria-hidden="true" /> 듣기</button>}
-      <button type="button" className="play-museum-close break-keep" onClick={onClose}>닫기</button>
+      {say && <button type="button" className="play-museum-listen break-keep" onClick={() => say(word)}><Volume2 size={20} aria-hidden="true" /> <span lang="en">Listen</span></button>}
+      <button type="button" className="play-museum-close break-keep" onClick={onClose} lang="en">Close</button>
     </div>
     <ExhibitSentence word={word} canSpeak={canSpeak} />
-    {!quiz && caption && <p className="play-museum-detail-note break-keep">{caption}{caption.endsWith('표본') ? ' — 이 낱말이 속한 무리를 보여 주는 표시예요' : ''}</p>}
+    
     {quiz && <div className="play-museum-quiz">
-      <p className="break-keep">무슨 뜻일까요? <small>(연습이에요 — 점수에 들어가지 않아요)</small></p>
+      <p className="break-keep" lang="en">Which picture is {word}?</p>
       <div className="play-museum-choices">
-        {quiz.choices.map(choice => <button key={choice} type="button" className="break-keep" disabled={right} data-state={picked === choice ? (choice === quiz.answer ? 'right' : 'wrong') : undefined} onClick={() => { setPicked(choice); sfx(choice === quiz.answer ? 'chime' : 'tap') }}>{choice}</button>)}
+        {quiz.choices.map(choice => <button key={choice} type="button" className="break-keep" disabled={right} data-state={picked === choice ? (choice === quiz.answer ? 'right' : 'wrong') : undefined} aria-label={choice} onClick={() => { setPicked(choice); sfx(choice === quiz.answer ? 'chime' : 'tap') }}><SpecimenArt word={choice} size={56} /></button>)}
       </div>
-      <p className="play-museum-feedback break-keep" role="status">{picked === null ? '' : right ? `맞아요! ${word}는 「${quiz.answer}」예요.` : '다시 골라 봐요. 소리를 한 번 더 들어도 좋아요.'}</p>
+      <p className="play-museum-feedback break-keep" role="status"><span lang="en">{picked === null ? '' : right ? 'Yes!' : 'Try again.'}</span></p>
     </div>}
   </div>
 }
 
 /** 전시 카드: 오늘 새로 기증한 낱말 */
 function ExhibitCard({ slot, index }: { slot: MuseumSlot; index: number }) {
-  const caption = slot.word ? specimenCaption(slot.word) : '기억한 낱말'
+  const caption = slot.word ? null : 'Remembered'
   return <li className="play-museum-exhibit" style={{ animationDelay: `${index * 140}ms` }}>
     <span className="play-museum-exhibit-art"><SpecimenArt word={slot.word} size={56} /></span>
     {slot.word && <span className="play-museum-exhibit-word" lang="en">{slot.word}</span>}
-    {caption && <span className="play-museum-exhibit-ko break-keep">{caption}</span>}
+    {caption && <span className="play-museum-exhibit-ko break-keep" lang="en">{caption}</span>}
   </li>
 }
 
@@ -222,22 +217,22 @@ function ExhibitCard({ slot, index }: { slot: MuseumSlot; index: number }) {
 function SentenceFind({ check, canSpeak }: { check: SentenceCheck; canSpeak: boolean }) {
   const [wrong, setWrong] = useState<number[]>([])
   const [found, setFound] = useState(false)
-  const cue = PLAY_WORDS[check.word]?.ko ?? specimenCaption(check.word) ?? check.word
+  const cue = 'Picture clue'
   const pick = (index: number) => {
     if (found) return
     if (index === check.answer) { setFound(true); sfx('chime') }
     else { setWrong(list => list.includes(index) ? list : [...list, index]); sfx('tap') }
   }
-  return <div className="play-museum-find" role="group" aria-label="문장 속 낱말 찾기" data-found={found || undefined}>
+  return <div className="play-museum-find" role="group" aria-label="Find the word" data-found={found || undefined}>
     <div className="play-museum-find-ask">
       <span className="play-museum-find-cue" role="img" aria-label={cue}><SpecimenArt word={check.word} size={48} /></span>
-      <p className="break-keep">문장에서 이 진열품 낱말을 찾아 눌러요</p>
-      {canSpeak && <button type="button" className="play-museum-listen break-keep" onClick={() => speakEnglish(check.sentence)}><Volume2 size={20} aria-hidden="true" /> 문장 듣기</button>}
+      <p className="break-keep" lang="en">Find this word!</p>
+      {canSpeak && <button type="button" className="play-museum-listen break-keep" onClick={() => speakEnglish(check.sentence)}><Volume2 size={20} aria-hidden="true" /> <span lang="en">Listen</span></button>}
     </div>
     <div className="play-museum-find-tokens" lang="en">
       {check.tokens.map((token, index) => <button key={`${index}-${token}`} type="button" data-token={index} data-state={found && index === check.answer ? 'right' : wrong.includes(index) ? 'wrong' : undefined} disabled={found && index !== check.answer} onClick={() => pick(index)}>{token}</button>)}
     </div>
-    <p className="play-museum-feedback break-keep" role="status">{found ? <>찾았어요! <b lang="en">{check.tokens[check.answer].replace(/[^A-Za-z']/g, '')}</b></> : wrong.length ? '그림을 다시 보고 찾아봐요.' : ''}</p>
+    <p className="play-museum-feedback break-keep" role="status"><span lang="en">{found ? <>Found it! <b>{check.tokens[check.answer].replace(/[^A-Za-z']/g, '')}</b></> : wrong.length ? 'Look again.' : ''}</span></p>
   </div>
 }
 
@@ -322,60 +317,59 @@ function DonationCeremony({ words, placed, canSpeak, counted, say, onPlace, onDo
     if (held) place(held, index)
     else setNudge(true)
   }
-  const status = allPlaced
-    ? `모두 진열했어요!${more > 0 ? ` 외 ${more}개 낱말도 관장 부엉이가 받침대에 놓았어요.` : ''}`
-    : held ? `${held} 카드를 들었어요. 빈 받침대에 놓아요.`
-      : landed ? `${landed} 진열 완료! 유리 덮개가 내려왔어요. 남은 카드 ${waiting.length}장`
-        : nudge ? '먼저 기증 카드를 눌러 집어요.' : '카드를 집어 빈 받침대로 끌어 놓아요. 카드를 누르고 받침대를 눌러도 돼요.'
-  return <div className="play-museum-ritual" role="region" aria-label="새 낱말 기증" data-count={shown.length} data-done={allPlaced || undefined} data-dragging={drag ? '' : undefined}>
+  // 아이 화면 안내는 짧은 영어 · 남은 카드 수는 세지 않는다(리뷰 07 · 08)
+  void more
+  const status = allPlaced ? 'All on show!'
+    : held ? `You have ${held}. Put it on a stand.`
+      : landed ? `${landed} is on show!`
+        : nudge ? 'Tap a card first.' : 'Drag a card to a stand.'
+  return <div className="play-museum-ritual" role="region" aria-label="New word cards" data-count={shown.length} data-done={allPlaced || undefined} data-dragging={drag ? '' : undefined}>
     <span className="play-museum-ritual-spot" aria-hidden="true" />
-    <p className="play-museum-ritual-title break-keep">{counted ? '새 받침대에 불이 켜졌어요' : '새 진열품 기증'} <small>낱말 {words.length}개</small></p>
+    <p className="play-museum-ritual-title break-keep"><span lang="en">{counted ? 'New stands are lit!' : 'New cards'}</span></p>
     <div className="play-museum-ritual-curator">
       <MuseumOwl size={72} talking />
-      <p className="play-museum-ritual-bubble"><b className="break-keep">관장 부엉이</b><strong lang="en">{speech.en}</strong><small className="break-keep">{speech.ko}</small></p>
+      <p className="play-museum-ritual-bubble"><b className="break-keep" lang="en">Owl</b><strong lang="en">{speech.en}</strong></p>
     </div>
-    {waiting.length > 0 && <ul className="play-museum-ritual-gifts" aria-label="기증 카드">
+    {waiting.length > 0 && <ul className="play-museum-ritual-gifts" aria-label="Cards">
       {waiting.map((word, index) => {
-        const caption = specimenCaption(word)
         const moving = drag?.word === word && drag.moved
         const style: CSSProperties = moving ? { ['--dx' as string]: `${drag.dx}px`, ['--dy' as string]: `${drag.dy}px` } : { animationDelay: `${index * 180}ms` }
         return <li key={word} className="play-museum-ritual-gift" data-held={held === word || undefined} data-drag={moving || undefined} style={style}>
-          <button type="button" aria-pressed={held === word} aria-label={`${word}${caption ? ` ${caption}` : ''} 기증 카드 — 집어서 빈 받침대에 놓기`}
+          <button type="button" aria-pressed={held === word} aria-label={`${word} card`}
             onPointerDown={event => cardDown(word, event)} onPointerMove={cardMove} onPointerUp={cardUp} onPointerCancel={cardCancel} onClick={event => cardClick(word, event)}>
             <span className="play-museum-ritual-art"><SpecimenArt word={word} size={88} /></span>
-            <span className="play-museum-ritual-word"><strong lang="en">{word}</strong>{caption && <small className="break-keep">{caption}</small>}</span>
+            <span className="play-museum-ritual-word"><strong lang="en">{word}</strong></span>
           </button>
         </li>
       })}
     </ul>}
-    <ul className="play-museum-ritual-stands" aria-label="빈 받침대">
+    <ul className="play-museum-ritual-stands" aria-label="Stands">
       {seats.map((seat, index) => {
-        const caption = seat ? specimenCaption(seat) : null
         return <li key={index} ref={node => { stands.current[index] = node }} className="play-museum-ritual-stand" data-filled={seat ? '' : undefined} data-over={drag?.over === index || undefined} data-landed={(!!seat && seat === landed) || undefined} data-ready={(!seat && !!held) || undefined}>
           {seat
             ? <span className="play-museum-ritual-placed">
               <span className="play-museum-ritual-beam" aria-hidden="true" />
               <span className="play-museum-ritual-art"><SpecimenArt word={seat} size={88} /><span className="play-museum-glass" aria-hidden="true" /></span>
               <span className="play-museum-ritual-plinth" aria-hidden="true" />
-              <span className="play-museum-ritual-word"><strong lang="en">{seat}</strong>{caption && <small className="break-keep">{caption}</small>}</span>
+              <span className="play-museum-ritual-word"><strong lang="en">{seat}</strong></span>
             </span>
-            : <button type="button" className="play-museum-ritual-slot" aria-label={held ? `${held} 카드를 ${index + 1}번 빈 받침대에 놓기` : `${index + 1}번 빈 받침대 — 먼저 카드를 골라요`} onClick={() => standClick(index)}>
+            : <button type="button" className="play-museum-ritual-slot" aria-label={held ? `Put ${held} on stand ${index + 1}` : `Stand ${index + 1}`} onClick={() => standClick(index)}>
               <span className="play-museum-ritual-hole" aria-hidden="true" />
               <span className="play-museum-ritual-plinth" aria-hidden="true" />
-              <small className="break-keep">빈 받침대</small>
+              <small className="break-keep" lang="en">Empty</small>
             </button>}
         </li>
       })}
     </ul>
-    {more > 0 && <p className="play-museum-ritual-more break-keep">{allPlaced ? `외 ${more}개 낱말도 전시실에 놓였어요` : `외 ${more}개 낱말은 카드를 다 놓으면 함께 진열돼요`}</p>}
+    {more > 0 && <p className="play-museum-ritual-more break-keep"><span lang="en">{allPlaced ? 'More words are in the hall too!' : 'More words come with your cards.'}</span></p>}
     <p className="play-museum-ritual-guide break-keep" role="status">{status}</p>
     {allPlaced && check && <SentenceFind key={check.sentence} check={check} canSpeak={canSpeak} />}
-    {allPlaced && canSpeak && <p className="play-museum-ritual-say break-keep" role="status"><Mic size={20} aria-hidden="true" /> 따라 말해 봐요: <b lang="en">{shown.join(', ')}</b></p>}
+    {allPlaced && canSpeak && <p className="play-museum-ritual-say break-keep" role="status"><Mic size={20} aria-hidden="true" /> <span lang="en">Say it: <b>{shown.join(', ')}</b></span></p>}
     <div className="play-museum-ritual-actions">
-      {canSpeak && <button type="button" className="break-keep" onClick={() => speakEnglish(en)}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>}
+      {canSpeak && <button type="button" className="break-keep" onClick={() => speakEnglish(en)}><Volume2 size={20} aria-hidden="true" /> <span lang="en">Again</span></button>}
       {allPlaced
-        ? <button type="button" className="break-keep" data-primary onClick={onDone}>전시실 둘러보기</button>
-        : <button type="button" className="break-keep" onClick={onDone}>나중에 놓기</button>}
+        ? <button type="button" className="break-keep" data-primary onClick={onDone} lang="en">Look around</button>
+        : <button type="button" className="break-keep" onClick={onDone} lang="en">Later</button>}
     </div>
   </div>
 }
@@ -385,11 +379,10 @@ function DonationCeremony({ words, placed, canSpeak, counted, say, onPlace, onDo
  * 그림만으로 구별되는 문제(검토된 낱말 그림)는 그림만, 주제 표본·낱말 카드가 섞이면 철자 라벨이 있는 표본으로 고른다.
  * 연습이다 — 결과를 저장하지 않고 성장·숙달에 넣지 않는다.
  */
-function MuseumTour({ hall, questions, say, onClose }: { hall: MuseumHall; questions: TourQuestion[]; say: (word: string) => void; onClose: () => void }) {
+function MuseumTour({ questions, say, onClose }: { hall: MuseumHall; questions: TourQuestion[]; say: (word: string) => void; onClose: () => void }) {
   const [at, setAt] = useState(0)
   const [wrong, setWrong] = useState<string[]>([])
   const [solved, setSolved] = useState(false)
-  const [firstTry, setFirstTry] = useState(0)
   const done = at >= questions.length
   const q = questions[Math.min(at, questions.length - 1)]
   const asked = done ? null : q?.word ?? null
@@ -397,41 +390,41 @@ function MuseumTour({ hall, questions, say, onClose }: { hall: MuseumHall; quest
   useEffect(() => { if (asked) say(asked) }, [at, asked, say])
   const pick = (choice: string) => {
     if (solved) return
-    if (choice === q.word) { setSolved(true); if (!wrong.length) setFirstTry(n => n + 1); sfx('chime') }
+    if (choice === q.word) { setSolved(true); sfx('chime') }
     else { setWrong(list => list.includes(choice) ? list : [...list, choice]); sfx('tap') }
   }
   const next = () => { setAt(n => n + 1); setWrong([]); setSolved(false) }
-  const again = () => { setAt(0); setWrong([]); setSolved(false); setFirstTry(0) }
-  if (done) return <div className="play-museum-tour" role="region" aria-label={`${hall.name} 관람 투어`} data-done>
+  const again = () => { setAt(0); setWrong([]); setSolved(false) }
+  if (done) return <div className="play-museum-tour" role="region" aria-label="Tour" data-done>
     <MuseumOwl size={72} />
-    <p className="play-museum-tour-title break-keep">투어 끝! 한 번에 맞힌 진열품 <b>{firstTry}/{questions.length}</b></p>
-    <p className="play-museum-tour-note break-keep">연습이라 성장 기록에는 들어가지 않아요.</p>
+    <p className="play-museum-tour-title break-keep" lang="en">Tour done! Great looking!</p>
+    
     <div className="play-museum-tour-actions">
-      <button type="button" className="break-keep" data-primary onClick={again}>투어 다시 하기</button>
-      <button type="button" className="break-keep" onClick={onClose}>전시실로 돌아가기</button>
+      <button type="button" className="break-keep" data-primary onClick={again} lang="en">Again</button>
+      <button type="button" className="break-keep" onClick={onClose} lang="en">Back</button>
     </div>
   </div>
   const pictureOnly = q.choices.every(choice => !!PLAY_WORDS[choice])
-  return <div className="play-museum-tour" role="region" aria-label={`${hall.name} 관람 투어`}>
+  return <div className="play-museum-tour" role="region" aria-label="Tour">
     <div className="play-museum-tour-head">
       <MuseumOwl size={64} talking />
-      <p className="play-museum-tour-title break-keep">관람 투어 <small>{at + 1}/{questions.length}</small><span>부엉이가 말한 진열품을 골라요</span></p>
-      <button type="button" className="play-museum-listen break-keep" onClick={() => say(q.word)}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>
+      <p className="play-museum-tour-title break-keep" lang="en">Tour <span>Pick what Owl says</span></p>
+      <button type="button" className="play-museum-listen break-keep" onClick={() => say(q.word)}><Volume2 size={20} aria-hidden="true" /> <span lang="en">Again</span></button>
     </div>
     <div className="play-museum-tour-choices" key={at}>
       {q.choices.map((choice, index) => {
         const state = solved && choice === q.word ? 'right' : wrong.includes(choice) ? 'wrong' : undefined
-        const label = pictureOnly ? `${index + 1}번 그림 ${PLAY_WORDS[choice]?.ko ?? ''}`.trim() : choice
+        const label = pictureOnly ? `Picture ${index + 1}` : choice
         return <button key={choice} type="button" data-choice={choice} data-state={state} aria-label={label} disabled={solved && choice !== q.word} onClick={() => pick(choice)}>
           <SpecimenArt word={choice} size={96} />
           {!pictureOnly && <span className="sr-only" lang="en">{choice}</span>}
         </button>
       })}
     </div>
-    <p className="play-museum-feedback break-keep" role="status">{solved ? <>맞아요! <b lang="en">{q.word}</b></> : wrong.length ? '다시 들어 보고 골라 봐요.' : ''}</p>
+    <p className="play-museum-feedback break-keep" role="status"><span lang="en">{solved ? <>Yes! <b>{q.word}</b></> : wrong.length ? 'Listen again and pick.' : ''}</span></p>
     <div className="play-museum-tour-actions">
-      {solved && <button type="button" className="break-keep" data-primary onClick={next}>{at + 1 < questions.length ? <>다음 진열품 <ChevronRight size={20} aria-hidden="true" /></> : '투어 마치기'}</button>}
-      <button type="button" className="break-keep" onClick={onClose}>그만하기</button>
+      {solved && <button type="button" className="break-keep" data-primary onClick={next}><span lang="en">{at + 1 < questions.length ? <>Next <ChevronRight size={20} aria-hidden="true" /></> : 'Done'}</span></button>}
+      <button type="button" className="break-keep" onClick={onClose} lang="en">Stop</button>
     </div>
   </div>
 }
@@ -445,28 +438,27 @@ function CuratorDesk({ hall, counted, claimed, awaiting, canSpeak, tourReady, on
   // 수 방식: 어떤 낱말인지 모르므로 완성을 주장하지 않고, 켜진 받침대 수만 알린다
   if (counted) return <div className="play-museum-curator" data-state="counted">
     <MuseumOwl size={64} />
-    <p className="break-keep"><b>관장 부엉이</b> 켜진 받침대 {hall.filled}/{hall.slots.length}</p>
+    <p className="break-keep" lang="en"><b>Owl</b> {hall.filled} stands lit</p>
   </div>
   if (hall.complete && !claimed) return <div className="play-museum-curator" data-state="awaiting">
     <MuseumOwl size={64} />
-    <p className="break-keep"><b>관장 부엉이</b> {awaiting > 0 ? `기증 카드 ${awaiting}장을` : '기증 카드를'} 받침대에 놓으면 이 전시실이 완성돼요. 그때 영어로 소개하고 관람 투어를 열어 줄게요.</p>
-    {awaiting > 0 && onAwait && <div className="play-museum-curator-actions"><button type="button" className="break-keep" data-primary onClick={onAwait}><Sparkles size={20} aria-hidden="true" /> 기증 카드 놓기</button></div>}
+    <p className="break-keep" lang="en"><b>Owl</b> Put your cards on the stands, and I will show you around.</p>
+    {awaiting > 0 && onAwait && <div className="play-museum-curator-actions"><button type="button" className="break-keep" data-primary onClick={onAwait}><Sparkles size={20} aria-hidden="true" /> <span lang="en">Place cards</span></button></div>}
   </div>
   if (!hall.complete) {
-    const left = hall.slots.length - hall.filled
     return <div className="play-museum-curator" data-state="waiting">
       <MuseumOwl size={64} />
-      <p className="break-keep"><b>관장 부엉이</b> 받침대 {left}개를 더 채우면 이 전시실을 영어로 소개하고 관람 투어를 열어 줄게요.</p>
+      <p className="break-keep" lang="en"><b>Owl</b> Fill the stands, and I will show you around.</p>
     </div>
   }
   return <div className="play-museum-curator" data-state="ready">
     <MuseumOwl size={72} talking />
     <div className="play-museum-curator-say">
       {hall.plaque && <p className="play-museum-plaque break-keep"><Award size={18} aria-hidden="true" /> {hall.plaque}</p>}
-      <p className="play-museum-curator-line"><strong lang="en">{line.en}</strong><small className="break-keep">{line.ko}</small></p>
+      <p className="play-museum-curator-line"><strong lang="en">{line.en}</strong></p>
       <div className="play-museum-curator-actions">
-        {canSpeak && <button type="button" className="break-keep" onClick={() => speakEnglish(line.en)}><Volume2 size={20} aria-hidden="true" /> 해설 듣기</button>}
-        {tourReady && <button type="button" className="break-keep" data-primary onClick={onTour}><Route size={20} aria-hidden="true" /> 관람 투어 (3문제)</button>}
+        {canSpeak && <button type="button" className="break-keep" onClick={() => speakEnglish(line.en)}><Volume2 size={20} aria-hidden="true" /> <span lang="en">Listen</span></button>}
+        {tourReady && <button type="button" className="break-keep" data-primary onClick={onTour}><Route size={20} aria-hidden="true" /> <span lang="en">Tour</span></button>}
       </div>
     </div>
   </div>
@@ -494,10 +486,8 @@ type BuddyAct = { word: string; move: WordAct | null; n: number }
  * 빛이 바랜 전시물은 낱말을 감춰 두므로 되찾기 전에는 따라 하지 않는다(정답을 알려 주지 않는다).
  */
 function MuseumBuddy({ companion, act }: { companion: CompanionState; act: BuddyAct | null }) {
-  const name = companion.companion.name
-  const subject = `${name}${josa(name, '이', '가')}`
-  const ko = act ? PLAY_WORDS[act.word]?.ko ?? specimenCaption(act.word) ?? act.word : ''
-  const shout = act ? `${act.word[0].toUpperCase()}${act.word.slice(1)}!` : ''
+  const name = companion.companion.en
+    const shout = act ? `${act.word[0].toUpperCase()}${act.word.slice(1)}!` : ''
   return <div className="play-museum-buddy" data-act={act ? act.move?.action ?? 'look' : undefined}>
     <span className="play-museum-buddy-body" key={act?.n ?? 0} aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -505,10 +495,10 @@ function MuseumBuddy({ companion, act }: { companion: CompanionState; act: Buddy
     </span>
     <p className="play-museum-buddy-say" role="status" key={`say-${act?.n ?? 0}`}>
       {act?.move
-        ? <><b lang="en">{act.move.phrase.en}</b><small className="break-keep">{subject} 「{ko}」 흉내를 내요</small></>
+        ? <><b lang="en">{act.move.phrase.en}</b></>
         : act
-          ? <><b lang="en">{shout}</b><small className="break-keep">{subject} 진열품을 같이 구경해요</small></>
-          : <small className="break-keep">{subject} 함께 관람해요. 진열품을 누르면 따라 해요</small>}
+          ? <><b lang="en">{shout}</b></>
+          : <small className="break-keep" lang="en">{name} is here!</small>}
     </p>
   </div>
 }
@@ -737,24 +727,24 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
   const counted = museum.mode === 'count'
   return <section className="play-museum" aria-labelledby="play-museum-title" data-mode={museum.mode}>
     {/* 제목은 이름만 — 먼 전체 수는 가까운 목표 아래 작은 보조 줄로(목표 기울기: 가까운 수가 주인공) */}
-    <h3 id="play-museum-title" className="break-keep"><Landmark size={18} aria-hidden="true" /> 낱말 박물관</h3>
+    <h3 id="play-museum-title" className="break-keep"><Landmark size={18} aria-hidden="true" /> <span lang="en">Word Museum</span></h3>
     {goal && <div className="play-museum-goal" data-kind={goal.kind} data-hall={goal.hall.id} data-current={goal.current || undefined}>
       <span className="play-museum-goal-icon" aria-hidden="true">{goal.kind === 'locked' ? <Lock size={24} /> : <Sparkles size={24} />}</span>
-      <p className="play-museum-goal-line break-keep"><small>가까운 목표</small><strong>{goalLine(goal, counted)}</strong></p>
+      <p className="play-museum-goal-line break-keep"><small lang="en">Next</small><strong>{goalLine(goal, counted)}</strong></p>
       {goal.kind === 'fill' && <span className="play-museum-goal-bar" aria-hidden="true"><span style={{ width: `${(goal.hall.filled / goal.hall.slots.length) * 100}%` }} /></span>}
-      {goal.kind === 'fill' && !goal.current && <button type="button" className="break-keep" onClick={() => go(goal.hall.id)}>{goal.hall.name} 가 보기 <ChevronRight size={20} aria-hidden="true" /></button>}
-      {goal.kind === 'donate' && !ritualOn && <button type="button" className="break-keep" onClick={() => { if (!goal.current) go(goal.hall.id); openRitual() }}>기증 카드 놓기 <ChevronRight size={20} aria-hidden="true" /></button>}
+      {goal.kind === 'fill' && !goal.current && <button type="button" className="break-keep" onClick={() => go(goal.hall.id)}>{goal.hall.en} <ChevronRight size={20} aria-hidden="true" /></button>}
+      {goal.kind === 'donate' && !ritualOn && <button type="button" className="break-keep" onClick={() => { if (!goal.current) go(goal.hall.id); openRitual() }} lang="en">Place cards <ChevronRight size={20} aria-hidden="true" /></button>}
     </div>}
-    <p className="play-museum-counter break-keep">{counted ? `켜진 받침대 ${museum.donated}/${museum.total}` : `기증 ${museum.donated}/${museum.total} · 완성 ${badges.done}/${badges.total}`}</p>
-    <div className="play-museum-meter" role="progressbar" aria-label="기증한 낱말" aria-valuemin={0} aria-valuemax={museum.total} aria-valuenow={museum.donated}>
+    <p className="play-museum-counter break-keep" lang="en">{counted ? `${museum.donated} stands lit` : `${museum.donated} words · ${badges.done} halls done`}</p>
+    <div className="play-museum-meter" role="progressbar" aria-label="Words" aria-valuemin={0} aria-valuemax={museum.total} aria-valuenow={museum.donated}>
       <span style={{ width: `${(museum.donated / museum.total) * 100}%` }} />
     </div>
     <div ref={ritualBox} className="play-museum-ritual-box">
       {ritualOn && <DonationCeremony key={gifts.join(' ')} words={gifts} placed={placed} canSpeak={canSpeak} counted={museum.mode === 'count'} say={say} onPlace={placeGift} onDone={() => setRitual(false)} />}
-      {!ritualOn && pendingSet.size > 0 && <button type="button" className="play-museum-await break-keep" onClick={openRitual}><Sparkles size={20} aria-hidden="true" /> 기증 카드 {pendingSet.size}장이 기다려요 — 받침대에 놓기</button>}
+      {!ritualOn && pendingSet.size > 0 && <button type="button" className="play-museum-await break-keep" onClick={openRitual}><Sparkles size={20} aria-hidden="true" /> <span lang="en">New cards! Place them</span></button>}
     </div>
     {!ritualOn && freshSlots.length > 0 && <div className="play-museum-fresh">
-      <strong className="break-keep">오늘 새로 기증 {freshSlots.length > FRESH_STRIP && <small>{freshSlots.length}개 중 {FRESH_STRIP}개</small>}</strong>
+      <strong className="break-keep" lang="en">New today</strong>
       <ul>{freshSlots.slice(0, FRESH_STRIP).map((slot, index) => <ExhibitCard key={slot.id} slot={slot} index={index} />)}</ul>
     </div>}
     {crowned && <div className="play-museum-ceremony" role="status">
@@ -762,35 +752,35 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
       <span className="play-museum-confetti" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ ['--i' as string]: i }} />)}</span>
       <div className="play-museum-ceremony-plaque">
         <p className="break-keep"><Award size={22} aria-hidden="true" /> {crowned.plaque}</p>
-        <span className="play-museum-stamp break-keep">관장 인증</span>
+        <span className="play-museum-stamp break-keep" lang="en">Owl OK!</span>
       </div>
       <div className="play-museum-ceremony-owl">
         <MuseumOwl size={72} talking />
-        <p><strong lang="en">{curatorLine(crowned.id).en}</strong><small className="break-keep">{curatorLine(crowned.id).ko}</small></p>
+        <p><strong lang="en">{curatorLine(crowned.id).en}</strong></p>
       </div>
-      <button type="button" className="break-keep" onClick={() => setCeremony(list => list.slice(1))}>{ceremony.length > 1 ? '다음 전시실 보기' : '전시실 둘러보기'}</button>
+      <button type="button" className="break-keep" onClick={() => setCeremony(list => list.slice(1))}><span lang="en">{ceremony.length > 1 ? 'Next hall' : 'Look around'}</span></button>
     </div>}
     <div className="play-museum-strip" data-more-start={edges.start || undefined} data-more-end={edges.end || undefined}>
-      {edges.start && <button type="button" className="play-museum-more" data-dir="start" aria-label="앞 전시실 칩 보기" onClick={() => scrollStrip(-1)}><ChevronLeft size={24} aria-hidden="true" /></button>}
-      <div ref={strip} className="play-museum-tabs" role="tablist" aria-label="전시실 고르기 · 완성 배지" onScroll={measure}>
+      {edges.start && <button type="button" className="play-museum-more" data-dir="start" aria-label="Back" onClick={() => scrollStrip(-1)}><ChevronLeft size={24} aria-hidden="true" /></button>}
+      <div ref={strip} className="play-museum-tabs" role="tablist" aria-label="Halls" onScroll={measure}>
         {opened.map(item => {
           const done = claim(item)
           return <button key={item.id} ref={node => { if (node) tabs.current.set(item.id, node); else tabs.current.delete(item.id) }} type="button" role="tab" aria-selected={current.id === item.id} data-hall={item.id} data-done={done || undefined} onClick={() => go(item.id)} className="break-keep">
-            {done && <Award size={16} aria-hidden="true" />}{item.name} <small>{done ? '완성' : `${item.filled}/${item.slots.length}`}</small>
+            {done && <Award size={16} aria-hidden="true" />}{item.en} {done && <small lang="en">Done!</small>}
           </button>
         })}
-        {preview?.kind === 'locked' && <span className="play-museum-tab-locked break-keep" aria-hidden="true"><Lock size={16} /> {preview.hall.name}</span>}
+        {preview?.kind === 'locked' && <span className="play-museum-tab-locked break-keep" aria-hidden="true"><Lock size={16} /> {preview.hall.en}</span>}
       </div>
-      {edges.end && <button type="button" className="play-museum-more" data-dir="end" aria-label="전시실 칩 더 보기" onClick={() => scrollStrip(1)}><ChevronRight size={24} aria-hidden="true" /></button>}
+      {edges.end && <button type="button" className="play-museum-more" data-dir="end" aria-label="More" onClick={() => scrollStrip(1)}><ChevronRight size={24} aria-hidden="true" /></button>}
     </div>
-    <div className="play-museum-hall" data-hall={current.id} data-kind={current.kind} data-wing={wingTheme(museum.halls, current)} data-walk={walk?.dir} data-pull={pull ? (pull < 0 ? 'next' : 'prev') : undefined} role="tabpanel" aria-label={current.name}
+    <div className="play-museum-hall" data-hall={current.id} data-kind={current.kind} data-wing={wingTheme(museum.halls, current)} data-walk={walk?.dir} data-pull={pull ? (pull < 0 ? 'next' : 'prev') : undefined} role="tabpanel" aria-label={current.en}
       style={{ ['--pull' as string]: `${pull}px` }} onPointerDown={hallDown} onPointerMove={hallMove} onPointerUp={hallUp} onPointerCancel={hallCancel} onPointerLeave={hallCancel} onClickCapture={hallClick}>
       <div className="play-museum-wall" aria-hidden="true" />
       <div className="play-museum-lights" aria-hidden="true"><i /><i /><i /></div>
       <div className="play-museum-floor" aria-hidden="true" />
       {walk && <span key={walk.n} className="play-museum-door" data-dir={walk.dir} aria-hidden="true"><i /><i /></span>}
-      {pullTarget && <span className="play-museum-pull break-keep" data-dir={pull < 0 ? 'next' : 'prev'} aria-hidden="true">{pull < 0 ? <>{pullTarget.name} <ChevronRight size={20} /></> : <><ChevronLeft size={20} /> {pullTarget.name}</>}</span>}
-      <p className="play-museum-sign break-keep" aria-hidden="true">{current.name}</p>
+      {pullTarget && <span className="play-museum-pull break-keep" data-dir={pull < 0 ? 'next' : 'prev'} aria-hidden="true">{pull < 0 ? <>{pullTarget.en} <ChevronRight size={20} /></> : <><ChevronLeft size={20} /> {pullTarget.en}</>}</span>}
+      <p className="play-museum-sign break-keep" aria-hidden="true">{current.en}</p>
       <ul key={current.id} className="play-museum-cases" style={grid}>
         {shown.map((slot, index) => {
           const fresh = reveal.includes(slot.id)
@@ -799,28 +789,26 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
         })}
       </ul>
       {pal && <MuseumBuddy companion={pal} act={buddyAct} />}
-      {hidden > 0 && <p className="play-museum-hint break-keep">이 전시실에는 빈 받침대가 {hidden}개 더 있어요. 새 낱말을 기억할 때마다 하나씩 채워져요.</p>}
-      {fadedHere > 0 && <p className="play-museum-hint play-museum-hint-dim break-keep">빛이 바랜 전시물 {fadedHere}개 — 오랜만이라 흐려졌을 뿐, 전시물은 그대로 내 것이에요. 눌러서 듣고 찾으면 오늘 다시 반짝여요.</p>}
+      {hidden > 0 && <p className="play-museum-hint break-keep" lang="en">New words fill new stands.</p>}
+      {fadedHere > 0 && <p className="play-museum-hint play-museum-hint-dim break-keep" lang="en">Some stands faded. Tap, listen and find to make them shine!</p>}
       {picked && reviving === picked.id
         ? <ReviveDetail hall={current} word={picked.word} say={sayWord} recall={recall} onRevived={revive} onRecorded={recorded} onOpen={() => setReviving(null)} onClose={() => { setPick(null); setReviving(null) }} />
         : picked && <ExhibitDetail hall={current.id} word={picked.word} pool={pool} say={sayWord} canSpeak={canSpeak} onClose={() => setPick(null)} />}
       {touring
         ? <MuseumTour key={current.id} hall={current} questions={questions} say={say} onClose={() => setTour(null)} />
         : <CuratorDesk hall={current} counted={counted} claimed={currentClaimed} awaiting={currentAwaiting} canSpeak={canSpeak} tourReady={tourReady} onTour={() => { setTour(current.id); setPick(null) }} onAwait={ritualOn ? null : openRitual} />}
-      {!current.complete && current.kind === 'wing' && <p className="play-museum-hint break-keep">{current.id === 'wing-misc'
-        ? '다른 놀이에서 만난 낱말 중 표본실 분류에 없는 낱말을 기억하면 여기에 진열돼요. 그림이 없는 낱말은 낱말 카드나 색·수 견본으로 놓여요.'
-        : `다른 놀이에서 만난 ${current.name.replace(/ 표본실$/, '')} 낱말을 기억하면 여기에 진열돼요. 이 표본실 받침대는 모두 ${current.slots.length}개예요.`}</p>}
-      {museum.mode === 'words' && current.kind === 'theme' && !current.complete && <p className="play-museum-hint play-museum-legend break-keep"><b>불이 켜진 진열품</b>은 내가 기억한 낱말이에요. <b>그림자만 보이는 받침대</b>는 아직 못 만난 낱말 — 놀이에서 만나 기억하면 불이 켜져요.</p>}
-      {museum.mode === 'count' && <p className="play-museum-hint break-keep">불이 켜진 받침대 수는 내가 기억한 낱말 수예요. 어떤 낱말인지 알려 주는 낱말 기록이 아직 없어서 진열품에 이름을 붙이지 않았어요.</p>}
-      {(route.prev || route.next) && <nav className="play-museum-route" aria-label="전시실 이동">
-        {route.prev && <button type="button" className="break-keep" data-dir="prev" onClick={() => go(route.prev!.id)}><ChevronLeft size={22} aria-hidden="true" /> {route.prev.name}</button>}
-        {route.next && <button type="button" className="break-keep" data-dir="next" onClick={() => go(route.next!.id)}>{route.next.name} <ChevronRight size={22} aria-hidden="true" /></button>}
+      {!current.complete && current.kind === 'wing' && <p className="play-museum-hint break-keep" lang="en">Words you remember come here.</p>}
+      {museum.mode === 'words' && current.kind === 'theme' && !current.complete && <p className="play-museum-hint play-museum-legend break-keep" lang="en"><b>Lit</b> = words you know. <b>Shadow</b> = words to meet.</p>}
+      {museum.mode === 'count' && <p className="play-museum-hint break-keep" lang="en">Each light is a word you know.</p>}
+      {(route.prev || route.next) && <nav className="play-museum-route" aria-label="Halls">
+        {route.prev && <button type="button" className="break-keep" data-dir="prev" onClick={() => go(route.prev!.id)}><ChevronLeft size={22} aria-hidden="true" /> {route.prev.en}</button>}
+        {route.next && <button type="button" className="break-keep" data-dir="next" onClick={() => go(route.next!.id)}>{route.next.en} <ChevronRight size={22} aria-hidden="true" /></button>}
       </nav>}
     </div>
     {/* 가까운 목표는 맨 위(play-museum-goal) — 아래에는 다음에 열릴 전시실 문만(위 목표와 같으면 되풀이하지 않는다) */}
     {preview?.kind === 'locked' && goal?.kind !== 'locked' && <div className="play-museum-next" data-hall={preview.hall.id} data-kind={preview.kind}>
       <span className="play-museum-next-door" aria-hidden="true"><Lock size={22} /></span>
-      <p className="break-keep"><strong>다음 전시실: {preview.hall.name}</strong> 아직 닫혀 있어요. 낱말을 {preview.need}개 더 기억하면 문이 열려요.</p>
+      <p className="break-keep" lang="en"><strong>Next room</strong> New words open new doors.</p>
     </div>}
   </section>
 }

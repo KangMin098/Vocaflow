@@ -70,10 +70,19 @@ describe('기억 회상 「Remember ___?」 — 흐려진 낱말만, 근거 있�
     expect(recallLine(g, -3, bank)).toEqual(recallLine(g, 0, bank))
   })
 
-  it('그림이 없는 보기가 섞이면 뜻(한국어)으로 고르고, 대소문자·중복·이상한 값은 정리한다', () => {
-    const quiz = recallLine(growth(['HAPPY', 'happy', ' cat ', 'dog', 42 as unknown as string], ['cat', 'dog']), 0, bank)!
-    expect(quiz.word).toBe('happy')
-    expect(quiz.show).toBe('meaning')
+  it('그림 없는 낱말은 묻지도, 보기로 쓰지도 않는다 — 아이 화면에 한국어 뜻 보기를 내지 않는다(R9)', () => {
+    // happy 는 그림이 없다 — 흐려졌어도 묻지 않는다
+    expect(recallLine(growth(['HAPPY', 'happy', ' cat ', 'dog', 'sun', 42 as unknown as string], ['cat', 'dog', 'sun']), 0, bank)).toBeNull()
+    // 대소문자·중복·이상한 값은 정리하고, 보기는 그림 있는 낱말로만 채운다
+    const quiz = recallLine(growth(['HAPPY', 'happy', ' CAT ', 'dog', 'sun', 42 as unknown as string], ['dog', 'sun']), 0, bank)!
+    expect(quiz.word).toBe('cat')
+    expect(quiz.show).toBe('picture')
+    expect(quiz.options).not.toContain('happy')
+    expect(new Set(quiz.options).size).toBe(3)
+  })
+  it('같은 그림을 두 보기로 내지 않는다 — 그림이 다른 보기가 셋이 안 되면 묻지 않는다', () => {
+    const twins = { cat: { ko: '고양이', picture: { src: 'a' } }, kitty: { ko: '아기 고양이', picture: { src: 'a' } }, dog: { ko: '개', picture: { src: 'b' } } }
+    expect(recallLine(growth(['cat', 'kitty', 'dog'], ['kitty', 'dog']), 0, twins)).toBeNull()
   })
 })
 

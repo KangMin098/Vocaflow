@@ -96,13 +96,24 @@ test('관련 없는 도구·경로는 출력 없음, Vocaflow 경로 변형은 �
     silent(run(ev('delete from t', tool)), tool)
   }
   for (const cwd of ['D:/workspace/Other', 'D:/workspace/VocaflowX', 'C:/workspace/Vocaflow-main-serving',
-    'D:/workspace/Other/Vocaflow-x', 'D:/workspace']) {
+    'D:/workspace/Other/Vocaflow-x', 'D:/workspace', 'D:/workspace/projects/vocaflow-other/main',
+    'D:/workspace/projects/vocaflow/../unrelated', 'C:/workspace/projects/vocaflow/main']) {
     silent(run(ev('delete from t', EXEC, cwd)), cwd)
   }
   for (const cwd of ['d:/workspace/vocaflow/', String.raw`D:\workspace\Vocaflow\apps\web`, 'D:/WORKSPACE/VOCAFLOW-AI-Control/',
-    'D:/workspace/Other/../Vocaflow-main-serving', '/d/workspace/Vocaflow-main-serving']) {
+    'D:/workspace/Other/../Vocaflow-main-serving', '/d/workspace/Vocaflow-main-serving',
+    'D:/workspace/projects/vocaflow', 'D:/workspace/projects/vocaflow/main/apps/web',
+    'D:/workspace/projects/vocaflow/worktrees/Vocaflow-review',
+    String.raw`D:\workspace\projects\vocaflow\repository`]) {
     asks(run(ev('delete from t', EXEC, cwd)), 'delete from t', cwd)
   }
+})
+
+test('새 대표 경로에서도 migration 확인과 읽기·쓰기 구분을 유지한다', () => {
+  const cwd = 'D:/workspace/projects/vocaflow/main'
+  asks(run(ev('select 1', APPLY, cwd)), 'select 1', 'grouped migration')
+  asks(run(ev('delete from t', EXEC, cwd)), 'delete from t', 'grouped write')
+  silent(run(ev('select 1', EXEC, cwd)), 'grouped read')
 })
 
 test('깨진 이벤트 JSON 은 가짜 권한 문맥·스택 없이 끝난다', () => {

@@ -32,7 +32,7 @@ export default async function AdminCurriculumPage({
   searchParams,
 }: {
   searchParams?: Record<string, string | string[] | undefined>
-} = {}) {
+}) {
   await requireAdmin('/admin/curriculum')
   const band = parseBand(searchParams?.band)
   const def = bandById(band)

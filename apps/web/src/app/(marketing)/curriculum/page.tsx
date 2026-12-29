@@ -50,8 +50,10 @@ export default async function CurriculumPage() {
       <CurriculumViewBeacon page="map" signedIn={!!my?.signedIn} />
       <header className={atlas.mapHeading}>
         <div>
-          <p>영어 읽기 과정</p>
-          <h1>내게 맞는 과정 찾기</h1>
+          <p className={atlas.eyebrow}>Curriculum · 영어 읽기 과정</p>
+          <h1>
+            내게 맞는 <span className={atlas.soft}>과정</span> 찾기
+          </h1>
         </div>
         <div className={atlas.actions}>
           {my?.level != null ? (

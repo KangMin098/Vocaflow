@@ -1,0 +1,85 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": true,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 2,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": true,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 3,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": true,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 4,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": false,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": false,
+   "fix": "Match page 1's softer lighting and camera distance."
+  },
+  {
+   "n": 5,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": false,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": false,
+   "fix": "Use page 1's camera distance and stage framing."
+  },
+  {
+   "n": 6,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": false,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": false,
+   "fix": "Match the neighboring pages' camera distance and framing."
+  }
+ ]
+}

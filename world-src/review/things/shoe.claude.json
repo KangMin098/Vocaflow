@@ -1,0 +1,42 @@
+{
+ "id": "thing.shoe",
+ "word": "shoe",
+ "renders": {
+  "front": "5c638b41c39dfcfced2f51bb7dc171780b87d44543ccd41fadbd6ec5bea26548",
+  "side": "4e1f7d11f309f79b6aee4fb4eaf313e417e7e4fb9b21568d3a4f4298f235fed3",
+  "top": "8d22b5b5fe506e55edd3c25c1078c7699a716ce407db5161c65b1b342aa09ff0",
+  "back": "752f3ad9f0d8863179ae81d1e7c85f312f8e47e3c3203902c851030aa0b0bd66"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "shoe",
+   "papercraft_ok": true,
+   "papercraft_note": "Soft felt/clay-like upper with layered sole; mostly craft, slightly clay.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "운동화로 잘 읽히지만 끈 매듭이 위로 크게 솟아 나비·리본처럼 보이고 뒤쪽에서는 형태가 뭉툭하다.",
+   "fix": "신발 끈 매듭을 작게 줄여 신발 위에 눕힌다.",
+   "blind_key": "x14"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 둥글고 밝은 노랑 펠트 운동화인데 3D는 각진 상자형 몸체에 겨자색이 더 진하고 끈이 가는 관이라 같은 신발로 보기 어렵다."
+  }
+ },
+ "at": "2026-12-25T03:46:05.090Z",
+ "pass": false
+}

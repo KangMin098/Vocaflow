@@ -5,6 +5,7 @@ import type { MeaningNote } from './meaning-note'
 import type { CatalogItem } from './session/model'
 import type { RevealAnchor } from './session/reveal'
 import { countedPredictions, type LearningSession } from './learning-session'
+import type { ImprintMap } from './imprint/board'
 
 export interface DissectionItem extends CatalogItem {
   answer: number
@@ -87,6 +88,8 @@ export interface DissectionRecord {
   reasoningNotes?: ReasoningNote[]
   /** 원문 이해 「내 말로」 노트(v3.2 · `lib/csat/meaning-note.ts`) — 의미 하나에 하나. 병합은 id 단위(새로 고친 쪽) · 자동 채점 없음 */
   meaningNotes?: MeaningNote[]
+  /** 각인판(seq 12 A4 · `lib/csat/imprint/board.ts`) — 유형마다 다시 떠올린 횟수 · 마지막 때 · 다음 차례. 병합은 유형 단위 · 숙달로 세지 않는다 */
+  imprint?: ImprintMap
 }
 
 /**

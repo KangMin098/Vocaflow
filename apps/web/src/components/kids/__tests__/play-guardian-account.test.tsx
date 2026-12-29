@@ -10,12 +10,18 @@ import { kidsPropsValid } from '@/lib/analytics/events'
 const mocks = vi.hoisted(() => ({ signout: vi.fn(), track: vi.fn() }))
 vi.mock('@/hooks/useAuth', () => ({ signOut: mocks.signout }))
 vi.mock('@/lib/analytics/client', () => ({ track: mocks.track }))
+vi.mock('@/lib/play-port/guardian-grant', () => ({ dropGuardianGrant: vi.fn(async () => undefined) }))
+const voiceDelete = vi.hoisted(() => vi.fn(async () => undefined))
+vi.mock('@/lib/play-guardian/voice-lock', async original => ({ ...(await original<typeof import('@/lib/play-guardian/voice-lock')>()), deleteAllDeviceVoices: voiceDelete }))
+import { deviceVoicesLocked, unlockDeviceVoices } from '@/lib/play-guardian/voice-lock'
 let host: HTMLDivElement, root: Root
 beforeEach(() => { vi.clearAllMocks(); Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }); host = document.createElement('div'); document.body.append(host); root = createRoot(host); mocks.signout.mockResolvedValue({ ok: true }) })
 afterEach(async () => { await act(async () => root.unmount()); host.remove() })
 async function render(signedIn = true) { await act(async () => root.render(<PlayGuardianAccount signedIn={signedIn} />)) }
 async function check(index = 0) { await act(async () => host.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[index].click()) }
 async function scope(value: string) { await act(async () => { const select = host.querySelector('select')!; select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })) }) }
+/** R64 검수 02 — 로그아웃 전에 기기 목소리를 남겨 잠글지 지울지 고른다. */
+async function voices(index: 0 | 1 = 0) { await act(async () => host.querySelectorAll<HTMLInputElement>('input[name=play-signout-voices]')[index].click()) }
 async function logout() { await act(async () => [...host.querySelectorAll('button')].find(button => /로그아웃/.test(button.textContent ?? ''))!.click()) }
 describe('guardian account links and honest request states', () => {
   it('uses the published privacy contact and a minimal encoded draft', () => {
@@ -39,7 +45,7 @@ describe('guardian account links and honest request states', () => {
   })
   it('cannot sign out without acknowledgment and guards same-frame duplicate clicks', async () => {
     let resolve!: (value: { ok: boolean }) => void; mocks.signout.mockImplementation(() => new Promise(done => { resolve = done }))
-    await render(); await logout(); expect(mocks.signout).not.toHaveBeenCalled(); await check()
+    await render(); await logout(); expect(mocks.signout).not.toHaveBeenCalled(); await check(); await logout(); expect(mocks.signout).not.toHaveBeenCalled(); await voices(0)
     const button = [...host.querySelectorAll('button')].find(button => button.textContent === '로그아웃')!
     await act(async () => { button.click(); button.click() }); expect(mocks.signout).toHaveBeenCalledTimes(1); expect(mocks.signout).toHaveBeenCalledWith('/everyen/play')
     await act(async () => resolve({ ok: false })); expect(host.querySelector('[role=alert]')?.textContent).toContain('아직 로그인된 상태')
@@ -47,7 +53,13 @@ describe('guardian account links and honest request states', () => {
   })
   it('recovers from thrown signout failures and keeps device storage intact', async () => {
     localStorage.setItem('guardian-test-device-record', 'retained'); mocks.signout.mockRejectedValue(new Error('network'))
-    await render(); await check(); await logout(); expect(host.querySelector('[role=alert]')).not.toBeNull(); expect(localStorage.getItem('guardian-test-device-record')).toBe('retained'); localStorage.removeItem('guardian-test-device-record')
+    await render(); await voices(0); await check(); await logout(); expect(host.querySelector('[role=alert]')).not.toBeNull(); expect(localStorage.getItem('guardian-test-device-record')).toBe('retained'); localStorage.removeItem('guardian-test-device-record')
+  })
+  it('keep locks the device voices before sign-out; delete removes them instead (R64 02)', async () => {
+    unlockDeviceVoices(); await render(); await voices(0); await check(); await logout()
+    expect(deviceVoicesLocked()).toBe(true); expect(voiceDelete).not.toHaveBeenCalled()
+    unlockDeviceVoices(); await act(async () => root.unmount()); root = createRoot(host); await render(); await voices(1); await check(); await logout()
+    expect(voiceDelete).toHaveBeenCalledTimes(1); expect(deviceVoicesLocked()).toBe(false)
   })
   it('includes only a closed account action in analytics', async () => {
     await render(); await act(async () => host.querySelector('a')!.click())

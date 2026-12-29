@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l11-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 아빠, 쿠키, 금이 탁자 위에 정확히 배치되어 있고, 시선과 종이 질감 모두 완벽합니다.",
+    "seen": [
+      "Dad (axolotl father)",
+      "cookie (1)",
+      "gold nugget with coins (1 pile)",
+      "wooden table"
+    ],
+    "gaze": "Dad is looking down at the cookie and the gold on the table",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:12:24.136Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p7.r1.png",
+    "image_sha256": "8310acc8defd356865f8f0dcbfbce312f42f2a3bfb78c3c34663ded56777e4eb",
+    "seconds": 10,
+    "tokens": 13432
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "sun": { "seq": "sun", "ms": 2700, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "clouds", "move": "part", "sound": "swish" },
+    { "at": 860, "part": "sky", "move": "clear" },
+    { "at": 960, "part": "light", "move": "rise", "sound": "sun" },
+    { "at": 1700, "part": "flowers", "move": "open" },
+    { "at": 1800, "part": "pip", "move": "cheer" } ] },
+  "moon": { "seq": "moon", "ms": 2700, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "sky", "move": "night" },
+    { "at": 1000, "part": "light", "move": "rise", "sound": "swish" } ] },
+  "star": { "seq": "star", "ms": 2700, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "sky", "move": "night" },
+    { "at": 1050, "part": "stars", "move": "lower", "sound": "star" } ] },
+  "rain": { "seq": "rain", "ms": 2700, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "clouds", "move": "come", "sound": "swish" },
+    { "at": 860, "part": "sky", "move": "grey" },
+    { "at": 1250, "part": "rain", "move": "fall", "sound": "water" },
+    { "at": 1500, "part": "pip", "move": "umbrella", "sound": "flip" } ] },
+  "snow": { "seq": "snow", "ms": 2700, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "sky", "move": "snowy" },
+    { "at": 900, "part": "snow", "move": "fall", "sound": "swish" },
+    { "at": 1900, "part": "pip", "move": "cheer" } ] },
+  "wind": { "seq": "wind", "ms": 2700, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "wind", "move": "blow", "sound": "swish" } ] },
+  "hot": { "seq": "hot", "ms": 2700, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "pip", "move": "near" },
+    { "at": 1420, "part": "thing", "move": "steam" },
+    { "at": 1520, "part": "pip", "move": "jump-back", "sound": "back" } ] },
+  "cold": { "seq": "cold", "ms": 2700, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "pip", "move": "near" },
+    { "at": 1420, "part": "thing", "move": "frost" },
+    { "at": 1520, "part": "pip", "move": "shiver", "sound": "rustle" } ] }
+}

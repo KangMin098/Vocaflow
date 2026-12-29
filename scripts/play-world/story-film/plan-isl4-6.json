@@ -1,0 +1,242 @@
+{
+ "i4-l16-u1": {
+  "story": "unit-fit4-i4-l16-u1",
+  "book": "9f42cfd2-e232-4eff-a0de-19f542b751dc",
+  "title": "Help Me Find a Crayon",
+  "est": true,
+  "sentences": [
+   {
+    "t": "I see a cat. I want to help the cat.",
+    "sec": 4.1
+   },
+   {
+    "t": "I see a bag. I think a crayon is in the bag.",
+    "sec": 4.76
+   },
+   {
+    "t": "I see a book. I think a deer is in the book.",
+    "sec": 4.76
+   },
+   {
+    "t": "I see a bird. I want to see an alien!",
+    "sec": 4.1
+   },
+   {
+    "t": "I see a cup. I need a crayon.",
+    "sec": 3.44
+   },
+   {
+    "t": "I see a box. Help, I want the crayon!",
+    "sec": 3.77
+   },
+   {
+    "t": "I see a hat. I like my crayon!",
+    "sec": 3.44
+   }
+  ]
+ },
+ "i4-l18-u2": {
+  "story": "unit-fit4-i4-l18-u2",
+  "book": "b7132833-4e6b-47f2-9bbe-5a73a656e39f",
+  "title": "A Present for Bear",
+  "est": true,
+  "sentences": [
+   {
+    "t": "I see a bear. I think the bear wants a present.",
+    "sec": 4.43
+   },
+   {
+    "t": "Here is a box. I hope it is the present!",
+    "sec": 4.1
+   },
+   {
+    "t": "I see an apple. I hope my tummy is happy.",
+    "sec": 4.1
+   },
+   {
+    "t": "I like this cake. I think a puff is nice.",
+    "sec": 4.1
+   },
+   {
+    "t": "I see a cup. I need a jar.",
+    "sec": 3.44
+   },
+   {
+    "t": "I see a cat. I think a squirrel wants a present.",
+    "sec": 4.43
+   },
+   {
+    "t": "I see a bag. I hope the present is in the bag.",
+    "sec": 4.76
+   }
+  ]
+ },
+ "i5-l22-u3": {
+  "story": "unit-fit5-i5-l22-u3",
+  "book": "787dc041-852a-4356-b03e-02d0ec5bdd9a",
+  "title": "There Is a Rainbow",
+  "est": true,
+  "sentences": [
+   {
+    "t": "There is a rainbow. It is so colourful!",
+    "sec": 3.44
+   },
+   {
+    "t": "There is a thin snake. I think it is a metre long!",
+    "sec": 4.76
+   },
+   {
+    "t": "There is a big building. I want to see a factory, too.",
+    "sec": 4.76
+   },
+   {
+    "t": "There is a blue sock. I hope there is not a hole!",
+    "sec": 4.76
+   },
+   {
+    "t": "There is a red apple. I know apples have fibre.",
+    "sec": 4.1
+   },
+   {
+    "t": "There is milk. I can shake it!",
+    "sec": 3.11
+   },
+   {
+    "t": "There is rice for dinner, as usual. I like it!",
+    "sec": 4.1
+   }
+  ]
+ },
+ "i5-l24-u3": {
+  "story": "unit-fit5-i5-l24-u3",
+  "book": "3bd89dbd-8da1-402f-aa93-48511ae76d22",
+  "title": "A Juicy Mix",
+  "est": true,
+  "sentences": [
+   {
+    "t": "Here is my fruit. I want to mix it for a fun activity!",
+    "sec": 5.09
+   },
+   {
+    "t": "What color is it? It is a juicy red strawberry!",
+    "sec": 4.1
+   },
+   {
+    "t": "What color is it? It is a yellow lemon!",
+    "sec": 3.77
+   },
+   {
+    "t": "What color is it? This melon is green and orange!",
+    "sec": 4.1
+   },
+   {
+    "t": "What color is it? It is a red tomato!",
+    "sec": 3.77
+   },
+   {
+    "t": "I mix it all into juice. What color is it?",
+    "sec": 4.1
+   },
+   {
+    "t": "It is orange! I like my juice.",
+    "sec": 3.11
+   },
+   {
+    "t": "After that, I receive a gift from Mom. What color is it?",
+    "sec": 4.76
+   },
+   {
+    "t": "It is red and green. I hope it is not a tomato!",
+    "sec": 4.76
+   },
+   {
+    "t": "Now I am so sleepy. I want to mix juice again tomorrow!",
+    "sec": 4.76
+   }
+  ]
+ },
+ "i6-l29-u2": {
+  "story": "unit-fit6-i6-l29-u2",
+  "book": "13f1b73c-6609-493d-88b6-9f49ca9ccdae",
+  "title": "Hop, Frog, Hop!",
+  "est": true,
+  "sentences": [
+   {
+    "t": "Here is a frog. Hop, frog, hop! Can you hop onto a log?",
+    "sec": 5.34
+   },
+   {
+    "t": "Here is a dog, not a frog. It can not hop onto a log!",
+    "sec": 5.42
+   },
+   {
+    "t": "Here is a river. I hope to see a stream. I want to sit and eat ice cream!",
+    "sec": 6.99
+   },
+   {
+    "t": "Here is my bag. It is so heavy, I drag, drag, drag!",
+    "sec": 4.76
+   },
+   {
+    "t": "Here is my hand. Can I grab the sand? Grab, grab, grab!",
+    "sec": 5.01
+   },
+   {
+    "t": "Here is my shoe. But where is my boot? I hope it is not in the fruit!",
+    "sec": 6.66
+   },
+   {
+    "t": "Here is my shirt. Where is the iron? I want to look as good as a lion!",
+    "sec": 6.66
+   },
+   {
+    "t": "Here is a fish. I hope it is in a nice tank. A fish can not swim in a bank!",
+    "sec": 7.65
+   },
+   {
+    "t": "Good night, frog. Good night, dog. I hope you sleep on a soft log!",
+    "sec": 5.67
+   }
+  ]
+ },
+ "i6-l28-u2": {
+  "story": "unit-fit6-i6-l28-u2",
+  "book": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+  "title": "What Can the Wind Lift?",
+  "est": true,
+  "sentences": [
+   {
+    "t": "Here is the sun. It is yellow and bright.",
+    "sec": 3.77
+   },
+   {
+    "t": "This is the wind. Look! It can lift a leaf up high.",
+    "sec": 5.01
+   },
+   {
+    "t": "Here is a green leaf. I think the wind can lift it too.",
+    "sec": 5.09
+   },
+   {
+    "t": "Here is the rain. It comes from a cloud.",
+    "sec": 3.77
+   },
+   {
+    "t": "Look at the seeds. One seed can grow and lift up a little green plant!",
+    "sec": 5.75
+   },
+   {
+    "t": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy!",
+    "sec": 6.66
+   },
+   {
+    "t": "In winter, there is snow. I want to lift the snow and make a ball.",
+    "sec": 5.75
+   },
+   {
+    "t": "After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+    "sec": 5.67
+   }
+  ]
+ }
+}

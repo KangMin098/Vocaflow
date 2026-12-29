@@ -1,0 +1,9 @@
+/* apps/web/src/components/kids/play-read-shelf.css — 나무 Read 가지의 책장 한 줄과 이정표(가로 패드 기준) */
+.play-read-shelf { display: grid; gap: 10px; padding: 12px 16px; border-radius: 16px; background: var(--kids-paper, #fffaf0); color: var(--kids-ink, #1f2d3d); }
+.play-read-shelf h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 20px; font-weight: 700; }
+.play-read-shelf-books { display: flex; gap: 8px; margin: 0; padding: 0 0 6px; list-style: none; overflow-x: auto; border-bottom: 6px solid #b98a5a; }
+.play-read-shelf-books li { flex: 0 0 auto; width: 64px; height: 88px; border-radius: 4px; overflow: hidden; background: #e8dcc4; }
+.play-read-shelf-books img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.play-read-shelf-spine { display: block; width: 100%; height: 100%; background: #c9b48e; }
+.play-read-shelf-flags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-read-shelf-flags li { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px; background: #e6f0e9; color: #2e7d5a; font-weight: 700; }

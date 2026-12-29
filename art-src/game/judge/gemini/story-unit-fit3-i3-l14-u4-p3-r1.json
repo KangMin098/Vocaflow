@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l14-u4-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "1쪽과 일관된 주방 조리대와 창문 배경 위에 주황색 당근 1개가 깔끔한 종이 공예 질감으로 명확하게 잘 표현되었습니다.",
+    "seen": [
+      "carrot 1",
+      "window 1",
+      "countertop 1"
+    ],
+    "gaze": "사물 단독 장면으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:36:31.001Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u4/p3.r1.png",
+    "image_sha256": "ab2e8040296d0147b89efacab7286ea2ea04a4c0631e8a7df9921b0d3cfe4b94",
+    "seconds": 7,
+    "tokens": 9935
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:21:36.702Z",
+    "table": "r17-symbol(8)",
+    "files": {
+      "u1-1.png": "4b56fe3fba04b7fb83f09dcc5c40f3bb33211331f3e59b7f3984d2b7a3bd9545",
+      "u1-2.png": "8b0822864386170102043ca70134971bb8ece34b373c8d72595d8e2d1d12f2a7",
+      "u1-3.png": "118b442dcf089482914facc6366276ed4f73be201f21e3feb181f03be2dddd88",
+      "u1-4.png": "a5739dab039a1f87b98fb4e61782ac6151ba5d7077f8365b6450ab27b09cf1f7",
+      "u1-5.png": "8f7705fd7e321021589e30422532b4b8b957e6fb4ccba8dd2751969a64a3565a",
+      "u1-6.png": "ccef2d1c31a12058b90636fbff5a897b4bd65f1ba1c8d25429f4e8b556c5a239",
+      "u2-1.png": "df7005da92d304bf9007aff7384f62c0f84c14380205e819ee5c604e9edbf462",
+      "u2-2.png": "55755ece3866bd6aa1113c66b6a32560e40a6aeaf558d917917eb9d793971618",
+      "u2-3.png": "1912b2b5d892fe7f35c5ea2f9454a4e1e5d484a69f58d538c02fb3faa56888f9",
+      "u2-4.png": "feced8e166eb71244e9c148143b8acefb3fa7fbe73843d49c6a7c5ff3934aee4",
+      "u2-5.png": "13eb12bf189eabb0341ba8a581d75f24ffcdd051e71b25e49ced7a297e737cf8",
+      "u2-6.png": "8f6b96a438e461f37d8b2a84928f2bb4bcdd2417dfe1ee98140ceafe9671df3e",
+      "u3-1.png": "ac420d3940c9825a2b6925bdaf4ff17f56a0e353be8c2d439819e91e4e668778",
+      "u3-2.png": "c9a30a80c4b0d3ad402e25f0a35449c29ae0a85d913bb6a563fb4dad67b527ef",
+      "u3-3.png": "895b8f071d6f8e687118c0e3a0c25ccfda27581f145ae9a4e51505e9f453c715",
+      "u3-4.png": "d167ecf49a859739e813bf39135e73c21fd95c45a04f2dc57c121a95429d19ac",
+      "u3-5.png": "14671ca731b260275ca515d674d880f599b8880f71e3e524fa9f7f6663bcc7f7",
+      "u3-6.png": "684a42862fc1952496325acc81039fc79e1729ab6e7c6b403b7dc33d7040ce2d",
+      "u4-1.png": "41082b17b8d8787b0b7d75c520e04bdc7474c62fcd4f5d0ef466740ebe18fe24",
+      "u4-2.png": "8db42623dc3c1b80dc814c1b8b7270ed79402de8e7b04ef6a6e6c6f1b409a866",
+      "u4-3.png": "d7ea4940b9e04ec1512b1b9fb040bd9fca6a59a35e8faa078f7c7eea70fd4bb4",
+      "u4-4.png": "bd45ec28d9b3dc586fbe3265d2e54871f1d4aa151c8c3fa1685ab72b02ccaa52",
+      "u4-5.png": "19b5ef89e7056789869baad5d620b561747b4be9b2dd904759b1beefb0041419",
+      "u4-6.png": "94f4487e9bb82b75a8bdbcaf47dfd39defcd13bea16263da598dd3647ad51b67",
+      "u5-1.png": "98666d88c1233e767cd9a64e9a385f1174ac0568b4198a255afa503091051c4a",
+      "u5-2.png": "7e290516de11180c9a831f9c429bdd1f5d39e78f7526fff7e98271264679ea5b",
+      "u5-3.png": "6300fc52c9e47f02823809ae16727c375544a461802573b13577941147108dca",
+      "u5-4.png": "5f7cbbd6a4a9a159b5b7394a1665c19f6b082cffca217ff6adb40174a7d467c1",
+      "u5-5.png": "8f9d9728b088e27051d4196084d20adce1d62be311fbd8bbd42d252b19c9c7b4",
+      "u5-6.png": "47362ee16bd524df5e448f5d9698f84ec07d978166db325dbc265c7f2f1a6753"
+    },
+    "seconds": 41
+  },
+  "verdict": "pass",
+  "checks": {
+    "reads_as_symbol": true,
+    "progress_ok": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "paper_style": true,
+    "no_text_human_logo": true,
+    "original": true
+  },
+  "fix": "",
+  "note": "30개 조각이 설계 규격에 맞게 완비되었으며, 적층 구조와 종이 질감 표현이 기준작과 일관되게 잘 구현되었습니다. 단계별 진행도 자연스럽습니다.",
+  "seen": [
+    "골판지 받침 6층",
+    "소라 몸체 및 고리 6조각",
+    "우측 바람 띠 6조각",
+    "입구에 결합된 나팔관 6마디",
+    "상단 깃대와 삼각 깃발 4장 및 구슬",
+    "격자 투명 배경의 30개 분할 조각 판"
+  ]
+}

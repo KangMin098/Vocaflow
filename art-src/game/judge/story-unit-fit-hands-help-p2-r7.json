@@ -1,0 +1,27 @@
+{
+  "story-unit-fit-hands-help-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 분홍색 팔과 펼친 손이 같은 종이 질감으로 자연스럽게 이어지며 화면 중앙에 크게 드러난다. 보이는 쪽의 아가미는 세 가닥이고 반대쪽은 구도상 보이지 않는다.",
+    "gills": "3/보이지 않음",
+    "shoes": null,
+    "foot": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r7",
+    "date": "2026-12-24"
+  }
+}

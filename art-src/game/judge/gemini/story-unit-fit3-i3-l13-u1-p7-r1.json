@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화 케이크와 완벽히 일치하는 케이크 1개가 불 꺼진 종이 초 3개와 함께 카운터 위에 안정적으로 놓여 있으며, 문장 외 불필요한 요소나 인물 없이 기준 질감을 훌륭하게 따르고 있습니다.",
+    "seen": [
+      "cake 1",
+      "unlit candles 3",
+      "counter 1"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:40:35.695Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u1/p7.r1.png",
+    "image_sha256": "28c7f250d4c6c2e8979b29ee062514a999a7cd85b99cf04ec6a2c6fae3784513",
+    "seconds": 9,
+    "tokens": 11175
+  }
+}

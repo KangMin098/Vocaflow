@@ -8,8 +8,8 @@
 // need 는 네 열 전부(지금 값과 견주려고 판정자는 지금 값을 보지 않고 판정한다 — current 는 비교 스크립트만 읽는다).
 // 재실행 안전: run 폴더에 SAMPLE.json 이 있으면 거절(같은 seed 면 같은 표본).
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/ledger-sample-export.mjs --run ledger-300 [--n 300] [--seed genre-ledger-1] [--dry-run]
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/ledger-sample-export.mjs --run ledger-300 [--n 300] [--seed genre-ledger-1] [--dry-run]
 
 import crypto from 'node:crypto'
 import fs from 'node:fs'

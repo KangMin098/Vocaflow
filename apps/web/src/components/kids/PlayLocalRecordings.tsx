@@ -8,6 +8,7 @@ import { thenAndNow } from '@/lib/play-content/growth'
 import { postcardVoiceKey } from '@/lib/play-content/expedition'
 import { validCoursePair, type OutputConfirmations } from '@/lib/play-content/output-confirmations'
 import { confirmPlayOutput, playOutputConfirmed } from '@/app/kids/_data/output-confirmation-actions'
+import { DeviceVoicesLocked, deviceVoicesLocked, VOICE_UNLOCK_EVENT } from '@/lib/play-guardian/voice-lock'
 
 /** 기본 「들었어요」 포트 — 서버 동작(보호자 소유 확인)으로 확인 표시만 보낸다. 소리·blob 은 보내지 않는다. 목록은 보호자 화면에서 쓰지 않는다. */
 export const serverOutputConfirmations: OutputConfirmations = {
@@ -40,13 +41,16 @@ function database(): Promise<IDBDatabase> {
     request.onblocked = () => reject(new Error('Device storage unavailable'))
   })
 }
+/** 로그아웃 뒤 잠긴 보관함(R64 검수 02): 읽기는 비어 있고 쓰기는 거절 — 보호자 재확인 뒤 잠금이 풀린다. */
 export const playLocalRecordingStore: PlayLocalRecordingStore = {
   async read(childId) {
+    if (deviceVoicesLocked()) return null
     const db = await database()
     try { return await new Promise<PlayLocalRecordingRecord | null>((resolve, reject) => { const tx = db.transaction('children', 'readonly'), request = tx.objectStore('children').get(childId); request.onsuccess = () => resolve(request.result ?? null); request.onerror = () => reject(request.error) }) }
     finally { db.close() }
   },
   async write(record) {
+    if (deviceVoicesLocked()) throw new DeviceVoicesLocked()
     const db = await database()
     try { await new Promise<void>((resolve, reject) => { const tx = db.transaction('children', 'readwrite'); tx.objectStore('children').put(record); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error) }) }
     finally { db.close() }
@@ -67,6 +71,9 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
   const queue = useRef<Promise<unknown>>(Promise.resolve())
   const consent = useRef(0)
   const callbacks = useRef({ store, now }); callbacks.current = { store, now }
+  // 보호자 재확인으로 잠금이 풀리면 다시 읽는다(R64 검수 02).
+  const [reread, setReread] = useState(0)
+  useEffect(() => { const again = () => setReread(value => value + 1); window.addEventListener(VOICE_UNLOCK_EVENT, again); return () => window.removeEventListener(VOICE_UNLOCK_EVENT, again) }, [])
   useEffect(() => {
     alive.current = true
     let cancelled = false
@@ -76,7 +83,7 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
       setReady(true)
     }).catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true; alive.current = false }
-  }, [childId])
+  }, [childId, reread])
   const mutate = useCallback((update: (previous: PlayLocalRecordingRecord) => PlayLocalRecordingRecord) => {
     const task = queue.current.catch(() => {}).then(async () => {
       if (!alive.current) return
@@ -129,7 +136,7 @@ export function PlayHeardButton({ childId, clip, confirmations }: { childId: str
 function LocalClip({ clip, play, stop }: { clip: PlayLocalClip; play: (src: string) => void; stop: () => void }) {
   const [url, setUrl] = useState<string | null>(null)
   useEffect(() => { const next = URL.createObjectURL(clip.blob); setUrl(next); return () => { stop(); URL.revokeObjectURL(next) } }, [clip.blob, stop])
-  return <button className="kids-button" disabled={!url} aria-label="기기에 보관한 목소리 듣기" onClick={() => { if (url) { stop(); play(url) } }}><Play size={26} />{new Date(clip.createdAt).toLocaleDateString('ko-KR')}</button>
+  return <button className="kids-button" disabled={!url} lang="en" aria-label="Hear my saved voice" onClick={() => { if (url) { stop(); play(url) } }}><Play size={26} />{new Date(clip.createdAt).toLocaleDateString('ko-KR')}</button>
 }
 /** Only render inside the guardian surface. Opt-in is per child and device, off by default. */
 export function PlayLocalRecordingPanel({ play, stop, confirmations = serverOutputConfirmations }: { play?: (src: string) => void; stop?: () => void; confirmations?: OutputConfirmations } = {}) {
@@ -143,12 +150,12 @@ export function PlayLocalRecordingPanel({ play, stop, confirmations = serverOutp
   return <section className="kids-guardian-local-voice" aria-label="이 기기의 목소리 보관"><h3><Mic size={24} /> 이 기기의 목소리</h3><p>선택하면 이 자녀의 목소리를 이 브라우저에 최대 10개 보관합니다. 서버로 보내지 않습니다. 브라우저 데이터를 지우면 사라지며 다른 기기와 공유되지 않습니다.</p><label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}><input style={{ width: 44, height: 44, minHeight: 44, flexShrink: 0 }} type="checkbox" checked={state.enabled} disabled={!state.ready || busy} onChange={event => void run(() => state.setEnabled(event.target.checked))} /> 이 자녀의 목소리를 이 기기에 보관</label><p>10개가 차면 추가 보관을 멈춥니다. 탐험 엽서를 읽은 목소리는 곳마다 처음과 최근 두 개만 따로 보관합니다. 보관을 꺼도 기존 목소리는 남고, 아래 지우기는 엽서 목소리까지 모두 지웁니다.</p><PlayThenAndNow clips={state.clips} play={playClip} stop={stopClip} />{state.clips.map(clip => <div key={clip.id} className="play-local-clip-row" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}><LocalClip clip={clip} play={playClip} stop={stopClip} />{clip.word && <span lang="en">{clip.word}</span>}<PlayHeardButton childId={state.childId} clip={clip} confirmations={confirmations} /></div>)}<button className="kids-button" disabled={!state.ready || busy} aria-label="이 자녀의 기기 목소리 모두 지우기" onClick={() => void run(async () => { stopClip(); await state.clear() })}><Trash2 size={24} /> 이 자녀의 기기 목소리 지우기</button>{device.failed && <AudioRecovery onRetry={device.retry} />}{(error || state.failed) && <p role="alert">이 기기의 보관 공간을 사용할 수 없어요. 소리 내어 말하기는 계속할 수 있습니다.</p>}</section>
 }
 
-/** 「그때 vs 지금」: 가장 오래된 목소리와 가장 최근 목소리를 나란히 — 아이가 자기 변화를 귀로 듣는다(기기 안에서만). */
+/** 「그때 vs 지금」: 가장 오래된 목소리와 가장 최근 목소리를 나란히 — 아이가 자기 변화를 귀로 듣는다(기기 안에서만). 아이 화면(탐험 엽서)에도 나오므로 영어(R9). */
 export function PlayThenAndNow({ clips, play, stop }: { clips: readonly PlayLocalClip[]; play: (src: string) => void; stop: () => void }) {
   const pair = thenAndNow(clips)
   if (!pair) return null
-  return <div className="play-then-now" role="group" aria-label={`그때와 지금 목소리 비교, ${pair.days}일 사이`}>
-    <h4>그때 vs 지금 — {pair.days}일 동안 자란 목소리</h4>
-    <div className="play-then-now-pair"><span>그때</span><LocalClip clip={pair.then} play={play} stop={stop} /><span>지금</span><LocalClip clip={pair.now} play={play} stop={stop} /></div>
+  return <div className="play-then-now" role="group" lang="en" aria-label={`My voice then and now, ${pair.days} ${pair.days === 1 ? 'day' : 'days'} apart`}>
+    <h4>Then vs now — my voice grew in {pair.days} {pair.days === 1 ? 'day' : 'days'}</h4>
+    <div className="play-then-now-pair"><span>Then</span><LocalClip clip={pair.then} play={play} stop={stop} /><span>Now</span><LocalClip clip={pair.now} play={play} stop={stop} /></div>
   </div>
 }

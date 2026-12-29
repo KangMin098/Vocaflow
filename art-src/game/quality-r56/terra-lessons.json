@@ -1,0 +1,67 @@
+{
+  "input_sha256": "870f2493ab2914dc235c8fbe881e15b9e335024c556747d4dfd36318287dd04c",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "verdict": "PASS",
+  "checks": {
+    "display": {
+      "verdict": "PASS",
+      "findings": "두 크기에서 쪽지·전화기, 낮은 상자·골대·토마토 그림이 잘리지 않고 카드 안에서 구분된다."
+    },
+    "mixed_materials": {
+      "verdict": "PASS",
+      "findings": "각 보기에서 펠트 질감과 입체 조명이 드러나며 이전의 평면 골대·곰·쪽지와 입체 대상 간 현저한 혼재는 보이지 않는다."
+    },
+    "feedback": {
+      "verdict": "PASS",
+      "findings": "토마토 화면의 재시도에서 오답 선택이 흐려지고 다시 듣기 문구가 표시되며, 완료 화면에는 체크가 보인다. 정지 이미지의 시각적 증거다."
+    },
+    "whole_r41": {
+      "verdict": "PASS",
+      "findings": "제시된 두 활동의 책상, 테두리, 보기 그림이 종이·펠트 재질과 입체적 빛으로 조화를 이뤄 참조의 최소 마감 수준에 도달한다. 이 외 활동에 확대하지 않는다."
+    },
+    "sha_binding": {
+      "verdict": "PASS",
+      "mismatches": []
+    }
+  },
+  "inspected_captures": [
+    {
+      "path": "output/course-r43/r2/duet-r56/1024-phone-0-1.jpg",
+      "sha256": "0ba4a47bec4f7b6604e835f249ced38968bc7604ea613149ba04914a8abb8323"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r56/1180-phone-0-1.jpg",
+      "sha256": "3dadee6d66fb706dfeea36f8039a8496d41da81a09f2a3c51cf987b73dc38fe9"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "19ecc3cf1395d151b9503ee2a64beab023fe8a031e38d78d01fc7444929c3ce5"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "b0607e625e754458fa91e4b104a746be5d50a63637204ff14a9963036bc46218"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "ffd4bf8f7ee23c8e686aae48f96288d4fda97fd486be936d412c2beb08d3261e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "5bbbae995e7f764c82505810a6e8edb134b0f096398e0d1b57a4193a085a4c51"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "65cc21c366321e09819615e216be09cb347be42a6bd482e552cbf45989957a5e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "a59e05d7faa20ef166ae7bb550a19a2819d6889df5b9e23655a7cc906595c194"
+    }
+  ],
+  "limitations": [
+    "8개 정지 화면과 해당 두 활동의 표시 판정이다. 실제 음원·터치·채점·계정·물리기기는 미검증이다.",
+    "동일한 두 전화 그림의 별도 음성 및 ID 작동은 정지 화면으로 확인할 수 없다."
+  ]
+}

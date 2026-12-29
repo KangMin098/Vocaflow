@@ -10,6 +10,7 @@ import type { savePlayLearningSchedule } from '@/app/kids/_data/learning-schedul
 import type { submitPlayRecall, submitPlayReview } from '@/app/kids/_data/review-actions'
 import type { beginKidsBookRead, beginKidsCourse, equipKidsRoomItem, purchaseKidsRoomItem, recordKidsBookPage, reloadKidsRewards, setKidsDailyLimit } from '@/app/kids/_data/rewards-actions'
 import type { reloadPlayWorksheets } from '@/app/kids/_data/worksheets-actions'
+import type { submitPlayUnitCheck } from '@/app/kids/_data/unit-check-actions'
 
 /** 화면이 부르는 모든 동작. 아이 id 가 필요한 동작은 첫 인자가 childId 다(서버가 보호자 소유를 다시 확인한다). */
 export interface PlayCommands {
@@ -36,6 +37,7 @@ export interface PlayCommands {
   beginBookRead: typeof beginKidsBookRead
   recordBookPage: typeof recordKidsBookPage
   reloadWorksheets: typeof reloadPlayWorksheets
+  submitUnitCheck: typeof submitPlayUnitCheck
 }
 
 export type PlayCommandName = keyof PlayCommands
@@ -45,5 +47,5 @@ export const PLAY_COMMAND_NAMES = [
   'createProfile', 'selectProfile', 'loadProgress', 'saveProgress', 'submitUnitQuiz', 'submitQuizSupportStep',
   'setBookFavorite', 'sendPraise', 'openPraise', 'setLevel', 'loadAssessment', 'submitAssessment',
   'saveLearningSchedule', 'submitReview', 'reloadRewards', 'beginCourse', 'purchaseRoomItem', 'equipRoomItem',
-  'setDailyLimit', 'beginBookRead', 'recordBookPage', 'reloadWorksheets', 'submitRecall',
+  'setDailyLimit', 'beginBookRead', 'recordBookPage', 'reloadWorksheets', 'submitRecall', 'submitUnitCheck',
 ] as const satisfies readonly PlayCommandName[]

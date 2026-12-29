@@ -23,7 +23,7 @@
 //   node scripts/csat/work-f/a2-sample.mjs                         (표본 + 묶음 10개)
 //   node scripts/csat/work-f/a2-sample.mjs --scan-all               (모집단 전수 자동 검사 집계)
 //   node scripts/csat/work-f/a2-sample.mjs --rule-scan              (확정 결함 규칙 a2-rules.mjs 로 전수 검색 → rule-scan.json)
-//   옵션: --out <폴더>(기본 D:/workspace/work-f-data/research/a2) · --seed <문자열> · --n <표본 수> · --per <묶음 크기>
+//   옵션: --out <폴더>(기본 D:/workspace/projects/_workspace-materials/work-f-data/research/a2) · --seed <문자열> · --n <표본 수> · --per <묶음 크기>
 //
 // 쓰기 없음 — select 만 한다. 재실행 안전(같은 폴더의 출력 파일을 새로 쓴다).
 
@@ -39,7 +39,7 @@ const opt = (name, dflt) => {
   const i = argv.indexOf(`--${name}`)
   return i >= 0 && argv[i + 1] ? argv[i + 1] : dflt
 }
-const OUT = path.resolve(opt('out', 'D:/workspace/work-f-data/research/a2'))
+const OUT = path.resolve(opt('out', 'D:/workspace/projects/_workspace-materials/work-f-data/research/a2'))
 const SEED = opt('seed', 'work-f-a2-20261117')
 const N = Number(opt('n', '200'))
 const PER = Number(opt('per', '20'))

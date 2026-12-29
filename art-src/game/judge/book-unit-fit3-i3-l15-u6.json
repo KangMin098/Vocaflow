@@ -1,0 +1,413 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T10:05:13.152Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l15-u6",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "모든 쪽이 같은 연두 초원과 고른 하늘색 하늘이고, 해는 1쪽에만 원화와 같은 종이 해(빛 번짐 없이)로 나오며 가방·피자·기타·비구름이 원화 모양을 따른다. 토끼는 보기 쪽 4·6·7 중 6쪽에만 있다.",
+      "question": {
+        "prompt_ko": "토끼는 어느 그림에 있었나요?",
+        "target": "rabbit",
+        "choicePages": [
+          4,
+          6,
+          7
+        ],
+        "answerPage": 6
+      },
+      "look": [
+        "sun = the sun master (flat paper object, only on page 1)",
+        "bag = the bag master shape, colored all teal",
+        "juice = one clear paper glass of orange juice (no watermelon)",
+        "pizza = the pizza master, one slice",
+        "guitar = the guitar master",
+        "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+        "rain = the rain master (gray cloud with raindrops)",
+        "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+        "place = the same light-green paper meadow on every page; no party decorations, no market",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "원화와 같은 종이 조각 해 1개(얼굴·빛 번짐·밝은 모서리 없음)와 하늘색 하늘·초원만 있다.",
+          "image": "story/unit-fit3-i3-l15-u6/p1.png",
+          "image_sha256": "47b7eb71dc84189225d31422c90c5f2a4979b74117ec6b57e89276aba4e320c8",
+          "list": {
+            "must": [
+              "exactly one yellow paper sun",
+              "light-blue sky and green meadow visible, evenly lit"
+            ],
+            "not": [
+              "glow, light beams or a bright halo",
+              "a face on the sun",
+              "party balloons or tables",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "sun rays, glow or a bright corner around the sun"
+            ],
+            "look": [
+              "sun = the sun master (flat paper object, only on page 1)",
+              "bag = the bag master shape, colored all teal",
+              "juice = one clear paper glass of orange juice (no watermelon)",
+              "pizza = the pizza master, one slice",
+              "guitar = the guitar master",
+              "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+              "rain = the rain master (gray cloud with raindrops)",
+              "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+              "place = the same light-green paper meadow on every page; no party decorations, no market",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "원화 모양을 청록색으로 칠한 가방 1개만 초원 위에 있고 시장·음식·해 없음.",
+          "image": "story/unit-fit3-i3-l15-u6/p2.png",
+          "image_sha256": "64031dca6f12a7a758bda6e0d862af87c74d889200f4afa9399abb6ae0c79b23",
+          "list": {
+            "must": [
+              "exactly one teal bag"
+            ],
+            "not": [
+              "a market or shop",
+              "food in or around the bag",
+              "a sun in the sky",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master (flat paper object, only on page 1)",
+              "bag = the bag master shape, colored all teal",
+              "juice = one clear paper glass of orange juice (no watermelon)",
+              "pizza = the pizza master, one slice",
+              "guitar = the guitar master",
+              "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+              "rain = the rain master (gray cloud with raindrops)",
+              "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+              "place = the same light-green paper meadow on every page; no party decorations, no market",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "오렌지 주스 한 잔만 있고 수박·두 번째 잔·오렌지 없음.",
+          "image": "story/unit-fit3-i3-l15-u6/p3.png",
+          "image_sha256": "cf9ecbf5a473cdb064108569592302b3fcd049e4b03d4ff380c7a9b832ed9337",
+          "list": {
+            "must": [
+              "exactly one glass of orange juice"
+            ],
+            "not": [
+              "a watermelon or watermelon slice (it is only wished)",
+              "a second glass",
+              "whole oranges",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master (flat paper object, only on page 1)",
+              "bag = the bag master shape, colored all teal",
+              "juice = one clear paper glass of orange juice (no watermelon)",
+              "pizza = the pizza master, one slice",
+              "guitar = the guitar master",
+              "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+              "rain = the rain master (gray cloud with raindrops)",
+              "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+              "place = the same light-green paper meadow on every page; no party decorations, no market",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "피자 한 조각만 있고 토끼·가게·상자·통 피자 없음.",
+          "image": "story/unit-fit3-i3-l15-u6/p4.png",
+          "image_sha256": "67c4f01a7c8c06595d78d56ccc952e54c682799c38e4ec0319671eb02235c90f",
+          "list": {
+            "must": [
+              "exactly one pizza slice"
+            ],
+            "not": [
+              "a white rabbit",
+              "a pizza store or pizza box (it is only remembered)",
+              "a whole pizza",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master (flat paper object, only on page 1)",
+              "bag = the bag master shape, colored all teal",
+              "juice = one clear paper glass of orange juice (no watermelon)",
+              "pizza = the pizza master, one slice",
+              "guitar = the guitar master",
+              "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+              "rain = the rain master (gray cloud with raindrops)",
+              "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+              "place = the same light-green paper meadow on every page; no party decorations, no market",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "초원 위에 가만히 놓인 기타 1개만 있고 연주하는 이·다른 악기 없음.",
+          "image": "story/unit-fit3-i3-l15-u6/p5.png",
+          "image_sha256": "a317872eeadee169cd3ed852db065fea0367d7b2ac214c29a3dfe1225d6080f0",
+          "list": {
+            "must": [
+              "exactly one guitar, lying still"
+            ],
+            "not": [
+              "someone playing the guitar",
+              "party decorations",
+              "a second instrument",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master (flat paper object, only on page 1)",
+              "bag = the bag master shape, colored all teal",
+              "juice = one clear paper glass of orange juice (no watermelon)",
+              "pizza = the pizza master, one slice",
+              "guitar = the guitar master",
+              "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+              "rain = the rain master (gray cloud with raindrops)",
+              "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+              "place = the same light-green paper meadow on every page; no party decorations, no market",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "분홍 속귀의 흰 토끼 1마리가 가운데 크게 앉아 있고 모자·리본·두 번째 토끼 없음.",
+          "image": "story/unit-fit3-i3-l15-u6/p6.png",
+          "image_sha256": "7d210ee6458f3a1e13788ad1071b35e1bdea1564a082698427ed8f0946bb1927",
+          "list": {
+            "must": [
+              "exactly one white rabbit, sitting, large and centered"
+            ],
+            "not": [
+              "a second rabbit",
+              "a party hat or bow on the rabbit",
+              "rain clouds",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master (flat paper object, only on page 1)",
+              "bag = the bag master shape, colored all teal",
+              "juice = one clear paper glass of orange juice (no watermelon)",
+              "pizza = the pizza master, one slice",
+              "guitar = the guitar master",
+              "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+              "rain = the rain master (gray cloud with raindrops)",
+              "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+              "place = the same light-green paper meadow on every page; no party decorations, no market",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빗방울이 떨어지는 회색 비구름 1개, 주변 하늘은 하늘색 그대로이며 토끼·번개·우산 없음.",
+          "image": "story/unit-fit3-i3-l15-u6/p7.png",
+          "image_sha256": "c6e58001caa38bab6fc972896c3c1eb9da15d2266cbc1339641cac52c58392d7",
+          "list": {
+            "must": [
+              "one gray rain cloud with falling raindrops",
+              "the sky around the cloud stays light blue"
+            ],
+            "not": [
+              "a white rabbit",
+              "lightning",
+              "an umbrella",
+              "the whole sky turned dark gray",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master (flat paper object, only on page 1)",
+              "bag = the bag master shape, colored all teal",
+              "juice = one clear paper glass of orange juice (no watermelon)",
+              "pizza = the pizza master, one slice",
+              "guitar = the guitar master",
+              "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+              "rain = the rain master (gray cloud with raindrops)",
+              "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+              "place = the same light-green paper meadow on every page; no party decorations, no market",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "크림 벽·빨간 세모 지붕·닫힌 나무 문·창 하나의 작은 집 1채만 있고 파티 장면·풍선 없음.",
+          "image": "story/unit-fit3-i3-l15-u6/p8.png",
+          "image_sha256": "0972ffff1796a6fed7821b2f4cdf9c4f4338fc671460034d35e14eea7a4b901f",
+          "list": {
+            "must": [
+              "exactly one small house with a red roof and a closed door"
+            ],
+            "not": [
+              "party scene visible through the window",
+              "balloons or banners",
+              "a second house",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master (flat paper object, only on page 1)",
+              "bag = the bag master shape, colored all teal",
+              "juice = one clear paper glass of orange juice (no watermelon)",
+              "pizza = the pizza master, one slice",
+              "guitar = the guitar master",
+              "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+              "rain = the rain master (gray cloud with raindrops)",
+              "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+              "place = the same light-green paper meadow on every page; no party decorations, no market",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

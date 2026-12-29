@@ -1,0 +1,33 @@
+{
+  "round": 31,
+  "scope": "Active island 2/3 choice and book stages, plus reuse classification of writing/speaking stages",
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "configured_review_models": ["gpt-6.1-terra", "gpt-6.2-sol"],
+  "response_model_identifiers": null,
+  "new_artworks": 2,
+  "image_edit_calls": 2,
+  "image_generation_calls": 0,
+  "new_delivered_files": 4,
+  "newly_connected_choice_paths": 2,
+  "existing_book_paths_reused_and_verified": 2,
+  "review_pending_for_completed_paths": 0,
+  "completed_paths": [
+    {"island": 2, "scene": "choose", "asset": "stage-stump-island2", "delivery": "art-src/game/I2/stage/delivery.json", "app_connected": true},
+    {"island": 3, "scene": "choose", "asset": "stage-stump-island3", "delivery": "art-src/game/I3/stage/delivery.json", "app_connected": true},
+    {"island": 2, "scene": "book", "asset": "stage-book-island1", "reuse": true, "new_image_files": 0, "app_verified": true},
+    {"island": 3, "scene": "book", "asset": "stage-book-island1", "reuse": true, "new_image_files": 0, "app_verified": true}
+  ],
+  "unfinished_theme_paths": [
+    {"island": 2, "scene": "write", "existing_asset": "stage-desk-island1", "reuse_verdict": "HOLD", "reason": "Dawn sky and low sun require a morning-compatible variant."},
+    {"island": 3, "scene": "write", "existing_asset": "stage-desk-island1", "reuse_verdict": "FAIL", "reason": "Dawn exterior does not match midday."},
+    {"island": 2, "scene": "speak", "existing_asset": "stage-cave-island1", "reuse_verdict": "FAIL", "reason": "Dawn sky and island-1 framing need a Letter variant."},
+    {"island": 3, "scene": "speak", "existing_asset": "stage-cave-island1", "reuse_verdict": "FAIL", "reason": "Dawn sky needs a Phonics daytime variant."}
+  ],
+  "reuse_reviews": ["art-src/game/stage/judge/reuse-r31-sol.json", "art-src/game/stage/judge/reuse-r31-terra.json", "art-src/game/stage/judge/reuse-r31-terra-active.json"],
+  "app_reviews": ["art-src/game/stage/judge/app-r31-sol.json", "art-src/game/stage/judge/app-r31-terra.json"],
+  "source_alias_issue": {"asset": "stage-cave-island1", "canonical_file": "F/stage-cave-island1.png", "actual_selected_file": "F/stage-cave-island1.r2.png", "runtime_build_uses": "ledger.file", "runtime_unaffected": true, "ledger_and_originals_unchanged": true},
+  "verification": {"browser_configurations": 39, "browser_failures": 0, "unit_component_tests": 42, "review_gate_tests": 2, "web_typecheck": "PASS", "eslint_errors": 0, "legacy_img_warnings": 4, "network_writes": 0, "unexpected_missing_files": 0, "runtime_errors": 0, "fixture_only": true, "evidence": "output/play-stage-batch/r31/results.json"},
+  "separate_local_draft_picture_gap": {"inventory": "art-src/game/stage/phonics-cell-audit-r31.json", "word_picture_bindings": 311, "empty_cells": 195, "nonempty_semantics_unreviewed": 116, "files_missing": 0, "publication_verified": false, "new_drawings_needed": null, "action": "Map actual usage and reusable individual pictures before any generation. Do not count empty bindings as 195 new image requests."},
+  "not_performed": ["DB or Storage writes", "main integration", "push", "authenticated production verification"]
+}

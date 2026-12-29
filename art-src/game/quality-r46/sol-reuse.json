@@ -1,0 +1,205 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "4d9e8ddb7b8fc92d56fda9936d187bfca6ef3706006c8b1c082d11729f2a78c2",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "holiday",
+      "png_sha256": "edb0eb8fcd8bb12ac037a655ac9ff1df744614d9ab92fa73ecfee21488accd8d",
+      "webp_sha256": "b139fe473b63521936a57fd91df05d1ba3e8d47ec75cc15c3b29fb9d92cd2ff8",
+      "verdict": "PASS",
+      "reason": "달력에 등교하는 날이 반복되고 마지막 칸만 해가 강조된다. 아래에서 같은 건물 입구가 셔터로 닫히고 가방과 소풍 바구니를 든 동물이 밖으로 향한다. 쉬는 날을 알리는 달력과 외출이 연결된다. 바구니 손잡이·천·셔터가 축소해도 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "kind",
+      "png_sha256": "dd6ba92201d4a614a1c4eb50cf073f01062a941217b79c18d27c745219bb4afa",
+      "webp_sha256": "6d3b1be5e94dc0a5c33ea32db19f4f36bd3414ae365d02d0a77f402f33e7877e",
+      "verdict": "PASS",
+      "reason": "토끼가 선반 위 과자 병에 두 손을 뻗어도 닿지 않는다. 다음 칸에서는 빈 선반 아래 곰이 그 병을 토끼 손에 건넨다. 선물 일반과 달리 도울 필요와 돕는 쪽이 한눈에 보인다. 두 동물의 시선과 병을 쥔 손이 자연스럽게 이어진다.",
+      "art_only": true
+    },
+    {
+      "word": "future",
+      "png_sha256": "fbcc81cfdcb5b7ad276992e44ddd609c26cbbbff96ddf77ec684b26b0634c75a",
+      "webp_sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520",
+      "verdict": "PASS",
+      "reason": "왼쪽의 작은 묘목에서 오른쪽의 자란 나무로 화살표가 이어지며 나중 상태의 나무만 노란 테두리로 둘렀다. 흙과 초록 잎이 두 시점을 잇는다. 성장 과정에서 앞으로 올 모습이 강조된다. 간결한 도식의 가지 겹침과 잎의 밝기 차이가 축소해도 살아 있다.",
+      "art_only": true
+    },
+    {
+      "word": "late",
+      "png_sha256": "0b1aa03fc69c1f4c105b1badba4554c0d7e8ea59d500f9c950b94616ea999e71",
+      "webp_sha256": "96f1e16800f10bd91c014670bc314e7c921ea11e34232158b0c7aabab72223c4",
+      "verdict": "PASS",
+      "reason": "위에서 풍선과 빈 접시를 뒤로하고 떠난 셋이 아래 장면에서는 같은 길 멀리 보인다. 땀을 흘리며 그제야 빈 식탁으로 달려오는 수달이 강조된다. 만날 시각을 놓친 순서와 위치가 남는다. 식탁보 주름·풍선 끈과 인물 사이가 잘 분리된다.",
+      "art_only": true
+    },
+    {
+      "word": "honest",
+      "png_sha256": "e3208c890d9ede3d9a09bf0b91dc6c030b1327182eb882933f3f12c9baed8ccc",
+      "webp_sha256": "31e8617b8df3bbe60d1ab798114c8c8c2cbfe9d8d266140ad5bb236ab69d2d7d",
+      "verdict": "PASS",
+      "reason": "수달이 화분을 깨뜨리고 아래 장면에서 여우에게 한 손은 자신을, 다른 손은 깨진 화분을 향한다. 앞 장면과 같은 화분 조각과 흙이 남아 누구 책임인지 털어놓는 몸짓이 읽힌다. 인물의 손가락과 조각 윤곽, 바닥 접점이 보인다.",
+      "art_only": true
+    },
+    {
+      "word": "feel",
+      "png_sha256": "347cc3fedbb9366cbf5f8b46e89d675743fd384efe2d5e697383b0f8c432f865",
+      "webp_sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e",
+      "verdict": "PASS",
+      "reason": "윗칸의 손과 컵 사이에 있던 틈이 아랫칸에서 닫히고 그 지점에 붉은 강조선이 생긴다. 김과 따뜻한 컵 외곽이 촉각 반응을 설명하고 입은 두 컷 모두 컵에서 떨어져 있다. 손잡이·액체 표면·손끝이 축소해도 구분된다.",
+      "art_only": true
+    },
+    {
+      "word": "find",
+      "png_sha256": "6aa2b6f5d67dd1a7febefa1e33449fd1d7899af6b44437874d71911afaae8b1c",
+      "webp_sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518",
+      "verdict": "PASS",
+      "reason": "잎 아래 일부만 보이던 황금색 열쇠를 잎을 젖힌 수달이 들어 보인다. 앞뒤에서 열쇠의 고리와 이가 이어져 발견한 결과가 명확하다. 잎을 든 손과 열쇠를 든 손의 높이, 잎맥과 풀 위 그림자가 서로 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "good",
+      "png_sha256": "65dfe8b24b2c0a9cec02e6580ecf908ac9c4120431d01c821c5e6a2b54d7a804",
+      "webp_sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461",
+      "verdict": "PASS",
+      "reason": "같은 화분에 물을 주는 두 물뿌리개 중 위쪽은 주둥이에서 물이 흙까지 닿고 아래쪽은 금 간 바닥으로 물이 샌다. 위에만 화살표가 있어 제 기능을 하는 좋은 도구를 가리킨다. 작게 보아도 흙 쪽 물줄기와 아래 고인 물의 위치가 다르다.",
+      "art_only": true
+    },
+    {
+      "word": "hate",
+      "png_sha256": "21afb6bb04194735c6350e952ea6e7988dea640ca4e99e7b0671f0104ac921fa",
+      "webp_sha256": "70c87a04e38ed10f6250d47d5fd03964ca3dc96bbfb45fa42f871d268ed59d2a",
+      "verdict": "PASS",
+      "reason": "같은 브로콜리 접시를 두고 처음에는 팔을 교차한 채 고개를 돌리고 이어 두 손바닥을 내밀어 재차 거절한다. 냄새를 맡거나 한 번 화낸 장면과 구별된다. 두 칸의 초록 대상과 파란 동작이 분리되고 거절 자세가 또렷하다.",
+      "art_only": true
+    },
+    {
+      "word": "song",
+      "png_sha256": "3ed89b2bfa50350368f60cdb9728a39c0d75f28c47f9bdfe87b39472d79c92a3",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "기존 sing 그림에서 벌린 입 바로 앞을 출발해 곡선을 따라 오르는 색 음표와 박자를 짚는 손이 있다. 목소리로 부르는 선율 자체가 드러나 라디오나 말소리와 구별된다. 음표의 두께와 표정이 작게도 읽힌다. 현재 자료의 song 보기 묶음에 sing이 함께 나오지 않는다. 두 품사를 이 그림 하나로 가르는 용도는 승인 범위 밖이다.",
+      "art_only": true
+    },
+    {
+      "word": "sport",
+      "png_sha256": "c03d1bd2320282600d191aaebcb117ec3f24713650cfe21165b60e09a999b0dd",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "기존 kick 그림의 동물 전신, 땅을 딛는 한 발과 공을 차는 반대쪽 발이 축구 운동을 보여준다. 공 물건과 구분되고 축소해도 발과 공의 접점이 남는다. 운동의 한 예로 읽히며 현재 sport 보기 묶음에 kick이 함께 나오지 않는다. 운동 종목의 범위 전체나 동사와 명사의 문법적 차이를 그림만으로 평가한 근거로 삼지 않는다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/holiday.png",
+      "sha256": "edb0eb8fcd8bb12ac037a655ac9ff1df744614d9ab92fa73ecfee21488accd8d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/holiday.webp",
+      "sha256": "b139fe473b63521936a57fd91df05d1ba3e8d47ec75cc15c3b29fb9d92cd2ff8"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/kind.png",
+      "sha256": "dd6ba92201d4a614a1c4eb50cf073f01062a941217b79c18d27c745219bb4afa"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/kind.webp",
+      "sha256": "6d3b1be5e94dc0a5c33ea32db19f4f36bd3414ae365d02d0a77f402f33e7877e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/future.png",
+      "sha256": "fbcc81cfdcb5b7ad276992e44ddd609c26cbbbff96ddf77ec684b26b0634c75a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/future.webp",
+      "sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/late.png",
+      "sha256": "0b1aa03fc69c1f4c105b1badba4554c0d7e8ea59d500f9c950b94616ea999e71"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/late.webp",
+      "sha256": "96f1e16800f10bd91c014670bc314e7c921ea11e34232158b0c7aabab72223c4"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/honest.png",
+      "sha256": "e3208c890d9ede3d9a09bf0b91dc6c030b1327182eb882933f3f12c9baed8ccc"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/honest.webp",
+      "sha256": "31e8617b8df3bbe60d1ab798114c8c8c2cbfe9d8d266140ad5bb236ab69d2d7d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/feel.png",
+      "sha256": "347cc3fedbb9366cbf5f8b46e89d675743fd384efe2d5e697383b0f8c432f865"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/feel.webp",
+      "sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.png",
+      "sha256": "6aa2b6f5d67dd1a7febefa1e33449fd1d7899af6b44437874d71911afaae8b1c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.webp",
+      "sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.png",
+      "sha256": "65dfe8b24b2c0a9cec02e6580ecf908ac9c4120431d01c821c5e6a2b54d7a804"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.webp",
+      "sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hate.png",
+      "sha256": "21afb6bb04194735c6350e952ea6e7988dea640ca4e99e7b0671f0104ac921fa"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hate.webp",
+      "sha256": "70c87a04e38ed10f6250d47d5fd03964ca3dc96bbfb45fa42f871d268ed59d2a"
+    },
+    {
+      "path": "art-src/game/quality-r43/sing.png",
+      "sha256": "3ed89b2bfa50350368f60cdb9728a39c0d75f28c47f9bdfe87b39472d79c92a3"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r43/sing.webp",
+      "sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d"
+    },
+    {
+      "path": "art-src/game/quality-r43/kick-r2.png",
+      "sha256": "c03d1bd2320282600d191aaebcb117ec3f24713650cfe21165b60e09a999b0dd"
+    },
+    {
+      "path": "art-src/game/quality-r43/kick-r2.webp",
+      "sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810"
+    },
+    {
+      "path": "art-src/game/phonics-context-r35/input-final.json",
+      "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+    }
+  ],
+  "scope": "R46 기존 재고 11건의 뜻·최소 자료·실루엣과 전달 바이트를 재사용 후보로 평가했다. R35 정의와 대조, 입력의 사용 위치를 확인했다. 원본 용도와 다른 두 단어는 현재 보기 묶음에 한정한다.",
+  "visual_checks": "R41 참조 그림과 기준에 맞춰 원본 1254 PNG 11개와 512 WebP 11개를 직접 열고 WebP를 크림색과 짙은 남색에서 96px 및 145px로 대조했다. 손과 사물의 연결, 방향, 표정, 전후 관계를 확인했다. 평면 그림의 색 경계와 겹침을 확인하고 입체 그림은 접촉 그림자와 가장자리 두께를 확인했다. WebP의 알파 128 초과 본체는 사방에서 15px 이상 안쪽이다. 축소 표시에서 뜬 흰 테두리나 잘림·사람 얼굴·상표·활자·숫자가 보이지 않는다. 화살표는 순서나 대상, 음표는 선율에 해당한다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

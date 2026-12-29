@@ -1,0 +1,76 @@
+{
+  "story-unit-fit3-i3-l13-u1-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 흰 종이 달걀 하나가 조리대 위에 통째로 누워 가운데 크게 보인다. 금·그릇·두 번째 달걀 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "egg 1 (white, whole)",
+      "counter",
+      "cream wall"
+    ],
+    "gaze": "인물·동물 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u1/p3.r1.png",
+    "image_sha256": "2be99599027f6e93b1b77de2ad30afa2949784e7b10919df7a8078026b5bebd0",
+    "list": {
+      "must": [
+        "egg (egg master), exactly 1, white, whole"
+      ],
+      "not": [
+        "a cracked egg",
+        "a second egg",
+        "bowl",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "kitchen = one white paper oven with one red pot on top, on the counter",
+        "butter = one yellow block of butter on one small white plate · egg = the egg master · milk = the milk master (one cup of milk)",
+        "banana = one single yellow paper banana · clock = one round red paper clock with plain hands and NO numbers",
+        "cake = the cake master with a few plain candles on top · puppy = one small light-brown paper puppy with floppy ears · bone = one white paper bone",
+        "place = the same light-wood paper counter top (seen from slightly above) and the same plain warm-cream paper kitchen wall (about #F3E6C8) on every page; no window, no sun"
+      ]
+    },
+    "question": {
+      "prompt_ko": "바나나는 어느 그림에 있었나요?",
+      "target": "banana",
+      "choicePages": [
+        4,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

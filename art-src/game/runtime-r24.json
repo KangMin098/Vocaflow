@@ -1,0 +1,4181 @@
+{
+  "schema": 1,
+  "accepted_art_commit": "89f05f9a8342d6e1f4bd9e7658fc207e9b1c3b09",
+  "source_receipt_sha256": "946048343f9ceeb2734586197cfae596d24bee26a97700e7c8864f7e13e3c826",
+  "method": "Only reuse, WebP compression (story quality 90; other images lossless), downsample, crop/atlas and existing rig geometry. No image generation.",
+  "outputs": [
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-first-picnic/p1.webp",
+      "sha256": "a58d75dd5c6e924594afcab907fde7ff49fd13561e767db03bd006e8faf09caa",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-first-picnic/p1.png",
+          "sha256": "832d58417a3662cd11278b7eb023fd4b65794d3798ea2041b6cd0c0b9e046f75"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-first-picnic/p2.webp",
+      "sha256": "9597504abf5010444526a5afdf38377c044847a1790de660d5050aaf83c602f8",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-first-picnic/p2.png",
+          "sha256": "a17ab3b03d41c7055c338d52eb6fa4d13a40d3e67dbd680b794f03073b1ebc3c"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-first-picnic/p3.webp",
+      "sha256": "d3e83c3efc93856c33f4f9434d38abdabba0a87c95e1d77777bd51c9da12db43",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-first-picnic/p3.png",
+          "sha256": "25331e31587435025f109b31a5fafdc64d2328288d26016b89cccc97e0837f34"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-first-picnic/p4.webp",
+      "sha256": "4ece106d82414d2e4f573c6cfcc9008360037f437dc2519688d4659bfe1dd3d5",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-first-picnic/p4.png",
+          "sha256": "812b2d4271eb38a83b5c22890413b182acde317544fead291a52403a8e0b1db8"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-first-picnic/p5.webp",
+      "sha256": "5a7dd7ac38dc969f6f4aea2eb62d2f6c213192f14c2235e8e14896c5dda609ef",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-first-picnic/p5.png",
+          "sha256": "4d592fd3a900a45fdba91c9eac4a91fd7a800774f248887678731a40a8cb1f2e"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-first-picnic/p6.webp",
+      "sha256": "78786e9bc6f2159776e359689acb210be074706680be0fd9c016fd82e64f7cbf",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-first-picnic/p6.png",
+          "sha256": "f873b0c5723119a1b4e1d20262988d6926e7472a6b6794b0d9da9f2f411bb0cc"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-everyday-review/p1.webp",
+      "sha256": "290a9093953e41f8aa61545778782cfc2a14ab63d1d6809b3e687dbb8088ecdd",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-everyday-review/p1.png",
+          "sha256": "a773d65d7558d6ee6ceff4dcec210bb7ba83361e447144e0444dc6bbf76fecba"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-everyday-review/p2.webp",
+      "sha256": "b078f83f816cf32e202ca6eeb16c25ed3031f890239109b46d3a2face6fe31c8",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-everyday-review/p2.png",
+          "sha256": "7621bbbe8ad9501ccd0936fe251b7da9b2efd2903d3e45d28d3a8d892eb17ab6"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-everyday-review/p3.webp",
+      "sha256": "95445d9a656bf8fe85d2a6cb5e58a1672522fdaea374cbcbbaa53bde12f7d9e6",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-everyday-review/p3.png",
+          "sha256": "6c69a05c5490bb9e368802c024eb1d91a1b7fe62c74768628356d7e9b14551fc"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-everyday-review/p4.webp",
+      "sha256": "7062679dff68a73ae3e1a9fba29255308ebc5bce9d3bf084e9471eba3eee66d2",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-everyday-review/p4.png",
+          "sha256": "7d023f7841cb3793127a47626f97c3e042818bd2a947f8d14368a78cc88521d3"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-everyday-review/p5.webp",
+      "sha256": "847f6c438f3624e0b32580dfde9be9b0e9a1e791f4d18ca7e18147bb9d8df657",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-everyday-review/p5.png",
+          "sha256": "52d17b8137f43b0ad0b964e3de8cd1e127c466d1a79c34f976e8079008011d5c"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-everyday-review/p6.webp",
+      "sha256": "6af9a0a9509428e1904033169ee58577873d936291c24e4d66a2c44d3abac224",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-everyday-review/p6.png",
+          "sha256": "38e90b1cc4c516a262911041af64e8af23d7ab392c7bcfba7c75a505a80db32a"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-everyday-review/p7.webp",
+      "sha256": "7a00552ee9770fafd6db45903e80ef12d5b38ac7b2e980fd612a28d1e9f127fe",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-everyday-review/p7.png",
+          "sha256": "fd592eb523b0e4ff03a78dbd2ca698e7605887563b370d15b3aef4aa15b2147a"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-everyday-review/p8.webp",
+      "sha256": "00f7938dfa40402bd14e1a39191de1e8b941d8bcf48ac232e71de14b9fce72e3",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-everyday-review/p8.png",
+          "sha256": "dcf1b93e1b4b0b83330c41e85257b11ed689867045c7798bea9d1de24a68fdc0"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-homes/p1.webp",
+      "sha256": "c4c4ba62ea48b5d85f8258f630c1a265aa1129a57ba9733212d571150b68d61a",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-homes/p1.png",
+          "sha256": "b068b0cd3127ecc508146bebcd8337178a249e966df74f78045637a56361f956"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-homes/p2.webp",
+      "sha256": "a879d91b0298108391cbce22bda48160ac3764258f780341206fbc1932c2abbe",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-homes/p2.png",
+          "sha256": "03b3b295bc8c61df0b732383342930c7ee007d703fa01da731db6004634dfe76"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-homes/p3.webp",
+      "sha256": "66f4f6e38361078f6d432317b609d9f309b301d56b34147eb4542f28c8ee113d",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-homes/p3.png",
+          "sha256": "9d696c17aa708e64dad70d6901d3d46b1d77dd3ded7e8b9f1711864e9ae5274d"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-homes/p4.webp",
+      "sha256": "c8c458f4eaa30f916787be97ff36632935868bbf10dd440430a32545358c9f08",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-homes/p4.png",
+          "sha256": "e6e7027c79e7543ad3770fccd384b1d921b9433e149dd755727ed151b7e7e7c3"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-homes/p5.webp",
+      "sha256": "523c42e8533fb2d64ba70e90ce2ebf263d5f9284b8a40f9ae7bf0c42e1ec8e14",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-homes/p5.png",
+          "sha256": "631b67037b87ed095b3af7fbecf2fc747780c1a97f2ae30e5c696334ea8ee46d"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-homes/p6.webp",
+      "sha256": "71558d1bef2c58b2ef73e6815b06a26d41ef4e97dff23a304b1d1f4ea316f979",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-homes/p6.png",
+          "sha256": "954cf668c12a8b52f134cbf94ed599b0cdd4978b2b19c5af76dcbb4d047ea193"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-garden-trip/p1.webp",
+      "sha256": "3a996a7de36d60635e06171d96941dfb9282af59427ef54fb43ae0db5518a53b",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-garden-trip/p1.png",
+          "sha256": "a7115b3d80b20fb1fbefd0630c70dea4086d371152f82696e98f1c8f6a3c009d"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-garden-trip/p2.webp",
+      "sha256": "6801235c77a9c5c1d7d51490315e9a05a15614465fafd9614ed59c3bc749e651",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-garden-trip/p2.png",
+          "sha256": "ab254bfdbc8df6536d0031bba5bbd36c479abb21894840cd1ccca748d53417c2"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-garden-trip/p3.webp",
+      "sha256": "95196877bf28e03c02a39bfdedf6784733f6de9aee86915d4a8b38c906c3a564",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-garden-trip/p3.png",
+          "sha256": "d0391a343691eeb613dd50302f4a10d6b9809829a2c48e7a9d106890100b50d6"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-garden-trip/p4.webp",
+      "sha256": "06d710d25274bdabfe5a401bf0e972417c840b634c58bfbacb3e921810bd547c",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-garden-trip/p4.png",
+          "sha256": "54f320c2be7698b503329d287b59169e1f0bbaa6702bd2ecbd25c0807d9bdd36"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-garden-trip/p5.webp",
+      "sha256": "57e8cf98c1b4b79cc3d89ae86d2d34005bdfa48496881bfc6a56e49ecc2841e0",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-garden-trip/p5.png",
+          "sha256": "0f14613ead29a7bfd1dc5e39b867b887cf280167fc1415360ff6b8052bfa448f"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-garden-trip/p6.webp",
+      "sha256": "c0c5077a494af599aef759609b21d31323f01805d4a6b8808e55b432b953b24d",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-garden-trip/p6.png",
+          "sha256": "ca7fa6f223e7344cfabaf0bfc4978a034fed63705b60b888de5e35ac6045509c"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-outside-review/p1.webp",
+      "sha256": "08625a925e4fbd5984e47cc75184a0a63b7ea35c56b860fdb902ec55838e1a2c",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-outside-review/p1.png",
+          "sha256": "756c3fb01d229ebcc0cd361ba6a6da3d0523c59b8e72d8c130f51b5ebf716a25"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-outside-review/p2.webp",
+      "sha256": "88e24f68256b7b587a345d7219f986a208f20bca262b3c455806d37d14d39e7e",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-outside-review/p2.png",
+          "sha256": "84511840b35cc8edeaa7ea8f87945dbe96c47ad5e8fa368a87f13bc233bafd77"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-outside-review/p3.webp",
+      "sha256": "fe507b8cffd2881e569202e8074908aebd1514abd5afb6983790902e6dbe6005",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-outside-review/p3.png",
+          "sha256": "8c51a225b4bee8fdb7c6cf7d9568b18d96d64bb5d3daefb5aad9336c573a2ca0"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-outside-review/p4.webp",
+      "sha256": "20c1d929efd6e39e57fb6aaabd18470f9678cc624fa5b289fa808a6e7a685c72",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-outside-review/p4.png",
+          "sha256": "df9a0d07629c30d196a7a6984fe0580040c25a004b5f8764a75a8e88294a42eb"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-outside-review/p5.webp",
+      "sha256": "37d22df116c94d61225512beb4209bd77101aa6d5859d088bab1ffbd041855cb",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-outside-review/p5.png",
+          "sha256": "64e4404e359d1224dd13ad54a5a223547cf21bdb21e5393e89f5d239aadacc9c"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-outside-review/p6.webp",
+      "sha256": "da6bbef7043dd23ed1b0575a96c378756ed03e8571d143b90c9098c44d43a897",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-outside-review/p6.png",
+          "sha256": "ea4ff8ea17bbc0ce6faeeaefb450174885a56ac33c6ea3b3395c422804a434f5"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-outside-review/p7.webp",
+      "sha256": "3b91cdd157d3304dd108171ce8ccfae89b36f8ca7583b1fb8bbfa12bca593d29",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-outside-review/p7.png",
+          "sha256": "20a43ef54926b7d8a1e4d258f74c758bf8310865bd2ea66597fed3f9caab2294"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-outside-review/p8.webp",
+      "sha256": "f7fb5c00693766fde23f72920c205168b2e472dddfb0d2758b6b4a6cbe7b49fa",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-outside-review/p8.png",
+          "sha256": "999d4aaa5af456ed8f2a72f8e972129b9d288f1ef7dde9102a5b4769d62d5e17"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-look-listen/p1.webp",
+      "sha256": "d3dc5644a8ca85f9712484aff06636e0006ee2012d9530a5af65d8571c5b26d3",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-look-listen/p1.png",
+          "sha256": "15ec8f75c391d1ed549ca05e254ea4021f5d437d5d9b5bc5457371f44929d148"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-look-listen/p2.webp",
+      "sha256": "d4f25e5ee78c80c2342aac13638a366f925ebb98f7e85d066512d0ab967f3269",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-look-listen/p2.png",
+          "sha256": "f564dc5dec97186786db2301ba0b9d0d502c3a8f15bff76675a9763d8d63e000"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-look-listen/p3.webp",
+      "sha256": "a39319d421a4ece34bdb920700a713a478ea2666416cf48d67520880a780554f",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-look-listen/p3.png",
+          "sha256": "e13a2c534a542d93ad4ec0df474ca0e69906573c1fbbc632c6eaa81021838a73"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-look-listen/p4.webp",
+      "sha256": "e8c17d5315b5930ff7e3a095a59888d7389ef76bca3267a4911e5cde5581d074",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-look-listen/p4.png",
+          "sha256": "b62cd07bed1c40e6cfe8bc8b0cb62d80e7b684e0d325645ede7dc4a72c9218b6"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-look-listen/p5.webp",
+      "sha256": "fca6b657cb69d600ba4702495dd2c3a8da154c069f7b190a53709a7ffceaf57b",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-look-listen/p5.png",
+          "sha256": "2fd26cc8962426c9286d6d663e87dafab4cb5de7841357d38d77139917c08b77"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-look-listen/p6.webp",
+      "sha256": "6a4cf323cfe58829793e76a53b75bd9a2da50fbb3f7680c52de45764c2859bb0",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-look-listen/p6.png",
+          "sha256": "6a44bbc3faf9733057ba3d8dda3ab1a17642c0d164606ba53bfb6ad8c3b7dcb7"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-look-listen/p7.webp",
+      "sha256": "0caa7302b5c60ef3d153f1b5ba159d342afd5c1697650efde2a873d729a386a9",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-look-listen/p7.png",
+          "sha256": "19a0e3cbf13ab839ae1cedf1367ca6dc6fb757404e1f69df3d2a37d04e9a1b94"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-night-day/p1.webp",
+      "sha256": "60b3937b2cce8e9e3037f42ede0153dd53826840a0f096089bf1c08c82105b56",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-night-day/p1.png",
+          "sha256": "ae85fa60669e8307293aaa2051dfcdee884c3034542e62fb53d133f3abc5a324"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-night-day/p2.webp",
+      "sha256": "e6482ab1a196c527cafd4f6841a67d45d2b82aca13ea111934921c339ef752b7",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-night-day/p2.png",
+          "sha256": "e37e956cc2679c735d7e5f2cb00bcdb72878ed0868d68e8768e31c128eecf74b"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-night-day/p3.webp",
+      "sha256": "72176b2527e78cea5c32779faefb53f40240c22105508f7f5965bc88c3aab440",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-night-day/p3.png",
+          "sha256": "2328490e621e1f2e002a930885ca91f684db8ddead522f65cf23baf5b8018f40"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-night-day/p4.webp",
+      "sha256": "f6fce466b865a50a38108e31ac506fa5581c40c61cde07cce431127dace66fc6",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-night-day/p4.png",
+          "sha256": "014af7789ea18e28efccd8188b044d6d40a7489d45e63c52f4c55998085f20e2"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-night-day/p5.webp",
+      "sha256": "c377b363cdea33f20580bebe19f8d7114c3254fec244a0a300cd77829dfca4b3",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-night-day/p5.png",
+          "sha256": "09d126978af983b6dc869c1f4c40cad53428717975dfe29b0bf60131527b7e0b"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-night-day/p6.webp",
+      "sha256": "bec738cb4acdeba7ce674a66175661a2bf76656598e3c38b48ab99e5a684a077",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-night-day/p6.png",
+          "sha256": "3b919b4afc1005db4ed2b67b35ccd58a5d17c0be92a51105b7a895453ea7da88"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-snack-party/p1.webp",
+      "sha256": "44db2f106a3bdf9c596ad772c5f56f7678ef41ea6638a6bb37fee16e44306e01",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-snack-party/p1.png",
+          "sha256": "f39cb32284ec4283e9b6c3640948ffe6dbee74ba03b654aef480c01905d62483"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-snack-party/p2.webp",
+      "sha256": "31027275793965bd3ac78664adc7cc61170986aa71160f0a70c51af5a0c8a30c",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-snack-party/p2.png",
+          "sha256": "e73cc4c4db94db3536364e074ec2976ea0940d43c05584e3eb1cf5b42d5a9767"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-snack-party/p3.webp",
+      "sha256": "f2cc9d3503da2bcdeaf12c0fe8259370e8c0670c6672d223ccf69d2d0f90f082",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-snack-party/p3.png",
+          "sha256": "9c8a845d1831b7473f4508206b1fd6b8d90fabe8d91c5877b59ac6fe6d8b5b14"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-snack-party/p4.webp",
+      "sha256": "52e7670c8c179e78b08d62c56d09fec24422d4051310eabdb181e6eb76a72a29",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-snack-party/p4.png",
+          "sha256": "8d1668524cf8454fdc648d32bf03669fb5b70a21ff42788b05b942f6f0bebd7a"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-snack-party/p5.webp",
+      "sha256": "99f3657a7a1372a0ce734eebe1baa315cfd21f9a780694f7db3ff6a1b75068d3",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-snack-party/p5.png",
+          "sha256": "3cf8580b3f8bbc290f653f52b16cdf8c9c15f05ca27320abd8389fe534456fb6"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-snack-party/p6.webp",
+      "sha256": "69858bae5a4a3f9aaac29eb9e58695d386189edbb4be2386666eb144db92e8d0",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-snack-party/p6.png",
+          "sha256": "edcc91d55221f96fc36c5b1dd04b402f0a5796bf71fed646c57fd302abae4521"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-together-review/p1.webp",
+      "sha256": "1d1c6e7664f4f917e9746a067848e212051ee232d2b1ad0e576661e7ffa91007",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-together-review/p1.png",
+          "sha256": "f177d94db0ea57e5c15df2d7a0601efd80ec11543306ad679847ce788c21ebd2"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-together-review/p2.webp",
+      "sha256": "4677237213d442fbc4f6dbb9384025e959bb60f5fff3ecd8e6c3715264d1164e",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-together-review/p2.png",
+          "sha256": "d8b9b6614b08d49dcb3e97f434ab91af83c77e8dce58a989ab03c0bf8db42ed5"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-together-review/p3.webp",
+      "sha256": "21d3e89a319c9f1cbc6781e283d5ebe6b575ef0db3aa6a7511668dbbc1ffa53c",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-together-review/p3.png",
+          "sha256": "9a8759df320a9c63454329341609d2d66065f3741b7513cf12303b5db1b289d3"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-together-review/p4.webp",
+      "sha256": "acd6104d662790eb5bf49a274522a70263316bc1908f7a63b88a74795519db50",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-together-review/p4.png",
+          "sha256": "3b0462f5b658fadda6baf81e8f76a61ecddfea93ef9a01a731bc6af3a272b05b"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-together-review/p5.webp",
+      "sha256": "63148f1443d88e54a8130ae13d8411b06c05b5d4fa0e7c88d95cdc7be8720f98",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-together-review/p5.png",
+          "sha256": "52583a383053db7456ee3730f80cc3ba072e73d2a18ca5950411ef411816519e"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-together-review/p6.webp",
+      "sha256": "0014b12e035a92cd565064f475a838626d04fb1dfa551a64da242b3ea80fdda6",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-together-review/p6.png",
+          "sha256": "b4ec47414785683f45ebf3e123a4694de393de1d1fb54728dc52efc3fa1b0797"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-together-review/p7.webp",
+      "sha256": "043f552eea6c4ca8ce8e6f45f61ead85c1d699f94b07c46687e7680b2f4710eb",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-together-review/p7.png",
+          "sha256": "528eb1f228ced1913b92f693e2be06b630df36d07165b267b268007ceb1ed0de"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-color-room/p1.webp",
+      "sha256": "58aa621a31829da478d9e45c8328c5bfa3679ee4bd15009dbbfecc0188c6ef55",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-color-room/p1.png",
+          "sha256": "a3db5d131fe04c763e741fbddaeb1ea27cc2bbaf05dfa7593272e9cbd8f37414"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-color-room/p2.webp",
+      "sha256": "67e070e3006489f2cfe45b00ad84619a4cb75b8941a691290cba2cbec0306424",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-color-room/p2.png",
+          "sha256": "2aa92df6960367cd0aa2309b609122fb0b288f0a8b7cbdf7001ac8ef3f2b563e"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-color-room/p3.webp",
+      "sha256": "12d99d98a83de539a83dba98d30c816335b267ca363070bb69733603ba7abb24",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-color-room/p3.png",
+          "sha256": "9c295c06ee5d86892d805ae467fd7f5e81a9cbed21a8f87e5224b25e34a892b3"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-color-room/p4.webp",
+      "sha256": "2542a060cf38450e7e118298581bb5ef31fccdd166e16bdc875cdfff9616d1d2",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-color-room/p4.png",
+          "sha256": "609d23ad254b172f017e60de132c2008bee618f0dce7326f29abc9fcc265bdaf"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-color-room/p5.webp",
+      "sha256": "cf23c004cee2afb0918a97ea403a176d2011b0629c8e5a46ae5eb1b4a784c574",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-color-room/p5.png",
+          "sha256": "0b6f7b530e5e9b737c8a506dce753026e6256df773b6a44b575a637b65dbd8c6"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-color-room/p6.webp",
+      "sha256": "2463b67aa28650045805cf6490ea0fab1993f72615686a88c0646a91ad33646f",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-color-room/p6.png",
+          "sha256": "cb4471ea9326deea3747555d755d7fe5a1ad8818b251fc02bf8e2a66796845ff"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-color-room/p7.webp",
+      "sha256": "6dcdf4a07a92fe08b5644114ba6ad15b878b08fff8c2dd45afff64178da80781",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-color-room/p7.png",
+          "sha256": "bfdc3f8d337a6d27bba75579272fa16c1b4cf030d77d03f8d15f59641296237a"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-count-picnic/p1.webp",
+      "sha256": "73e30856984d55df94cdb0ec5ead9409f029010f8968b92d731371494d7e8373",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-count-picnic/p1.png",
+          "sha256": "685ec4bc0377cdd7f4122ef7b9888a86fbc77f3b56babf1fa5ca4e89973c9f85"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-count-picnic/p2.webp",
+      "sha256": "83d25ad74aff92bd1475844a48c741f59a702eef61e4349692ace81658f93ad1",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-count-picnic/p2.png",
+          "sha256": "bf326b97e6877cf6151b4e28f208302b4338df63b0df42b35d0b373b6fade392"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-count-picnic/p3.webp",
+      "sha256": "177cfdb32389c3a96053f88659533ea6edb04d464cab345bee8dd5246c2d8b05",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-count-picnic/p3.png",
+          "sha256": "c0e1605b03e80fa6dcbe44e67a9f4d55df7aaed0539da0d06f48cabbbfe3218c"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-count-picnic/p4.webp",
+      "sha256": "4213c2b58abff0590d2a7ba4f2647d4dfc85d51c1dbcbff48b55b557c0081c87",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-count-picnic/p4.png",
+          "sha256": "5dfdf3a49dfa1a5e586d401c8cda432e172d15f418ed477f1220bc83fd3f3ba2"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-count-picnic/p5.webp",
+      "sha256": "88bb641c9397191a323fab53010694bd8460c695e6dfc0ed9c4a977afc2e2f7a",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-count-picnic/p5.png",
+          "sha256": "6c1eb19999876721d650eaced316f8be0d2e4719c6721a0787ab8432b5fe80e9"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-count-picnic/p6.webp",
+      "sha256": "915148e0857c28195832429bcf0aede56fc70cd6d4107427ef51882cd0b5aff8",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-count-picnic/p6.png",
+          "sha256": "89159994fb28be10a6b3f4b8fba8bea73d0b59e9533af300e880297ffa178bdb"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-count-picnic/p7.webp",
+      "sha256": "afe34f370c660cd200cde0df997ffa92a371ce79ba23d90f85fa4b7b80532c06",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-count-picnic/p7.png",
+          "sha256": "f6a67d184860423e2f76f6967dc3de87757e039f8bd9a40151f2ed960791ac0c"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-family-trip/p1.webp",
+      "sha256": "dbc4692a92e13b5ed1bdeb83bcb9108e3ef350b663cda7f6999b083e6fbe9d96",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-family-trip/p1.png",
+          "sha256": "5a06b994727c440b1b0f1646c7477ab334a2ab7c4fb46929165daef9e278c5ac"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-family-trip/p2.webp",
+      "sha256": "8d1094c2bd6fa8c4bb76e3a9456de66e9b53ae7e26ca116bb304895efd2d90ba",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-family-trip/p2.png",
+          "sha256": "7acd5a3c467c6a1657bb2b6696cee9a5fb3de0203881beb447a3f4b846d92128"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-family-trip/p3.webp",
+      "sha256": "3e711cf8d0f52502ec09302c386ca927e57c80769de3b26a9c6ad53f9478d579",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-family-trip/p3.png",
+          "sha256": "14db929a5c39f9bbe24a166856931276ef49e18493247977a9f1f495e1fde7c1"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-family-trip/p4.webp",
+      "sha256": "776901865aaea2932f88c740b1a2e99ab74c6ce0ef4a6e922496888aa288ec24",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-family-trip/p4.png",
+          "sha256": "e54925131ae0c1a924ad9fc4fa06ecc98c9c299ab0535999b0e277c4877abdf5"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-family-trip/p5.webp",
+      "sha256": "d22e03ff816fdead6943d8ed515e6ee520e7090200d1449e2f483158bc0678ec",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-family-trip/p5.png",
+          "sha256": "269e5711155120666325380f026b93f80019276d196c3d42f0d8db3995202188"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-family-trip/p6.webp",
+      "sha256": "ab76013fe7d7949e516d1020af842f783e471801d99cd8806fa7153e0d2604b7",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-family-trip/p6.png",
+          "sha256": "3a7463ca47de0098c90d7470e13bdddb3508e7e6a2634bcda4a0578c549f6a7b"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-family-trip/p7.webp",
+      "sha256": "71ec3e4300c082c3695bcf9ca33b7329518a044b0f4115d6ef9e218f01a6b710",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-family-trip/p7.png",
+          "sha256": "f565a423bdd57fedb8346b6bfe3933b227d0b5264ac22c44d79c727c515e82ab"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-family-trip/p8.webp",
+      "sha256": "4d3ec27e608b76c880fe2173eb845fd9c4f1f77bb734c3afa939f423ffce043c",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-family-trip/p8.png",
+          "sha256": "d88e4e1eea64825945f9298052f0ce0f500e9f3540c9508df437583d73398c46"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-sounds/p1.webp",
+      "sha256": "56f7de1dc9f2f344b816d01a51e83c6ccc9bb60e670650bcc8713a1e807f22c9",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-sounds/p1.png",
+          "sha256": "28b7db01b30ff28f7cbf3fb59074fb54a5847f153c0f5f5f26fb9fb4f1fbfe23"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-sounds/p2.webp",
+      "sha256": "87d816e72c77220886c8edb59a818d9bbf30815fdb8085e0d94ce8cdde589540",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-sounds/p2.png",
+          "sha256": "b1bb8c8b596ee7f474ea9fceba81519e18d1b3f6840f8588486aa1243bfefd6f"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-sounds/p3.webp",
+      "sha256": "8001eb1b7b18bcdeeef321b0818c278dcb9b399113ba2e62a73467500aa1a569",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-sounds/p3.png",
+          "sha256": "cf19edb63bff60803a566dcb900e9c4022bb57e8e855d34d5e98ae6d57a696cc"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-sounds/p4.webp",
+      "sha256": "6084a2f838601d23c7dc285063101993b0cef6670df052bfc954216a3151afbf",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-sounds/p4.png",
+          "sha256": "0a601c6d4c9224fefaadccd0af1d0f2e74456b9b4bf45d200b42d34df5f932dd"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-sounds/p5.webp",
+      "sha256": "b9dde5ec0867432cc0aca3a29730b55b27a1b9217e77ed253bf2c92bb07a3eeb",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-sounds/p5.png",
+          "sha256": "46a04cef003f36e0c9df571c3c39b6eb9932209be594bee2014e3b64b197f2f2"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-sounds/p6.webp",
+      "sha256": "a0324e8b7d0c217a5d4b00704fc9c21a2cf8f5604dfd94a60888cf4e55c55bd2",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-sounds/p6.png",
+          "sha256": "30de01d6ac65b56b1df7d53c88ec161c72c537c6d7e8572c68954ecab4cb06da"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-animal-sounds/p7.webp",
+      "sha256": "20033c91bc9fe3ea5c3d0f7c0a9875f123c7e14b2066a5bd2ac853b4664c307b",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-animal-sounds/p7.png",
+          "sha256": "497e67ec5ba91dd0ce1befc2edde8ac76254dda28f6edc7d130b40ae71ce15a0"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-opposite-play/p1.webp",
+      "sha256": "65bffc0d093bda9819237cdfbcbe14dae0dd3e54f443cdb86f3fb9670c4d18ff",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-opposite-play/p1.png",
+          "sha256": "966fff0fa8e7d5a7542862459f90603cc16ac34979432cfacc3e09b4218c7d58"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-opposite-play/p2.webp",
+      "sha256": "cf7b2afedf78a57f40ae5b14f8e0f9b710427c70274fe6fb1d2480ade22f872a",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-opposite-play/p2.png",
+          "sha256": "0c72a8891d5992b041c3f8b28ad3c11cf174bd3abd96dee79616826770fd92ba"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-opposite-play/p3.webp",
+      "sha256": "8fdef8c29aeff3e2e7e337927d1bbf2c1cc6485a0864b97edd92bab7a538e33c",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-opposite-play/p3.png",
+          "sha256": "d2d1274e4ef8d3b81b4ab17201b34b64725e5ab492fd041fba6c3b7017cd6de1"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-opposite-play/p4.webp",
+      "sha256": "7b249304fb7fa75bd0508e18a3ee2c918a0d52555c09c7b6a5768f34ac054b13",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-opposite-play/p4.png",
+          "sha256": "730814f0c7253729c79938e2651ff2fe5a526f5d11eda31be677bebb53268c01"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-opposite-play/p5.webp",
+      "sha256": "b7f698a53d478b1f8cf80ed86ac1097ca5162e145d98aee383f00ebda1cbcc95",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-opposite-play/p5.png",
+          "sha256": "255cbcb5d1f936a94e80f713038674729cf06dc36d8d1339705da1854749079a"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-opposite-play/p6.webp",
+      "sha256": "a33e8a437567ad25ad2d19e432a3ce6f5bb8509de365d02bb4696b3c3596a311",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-opposite-play/p6.png",
+          "sha256": "25678c276bb9183dae3eb804fc50de531f79658d30a58d0406e3d91e6a26c7a2"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-opposite-play/p7.webp",
+      "sha256": "e6147c292f00863c0678b66a2931dbaa9100adae7e31486b387ac650b5a57c85",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-opposite-play/p7.png",
+          "sha256": "618bffe35020568498b907c3ebae4591478cffe9b75878220a50e90f2159fdfd"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-island-review/p1.webp",
+      "sha256": "899a4ff71e6a8bf84c0b36b0a97bd727b14d8abc8610b59fa595d377ea86bb7b",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-island-review/p1.png",
+          "sha256": "ac0ddb81aba497e54a649c13f68f3566df1703a76986f4db5675a0fb5f888695"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-island-review/p2.webp",
+      "sha256": "f201986b9e3d2db61518666b30a1928e51c9b3f272b6afc81cf28d90ddcd679f",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-island-review/p2.png",
+          "sha256": "adadd7e317dd04c77f807fb8013ba2b0b951bbf9458aadfaa5471c2d16235795"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-island-review/p3.webp",
+      "sha256": "cbedc4fbae2b690f882b73ad89720764e9f98c438983771bf366eb3b402e5fda",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-island-review/p3.png",
+          "sha256": "1c2d3a7b669bf5176cf0f32c79b5868050d6232d1c13fe2b4f7bc4884def9e51"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-island-review/p4.webp",
+      "sha256": "4ce0bb6ebe8c813ef15cf6935a2d5bb260d1784ea58d6cdb426f8959f1d895e2",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-island-review/p4.png",
+          "sha256": "bc313b2b63daddd70e407049a5b97a5197475dca2a1c379337dc902e63b06d81"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-island-review/p5.webp",
+      "sha256": "fe6cd964a32d4944f89803f276c959d32c6d2fca55c9051c1180a4357b05be7c",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-island-review/p5.png",
+          "sha256": "62d4f5d6be961845ea3465bbd7a034fedc433a359824f9d13ac1fa99674c051b"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-island-review/p6.webp",
+      "sha256": "23a9f50bd146938e6f5615072ab82270982195b14e0220c8dfb02a9c8b12b00f",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-island-review/p6.png",
+          "sha256": "2f2983d92715b176e9fab3c76ac5e112f29c2218353191e709901abe860e38bf"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-island-review/p7.webp",
+      "sha256": "0604c48aca9d66480c93d95aa706355476745604960764b282d7ce19036c3dd3",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-island-review/p7.png",
+          "sha256": "1502f4c00d5c9531ba28cd08340dfd504b82e1af37d42ece304244ac93742def"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-island-review/p8.webp",
+      "sha256": "67b137982ae7b62309c57d1bb94624837f022df2a2d1b94de41d14bd7e31c473",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-island-review/p8.png",
+          "sha256": "ed4dc1bf22ce0d63fde7e4928fc0f2ce3165e74d3b593e63d5331c36326d5f38"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-colors-race-01/p1.webp",
+      "sha256": "5c7e0d2a54f9a860d23f6575e35395eca90aa94e944b5c55baa09072974ab309",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-colors-race-01/p1.png",
+          "sha256": "7b6019612dbc8073c6e323655a47eec34bd1ab52fa358a1a80dbc4527a0e6df5"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-colors-race-01/p2.webp",
+      "sha256": "0ad84ed4364af7fa723dccb3b7aaf1aedd6908b90e1e27c6f5bb8fa691b9a7df",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-colors-race-01/p2.png",
+          "sha256": "fb7980aa3de0120a514eb6e8dde58e77a2072e2df0c7f9ab4d107708fa9d22ce"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-colors-race-01/p3.webp",
+      "sha256": "3fd4f3f4f16790aa4c063197aa62b070e0d2e26ddc1bcb41031766abf57a91f1",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-colors-race-01/p3.png",
+          "sha256": "09ca0604e0e0b28a3353438d47ea5fbbedeb6156967a0ffb61b751476c643ee1"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-colors-race-01/p4.webp",
+      "sha256": "5a0e4fcc891821c0c47a5bc4bc7c9a1a6a86f35f44c6f291caa1f77ba24e618b",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-colors-race-01/p4.png",
+          "sha256": "d5f067ad8a624deb9248882a7d687d14555585fc3113f99c76bd78421ef05273"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-colors-race-01/p5.webp",
+      "sha256": "09fb00e6a5fd75221502c57ae8d6531e152b5744bf820cd7645dd4db78cb8919",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-colors-race-01/p5.png",
+          "sha256": "4427cd30168dc5ed550f73112e74a357ef0a367eb9a5cf2a7b3d643d94e9e530"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-colors-race-01/p6.webp",
+      "sha256": "7153f2ec380faa412210a2a234a0dbcce43f3a730fd9609ee5d3a36681931a4c",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-colors-race-01/p6.png",
+          "sha256": "5ee515f6dc13fd5e6879e8770ac85d808dbb12af9e64f7a00b99b6f7f57ce901"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/story/unit-fit-colors-race-01/p7.webp",
+      "sha256": "89e54ba1a3ccfa234c4fe13b2996bbca5c2ea1a8472fc4e76f9a44921ab4f647",
+      "sources": [
+        {
+          "file": "art-src/game/story/unit-fit-colors-race-01/p7.png",
+          "sha256": "e69bbddc1e5146e052d5aa3a5234ee67b4e69e30a8d2065d28aae1f7aa8c329a"
+        }
+      ],
+      "method": "WebP quality 90; full source dimensions"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/afraid.webp",
+      "sha256": "faa7db575c604e05b1b4635027da85762fb4a2f594424661e45259cf6b01a8c1",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/afraid.webp",
+          "sha256": "faa7db575c604e05b1b4635027da85762fb4a2f594424661e45259cf6b01a8c1"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/arrive.webp",
+      "sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/arrive.webp",
+          "sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/baseball.webp",
+      "sha256": "6f9d6efe789f87f0a54528f66920b78dfecdd06ec92a33b04fa1c79605947dff",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/baseball.webp",
+          "sha256": "6f9d6efe789f87f0a54528f66920b78dfecdd06ec92a33b04fa1c79605947dff"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/board.webp",
+      "sha256": "126c4d359517ee6c3c43d08dd87684deee657c70aa41eda110d29b1b443bc6eb",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/board.webp",
+          "sha256": "126c4d359517ee6c3c43d08dd87684deee657c70aa41eda110d29b1b443bc6eb"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/busy.webp",
+      "sha256": "9ff0a1bcf6687969bb7f5179ceab5b91f2b00495d2a13c6e0c49019d93afb95e",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/busy.webp",
+          "sha256": "9ff0a1bcf6687969bb7f5179ceab5b91f2b00495d2a13c6e0c49019d93afb95e"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/cheese.webp",
+      "sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/cheese.webp",
+          "sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/chicken.webp",
+      "sha256": "08939abea0ab686ca463ad987e1b550a513be2ef9849fa713204fe20b77d0de8",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/chicken.webp",
+          "sha256": "08939abea0ab686ca463ad987e1b550a513be2ef9849fa713204fe20b77d0de8"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/class.webp",
+      "sha256": "d9574e2db093e66ab4fd8bcdecaab5eec1a2dd638f4013b7ab0025ff51f03493",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/class.webp",
+          "sha256": "d9574e2db093e66ab4fd8bcdecaab5eec1a2dd638f4013b7ab0025ff51f03493"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+      "sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+          "sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/cover.webp",
+      "sha256": "d5ec30af386eff0c6e09c690d6413550351c8c7de1bed1f828b7802412e7905b",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/cover.webp",
+          "sha256": "d5ec30af386eff0c6e09c690d6413550351c8c7de1bed1f828b7802412e7905b"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/cry.webp",
+      "sha256": "1a88fcc94c3a59ed9d0d3b4c3e016dce452a24ed1e3f1ad5f9a3435a340b9722",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/cry.webp",
+          "sha256": "1a88fcc94c3a59ed9d0d3b4c3e016dce452a24ed1e3f1ad5f9a3435a340b9722"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+          "sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+          "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/drive.webp",
+      "sha256": "f7ad8fd345e069563fe1f4eecc0def31e3c38a0920540a4f885292dd704534df",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/drive.webp",
+          "sha256": "f7ad8fd345e069563fe1f4eecc0def31e3c38a0920540a4f885292dd704534df"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/earth.webp",
+      "sha256": "d4888fdcccd105ab7e487e0702866d03e2e1324f256173dd878e568037058798",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/earth.webp",
+          "sha256": "d4888fdcccd105ab7e487e0702866d03e2e1324f256173dd878e568037058798"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/fall.webp",
+      "sha256": "e63539f1a89b1a14231c909e5d30a7c8528174d1f4a3125bcb90b0f171a84e4e",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/fall.webp",
+          "sha256": "e63539f1a89b1a14231c909e5d30a7c8528174d1f4a3125bcb90b0f171a84e4e"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/far.webp",
+      "sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/far.webp",
+          "sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/fast.webp",
+      "sha256": "563f9278376927a24fb21f8e28a103a53d9ac9f4a10ecbd40934891ceb5a1cc1",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/fast.webp",
+          "sha256": "563f9278376927a24fb21f8e28a103a53d9ac9f4a10ecbd40934891ceb5a1cc1"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/feel.webp",
+      "sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/feel.webp",
+          "sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/flower.webp",
+      "sha256": "8865594fdeb51128040bb3a0ad41e51bd21a5f24d017a0693b6d02e6adac30b3",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/flower.webp",
+          "sha256": "8865594fdeb51128040bb3a0ad41e51bd21a5f24d017a0693b6d02e6adac30b3"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/fly.webp",
+      "sha256": "f5e41b50a3e4a29085be96173056a57bd1411f955ac842332ccd274fb4aaafeb",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/fly.webp",
+          "sha256": "f5e41b50a3e4a29085be96173056a57bd1411f955ac842332ccd274fb4aaafeb"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/forest.webp",
+      "sha256": "066577ed7d664700af941e713dcd182a244532d009e52f6f9a31cc8254e2509e",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/forest.webp",
+          "sha256": "066577ed7d664700af941e713dcd182a244532d009e52f6f9a31cc8254e2509e"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/future.webp",
+      "sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/future.webp",
+          "sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/go.webp",
+      "sha256": "b31c61e72f7e478e8cbbe282512372bc5f6cbe276837d16b97187a25610c97d5",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/go.webp",
+          "sha256": "b31c61e72f7e478e8cbbe282512372bc5f6cbe276837d16b97187a25610c97d5"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/good.webp",
+      "sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/good.webp",
+          "sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/grandfather.webp",
+      "sha256": "c2c8f9741dfb8d2e7371e9c85ee4d501b39414e4294738671cf395dd237be414",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/grandfather.webp",
+          "sha256": "c2c8f9741dfb8d2e7371e9c85ee4d501b39414e4294738671cf395dd237be414"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/gray.webp",
+      "sha256": "17e27ed47e66a758963b7affef7973cd71bb4dcd3302ebf9c5f64fd67dff2412",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/gray.webp",
+          "sha256": "17e27ed47e66a758963b7affef7973cd71bb4dcd3302ebf9c5f64fd67dff2412"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/hard.webp",
+      "sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/hard.webp",
+          "sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/hunt.webp",
+      "sha256": "da0cbed87e82cfbc24ce14a77fbca67d532132a2a244e6f434d44bf417a7ec8a",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/hunt.webp",
+          "sha256": "da0cbed87e82cfbc24ce14a77fbca67d532132a2a244e6f434d44bf417a7ec8a"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/ice.webp",
+      "sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/ice.webp",
+          "sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/introduce.webp",
+      "sha256": "7145d479948bb16768c074b7722775946f1fab2c40cbed34fc833dd80b87d9db",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/introduce.webp",
+          "sha256": "7145d479948bb16768c074b7722775946f1fab2c40cbed34fc833dd80b87d9db"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/knife.webp",
+      "sha256": "2599f78a8f087f94b4d87e3f7a62346b419e6986d2d27a95118305a7fa6175b9",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/knife.webp",
+          "sha256": "2599f78a8f087f94b4d87e3f7a62346b419e6986d2d27a95118305a7fa6175b9"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/know.webp",
+      "sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/know.webp",
+          "sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/large.webp",
+      "sha256": "da0a56d8f20818c07b378b922250cfecc0270730bac106a7ee0d40bcefa2b8d4",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/large.webp",
+          "sha256": "da0a56d8f20818c07b378b922250cfecc0270730bac106a7ee0d40bcefa2b8d4"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/lazy.webp",
+      "sha256": "3e859cdaeec1007c920765e83235c63e546f4e71c3bc8c3a26a3b75e65449b56",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/lazy.webp",
+          "sha256": "3e859cdaeec1007c920765e83235c63e546f4e71c3bc8c3a26a3b75e65449b56"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/long.webp",
+      "sha256": "39d10f11e549769bd3446900bc34a657c825769c70765c20e42b5eee9ad8cecc",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/long.webp",
+          "sha256": "39d10f11e549769bd3446900bc34a657c825769c70765c20e42b5eee9ad8cecc"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/low.webp",
+      "sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/low.webp",
+          "sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/need.webp",
+      "sha256": "803d4b7b14d301a20c1c5248a93d57f60e09e03a3ed6fa6adab95c3e18a3bfc1",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/need.webp",
+          "sha256": "803d4b7b14d301a20c1c5248a93d57f60e09e03a3ed6fa6adab95c3e18a3bfc1"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/new.webp",
+      "sha256": "480d67c0c4c1ca005e9cb403395b90b21ea1d840372170e04b3cbc6507f23c0f",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/new.webp",
+          "sha256": "480d67c0c4c1ca005e9cb403395b90b21ea1d840372170e04b3cbc6507f23c0f"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/place.webp",
+      "sha256": "1de2989717a1ee9749bd60c6020ab76388f2ca558a1b5596f1826e6274021002",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/place.webp",
+          "sha256": "1de2989717a1ee9749bd60c6020ab76388f2ca558a1b5596f1826e6274021002"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/plan.webp",
+      "sha256": "4c0b69863d1a6faa6f404842a13d5d9e761eda2bd6da49d355490e290c7f6e55",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/plan.webp",
+          "sha256": "4c0b69863d1a6faa6f404842a13d5d9e761eda2bd6da49d355490e290c7f6e55"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/ready.webp",
+      "sha256": "bc071d48d16aeab4bdd6958ccac8e5903abeee8768e8454a43f0160226742d51",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/ready.webp",
+          "sha256": "bc071d48d16aeab4bdd6958ccac8e5903abeee8768e8454a43f0160226742d51"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/safe.webp",
+      "sha256": "8497edb10aa7fc650278f20521fde85c56d8e0c15f6081ce2339e247ed3240ec",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/safe.webp",
+          "sha256": "8497edb10aa7fc650278f20521fde85c56d8e0c15f6081ce2339e247ed3240ec"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/say.webp",
+      "sha256": "f8a99ae8230029da6704130383d0adfb8702f2ec505fa7538a14f3554214c200",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/say.webp",
+          "sha256": "f8a99ae8230029da6704130383d0adfb8702f2ec505fa7538a14f3554214c200"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/school.webp",
+      "sha256": "83f78a81b303f08cbebb73ee7c934c4b64581b3375adb934df5623ee1375c172",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/school.webp",
+          "sha256": "83f78a81b303f08cbebb73ee7c934c4b64581b3375adb934df5623ee1375c172"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/shop.webp",
+      "sha256": "0a2cc061d5d33d1cc457559a0dc341f3d7101dc67641c46c47603799f305c267",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/shop.webp",
+          "sha256": "0a2cc061d5d33d1cc457559a0dc341f3d7101dc67641c46c47603799f305c267"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/sick.webp",
+      "sha256": "44207a62980fc3560f796c68e24efd1193712ff688bf5af12b79fafcd68cc32b",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/sick.webp",
+          "sha256": "44207a62980fc3560f796c68e24efd1193712ff688bf5af12b79fafcd68cc32b"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/smile.webp",
+      "sha256": "6eb4e8a42bdd0daf76fb244c002249387a00e6e33055be8e6d810c4ae39c56c7",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/smile.webp",
+          "sha256": "6eb4e8a42bdd0daf76fb244c002249387a00e6e33055be8e6d810c4ae39c56c7"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/space.webp",
+      "sha256": "866b661764133d1ba469d7b4089e730f95cbf5b0b6fc9da2c7ada42749f68391",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/space.webp",
+          "sha256": "866b661764133d1ba469d7b4089e730f95cbf5b0b6fc9da2c7ada42749f68391"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/stand.webp",
+      "sha256": "d9ac50027a7b3f75452f5f0622292885f51df9340736990cd5b73ab31b0f711c",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/stand.webp",
+          "sha256": "d9ac50027a7b3f75452f5f0622292885f51df9340736990cd5b73ab31b0f711c"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/street.webp",
+      "sha256": "582b182255ee67c93aaf48520bfab82b2400dcd8b90ebb2c0935a00789620be6",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/street.webp",
+          "sha256": "582b182255ee67c93aaf48520bfab82b2400dcd8b90ebb2c0935a00789620be6"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/talk.webp",
+      "sha256": "d01f76326b6b26623b6ae8bb5b5a8fea15cb50dc01ca59e54941a794ea593781",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/talk.webp",
+          "sha256": "d01f76326b6b26623b6ae8bb5b5a8fea15cb50dc01ca59e54941a794ea593781"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/tall.webp",
+      "sha256": "854864e6b9af9053606ec5764bcf08608140448cfcb87d171437045152f1805b",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/tall.webp",
+          "sha256": "854864e6b9af9053606ec5764bcf08608140448cfcb87d171437045152f1805b"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/teach.webp",
+      "sha256": "b86c8d2a24111c877f6aea1b2443d593da56feef9aa63124095aebfd4668b5f3",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/teach.webp",
+          "sha256": "b86c8d2a24111c877f6aea1b2443d593da56feef9aa63124095aebfd4668b5f3"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/think.webp",
+      "sha256": "74fb329a8ebe66064b1ba3bf177a03ebc819c64261a0f54b8127a2a29e163d06",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/think.webp",
+          "sha256": "74fb329a8ebe66064b1ba3bf177a03ebc819c64261a0f54b8127a2a29e163d06"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/ticket.webp",
+      "sha256": "cb59d5af87a4e8d21d0393b348db54df58bc591c6d558eb871fd35d70faed870",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/ticket.webp",
+          "sha256": "cb59d5af87a4e8d21d0393b348db54df58bc591c6d558eb871fd35d70faed870"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/touch.webp",
+      "sha256": "e56383133bc03261209699ce8ad15df516617eb7775c381ee48ad9648b5c4624",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/touch.webp",
+          "sha256": "e56383133bc03261209699ce8ad15df516617eb7775c381ee48ad9648b5c4624"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/town.webp",
+      "sha256": "e8f8c482d8aba7d72a7b97801ab4f97ee3c11b428f198fd6c17740f1165aeb03",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/town.webp",
+          "sha256": "e8f8c482d8aba7d72a7b97801ab4f97ee3c11b428f198fd6c17740f1165aeb03"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+          "sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/turn.webp",
+      "sha256": "0d2a713d8571def8ae062bdd4ad1f98ce699fa5884b0c8141c38648f7573658a",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/turn.webp",
+          "sha256": "0d2a713d8571def8ae062bdd4ad1f98ce699fa5884b0c8141c38648f7573658a"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/wait.webp",
+      "sha256": "32645076173eb2296f6ffee5b77113542f1071b55ee043203cd8d3082c9f650d",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/wait.webp",
+          "sha256": "32645076173eb2296f6ffee5b77113542f1071b55ee043203cd8d3082c9f650d"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/wake.webp",
+      "sha256": "3c7c5a5dc3837de61418de3361eeff628c7a6ad4c878f36cad3c44af42ba4f73",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/wake.webp",
+          "sha256": "3c7c5a5dc3837de61418de3361eeff628c7a6ad4c878f36cad3c44af42ba4f73"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+      "sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+          "sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/way.webp",
+      "sha256": "5d6cd5a5b90ac8ed249c12e95db0e8010155c245a9a0bfb0de89b9df4eeed621",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/way.webp",
+          "sha256": "5d6cd5a5b90ac8ed249c12e95db0e8010155c245a9a0bfb0de89b9df4eeed621"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/pics/wish.webp",
+      "sha256": "cf4f9e9f0eee88fc0a613ac8759d63936af4ca2b1ee69301db0c3533639e5afe",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/pics/wish.webp",
+          "sha256": "cf4f9e9f0eee88fc0a613ac8759d63936af4ca2b1ee69301db0c3533639e5afe"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+          "sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+          "sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "sources": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+          "sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67"
+        }
+      ],
+      "method": "existing accepted bytes; canonical app media URL"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/words/fish.webp",
+      "sha256": "b2d511c88503c6fc6dbfbee8738c287c63bb33ff823ee53f45846d25f184abc8",
+      "sources": [
+        {
+          "file": "art-src/game/W/words/fish.png",
+          "sha256": "65ff4dfbaadfb57526efc73f2d17d292d80995181fa4d675cd9576c34fba313e"
+        }
+      ],
+      "method": "lossless WebP / bounded downsample"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/words/mouse.webp",
+      "sha256": "27d4ca6da604dd8b3dc2b65379081669474d41024a4f1f3484cb54b7e6c78e55",
+      "sources": [
+        {
+          "file": "art-src/game/W/words/mouse.png",
+          "sha256": "72d44acafc1e8fdcfceb22e780247cdeadc26f3bdc8098a10e78c2f6d9a591cd"
+        }
+      ],
+      "method": "lossless WebP / bounded downsample"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/prop-openbook.webp",
+      "sha256": "a91531f136bedcbf8157779112c82687a079b872f9baf05f7f70a4b163133aa9",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/props/book.png",
+          "sha256": "f6fcad05b597fbb59cd25498138724c1bcf82207100e94e751e5d1d86847f40a"
+        }
+      ],
+      "method": "lossless WebP / bounded downsample"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/friends/hedgehog-atlas.webp",
+      "sha256": "2467d093312b216240aa3945259fb06672ef0b89a0b8a702adaeaeb91f065af4",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/rig.json",
+          "sha256": "85aaba68d2e9107c69688565767c4a5a31c92ac221e61a731f3c5ebcabfc7c84"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/body.png",
+          "sha256": "1024e1483c5c06e11ca7cb2174b7c37169b0983c28d6bbbea04b602ad9707744"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/head.png",
+          "sha256": "031b9850d278238557346641eb3b5ac223d28e08e29efa785446a619b0d5b156"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/eyes-open.png",
+          "sha256": "cbb0bcf8d98326d246e11e2cc57bc6cbc8f8998b176f02e72bdc08c06d47b7f5"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/eyes-closed.png",
+          "sha256": "04a4987d7eccd1e8c343009c09fad9976decbddfcf000f2eaa5294cc1c210fa0"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/mouth-closed.png",
+          "sha256": "acfce5edaf037aed0305bcd5ba3e08364bda9a3cf48b75161e83c6e5abbb3fa2"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/mouth-open.png",
+          "sha256": "cf2e2a00267d0bf5513b14a7d4eb828ea6987f7d3b3423012321c5b00c75171c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/arm-upper-l.png",
+          "sha256": "39973d3360d07d9dabaab78bfda1f959896881112347d4bff3dde1a7c0cdfe98"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/arm-lower-l.png",
+          "sha256": "352c016a2537bd5a748dbe22a836983442642ea0faa2a27b86640729bed8527d"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/leg-upper-l.png",
+          "sha256": "a34ba00c35b340f7755f76310e9cb77f73cbcbca9ba53fcf8ec453596af46459"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/leg-lower-l.png",
+          "sha256": "3636aff56e005496f99e8c91d97bc5a2bf8b6c3efc610e97b2feed39e0d67b24"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/arm-upper-r.png",
+          "sha256": "ede0b1e249f16f712d63e5e226340a64ae851f58dfb767971207cb7ba8ad0c4b"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/arm-lower-r.png",
+          "sha256": "1c752cf18f879452b3e65d6d403476372c44fa6478d0a507291cfb0a7c3fd875"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/leg-upper-r.png",
+          "sha256": "a3cc5e74dc2ea36fdb4c645effc9eb29489b103e6da48e4d5b173cd51362ba49"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/leg-lower-r.png",
+          "sha256": "e51cb53146778f14dbd6f93f8c6b7f79b7d5bb55fff30de34651c4bed354193e"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/scarf.png",
+          "sha256": "759b1a45efa3e67b9c3f735e534f4a30368ef84b8ffafee48d770287c4120e27"
+        },
+        {
+          "file": "art-src/game/cutout/props/pencil.png",
+          "sha256": "6510279216c995eec923b921f7ddc7bdf7eb0355bb0f78671a714c1226b6a33b"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/friends/squirrel-atlas.webp",
+      "sha256": "e4ef5fbb984b78b1bea5de1cbf623bf24739524baeafefb21e80eb7a3a7e1d03",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/friends/squirrel/rig.json",
+          "sha256": "ddc702b5c540e134170bd7aa7822e87615d236f087fec95a2a21796641beb39f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/body.png",
+          "sha256": "62ebfa897e6d65b99bb69cea8140aeaef89a7669eb090d379324989e1311a2e6"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/head.png",
+          "sha256": "8dbe1146aec232d15c994885bfa47c5badc941ec7ff35d2d9a9cbfdcb063671f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/eyes-open.png",
+          "sha256": "f2ed5ef2c0c8e7cf6f6ba49271ec490a3aa2dacb926d0a5f3b1b3542b4b87383"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/eyes-closed.png",
+          "sha256": "a2da52f9df2d4bfc7da280c0f9c6a3003e7778bf983fa43275295147954e27af"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/mouth-closed.png",
+          "sha256": "648299a0118c1d54a39e76b8f4e726d6f9ff039757b8d0d90ad98abef650c874"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/mouth-open.png",
+          "sha256": "7a9883c73bed46015baeacc8cae83435289757e561362492481486a256a7ccf3"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/arm-upper-l.png",
+          "sha256": "1f237b5c1b0cdd893dc2e2b5ab2c6b8d0eee558d0d596a07194be1a05c43f4a4"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/arm-lower-l.png",
+          "sha256": "6e54fd68257df68a63db6f0e490179a485eae652babbb20a7854852c42582a90"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/leg-upper-l.png",
+          "sha256": "3a454fe4baad0bb978bf82672f15ca30358e81fbcb424ef37db66cd7aa642d51"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/leg-lower-l.png",
+          "sha256": "95cb4f476f49fc9bd3b4cc86c31d07548167609ae797dbff26af6eeaac7d1bd1"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/arm-upper-r.png",
+          "sha256": "1abe15baee217b7f19cf75f2c932f13faee743445c16fbe9b9e134ff1e236011"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/arm-lower-r.png",
+          "sha256": "1c654da4719a7eb09dc5dd4503cddafc1f99c3b555ca20777df28c7da1dcb5ec"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/leg-upper-r.png",
+          "sha256": "407d28c2d54f47ee5286fbcb42616801b2d3aeb4f260c124abcf78a7e9b69e9c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/leg-lower-r.png",
+          "sha256": "212939c1d23cb4502bb758296a97f062210e4674005928edb92c0165d7c7915a"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/cap.png",
+          "sha256": "3219ebee60463f901938e2ad328d9e6eaf95468cfca0b2166a8d4e097353e5a5"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/bag.png",
+          "sha256": "2812da18d27cec57601eb293338bcce23863413a4b583d3744346cc63a8a3ea6"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/tail.png",
+          "sha256": "e5f7d316bfc49c85bc63c712263caa85d6e8d766a1c2d9f0e9da2e74e9bc5194"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/friends/penguin-atlas.webp",
+      "sha256": "3b0172e02bb8b7681e57e773ab6b0ac3a45e8f388c23284907507eaaf9ed402a",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/friends/penguin/rig.json",
+          "sha256": "cfa5f33ccb70e029fe1b8ec990b46487f73208928b23525decfc6d3b8659529c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/body.png",
+          "sha256": "d16b0377428694dea93cd33605fe3404d0cbc10771070dfebeef1684895657cc"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/head.png",
+          "sha256": "ac9f374c5a1efc2380ced221983eb871a6349fc160ab0fb81188f52de3b910d9"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/eyes-open.png",
+          "sha256": "2627d07618c0bc4d7452df062ec83dd6335ddc6f75888f15bc72df60063ac70a"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/eyes-closed.png",
+          "sha256": "02bee25071ec11d8ff13c4633a9dca2f91b7de861afbee2ce554aebddea03c8f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/mouth-closed.png",
+          "sha256": "bd98692945a604c8f5c2837c7099074ad2e5de06bb2b69838a17ab50afaeea6d"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/mouth-open.png",
+          "sha256": "1d926e1207cf27c1a1e7446b22b09c2eadaf4816c61cef9d0ab39cd6ec32180a"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/wing-l.png",
+          "sha256": "5a8f009ae970f53fad28c1fc41bd6ef41075315c423eebe9fe7a1238fc510fe3"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/leg-l.png",
+          "sha256": "f5def86b833ebdce62b96e3be58654812414d0493c71cd9e11106822f3669a83"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/wing-r.png",
+          "sha256": "24fb21463c42fd2f7b435001d826c715543bcd90d513bff4e21737b24905c106"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/leg-r.png",
+          "sha256": "e05cc900fd488e3896428389599ee3782c9f6a760fc0887a011317d7b704be91"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/cap.png",
+          "sha256": "7e47e07c3c5fd2f0a351ba49ee5a4484a3aeac80c5c0a184e9ffa16ba8746d09"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/friends/frog-atlas.webp",
+      "sha256": "8073e19ca26ac5e833acd0519588186fa7aa7d742dedbd5f75c1fa06da7f98b2",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/friends/frog/rig.json",
+          "sha256": "98ac2edb14829e646a0dc56f5bbafc8212da638c198059d56183e890ad95b5a4"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/body.png",
+          "sha256": "42ac31db38c87486e3def3c0830c28e32be540134cd8024edeb972f51bf73a22"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/head.png",
+          "sha256": "dc071c0fa79b4db4e320c5527806bfa2e9864f0312c74ad9b38344700e317aed"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/eyes-open.png",
+          "sha256": "d8b054f0c163dcf6932b87025aa32dac9862b731d00bd4c430dcbf318d16bc0f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/eyes-closed.png",
+          "sha256": "e05571db5bc1e7834b75d3a537349367216ebb1e2880c9b0b62434e9d7599c77"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/mouth-closed.png",
+          "sha256": "beb794a276e339c5f17ce3a4b7df9af142f6f94abae67622369dc77968cd4761"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/mouth-open.png",
+          "sha256": "378687dea77c27bcd1ec895ad75b906b7bc88ef82e750fc8c2dca9e87e2842cd"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/arm-upper-l.png",
+          "sha256": "1d501df489978294d3b7c87207d1e76fa881d591f7d3410a79d7440eed42864c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/arm-lower-l.png",
+          "sha256": "01cc0a6665822313c71b76eab710de82b56c8e613356c4bfc5e3fcc4097536e6"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/leg-upper-l.png",
+          "sha256": "9a73d1d0141bceaa7ad83f4fb011952aca09b164a1fe322d74d25a0fdb5dadb1"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/leg-lower-l.png",
+          "sha256": "16a142a49c6550d996b71801bbde93330ea754687f5495acfa2a1d1557df7fbf"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/arm-upper-r.png",
+          "sha256": "33311d0778a12938291ee83b342150e51eeff243a5efcaf93dd4838ed2012fb1"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/arm-lower-r.png",
+          "sha256": "f7910f1225b0efb1641e60d62555593c171fdcfdc3ad31f0c52ee6d3c29569f7"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/leg-upper-r.png",
+          "sha256": "8dd576c68a8b1bc8fa3290cc53a1697a8f08bdab27a9a62c58de601528bbb5e1"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/leg-lower-r.png",
+          "sha256": "34a96493ed354fb898ea52ff04abed2c8370c699358dcf98dcee57be152d8186"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/earmuffs.png",
+          "sha256": "ea7edc2a3b9a7c3fe763f48b1f10b27367a6f9e6448510c6574eb4a30af6f6ac"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/friends/owl-atlas.webp",
+      "sha256": "5c3c2b8d71771a4d8caaa1195ec221c0eb8ac67e82eb55ff9860dda18fb58ac6",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/friends/owl/rig.json",
+          "sha256": "4483ee81b9fcc7df1a573d747889da68944213e274f807bc683ba5d11e9e5759"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/body.png",
+          "sha256": "881e05cd5152fa2cd7dd4a6def051a5e80d224b539c68541f1629bcff65bde6d"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/head.png",
+          "sha256": "4b29f1c1c99e679ba8fb3a56c360054c3b0f53754ae544718328c09f28a71e70"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/eyes-open.png",
+          "sha256": "77e07898d4a5dc00390d273ad87904328cb04f78fa2615441e8e47749c38b182"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/eyes-closed.png",
+          "sha256": "2fd1038260dcf151929d354de79cbf42823f13f6365900aa69923d23f52d6834"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/mouth-closed.png",
+          "sha256": "868095c5cfd816ac7b979c5e9675a52459d6c824de97f1555eacf0b2ceaf2a9c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/mouth-open.png",
+          "sha256": "8657dcbc1366011659fc8bcd917988be7be2bb300834544e31d76c623d5a4a13"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/wing-l.png",
+          "sha256": "e338e9821935777af65a479778ed554391a923ef8433a06e03496b89ac8b168f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/leg-l.png",
+          "sha256": "eaafa59f0745cfa0f204ee8f79d8acfb256be93cba10bb6f5d37a6ebd041ef8b"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/wing-r.png",
+          "sha256": "3b3e19c4ee355da7b82f3e33a24996609f0f72747ec2c8cdc695729197d72929"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/leg-r.png",
+          "sha256": "65ae9c31ab3c42b8943a88d0e12846311cae09c7f14b93e8c4553289dc488f97"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/bowtie.png",
+          "sha256": "cc56bc88d70bf595e48f8956bb195155dc4332b96481a5deeae9b885fb7f6602"
+        },
+        {
+          "file": "art-src/game/cutout/props/book.png",
+          "sha256": "f6fcad05b597fbb59cd25498138724c1bcf82207100e94e751e5d1d86847f40a"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/src/components/kids/papercut/motion/rig/friends.json",
+      "sha256": "add548847c83389c54e6174c272ed28fd07a97439d2d562914e52a87c518854c",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/rig.json",
+          "sha256": "85aaba68d2e9107c69688565767c4a5a31c92ac221e61a731f3c5ebcabfc7c84"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/body.png",
+          "sha256": "1024e1483c5c06e11ca7cb2174b7c37169b0983c28d6bbbea04b602ad9707744"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/head.png",
+          "sha256": "031b9850d278238557346641eb3b5ac223d28e08e29efa785446a619b0d5b156"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/eyes-open.png",
+          "sha256": "cbb0bcf8d98326d246e11e2cc57bc6cbc8f8998b176f02e72bdc08c06d47b7f5"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/eyes-closed.png",
+          "sha256": "04a4987d7eccd1e8c343009c09fad9976decbddfcf000f2eaa5294cc1c210fa0"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/mouth-closed.png",
+          "sha256": "acfce5edaf037aed0305bcd5ba3e08364bda9a3cf48b75161e83c6e5abbb3fa2"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/mouth-open.png",
+          "sha256": "cf2e2a00267d0bf5513b14a7d4eb828ea6987f7d3b3423012321c5b00c75171c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/arm-upper-l.png",
+          "sha256": "39973d3360d07d9dabaab78bfda1f959896881112347d4bff3dde1a7c0cdfe98"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/arm-lower-l.png",
+          "sha256": "352c016a2537bd5a748dbe22a836983442642ea0faa2a27b86640729bed8527d"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/leg-upper-l.png",
+          "sha256": "a34ba00c35b340f7755f76310e9cb77f73cbcbca9ba53fcf8ec453596af46459"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/leg-lower-l.png",
+          "sha256": "3636aff56e005496f99e8c91d97bc5a2bf8b6c3efc610e97b2feed39e0d67b24"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/arm-upper-r.png",
+          "sha256": "ede0b1e249f16f712d63e5e226340a64ae851f58dfb767971207cb7ba8ad0c4b"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/arm-lower-r.png",
+          "sha256": "1c752cf18f879452b3e65d6d403476372c44fa6478d0a507291cfb0a7c3fd875"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/leg-upper-r.png",
+          "sha256": "a3cc5e74dc2ea36fdb4c645effc9eb29489b103e6da48e4d5b173cd51362ba49"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/leg-lower-r.png",
+          "sha256": "e51cb53146778f14dbd6f93f8c6b7f79b7d5bb55fff30de34651c4bed354193e"
+        },
+        {
+          "file": "art-src/game/cutout/friends/hedgehog/scarf.png",
+          "sha256": "759b1a45efa3e67b9c3f735e534f4a30368ef84b8ffafee48d770287c4120e27"
+        },
+        {
+          "file": "art-src/game/cutout/props/pencil.png",
+          "sha256": "6510279216c995eec923b921f7ddc7bdf7eb0355bb0f78671a714c1226b6a33b"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/rig.json",
+          "sha256": "ddc702b5c540e134170bd7aa7822e87615d236f087fec95a2a21796641beb39f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/body.png",
+          "sha256": "62ebfa897e6d65b99bb69cea8140aeaef89a7669eb090d379324989e1311a2e6"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/head.png",
+          "sha256": "8dbe1146aec232d15c994885bfa47c5badc941ec7ff35d2d9a9cbfdcb063671f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/eyes-open.png",
+          "sha256": "f2ed5ef2c0c8e7cf6f6ba49271ec490a3aa2dacb926d0a5f3b1b3542b4b87383"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/eyes-closed.png",
+          "sha256": "a2da52f9df2d4bfc7da280c0f9c6a3003e7778bf983fa43275295147954e27af"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/mouth-closed.png",
+          "sha256": "648299a0118c1d54a39e76b8f4e726d6f9ff039757b8d0d90ad98abef650c874"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/mouth-open.png",
+          "sha256": "7a9883c73bed46015baeacc8cae83435289757e561362492481486a256a7ccf3"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/arm-upper-l.png",
+          "sha256": "1f237b5c1b0cdd893dc2e2b5ab2c6b8d0eee558d0d596a07194be1a05c43f4a4"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/arm-lower-l.png",
+          "sha256": "6e54fd68257df68a63db6f0e490179a485eae652babbb20a7854852c42582a90"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/leg-upper-l.png",
+          "sha256": "3a454fe4baad0bb978bf82672f15ca30358e81fbcb424ef37db66cd7aa642d51"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/leg-lower-l.png",
+          "sha256": "95cb4f476f49fc9bd3b4cc86c31d07548167609ae797dbff26af6eeaac7d1bd1"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/arm-upper-r.png",
+          "sha256": "1abe15baee217b7f19cf75f2c932f13faee743445c16fbe9b9e134ff1e236011"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/arm-lower-r.png",
+          "sha256": "1c654da4719a7eb09dc5dd4503cddafc1f99c3b555ca20777df28c7da1dcb5ec"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/leg-upper-r.png",
+          "sha256": "407d28c2d54f47ee5286fbcb42616801b2d3aeb4f260c124abcf78a7e9b69e9c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/leg-lower-r.png",
+          "sha256": "212939c1d23cb4502bb758296a97f062210e4674005928edb92c0165d7c7915a"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/cap.png",
+          "sha256": "3219ebee60463f901938e2ad328d9e6eaf95468cfca0b2166a8d4e097353e5a5"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/bag.png",
+          "sha256": "2812da18d27cec57601eb293338bcce23863413a4b583d3744346cc63a8a3ea6"
+        },
+        {
+          "file": "art-src/game/cutout/friends/squirrel/tail.png",
+          "sha256": "e5f7d316bfc49c85bc63c712263caa85d6e8d766a1c2d9f0e9da2e74e9bc5194"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/rig.json",
+          "sha256": "cfa5f33ccb70e029fe1b8ec990b46487f73208928b23525decfc6d3b8659529c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/body.png",
+          "sha256": "d16b0377428694dea93cd33605fe3404d0cbc10771070dfebeef1684895657cc"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/head.png",
+          "sha256": "ac9f374c5a1efc2380ced221983eb871a6349fc160ab0fb81188f52de3b910d9"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/eyes-open.png",
+          "sha256": "2627d07618c0bc4d7452df062ec83dd6335ddc6f75888f15bc72df60063ac70a"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/eyes-closed.png",
+          "sha256": "02bee25071ec11d8ff13c4633a9dca2f91b7de861afbee2ce554aebddea03c8f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/mouth-closed.png",
+          "sha256": "bd98692945a604c8f5c2837c7099074ad2e5de06bb2b69838a17ab50afaeea6d"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/mouth-open.png",
+          "sha256": "1d926e1207cf27c1a1e7446b22b09c2eadaf4816c61cef9d0ab39cd6ec32180a"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/wing-l.png",
+          "sha256": "5a8f009ae970f53fad28c1fc41bd6ef41075315c423eebe9fe7a1238fc510fe3"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/leg-l.png",
+          "sha256": "f5def86b833ebdce62b96e3be58654812414d0493c71cd9e11106822f3669a83"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/wing-r.png",
+          "sha256": "24fb21463c42fd2f7b435001d826c715543bcd90d513bff4e21737b24905c106"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/leg-r.png",
+          "sha256": "e05cc900fd488e3896428389599ee3782c9f6a760fc0887a011317d7b704be91"
+        },
+        {
+          "file": "art-src/game/cutout/friends/penguin/cap.png",
+          "sha256": "7e47e07c3c5fd2f0a351ba49ee5a4484a3aeac80c5c0a184e9ffa16ba8746d09"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/rig.json",
+          "sha256": "98ac2edb14829e646a0dc56f5bbafc8212da638c198059d56183e890ad95b5a4"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/body.png",
+          "sha256": "42ac31db38c87486e3def3c0830c28e32be540134cd8024edeb972f51bf73a22"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/head.png",
+          "sha256": "dc071c0fa79b4db4e320c5527806bfa2e9864f0312c74ad9b38344700e317aed"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/eyes-open.png",
+          "sha256": "d8b054f0c163dcf6932b87025aa32dac9862b731d00bd4c430dcbf318d16bc0f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/eyes-closed.png",
+          "sha256": "e05571db5bc1e7834b75d3a537349367216ebb1e2880c9b0b62434e9d7599c77"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/mouth-closed.png",
+          "sha256": "beb794a276e339c5f17ce3a4b7df9af142f6f94abae67622369dc77968cd4761"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/mouth-open.png",
+          "sha256": "378687dea77c27bcd1ec895ad75b906b7bc88ef82e750fc8c2dca9e87e2842cd"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/arm-upper-l.png",
+          "sha256": "1d501df489978294d3b7c87207d1e76fa881d591f7d3410a79d7440eed42864c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/arm-lower-l.png",
+          "sha256": "01cc0a6665822313c71b76eab710de82b56c8e613356c4bfc5e3fcc4097536e6"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/leg-upper-l.png",
+          "sha256": "9a73d1d0141bceaa7ad83f4fb011952aca09b164a1fe322d74d25a0fdb5dadb1"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/leg-lower-l.png",
+          "sha256": "16a142a49c6550d996b71801bbde93330ea754687f5495acfa2a1d1557df7fbf"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/arm-upper-r.png",
+          "sha256": "33311d0778a12938291ee83b342150e51eeff243a5efcaf93dd4838ed2012fb1"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/arm-lower-r.png",
+          "sha256": "f7910f1225b0efb1641e60d62555593c171fdcfdc3ad31f0c52ee6d3c29569f7"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/leg-upper-r.png",
+          "sha256": "8dd576c68a8b1bc8fa3290cc53a1697a8f08bdab27a9a62c58de601528bbb5e1"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/leg-lower-r.png",
+          "sha256": "34a96493ed354fb898ea52ff04abed2c8370c699358dcf98dcee57be152d8186"
+        },
+        {
+          "file": "art-src/game/cutout/friends/frog/earmuffs.png",
+          "sha256": "ea7edc2a3b9a7c3fe763f48b1f10b27367a6f9e6448510c6574eb4a30af6f6ac"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/rig.json",
+          "sha256": "4483ee81b9fcc7df1a573d747889da68944213e274f807bc683ba5d11e9e5759"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/body.png",
+          "sha256": "881e05cd5152fa2cd7dd4a6def051a5e80d224b539c68541f1629bcff65bde6d"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/head.png",
+          "sha256": "4b29f1c1c99e679ba8fb3a56c360054c3b0f53754ae544718328c09f28a71e70"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/eyes-open.png",
+          "sha256": "77e07898d4a5dc00390d273ad87904328cb04f78fa2615441e8e47749c38b182"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/eyes-closed.png",
+          "sha256": "2fd1038260dcf151929d354de79cbf42823f13f6365900aa69923d23f52d6834"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/mouth-closed.png",
+          "sha256": "868095c5cfd816ac7b979c5e9675a52459d6c824de97f1555eacf0b2ceaf2a9c"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/mouth-open.png",
+          "sha256": "8657dcbc1366011659fc8bcd917988be7be2bb300834544e31d76c623d5a4a13"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/wing-l.png",
+          "sha256": "e338e9821935777af65a479778ed554391a923ef8433a06e03496b89ac8b168f"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/leg-l.png",
+          "sha256": "eaafa59f0745cfa0f204ee8f79d8acfb256be93cba10bb6f5d37a6ebd041ef8b"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/wing-r.png",
+          "sha256": "3b3e19c4ee355da7b82f3e33a24996609f0f72747ec2c8cdc695729197d72929"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/leg-r.png",
+          "sha256": "65ae9c31ab3c42b8943a88d0e12846311cae09c7f14b93e8c4553289dc488f97"
+        },
+        {
+          "file": "art-src/game/cutout/friends/owl/bowtie.png",
+          "sha256": "cc56bc88d70bf595e48f8956bb195155dc4332b96481a5deeae9b885fb7f6602"
+        },
+        {
+          "file": "art-src/game/cutout/props/book.png",
+          "sha256": "f6fcad05b597fbb59cd25498138724c1bcf82207100e94e751e5d1d86847f40a"
+        }
+      ],
+      "method": "geometry metadata; source coordinates retained"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/animals/horse-rig.webp",
+      "sha256": "f9179073507f12dbda6aea33e9561ae38841fdd5964d43d69ecd4b887b596dd5",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/horse/rig.json",
+          "sha256": "0dd77cda45387dfced5d236e732cdc6c21e9b741fe77c319932e1c4a304f8a91"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/body.png",
+          "sha256": "9170d186fa78726d5a8b06b9e64ab8e275118260558211305cffa383ba597f88"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/head.png",
+          "sha256": "3b8d805e1afceed66dd721eb60759f858e4822e50a9df274e61a936f7ce51a25"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/tail.png",
+          "sha256": "bd2421826e0e6355adddd5eb7c0519ed8eaa7e75afe29557f2650ab093214c8e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-upper-front-near.png",
+          "sha256": "56c6b851bb923c96dcf570d2838a0dc2a8882d6182578a618ea438dd6b5c0ad4"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-upper-front-far.png",
+          "sha256": "01480e4edec7ceaba4d5d2de10ecb2abe26fc8fb8dda048f596db476cf2d6a56"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-upper-back-near.png",
+          "sha256": "09d8b3bb4e10da878f4f7fda49f932af851b28704ae13373a4345e9b4f809528"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-upper-back-far.png",
+          "sha256": "629e516454b175a6e6a23901f6db6346d7de6f198bbff6defa55babb37eea36e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-lower-front-near.png",
+          "sha256": "97cdef5ecccbba1ef348d20737514e8ed036cd61dc7b303fd04b0dbfd7fe37e1"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-lower-front-far.png",
+          "sha256": "7e040aa1fcf9a113cbe333ebdbd74526e8a2d15ef62e8e83175078d2dfd9d3b8"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-lower-back-near.png",
+          "sha256": "580a0d4a5f35e26214022bf923013b15caa01e33350665f8e9e0f53580ef7de7"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-lower-back-far.png",
+          "sha256": "6e89382a70e0e1c3058a99f7dba8ab6dfdf5e42981735f254c08aecaa2738106"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/animals/cow-rig.webp",
+      "sha256": "bf814440860c4245bc9d543f562caba03c2c4f22d3378ca7a73b3c4c92169f09",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/cow/rig.json",
+          "sha256": "aa0f74e4694ab1ecab913d1d2eb6e61b4f617feb872186dc035148ab640266b6"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/body.png",
+          "sha256": "3cd08263ffe657ce696587b9a9705e6d9cce86d438a5ef3655b1a791ab4dbae5"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/head.png",
+          "sha256": "e7b5dee226a8b1aa7f6793953c9e9671c08691bd34b50156216dcc6f621d854e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/tail.png",
+          "sha256": "c9501a61b635d477873891eb19e33ab122e8a5111b4646d81b5b036b885b4539"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-upper-front-near.png",
+          "sha256": "41828300a37737f239b942cc6f3ad9a574995033dbb0f678e3e6a1492277d1c0"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-upper-front-far.png",
+          "sha256": "657fffe73bc1306ec280ec414723b9c6f2ce1ee7bc5b0c903229982a74ceadb1"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-upper-back-near.png",
+          "sha256": "f7060f639e5b6ab0adccbce1e79dd3d9c716ce1492c82b99b247f990a442e8c0"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-upper-back-far.png",
+          "sha256": "3a4e78410df20accd49ee4576f03e631615543de5c7ac8a9ff65fbf8580332db"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-lower-front-near.png",
+          "sha256": "ccb65c7e1b7520e0629cf61a99d384dc45bc63856503e1f0bc521fb626dd3173"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-lower-front-far.png",
+          "sha256": "f28be9b3aade606072eb68121b20a0138e5af9c6195407aac39864d621bea0de"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-lower-back-near.png",
+          "sha256": "040f16cd065ea2f86d4ba1a03c7437de724d2ef6342eb236ebd164051d1fb4e0"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-lower-back-far.png",
+          "sha256": "d728a6a00d99607289e977da5d47ec999deaf90d9899e1240ae4b2fd544e6b46"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/animals/bird-rig.webp",
+      "sha256": "a955136375cf3060a5a84dc529557c5e056dec6d3d7300dad25c839dd8d9fceb",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/bird/rig.json",
+          "sha256": "00e1bba0d65bd0a2127241f08092ca38447498eb4b1383769da1e18abf6bab28"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/body.png",
+          "sha256": "2df2ec81a3e27daf43503c7efc23cf2066a80e02caef7a47dc742027d6bac1e1"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/wing-near.png",
+          "sha256": "e163f7a85b529395fde9054aaffa651de1798e946470367252fc5ecd75400062"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/wing-far.png",
+          "sha256": "49fb6b1d9bc962d24155ac65321bd561658d7691a10b1b0c9af287e733031dd9"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/tail.png",
+          "sha256": "9c6ef2e373437aa94fd0f9f56aad6a418b36c84037aaf074e49914bd19c16de2"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/leg-l.png",
+          "sha256": "462fe0df7790368e2ffe24e16c5c3cb87b4de9b0a58444327872ef652b8134ac"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/leg-r.png",
+          "sha256": "efe2ed4f058b06a02c35c1ed28a669d46564a545f7909ae7d630aa21e4189b6a"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/animals/fish-rig.webp",
+      "sha256": "dcc746ec1e14d762283811003b9a9485cea9aad0eace0bc1e6a3aed755603ac8",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/fish/rig.json",
+          "sha256": "bb6f2e3c164ae1d78a64b25058120e615cbee6f0d5df22fbe6ec15cd02667c98"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/body.png",
+          "sha256": "b9e9be008f7b798bee4413fcd082271a0d01f1635490443072f81f27e459c749"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/tail.png",
+          "sha256": "e9cddc118147d728024dda77c61cadadd1749731f1166884b99858b157084423"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/fin-back.png",
+          "sha256": "86d6697dbb31e73b500b265da304367036a441761c43104a5a8f04d535b9ef95"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/fin-side.png",
+          "sha256": "6eda860b2a5f5fc779541275420503aac494221792c1a9a640c3f1da3182428a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/fin-belly.png",
+          "sha256": "cd7e2c8d80ae339c2a435bccf5aabb564ab55026fda4b92ef7d4dc62e39ea34e"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/animals/mouse-rig.webp",
+      "sha256": "bad50b43fef6299116480c298a9a51cede264b756c7c25211c93e4da0795592f",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/mouse/rig.json",
+          "sha256": "73127247cf3bc42b7047c66c13e16739a068e58d182b6edc326802fefae039e1"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/body.png",
+          "sha256": "f97109055ae4750d8b016ef4489b09ffd038eae3c229dae83f28078af7cd9826"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/head.png",
+          "sha256": "5afae532ba04e9c163baaad6b5b37b6c315043b0a7a5e6deb4c0df0379f08634"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/tail.png",
+          "sha256": "dfcb9ec9fc0311ad86a7dda5c276925b4c775e13459c39db165ca7470335cacf"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-upper-front-near.png",
+          "sha256": "e06950c61cac99761d77751a2c34c9327811b36bf5bd39b188c10cad84057a1e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-upper-front-far.png",
+          "sha256": "d126ec1bca4e37cbe5e3f760406b1143ab2bf6a524fa3a898c281d633f753dc9"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-upper-back-near.png",
+          "sha256": "3294296faf7c58e2a64e4c02a95d80d213b99f84d42c445fd78c4a02959c9c1e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-upper-back-far.png",
+          "sha256": "94fe3fa4d6f36188620d8cb5f7c607f3c09421288640d3a7dc8d2e01bec0dc91"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-lower-front-near.png",
+          "sha256": "61552fb8fff99e871b650ce32a2aa30ef7daea7f14d3dde7056252aafdb790d5"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-lower-front-far.png",
+          "sha256": "1d67a0745c6d7323ff1d4f3a01ab2912469ed7cf22da7cd350901d13a6277268"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-lower-back-near.png",
+          "sha256": "b6e7b3f5a1ca86c311852c8e6fc1aef6e2578b48825b5c25d297099b68db06d5"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-lower-back-far.png",
+          "sha256": "725a8c0113f8db3eb1fbc3cde9c239dfe5cc63e5335d74dffa57d1dcc5eaa774"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/animals/cat-rig.webp",
+      "sha256": "a7b5f9d9cf2357cef10a08a0f56467d81618a6743c8248bd4a2d3c4b6323474d",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/cat/rig.json",
+          "sha256": "22e4c055f5677dde4a876547a78f3f1dee1aaa373738ce696afc00ae375eeca3"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/body.png",
+          "sha256": "5c884aed5c7f8186c68dd23f6037e160b533247ef91244e8abe8de2c42b1914f"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/head.png",
+          "sha256": "d3aed90bba97ed1fb779ec4e986e5118ba4fa697d374f41ba1dd87708be64a74"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/tail.png",
+          "sha256": "3302e43ffc9c84bd44f0faf77cf0aac16ec3f0cb5182aab28e481c7fe964c082"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-upper-front-near.png",
+          "sha256": "fac66623b7a0a968cfa5482b78e2a4d5592055884a0083329f30f6d74fb13b46"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-upper-front-far.png",
+          "sha256": "d5bdc2f43fdd7ab65824d3dddd5d47ac28bc51af63f1c1961d5ccae3e2dc737f"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-upper-back-near.png",
+          "sha256": "f657e09da64451e27514f2dc4e0cd36cefff93d60fbcbce705f2a65182fe4d1d"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-upper-back-far.png",
+          "sha256": "5471d14eaf4acd1d583a62c4f60ec7b5d1790183edc18475fd36cd1dc3f0f714"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-lower-front-near.png",
+          "sha256": "c944800adbc1cf2c844733fb2d34023ddc7c4a7ba34e6745ed7c1cd2d374b44e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-lower-front-far.png",
+          "sha256": "a4fc4dfb8a3ce89099455ffda9115e2989059d4a904e2f7c208ecc6fb2ba794a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-lower-back-near.png",
+          "sha256": "1ebe4b43c3bcec0faff184153b36b36502c5f19642827538f7cfa3e48c19c95b"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-lower-back-far.png",
+          "sha256": "f741695de72c6aa06752eee8f7f155efdb6b2ca2b3a5c36a011036d489b9addb"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/animals/dog-rig.webp",
+      "sha256": "7900f2b15cd22fd5f96b51936685457b943b35168ec2e6b72a82610cb9864acf",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/dog/rig.json",
+          "sha256": "75bc4ac4093e6b1681aa02e3354df3179923e4cfd7e8e36734dec0e660a6844d"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/body.png",
+          "sha256": "dae8dcf62a0b6a80d18f3dacfaf98c49e4594951bb0c90b71842d3cf6b059fcf"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/head.png",
+          "sha256": "aa9658f83aab9938a14179aa0b27b66ca98fe74fbdf640e7a1881bd97c8b85b0"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/tail.png",
+          "sha256": "cc20cfbfb8eb6c8832b7081dcf01257b157f3a3c4245e96acba3ba0e24d22aa3"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-upper-front-near.png",
+          "sha256": "f253fae6ab4a5401f8bc4e3eb8959e335c5c9a7a59c27385ce93188975f4e579"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-upper-front-far.png",
+          "sha256": "47f6921e6a84cac274aed4b808e0480754378c991ee10708f177bc49f69c5263"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-upper-back-near.png",
+          "sha256": "f85ab8f6ea01e13f1feac44460a0b67cf2df8e92aadb9c0ec4fb6e5bc32a67f2"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-upper-back-far.png",
+          "sha256": "51e90876ff034be7cd6efd372f76719639e5a55f569b4140b16c5353c6069e68"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-lower-front-near.png",
+          "sha256": "6d59f012aa64943b1753b7181915ea56f945f3a4322279fd5cb7ee24bf0ed170"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-lower-front-far.png",
+          "sha256": "8f86dea32abda20d97cf642bfc16cbb82f58d5eabf3d59ec269ad2d7f3312ebe"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-lower-back-near.png",
+          "sha256": "eaad3fc4a2fcb2b20bbe61c041bc7fcdff5f785bc9e5dcd94456a2c206d84e03"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-lower-back-far.png",
+          "sha256": "1bc56c1b6c9e5822b52e59bdffc3448542974861fcc1a0e0ff67ea4e4f90d6bc"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/animals/bear-rig.webp",
+      "sha256": "5ea12c94f1a13746651bb3361018dbf21344fb1b3a82eb0f63cb9acb2b81f211",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/bear/rig.json",
+          "sha256": "6e76b2c1e81ba344981fd962048ec46242c3ec3c468020bff6bf38e15e7096cf"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/body.png",
+          "sha256": "73a8c62610670e091d1de0a2eee3b8904c0ea7db4066173d5ed51fcddf125aa6"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/head.png",
+          "sha256": "9bd32d8956a2e29a74e3c4694d416d7b53509c8d8ea2db5aed6a7acfe892f519"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/tail.png",
+          "sha256": "5c367bf13bf39f6f9632c71ad935e1c9d52293feabd9692f8f4e89ab6e63ef51"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-upper-front-near.png",
+          "sha256": "5d190a42b97750c1f700d4ae3cafed617f805ffd55b21d1c766fa69cb21d7904"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-upper-front-far.png",
+          "sha256": "8a25e5eb9e67f5b72d5ebc089add2cf7373028a80fb5b8a147f310c1357bdd5a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-upper-back-near.png",
+          "sha256": "b51b26eefd81a23a4ab7c8f9558d74ed8017e9dfc29d577424ae740a38183c59"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-upper-back-far.png",
+          "sha256": "bc22bc0f91128d0425015b530bf0661e6123ad5b522ca39ca463f2b5c637d739"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-lower-front-near.png",
+          "sha256": "04cbed3315c036c1039f777b71fdcdc3b9ededba034981c9599817fe132f24dd"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-lower-front-far.png",
+          "sha256": "5357e05d35986bec74a42f8b25944e0bb5c9935932dd2d442ab6b0437ca7df29"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-lower-back-near.png",
+          "sha256": "9b894ca492aeebde35e36610a0ef8b04e02261488b1a1d3d5eeda064676f229a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-lower-back-far.png",
+          "sha256": "22f37b44a3e2da3476796efe743bfbebfbd9945aac8bb4c745e2609002461b67"
+        }
+      ],
+      "method": "accepted rig pieces cropped, scaled and packed; no painted changes"
+    },
+    {
+      "file": "apps/web/src/components/kids/papercut/motion/rig/animals.json",
+      "sha256": "0256d89b0d82ca8c95d49745b532428b5f93af26c266233fc416cef40809aaed",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/animals/horse/rig.json",
+          "sha256": "0dd77cda45387dfced5d236e732cdc6c21e9b741fe77c319932e1c4a304f8a91"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/body.png",
+          "sha256": "9170d186fa78726d5a8b06b9e64ab8e275118260558211305cffa383ba597f88"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/head.png",
+          "sha256": "3b8d805e1afceed66dd721eb60759f858e4822e50a9df274e61a936f7ce51a25"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/tail.png",
+          "sha256": "bd2421826e0e6355adddd5eb7c0519ed8eaa7e75afe29557f2650ab093214c8e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-upper-front-near.png",
+          "sha256": "56c6b851bb923c96dcf570d2838a0dc2a8882d6182578a618ea438dd6b5c0ad4"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-upper-front-far.png",
+          "sha256": "01480e4edec7ceaba4d5d2de10ecb2abe26fc8fb8dda048f596db476cf2d6a56"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-upper-back-near.png",
+          "sha256": "09d8b3bb4e10da878f4f7fda49f932af851b28704ae13373a4345e9b4f809528"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-upper-back-far.png",
+          "sha256": "629e516454b175a6e6a23901f6db6346d7de6f198bbff6defa55babb37eea36e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-lower-front-near.png",
+          "sha256": "97cdef5ecccbba1ef348d20737514e8ed036cd61dc7b303fd04b0dbfd7fe37e1"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-lower-front-far.png",
+          "sha256": "7e040aa1fcf9a113cbe333ebdbd74526e8a2d15ef62e8e83175078d2dfd9d3b8"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-lower-back-near.png",
+          "sha256": "580a0d4a5f35e26214022bf923013b15caa01e33350665f8e9e0f53580ef7de7"
+        },
+        {
+          "file": "art-src/game/cutout/animals/horse/leg-lower-back-far.png",
+          "sha256": "6e89382a70e0e1c3058a99f7dba8ab6dfdf5e42981735f254c08aecaa2738106"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/rig.json",
+          "sha256": "aa0f74e4694ab1ecab913d1d2eb6e61b4f617feb872186dc035148ab640266b6"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/body.png",
+          "sha256": "3cd08263ffe657ce696587b9a9705e6d9cce86d438a5ef3655b1a791ab4dbae5"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/head.png",
+          "sha256": "e7b5dee226a8b1aa7f6793953c9e9671c08691bd34b50156216dcc6f621d854e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/tail.png",
+          "sha256": "c9501a61b635d477873891eb19e33ab122e8a5111b4646d81b5b036b885b4539"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-upper-front-near.png",
+          "sha256": "41828300a37737f239b942cc6f3ad9a574995033dbb0f678e3e6a1492277d1c0"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-upper-front-far.png",
+          "sha256": "657fffe73bc1306ec280ec414723b9c6f2ce1ee7bc5b0c903229982a74ceadb1"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-upper-back-near.png",
+          "sha256": "f7060f639e5b6ab0adccbce1e79dd3d9c716ce1492c82b99b247f990a442e8c0"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-upper-back-far.png",
+          "sha256": "3a4e78410df20accd49ee4576f03e631615543de5c7ac8a9ff65fbf8580332db"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-lower-front-near.png",
+          "sha256": "ccb65c7e1b7520e0629cf61a99d384dc45bc63856503e1f0bc521fb626dd3173"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-lower-front-far.png",
+          "sha256": "f28be9b3aade606072eb68121b20a0138e5af9c6195407aac39864d621bea0de"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-lower-back-near.png",
+          "sha256": "040f16cd065ea2f86d4ba1a03c7437de724d2ef6342eb236ebd164051d1fb4e0"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cow/leg-lower-back-far.png",
+          "sha256": "d728a6a00d99607289e977da5d47ec999deaf90d9899e1240ae4b2fd544e6b46"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/rig.json",
+          "sha256": "00e1bba0d65bd0a2127241f08092ca38447498eb4b1383769da1e18abf6bab28"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/body.png",
+          "sha256": "2df2ec81a3e27daf43503c7efc23cf2066a80e02caef7a47dc742027d6bac1e1"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/wing-near.png",
+          "sha256": "e163f7a85b529395fde9054aaffa651de1798e946470367252fc5ecd75400062"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/wing-far.png",
+          "sha256": "49fb6b1d9bc962d24155ac65321bd561658d7691a10b1b0c9af287e733031dd9"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/tail.png",
+          "sha256": "9c6ef2e373437aa94fd0f9f56aad6a418b36c84037aaf074e49914bd19c16de2"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/leg-l.png",
+          "sha256": "462fe0df7790368e2ffe24e16c5c3cb87b4de9b0a58444327872ef652b8134ac"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bird/leg-r.png",
+          "sha256": "efe2ed4f058b06a02c35c1ed28a669d46564a545f7909ae7d630aa21e4189b6a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/rig.json",
+          "sha256": "bb6f2e3c164ae1d78a64b25058120e615cbee6f0d5df22fbe6ec15cd02667c98"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/body.png",
+          "sha256": "b9e9be008f7b798bee4413fcd082271a0d01f1635490443072f81f27e459c749"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/tail.png",
+          "sha256": "e9cddc118147d728024dda77c61cadadd1749731f1166884b99858b157084423"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/fin-back.png",
+          "sha256": "86d6697dbb31e73b500b265da304367036a441761c43104a5a8f04d535b9ef95"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/fin-side.png",
+          "sha256": "6eda860b2a5f5fc779541275420503aac494221792c1a9a640c3f1da3182428a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/fish/fin-belly.png",
+          "sha256": "cd7e2c8d80ae339c2a435bccf5aabb564ab55026fda4b92ef7d4dc62e39ea34e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/rig.json",
+          "sha256": "73127247cf3bc42b7047c66c13e16739a068e58d182b6edc326802fefae039e1"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/body.png",
+          "sha256": "f97109055ae4750d8b016ef4489b09ffd038eae3c229dae83f28078af7cd9826"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/head.png",
+          "sha256": "5afae532ba04e9c163baaad6b5b37b6c315043b0a7a5e6deb4c0df0379f08634"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/tail.png",
+          "sha256": "dfcb9ec9fc0311ad86a7dda5c276925b4c775e13459c39db165ca7470335cacf"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-upper-front-near.png",
+          "sha256": "e06950c61cac99761d77751a2c34c9327811b36bf5bd39b188c10cad84057a1e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-upper-front-far.png",
+          "sha256": "d126ec1bca4e37cbe5e3f760406b1143ab2bf6a524fa3a898c281d633f753dc9"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-upper-back-near.png",
+          "sha256": "3294296faf7c58e2a64e4c02a95d80d213b99f84d42c445fd78c4a02959c9c1e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-upper-back-far.png",
+          "sha256": "94fe3fa4d6f36188620d8cb5f7c607f3c09421288640d3a7dc8d2e01bec0dc91"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-lower-front-near.png",
+          "sha256": "61552fb8fff99e871b650ce32a2aa30ef7daea7f14d3dde7056252aafdb790d5"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-lower-front-far.png",
+          "sha256": "1d67a0745c6d7323ff1d4f3a01ab2912469ed7cf22da7cd350901d13a6277268"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-lower-back-near.png",
+          "sha256": "b6e7b3f5a1ca86c311852c8e6fc1aef6e2578b48825b5c25d297099b68db06d5"
+        },
+        {
+          "file": "art-src/game/cutout/animals/mouse/leg-lower-back-far.png",
+          "sha256": "725a8c0113f8db3eb1fbc3cde9c239dfe5cc63e5335d74dffa57d1dcc5eaa774"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/rig.json",
+          "sha256": "22e4c055f5677dde4a876547a78f3f1dee1aaa373738ce696afc00ae375eeca3"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/body.png",
+          "sha256": "5c884aed5c7f8186c68dd23f6037e160b533247ef91244e8abe8de2c42b1914f"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/head.png",
+          "sha256": "d3aed90bba97ed1fb779ec4e986e5118ba4fa697d374f41ba1dd87708be64a74"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/tail.png",
+          "sha256": "3302e43ffc9c84bd44f0faf77cf0aac16ec3f0cb5182aab28e481c7fe964c082"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-upper-front-near.png",
+          "sha256": "fac66623b7a0a968cfa5482b78e2a4d5592055884a0083329f30f6d74fb13b46"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-upper-front-far.png",
+          "sha256": "d5bdc2f43fdd7ab65824d3dddd5d47ac28bc51af63f1c1961d5ccae3e2dc737f"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-upper-back-near.png",
+          "sha256": "f657e09da64451e27514f2dc4e0cd36cefff93d60fbcbce705f2a65182fe4d1d"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-upper-back-far.png",
+          "sha256": "5471d14eaf4acd1d583a62c4f60ec7b5d1790183edc18475fd36cd1dc3f0f714"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-lower-front-near.png",
+          "sha256": "c944800adbc1cf2c844733fb2d34023ddc7c4a7ba34e6745ed7c1cd2d374b44e"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-lower-front-far.png",
+          "sha256": "a4fc4dfb8a3ce89099455ffda9115e2989059d4a904e2f7c208ecc6fb2ba794a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-lower-back-near.png",
+          "sha256": "1ebe4b43c3bcec0faff184153b36b36502c5f19642827538f7cfa3e48c19c95b"
+        },
+        {
+          "file": "art-src/game/cutout/animals/cat/leg-lower-back-far.png",
+          "sha256": "f741695de72c6aa06752eee8f7f155efdb6b2ca2b3a5c36a011036d489b9addb"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/rig.json",
+          "sha256": "75bc4ac4093e6b1681aa02e3354df3179923e4cfd7e8e36734dec0e660a6844d"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/body.png",
+          "sha256": "dae8dcf62a0b6a80d18f3dacfaf98c49e4594951bb0c90b71842d3cf6b059fcf"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/head.png",
+          "sha256": "aa9658f83aab9938a14179aa0b27b66ca98fe74fbdf640e7a1881bd97c8b85b0"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/tail.png",
+          "sha256": "cc20cfbfb8eb6c8832b7081dcf01257b157f3a3c4245e96acba3ba0e24d22aa3"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-upper-front-near.png",
+          "sha256": "f253fae6ab4a5401f8bc4e3eb8959e335c5c9a7a59c27385ce93188975f4e579"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-upper-front-far.png",
+          "sha256": "47f6921e6a84cac274aed4b808e0480754378c991ee10708f177bc49f69c5263"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-upper-back-near.png",
+          "sha256": "f85ab8f6ea01e13f1feac44460a0b67cf2df8e92aadb9c0ec4fb6e5bc32a67f2"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-upper-back-far.png",
+          "sha256": "51e90876ff034be7cd6efd372f76719639e5a55f569b4140b16c5353c6069e68"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-lower-front-near.png",
+          "sha256": "6d59f012aa64943b1753b7181915ea56f945f3a4322279fd5cb7ee24bf0ed170"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-lower-front-far.png",
+          "sha256": "8f86dea32abda20d97cf642bfc16cbb82f58d5eabf3d59ec269ad2d7f3312ebe"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-lower-back-near.png",
+          "sha256": "eaad3fc4a2fcb2b20bbe61c041bc7fcdff5f785bc9e5dcd94456a2c206d84e03"
+        },
+        {
+          "file": "art-src/game/cutout/animals/dog/leg-lower-back-far.png",
+          "sha256": "1bc56c1b6c9e5822b52e59bdffc3448542974861fcc1a0e0ff67ea4e4f90d6bc"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/rig.json",
+          "sha256": "6e76b2c1e81ba344981fd962048ec46242c3ec3c468020bff6bf38e15e7096cf"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/body.png",
+          "sha256": "73a8c62610670e091d1de0a2eee3b8904c0ea7db4066173d5ed51fcddf125aa6"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/head.png",
+          "sha256": "9bd32d8956a2e29a74e3c4694d416d7b53509c8d8ea2db5aed6a7acfe892f519"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/tail.png",
+          "sha256": "5c367bf13bf39f6f9632c71ad935e1c9d52293feabd9692f8f4e89ab6e63ef51"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-upper-front-near.png",
+          "sha256": "5d190a42b97750c1f700d4ae3cafed617f805ffd55b21d1c766fa69cb21d7904"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-upper-front-far.png",
+          "sha256": "8a25e5eb9e67f5b72d5ebc089add2cf7373028a80fb5b8a147f310c1357bdd5a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-upper-back-near.png",
+          "sha256": "b51b26eefd81a23a4ab7c8f9558d74ed8017e9dfc29d577424ae740a38183c59"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-upper-back-far.png",
+          "sha256": "bc22bc0f91128d0425015b530bf0661e6123ad5b522ca39ca463f2b5c637d739"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-lower-front-near.png",
+          "sha256": "04cbed3315c036c1039f777b71fdcdc3b9ededba034981c9599817fe132f24dd"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-lower-front-far.png",
+          "sha256": "5357e05d35986bec74a42f8b25944e0bb5c9935932dd2d442ab6b0437ca7df29"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-lower-back-near.png",
+          "sha256": "9b894ca492aeebde35e36610a0ef8b04e02261488b1a1d3d5eeda064676f229a"
+        },
+        {
+          "file": "art-src/game/cutout/animals/bear/leg-lower-back-far.png",
+          "sha256": "22f37b44a3e2da3476796efe743bfbebfbd9945aac8bb4c745e2609002461b67"
+        }
+      ],
+      "method": "geometry metadata; source coordinates retained"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/body/body-atlas.webp",
+      "sha256": "f476f7392c3230bea6455620ca73f6e11905643ebd77485c4a269e3399c9fba7",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/pip/rig.json",
+          "sha256": "e937568bfe26fb7429572c26a0281ca57c3cf041f0d0f0ccf3ff9215e95c8699"
+        },
+        {
+          "file": "art-src/game/cutout/pip/tail.png",
+          "sha256": "af4bfcde853d669eba9fc87ec610bfb8b8b6259c0bef5f1519d4f96bf5cdfe4d"
+        },
+        {
+          "file": "art-src/game/cutout/pip/leg-upper-l.png",
+          "sha256": "b1862f3727bbff140f3ed73ec8d3b73c38d87a543e7f1c716926eee5c464248c"
+        },
+        {
+          "file": "art-src/game/cutout/pip/leg-upper-r.png",
+          "sha256": "9a83434fddb5be60da31c1dfe8ccaf6e20cc4f82bf6e8b2dbd6d6a7d9ae277da"
+        },
+        {
+          "file": "art-src/game/cutout/pip/leg-lower-l.png",
+          "sha256": "a44a4f6e7cab18e8088aba73f9e2959f24a3e129785022059a6293778dce31f7"
+        },
+        {
+          "file": "art-src/game/cutout/pip/leg-lower-r.png",
+          "sha256": "fafc995540c6e04489a00e8f351dc6a944a06871f707be96f0cb03c557aa6be0"
+        },
+        {
+          "file": "art-src/game/cutout/pip/arm-upper-l.png",
+          "sha256": "929cbbd1878966e8bbf9b429cdd45e6884c36db170c3e12d171af3326c8b9029"
+        },
+        {
+          "file": "art-src/game/cutout/pip/arm-upper-r.png",
+          "sha256": "f49fbe16210d7de445b8ebfa13c27dcaf02c6a6fc2ac4e77a759fe3f4b120eb6"
+        },
+        {
+          "file": "art-src/game/cutout/pip/arm-lower-l.png",
+          "sha256": "36af2909f1b99cbc0484a894771437a62e0b4a451f8777df571f7c2e24b42299"
+        },
+        {
+          "file": "art-src/game/cutout/pip/arm-lower-r.png",
+          "sha256": "86762daebc11537a3faf3bd3ee1e6c827d144e4b59f333cfa5e3e619e5a602b7"
+        },
+        {
+          "file": "art-src/game/cutout/pip/body.png",
+          "sha256": "40460831fd443b906aa842d3533b40b8ff53b523301855f27b2f512ee98947d2"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-l1.png",
+          "sha256": "1090094ef8ccf649ab3d06139fd0f932c1a40c6e8e780a7513c414efe05bf240"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-l2.png",
+          "sha256": "265210279a3793a374259912b060fff52c382f140270b9aae65d19f5d24f1a3c"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-l3.png",
+          "sha256": "04d3ca19dce44e05dd593eaf1502039418c6b0bedff0381f20090fc459c03ce5"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-r1.png",
+          "sha256": "839dbcbc893b22ea3e1718615baaa85d58280c168999a1cfda0dd898b07e1975"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-r2.png",
+          "sha256": "36457d6d225636e3b9aa3d26b87f9a0a0a6ec43cc71a0e063321e73915fbe771"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-r3.png",
+          "sha256": "d0d65a9d0a3ba6f3d09a9b3c560df0ef0e460a99470e1c8cd76ab9e9a475d56e"
+        },
+        {
+          "file": "art-src/game/cutout/pip/head.png",
+          "sha256": "38ffc584eb49033a257b323a60eed67c491e75f0446951f777e76e91efd793ff"
+        },
+        {
+          "file": "art-src/game/cutout/pip/eyes-open.png",
+          "sha256": "d378f34783d488855c18272f08083a810833f74dee0110c143b489d1931739b8"
+        },
+        {
+          "file": "art-src/game/cutout/pip/eyes-closed.png",
+          "sha256": "91d4b07e529035057b9603555da17132af44b967f3ef1424f0bba7e55c506527"
+        },
+        {
+          "file": "art-src/game/cutout/pip/beanie.png",
+          "sha256": "f37db4b22846a2f6a2f0211c0a2f56aae9ea4148bd19ca290b5ac155faab2123"
+        },
+        {
+          "file": "art-src/game/cutout/pip/hand-l.png",
+          "sha256": "b3c852515c2a8c1d803b9103897af9eb52515041a6f0cd072dc767e80804a9d4"
+        },
+        {
+          "file": "art-src/game/cutout/pip/hand-r.png",
+          "sha256": "32b8a06d464279b8bbf7d234900bd40fd780c13c52ff67a791279c2b4a9b60d3"
+        }
+      ],
+      "method": "replace rig frames; retain existing scene props"
+    },
+    {
+      "file": "apps/web/src/components/kids/papercut/motion/body/body-atlas.json",
+      "sha256": "a8a5352e7f8a7cd3bd80d2cc394d54d5989d7ed9706501bb02f2d97537ed56fd",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/pip/rig.json",
+          "sha256": "e937568bfe26fb7429572c26a0281ca57c3cf041f0d0f0ccf3ff9215e95c8699"
+        },
+        {
+          "file": "art-src/game/cutout/pip/tail.png",
+          "sha256": "af4bfcde853d669eba9fc87ec610bfb8b8b6259c0bef5f1519d4f96bf5cdfe4d"
+        },
+        {
+          "file": "art-src/game/cutout/pip/leg-upper-l.png",
+          "sha256": "b1862f3727bbff140f3ed73ec8d3b73c38d87a543e7f1c716926eee5c464248c"
+        },
+        {
+          "file": "art-src/game/cutout/pip/leg-upper-r.png",
+          "sha256": "9a83434fddb5be60da31c1dfe8ccaf6e20cc4f82bf6e8b2dbd6d6a7d9ae277da"
+        },
+        {
+          "file": "art-src/game/cutout/pip/leg-lower-l.png",
+          "sha256": "a44a4f6e7cab18e8088aba73f9e2959f24a3e129785022059a6293778dce31f7"
+        },
+        {
+          "file": "art-src/game/cutout/pip/leg-lower-r.png",
+          "sha256": "fafc995540c6e04489a00e8f351dc6a944a06871f707be96f0cb03c557aa6be0"
+        },
+        {
+          "file": "art-src/game/cutout/pip/arm-upper-l.png",
+          "sha256": "929cbbd1878966e8bbf9b429cdd45e6884c36db170c3e12d171af3326c8b9029"
+        },
+        {
+          "file": "art-src/game/cutout/pip/arm-upper-r.png",
+          "sha256": "f49fbe16210d7de445b8ebfa13c27dcaf02c6a6fc2ac4e77a759fe3f4b120eb6"
+        },
+        {
+          "file": "art-src/game/cutout/pip/arm-lower-l.png",
+          "sha256": "36af2909f1b99cbc0484a894771437a62e0b4a451f8777df571f7c2e24b42299"
+        },
+        {
+          "file": "art-src/game/cutout/pip/arm-lower-r.png",
+          "sha256": "86762daebc11537a3faf3bd3ee1e6c827d144e4b59f333cfa5e3e619e5a602b7"
+        },
+        {
+          "file": "art-src/game/cutout/pip/body.png",
+          "sha256": "40460831fd443b906aa842d3533b40b8ff53b523301855f27b2f512ee98947d2"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-l1.png",
+          "sha256": "1090094ef8ccf649ab3d06139fd0f932c1a40c6e8e780a7513c414efe05bf240"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-l2.png",
+          "sha256": "265210279a3793a374259912b060fff52c382f140270b9aae65d19f5d24f1a3c"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-l3.png",
+          "sha256": "04d3ca19dce44e05dd593eaf1502039418c6b0bedff0381f20090fc459c03ce5"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-r1.png",
+          "sha256": "839dbcbc893b22ea3e1718615baaa85d58280c168999a1cfda0dd898b07e1975"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-r2.png",
+          "sha256": "36457d6d225636e3b9aa3d26b87f9a0a0a6ec43cc71a0e063321e73915fbe771"
+        },
+        {
+          "file": "art-src/game/cutout/pip/gill-r3.png",
+          "sha256": "d0d65a9d0a3ba6f3d09a9b3c560df0ef0e460a99470e1c8cd76ab9e9a475d56e"
+        },
+        {
+          "file": "art-src/game/cutout/pip/head.png",
+          "sha256": "38ffc584eb49033a257b323a60eed67c491e75f0446951f777e76e91efd793ff"
+        },
+        {
+          "file": "art-src/game/cutout/pip/eyes-open.png",
+          "sha256": "d378f34783d488855c18272f08083a810833f74dee0110c143b489d1931739b8"
+        },
+        {
+          "file": "art-src/game/cutout/pip/eyes-closed.png",
+          "sha256": "91d4b07e529035057b9603555da17132af44b967f3ef1424f0bba7e55c506527"
+        },
+        {
+          "file": "art-src/game/cutout/pip/beanie.png",
+          "sha256": "f37db4b22846a2f6a2f0211c0a2f56aae9ea4148bd19ca290b5ac155faab2123"
+        },
+        {
+          "file": "art-src/game/cutout/pip/hand-l.png",
+          "sha256": "b3c852515c2a8c1d803b9103897af9eb52515041a6f0cd072dc767e80804a9d4"
+        },
+        {
+          "file": "art-src/game/cutout/pip/hand-r.png",
+          "sha256": "32b8a06d464279b8bbf7d234900bd40fd780c13c52ff67a791279c2b4a9b60d3"
+        }
+      ],
+      "method": "geometry metadata; source coordinates retained"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/thing/ride-atlas.webp",
+      "sha256": "3611efc949ca6066e52a71a2814aaf61a24dc0b5b8dff1459f70fc86ca65d506",
+      "sources": [
+        {
+          "file": "art-src/game/W2/bus.png",
+          "sha256": "58f15d1db1aa75b9048eb5375b0797a58a08e5b86be1863cdb49be0ff8b42435"
+        },
+        {
+          "file": "art-src/game/W2/taxi.png",
+          "sha256": "ac1f14c590e33cc377857ec0f3ed2e4e26c4e5e027fa5422df9ef33f2bdb457e"
+        },
+        {
+          "file": "art-src/game/W2/van.png",
+          "sha256": "2ed00cfd816cc4765f6c99f2eaa6858d024d0dd4800b506e78f7d33f2a5dca53"
+        },
+        {
+          "file": "art-src/game/W2/truck.png",
+          "sha256": "b44a5c42e8a7f8c28c4848dc6f8e9389774421c9487d33132cd18890c0a1f283"
+        },
+        {
+          "file": "art-src/game/W2/train.png",
+          "sha256": "50ee4474672ee845116cd3a1f53ccbda474201b6928ec4e6a465550d4708d5f1"
+        },
+        {
+          "file": "art-src/game/W2/bike.png",
+          "sha256": "a52f178d929c7512184c24b7c23ad3df79c5785d54b1e39470300018e79b9f5d"
+        },
+        {
+          "file": "art-src/game/W2/boat.png",
+          "sha256": "46aee244dc3ddf31222a075e8f0d8de3c8e0d4f05908982c972845572d7f129a"
+        }
+      ],
+      "method": "accepted large icons downsampled into existing scene atlas"
+    },
+    {
+      "file": "apps/web/src/components/kids/papercut/motion/thing/ride-atlas.json",
+      "sha256": "164a42bdca464a3777bb653736f3eb9f03c06e70473790c9d0dcf8d014a2eea2",
+      "sources": [
+        {
+          "file": "art-src/game/W2/bus.png",
+          "sha256": "58f15d1db1aa75b9048eb5375b0797a58a08e5b86be1863cdb49be0ff8b42435"
+        },
+        {
+          "file": "art-src/game/W2/taxi.png",
+          "sha256": "ac1f14c590e33cc377857ec0f3ed2e4e26c4e5e027fa5422df9ef33f2bdb457e"
+        },
+        {
+          "file": "art-src/game/W2/van.png",
+          "sha256": "2ed00cfd816cc4765f6c99f2eaa6858d024d0dd4800b506e78f7d33f2a5dca53"
+        },
+        {
+          "file": "art-src/game/W2/truck.png",
+          "sha256": "b44a5c42e8a7f8c28c4848dc6f8e9389774421c9487d33132cd18890c0a1f283"
+        },
+        {
+          "file": "art-src/game/W2/train.png",
+          "sha256": "50ee4474672ee845116cd3a1f53ccbda474201b6928ec4e6a465550d4708d5f1"
+        },
+        {
+          "file": "art-src/game/W2/bike.png",
+          "sha256": "a52f178d929c7512184c24b7c23ad3df79c5785d54b1e39470300018e79b9f5d"
+        },
+        {
+          "file": "art-src/game/W2/boat.png",
+          "sha256": "46aee244dc3ddf31222a075e8f0d8de3c8e0d4f05908982c972845572d7f129a"
+        }
+      ],
+      "method": "geometry metadata; source coordinates retained"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/thing/snack-atlas.webp",
+      "sha256": "5afc7208d12615fe8990d918c6e04208cd74d431f5a1d32d6c46f9cf429a48cb",
+      "sources": [
+        {
+          "file": "art-src/game/W2/banana.png",
+          "sha256": "cad9a6504b4d5220dc3d4eaac1004296098ada96c2a1f24052ec19b62d068854"
+        },
+        {
+          "file": "art-src/game/W2/carrot.png",
+          "sha256": "01b897cc2530b69c943dd8e5406dec984c2b59672b002d07733182f7cd5d296e"
+        },
+        {
+          "file": "art-src/game/W2/apple.png",
+          "sha256": "7f851d0cb89a06501d981a14e86f25156f7be6cd8772f1efb4c8154ac874995a"
+        },
+        {
+          "file": "art-src/game/W2/pizza.png",
+          "sha256": "0adf6d6320b1ede89ec7cb96ad37d965a019814d96c13944b3bef32dd318a36e"
+        },
+        {
+          "file": "art-src/game/W2/cookie.png",
+          "sha256": "a14930f8a3eba80d241c9f0bc824c803af9fd996310cf07055a0fc534f73c3af"
+        },
+        {
+          "file": "art-src/game/W2/candy.png",
+          "sha256": "b358fbe34f269c825ca98fb2816d3dfd473ec1501879a2f18091e4db5c6cd2c8"
+        },
+        {
+          "file": "art-src/game/W2/meat.png",
+          "sha256": "78cc8314c57c933adea81231d55001161cdd6daaad4e6f70ec01e8bdb698726b"
+        },
+        {
+          "file": "art-src/game/W2/hamburger.png",
+          "sha256": "8b1215eeaf108336f71fc5adbda6d2034a34350441605a934b9ed1e1801a7e9a"
+        },
+        {
+          "file": "art-src/game/W2/grape.png",
+          "sha256": "98b686f390f514684d8dc1f2615e3286b7e766ddb6e77a1cc52afd4ac4768774"
+        },
+        {
+          "file": "art-src/game/W2/potato.png",
+          "sha256": "03b037e145f6402ea43a22e57bf7b28a01f0e86a4af5be0b2405da0a44fe013e"
+        },
+        {
+          "file": "art-src/game/W2/doughnut.png",
+          "sha256": "ae89548215a2c74101e5046369ab87a0fe4aedaa28f842a9f145529767c5c0c8"
+        }
+      ],
+      "method": "accepted large icons downsampled into existing scene atlas"
+    },
+    {
+      "file": "apps/web/src/components/kids/papercut/motion/thing/snack-atlas.json",
+      "sha256": "e60362274ba23d90d422fc07c8ec986b2925e441ad79518be547bf93e4ccc069",
+      "sources": [
+        {
+          "file": "art-src/game/W2/banana.png",
+          "sha256": "cad9a6504b4d5220dc3d4eaac1004296098ada96c2a1f24052ec19b62d068854"
+        },
+        {
+          "file": "art-src/game/W2/carrot.png",
+          "sha256": "01b897cc2530b69c943dd8e5406dec984c2b59672b002d07733182f7cd5d296e"
+        },
+        {
+          "file": "art-src/game/W2/apple.png",
+          "sha256": "7f851d0cb89a06501d981a14e86f25156f7be6cd8772f1efb4c8154ac874995a"
+        },
+        {
+          "file": "art-src/game/W2/pizza.png",
+          "sha256": "0adf6d6320b1ede89ec7cb96ad37d965a019814d96c13944b3bef32dd318a36e"
+        },
+        {
+          "file": "art-src/game/W2/cookie.png",
+          "sha256": "a14930f8a3eba80d241c9f0bc824c803af9fd996310cf07055a0fc534f73c3af"
+        },
+        {
+          "file": "art-src/game/W2/candy.png",
+          "sha256": "b358fbe34f269c825ca98fb2816d3dfd473ec1501879a2f18091e4db5c6cd2c8"
+        },
+        {
+          "file": "art-src/game/W2/meat.png",
+          "sha256": "78cc8314c57c933adea81231d55001161cdd6daaad4e6f70ec01e8bdb698726b"
+        },
+        {
+          "file": "art-src/game/W2/hamburger.png",
+          "sha256": "8b1215eeaf108336f71fc5adbda6d2034a34350441605a934b9ed1e1801a7e9a"
+        },
+        {
+          "file": "art-src/game/W2/grape.png",
+          "sha256": "98b686f390f514684d8dc1f2615e3286b7e766ddb6e77a1cc52afd4ac4768774"
+        },
+        {
+          "file": "art-src/game/W2/potato.png",
+          "sha256": "03b037e145f6402ea43a22e57bf7b28a01f0e86a4af5be0b2405da0a44fe013e"
+        },
+        {
+          "file": "art-src/game/W2/doughnut.png",
+          "sha256": "ae89548215a2c74101e5046369ab87a0fe4aedaa28f842a9f145529767c5c0c8"
+        }
+      ],
+      "method": "geometry metadata; source coordinates retained"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/thing/beast-atlas.webp",
+      "sha256": "8a48c12f8f3854c8815bff2e92140647df4252f102174ca5fec54cbee4ace06f",
+      "sources": [
+        {
+          "file": "art-src/game/W2/elephant.png",
+          "sha256": "38e77c536f12e34f9c0da95d7ae6f51cebbc27da812cc09fc13f282c35ed9dee"
+        },
+        {
+          "file": "art-src/game/W2/bee.png",
+          "sha256": "f761b9429939609861a810996c074d3c3d7dbbc8c4904efe2cba8b8e62b840e1"
+        },
+        {
+          "file": "art-src/game/W2/duck.png",
+          "sha256": "662c39ef9ced6804f0ae59b14e438ff7c48f954a5116ba2555c005a2c13bfb94"
+        },
+        {
+          "file": "art-src/game/W2/lion.png",
+          "sha256": "87319480852b2c7685f016d62deeb9d9dbd637afd3c1412457e2de7f2c8fb911"
+        },
+        {
+          "file": "art-src/game/W2/fox.png",
+          "sha256": "9ff17feafebe1aba5a6ff0e5ad97ea66268b08d14ff3bc1642f490c57debef2b"
+        },
+        {
+          "file": "art-src/game/W2/pig.png",
+          "sha256": "647368962599de344e6e4a0979277d0aec3db9409095d2b08ffce7b41d696821"
+        },
+        {
+          "file": "art-src/game/W2/puppy.png",
+          "sha256": "96e373df1aee953898eb67c6e073dc0ba03a7ab3338ecb4ca242e4e38c637fc2"
+        },
+        {
+          "file": "art-src/game/W2/tiger.png",
+          "sha256": "e1672608b9db11ecb05367c0fc12a4fb5c1f3f2c048e18ad26f59cf6789d86e6"
+        },
+        {
+          "file": "art-src/game/W2/rabbit.png",
+          "sha256": "d893cca0a48eb79ca18453456e95c8be4bb9a8aea07137a8e881cbdc23c4e696"
+        },
+        {
+          "file": "art-src/game/W2/monkey.png",
+          "sha256": "9134f2cc0306428c88e133112f18155434aac542a6e0f4aaba8a5eb246e2f11c"
+        },
+        {
+          "file": "art-src/game/W2/bat.png",
+          "sha256": "01972c9cbfedb7a61e5010eb58e6f0918dedd5b7eeabc570d63f7e4b1c93fbe6"
+        }
+      ],
+      "method": "accepted large icons downsampled into existing scene atlas"
+    },
+    {
+      "file": "apps/web/src/components/kids/papercut/motion/thing/beast-atlas.json",
+      "sha256": "e1e49e2515189b46857c97e4fde62215a86ff2705c365cdc423db559d69dc76e",
+      "sources": [
+        {
+          "file": "art-src/game/W2/elephant.png",
+          "sha256": "38e77c536f12e34f9c0da95d7ae6f51cebbc27da812cc09fc13f282c35ed9dee"
+        },
+        {
+          "file": "art-src/game/W2/bee.png",
+          "sha256": "f761b9429939609861a810996c074d3c3d7dbbc8c4904efe2cba8b8e62b840e1"
+        },
+        {
+          "file": "art-src/game/W2/duck.png",
+          "sha256": "662c39ef9ced6804f0ae59b14e438ff7c48f954a5116ba2555c005a2c13bfb94"
+        },
+        {
+          "file": "art-src/game/W2/lion.png",
+          "sha256": "87319480852b2c7685f016d62deeb9d9dbd637afd3c1412457e2de7f2c8fb911"
+        },
+        {
+          "file": "art-src/game/W2/fox.png",
+          "sha256": "9ff17feafebe1aba5a6ff0e5ad97ea66268b08d14ff3bc1642f490c57debef2b"
+        },
+        {
+          "file": "art-src/game/W2/pig.png",
+          "sha256": "647368962599de344e6e4a0979277d0aec3db9409095d2b08ffce7b41d696821"
+        },
+        {
+          "file": "art-src/game/W2/puppy.png",
+          "sha256": "96e373df1aee953898eb67c6e073dc0ba03a7ab3338ecb4ca242e4e38c637fc2"
+        },
+        {
+          "file": "art-src/game/W2/tiger.png",
+          "sha256": "e1672608b9db11ecb05367c0fc12a4fb5c1f3f2c048e18ad26f59cf6789d86e6"
+        },
+        {
+          "file": "art-src/game/W2/rabbit.png",
+          "sha256": "d893cca0a48eb79ca18453456e95c8be4bb9a8aea07137a8e881cbdc23c4e696"
+        },
+        {
+          "file": "art-src/game/W2/monkey.png",
+          "sha256": "9134f2cc0306428c88e133112f18155434aac542a6e0f4aaba8a5eb246e2f11c"
+        },
+        {
+          "file": "art-src/game/W2/bat.png",
+          "sha256": "01972c9cbfedb7a61e5010eb58e6f0918dedd5b7eeabc570d63f7e4b1c93fbe6"
+        }
+      ],
+      "method": "geometry metadata; source coordinates retained"
+    },
+    {
+      "file": "apps/web/public/kids/papercut/symbol/tower-atlas.webp",
+      "sha256": "60bd20aecdf841f440f37187174fc954ca75ebd762aa1d5f6bcf5daf1047dc75",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/tower/rig.json",
+          "sha256": "571ae27edd5daa1ddb221f500c7cc2c062bf5eb95966aa260d4ac9c23275a2a7"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-1.png",
+          "sha256": "93deb47af06e7dbf6c22fa68459811961638c48d8cb2d275699aa954d5e07e67"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-2.png",
+          "sha256": "a42bd57aa7ee89628f1e9c971151d774985799a27ac4a45ee15ed1896fd42e04"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-3.png",
+          "sha256": "b3a45536af8815e075467c9832b6fc63c984d614cd5807528de44c83128fef92"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-4.png",
+          "sha256": "3f56a0e0c25ff2de163f641bc0ecff2a8bbca98cecaff149c7fde597e7d6786a"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-5.png",
+          "sha256": "5d0b11789812fd42a416e4f619f6e2526eb4a2fcb750cfbae714c76caa4e9ba5"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-6.png",
+          "sha256": "4c62a544b587b539c7d80876e1ee8186cc1c4d842e7e8bdce0938566dce1281f"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-1.png",
+          "sha256": "c7d85d4dd255d40f3cae6959730b2479ce370a73a25455a5afa041fa8ae9b243"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-2.png",
+          "sha256": "f6bbdad9f9ad0e6c3131379169a4b440eebaab16ac4c0038a9dfe59ef15f3912"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-3.png",
+          "sha256": "872e81fd60347ff1e716a2e9edac16019f6e9f3ffccf94f9e892b88572a255b9"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-4.png",
+          "sha256": "a841089d3308f670cac6b8bee82ca20ffa6fb71f17d8740161e9b1f8d2d0b93d"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-5.png",
+          "sha256": "ee929fa20acbeb572084f14abec9591d64d062ea110c73310306098b90647bff"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-6.png",
+          "sha256": "a01efde7e22bbea8a8da1c6e7d235ce16db1d95bbf7b59cfca3fd6503f4cd9c4"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-1.png",
+          "sha256": "195e89256a90d4f8ddd3b19f4e499b14f1762b9ec50219040053816220646188"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-2.png",
+          "sha256": "f9d744ef7aa27e5cae44b24b4397382d477d5d35c32611b9e1a128834ba183ac"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-3.png",
+          "sha256": "c8fdd6b0733d61fd8cbb02a0dd7e0e793489df6ce00f3de22d1cdfdb5acb29be"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-4.png",
+          "sha256": "96a05b31e832748ab869ac69e26020dc219e2c1d596185bfa8d79129608f027a"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-5.png",
+          "sha256": "f1345b55dc0e5c56da21988a4e02f78ed085ee5235d240b1551aae976bb57cf0"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-6.png",
+          "sha256": "82b3abd27bdb64059fadb363c027ac5684bb3e9dc05e8da08eb952c0467e1d1f"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-1.png",
+          "sha256": "709ad5211dcecb0fbeeb7f29d75149ce4b115c78aa679928b859587502fcade1"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-2.png",
+          "sha256": "7ae9e7930a14d34e5d004abccd73959cc51a4847d17f203479aefe08340d3908"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-3.png",
+          "sha256": "39b017ebeaf917930a5c39e88695ed660c71996ed133ea356cb7242069acf94b"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-4.png",
+          "sha256": "644d64deebb34e3ee5996c89a50b5fc445e8d46ed14ec4879ed890e473398e2f"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-5.png",
+          "sha256": "7f1e28c791ba4c7626eff58fc35de69f583b8f38af8190f2e539a9199dd67db9"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-6.png",
+          "sha256": "2ed363a06e7410caa19f82a54b7c459727eab1d95f4baf9d3c634e59ad2e8b5c"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-1.png",
+          "sha256": "5a835fa1d6f8d05208c1aac38824d029b556da54ad38fb07ea6b0ed8f86ddcfa"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-2.png",
+          "sha256": "bbac0be94c4c885baa55a70afcda7f680aa493dbfc98b47eece801e764a0c679"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-3.png",
+          "sha256": "7d8fea684d0dbc52d1e93bf378830b1a2a98771112ba233d244fc2e12dfde7fb"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-4.png",
+          "sha256": "0158ed117564637a9124ab2ed2d9ce5e65e48a2162a189ce6537725f93182c2e"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-5.png",
+          "sha256": "c91916ff8c46d3265b00c55afb0a03e6ec17d509354b116ed9a1d64531daac50"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-6.png",
+          "sha256": "d416b763559ea3176d5b69489fddc5236ddd68def34e9c2778f2872edc4003bd"
+        }
+      ],
+      "method": "accepted tower pieces packed with original placement"
+    },
+    {
+      "file": "apps/web/src/components/kids/papercut/motion/symbol/symbols.json",
+      "sha256": "5c18fd70796bf51853c0f7817a4117543f32bf0774115c3f1a0bfaabe7dbe2d6",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/tower/rig.json",
+          "sha256": "571ae27edd5daa1ddb221f500c7cc2c062bf5eb95966aa260d4ac9c23275a2a7"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-1.png",
+          "sha256": "93deb47af06e7dbf6c22fa68459811961638c48d8cb2d275699aa954d5e07e67"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-2.png",
+          "sha256": "a42bd57aa7ee89628f1e9c971151d774985799a27ac4a45ee15ed1896fd42e04"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-3.png",
+          "sha256": "b3a45536af8815e075467c9832b6fc63c984d614cd5807528de44c83128fef92"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-4.png",
+          "sha256": "3f56a0e0c25ff2de163f641bc0ecff2a8bbca98cecaff149c7fde597e7d6786a"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-5.png",
+          "sha256": "5d0b11789812fd42a416e4f619f6e2526eb4a2fcb750cfbae714c76caa4e9ba5"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u1-6.png",
+          "sha256": "4c62a544b587b539c7d80876e1ee8186cc1c4d842e7e8bdce0938566dce1281f"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-1.png",
+          "sha256": "c7d85d4dd255d40f3cae6959730b2479ce370a73a25455a5afa041fa8ae9b243"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-2.png",
+          "sha256": "f6bbdad9f9ad0e6c3131379169a4b440eebaab16ac4c0038a9dfe59ef15f3912"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-3.png",
+          "sha256": "872e81fd60347ff1e716a2e9edac16019f6e9f3ffccf94f9e892b88572a255b9"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-4.png",
+          "sha256": "a841089d3308f670cac6b8bee82ca20ffa6fb71f17d8740161e9b1f8d2d0b93d"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-5.png",
+          "sha256": "ee929fa20acbeb572084f14abec9591d64d062ea110c73310306098b90647bff"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u2-6.png",
+          "sha256": "a01efde7e22bbea8a8da1c6e7d235ce16db1d95bbf7b59cfca3fd6503f4cd9c4"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-1.png",
+          "sha256": "195e89256a90d4f8ddd3b19f4e499b14f1762b9ec50219040053816220646188"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-2.png",
+          "sha256": "f9d744ef7aa27e5cae44b24b4397382d477d5d35c32611b9e1a128834ba183ac"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-3.png",
+          "sha256": "c8fdd6b0733d61fd8cbb02a0dd7e0e793489df6ce00f3de22d1cdfdb5acb29be"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-4.png",
+          "sha256": "96a05b31e832748ab869ac69e26020dc219e2c1d596185bfa8d79129608f027a"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-5.png",
+          "sha256": "f1345b55dc0e5c56da21988a4e02f78ed085ee5235d240b1551aae976bb57cf0"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u3-6.png",
+          "sha256": "82b3abd27bdb64059fadb363c027ac5684bb3e9dc05e8da08eb952c0467e1d1f"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-1.png",
+          "sha256": "709ad5211dcecb0fbeeb7f29d75149ce4b115c78aa679928b859587502fcade1"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-2.png",
+          "sha256": "7ae9e7930a14d34e5d004abccd73959cc51a4847d17f203479aefe08340d3908"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-3.png",
+          "sha256": "39b017ebeaf917930a5c39e88695ed660c71996ed133ea356cb7242069acf94b"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-4.png",
+          "sha256": "644d64deebb34e3ee5996c89a50b5fc445e8d46ed14ec4879ed890e473398e2f"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-5.png",
+          "sha256": "7f1e28c791ba4c7626eff58fc35de69f583b8f38af8190f2e539a9199dd67db9"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u4-6.png",
+          "sha256": "2ed363a06e7410caa19f82a54b7c459727eab1d95f4baf9d3c634e59ad2e8b5c"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-1.png",
+          "sha256": "5a835fa1d6f8d05208c1aac38824d029b556da54ad38fb07ea6b0ed8f86ddcfa"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-2.png",
+          "sha256": "bbac0be94c4c885baa55a70afcda7f680aa493dbfc98b47eece801e764a0c679"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-3.png",
+          "sha256": "7d8fea684d0dbc52d1e93bf378830b1a2a98771112ba233d244fc2e12dfde7fb"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-4.png",
+          "sha256": "0158ed117564637a9124ab2ed2d9ce5e65e48a2162a189ce6537725f93182c2e"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-5.png",
+          "sha256": "c91916ff8c46d3265b00c55afb0a03e6ec17d509354b116ed9a1d64531daac50"
+        },
+        {
+          "file": "art-src/game/cutout/tower/u5-6.png",
+          "sha256": "d416b763559ea3176d5b69489fddc5236ddd68def34e9c2778f2872edc4003bd"
+        }
+      ],
+      "method": "geometry metadata; source coordinates retained"
+    },
+    {
+      "file": "apps/web/src/components/kids/papercut/game-art/assets.generated.ts",
+      "sha256": "9d346ac707a0fe88bfe21ef526933e01dad55592b86bfd77f2dd438a1e91ed79",
+      "sources": [
+        {
+          "file": "art-src/game/cutout/props/book.png",
+          "sha256": "f6fcad05b597fbb59cd25498138724c1bcf82207100e94e751e5d1d86847f40a"
+        }
+      ],
+      "method": "update existing asset dimensions/bytes"
+    },
+    {
+      "file": "apps/web/src/lib/play-content/reviewed-story-art.generated.json",
+      "sha256": "1ec9970ca131474f4c716ea717d19077e3f9dfd4bbb536298ed39a401bacf8c7",
+      "sources": [
+        {
+          "file": "art-src/game/story/book-source-r21.json",
+          "sha256": "175ad7390851aeabd58fc73949139c3394f7a3e7cd0767611da03da6c3f3bb8a"
+        }
+      ],
+      "method": "geometry metadata; source coordinates retained"
+    }
+  ]
+}

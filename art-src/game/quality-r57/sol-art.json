@@ -1,0 +1,397 @@
+{
+  "input_sha256": "3441f025478d0540914189a106dfe2ba47a410593d58f7ee7580568c6a4b44d9",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "source_png": "art-src/game/quality-r57/learning.png",
+  "png_sha256": "ccfa46c6f924f01b2faf2375ee30dd2c86b2d661ab3f8817757ed8d6ee0eef11",
+  "verdict": "PASS",
+  "items": [
+    {
+      "word": "ice",
+      "meaning": "얼음",
+      "webp": "apps/web/public/kids/media/phonics-island/reviewed-r57/ice.webp",
+      "webp_sha256": "84bbb7c8c1d66cd6b3c8f22d5282e72adb54543a03589f3d9c4e824f0ac79eb9",
+      "baseline": "apps/web/public/kids/media/phonics-island/pics/ice.webp",
+      "baseline_sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450",
+      "verdict": "PASS",
+      "meaning_verdict": "PASS",
+      "contrast_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "reason": "밝은 모서리와 내부의 갈라짐, 아래의 녹은 물이 반투명 세 조각에 보여 쌓기 블록과 구분된다.",
+      "contrast": "knife·like와 한 묶음일 때 칼날 및 좋아하는 동작과 다르고, arrive·decide 옆에서도 얼음의 고체와 물방울이 남는다.",
+      "material": "빛이 가장자리에 모였다가 푸른 속에서 흐려진다. 아래 두 얼음과 위 한 조각 사이 어두운 음영이 실제 두께를 보여 준다.",
+      "question_ids": [
+        "i3-l13-u2-check-1",
+        "i3-l13-u2-check-2",
+        "i3-l13-u2-check-5",
+        "i3-l13-u3-check-3",
+        "i3-l13-u4-check-1"
+      ],
+      "original_cell": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "decide",
+      "meaning": "정하다",
+      "webp": "apps/web/public/kids/media/phonics-island/reviewed-r57/decide.webp",
+      "webp_sha256": "7778829be3d9f33d544a05e23e3a9d6eec18d6deb2909f9cfe0428bfe4f22e5b",
+      "baseline": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "baseline_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "verdict": "PASS",
+      "meaning_verdict": "PASS",
+      "contrast_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "reason": "왼쪽 빈 접시 위로 사과 하나를 들어 올리고 다른 접시에 바나나를 남겨 정한 결과가 보인다. 강조 세 줄이 들어 든 사과에 모인다.",
+      "contrast": "hike는 배낭과 등산로, introduce는 인사하는 세 동물, arrive는 문턱과 짐이므로 구별된다. 시선만으로 판별하기보다 두 접시와 선택 완료 동작이 핵심이다.",
+      "material": "손가락과 사과 사이 접점, 접시의 두께와 접시 아래 그림자, 파랑과 빨강 섬유 방향이 잘 분리된다. 동물 얼굴만 보인다.",
+      "question_ids": [
+        "i3-l13-u2-check-2",
+        "i3-l13-u2-check-3",
+        "i3-l13-u3-check-4",
+        "i3-l13-u4-check-2",
+        "i3-l13-u5-check-3"
+      ],
+      "original_cell": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "arrive",
+      "meaning": "도착하다",
+      "webp": "apps/web/public/kids/media/phonics-island/reviewed-r57/arrive.webp",
+      "webp_sha256": "41d347daf272b37173d7bea1a9cbd31657913f20ef163a349780856deaecfcfa",
+      "baseline": "apps/web/public/kids/media/phonics-island/pics/arrive.webp",
+      "baseline_sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55",
+      "verdict": "PASS",
+      "meaning_verdict": "PASS",
+      "contrast_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "reason": "바깥에서 이어진 진흙 발자국이 문턱의 발밑에서 끝나고 바퀴 가방을 쥔 동물이 열린 집 입구에 서 있다. 이미 도착한 지점을 뒷받침한다.",
+      "contrast": "alone도 집을 쓰지만 혼자 있는 강아지와 달리 열린 문·가방·문턱까지 이어진 발자국이 있다. introduce의 여러 동물 또는 decide의 음식 고르기와도 분리된다.",
+      "material": "문 안의 어두운 면, 문틀과 손잡이, 가방 바퀴와 문턱의 접점, 겹친 지붕 가장자리가 촉감과 앞뒤를 만든다. 작은 크기에서 길과 짐이 남는다. 동물 얼굴만 보인다.",
+      "question_ids": [
+        "i3-l13-u2-check-2",
+        "i3-l13-u3-check-3",
+        "i3-l13-u4-check-2",
+        "i3-l13-u5-check-2"
+      ],
+      "original_cell": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "cheese",
+      "meaning": "치즈",
+      "webp": "apps/web/public/kids/media/phonics-island/reviewed-r57/cheese.webp",
+      "webp_sha256": "36afa8451312f1ce9bcff68ccd375447bf5c205417c674ead219080dfee4778f",
+      "baseline": "apps/web/public/kids/media/phonics-island/pics/cheese.webp",
+      "baseline_sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e",
+      "verdict": "PASS",
+      "meaning_verdict": "PASS",
+      "contrast_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "reason": "따뜻한 노란 쐐기 하나의 윗면과 옆면에 서로 다른 크기의 둥근 구멍이 보여 치즈로 읽힌다.",
+      "contrast": "cook의 조리 행동, textbook의 책과 연필, wait의 시계, deep의 방향 도식과 구별된다.",
+      "material": "구멍 안쪽의 주황 음영과 위에서 둥글게 넘어가는 모서리, 보송한 표면이 단단한 단면과 두께를 나타낸다.",
+      "question_ids": [
+        "i3-l14-u2-check-2",
+        "i3-l14-u2-check-3",
+        "i3-l14-u6-check-2",
+        "i3-l14-u6-check-4"
+      ],
+      "original_cell": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      }
+    }
+  ],
+  "comparison_groups": [
+    {
+      "id": "i3-l13-u2-check-1",
+      "choices": [
+        "knife",
+        "like",
+        "ice"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u2-check-2",
+      "choices": [
+        "ice",
+        "arrive",
+        "decide"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u2-check-5",
+      "choices": [
+        "life",
+        "kind",
+        "ice"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u3-check-3",
+      "choices": [
+        "ice",
+        "alone",
+        "arrive"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u4-check-1",
+      "choices": [
+        "use",
+        "compute",
+        "ice"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u2-check-3",
+      "choices": [
+        "fine",
+        "decide",
+        "hike"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u3-check-4",
+      "choices": [
+        "decide",
+        "hike",
+        "phone"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u4-check-2",
+      "choices": [
+        "arrive",
+        "introduce",
+        "decide"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u5-check-3",
+      "choices": [
+        "space",
+        "decide",
+        "hike"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l13-u5-check-2",
+      "choices": [
+        "skate",
+        "arrive",
+        "game"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l14-u2-check-2",
+      "choices": [
+        "deep",
+        "compute",
+        "cheese"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l14-u2-check-3",
+      "choices": [
+        "meet",
+        "introduce",
+        "cheese"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l14-u6-check-2",
+      "choices": [
+        "textbook",
+        "wait",
+        "cheese"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "i3-l14-u6-check-4",
+      "choices": [
+        "textbook",
+        "cook",
+        "cheese"
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "comparison_images": [
+    {
+      "word": "knife",
+      "path": "apps/web/public/kids/media/phonics-island/pics/knife.webp",
+      "sha256": "2599f78a8f087f94b4d87e3f7a62346b419e6986d2d27a95118305a7fa6175b9"
+    },
+    {
+      "word": "like",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/like.webp",
+      "sha256": "37fec33a166cb3cef733752bd79bb654f9ce4dd28a6022fb65e7cf21152d36ff"
+    },
+    {
+      "word": "ice",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/ice.webp",
+      "sha256": "84bbb7c8c1d66cd6b3c8f22d5282e72adb54543a03589f3d9c4e824f0ac79eb9"
+    },
+    {
+      "word": "arrive",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/arrive.webp",
+      "sha256": "41d347daf272b37173d7bea1a9cbd31657913f20ef163a349780856deaecfcfa"
+    },
+    {
+      "word": "decide",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/decide.webp",
+      "sha256": "7778829be3d9f33d544a05e23e3a9d6eec18d6deb2909f9cfe0428bfe4f22e5b"
+    },
+    {
+      "word": "life",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/life.webp",
+      "sha256": "0e04f7630a4accd680e03fdda0dc1c2d3747b6be7fe48ed2a3c7c2dcdeea36f1"
+    },
+    {
+      "word": "kind",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/kind.webp",
+      "sha256": "d66307731eddd910bcf338ae8244d50edcdb76b299be2d2fbf8420c539955b83"
+    },
+    {
+      "word": "alone",
+      "path": "apps/web/public/kids/media/phonics-island/pics/alone.webp",
+      "sha256": "fb176af1661c9b7b47eb236ebc5c236cdb8b4af4c23e9e23ba03a7c061a3a409"
+    },
+    {
+      "word": "use",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/use.webp",
+      "sha256": "96ed7c7c09067572bdc22c82e75ba21e6af24ae778e4fd4f1c4220f7757258f7"
+    },
+    {
+      "word": "compute",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/compute.webp",
+      "sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e"
+    },
+    {
+      "word": "fine",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r40/fine.webp",
+      "sha256": "6f683d40e78d8d8896c99eee5d96565854a45bc6edff3ba51067c27c399346ba"
+    },
+    {
+      "word": "hike",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r43/hike.webp",
+      "sha256": "9237da51e9c8178bb7a6ea755894c975c3a208965ad05f5c7720c453c41640fd"
+    },
+    {
+      "word": "phone",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r54/phone.webp",
+      "sha256": "a822f563ad56b3b64ab3b60c025cd14fc6ae5ac36e9bea58b7f2fba4ca3ba53e"
+    },
+    {
+      "word": "introduce",
+      "path": "apps/web/public/kids/media/phonics-island/pics/introduce.webp",
+      "sha256": "7145d479948bb16768c074b7722775946f1fab2c40cbed34fc833dd80b87d9db"
+    },
+    {
+      "word": "space",
+      "path": "apps/web/public/kids/media/phonics-island/pics/space.webp",
+      "sha256": "866b661764133d1ba469d7b4089e730f95cbf5b0b6fc9da2c7ada42749f68391"
+    },
+    {
+      "word": "skate",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/skate.webp",
+      "sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476"
+    },
+    {
+      "word": "game",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/game.webp",
+      "sha256": "b71056201ca08cd9ab9a39f437e351a68ec826c42d6e066ee69deadfc6eb7a5d"
+    },
+    {
+      "word": "deep",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/deep.svg",
+      "sha256": "84cc002c9398f42083ec7c28a61a838ab4f9347971e099691a3814c1b3d85486"
+    },
+    {
+      "word": "cheese",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/cheese.webp",
+      "sha256": "36afa8451312f1ce9bcff68ccd375447bf5c205417c674ead219080dfee4778f"
+    },
+    {
+      "word": "meet",
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/meet.webp",
+      "sha256": "5f17e9fa19497c95c5eef8b6972c4f804de4d3d74cbad245c01fe40227bd45d8"
+    },
+    {
+      "word": "textbook",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/textbook.webp",
+      "sha256": "c4df03be325e243e9f881bb47890c08f4088287330a7d45e85b78826500dde84"
+    },
+    {
+      "word": "wait",
+      "path": "apps/web/public/kids/media/phonics-island/pics/wait.webp",
+      "sha256": "32645076173eb2296f6ffee5b77113542f1071b55ee043203cd8d3082c9f650d"
+    },
+    {
+      "word": "cook",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/cook.webp",
+      "sha256": "7fc4cdfbabb6e4d537deae814283df25fb1cb3a4cc397d7a0d429d2e561e1e45"
+    }
+  ],
+  "checks": {
+    "word_count": 4,
+    "uses": 18,
+    "unique_questions": 14,
+    "visual_contrast": "각 단어의 납품 파일과 다른 보기 자료를 기존 경로로 불러 14문항의 3개 보기를 입력 순으로 112px에서 나란히 봤다.",
+    "small_size": "크림색 및 청록색 위에서 각 145·110·64·48px로 직접 대조했다. 110·145px에서 사과 아래 빈 접시와 집 앞 발자국이 읽힌다. 최저 배율에서 발자국이 작아져도 여행 가방과 현관의 조합은 남는다.",
+    "restrictions": "보완 그림에 실제 문자·숫자·인간 얼굴·화살표·체크·상표나 식별되는 기존 캐릭터의 표지가 보이지 않는다. 사과 위의 세 줄과 얼음 반사는 물체 단서다.",
+    "edges": "네 WebP는 각 480×480이다. 알파 32 이상 외접 범위는 ice (62,97)~(440,432), decide (40,81)~(418,439), arrive (63,31)~(434,440), cheese (56,62)~(392,375)다. 파일 가장자리 최대 알파는 모두 1/255이고 카드 크기에서 잘리거나 다른 칸의 조각이 남은 곳은 보이지 않는다."
+  },
+  "sheet_note": "생성 지시의 사분면별 사방 12% 완전 투명 여백은 원본 시트에서 충족하지 않는다. 예컨대 627px 구역 내 집 지붕의 상단은 알파 128 기준 약 25px다. 최종 낱개를 분리해 확인했고 표시용 그림의 윤곽과 단서에는 손실이 없다.",
+  "limitations": [
+    "제출된 네 낱말 그림과 실제 제공된 보기 조합에 대한 판정. 실제 앱의 배치·채점·소리·권리 승인은 별도다."
+  ]
+}
