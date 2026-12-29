@@ -10,8 +10,8 @@
  ],
  "counts": {
   "stories_total": 208,
-  "change_none": 206,
-  "change_small": 2,
+  "change_none": 207,
+  "change_small": 1,
   "change_big": 0,
   "cameos_placed": "30/30",
   "cameos_off_island": []
@@ -648,7 +648,8 @@
      "from": "I see my son and the snow. He is happy!",
      "to": "I see my friend and the snow. He is happy!"
     }
-   ]
+   ],
+   "applied": "2026-12-29 39차 dev DB(책 alt 2 · 묶음 8) · 원본 이야기 파일"
   },
   {
    "island": 2,
@@ -808,25 +809,8 @@
    "source_id": "own-unitfit2-i2-l08-u5",
    "narrator": "Mub",
    "protagonist": "Mub",
-   "text_change": "small",
-   "change_why": "'I am a bee' contradicts the narrator Mub (round beehive fairy)",
-   "edits": [
-    {
-     "page": "title",
-     "from": "I Am a Bee",
-     "to": "I Am Mub"
-    },
-    {
-     "page": 1,
-     "from": "I am a bee. I am small.",
-     "to": "I am Mub. I am small."
-    },
-    {
-     "page": 10,
-     "from": "I see a boy and a bee. The bee is me!",
-     "to": "I see a boy and a bee. The bee is my friend!"
-    }
-   ]
+   "text_change": "none",
+   "change_why_dropped": "39차: Mub 그림이 꿀벌(friends-isl5-extra 3째)로 정해져 「I am a bee」가 맞는 말이 됐다"
   },
   {
    "island": 2,

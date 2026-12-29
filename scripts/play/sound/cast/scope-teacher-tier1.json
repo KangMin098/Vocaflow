@@ -52442,265 +52442,6 @@
    "group": "story13"
   },
   {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p01s1-clear",
-   "text": "This is my son.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 1,
-   "note": "",
-   "stress": [
-    "son"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p01s2-clear",
-   "text": "He is happy!",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 1,
-   "note": "",
-   "stress": [],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p02s1-clear",
-   "text": "I see the sky.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 2,
-   "note": "",
-   "stress": [
-    "sky"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p02s2-clear",
-   "text": "The sky is blue.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 2,
-   "note": "",
-   "stress": [
-    "sky"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p03s1-clear",
-   "text": "I see the sea.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 3,
-   "note": "",
-   "stress": [
-    "sea"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p03s2-clear",
-   "text": "It is big and blue.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 3,
-   "note": "",
-   "stress": [],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p04s1-clear",
-   "text": "Here is the sand.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 4,
-   "note": "",
-   "stress": [
-    "sand"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p04s2-clear",
-   "text": "It is yellow.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 4,
-   "note": "",
-   "stress": [],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p05s1-clear",
-   "text": "I see a salad and a spoon.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 5,
-   "note": "",
-   "stress": [
-    "salad"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p06s1-clear",
-   "text": "The salad is green and red.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 6,
-   "note": "",
-   "stress": [
-    "salad"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p06s2-clear",
-   "text": "It is a big salad!",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 6,
-   "note": "",
-   "stress": [
-    "salad"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p07s1-clear",
-   "text": "Here is the snow.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 7,
-   "note": "",
-   "stress": [
-    "snow"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p07s2-clear",
-   "text": "It is cold!",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 7,
-   "note": "",
-   "stress": [],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p08s1-clear",
-   "text": "Here are two skis.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 8,
-   "note": "",
-   "stress": [],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p08s2-clear",
-   "text": "They are red and yellow.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 8,
-   "note": "",
-   "stress": [],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p09s1-clear",
-   "text": "I see my son and the snow.",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 9,
-   "note": "",
-   "stress": [
-    "son",
-    "snow"
-   ],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p09s2-clear",
-   "text": "He is happy!",
-   "kind": "narration",
-   "role": "tier1",
-   "island": 2,
-   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
-   "book_source": "own-unitfit2-i2-l06-u1",
-   "page": 9,
-   "note": "",
-   "stress": [],
-   "from": "bundle",
-   "group": "story13"
-  },
-  {
    "key": "narr/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/p01s1-clear",
    "text": "This is my aunt.",
    "kind": "narration",
@@ -52939,6 +52680,262 @@
    "stress": [
     "aunt"
    ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p01s1-clear",
+   "text": "This is my friend.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 1,
+   "note": "",
+   "stress": [],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p01s2-clear",
+   "text": "He is happy!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 1,
+   "note": "",
+   "stress": [],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p02s1-clear",
+   "text": "I see the sky.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 2,
+   "note": "",
+   "stress": [
+    "sky"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p02s2-clear",
+   "text": "The sky is blue.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 2,
+   "note": "",
+   "stress": [
+    "sky"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p03s1-clear",
+   "text": "I see the sea.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 3,
+   "note": "",
+   "stress": [
+    "sea"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p03s2-clear",
+   "text": "It is big and blue.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 3,
+   "note": "",
+   "stress": [],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p04s1-clear",
+   "text": "Here is the sand.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 4,
+   "note": "",
+   "stress": [
+    "sand"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p04s2-clear",
+   "text": "It is yellow.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 4,
+   "note": "",
+   "stress": [],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p05s1-clear",
+   "text": "I see a salad and a spoon.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 5,
+   "note": "",
+   "stress": [
+    "salad"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p06s1-clear",
+   "text": "The salad is green and red.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 6,
+   "note": "",
+   "stress": [
+    "salad"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p06s2-clear",
+   "text": "It is a big salad!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 6,
+   "note": "",
+   "stress": [
+    "salad"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p07s1-clear",
+   "text": "Here is the snow.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 7,
+   "note": "",
+   "stress": [
+    "snow"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p07s2-clear",
+   "text": "It is cold!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 7,
+   "note": "",
+   "stress": [],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p08s1-clear",
+   "text": "Here are two skis.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 8,
+   "note": "",
+   "stress": [],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p08s2-clear",
+   "text": "They are red and yellow.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 8,
+   "note": "",
+   "stress": [],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p09s1-clear",
+   "text": "I see my friend and the snow.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 9,
+   "note": "",
+   "stress": [
+    "snow"
+   ],
+   "from": "bundle",
+   "group": "story13"
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p09s2-clear",
+   "text": "He is happy!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "book_source": "own-unitfit2-i2-l06-u1",
+   "page": 9,
+   "note": "",
+   "stress": [],
    "from": "bundle",
    "group": "story13"
   },

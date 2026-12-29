@@ -1,0 +1,780 @@
+{
+ "made": "2026-12-29 40차 06:50 ②",
+ "voice_rule": "섬 1~3 = tier1(coral) 임시 · 섬 4~6 은 판정 뒤",
+ "counts": {
+  "rows": 76,
+  "friend": 75,
+  "keeper": 1,
+  "waiting": {
+   "friend": 75,
+   "keeper": 10,
+   "by_island": {
+    "4": 27,
+    "5": 28,
+    "6": 30
+   }
+  }
+ },
+ "rows": [
+  {
+   "key": "friend/pip/1",
+   "text": "Red sun!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Pip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/pip/2",
+   "text": "Blue moon.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Pip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/pip/3",
+   "text": "Pink, pink, pink!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Pip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/pip/4",
+   "text": "One star, two stars.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Pip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/pip/5",
+   "text": "Rain! Hat!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Pip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tug/1",
+   "text": "Run, run!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tug",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tug/2",
+   "text": "Up! Up!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tug",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tug/3",
+   "text": "Big tree!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tug",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tug/4",
+   "text": "Sit down.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tug",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tug/5",
+   "text": "Eat, sleep, run!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tug",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mip/1",
+   "text": "Hot! Hot!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Mip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mip/2",
+   "text": "Cold, cold.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Mip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mip/3",
+   "text": "Happy Mip!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Mip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mip/4",
+   "text": "Sad? Up, up!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Mip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mip/5",
+   "text": "Red shoes!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Mip",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tav/1",
+   "text": "Arms up!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tav",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tav/2",
+   "text": "Legs down.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tav",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tav/3",
+   "text": "Hand, hand!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tav",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tav/4",
+   "text": "Big eyes.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tav",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/tav/5",
+   "text": "Ears up!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Tav",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/dov/1",
+   "text": "Cat! Dog!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Dov",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/dov/2",
+   "text": "Two birds.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Dov",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/dov/3",
+   "text": "Five fish!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Dov",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/dov/4",
+   "text": "Big bear!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Dov",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/dov/5",
+   "text": "One, two, three!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "friend",
+   "who": "Dov",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fen/1",
+   "text": "Snow. Sky.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Fen",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fen/2",
+   "text": "Green apple.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Fen",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fen/3",
+   "text": "Big sea.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Fen",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fen/4",
+   "text": "Small tent.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Fen",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fen/5",
+   "text": "Sun, sand, sea.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Fen",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/gub/1",
+   "text": "Red heart!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Gub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/gub/2",
+   "text": "Big drum!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Gub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/gub/3",
+   "text": "Dance, dance!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Gub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/gub/4",
+   "text": "Key! House!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Gub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/gub/5",
+   "text": "Rabbit, run!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Gub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mub/1",
+   "text": "Green grass.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Mub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mub/2",
+   "text": "Gold ball!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Mub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mub/3",
+   "text": "Bee! Bee!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Mub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mub/4",
+   "text": "Big lion.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Mub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/mub/5",
+   "text": "Boat, lake.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Mub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/rup/1",
+   "text": "Jump, jump!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Rup",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/rup/2",
+   "text": "Quiet fox.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Rup",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/rup/3",
+   "text": "Wind! Window!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Rup",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/rup/4",
+   "text": "Robot, run!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Rup",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/rup/5",
+   "text": "Banana juice!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Rup",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/nok/1",
+   "text": "Pig, sit!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Nok",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/nok/2",
+   "text": "Red cap.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Nok",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/nok/3",
+   "text": "Duck, bus, fun!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Nok",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/nok/4",
+   "text": "Wet sock.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Nok",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/nok/5",
+   "text": "Win! Win!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "friend",
+   "who": "Nok",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/zig/1",
+   "text": "Ship! Shop! Fish!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Zig",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/zig/2",
+   "text": "Sing, Zig, sing!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Zig",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/zig/3",
+   "text": "Big chicken!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Zig",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/zig/4",
+   "text": "Kick! Kick!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Zig",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/zig/5",
+   "text": "Think, think.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Zig",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fub/1",
+   "text": "Fly! Swim! Play!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Fub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fub/2",
+   "text": "Smile, friend!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Fub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fub/3",
+   "text": "Spring song!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Fub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fub/4",
+   "text": "Draw, draw!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Fub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/fub/5",
+   "text": "Drink milk.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Fub",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/bim/1",
+   "text": "Wake! Wake!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Bim",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/bim/2",
+   "text": "Nice name!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Bim",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/bim/3",
+   "text": "Make cake!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Bim",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/bim/4",
+   "text": "Ice skate!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Bim",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/bim/5",
+   "text": "Home time.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Bim",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/teb/1",
+   "text": "Good day!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Teb",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/teb/2",
+   "text": "See, see! Look!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Teb",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/teb/3",
+   "text": "Wait, wait.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Teb",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/teb/4",
+   "text": "New paint!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Teb",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/teb/5",
+   "text": "Cook cheese!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Teb",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/vun/1",
+   "text": "Dark forest!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Vun",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/vun/2",
+   "text": "Warm voice.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Vun",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/vun/3",
+   "text": "Turn, turn!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Vun",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/vun/4",
+   "text": "Party! Ready?",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Vun",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "friend/vun/5",
+   "text": "First star!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "friend",
+   "who": "Vun",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  },
+  {
+   "key": "keeper/wen/i3-close/1",
+   "text": "It is sad. It is alone.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "keeper",
+   "who": "Wen",
+   "note": "temporary — island narrator voice until the friend voices are judged"
+  }
+ ]
+}
