@@ -22,16 +22,15 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { chantLyric } from '@/lib/play-content/chant-lines'
-import { DECORATIONS, decorationStates, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
+import { DECORATION_EN, DECORATIONS, decorationStates, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import {
   activeEvents, cleanSeasonStarts, cleanShopLog, cleanStageLog, cleanStickerLog, cleanWeekLog, foldEventStore, foldShopLog, foldStageLog, foldStickerLog, nextSeasonStarts, nextTierGap, nextWeekLog,
-  practiceChoices, rewardLabel, SEASON_STICKERS, seasonView, STAGE_NAMES,
-  seasonWordRecord, seasonWordsForWeek, STAMP_NAME, STAMP_VALUE, stampShop, stampValue, stickerTotal, tierPhases,
+  practiceChoices, SEASON_STICKERS, seasonView, SHOP_TITLE,
+  seasonWordRecord, seasonWordsForWeek, STAMP_VALUE, stampShop, stampValue, stickerTotal, tierPhases,
   type SeasonChant, type SeasonEvent, type SeasonEventId, type SeasonStage, type SeasonStarts, type SeasonSticker, type SeasonWeekView, type StageTierState, type SeasonWordHarvest, type ShopOffer, type StampShop, type StickerAlbum, type StickerIcon, type TrackReward,
   type TrackTierState, type WeekLog,
 } from '@/lib/play-content/seasons'
-import { josa } from '@/lib/play-content/josa'
 import { sfx } from '@/lib/play-content/sfx'
 import { speakEnglish } from '@/lib/play-content/speak'
 import { PLAY_WORDS } from '@/lib/play-content/words'
@@ -45,9 +44,47 @@ import { useKidsAudio } from './useKidsAudio'
 import './play-season-track.css'
 
 const DECOR_BY_ID = Object.fromEntries(DECORATIONS.map(item => [item.id, item])) as Record<DecorationId, (typeof DECORATIONS)[number]>
-const decorName = (id: DecorationId) => DECOR_BY_ID[id]?.name ?? id
-/** 받은 꾸미기를 어디서 쓰는지(동료 탭 안내와 같은 말) */
-const USE_WHERE: Record<DecorPlace, string> = { wear: '동료 꾸미기에서 입혀 보세요', home: '동료의 집에 놓아 보세요', garden: '나의 정원에 놓아 보세요' }
+/** 아이 화면은 영어만 — 꾸미기 · 이벤트 · 도장 · 칭호 · 공연 등급의 영어 이름(놀이 자료의 name 은 보호자 화면용 한국어) */
+const decorName = (id: DecorationId) => DECORATION_EN[id] ?? 'Decor'
+/** 받은 꾸미기를 어디서 쓰는지 */
+const USE_WHERE: Record<DecorPlace, string> = { wear: 'Try it on your buddy', home: 'Put it in the buddy house', garden: 'Put it in my garden' }
+const EVENT_EN: Record<SeasonEventId, string> = {
+  spring: 'Spring Flower Trip', summer: 'Summer Beach Trip', autumn: 'Autumn Leaf Trip', winter: 'Winter Snow Trip',
+  chuseok: 'Full Moon Festival', seollal: 'New Year Kite Day', holiday: 'Winter Star Festival', pumpkin: 'Pumpkin Lantern Festival',
+}
+const STAMP_EN: Record<SeasonEventId, string> = {
+  spring: 'Blossom', summer: 'Shell', autumn: 'Maple', winter: 'Snowflake', chuseok: 'Full Moon', seollal: 'Kite', holiday: 'Starlight', pumpkin: 'Pumpkin',
+}
+const TITLE_EN: Record<SeasonEventId, { title: string; grand: string; frame: string }> = {
+  winter: { title: 'Snow Explorer', grand: 'Snow Legend', frame: 'Ice Frame' },
+  holiday: { title: 'Star Keeper', grand: 'Galaxy Star Keeper', frame: 'Twinkle Frame' },
+  spring: { title: 'Flower Explorer', grand: 'Spring Flower Captain', frame: 'Blossom Frame' },
+  summer: { title: 'Wave Explorer', grand: 'Ocean Legend', frame: 'Shell Wave Frame' },
+  autumn: { title: 'Leaf Walker', grand: 'Golden Field Captain', frame: 'Maple Frame' },
+  chuseok: { title: 'Moon Friend', grand: 'Full Moon Captain', frame: 'Moon Cloud Frame' },
+  seollal: { title: 'Kite Flyer', grand: 'New Year Sky Captain', frame: 'Rainbow Frame' },
+  pumpkin: { title: 'Pumpkin Friend', grand: 'Pumpkin Festival Captain', frame: 'Starry Night Frame' },
+}
+const STAGE_EN = ['First Stage', 'Clap Stage', 'Star Stage'] as const
+const STAGE_LABEL = (grade: number) => STAGE_EN[grade - 1] ?? ''
+/** 보상 이름(영어) */
+function rewardLabel(event: SeasonEvent, reward: TrackReward): string {
+  if (reward.kind === 'coins') return `${reward.amount} coins`
+  if (reward.kind === 'stamp') return `${STAMP_EN[event.id]} ${reward.big ? 'big stamp' : 'stamp'}${reward.chant ? ' + chant' : ''}`
+  if (reward.kind === 'sticker') {
+    const sticker = reward.index === null ? null : SEASON_STICKERS[event.id][reward.index]
+    return sticker ? `${sticker.en} sticker` : 'Season sticker'
+  }
+  return decorName(reward.id)
+}
+/** 교환소 칸 이름(영어) */
+function offerName(event: SeasonEvent, offer: ShopOffer): string {
+  if (offer.slot === 'title') return TITLE_EN[event.id].title
+  if (offer.slot === 'frame') return TITLE_EN[event.id].frame
+  if (offer.slot === 'grand') return TITLE_EN[event.id].grand
+  return offer.decor ? decorName(offer.decor) : 'Decor gift'
+}
+const MISSION_EN = (mission: { id: string; goal: number }) => mission.id === 'speak' ? `Speak ${mission.goal} times` : mission.id === 'read' ? `Read ${mission.goal} times` : `Play on ${mission.goal} days`
 
 /**
  * 이 기기에 남기는 시즌 기록(everyen-play-event-weeks:<아이>): 주별 실제 기록(지난 주 미수령 단을 시즌 안에서 지키는 데만 쓴다)과
@@ -359,8 +396,8 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
     if (sticker) addSticker(key)
     else claimTier(key, reward.kind === 'decor' ? reward.id : null)
     setJustGot(key)
-    setNote(sticker ? `${sticker.ko} 스티커(${sticker.en})를 앨범에 붙였어요! 앨범에서 누르면 영어로 들려줘요`
-      : reward.kind === 'stamp' && reward.chant ? '축제 주간 선물! 도장과 함께 시즌 낱말 챈트가 열렸어요' : '보상을 받았어요! 받은 것은 사라지지 않아요')
+    setNote(sticker ? `New sticker: ${sticker.en}!`
+      : reward.kind === 'stamp' && reward.chant ? 'Festival gift! The season chant is open' : 'You got it!')
     if (sticker) speakEnglish(sticker.en)
     sfx(reward.kind === 'stamp' || sticker ? 'stamp' : 'gift')
     launch(event, key, reward)
@@ -370,19 +407,19 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
     addStage(tier.key)
     setJustGot(tier.key)
     launch(event, tier.key, tier.reward)
-    setNote(`공연 등급 「${tier.name}」에 올랐어요! 새로 기억한 낱말로 ${STAMP_NAME[event.id]} ${tier.reward.kind === 'stamp' && tier.reward.big ? '큰 도장' : '도장'}을 받았어요`)
+    setNote(`${STAGE_LABEL(tier.grade)}! You got a ${STAMP_EN[event.id]} ${tier.reward.kind === 'stamp' && tier.reward.big ? 'big stamp' : 'stamp'}`)
     sfx('stamp')
   }
-  const exchange = (offer: ShopOffer) => {
+  const exchange = (event: SeasonEvent, offer: ShopOffer) => {
     // 꾸미기는 기존 이벤트 보관함으로 열어 동료 꾸미기·집·정원에서 그대로 쓴다
     if (offer.decor) grantEvent(offer.decor)
     addShop(offer.key)
     setJustGot(null)
     const item = offer.decor ? DECOR_BY_ID[offer.decor] : null
     setNote(offer.slot === 'grand'
-      ? `시즌 끝 큰 선물을 받았어요! 칭호 「${offer.name}」${item ? ` · ${item.name} — ${USE_WHERE[item.place]}` : ''}`
-      : item ? `${item.name}${josa(item.name, '을', '를')} 받았어요 — ${USE_WHERE[item.place]}`
-        : offer.slot === 'frame' ? `${offer.name}${josa(offer.name, '으로', '로')} 이벤트 카드를 꾸몄어요` : `${offer.name.replace('칭호 ', '')} 칭호를 달았어요`)
+      ? `Big gift! You are a ${TITLE_EN[event.id].grand}${item ? ` · ${decorName(item.id)} — ${USE_WHERE[item.place]}` : ''}`
+      : item ? `You got ${decorName(item.id)}! ${USE_WHERE[item.place]}`
+        : offer.slot === 'frame' ? `New frame: ${TITLE_EN[event.id].frame}` : `New title: ${TITLE_EN[event.id].title}`)
     sfx('gift')
   }
   return <section className="play-season play-st" aria-labelledby="play-season-title">
@@ -404,31 +441,31 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
             <SeasonSky count={12} />
             <span className="play-st-head-art" aria-hidden="true"><DecorArt id={event.item} /></span>
             <div className="play-st-head-text">
-              <b className="break-keep">{event.name}</b>
-              {shop.title && <span className="play-st-title-ribbon break-keep"><MotifDots count={2} /><Motif size={16} strokeWidth={2.4} aria-hidden="true" /> {shop.title}</span>}
-              <small className="break-keep">{calendar.week}주째 · 모두 {calendar.weeks}주 · 주마다 새 보상이 열려요</small>
-              <span className="play-st-badges">
-                {!hubWallet && <span className="play-st-badge break-keep" data-tone="coin" {...vaultAttrs('wallet', event.id, flight, bump)}><CoinMark size={14} /> 금화 {shownCount(wallet, 'wallet', event.id, flight)}<VaultPlus vault="wallet" eventId={event.id} bump={bump} /></span>}
-                <span className="play-st-badge break-keep" data-tone="wardrobe" {...vaultAttrs('wardrobe', event.id, flight, bump)}><Shirt size={14} aria-hidden="true" /> 옷장 {shownCount(owned.length, 'wardrobe', event.id, flight)}<VaultPlus vault="wardrobe" eventId={event.id} bump={bump} /></span>
-                <span className="play-st-badge break-keep" data-tone="stamp" {...vaultAttrs('stamp', event.id, flight, bump)}><Stamp size={14} aria-hidden="true" /> 모은 {STAMP_NAME[event.id]} 도장 {shownCount(stamps, 'stamp', event.id, flight)}개<VaultPlus vault="stamp" eventId={event.id} bump={bump} /></span>
-                {album.size > 0 && <span className="play-st-badge break-keep" data-tone="stamp" {...vaultAttrs('album', event.id, flight, bump)}><Sticker size={14} aria-hidden="true" /> 스티커 {shownCount(album.collected.length, 'album', event.id, flight)}/{album.size}<VaultPlus vault="album" eventId={event.id} bump={bump} /></span>}
-                {stage.grade > 0 && <span className="play-st-badge break-keep" data-tone="stage"><Drama size={14} aria-hidden="true" /> 공연 등급 {STAGE_LABEL(stage.grade)}</span>}
+              <b lang="en">{EVENT_EN[event.id]}</b>
+              {shop.title && <span className="play-st-title-ribbon" lang="en"><MotifDots count={2} /><Motif size={16} strokeWidth={2.4} aria-hidden="true" /> {shop.title === SHOP_TITLE[event.id].grand ? TITLE_EN[event.id].grand : TITLE_EN[event.id].title}</span>}
+              <small lang="en">Week {calendar.week} · New gifts every week</small>
+              <span className="play-st-badges" lang="en">
+                {!hubWallet && <span className="play-st-badge break-keep" data-tone="coin" {...vaultAttrs('wallet', event.id, flight, bump)}><CoinMark size={14} /> Coins {shownCount(wallet, 'wallet', event.id, flight)}<VaultPlus vault="wallet" eventId={event.id} bump={bump} /></span>}
+                <span className="play-st-badge break-keep" data-tone="wardrobe" {...vaultAttrs('wardrobe', event.id, flight, bump)}><Shirt size={14} aria-hidden="true" /> Closet {shownCount(owned.length, 'wardrobe', event.id, flight)}<VaultPlus vault="wardrobe" eventId={event.id} bump={bump} /></span>
+                <span className="play-st-badge break-keep" data-tone="stamp" {...vaultAttrs('stamp', event.id, flight, bump)}><Stamp size={14} aria-hidden="true" /> {STAMP_EN[event.id]} stamps {shownCount(stamps, 'stamp', event.id, flight)}<VaultPlus vault="stamp" eventId={event.id} bump={bump} /></span>
+                {album.size > 0 && <span className="play-st-badge break-keep" data-tone="stamp" {...vaultAttrs('album', event.id, flight, bump)}><Sticker size={14} aria-hidden="true" /> Stickers {shownCount(album.collected.length, 'album', event.id, flight)}<VaultPlus vault="album" eventId={event.id} bump={bump} /></span>}
+                {stage.grade > 0 && <span className="play-st-badge break-keep" data-tone="stage"><Drama size={14} aria-hidden="true" /> {STAGE_LABEL(stage.grade)}</span>}
               </span>
             </div>
           </div>
-          {pastWaiting.length > 0 && selected.week !== pastWaiting[0].week && <button type="button" className="play-st-waiting break-keep" onClick={() => pick(pastWaiting[0].week)}>
-            지난 주에 받을 보상이 {pastWaiting.reduce((sum, week) => sum + week.waiting, 0)}개 기다려요 · {pastWaiting[0].week}주 보기
+          {pastWaiting.length > 0 && selected.week !== pastWaiting[0].week && <button type="button" className="play-st-waiting" lang="en" onClick={() => pick(pastWaiting[0].week)}>
+            Gifts are waiting! See week {pastWaiting[0].week}
           </button>}
-          <div className="play-st-weeks" role="group" aria-label={`${event.name} 주 고르기`}>
+          <div className="play-st-weeks" role="group" lang="en" aria-label={`${EVENT_EN[event.id]}: pick a week`}>
             {weeks.map(week => <button key={week.week} type="button" aria-pressed={week.week === selected.week} data-current={week.current || undefined} data-waiting={week.waiting > 0 || undefined} onClick={() => pick(week.week)}
-              aria-label={`${week.current ? '이번 주' : `${week.week}주`}${!week.open ? ', 다음 주에 열려요' : week.waiting > 0 ? `, 받을 보상 ${week.waiting}개` : ''}`}>
-              <b>{week.current ? '이번 주' : `${week.week}주`}</b>
+              aria-label={`${week.current ? 'This week' : `Week ${week.week}`}${!week.open ? ', coming soon' : week.waiting > 0 ? `, ${week.waiting} waiting` : ''}`}>
+              <b>{week.current ? 'This week' : `Week ${week.week}`}</b>
               <small aria-hidden="true">{weekChipNote(week)}</small>
             </button>)}
           </div>
           <div className="play-st-body">
             <WeekPanel event={event} week={selected} justGot={justGot} onTake={(key, reward) => take(event, key, reward)} />
-            <StampShopPanel event={event} shop={shop} onExchange={exchange} />
+            <StampShopPanel event={event} shop={shop} onExchange={offer => exchange(event, offer)} />
           </div>
           <SeasonStagePanel event={event} stage={stage} justGot={justGot} onTake={tier => takeStage(event, tier)} />
           {words && <SeasonWordHarvestPanel event={event} harvest={words} justGot={justGot} onTake={(key, index) => take(event, key, { kind: 'sticker', index })} />}
@@ -441,21 +478,21 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
         </li>
       })}
     </ul>
-    {note && <p className="play-st-note break-keep" role="status">{note}</p>}
+    {note && <p className="play-st-note" role="status" lang="en">{note}</p>}
   </section>
 }
 
 /** 주 칩 아래 줄: 다음 주 · 받을 수 · 다 받음 · 이번 주 진행 · 지난 주에 받은 수 */
 function weekChipNote(week: SeasonWeekView): string {
-  if (!week.open) return '다음 주'
-  if (week.waiting > 0) return `받기 ${week.waiting}`
+  if (!week.open) return 'Soon'
+  if (week.waiting > 0) return 'Gift!'
   const got = week.tiers.filter(tier => tier.claimed).length + (week.bonus.claimed ? 1 : 0)
-  if (got === week.tiers.length + 1) return '다 받음'
-  if (week.current) return got > 0 ? `${got}개 받음` : '진행 중'
-  return got > 0 ? `${got}개 받음` : '지나간 주'
+  if (got === week.tiers.length + 1) return 'All done'
+  if (week.current) return got > 0 ? `Got ${got}` : 'Now'
+  return got > 0 ? `Got ${got}` : 'Past'
 }
 
-const unitWord = (unit: TrackTierState['unit'], at: number) => (unit === 'days' ? `${at}일` : `${at}번`)
+const unitWord = (unit: TrackTierState['unit'], at: number) => (unit === 'days' ? `Play on ${at} day${at === 1 ? '' : 's'}` : `Play ${at} time${at === 1 ? '' : 's'}`)
 
 function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week: SeasonWeekView; justGot: string | null; onTake: (key: string, reward: TrackReward) => void }) {
   const counts = { plays: week.plays ?? 0, days: week.days ?? 0 }
@@ -465,70 +502,70 @@ function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week:
   const dayTiers = week.tiers.filter(tier => tier.unit === 'days')
   const dayGoal = dayTiers.length > 0 ? dayTiers[dayTiers.length - 1].at : 0
   // 다음 단까지 남은 수는 보이지 않는다(검수 07) — 논 날 · 놀이 수와 끝 단 도착만
-  const gapText = nextTierGap(week.tiers, counts) ? '' : ' · 끝 단까지 다 닿았어요!'
-  const title = week.current ? '이번 주 보상 길' : week.open ? `${week.week}주 보상 길` : `${week.week}주 보상 길 미리 보기`
-  const status = !week.open ? '다음 주 월요일에 열려요. 그 주에 논 날과 놀이 횟수로 단이 열려요'
-    : week.plays === null ? '이 주의 놀이 기록이 이 기기에 없어요'
-      : week.current ? `이번 주 ${counts.days}일 · ${counts.plays}번 놀았어요${gapText}` : `그 주에 ${counts.days}일 · ${counts.plays}번 놀았어요 · 닿은 단은 지금 받을 수 있어요`
-  return <div className="play-st-week" data-open={week.open || undefined} data-finale={week.finale || undefined}>
-    <p className="play-st-week-title break-keep"><b>{title}</b><span>{status}</span></p>
+  const gapText = nextTierGap(week.tiers, counts) ? '' : ' · You reached the top!'
+  const title = week.current ? 'Gift road' : week.open ? `Week ${week.week} gift road` : `Week ${week.week} sneak peek`
+  const status = !week.open ? 'Opens next Monday'
+    : week.plays === null ? 'No plays saved on this device'
+      : week.current ? `Played ${counts.plays} times on ${counts.days} days${gapText}` : `Played ${counts.plays} times on ${counts.days} days · Take your gifts now`
+  return <div className="play-st-week" lang="en" data-open={week.open || undefined} data-finale={week.finale || undefined}>
+    <p className="play-st-week-title"><b>{title}</b><span>{status}</span></p>
     {(week.personal || week.finale) && <p className="play-st-week-tags">
-      {week.finale && <span className="play-st-tag break-keep" data-tone="finale"><Music2 size={14} aria-hidden="true" /> 축제 주간 · 4단에서 시즌 낱말 챈트가 열려요</span>}
-      {week.personal && <span className="play-st-tag break-keep">지난 4주 내 기록에 맞춘 목표예요</span>}
+      {week.finale && <span className="play-st-tag" data-tone="finale"><Music2 size={14} aria-hidden="true" /> Festival week · Step 4 opens the chant</span>}
+      {week.personal && <span className="play-st-tag">Made for how I play</span>}
     </p>}
     {week.open && <div className="play-st-meter">
-      <div className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={week.tiers.length} aria-valuenow={reached} aria-label={`${title} ${week.tiers.length}단 중 ${reached}단 닿음`}>
+      <div className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={week.tiers.length} aria-valuenow={reached} aria-label={`${title}: step ${reached}`}>
         <i style={{ width: `${(reached / week.tiers.length) * 100}%` }} />
       </div>
-      {dayGoal > 0 && <span className="play-st-days break-keep" role="img" aria-label={`논 날 ${Math.min(counts.days, dayGoal)}/${dayGoal}일`}>
-        <span aria-hidden="true">논 날</span>
+      {dayGoal > 0 && <span className="play-st-days" role="img" aria-label={`Play days: ${Math.min(counts.days, dayGoal)}`}>
+        <span aria-hidden="true">Days</span>
         {Array.from({ length: dayGoal }, (_, index) => <i key={index} aria-hidden="true" data-on={index < counts.days || undefined} />)}
       </span>}
     </div>}
     <ol className="play-st-tiers">
       {week.tiers.map((tier, index) => {
         const phase = week.open ? phases[index] : 'locked'
-        const label = rewardLabel(event, tier.reward, decorName)
+        const label = rewardLabel(event, tier.reward)
         const ready = week.open && tier.reached && !tier.claimed
         return <li key={tier.tier} data-phase={phase} data-kind={tier.reward.kind} data-unit={tier.unit} data-reward-key={tier.key}>
           <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={tier.reward} /></span>
           <span className="play-st-tier-text">
-            <b className="play-st-name break-keep">{label}</b>
-            <small className="play-st-at break-keep">{unitWord(tier.unit, tier.at)} 놀기</small>
+            <b className="play-st-name">{label}</b>
+            <small className="play-st-at">{unitWord(tier.unit, tier.at)}</small>
           </span>
           {tier.claimed
-            ? <span className="play-st-got" data-pop={justGot === tier.key || undefined}><Check size={16} aria-hidden="true" /> 받음</span>
+            ? <span className="play-st-got" data-pop={justGot === tier.key || undefined}><Check size={16} aria-hidden="true" /> Got it</span>
             : ready
-              ? <button type="button" className="play-st-take" onClick={() => onTake(tier.key, tier.reward)} aria-label={`${week.current ? '이번 주' : `${week.week}주`} ${tier.tier}단 ${label} 받기`}>받기</button>
-              : <span className="play-st-wait break-keep" data-next={phase === 'next' && week.current ? true : undefined}>
-                {phase === 'next' && week.current ? <Lock size={14} aria-hidden="true" /> : past ? '지나간 단' : <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></>}
+              ? <button type="button" className="play-st-take" onClick={() => onTake(tier.key, tier.reward)} aria-label={`Take step ${tier.tier}: ${label}`}>Take</button>
+              : <span className="play-st-wait" data-next={phase === 'next' && week.current ? true : undefined}>
+                {phase === 'next' && week.current ? <Lock size={14} aria-hidden="true" /> : past ? 'Past' : <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">Locked</span></>}
               </span>}
         </li>
       })}
     </ol>
     <div className="play-st-bonus" data-ready={(week.open && week.bonus.reached && !week.bonus.claimed) || undefined} data-claimed={week.bonus.claimed || undefined} data-reward-key={week.bonus.key}>
       <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={week.bonus.reward} /></span>
-      <span className="play-st-bonus-text break-keep">
-        <b>보너스 단 · {rewardLabel(event, week.bonus.reward, decorName)}</b>
-        <small>{!week.open ? '그 주 미션 셋을 다 하면 열려요' : week.bonus.reached ? '미션 셋을 다 했어요' : week.current ? '미션 셋을 다 하면 열려요' : '그 주 미션 셋을 다 하지 못했어요'}</small>
+      <span className="play-st-bonus-text">
+        <b>Bonus · {rewardLabel(event, week.bonus.reward)}</b>
+        <small>{!week.open ? 'Do all three missions' : week.bonus.reached ? 'All three missions done!' : week.current ? 'Do all three missions' : 'Missions are over'}</small>
       </span>
       {week.bonus.claimed
-        ? <span className="play-st-got" data-pop={justGot === week.bonus.key || undefined}><Check size={16} aria-hidden="true" /> 받음</span>
+        ? <span className="play-st-got" data-pop={justGot === week.bonus.key || undefined}><Check size={16} aria-hidden="true" /> Got it</span>
         : week.open && week.bonus.reached
-          ? <button type="button" className="play-st-take" onClick={() => onTake(week.bonus.key, week.bonus.reward)} aria-label={`${week.current ? '이번 주' : `${week.week}주`} 보너스 단 ${rewardLabel(event, week.bonus.reward, decorName)} 받기`}>받기</button>
-          : <span className="play-st-wait"><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></span>}
+          ? <button type="button" className="play-st-take" onClick={() => onTake(week.bonus.key, week.bonus.reward)} aria-label={`Take bonus: ${rewardLabel(event, week.bonus.reward)}`}>Take</button>
+          : <span className="play-st-wait"><Lock size={14} aria-hidden="true" /><span className="play-st-sr">Locked</span></span>}
     </div>
-    {week.current && <ul className="play-st-missions" aria-label={`${event.name} 이번 주 미션`}>
+    {week.current && <ul className="play-st-missions" aria-label={`${EVENT_EN[event.id]} missions`}>
       {week.missions.map(mission => <li key={mission.id} data-done={mission.complete || undefined}>
         <span className="play-st-check" aria-hidden="true">{mission.complete && <Check size={16} />}</span>
-        <span className="break-keep">{mission.label}</span>
-        <small className="break-keep">{mission.complete ? '완료' : `${mission.done}/${mission.goal}`}</small>
+        <span>{MISSION_EN(mission)}</span>
+        {mission.complete && <small>Done</small>}
       </li>)}
     </ul>}
   </div>
 }
 
-const SLOT_NOTE: Record<'title' | 'frame', string> = { title: '이벤트 이름 아래에 칭호 띠가 생겨요', frame: '이 이벤트 카드에 시즌 액자 테두리를 둘러요' }
+const SLOT_NOTE: Record<'title' | 'frame', string> = { title: 'A title ribbon under the event name', frame: 'A season frame around this card' }
 
 /** 교환소 그림: 칭호는 시즌 색 띠 + 계절 무늬, 액자는 시즌 색 테두리 + 네 귀퉁이 계절 무늬(실제로 붙는 모양과 같다) */
 function OfferArt({ event, offer }: { event: SeasonEvent; offer: ShopOffer }) {
@@ -542,61 +579,59 @@ function OfferArt({ event, offer }: { event: SeasonEvent; offer: ShopOffer }) {
 /** 도장 교환소: 시즌 도장을 정해진 가격으로 바꾼다(두 번 눌러 확인 — 실수로 쓰지 않게). 시즌 끝 큰 선물은 모은 수로 받는다 */
 function StampShopPanel({ event, shop, onExchange }: { event: SeasonEvent; shop: StampShop; onExchange: (offer: ShopOffer) => void }) {
   const [confirm, setConfirm] = useState<string | null>(null)
-  const stamp = STAMP_NAME[event.id]
+  const stamp = STAMP_EN[event.id]
   const titleId = `play-st-shop-${event.id}`
   const { grand } = shop
   const grandItem = grand.decor ? DECOR_BY_ID[grand.decor] : null
-  return <section className="play-st-shop" aria-labelledby={titleId}>
-    <p className="play-st-shop-head break-keep" id={titleId}>
-      <Store size={20} aria-hidden="true" /><b>{stamp} 도장 교환소</b>
-      <small>쓸 수 있는 도장 <strong>{shop.balance}개</strong> · 모은 도장 {shop.collected}개 · 큰 도장은 {STAMP_VALUE.big}개로 세요</small>
+  return <section className="play-st-shop" lang="en" aria-labelledby={titleId}>
+    <p className="play-st-shop-head" id={titleId}>
+      <Store size={20} aria-hidden="true" /><b>{stamp} stamp shop</b>
+      <small>Stamps to spend <strong>{shop.balance}</strong> · A big stamp counts as {STAMP_VALUE.big}</small>
     </p>
     <ul className="play-st-shop-items">
       {shop.offers.map(offer => {
         const item = offer.decor ? DECOR_BY_ID[offer.decor] : null
         const soldOut = offer.slot === 'decor' && !offer.decor
-        const note = item ? USE_WHERE[item.place] : soldOut ? '꾸미기 후보를 이미 다 가졌어요' : SLOT_NOTE[offer.slot as 'title' | 'frame']
+        const note = item ? USE_WHERE[item.place] : soldOut ? 'You have them all!' : SLOT_NOTE[offer.slot as 'title' | 'frame']
+        const name = offerName(event, offer)
         return <li key={offer.slot} data-slot={offer.slot} data-owned={offer.owned || undefined} data-ready={offer.ready || undefined}>
           <span className="play-st-shop-art" aria-hidden="true"><OfferArt event={event} offer={offer} /></span>
           <span className="play-st-shop-text">
-            <b className="break-keep">{offer.name}</b>
-            <small className="break-keep">{note}</small>
-            <span className="play-st-price break-keep"><Stamp size={14} aria-hidden="true" /> 도장 {offer.price}개</span>
+            <b>{name}</b>
+            <small>{note}</small>
+            <span className="play-st-price"><Stamp size={14} aria-hidden="true" /> {offer.price}</span>
           </span>
           <span className="play-st-shop-act">
             {offer.owned
-              ? <span className="play-st-got"><Check size={16} aria-hidden="true" /> 바꿨어요</span>
+              ? <span className="play-st-got"><Check size={16} aria-hidden="true" /> Got it</span>
               : soldOut
-                ? <span className="play-st-wait break-keep">다 가졌어요</span>
+                ? <span className="play-st-wait">All yours</span>
                 : offer.ready
                   ? confirm === offer.key
                     ? <>
-                      <button type="button" className="play-st-take" onClick={() => { setConfirm(null); onExchange(offer) }} aria-label={`도장 ${offer.price}개를 써서 ${offer.name} 바꾸기`}>바꾸기</button>
-                      <button type="button" className="play-st-cancel" onClick={() => setConfirm(null)}>그만</button>
+                      <button type="button" className="play-st-take" onClick={() => { setConfirm(null); onExchange(offer) }} aria-label={`Use ${offer.price} stamps for ${name}`}>Yes</button>
+                      <button type="button" className="play-st-cancel" onClick={() => setConfirm(null)}>No</button>
                     </>
-                    : <button type="button" className="play-st-swap break-keep" onClick={() => setConfirm(offer.key)} aria-label={`${offer.name} 도장 ${offer.price}개로 바꾸기`}>도장 {offer.price}개로 바꾸기</button>
-                  : <span className="play-st-wait break-keep"><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></span>}
+                    : <button type="button" className="play-st-swap" onClick={() => setConfirm(offer.key)} aria-label={`Trade ${offer.price} stamps for ${name}`}>Trade</button>
+                  : <span className="play-st-wait"><Lock size={14} aria-hidden="true" /><span className="play-st-sr">Locked</span></span>}
           </span>
-          {confirm === offer.key && !offer.owned && <small className="play-st-confirm break-keep" role="status">도장 {offer.price}개를 써요. 바꾼 것은 사라지지 않아요</small>}
+          {confirm === offer.key && !offer.owned && <small className="play-st-confirm" role="status">Use {offer.price} stamps? You keep it forever</small>}
         </li>
       })}
     </ul>
     <div className="play-st-grand" data-ready={grand.ready || undefined} data-owned={grand.owned || undefined}>
       <span className="play-st-shop-art" aria-hidden="true"><OfferArt event={event} offer={grand} /></span>
       <span className="play-st-shop-text">
-        <b className="break-keep">시즌 끝 큰 선물</b>
-        <span className="play-st-grand-prize break-keep">칭호 「{grand.name}」{grandItem ? ` + ${grandItem.name}` : ''}</span>
-        <small className="break-keep">{stamp} 도장을 {grand.price}개 모으면 받아요 · 바꿔 써도 모은 수는 줄지 않아요</small>
-        <span className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={grand.price} aria-valuenow={Math.min(shop.collected, grand.price)} aria-label={`시즌 끝 큰 선물 ${Math.min(shop.collected, grand.price)}/${grand.price}개`}>
-          <i style={{ width: `${Math.min(1, shop.collected / Math.max(1, grand.price)) * 100}%` }} />
-        </span>
+        <b>Big season gift</b>
+        <span className="play-st-grand-prize">{TITLE_EN[event.id].grand}{grandItem ? ` + ${decorName(grandItem.id)}` : ''}</span>
+        <small>Collect {stamp} stamps · Trading does not lower it</small>
       </span>
       <span className="play-st-shop-act">
         {grand.owned
-          ? <span className="play-st-got"><Check size={16} aria-hidden="true" /> 받음</span>
+          ? <span className="play-st-got"><Check size={16} aria-hidden="true" /> Got it</span>
           : grand.ready
-            ? <button type="button" className="play-st-take" onClick={() => onExchange(grand)} aria-label={`시즌 끝 큰 선물 ${grand.name} 받기`}>받기</button>
-            : <span className="play-st-wait break-keep"><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></span>}
+            ? <button type="button" className="play-st-take" onClick={() => onExchange(grand)} aria-label={`Take big gift: ${TITLE_EN[event.id].grand}`}>Take</button>
+            : <span className="play-st-wait"><Lock size={14} aria-hidden="true" /><span className="play-st-sr">Locked</span></span>}
       </span>
     </div>
   </section>
@@ -610,26 +645,21 @@ function StickerAlbumPanel({ event, album, justGot, total }: { event: SeasonEven
   const titleId = `play-st-album-${event.id}`
   const got = album.collected.filter(index => index < album.size).length
   const fresh = justGot?.startsWith(`sticker:${event.id}:`) ? Number(justGot.split(':').pop()) : null
-  return <section className="play-st-album" aria-labelledby={titleId}>
-    <p className="play-st-album-head break-keep" id={titleId}>
-      <Sticker size={20} aria-hidden="true" /><b>{STAMP_NAME[event.id]} 스티커 앨범</b><strong>{got}/{album.size}</strong>
-      <small>{album.complete ? '앨범을 다 채웠어요! 이제 보상 길 1·3단은 금화로 받아요' : '2주부터 보상 길 1·3단과 기억한 시즌 낱말에서 스티커를 받아요 · 붙인 스티커를 누르면 영어로 들려줘요'}</small>
-      <small className="play-st-album-total">지금까지 모은 시즌 스티커 {total}장 · 지난 시즌 것도 줄지 않아요</small>
+  return <section className="play-st-album" lang="en" aria-labelledby={titleId}>
+    <p className="play-st-album-head" id={titleId}>
+      <Sticker size={20} aria-hidden="true" /><b>{STAMP_EN[event.id]} sticker album</b><strong>{got}</strong>
+      <small>{album.complete ? 'Album full! Steps 1 and 3 now give coins' : 'Tap a sticker to hear it'}</small>
+      <small className="play-st-album-total">All my season stickers: {total}</small>
     </p>
-    <span className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={album.size} aria-valuenow={got} aria-label={`스티커 앨범 ${got}/${album.size}장`}>
-      <i style={{ width: `${(got / Math.max(1, album.size)) * 100}%` }} />
-    </span>
     <ul className="play-st-album-grid">
       {album.stickers.map((sticker, index) => <li key={index}>
         {album.collected.includes(index)
-          ? <button type="button" className="play-st-album-card" data-pop={fresh === index || undefined} onClick={() => speakEnglish(sticker.en)} aria-label={`${sticker.en}, ${sticker.ko} 스티커 — 영어로 듣기`}>
+          ? <button type="button" className="play-st-album-card" data-pop={fresh === index || undefined} onClick={() => speakEnglish(sticker.en)} aria-label={`Play ${sticker.en} sticker`}>
             <StickerArt sticker={sticker} index={index} size={34} />
-            <b lang="en">{sticker.en}</b>
-            <small className="break-keep">{sticker.ko}</small>
+            <b>{sticker.en}</b>
           </button>
-          : <span className="play-st-album-card" data-empty role="img" aria-label={`${index + 1}번 칸 · 아직 붙이지 않은 스티커`}>
+          : <span className="play-st-album-card" data-empty role="img" aria-label={`Spot ${index + 1}, empty`}>
             <StickerArt sticker={sticker} index={index} size={34} />
-            <small className="break-keep" aria-hidden="true">{index + 1}번 칸</small>
           </span>}
       </li>)}
     </ul>
@@ -642,14 +672,11 @@ function StickerAlbumPanel({ event, album, justGot, total }: { event: SeasonEven
  */
 function SeasonWordHarvestPanel({ event, harvest, justGot, onTake }: { event: SeasonEvent; harvest: SeasonWordHarvest; justGot: string | null; onTake: (key: string, index: number) => void }) {
   const titleId = `play-st-harvest-${event.id}`
-  return <section className="play-st-harvest" aria-labelledby={titleId}>
-    <p className="play-st-harvest-head break-keep" id={titleId}>
-      <BookOpen size={20} aria-hidden="true" /><b>이번 시즌 내가 기억한 낱말</b><strong>{harvest.learned}</strong>
-      <small>시즌 낱말 {harvest.total}개 중 · 낱말 기록에서 와요 · 기억한 낱말마다 시즌 스티커 한 장</small>
+  return <section className="play-st-harvest" lang="en" aria-labelledby={titleId}>
+    <p className="play-st-harvest-head" id={titleId}>
+      <BookOpen size={20} aria-hidden="true" /><b>Season words I know</b><strong>{harvest.learned}</strong>
+      <small>One sticker for each word I know</small>
     </p>
-    <span className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={harvest.total} aria-valuenow={harvest.learned} aria-label={`이번 시즌 기억한 낱말 ${harvest.learned}/${harvest.total}개`}>
-      <i style={{ width: `${(harvest.learned / Math.max(1, harvest.total)) * 100}%` }} />
-    </span>
     <ul className="play-st-harvest-grid">
       {harvest.words.map(entry => {
         const word = PLAY_WORDS[entry.word] as KidsWord | undefined
@@ -658,17 +685,16 @@ function SeasonWordHarvestPanel({ event, harvest, justGot, onTake }: { event: Se
           {word?.picture ? <KidsFigure word={word} size={48} /> : <span className="play-st-harvest-blank" aria-hidden="true" />}
           <b lang="en">{entry.word}</b>
           {entry.claimed && sticker
-            ? <span className="play-st-got" data-pop={justGot === entry.key || undefined}><StickerArt sticker={sticker} index={entry.index ?? 0} size={18} /><span className="break-keep">{sticker.ko} 받음</span></span>
+            ? <span className="play-st-got" data-pop={justGot === entry.key || undefined}><StickerArt sticker={sticker} index={entry.index ?? 0} size={18} /><span>{sticker.en}</span></span>
             : entry.learned && sticker && entry.key
-              ? <button type="button" className="play-st-take play-st-harvest-take break-keep" onClick={() => onTake(entry.key!, entry.index!)} aria-label={`${entry.word} 기억했어요 — ${sticker.ko} 스티커 받기`}>스티커 받기</button>
-              : <small className="break-keep">{entry.learned ? <><Check size={14} aria-hidden="true" /> 기억했어요</> : '아직 연습 중'}</small>}
+              ? <button type="button" className="play-st-take play-st-harvest-take" onClick={() => onTake(entry.key!, entry.index!)} aria-label={`I know ${entry.word}! Take the ${sticker.en} sticker`}>Take sticker</button>
+              : <small>{entry.learned ? <><Check size={14} aria-hidden="true" /> I know it</> : 'Practicing'}</small>}
         </li>
       })}
     </ul>
   </section>
 }
 
-const STAGE_LABEL = (grade: number) => STAGE_NAMES[grade - 1] ?? ''
 
 /**
  * 시즌 공연 무대: 이번 시즌에 새로 기억한 낱말(시즌 시작 스냅샷 대비 learnedWords 증가)로만 오르는 상위 등급 셋.
@@ -681,40 +707,40 @@ function SeasonStagePanel({ event, stage, justGot, onTake }: { event: SeasonEven
   const count = stage.newWords ?? 0
   const next = stage.tiers.find(tier => !tier.reached && !tier.claimed)
   const lit = stage.tiers.filter(tier => tier.reached || tier.claimed).length
-  return <section className="play-st-stage" aria-labelledby={titleId} data-lit={lit}>
+  return <section className="play-st-stage" lang="en" aria-labelledby={titleId} data-lit={lit}>
     <div className="play-st-stage-scene" aria-hidden="true">
       <span className="play-st-spot" />
       <span className="play-st-curtain" data-side="left" />
       <span className="play-st-curtain" data-side="right" />
       <span className="play-st-stage-steps">{stage.tiers.map(tier => <i key={tier.grade} data-on={tier.reached || tier.claimed || undefined} />)}</span>
     </div>
-    <p className="play-st-stage-head break-keep" id={titleId}>
-      <Drama size={20} aria-hidden="true" /><b>시즌 공연 무대</b>
-      {stage.newWords !== null && <strong>새로 기억한 낱말 {stage.newWords}개</strong>}
+    <p className="play-st-stage-head" id={titleId}>
+      <Drama size={20} aria-hidden="true" /><b>Season stage</b>
+      {stage.newWords !== null && <strong>New words {stage.newWords}</strong>}
       <small>
-        {stage.newWords === null ? '낱말 기록이 생기면, 이번 시즌에 새로 기억한 낱말로 무대가 열려요' : '놀이 시간이나 들른 날이 아니라, 이번 시즌에 새로 기억한 낱말로만 올라가요'}
-        {stage.personal ? ' · 내 기억 속도에 맞춘 목표예요' : ''}
+        {stage.newWords === null ? 'Learn new words to open the stage' : 'New words you remember take you up'}
+        {stage.personal ? ' · Made for me' : ''}
       </small>
     </p>
-    {stage.newWords !== null && <span className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={top} aria-valuenow={Math.min(count, top)} aria-label={`공연 등급 — 새로 기억한 낱말 ${Math.min(count, top)}/${top}개`}>
+    {stage.newWords !== null && <span className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={top} aria-valuenow={Math.min(count, top)} aria-label="Stage: new words">
       <i style={{ width: `${Math.min(1, count / Math.max(1, top)) * 100}%` }} />
     </span>}
     <ol className="play-st-stage-tiers">
       {stage.tiers.map(tier => {
-        const label = rewardLabel(event, tier.reward, decorName)
+        const label = rewardLabel(event, tier.reward)
         const ready = tier.reached && !tier.claimed
         return <li key={tier.grade} data-phase={tier.claimed ? 'claimed' : ready ? 'ready' : tier === next && stage.newWords !== null ? 'next' : 'locked'} data-reward-key={tier.key}>
           <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={tier.reward} /></span>
           <span className="play-st-tier-text">
-            <b className="play-st-name break-keep">{tier.grade}등급 · {tier.name}</b>
-            <small className="play-st-at break-keep">새로 기억한 낱말 {tier.at}개 · {label}</small>
+            <b className="play-st-name">{STAGE_LABEL(tier.grade)}</b>
+            <small className="play-st-at">{tier.at} new words · {label}</small>
           </span>
           {tier.claimed
-            ? <span className="play-st-got" data-pop={justGot === tier.key || undefined}><Check size={16} aria-hidden="true" /> 받음</span>
+            ? <span className="play-st-got" data-pop={justGot === tier.key || undefined}><Check size={16} aria-hidden="true" /> Got it</span>
             : ready
-              ? <button type="button" className="play-st-take" onClick={() => onTake(tier)} aria-label={`공연 ${tier.grade}등급 ${tier.name} ${label} 받기`}>받기</button>
-              : <span className="play-st-wait break-keep" data-next={tier === next && stage.newWords !== null ? true : undefined}>
-                <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></>
+              ? <button type="button" className="play-st-take" onClick={() => onTake(tier)} aria-label={`Take ${STAGE_LABEL(tier.grade)}: ${label}`}>Take</button>
+              : <span className="play-st-wait" data-next={tier === next && stage.newWords !== null ? true : undefined}>
+                <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">Locked</span></>
               </span>}
         </li>
       })}
@@ -730,27 +756,27 @@ function SeasonRecap({ event, album, stamps, stage }: { event: SeasonEvent; albu
   const titleId = `play-st-recap-${event.id}`
   const stickers = album.collected.map(index => ({ index, sticker: SEASON_STICKERS[event.id][index] })).filter((entry): entry is { index: number; sticker: SeasonSticker } => Boolean(entry.sticker))
   const grown = stage.newWords !== null && stage.newWords > 0
-  return <section className="play-st-recap" aria-labelledby={titleId}>
-    <p className="play-st-recap-head break-keep" id={titleId}>
-      <Sparkles size={20} aria-hidden="true" /><b>{event.name} 돌아보기</b>
-      <small>붙인 스티커를 누르면 영어로 들려줘요</small>
+  return <section className="play-st-recap" lang="en" aria-labelledby={titleId}>
+    <p className="play-st-recap-head" id={titleId}>
+      <Sparkles size={20} aria-hidden="true" /><b>{EVENT_EN[event.id]}: look back</b>
+      <small>Tap a sticker to hear it</small>
     </p>
-    <p className="play-st-recap-words break-keep" data-grown={grown || undefined}>
-      {grown ? <><BookOpen size={20} aria-hidden="true" /> 이번 시즌 새로 기억한 낱말 <strong>{stage.newWords}개</strong></> : <><Sprout size={20} aria-hidden="true" /> 새 낱말은 다음 시즌에 함께 키워요</>}
+    <p className="play-st-recap-words" data-grown={grown || undefined}>
+      {grown ? <><BookOpen size={20} aria-hidden="true" /> New words this season <strong>{stage.newWords}</strong></> : <><Sprout size={20} aria-hidden="true" /> More new words next season!</>}
     </p>
     {stickers.length > 0
-      ? <ul className="play-st-recap-stickers" aria-label="이번 시즌에 붙인 스티커">
+      ? <ul className="play-st-recap-stickers" aria-label="My stickers this season">
         {stickers.map(({ index, sticker }) => <li key={index}>
-          <button type="button" onClick={() => speakEnglish(sticker.en)} aria-label={`${sticker.en}, ${sticker.ko} — 영어로 듣기`}>
+          <button type="button" onClick={() => speakEnglish(sticker.en)} aria-label={`Play ${sticker.en}`}>
             <StickerArt sticker={sticker} index={index} size={26} />
           </button>
         </li>)}
       </ul>
-      : <small className="play-st-recap-empty break-keep">스티커는 다음 시즌 앨범에서 함께 모아요</small>}
+      : <small className="play-st-recap-empty">More stickers next season!</small>}
     <ul className="play-st-recap-facts">
-      <li><Sticker size={16} aria-hidden="true" /><span className="break-keep">스티커 {stickers.length}장</span></li>
-      <li><Stamp size={16} aria-hidden="true" /><span className="break-keep">{STAMP_NAME[event.id]} 도장 {stamps}개</span></li>
-      <li><Drama size={16} aria-hidden="true" /><span className="break-keep">{stage.grade > 0 ? `공연 등급 ${STAGE_LABEL(stage.grade)}` : '다음 무대를 기다려요'}</span></li>
+      <li><Sticker size={16} aria-hidden="true" /><span>Stickers {stickers.length}</span></li>
+      <li><Stamp size={16} aria-hidden="true" /><span>{STAMP_EN[event.id]} stamps {stamps}</span></li>
+      <li><Drama size={16} aria-hidden="true" /><span>{stage.grade > 0 ? STAGE_LABEL(stage.grade) : 'Next stage soon'}</span></li>
     </ul>
   </section>
 }
@@ -825,17 +851,17 @@ function SeasonChantCard({ event, chant, week }: { event: SeasonEvent; chant: Se
     step(0)
   }
   if (!chant.unlocked) {
-    return <section className="play-st-chant" data-locked aria-labelledby={titleId}>
-      <p className="play-st-chant-head break-keep" id={titleId}>
-        <Lock size={18} aria-hidden="true" /><b>시즌 낱말 챈트</b>
-        <small>{week >= chant.week ? '축제 주간이에요! 이번 주 보상 길 4단을 받으면 열려요' : `마지막 주(${chant.week}주) 축제 주간에 보상 길 4단을 받으면 열려요`}</small>
+    return <section className="play-st-chant" lang="en" data-locked aria-labelledby={titleId}>
+      <p className="play-st-chant-head" id={titleId}>
+        <Lock size={18} aria-hidden="true" /><b>Season chant</b>
+        <small>{week >= chant.week ? 'Festival week! Take step 4 to open it' : 'Opens in festival week'}</small>
       </p>
     </section>
   }
-  return <section className="play-st-chant" aria-labelledby={titleId}>
-    <p className="play-st-chant-head break-keep" id={titleId}>
-      <Music2 size={20} aria-hidden="true" /><b>시즌 낱말 챈트</b>
-      <small>박자에 맞춰 듣고 따라 말해요 · 노래한 뒤 방금 부른 낱말을 한 번 골라요</small>
+  return <section className="play-st-chant" lang="en" aria-labelledby={titleId}>
+    <p className="play-st-chant-head" id={titleId}>
+      <Music2 size={20} aria-hidden="true" /><b>Season chant</b>
+      <small>Listen to the beat and say it. Then pick the word</small>
     </p>
     <ul className="play-st-chant-list">
       {groups.map((words, index) => {
@@ -849,26 +875,26 @@ function SeasonChantCard({ event, chant, week }: { event: SeasonEvent; chant: Se
           </div>
           <div className="play-st-chant-tools">
             {beat?.group === index
-              ? <button type="button" className="play-st-replay break-keep" onClick={() => { stopBeat(); audio.stop() }}>멈추기</button>
-              : <button type="button" className="play-st-primary break-keep" onClick={() => sing(index)} aria-label={`${words.map(word => word.word).join(', ')} 챈트 박자 맞춰 듣기`}><Volume2 size={20} aria-hidden="true" /> 박자 맞춰 듣기</button>}
+              ? <button type="button" className="play-st-replay" onClick={() => { stopBeat(); audio.stop() }}>Stop</button>
+              : <button type="button" className="play-st-primary" onClick={() => sing(index)} aria-label={`Chant to the beat: ${words.map(word => word.word).join(', ')}`}><Volume2 size={20} aria-hidden="true" /> Beat</button>}
             <ChantSingAlong words={words} play={src => { stopBeat(); markSung(index); void audio.play(src) }} stop={audio.stop} playingAudio={audio.activeSrc} audioPosition={audio.position} />
           </div>
-          {beat?.group === index && <p className="play-st-chant-now break-keep" role="status">따라 말해요: <b lang="en">{words[chantBeats(words.length)[beat.step]].word}</b></p>}
+          {beat?.group === index && <p className="play-st-chant-now" role="status">Say: <b lang="en">{words[chantBeats(words.length)[beat.step]].word}</b></p>}
           {made && sung.includes(index) && !open && !asked.includes(index) && beat?.group !== index
-            && <button type="button" className="play-st-primary play-st-chant-ask break-keep" onClick={() => openQuiz(index)}><Headphones size={20} aria-hidden="true" /> 방금 노래한 낱말 고르기</button>}
+            && <button type="button" className="play-st-primary play-st-chant-ask" onClick={() => openQuiz(index)}><Headphones size={20} aria-hidden="true" /> Pick the word</button>}
           {open && made && <div className="play-st-chant-quiz" data-done={open.done || undefined}>
-            <p className="play-st-words-step break-keep" role="status">
-              {open.done ? <><Check size={18} aria-hidden="true" /> 맞았어요! 방금 노래한 낱말 <b lang="en">{made.target.word}</b></> : open.miss ? '다시 들어 볼까요? 다른 그림이에요' : '방금 노래한 낱말이에요. 소리를 듣고 맞는 그림을 골라요'}
+            <p className="play-st-words-step" role="status">
+              {open.done ? <><Check size={18} aria-hidden="true" /> Right! <b lang="en">{made.target.word}</b></> : open.miss ? 'Listen again. Try another picture' : 'Listen and pick the picture'}
             </p>
             {!open.done && <div className="play-st-words-tools">
-              <button type="button" className="play-st-replay break-keep" onClick={() => { void audio.play(made.target.audio) }}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>
+              <button type="button" className="play-st-replay" onClick={() => { void audio.play(made.target.audio) }}><Volume2 size={20} aria-hidden="true" /> Again</button>
             </div>}
-            <div className="play-st-choices" role="group" aria-label="방금 노래한 낱말 그림 고르기">
-              {made.choices.map(word => <button key={word.word} type="button" disabled={open.done} data-miss={open.miss === word.word || undefined} data-hit={open.done && word.word === made.target.word ? true : undefined} onClick={() => pickQuiz(index, word)} aria-label={word.ko}>
+            <div className="play-st-choices" role="group" aria-label="Pick the picture">
+              {made.choices.map((word, at) => <button key={word.word} type="button" disabled={open.done} data-miss={open.miss === word.word || undefined} data-hit={open.done && word.word === made.target.word ? true : undefined} data-word={word.word} onClick={() => pickQuiz(index, word)} aria-label={`Picture ${at + 1}`}>
                 <KidsFigure word={word} size={84} />
               </button>)}
             </div>
-            {open.recorded !== null && <small className="play-st-recorded break-keep"><Check size={14} aria-hidden="true" /> 처음 고른 답을 낱말 기록에 남겼어요</small>}
+            {open.recorded !== null && <small className="play-st-recorded"><Check size={14} aria-hidden="true" /> Saved to my words</small>}
           </div>}
         </li>
       })}
@@ -918,40 +944,40 @@ function SeasonWords({ event, week, learnedWords, knownWords }: { event: SeasonE
       timer.current = setTimeout(() => { void audio.play(words[next].audio) }, 650)
     }
   }
-  return <section className="play-st-words" aria-labelledby={titleId}>
-    <p className="play-st-words-head break-keep" id={titleId}>
-      <Headphones size={20} aria-hidden="true" /><b>{week}주째 시즌 낱말</b>
-      {record && <strong className="play-st-words-known">기억해요 {knownCount}/{words.length}</strong>}
-      <small>{record ? '「기억해요」는 낱말 기록에서 와요' : '낱말 3개를 듣고 그림을 골라요'} · {recall ? '낱말마다 처음 고른 답이 낱말 기록에 남아요' : '연습이라 기록에 넣지 않아요'} · 다음 주에 새 낱말로 바뀌어요</small>
+  return <section className="play-st-words" lang="en" aria-labelledby={titleId}>
+    <p className="play-st-words-head" id={titleId}>
+      <Headphones size={20} aria-hidden="true" /><b>Week {week} words</b>
+      {record && <strong className="play-st-words-known">I know {knownCount}</strong>}
+      <small>Listen and pick the picture{recall ? ' · Your first pick is saved' : ' · Just practice'} · New words next week</small>
     </p>
-    {record && <ul className="play-st-words-record" aria-label="이번 주 시즌 낱말 기록">
+    {record && <ul className="play-st-words-record" aria-label="My season words this week">
       {words.map(word => {
         const known = record.find(entry => entry.word === word.word)?.known ?? false
         return <li key={word.word} data-known={known || undefined}>
           <b lang="en">{word.word}</b>
-          <small className="break-keep">{known ? <><Check size={14} aria-hidden="true" /> 기억해요</> : '아직 연습 중'}</small>
+          <small>{known ? <><Check size={14} aria-hidden="true" /> I know it</> : 'Practicing'}</small>
         </li>
       })}
     </ul>}
-    {step === null && <button type="button" className="play-st-primary break-keep" onClick={start}><Volume2 size={20} aria-hidden="true" /> 듣고 시작하기</button>}
+    {step === null && <button type="button" className="play-st-primary" onClick={start}><Volume2 size={20} aria-hidden="true" /> Listen and start</button>}
     {target && step !== null && <>
-      <p className="play-st-words-step break-keep" role="status">{step + 1} / {words.length} · {miss ? '다시 들어 볼까요? 다른 그림이에요' : '소리를 듣고 맞는 그림을 골라요'}</p>
+      <p className="play-st-words-step" role="status">Word {step + 1} · {miss ? 'Listen again. Try another picture' : 'Listen and pick the picture'}</p>
       <div className="play-st-words-tools">
-        <button type="button" className="play-st-replay break-keep" onClick={() => { void audio.play(target.audio) }}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>
-        {audio.failed && <span className="play-st-words-fail break-keep">소리가 나지 않았어요. 다시 듣기를 눌러 주세요</span>}
+        <button type="button" className="play-st-replay" onClick={() => { void audio.play(target.audio) }}><Volume2 size={20} aria-hidden="true" /> Again</button>
+        {audio.failed && <span className="play-st-words-fail">No sound. Tap Again</span>}
       </div>
-      <div className="play-st-choices" role="group" aria-label="그림 고르기">
-        {practiceChoices(words, step).map(word => <button key={word.word} type="button" data-miss={miss === word.word || undefined} onClick={() => pick(word)} aria-label={word.ko}>
+      <div className="play-st-choices" role="group" aria-label="Pick the picture">
+        {practiceChoices(words, step).map((word, at) => <button key={word.word} type="button" data-miss={miss === word.word || undefined} data-word={word.word} onClick={() => pick(word)} aria-label={`Picture ${at + 1}`}>
           <KidsFigure word={word} size={92} />
         </button>)}
       </div>
     </>}
     {step !== null && step >= words.length && <div className="play-st-words-done" role="status">
-      <p className="break-keep"><Check size={18} aria-hidden="true" /> 다 들었어요! 이번 주 시즌 낱말</p>
-      <ul>{words.map(word => <li key={word.word} data-recorded={recorded.includes(word.word) || undefined}><KidsFigure word={word} size={56} /><b lang="en">{word.word}</b><small className="break-keep">{word.ko}</small>
-        {recorded.includes(word.word) && <small className="play-st-recorded break-keep"><Check size={14} aria-hidden="true" /> 기록됨</small>}
+      <p><Check size={18} aria-hidden="true" /> All done! This week&apos;s words</p>
+      <ul>{words.map(word => <li key={word.word} data-recorded={recorded.includes(word.word) || undefined}><KidsFigure word={word} size={56} /><b lang="en">{word.word}</b>
+        {recorded.includes(word.word) && <small className="play-st-recorded"><Check size={14} aria-hidden="true" /> Saved</small>}
       </li>)}</ul>
-      <button type="button" className="play-st-replay break-keep" onClick={start}><RotateCcw size={18} aria-hidden="true" /> 한 번 더</button>
+      <button type="button" className="play-st-replay" onClick={start}><RotateCcw size={18} aria-hidden="true" /> Once more</button>
     </div>}
   </section>
 }
