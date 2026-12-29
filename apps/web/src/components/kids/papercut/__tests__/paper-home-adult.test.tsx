@@ -21,6 +21,8 @@ const mocks = vi.hoisted(() => ({ play: vi.fn(), stop: vi.fn(), track: vi.fn() }
 vi.mock('../../useKidsAudio', () => ({ useKidsAudio: () => ({ ...mocks, retry: vi.fn(), failed: false, playing: false, activeSrc: null, position: null }) }))
 vi.mock('@/lib/analytics/client', () => ({ track: mocks.track }))
 vi.mock('next/image', () => ({ default: ({ src, alt, className }: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement('img', { src, alt: alt ?? '', className }) }))
+// R64 보호자 재확인: 기록은 서버 권한이 있을 때만 열린다 — 이 시험은 문 → 관문 → 리포트 흐름만 보므로 살아 있는 권한으로 둔다
+vi.mock('@/lib/play-port/guardian-grant', () => ({ guardianGrantActive: async () => true, openGuardianGrant: async () => ({ ok: true, expiresAt: 0 }), dropGuardianGrant: async () => undefined }))
 vi.mock('next/link', () => ({ default: ({ children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a> }))
 
 const audio = '/kids/media/test/audio.mp3'

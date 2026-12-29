@@ -5,7 +5,8 @@
 //  ② 아이 화면 글에 남은 날 · 마감 · 「N개 더 모으면」 같은 다음 보상까지의 차이가 없다(components/kids 전체 + lib/play-content).
 //  ③ 검수에서 지적된 성장 탭 제목 · 상태 문구가 한국어로 돌아오지 않는다.
 import path from 'node:path'
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { describe, expect, it } from 'vitest'
 import { a11yKoreanIn, componentFiles, gapTextIn, visibleKoreanIn } from './child-text-scan'
 
@@ -14,17 +15,17 @@ const KIDS = path.resolve(__dirname, '..')
 const LIB = path.resolve(__dirname, '../../../lib/play-content')
 
 /** 화면 읽기 한국어가 0 인 아이 화면 */
-const A11Y_CLEAN = ['PlayGrowthTree.tsx', 'PlayCompanions.tsx']
+const A11Y_CLEAN = ['PlayGrowthTree.tsx', 'PlayCompanions.tsx', 'PlayHome.tsx', 'PlayMarket.tsx', 'PlayMuseum.tsx', 'activities/MottoActivity.tsx', 'papercut/PaperHome.tsx', 'PlayExpedition.tsx', 'PlaySeasonTrack.tsx']
 /** 아직 남은 화면 — 한국어 조각 수의 상한(2026-12-29 기준). 고치면 낮추고, 0 이 되면 A11Y_CLEAN 으로 옮긴다 */
-const A11Y_PENDING: Record<string, number> = {
-  'PlayHome.tsx': 76, 'PlayMarket.tsx': 46, 'PlayExpedition.tsx': 80, 'PlaySeasonTrack.tsx': 47, 'PlayMuseum.tsx': 16,
-  'activities/MottoActivity.tsx': 25, 'papercut/PaperHome.tsx': 10,
-}
+const A11Y_PENDING: Record<string, number> = {}
 
 describe('검수 08 — 화면 읽기 이름 · 읽기 전용 칸의 한국어', () => {
   it('검사기가 aria-label 과 kids-sr 안의 한국어를 실제로 찾는다', () => {
-    expect(a11yKoreanIn(path.join(KIDS, 'PlayHome.tsx'), REPO).some(hit => hit.text.startsWith('aria-label'))).toBe(true)
-    expect(a11yKoreanIn(path.join(KIDS, 'PlayMarket.tsx'), REPO).some(hit => hit.text.startsWith('sr-only'))).toBe(true)
+    const fixture = path.join(mkdtempSync(path.join(tmpdir(), 'a11y-scan-')), 'Fixture.tsx')
+    writeFileSync(fixture, 'export const A = () => <button aria-label="질문 듣기"><span className="kids-sr">읽어 주기</span></button>')
+    const found = a11yKoreanIn(fixture, REPO)
+    expect(found.some(hit => hit.text.startsWith('aria-label'))).toBe(true)
+    expect(found.some(hit => hit.text.startsWith('sr-only'))).toBe(true)
   })
 
   it('다 고친 성장 탭 화면에는 화면 읽기 한국어가 없다', () => {
