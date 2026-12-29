@@ -128,3 +128,10 @@
 - 약한 쪽: l11-u6 p1 · p6 아빠를 잎귀 · 콧수염 · 청록 셔츠로 7쪽 참조와 맞춰 다시(통과), outside-review p6 「I am cold」 를 눈 내리는 파란 풍경 · 떠는 핍으로 다시 — PLAY_LATER 에서 해당 줄 뺌.
 - 원본 `C:/vf-raw/keeper/`(ref · sheet; 고치기 전 `*.r0.png`).
 - 진행 중(다음 묶음 기록): 낱말 그림 484장 애니 결 · 친구 눈 감은 모습 60장. 친구 책 쪽 그림은 `PLAY_FRIEND_BOOKS_ISL1.json` 이 아직 안 올라와 대기.
+
+## 2026-12-29 (조율 09:20 묶음 2) — 낱말 그림 484장 애니 결 · 친구 눈 감은 모습 60장
+- 낱말 그림: 섬 1 나머지 + 섬 2~6 전부를 옛 그림을 뜻 참고로 투명 바탕 애니 결로 다시(`words-anime/gen.py` · 견본 20장 포함 503장 전달) → `papercut/words-anime/<낱말>.webp`(낱말 묶음) · `words-anime/<묶음>/<낱말>.webp`(word-island 173 · sentence-island 45 · story-island 106 · phonics-island 107). 옛 그림은 그대로. 폴더 이름은 이쪽 제안.
+- 다른 모델(Opus) 묶음별 한 번: 탈락 22장(낱말 점 타일이 과일로, 물감 얼룩+붓이 우산 · 풍선으로, 방향 화살표 사라짐, 흰 얼룩, shark 가 알려진 상어 캐릭터 연상 등) → `words-anime/fixes.json` 로 한 번씩 고침, 눈 확인 통과. 알려진 캐릭터 연상: princess 흰 고양이(→ 갈색 곰 공주로 고침) · shark(→ 회색 사실풍으로 고침).
+- red(물감 얼룩)는 한 번 고쳐도 가운데 흰 구멍이 남아 전달하지 않음 → PLAY_LATER(옛 `papercut/words/red.webp` 사용).
+- 친구 눈 감은 모습 60장(30명 × 2단계): rest 낱장을 참조로 같은 몸짓 · 크기에서 눈만 감게(`friend-closed/gen.py`, rest 와 같은 상자로 `deliver.py`) → `papercut/friend/<이름>/<a|b>-closed.webp` 640². Opus 55/60 통과, lod-a · lod-b · vun-b · wem-b · fen-a(한쪽 눈이 떠 보임)를 두 눈 모두 감도록 한 번 고침 → 눈 확인 통과(작은 낱장은 확대 확인 못 함).
+- 원본 `C:/vf-raw/words-anime` · `C:/vf-raw/friend-closed`(고치기 전 `*.r0.png`). 친구 책 쪽 그림은 `PLAY_FRIEND_BOOKS_ISL1.json` 이 아직 안 올라와 대기.
