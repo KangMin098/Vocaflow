@@ -51,6 +51,7 @@ import wimA from './wim-a.webp'
 import zigA from './zig-a.webp'
 import zigB from './zig-b.webp'
 import zunA from './zun-a.webp'
+import zunB from './zun-b.webp'
 export const sheets: Record<string, string> = {
   'bim-a': bimA.src ?? String(bimA),
   'bim-b': bimB.src ?? String(bimB),
@@ -104,4 +105,5 @@ export const sheets: Record<string, string> = {
   'zig-a': zigA.src ?? String(zigA),
   'zig-b': zigB.src ?? String(zigB),
   'zun-a': zunA.src ?? String(zunA),
+  'zun-b': zunB.src ?? String(zunB),
 }

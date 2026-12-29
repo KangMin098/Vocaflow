@@ -31,9 +31,9 @@ export function sheetArt(name: string, form: BuddyForm = 'a'): SheetArt | null {
 let blinkOn = false
 export function setFriendBlink(on: boolean): void { blinkOn = on }
 export const closedArt = (a: Pick<SheetArt, 'friend' | 'form'>): string => `/kids/papercut/friend/${a.friend}/${a.form}-closed.webp`
-/** 깜박임: 쉬는 낱장에서만, 2.8~5초마다 0.13초. t 는 장면 시각(초) — 다음 깜박일 때를 돌려준다 */
+/** 깜박임: 쉬는 낱장에서만, 3~5초마다 0.13초. t 는 장면 시각(초) — 다음 깜박일 때를 돌려준다 */
 export const BLINK_LEN = 0.13
-export const nextBlinkAfter = (t: number, seed: number): number => t + 2.8 + (((seed * 9301 + Math.floor(t * 1000) * 49297) % 233280) / 233280) * 2.2
+export const nextBlinkAfter = (t: number, seed: number): number => t + 3 + (((seed * 9301 + Math.floor(t * 1000) * 49297) % 233280) / 233280) * 2
 
 const GO = moves as unknown as Partial<Raw>
 export function moveArt(name: string, form: BuddyForm = 'a'): SheetArt | null { const r = (GO[name] as Partial<Raw[string]> | undefined)?.[form]; return r ? { friend: name, form, sheet: sheets[name + '-' + form], size: [r[0], r[1]], frames: r[2] } : null }

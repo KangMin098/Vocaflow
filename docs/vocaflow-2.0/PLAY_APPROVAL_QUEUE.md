@@ -720,3 +720,9 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 
 - `video/play-motion/codex-motion/bcd4333af5b9b378/friend-two-ways.mp4`
 - `video/play-motion/codex-motion/82f70e5ee485d3eb/friends-isl1.mp4`
+
+### Codex 움직임 · 개발 Storage 1개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `book-reader-assets/play-motion/codex-motion/50b70fa3110cb885/zun-b.webp`
