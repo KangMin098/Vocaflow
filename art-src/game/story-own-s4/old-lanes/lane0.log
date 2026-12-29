@@ -1,0 +1,23 @@
+ok own4-a-1 5
+ok own4-a-1 6
+ok own4-a-1 7
+ok own4-a-1 8
+ok own4-a-1 9
+ok own4-a-1 10
+ok own4-a-1 11
+ok own4-a-1 12
+ok own4-a-1 13
+ok own4-a-1 14
+ok own4-a-1 15
+ok own4-a-1 16
+FAIL own4-a-1 17
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-a-1-p18.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 30, in <module>
+FAIL own4-a-1 18
+FAIL own4-a-1 19
+FAIL own4-b-1 1
+object address  : 0000017F4F90CEE0
+object refcount : 3
+object type name: OSError
+

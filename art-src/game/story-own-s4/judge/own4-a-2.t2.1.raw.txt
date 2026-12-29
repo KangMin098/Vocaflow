@@ -1,0 +1,11 @@
+[
+  {"n":1,"matches_text":true,"nothing_extra":true,"text_free":true,"no_human":true,"cast_ok":true,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":true,"fix":""},
+  {"n":10,"matches_text":true,"nothing_extra":true,"text_free":true,"no_human":true,"cast_ok":true,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":true,"fix":""},
+  {"n":11,"matches_text":true,"nothing_extra":true,"text_free":true,"no_human":true,"cast_ok":true,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":true,"fix":""},
+  {"n":12,"matches_text":false,"nothing_extra":true,"text_free":true,"no_human":true,"cast_ok":true,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":false,"fix":"Show the woman aboard with Hana and the boy; the sentence has all three on the ferry."},
+  {"n":13,"matches_text":false,"nothing_extra":true,"text_free":true,"no_human":true,"cast_ok":true,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":false,"fix":"Show the boy aboard with Hana and the woman; the sentence has all three on the ferry."},
+  {"n":14,"matches_text":true,"nothing_extra":true,"text_free":true,"no_human":true,"cast_ok":true,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":true,"fix":""},
+  {"n":15,"matches_text":false,"nothing_extra":true,"text_free":true,"no_human":true,"cast_ok":true,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":false,"fix":"Include the boy on the ferry with Hana and the woman as everybody reaches shore and cheers."},
+  {"n":16,"matches_text":false,"nothing_extra":false,"text_free":true,"no_human":true,"cast_ok":false,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":false,"fix":"Show the two duck sisters hugging; keep the fox boy separate, and show Hana thanking the neighbors beside the opened soup pot."},
+  {"n":17,"matches_text":true,"nothing_extra":true,"text_free":true,"no_human":true,"cast_ok":true,"stage_consistent":true,"felt_style":true,"full_bleed":true,"pass":true,"fix":""}
+]

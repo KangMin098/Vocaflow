@@ -1,0 +1,50 @@
+ok own4-c-3 1
+ok own4-c-3 2
+ok own4-c-3 3
+ok own4-c-3 4
+FAIL own4-c-3 5
+FAIL own4-c-3 6
+FAIL own4-c-3 7
+FAIL own4-c-3 8
+ok own4-c-3 9
+ok own4-c-3 10
+FAIL own4-c-3 11
+ok own4-c-3 12
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-c-3-p13.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 30, in <module>
+    pf=f'{HERE}/logs/{bid}-p{n}.prompt.txt'; open(pf,'w',encoding='utf8').write(prompt); log=f'{HERE}/logs/{bid}-p{n}.log'; t0=time.time()
+OSError: [Errno 28] No space left on device
+FAIL own4-c-3 13
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-c-3-p14.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 30, in <module>
+    pf=f'{HERE}/logs/{bid}-p{n}.prompt.txt'; open(pf,'w',encoding='utf8').write(prompt); log=f'{HERE}/logs/{bid}-p{n}.log'; t0=time.time()
+OSError: [Errno 28] No space left on device
+FAIL own4-c-3 14
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-c-3-p15.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 30, in <module>
+    pf=f'{HERE}/logs/{bid}-p{n}.prompt.txt'; open(pf,'w',encoding='utf8').write(prompt); log=f'{HERE}/logs/{bid}-p{n}.log'; t0=time.time()
+OSError: [Errno 28] No space left on device
+FAIL own4-c-3 15
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-c-3-p16.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 30, in <module>
+    pf=f'{HERE}/logs/{bid}-p{n}.prompt.txt'; open(pf,'w',encoding='utf8').write(prompt); log=f'{HERE}/logs/{bid}-p{n}.log'; t0=time.time()
+OSError: [Errno 28] No space left on device
+FAIL own4-c-3 16
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-c-3-p17.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 30, in <module>
+    pf=f'{HERE}/logs/{bid}-p{n}.prompt.txt'; open(pf,'w',encoding='utf8').write(prompt); log=f'{HERE}/logs/{bid}-p{n}.log'; t0=time.time()
+OSError: [Errno 28] No space left on device
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/gen-runs.jsonl' mode='a' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 35, in <module>
+    open(f'{HERE}/gen-runs.jsonl','a',encoding='utf8').write(json.dumps({'book':bid,'page':n,'sec':round(time.time()-t0,1),'ok':bool(img),'fix':bool(fx)},ensure_ascii=False)+'\n')
+OSError: [Errno 28] No space left on device
+FAIL own4-c-3 17
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-c-3-p18.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+FAIL own4-c-3 18

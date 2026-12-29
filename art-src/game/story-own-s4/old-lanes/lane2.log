@@ -1,0 +1,17 @@
+ok own4-a-3 4
+ok own4-a-3 5
+ok own4-a-3 6
+ok own4-a-3 7
+ok own4-a-3 8
+ok own4-a-3 9
+ok own4-a-3 10
+ok own4-a-3 11
+ok own4-a-3 12
+ok own4-a-3 13
+ok own4-a-3 14
+ok own4-a-3 15
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-a-3-p16.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 30, in <module>
+    pf=f'{HERE}/logs/{bid}-p{n}.prompt.txt'; open(pf,'w',encoding='utf8').write(prompt); log=f'{HERE}/logs/{bid}-p{n}.log'; t0=time.time()
+FAIL own4-a-3 16

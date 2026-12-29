@@ -1,0 +1,16 @@
+ok own4-a-2 5
+ok own4-a-2 6
+ok own4-a-2 7
+ok own4-a-2 8
+ok own4-a-2 9
+ok own4-a-2 10
+ok own4-a-2 11
+ok own4-a-2 12
+ok own4-a-2 13
+ok own4-a-2 14
+Exception ignored while finalizing file <_io.TextIOWrapper name='D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-world-b\\art-src\\game\\story-own-s4/logs/own4-a-2-p15.prompt.txt' mode='w' encoding='utf8'>:
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-own-s4\gen.py", line 30, in <module>
+    pf=f'{HERE}/logs/{bid}-p{n}.prompt.txt'; open(pf,'w',encoding='utf8').write(prompt); log=f'{HERE}/logs/{bid}-p{n}.log'; t0=time.time()
+OSError: [Errno 28] No space left on device
+

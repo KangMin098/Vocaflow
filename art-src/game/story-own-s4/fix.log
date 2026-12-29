@@ -1,0 +1,49 @@
+ok own4-c-3 7
+ok own4-d-3 9
+ok own4-d-1 11
+ok own4-d-1 18
+ok own4-a-2 15
+ok own4-a-2 16
+ok own4-a-2 17
+ok own4-a-2 18
+ok own4-a-2 19
+ok own4-c-2 4
+ok own4-c-2 5
+ok own4-c-2 9
+ok own4-c-2 12
+FAIL own4-c-2 16
+ok own4-c-2 17
+ok own4-c-2 18
+ok own4-b-2 7
+ok own4-b-2 9
+ok own4-b-2 10
+ok own4-b-2 11
+ok own4-b-2 12
+ok own4-b-2 13
+ok own4-b-2 14
+ok own4-b-2 15
+ok own4-b-2 16
+ok own4-b-2 17
+ok own4-b-2 18
+FAIL own4-d-2 2
+ok own4-d-2 3
+ok own4-d-2 5
+ok own4-d-2 6
+ok own4-d-2 8
+ok own4-d-2 9
+ok own4-d-2 14
+221 checked 12 problems
+own4-a-3/p11 ['위쪽 색이 1쪽과 다름(130)']
+own4-a-3/p12 ['위쪽 색이 1쪽과 다름(128)']
+own4-b-3/p4 ['위쪽 색이 1쪽과 다름(128)']
+own4-b-3/p5 ['위쪽 색이 1쪽과 다름(171)']
+own4-b-3/p6 ['위쪽 색이 1쪽과 다름(171)']
+own4-b-3/p7 ['위쪽 색이 1쪽과 다름(170)']
+own4-d-2/p11 ['위쪽 색이 1쪽과 다름(158)']
+own4-d-2/p12 ['위쪽 색이 1쪽과 다름(153)']
+own4-d-2/p13 ['위쪽 색이 1쪽과 다름(174)']
+own4-d-2/p14 ['위쪽 색이 1쪽과 다름(118)']
+own4-d-2/p7 ['위쪽 색이 1쪽과 다름(113)']
+own4-d-2/p8 ['위쪽 색이 1쪽과 다름(117)']
+221 pages
+FIXEND
