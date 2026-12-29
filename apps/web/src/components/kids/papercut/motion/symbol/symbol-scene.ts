@@ -14,7 +14,7 @@ import type { SceneContext } from '../PixiStage'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
 import { pipRig } from '../rig/pip-rig'
 import { TRICK_ATLAS, trickActor } from '../grow/trick-actor'
-import { castSheet, groupOf } from '../grow/cast'
+import { artSheet, groupOf } from '../grow/cast'
 import { companions, leadNow } from '../grow/growth'
 import { finale, finaleMates, type Ending } from '../grow/finale'
 import { glad, rest } from '../grow/stances'
@@ -50,7 +50,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   // 섬의 단계(PLAY_DESIGN_BASELINE 「세계도 함께 오른다」): 2 = 땅에 드리운 그림자와 따라 도는 소품 · 3 = 빛이 한 번 훑고, 어두우면 창에 불이 든다. 길이는 같다
   const tier = worldTier(input.island), air = airNow(), W = (n: string) => `/kids/papercut/world/${n}.webp`, peak = groundMark(A.sky), extra = tier === 1 ? [] : input.island === 4 ? [W('prop-pinwheel')] : input.island === 6 ? [W('prop-lamp'), W('light')] : []
   // 앞선 주인공들은 떠나지 않는다: 유닛을 마칠 때마다 「나」의 곁에서 같이 기뻐한다
-  const by = companions(); await PIXI.Assets.load([...urls, ...extra, ...(peak ? [peak] : []), ...by.flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))])
+  const by = companions(); await PIXI.Assets.load([...urls, ...extra, ...(peak ? [peak] : []), ...by.flatMap(w => artSheet(w) ?? [])])
   const flatLight = isCut('glow')
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), body = makeBodyKit(PIXI, tex(A.pip)), tools = makeMachineKit(PIXI, tex(A.machine)), sheet = tex(A.atlas)
   const { sky, field, mark } = groundPair(PIXI, tex(A.sky), tex(A.field), peak ? tex(peak) : null)

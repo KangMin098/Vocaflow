@@ -15,6 +15,9 @@ import { PASSAGE_SEQUENCES } from '../../world/passage-scene'
 import { boardTo, onPart, PARTS_DRAWN, STAGES } from '../stages'
 import { TRICK_ATLAS } from '../trick-actor'
 import { learnedTricks, LEVEL_TRICKS, TRICKS } from '../tricks'
+import { paperOnly } from '../../rig/__tests__/paper'
+
+paperOnly()
 
 const T = CURRICULUM_UNITS, all = (f: (u: (typeof T)[number]) => boolean) => new Set(T.filter(f).map(u => u.id))
 describe('지닌 것', () => {

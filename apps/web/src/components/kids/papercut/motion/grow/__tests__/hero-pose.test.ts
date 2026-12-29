@@ -7,6 +7,9 @@ import fits from '../../cast/hero-fit.json'
 import { heroArt, heroMapPip, HERO_POSES, heroPoseUrl } from '../../cast/hero-pose'
 import { WHOS } from '../cast'
 import { setGrowth } from '../growth'
+import { paperOnly } from '../../rig/__tests__/paper'
+
+paperOnly()
 
 afterEach(() => setGrowth({ islandsDone: 0, levelsDone: 0 }))
 describe('멈춘 핍 자리에 지금의 「나」', () => {

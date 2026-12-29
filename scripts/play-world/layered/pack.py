@@ -33,7 +33,7 @@ for n, im, at in arts:
 head = next(t for t in arts if t[0] == 'head'); a = np.array(head[1])[..., 3] > 128; rows = [np.where(r)[0] for r in a]; good = [i for i, r in enumerate(rows) if len(r)]
 mid = float(np.mean([(rows[i].min() + rows[i].max()) / 2 for i in good])); half = [round(float((rows[i].max() - rows[i].min()) / 2), 1) for i in np.linspace(good[0], good[-1], 33).round().astype(int)]
 art = {'sheet': url, 'pins': meta['pins'], 'layers': layers, 'skull': {'mid': round(mid + head[2][0], 1), 'top': good[0] + head[2][1], 'bottom': good[-1] + head[2][1], 'half': half}, 'strands': meta['strands']}
-for k in ('cloth', 'depth'):
+for k in ('cloth', 'depth', 'swing'):
     if k in meta: art[k] = meta[k]
 need = ['head', 'eyes-open', 'eyes-closed', 'mouth-smile', 'mouth-open', 'body'] + [f'{k}-{s}' for k in ('arm', 'leg', 'hand', 'foot') for s in 'lr']; points = ['neck', 'hip', 'eye-l', 'eye-r', 'eye-edge', 'mouth'] + [f'{k}-{s}' for k in ('shoulder', 'elbow', 'wrist', 'thigh', 'knee', 'ankle', 'sole') for s in 'lr'] + [f'{n}-{e}' for n in meta['strands'] for e in ('root', 'tip')]
 for n in need:

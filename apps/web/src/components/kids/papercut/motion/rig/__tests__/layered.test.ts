@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { along, breathe, Curve, lookEye, Strand, turnFace } from '../bend'
 import { artSheet, castSheet } from '../../grow/cast'
 import { checkArt, layeredOf, layerFor, NEEDED_LAYERS, NEEDED_PINS, wearLayered, type LayeredArt } from '../layered-art'
+import { paperOnly } from './paper'
+
+paperOnly()
 
 const layer = { frame: [0, 0, 8, 8], at: [0, 0], size: [8, 8], grid: [1, 1], cells: '1' } as const
 const art: LayeredArt = { sheet: '/x.webp', pins: Object.fromEntries(NEEDED_PINS.map(n => [n, [1, 1] as const])), layers: Object.fromEntries(NEEDED_LAYERS.map(n => [n, layer])), skull: { mid: 0, top: 0, bottom: 1, half: [1, 1] }, strands: {} }

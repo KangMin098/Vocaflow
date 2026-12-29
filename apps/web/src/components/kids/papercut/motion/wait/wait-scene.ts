@@ -11,7 +11,7 @@ import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage } from '../castle/gate-scene'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale } from '../core'
-import { BODY_SHEET, castSheet, groupOf, type Who } from '../grow/cast'
+import { artSheet, BODY_SHEET, groupOf, type Who } from '../grow/cast'
 import { clamp, ease, hump, moveArm, moveReach, rest, sitting, stance } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { pipRig } from '../rig/pip-rig'
@@ -35,7 +35,7 @@ export const conchAt = (t: number): { ear: number; look: number; shake: number }
 export type WaitHandle = SceneHandle & { trying: (on: boolean) => void }
 export async function buildWaitScene(ctx: SceneContext, input: { state: Wait; who: Who; /** 바탕 없이 주인공과 물건만(활동 위에 얹는 작은 자리) */ bare?: boolean }): Promise<WaitHandle> {
   const { PIXI, root, size, reduced } = ctx, { state, who, bare = false } = input, tier = groupOf(who), tw = new Tweens(reduced), sea = state === 'away', dusk = state === 'done'
-  const urls = [...WAIT_ART[state], BODY_SHEET, ...(who === 'pip' ? [] : [castSheet(who)])], hill = new PIXI.Container()
+  const urls = [...WAIT_ART[state], BODY_SHEET, ...(artSheet(who) ? [artSheet(who)!] : [])], hill = new PIXI.Container()
   // 바탕을 못 세워도 주인공은 선다(부모의 종이 바탕이 뒤에 있다)
   const [, place] = await Promise.all([PIXI.Assets.load(urls), bare || sea ? null : buildHomeScene({ ...ctx, root: hill }, { tier, marks: 0, time: dusk ? 'evening' : 'day', clear: true }).catch(() => null)])
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), sp = (u: string, h: number, ax = 0.5, ay = 1) => { const s = new PIXI.Sprite(tex(u)); s.anchor.set(ax, ay); s.scale.set(h / s.texture.height); return s }

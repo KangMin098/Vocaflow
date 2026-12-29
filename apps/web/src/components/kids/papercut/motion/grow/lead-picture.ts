@@ -8,7 +8,7 @@ import { pipRig } from '../rig/pip-rig'
 import fits from '../cast/hero-fit.json'
 import { heroBook, heroStance } from '../cast/hero-stance'
 import type { HeroPose } from '../cast/hero-pose'
-import { BODY_SHEET, castSheet, type Who } from './cast'
+import { artSheet, BODY_SHEET, castSheet, type Who } from './cast'
 import { GEAR_ATLAS, gearTexture } from './gear'
 import { wornKeepsakes, growthNow } from './growth'
 import { stance, type Stance } from './stances'
@@ -28,7 +28,7 @@ async function bake(who: Who, pose: Stance, dressed: boolean): Promise<string | 
   const { PIXI, draw, close } = await open(); clearTimeout(idle)
   // 화면마다 WebGL 을 하나 더 쥐고 있지 않게, 다 구우면 곧 닫는다
   try {
-    await PIXI.Assets.load([BODY_SHEET, GEAR_ATLAS, BOOK, ...(who === 'pip' ? [] : [castSheet(who)])]); const h = 700, k = h / BODY_RIG.height, box = new PIXI.Container(), P = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)).sprite, h, who, dressed)
+    await PIXI.Assets.load([BODY_SHEET, GEAR_ATLAS, BOOK, ...(artSheet(who) ? [artSheet(who)!] : [])]); const h = 700, k = h / BODY_RIG.height, box = new PIXI.Container(), P = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)).sprite, h, who, dressed)
     if (dressed) { P.craft.full(true); await P.craft.ready() }
     box.addChild(P.view); box.position.set(LEAD_W / 2, LEAD_H * 0.96); const o = stance(P, pose); if (pose === 'idle' && dressed) { holdPose(P, P.craft.things(), 1, 0); P.craft.sway() } // 든 것을 똑바로 세운다
     P.view.position.set(o.x * k, o.y * k - (pose === 'sit' ? 26 : 0)); if (pose === 'read') { const b = new PIXI.Sprite(PIXI.Assets.get<Texture>(BOOK)), at = P.board(963, 1236); b.anchor.set(0.5); b.scale.set((520 * k) / b.texture.width); b.position.set(at.x * k, at.y * k + o.y * k); box.addChild(b) }

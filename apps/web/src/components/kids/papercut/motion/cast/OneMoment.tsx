@@ -9,7 +9,7 @@ import { useKidsAudio } from '@/components/kids/useKidsAudio'
 import { STAGE, type Fit, type HitBox } from '../castle/gate-scene'
 import type { Who } from '../grow/cast'
 import { PixiStage, type SceneContext, type SceneHandle } from '../PixiStage'
-import type { BuddyArt } from '../rig/buddy-rig'
+import type { AnyBuddy } from '../rig/sheet-buddy'
 import { measureVoice, voiceWindowNow } from '../voice-window'
 import { buildFriendScene } from './friend-scene'
 import { buildGrowScene } from './grow-scene'
@@ -43,4 +43,4 @@ function One({ name, label, build, reduced = false, line, onReady, onEnd }: Comm
   )
 }
 export function GrowMoment({ from, to, ...rest }: Common & { /** 지금 모습 */ from: Who; /** 자란 모습(selfAt) */ to: Who }) { return <One {...rest} name="grow" label="Growing up" build={(ctx, onFit) => buildGrowScene(ctx, { from, to, onFit })} /> }
-export function FriendMoment({ hero, friend, grown, mode, tall, ...rest }: Common & { hero: Who; friend: BuddyArt; grown?: BuddyArt; mode?: 'meet' | 'grow'; tall?: number }) { return <One {...rest} name={mode === 'grow' ? 'friend-grow' : 'friend'} label="New friend" build={(ctx, onFit) => buildFriendScene(ctx, { hero, friend, grown, mode, tall, onFit })} /> }
+export function FriendMoment({ hero, friend, grown, mode, tall, ...rest }: Common & { hero: Who; friend: AnyBuddy; grown?: AnyBuddy; mode?: 'meet' | 'grow'; tall?: number }) { return <One {...rest} name={mode === 'grow' ? 'friend-grow' : 'friend'} label="New friend" build={(ctx, onFit) => buildFriendScene(ctx, { hero, friend, grown, mode, tall, onFit })} /> }

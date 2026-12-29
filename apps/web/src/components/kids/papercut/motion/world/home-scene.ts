@@ -10,7 +10,9 @@ import { pipRig } from '../rig/pip-rig'
 import { clamp, ease, hump, moveArm } from '../grow/stances'
 import { liveAct, lifeNow } from './home-life'
 import { firstKnown, landTargets, MARK_WORDS, partAt, PART_WORDS, pick, TOUCH_S, type Knows, type Part, type Target } from './home-touch'
-import { groupOf, castSheet } from '../grow/cast'
+import { artSheet, groupOf } from '../grow/cast'
+import { animeNow } from './anime'
+import { buildAnimeHome } from './anime-home'
 import { companions, leadNow } from '../grow/growth'
 import { dimmed, HOME, LAMPS, LIGHTS, MARKS, scaleAt, WEATHER_LIGHT, type HomeTime, type HomeWeather } from './home-plan'
 
@@ -22,11 +24,12 @@ export const FRIENDS_AT = [[0.43, 0.715], [0.36, 0.665]] as const, FRIENDS_TALL 
 const TAU = Math.PI * 2, wrap = (v: number, a: number, b: number) => a + ((((v - a) % (b - a)) + (b - a)) % (b - a))
 
 export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): Promise<HomeHandle> {
+  if (animeNow()) return buildAnimeHome(ctx, input) // 새 주인공은 새 배 위에 산다
   const { PIXI, root, size, reduced } = ctx, { tier } = input, B = input.base ?? '/kids/papercut', w = (n: string) => `${B}/world/${n}.webp`, p = (n: string) => `${B}/${n}.webp`
   const base = tier === 1, time = tier === 3 ? input.time ?? 'day' : 'evening', weather = tier === 3 ? input.weather ?? 'clear' : 'clear', L = LIGHTS[time], WL = WEATHER_LIGHT[weather], marks = Math.min(MARKS.length, Math.max(0, base ? 0 : input.marks)), bare = base || !!input.clear
   const aside = input.people === 'friends', people = input.people ? [...(aside ? [] : [leadNow()]), ...companions()] : []
   const U = { sky: base ? p('home1-far') : w(tier === 3 ? 'home3-paper' : 'home2-sky'), back: w(tier === 3 ? 'home3-back' : 'home2-back'), mid: base ? p('home1-mid') : w(tier === 3 ? 'home3-mid' : 'home2-mid'), front: base ? p('home1-front') : w('home2-front'), light: w('light'), boat: w('prop-boat'), pin: w('prop-pinwheel'), sails: w('mark-sails'), ca: p('map-cloud-a'), cb: p('map-cloud-b'), cc: p('map-cloud-c'), gull: p('prop-gull'), fly: p('prop-butterfly') }
-  const extra = [1, 2, 3, 4].map(i => w(`prop-flag-${i}`)), mark = Array.from({ length: marks }, (_, i) => w(`mark-${i + 1}`)), lit = tier === 3 ? [w('home3-key'), w('home3-cool'), w('prop-lamp')] : [], bodies = people.length ? [p('body/body-atlas'), ...people.flatMap(x => (x === 'pip' ? [] : [castSheet(x)]))] : []
+  const extra = [1, 2, 3, 4].map(i => w(`prop-flag-${i}`)), mark = Array.from({ length: marks }, (_, i) => w(`mark-${i + 1}`)), lit = tier === 3 ? [w('home3-key'), w('home3-cool'), w('prop-lamp')] : [], bodies = people.length ? [p('body/body-atlas'), ...people.flatMap(x => artSheet(x) ?? [])] : []
   const urls = [...Object.values(U), ...extra, ...mark, ...lit, ...bodies]; await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), rnd = seeded(17)
   const sp = (u: string, ax = 0.5, ay = 0.5) => { const s = new PIXI.Sprite(tex(u)); s.anchor.set(ax, ay); return s }

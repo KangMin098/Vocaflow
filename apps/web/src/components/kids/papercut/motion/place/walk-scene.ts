@@ -10,7 +10,7 @@ import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage } from '../castle/gate-scene'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale } from '../core'
-import { BODY_SHEET, castOf, castSheet, type Who } from '../grow/cast'
+import { artSheet, BODY_SHEET, castOf, type Who } from '../grow/cast'
 import { groupAt } from '../grow/growth'
 import { clamp, hello, hump, rest, step } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
@@ -34,7 +34,7 @@ type Sound = (n: string) => void
 export type WalkHandle = SceneHandle & { ask: (on: boolean) => Promise<void>; answer: (sound: Sound) => void; cross: (sound: Sound) => Promise<number>; settle: (sound: Sound) => Promise<number>; skip: () => void; island: () => number }
 
 export async function buildWalkScene(ctx: SceneContext, input: { start: number; guide: Who }): Promise<WalkHandle> {
-  const { PIXI, root, size, reduced } = ctx, tw = new Tweens(reduced), guide = input.guide, sheets = (l: readonly Who[]) => l.filter(w => w !== 'pip').map(castSheet)
+  const { PIXI, root, size, reduced } = ctx, tw = new Tweens(reduced), guide = input.guide, sheets = (l: readonly Who[]) => l.flatMap(w => artSheet(w) ?? [])
   const first = Math.min(ISLANDS, Math.max(1, Math.round(input.start))), urls = [...SEAS, PIER, WHEEL, ...WAVES, ...CLOUDS, BODY_SHEET, ...sheets([guide])]
   await PIXI.Assets.load([...urls, ...[first, first + 1].filter(n => n <= ISLANDS).map(islandArt)]); let gone = false
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), kit = makeBodyKit(PIXI, tex(BODY_SHEET))

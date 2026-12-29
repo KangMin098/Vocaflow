@@ -5,6 +5,7 @@
 import type { Container, Sprite, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import { growthNow } from '../grow/growth'
+import { animeNow } from './anime'
 
 /** 지금 걷는 섬(1~6). 다 마쳤으면 6 */
 export const islandNow = (islandsDone = growthNow().islandsDone): number => Math.min(6, Math.max(0, islandsDone) + 1)
@@ -12,6 +13,7 @@ const SWAP = { sky: '/weather/sky-bg.webp', field: '/weather/field.webp', room: 
 type Kind = keyof typeof SWAP
 /** 주소 하나를 그 섬의 것으로. 바꿀 것이 아니면 그대로 */
 export function groundUrl(url: string, kind: Kind, island = islandNow()): string {
+  if (animeNow() && url.endsWith(SWAP[kind]) && (kind === 'sky' || kind === 'field' || kind === 'room')) return url.slice(0, -SWAP[kind].length) + (kind === 'room' ? '/anime/bg/stage-room.webp' : `/anime/bg/stage${island}-${kind}.webp`) // 새 주인공은 새 그림의 무대에 선다
   if (island < 4 || !url.endsWith(SWAP[kind])) return url
   return url.slice(0, -SWAP[kind].length) + (kind !== 'sky' && kind !== 'field' ? `/world/${kind}${island < 6 ? 2 : 3}.webp` : `/world/ground${island}-${kind}.webp`)
 }
