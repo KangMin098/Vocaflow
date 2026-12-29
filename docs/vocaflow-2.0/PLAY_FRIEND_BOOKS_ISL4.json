@@ -129,7 +129,7 @@
      "answer": "A boat.",
      "options": [
       "A boat.",
-      "A home.",
+      "A tree.",
       "A rock."
      ]
     },
@@ -263,9 +263,9 @@
     {
      "kind": "read_pick_answer",
      "ask": "Where is the nest of Rok?",
-     "answer": "On a big rock.",
+     "answer": "On a sea rock.",
      "options": [
-      "On a big rock.",
+      "On a sea rock.",
       "In a tree.",
       "In a pocket."
      ]
@@ -363,7 +363,7 @@
      "n": 2,
      "part": "from",
      "text": "On weekends, I sit in a hot shower.",
-     "scene": "Hev relaxes in a warm spring, eyes half closed."
+     "scene": "Hev stands under a hot shower, steam rising, eyes half closed."
     },
     {
      "n": 3,
@@ -606,7 +606,7 @@
     },
     {
      "kind": "read_pick_answer",
-     "ask": "What is Lod afraid of?",
+     "ask": "What does Lod worry about?",
      "answer": "A hot oven.",
      "options": [
       "A hot oven.",
@@ -647,7 +647,7 @@
      "items": [
       "Lod puts coins in groups.",
       "The name disappeared.",
-      "Lod gives a gift."
+      "The gift is a rocket."
      ]
     }
    ],
@@ -797,7 +797,7 @@
      "answer": "A hundred bubbles.",
      "options": [
       "A hundred bubbles.",
-      "A tower.",
+      "A snake.",
       "A tennis ball."
      ]
     },
@@ -848,15 +848,5 @@
     "ok": true
    }
   }
- ],
- "judge": {
-  "by": "Claude 한 번 · 2026-12-29 41차",
-  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100% · 문장 길이 안) · 다섯 마디 · 우스운 일 · 뜻밖의 끝 · 무서운 장면 없음",
-  "notes": [
-   "섬 4 레벨 1(Bix)은 -ing/-ed 를 배우기 전이라 현재형으로만 썼다.",
-   "Hev · Lod 는 pass 를 아직 안 배워 「the quiet walked by」로 썼다(섬 4 레벨 5 부터 passed).",
-   "검사기는 has 를 have 의 꼴로 본다(have 는 레벨 2 부터 · 대본 검사기에는 없는 규칙이라 여기에만).",
-   "Rok 그림은 세일러 모자 · 파란 리본 없이(닮음 고침)."
-  ]
- }
+ ]
 }

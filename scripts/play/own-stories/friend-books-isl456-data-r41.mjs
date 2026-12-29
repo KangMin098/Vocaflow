@@ -26,7 +26,7 @@ export const BOOKS = [
     ['meet', 'You say, "Bix! This is you!" Bix! I am Bix!', 'Bix jumps high with joy as the hero calls its name.'],
     ['meet', 'Thank you. You help me. I help you. I give you my crayon.', 'Bix hands the hero a crayon; they shake hands.'],
     ['twist', 'And my idea? My box is a boat. Come on a trip!', 'Surprise: Bix turns the big box into a little boat with the umbrella as a sail.'],
-  ], [Q4('Where does Bix live?', 'In a big box.', ['In a tree.', 'In the sea.']), Q4('What does Bix keep up in the rain?', 'An umbrella.', ['A crayon.', 'A map.']), Q4('What does Bix listen to?', 'A rock.', ['A bird.', 'A film.']), Q4('What is the box at the end?', 'A boat.', ['A home.', 'A rock.']), O('Bix looks at the box.', 'You see a name on the rock.', 'The box is a boat.'), O('Bix watches the news.', 'You say, "Bix!"', 'Bix gives you a crayon.')]),
+  ], [Q4('Where does Bix live?', 'In a big box.', ['In a tree.', 'In the sea.']), Q4('What does Bix keep up in the rain?', 'An umbrella.', ['A crayon.', 'A map.']), Q4('What does Bix listen to?', 'A rock.', ['A bird.', 'A film.']), Q4('What is the box at the end?', 'A boat.', ['A tree.', 'A rock.']), O('Bix looks at the box.', 'You see a name on the rock.', 'The box is a boat.'), O('Bix watches the news.', 'You say, "Bix!"', 'Bix gives you a crayon.')]),
   B('Rok', 'Rok and the Glove', '장갑에 개구리를 넣었더니 장갑이 뛴다(7쪽)', '무지개 끝의 모래성에서 개구리가 왕이 되어 있다', [
     ['from', 'I am Rok. I am from a small island.', 'A puffin with a knit hat and an anchor sash stands on a small rocky island (no sailor cap, no blue bow).'],
     ['from', 'My nest is on a sea rock.', 'Rok\'s nest of grass sits on top of a tall sea rock.'],
@@ -40,10 +40,10 @@ export const BOOKS = [
     ['meet', 'You looked in my nest. My name was on a leaf!', 'The hero (back view) lifts a leaf from the nest; a name is written on it.'],
     ['meet', 'You called my name. We see a whale and a rainbow!', 'Rok spins with joy; a whale jumps under a rainbow.'],
     ['twist', 'And the rainbow? It ends at a sand castle. My frog is the king!', 'Surprise: the rainbow ends at a sand castle where the frog sits wearing a tiny crown.'],
-  ], [Q4('Where is the nest of Rok?', 'On a big rock.', ['In a tree.', 'In a pocket.']), Q4('What is in the pocket of Rok?', 'Seeds.', ['A frog.', 'A glove.']), Q4('What was in the glove?', 'A frog.', ['Seeds.', 'A leaf.']), Q4('Where was the name of Rok?', 'On a leaf.', ['On a rock.', 'On a glove.']), O('Rok puts seeds in a pocket.', 'The names disappeared.', 'You called the name.'), O('You looked in the nest.', 'We see a rainbow.', 'The frog is the king.')]),
+  ], [Q4('Where is the nest of Rok?', 'On a sea rock.', ['In a tree.', 'In a pocket.']), Q4('What is in the pocket of Rok?', 'Seeds.', ['A frog.', 'A glove.']), Q4('What was in the glove?', 'A frog.', ['Seeds.', 'A leaf.']), Q4('Where was the name of Rok?', 'On a leaf.', ['On a rock.', 'On a glove.']), O('Rok puts seeds in a pocket.', 'The names disappeared.', 'You called the name.'), O('You looked in the nest.', 'We see a rainbow.', 'The frog is the king.')]),
   B('Hev', 'Hev and the Big Sweater', '수건과 담요를 붙여 「수건 담요」(6쪽)', '새로 만든 것은 셋이 함께 입는 큰 스웨터', [
     ['from', 'I am Hev. I live by the bridge.', 'A capybara with a blue umbrella and scarf sits by a small stone bridge.'],
-    ['from', 'On weekends, I sit in a hot shower.', 'Hev relaxes in a warm spring, eyes half closed.'],
+    ['from', 'On weekends, I sit in a hot shower.', 'Hev stands under a hot shower, steam rising, eyes half closed.'],
     ['likes', 'I wear a scarf, a sweater and jeans. Two is good, three is good!', 'Hev layers a scarf, sweater and jeans, very pleased.'],
     ['fears', 'Night! It is very dark. I am afraid.', 'Night falls; Hev holds its umbrella close (gentle stars, not scary).'],
     ['fears', 'I take my lamp. I have a light now.', 'Hev lights a small lamp and feels better.'],
@@ -68,7 +68,7 @@ export const BOOKS = [
     ['meet', 'At night, I started to disappear.', 'By the moonlit sea, Lod becomes misty and faint (gentle, not painful); the hero (back view) runs over.'],
     ['meet', 'You called my name. I am back! Thank you.', 'Lod becomes clear again and bows.'],
     ['twist', 'And the gift? It is a rocket to a puzzle planet!', 'Surprise: Lod gives the hero a toy rocket; inside, a little planet made of puzzle pieces.'],
-  ], [Q4('Where does Lod live?', 'In a kitchen in a tree.', ['In a box.', 'By the bridge.']), Q4('What is Lod afraid of?', 'A hot oven.', ['A puzzle.', 'A coin.']), Q4('Why is the mask in the oven?', 'It was a dream.', ['It was hot.', 'It was a gift.']), Q4('What is the gift?', 'A rocket.', ['A pot.', 'A mask.']), O('Lod makes tea.', 'Lod started to disappear.', 'You called the name.'), O('Lod puts coins in groups.', 'The name disappeared.', 'Lod gives a gift.')]),
+  ], [Q4('Where does Lod live?', 'In a kitchen in a tree.', ['In a box.', 'By the bridge.']), Q4('What does Lod worry about?', 'A hot oven.', ['A puzzle.', 'A coin.']), Q4('Why is the mask in the oven?', 'It was a dream.', ['It was hot.', 'It was a gift.']), Q4('What is the gift?', 'A rocket.', ['A pot.', 'A mask.']), O('Lod makes tea.', 'Lod started to disappear.', 'You called the name.'), O('Lod puts coins in groups.', 'The name disappeared.', 'The gift is a rocket.')]),
   B('Mox', 'Mox and the Giant', '테니스 수업에서 몸이 부풀어 공이 된다(7쪽)', '무서운 거인은 왕관을 쓴 방울 백 개였다', [
     ['from', 'I am Mox. I live in a pool near the palace.', 'An orange pufferfish swims in a round pool by a small palace.'],
     ['likes', 'I make bubbles. A hundred bubbles!', 'Mox blows a stream of shiny bubbles.'],
@@ -82,7 +82,7 @@ export const BOOKS = [
     ['meet', 'You walked in with a basket of biscuits.', 'The hero (back view) arrives with a basket; Mox swims up.'],
     ['meet', 'I can help, too. I can do it! We put up the lights.', 'Mox and friends hang lanterns, calling names again.'],
     ['twist', 'And the giant? It is a hundred bubbles, in a crown!', 'Surprise: the giant shadow was a tower of bubbles wearing a paper crown.'],
-  ], [Q4('Where does Mox live?', 'In a pool near the palace.', ['In a tree.', 'In a box.']), Q4('What does Mox make?', 'Bubbles.', ['Biscuits.', 'Crowns.']), Q4('What is Mox like when Mox is afraid?', 'Big and fat.', ['Small and sad.', 'Tall and green.']), Q4('What was the giant?', 'A hundred bubbles.', ['A tower.', 'A tennis ball.']), O('The quiet passed.', 'You walked in with a basket.', 'We put up the lights.'), O('Mox makes bubbles.', 'The music stopped.', 'The giant is bubbles.')]),
+  ], [Q4('Where does Mox live?', 'In a pool near the palace.', ['In a tree.', 'In a box.']), Q4('What does Mox make?', 'Bubbles.', ['Biscuits.', 'Crowns.']), Q4('What is Mox like when Mox is afraid?', 'Big and fat.', ['Small and sad.', 'Tall and green.']), Q4('What was the giant?', 'A hundred bubbles.', ['A snake.', 'A tennis ball.']), O('The quiet passed.', 'You walked in with a basket.', 'We put up the lights.'), O('Mox makes bubbles.', 'The music stopped.', 'The giant is bubbles.')]),
   // ── 섬 5 · 14쪽 ──
   B('Kol', 'Kol and the Notebook', '버섯 위에 한참 있었더니 몸이 빨강 하양 무늬(7쪽)', '하얗던 공책이 너에 대한 말로 가득 찬다', [
     ['from', 'Hello! I am Kol. I live in a small cottage.', 'A chameleon in a hat and bag waves from a little cottage door.'],
@@ -99,7 +99,7 @@ export const BOOKS = [
     ['meet', 'Hello! I like you. Your hat has soft fur.', 'Kol shakes the hero\'s hand and touches the fur on the hero\'s hat.'],
     ['twist', 'And my notebook? Now it is full of words, about you!', 'Surprise: Kol\'s notebook is full of drawings of the hero and Bix.'],
     ['twist', 'Goodbye? Not goodbye. Half of my notebook is for you. Hello, friend!', 'Kol tears out half of the notebook pages and gives them to the hero.'],
-  ], [Q4('Where does Kol live?', 'In a small cottage.', ['In a pool.', 'In a box.']), Q4('What does Kol write in?', 'A notebook.', ['A calendar.', 'A museum.']), Q4('When does the skin of Kol turn pink?', 'When Kol feels happy.', ['When it rains.', 'At night.']), Q4('What is in the notebook at the end?', 'Words about you.', ['Nothing.', 'A mushroom.']), W('Write about a thing you like to watch.', 'I like to watch birds.'), W('Write a hello to Kol.', 'Hello, Kol! I like your notebook.')]),
+  ], [Q4('Where does Kol live?', 'In a small cottage.', ['In a pool.', 'In a box.']), Q4('What does Kol write in?', 'A notebook.', ['A calendar.', 'A museum.']), Q4('When does the skin of Kol turn pink?', 'When Kol feels happy.', ['When it rains.', 'At night.']), Q4('What is in the notebook at the end?', 'Words about you.', ['Nothing.', 'A mushroom.']), W('Write about a thing you like to watch.', 'I like to watch birds.'), W('Write a hello to Kol.', 'I like your notebook, Kol.')]),
   B('Jot', 'Jot and the Purple Kite', '연을 타고 날다 바람에 나무 위에 걸린다(7쪽)', '전하고 싶던 말이 연에 쓰여 하늘에 뜬다', [
     ['from', 'I am Jot. I live in a hole in a field.', 'A meerkat in a red scarf pops out of a hole in a grassy field.'],
     ['from', 'I have a purple kite. I can ride the wind!', 'Jot holds a purple kite as the wind lifts it.'],
@@ -115,7 +115,7 @@ export const BOOKS = [
     ['meet', 'You and Bix put the stones in a row.', 'The hero and Bix place stones together; Jot hops across.'],
     ['twist', 'And my message? It is on my kite, in the sky.', 'Surprise: Jot\'s message is written on the purple kite flying high.'],
     ['twist', '"Thank you, friends!"', 'The kite flies over everyone, the words clear against the sky.'],
-  ], [Q4('Where does Jot live?', 'In a hole in a field.', ['In a cottage.', 'In a tree.']), Q4('What color is the kite?', 'Purple.', ['Red.', 'Green.']), Q4('What is Jot afraid of?', 'Big planes.', ['Sweet things.', 'The river.']), Q4('Where is the message at the end?', 'On the kite.', ['In a hole.', 'In the river.']), W('What can you do? Write one sentence with "I can".', 'I can ride a bike.'), W('Write a message to Jot.', 'Thank you, Jot. Your kite is cute.')]),
+  ], [Q4('Where does Jot live?', 'In a hole in a field.', ['In a cottage.', 'In a tree.']), Q4('What color is the kite?', 'Purple.', ['Blue.', 'Green.']), Q4('What is Jot afraid of?', 'Big planes.', ['Sweet things.', 'The river.']), Q4('Where is the message at the end?', 'On the kite.', ['In a hole.', 'In the river.']), W('What can you do? Write one sentence with "I can".', 'I can ride a bike.'), W('Write a message to Jot.', 'Your kite is cute, Jot.')]),
   B('Zun', 'Zun and the Lost Hat', '작년에 모자가 일주일 동안 물고기 머리에(7쪽)', '술래 놀이의 답 — 모자는 네 머리 위에', [
     ['from', 'I am Zun. I am young. I live in the round lake.', 'A coral-pink otter with a coiled rope floats in a round lake.'],
     ['from', 'I like to follow my friends. Where you go, I go!', 'Zun swims behind a line of friends.'],
@@ -163,7 +163,7 @@ export const BOOKS = [
     ['meet', 'I cheered! I will give you my silver key.', 'Wem holds out its brightest silver key.'],
     ['twist', 'And the key? It can open the root of the old tree. It is the way to the castle!', 'Surprise: the key fits a door in the root of an old tree; light shines through.'],
     ['twist', 'Let\'s go on a journey, together!', 'Wem, the hero and Bix step through the root door.'],
-  ], [Q4('Where does Wem live?', 'In a house on the coast.', ['In a cave.', 'In the forest.']), Q4('What does Wem have?', 'Silver keys.', ['A kite.', 'Wheels.']), Q4('What was in the square?', 'A cow.', ['A storm.', 'A key.']), Q4('What can the key open?', 'The root of the old tree.', ['The cave.', 'The house.']), W('Write one sentence to invite a friend.', 'Can you come to my house?'), W('Write one sentence with "I will".', 'I will talk to the quiet.')]),
+  ], [Q4('Where does Wem live?', 'In a house on the coast.', ['In a cave.', 'In the forest.']), Q4('What does Wem have?', 'Silver keys.', ['A kite.', 'Wheels.']), Q4('What was in the square?', 'A cow.', ['A storm.', 'A key.']), Q4('What can the key open?', 'The root of the old tree.', ['The cave.', 'The square.']), W('Write one sentence to invite a friend.', 'Can you come to my house?'), W('Write one sentence with "I will".', 'I will talk to the quiet.')]),
   // ── 섬 6 · 16쪽 ──
   B('Ren', 'Ren and the Empty Book', '고래 역을 하다 욕조에서 한 시간 떠 있었다(8쪽)', '가장 좋은 수수께끼의 답 — 새 선장은 너', [
     ['from', 'I am Ren. I live inside an old book in the castle of stories.', 'A navy, big-eared storyteller in a cape steps out of an old book (silhouette changed from the reference; not fox-warrior-like).'],
@@ -182,7 +182,7 @@ export const BOOKS = [
     ['meet', 'With every word, a picture returned and started to shine.', 'Pictures glow back onto the pages.'],
     ['twist', '"Tell me what happened first. I want to hear it all."', 'Ren sits down eagerly, chin in hands.'],
     ['twist', 'And the clue? The big mystery is you, the new captain!', 'Surprise: Ren places the captain\'s hat on the hero\'s head.'],
-  ], [T('What happened to the book of Ren?', 'The pages turned white.'), T('What do you remember?', 'I remember the islands.'), T('What happened first, then next?', 'First the pages turned white. Then you opened the book.'), T('Why is Ren afraid of an empty page?', 'It has no joy and no story.'), W3('Write three sentences about an adventure.', 'I walked to the shore. I looked for a clue. I was happy.'), W3('Write three sentences to Ren.', 'Hello, Ren. I like your stories. Tell me a new one.')]),
+  ], [T('What happened to the book of Ren when the quiet passed?', 'The pages turned white.'), T('What do you remember?', 'I remember the islands.'), T('The pages turned white. You opened the book. Which happened first, and which happened next?', 'First the pages turned white. Then you opened the book.'), T('Why is Ren afraid of an empty page?', 'It has no joy and no story.'), W3('Write three sentences about an adventure.', 'I walked to the shore. I looked for a clue. I was happy.'), W3('Write three sentences to Ren.', 'Hello, Ren. I like your stories. Tell me a new one.')]),
   B('Lum', 'Lum and the Light', '달을 등불인 줄 알고 내려앉으려다 너무 멀었다(8쪽)', '등불이 너의 마음으로 가는 길 전체를 비춘다', [
     ['from', 'I am Lum. I live in a little show house beyond the clouds.', 'A purple moth with feathery antennae and a cape stands in a tiny puppet-show house above the clouds.'],
     ['from', 'I carry a light and look into dark places.', 'Lum holds a lantern and peers into a dark corner.'],
@@ -200,7 +200,7 @@ export const BOOKS = [
     ['meet', '"You called my name, so I am here."', 'Lum steps out of the page, bright again.'],
     ['twist', 'The pages started to bloom with color.', 'Flowers and colors bloom across the pages.'],
     ['twist', 'And my light? It shows the whole way home, to your heart!', 'Surprise: Lum\'s lantern lights a glowing path from the book to the hero.'],
-  ], [T('What does Lum gather?', 'Small, smooth stones.'), T('What happened when the quiet passed?', 'Lum started to disappear, like fog.'), T('What happened first, then next?', 'First you opened the book. Then you called the name.'), T('Why is Lum afraid of fog?', 'Nobody can see the light in fog.'), W3('Write three sentences about a light.', 'I have a small light. It is warm. It shows the way.'), W3('Write three sentences to Lum.', 'Hello, Lum. Your light is magic. Thank you.')]),
+  ], [T('What does Lum gather?', 'Small, smooth stones.'), T('What happened when the quiet passed?', 'Lum started to disappear, like fog.'), T('You called the name. You opened the book. Which happened first, and which happened next?', 'First you opened the book. Then you called the name.'), T('Why is Lum afraid of fog?', 'Nobody can see the light in fog.'), W3('Write three sentences about a light.', 'I have a small light. It is warm. It shows the way.'), W3('Write three sentences to Lum.', 'Hello, Lum. Your light is magic. Thank you.')]),
   B('Vox', 'Vox and the Train', '재채기를 했더니 기차가 코 위에(8쪽)', '목소리가 돌아왔다 — 전보다 더 크게', [
     ['from', 'I am Vox. A little village and a train live on my back.', 'A red dragon (no fire) carries a tiny village and a toy train on its back.'],
     ['from', 'I am the guide of the village. I protect every house.', 'Vox stands guard as villagers wave from windows.'],
@@ -218,7 +218,7 @@ export const BOOKS = [
     ['meet', 'I stepped out and stayed next to you.', 'Vox steps out from the mural and stands beside the hero.'],
     ['twist', 'Let me connect the islands with my train, from engine to end.', 'Vox stretches its train like a bridge between islands.'],
     ['twist', 'And my voice? It is back, stronger than before!', 'Surprise: Vox calls out loud and the whole village cheers.'],
-  ], [T('What lives on the back of Vox?', 'A village and a train.'), T('What happened to the voice of Vox?', 'The voice was not there.'), T('What happened first, then next?', 'First Pem guided you. Then Vox stepped out.'), T('Why does Vox stay calm?', 'The train can fall.'), W3('Write three sentences about your home.', 'My home is small. I like my room. My family is there.'), W3('Write three sentences to Vox.', 'Hello, Vox. Your voice is big. I like your train.')]),
+  ], [T('What lives on the back of Vox?', 'A village and a train.'), T('What happened to the voice of Vox when the quiet passed?', 'The voice was not there.'), T('Vox stepped out. Pem guided you. Which happened first, and which happened next?', 'First Pem guided you. Then Vox stepped out.'), T('Why does Vox stay calm?', 'The train can fall.'), W3('Write three sentences about your home.', 'My home is small. I like my room. My family is there.'), W3('Write three sentences to Vox.', 'Hello, Vox. Your voice is big. I like your train.')]),
   B('Wim', 'Wim and the Letter', '쌍둥이 두 역을 혼자 하다 자기와 싸운다(8쪽)', '빈 편지는 네가 기쁨으로 채우라는 것', [
     ['from', 'I am Wim. I carry a shadow show on my back.', 'A purple lynx carries a little shadow-play stage on its back.'],
     ['from', 'I play every part: the king, the twins and the poet.', 'Wim\'s shadows show a king, twins and a poet.'],
@@ -236,7 +236,7 @@ export const BOOKS = [
     ['meet', 'Then I leaped out with a flash. I put a letter in your hand.', 'Wim appears in a flash of light and gives the hero a letter.'],
     ['twist', 'Write to Hum. A letter can charm anyone.', 'Wim smiles and points to the letter.'],
     ['twist', 'And the letter? It was empty, so you can fill it with delight!', 'Surprise: the hero opens the letter; it is blank, glowing softly.'],
-  ], [T('What does Wim carry?', 'A shadow show.'), T('What happened to the shadows?', 'They stopped moving.'), T('What happened first, then next?', 'First Pem explained. Then Wim put a letter in your hand.'), T('Why was the letter empty?', 'So you can fill it with delight.'), W3('Write three sentences to Hum.', 'Hello, Hum. I am your friend. Let\'s talk.'), W3('Write three sentences about a tale you like.', 'I like a tale about a king. He is kind. It is funny.')]),
+  ], [T('What does Wim carry?', 'A shadow show.'), T('What happened to the shadows when the quiet passed?', 'They stopped moving.'), T('Wim put a letter in your hand. Pem explained. Which happened first, and which happened next?', 'First Pem explained. Then Wim put a letter in your hand.'), T('Why was the letter empty?', 'So you can fill it with delight.'), W3('Write three sentences to Hum.', 'Hello, Hum. I am your friend. Let\'s talk.'), W3('Write three sentences about a tale you like.', 'I like a tale about a king. He is kind. It is funny.')]),
   B('Gav', 'Gav and the Whisper', '휘파람을 너무 불어 물고기 백 마리가 코 위에서 춤(8쪽)', '「Hum 은 우리 친구」를 소리 내어 알린다 — 이야기의 주인은 너', [
     ['from', 'I am Gav. A tiny island with a light tower sits on my back.', 'A pale-blue whale carries a tiny island with a lighthouse on its back.'],
     ['from', 'I swim near the cliffs, and I follow the tide.', 'Gav swims along tall cliffs.'],
@@ -254,5 +254,5 @@ export const BOOKS = [
     ['meet', 'Hum was waiting at the top. "Forgive me," Hum whispered.', 'A small shy friend (Hum) sits at the top holding an empty speech bubble.'],
     ['twist', 'You smiled with ease. "It is OK. I am here."', 'The hero sits down next to Hum.'],
     ['twist', 'Then I announced it aloud: "Hum is our friend! The master of stories is you!"', 'Surprise: shy Gav speaks loudly for the first time; the lighthouse shines over the whole sea.'],
-  ], [T('What sits on the back of Gav?', 'A tiny island with a light tower.'), T('What happened to the light?', 'It turned off.'), T('What happened first, then next?', 'First you walked up the stairs. Then you started to write.'), T('Why does Gav whisper?', 'Gav is afraid to speak aloud.'), W3('Write three sentences about the sea.', 'The sea is blue. I see a whale. It can whistle.'), W3('Write three sentences to Gav.', 'Hello, Gav. Your whisper is kind. Thank you.')]),
+  ], [T('What sits on the back of Gav?', 'A tiny island with a light tower.'), T('What happened to the light when the quiet passed?', 'It turned off.'), T('You started to write. You walked up the stairs. Which happened first, and which happened next?', 'First you walked up the stairs. Then you started to write.'), T('Why does Gav whisper?', 'Gav is afraid to speak aloud.'), W3('Write three sentences about the sea.', 'The sea is blue. I see a whale. It can whistle.'), W3('Write three sentences to Gav.', 'Hello, Gav. Your whisper is kind. Thank you.')]),
 ]

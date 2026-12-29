@@ -117,7 +117,7 @@
      "answer": "The ship is quiet.",
      "options": [
       "The ship is quiet.",
-      "My shop is on a ship.",
+      "I wish, I wish.",
       "I think it is cold."
      ]
     },
@@ -271,7 +271,7 @@
     },
     {
      "kind": "read_sentence_aloud",
-     "say": "I can sing! I can fly!"
+     "say": "I can fly!"
     },
     {
      "kind": "read_sentence_aloud",
@@ -567,7 +567,7 @@
     },
     {
      "kind": "read_sentence_aloud",
-     "say": "Good day! See the cloud?"
+     "say": "See the cloud?"
     },
     {
      "kind": "read_sentence_aloud",
@@ -715,7 +715,7 @@
     },
     {
      "kind": "read_sentence_aloud",
-     "say": "Far? Come, I know the way."
+     "say": "Come, I know the way."
     },
     {
      "kind": "read_sentence_aloud",

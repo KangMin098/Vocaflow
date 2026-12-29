@@ -77,7 +77,7 @@ const BOOKS = [
     P(8, 'meet', 'You see me. You sing! I sing!', 'The hero (back view) steps onto the ship and sings; Zig joins in.'),
     P(9, 'meet', 'Ship! A ship! We sing on the ship.', 'The hero and Zig sing together on deck; seagulls and waves make sounds again.'),
     P(10, 'twist', 'And the chicken? It is in my shoe. It can sing!', 'Surprise: the chicken sits inside the big shoe and sings loudly. Zig spins with laughter.'),
-  ], quiz: [S('I wash shoes in the shop.', ['I wash shoes in the shop.', 'I eat chicken.', 'The ship is quiet.']), S('Lunch! I eat chicken.', ['Lunch! I eat chicken.', 'I kick a shoe.', 'I sing and sing.']), S('I kick a shoe.', ['I kick a shoe.', 'I wash shoes in the shop.', 'You see me.']), S('The ship is quiet.', ['The ship is quiet.', 'My shop is on a ship.', 'I think it is cold.']), A('We sing on the ship.'), A('It can sing!')] },
+  ], quiz: [S('I wash shoes in the shop.', ['I wash shoes in the shop.', 'I eat chicken.', 'The ship is quiet.']), S('Lunch! I eat chicken.', ['Lunch! I eat chicken.', 'I kick a shoe.', 'I sing and sing.']), S('I kick a shoe.', ['I kick a shoe.', 'I wash shoes in the shop.', 'You see me.']), S('The ship is quiet.', ['The ship is quiet.', 'I wish, I wish.', 'I think it is cold.']), A('We sing on the ship.'), A('It can sing!')] },
   { friend: 'Fub', title: 'Fub and the Big Cat', funny: '우유 컵 안에서 헤엄친다(5쪽)', twist: '무서운 큰 고양이가 Fub 와 함께 헤엄친다', pages: [
     P(1, 'from', 'I am Fub. I sleep in the spring tree.', 'A dormouse with golden bells on its ears sleeps in a blossoming spring tree.'),
     P(2, 'likes', 'I play with my friend. I smile.', 'Fub holds hands with a small bird friend, both smiling.'),
@@ -89,7 +89,7 @@ const BOOKS = [
     P(8, 'meet', 'You see me. You smile. I smile.', 'The hero (back view) reaches up to the branch; Fub smiles back.'),
     P(9, 'meet', 'I can sing! I can fly! Thank you, friend.', 'Fub leaps and glides down with spread arms, bells ringing again.'),
     P(10, 'twist', 'And the big cat? It can swim! It can swim with me!', 'Surprise: the big cat paddles in a pond with Fub riding on its head, both smiling.'),
-  ], quiz: [S('I play with my friend.', ['I play with my friend.', 'I drink milk.', 'I stop. I cry.']), S('I drink milk.', ['I drink milk.', 'I clean my cup.', 'I smile.']), S('I swim in my milk cup!', ['I swim in my milk cup!', 'I want a song.', 'I can fly!']), S('The spring is quiet.', ['The spring is quiet.', 'I sleep in the spring tree.', 'You smile.']), A('I can sing! I can fly!'), A('Thank you, friend.')] },
+  ], quiz: [S('I play with my friend.', ['I play with my friend.', 'I drink milk.', 'I stop. I cry.']), S('I drink milk.', ['I drink milk.', 'I clean my cup.', 'I smile.']), S('I swim in my milk cup!', ['I swim in my milk cup!', 'I want a song.', 'I can fly!']), S('The spring is quiet.', ['The spring is quiet.', 'I sleep in the spring tree.', 'You smile.']), A('I can fly!'), A('Thank you, friend.')] },
   { friend: 'Bim', title: 'Bim on the Ice', funny: '케이크 위에서 스케이트를 탄다(5쪽)', twist: '잃어버린 이름이 얼음 위에 쪽지로 쓰여 있었다', pages: [
     P(1, 'from', 'I am Bim. My home is in a tree.', 'A beetle with a rainbow prism shell peeks from a hole in a tree.'),
     P(2, 'likes', 'I like ice. I skate on the ice.', 'Bim skates in little circles on a frozen pond.'),
@@ -113,7 +113,7 @@ const BOOKS = [
     P(8, 'meet', 'You see Teb. We meet you!', 'The hero (back view) crouches; Teb opens wide and clashes its cymbals softly.'),
     P(9, 'meet', 'Good day! See the cloud?', 'The clouds part and color returns to Teb\'s paints.'),
     P(10, 'twist', 'And the cheese? It is in the paint... on your nose!', 'Surprise: a dab of cheesy yellow paint is on the hero\'s nose (seen from the side, no face detail). Teb laughs.'),
-  ], quiz: [S('We like cheese.', ['We like cheese.', 'We paint at school.', 'We wait and wait.']), S('We paint at school.', ['We paint at school.', 'We cook a good lunch.', 'The day is gray.']), S('The day is gray.', ['The day is gray.', 'Look! A new day.', 'We meet you!']), S('We cook a good lunch.', ['We cook a good lunch.', 'We like cheese.', 'See the cloud?']), A('Good day! See the cloud?'), A('We meet you!')] },
+  ], quiz: [S('We like cheese.', ['We like cheese.', 'We paint at school.', 'We wait and wait.']), S('We paint at school.', ['We paint at school.', 'We cook a good lunch.', 'The day is gray.']), S('The day is gray.', ['The day is gray.', 'Look! A new day.', 'We meet you!']), S('We cook a good lunch.', ['We cook a good lunch.', 'We like cheese.', 'See the cloud?']), A('See the cloud?'), A('We meet you!')] },
   { friend: 'Vun', title: 'Vun and the Market Party', funny: '셔츠를 북에 입힌다(5쪽)', twist: '조용하던 시장이 Vun 의 첫 파티가 된다', pages: [
     P(1, 'from', 'I am Vun. My home is in a dark forest.', 'A raccoon-badger with a drum on its belly stands in a starlit forest (gentle, not scary).'),
     P(2, 'likes', 'I like a party. I am ready!', 'Vun puts on a party hat and holds up drumsticks.'),
@@ -125,7 +125,7 @@ const BOOKS = [
     P(8, 'meet', 'You see me. Your hand is warm.', 'The hero (back view) holds Vun\'s paw; a lantern glows warm.'),
     P(9, 'meet', 'Far? Come, I know the way.', 'Vun leads the hero along the forest path, tail lit like a lantern.'),
     P(10, 'twist', 'And the first party? It is at the market!', 'Surprise: the quiet market bursts into a party with lanterns and drums, the city lights twinkling far away.'),
-  ], quiz: [S('I like a party.', ['I like a party.', 'I am afraid.', 'I turn and turn.']), S('The city is far and big.', ['The city is far and big.', 'The market is quiet.', 'Your hand is warm.']), S('My shirt is on my drum!', ['My shirt is on my drum!', 'My drum! My voice!', 'I am ready!']), S('Your hand is warm.', ['Your hand is warm.', 'Come to the party.', 'It is dark.']), A('Far? Come, I know the way.'), A('I am ready!')] },
+  ], quiz: [S('I like a party.', ['I like a party.', 'I am afraid.', 'I turn and turn.']), S('The city is far and big.', ['The city is far and big.', 'The market is quiet.', 'Your hand is warm.']), S('My shirt is on my drum!', ['My shirt is on my drum!', 'My drum! My voice!', 'I am ready!']), S('Your hand is warm.', ['Your hand is warm.', 'Come to the party.', 'It is dark.']), A('Come, I know the way.'), A('I am ready!')] },
 ]
 const toks = (s) => (s.toLowerCase().replace(/’/g, "'").match(/[a-z']+/g) ?? [])
 const known = (w, set) => set.has(w) || (w.endsWith('es') && set.has(w.slice(0, -2))) || (w.endsWith('s') && set.has(w.slice(0, -1)))

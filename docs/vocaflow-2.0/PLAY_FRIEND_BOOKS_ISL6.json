@@ -119,7 +119,7 @@
    "quiz": [
     {
      "kind": "retell",
-     "ask": "What happened to the book of Ren?",
+     "ask": "What happened to the book of Ren when the quiet passed?",
      "model": "The pages turned white."
     },
     {
@@ -129,7 +129,7 @@
     },
     {
      "kind": "retell",
-     "ask": "What happened first, then next?",
+     "ask": "The pages turned white. You opened the book. Which happened first, and which happened next?",
      "model": "First the pages turned white. Then you opened the book."
     },
     {
@@ -294,7 +294,7 @@
     },
     {
      "kind": "retell",
-     "ask": "What happened first, then next?",
+     "ask": "You called the name. You opened the book. Which happened first, and which happened next?",
      "model": "First you opened the book. Then you called the name."
     },
     {
@@ -454,12 +454,12 @@
     },
     {
      "kind": "retell",
-     "ask": "What happened to the voice of Vox?",
+     "ask": "What happened to the voice of Vox when the quiet passed?",
      "model": "The voice was not there."
     },
     {
      "kind": "retell",
-     "ask": "What happened first, then next?",
+     "ask": "Vox stepped out. Pem guided you. Which happened first, and which happened next?",
      "model": "First Pem guided you. Then Vox stepped out."
     },
     {
@@ -619,12 +619,12 @@
     },
     {
      "kind": "retell",
-     "ask": "What happened to the shadows?",
+     "ask": "What happened to the shadows when the quiet passed?",
      "model": "They stopped moving."
     },
     {
      "kind": "retell",
-     "ask": "What happened first, then next?",
+     "ask": "Wim put a letter in your hand. Pem explained. Which happened first, and which happened next?",
      "model": "First Pem explained. Then Wim put a letter in your hand."
     },
     {
@@ -784,12 +784,12 @@
     },
     {
      "kind": "retell",
-     "ask": "What happened to the light?",
+     "ask": "What happened to the light when the quiet passed?",
      "model": "It turned off."
     },
     {
      "kind": "retell",
-     "ask": "What happened first, then next?",
+     "ask": "You started to write. You walked up the stairs. Which happened first, and which happened next?",
      "model": "First you walked up the stairs. Then you started to write."
     },
     {
@@ -838,14 +838,5 @@
     "ok": true
    }
   }
- ],
- "judge": {
-  "by": "Claude 한 번 · 2026-12-29 41차",
-  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100% · 문장 길이 안) · 다섯 마디 · 우스운 일 · 뜻밖의 끝 · 무서운 장면 없음",
-  "notes": [
-   "섬 6 다섯 권은 대본의 섬 6 만남(Ren · Lum · Vox · Wim · Gav)과 같은 일을 친구 쪽에서 다시 들려준다 — Hum 의 이야기가 이어진다.",
-   "Ren 그림은 닮음 고친 실루엣이 나온 뒤에.",
-   "Vox 끝의 louder 는 loud 를 아직 안 배워 stronger 로."
-  ]
- }
+ ]
 }

@@ -153,7 +153,7 @@
     {
      "kind": "write_one_sentence",
      "prompt": "Write a hello to Kol.",
-     "model": "Hello, Kol! I like your notebook."
+     "model": "I like your notebook, Kol."
     }
    ],
    "island": 5,
@@ -294,7 +294,7 @@
      "answer": "Purple.",
      "options": [
       "Purple.",
-      "Red.",
+      "Blue.",
       "Green."
      ]
     },
@@ -326,7 +326,7 @@
     {
      "kind": "write_one_sentence",
      "prompt": "Write a message to Jot.",
-     "model": "Thank you, Jot. Your kite is cute."
+     "model": "Your kite is cute, Jot."
     }
    ],
    "island": 5,
@@ -834,7 +834,7 @@
      "options": [
       "The root of the old tree.",
       "The cave.",
-      "The house."
+      "The square."
      ]
     },
     {
@@ -878,14 +878,5 @@
     "ok": true
    }
   }
- ],
- "judge": {
-  "by": "Claude 한 번 · 2026-12-29 41차",
-  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100% · 문장 길이 안) · 다섯 마디 · 우스운 일 · 뜻밖의 끝 · 무서운 장면 없음",
-  "notes": [
-   "섬 5 는 문형(Can you ~? · I want ~. · Where is ~? · Let's ~. · I'm ~ing. · I will ~.)을 친구 대사로 넣었다.",
-   "쓰기 문항의 model 은 보기 답일 뿐 — 아이 글은 맞고 틀림 없이 받는다.",
-   "Tob 의 톱니(gear)는 아직 안 배운 낱말이라 글에서는 wheels 로 불렀다."
-  ]
- }
+ ]
 }
