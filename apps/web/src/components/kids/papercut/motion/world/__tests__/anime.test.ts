@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ARRIVAL_S, arrivalPlace, beats } from '../arrival'
@@ -9,7 +9,7 @@ import { BUDDY_ORDER, buddiesOf, frameAt, sheetArt } from '../../rig/sheet-buddy
 import { HERO_KITS, HERO_URL, openKit } from '../../rig/heroes'
 import { choosePose } from '../../rig/pose-body'
 import { newPoseUrl, HERO_POSES } from '../../cast/hero-pose'
-import { nextFiles } from '../warm'
+import { islandSet, nextFiles } from '../warm'
 import { HOW_S, howBeats, howOf } from '../../cast/how-scene'
 import { HERO_SEAT } from '../../rig/layered-art'
 
@@ -38,3 +38,8 @@ describe('글 없는 시범', () => {
   it('듣고 → 내밀고 → 되고 → 웃는다', () => { let was = -1; for (const n of ['hear', 'reach', 'done', 'glad'] as const) { let k = 0; while (howBeats(k)[n] <= 0.01) k += 0.005; expect(k).toBeGreaterThan(was); was = k } })
 })
 describe('필요한 것만', () => { it('다음에 쓸 파일은 열셋을 넘지 않고 다 있다', () => { for (let l = 0; l < 30; l++) { const f = nextFiles({ islandsDone: Math.floor(l / 5), levelsDone: l }); expect(f.length).toBeLessThanOrEqual(13); for (const u of f) expect(existsSync(pub(u)), u).toBe(true) } expect(nextFiles({ islandsDone: 2, levelsDone: 14 }).some(u => u.includes('ship2'))).toBe(true) }) })
+describe('한 진도에 올리는 그림', () => {
+  // webp 머리에서 크기만 읽는다(VP8X · VP8 · VP8L)
+  const px = (u: string): number => { const b = readFileSync(pub(u)), k = b.toString('latin1', 12, 16); if (k === 'VP8X') return (b.readUIntLE(24, 3) + 1) * (b.readUIntLE(27, 3) + 1); if (k === 'VP8L') { const v = b.readUInt32LE(21); return ((v & 0x3fff) + 1) * (((v >> 14) & 0x3fff) + 1) } return (b.readUInt16LE(26) & 0x3fff) * (b.readUInt16LE(28) & 0x3fff) }
+  it('어느 진도에서도 지금 모습 하나 · 지금 섬의 친구 다섯뿐이고, 펼친 크기가 125MB 를 넘지 않는다', () => { for (let n = 0; n < 30; n++) { const island = Math.floor(n / 5) + 1, s = islandSet({ islandsDone: island - 1, levelsDone: n, picks: { 1: 'pip' } }); expect(s.hero).toHaveLength(1); expect(s.friends).toHaveLength(5); const mb = [...s.hero, ...s.friends, ...s.places].reduce((a, u) => a + px(u) * 4, 0) / 1e6; expect(mb, String(n)).toBeGreaterThan(60); expect(mb, String(n)).toBeLessThan(125) } })
+})

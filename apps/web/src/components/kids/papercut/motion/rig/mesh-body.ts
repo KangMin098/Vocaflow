@@ -25,6 +25,7 @@ export type MeshBody = {
   /** 그물의 점 수(측정) */ points: number
   /** 자세 그림을 넘기는 길에서만: 장면이 뜻하는 자세(책 읽기처럼 관절만으로 알 수 없는 것) */ act?: (name: string | null) => boolean
   /** 자세 그림을 넘기는 길에서만: 그 손이 그림에서 있는 자리(root 의 좌표). 손에 든 것 · 돋보기가 따라간다 */ handAt?: (s: Side) => { x: number; y: number } | null
+  /** 자세 그림을 넘기는 길에서만: 굿즈를 달거나 뗀다 */ goods?: () => void
   destroy: () => void
 }
 type Rig = { root: Container; view: Container; joint: (n: string) => Container; /** 단계 1 의 판에서 그 관절의 자리 */ base: (n: string) => readonly number[]; body: Body; still: boolean }

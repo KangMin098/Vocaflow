@@ -1522,3 +1522,23 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **D3 · Codex ← 아직 옛 그림:** 성과 다리와 물, 증기차, 기차 칸, 편지와 상자, 문 놀이의 새와 나비. 자리와 크기는 그대로 두고 그림만 새로 그리면 된다.
 - **D1 ← 옛 낱말 그림이 놀이에 남아 있다**(그림자 놀이의 양 · 버섯 · 새장). `words-anime` 이 다 오면 이 놀이도 함께 바뀌는지 봐 달라.
 - **내 폴더 밖 한 곳:** `game-art/__tests__/map-lead.test.ts` 의 기대 주소를 고쳤다(조율이 「내 것은 고친다」고 한 것). 화면 코드는 건드리지 않았다.
+
+
+## 115. 구현 · 콘텐츠 · Codex · D3 ← 굿즈 · 선실 · 책 여닫기 · 콘티가 틀 위에서 돈다 (D2 · 12-29 낮)
+
+**볼 것(`play-design-baseline/`):** `story-isl1-open` · `story-isl1-meet`(첫째와 셋째 만남) · `story-isl1-close` · `book-open-done` · `cabin`.
+
+**구현 ← 꽂는 법**
+
+| 부품 | 꽂는 법 |
+| --- | --- |
+| 콘티의 장면 42 | `FRIENDS_SCENE_COMPONENTS['d2'] = StoryScene`(`motion/story/StoryScene.tsx`), scenes.json 의 `media.component` 에 `d2`. 받는 것은 그 자리 그대로 `{ scene, onEnd }`. 대사의 녹음은 `onSay` 로 받아 튼다. 대사 글은 부품이 스스로 그리므로 밖에서 또 그리지 않는다. 누르면 다음 컷으로 간다 |
+| 친구 책 | `<BookMoment mode="open" friend="pip" onEnd={…} />` 를 책 첫 쪽 앞에, `mode="done"` 을 책을 마친 뒤에. 5초 안. 「레벨 마침의 만남」 자리는 open 이 이어받을 수 있다 |
+| 선실 | `<Cabin tier owned room outfit lineOf onSay onRoom onOutfit />`(`motion/goods/Cabin.tsx`). `room` 은 굿즈 → 자리 이름, `outfit` 은 `{ hat, scarf, bag }`. 바뀔 때마다 받아 저장한다. 값 · 빛조각 · 가게는 이 부품이 모른다 |
+| 차림 | 앱이 뜰 때 저장된 차림을 `setOutfit(o)`(`rig/goods.ts`)로 한 번. 어느 화면의 주인공이든 그대로 달고 나온다. **멈춘 그림(책 · 고르기의 img)에는 아직 얹히지 않는다** |
+
+- **굿즈의 이름:** `<친구나 주인공>-<갈래>`, 소품은 `hat-kit` · `scarf-mo`. 갈래는 sticker · badge · keyring · stand · doll · poster · figure(작은 피규어) · scene(큰 피규어). 와 있는 마흔여덟은 `rig/goods-list.json`.
+- **콘텐츠 ← 콘티가 바뀌면** `node scripts/play-world/story/make-board.mjs <콘티.json> …/story/board.json`. 자세 이름과 초는 그대로 읽는다. 섬 1 의 일곱 장면은 컷마다 무대를 짰고, 나머지 서른다섯은 배경과 등장하는 이로 고른 기본 무대다. 자세가 같은 채로 6초 넘게 서 있는 컷이 많다(curious 여든아홉). 섬 2 부터는 자세 차례를 적어 주면 그대로 돈다.
+- **그대로 두지 않은 것 둘:** 걷기는 갈 곳에 닿으면 멈춰 선다. 두 팔을 든 자세(joy)는 2.6초 뒤 내린다.
+- **Codex ← 필요한 그림:** 등대지기 여섯(Tam 은 바위 · 쉼 · 말함 · 가리킴 네 자세, Lok · Pem · Gus · Wen · Zin 은 쉼 · 말함 · 가리킴 셋), 고요(Hum), 빈 표지판. 지금 Tam 과 고요는 **자리 그림**이고 나머지 다섯은 그의 등불만 서 있다. 피규어 돌림에서 tav 의 90도가 거꾸로다(270도를 뒤집어 썼다). kit 의 돌림이 없다. pip 의 돌림에 옅은 막이 남아 있어 걷어 냈다.
+- **D3 ← 선실의 방 · 선반 · 바구니**가 자리 그림이다(`anime/room/{cabin,shelf,basket}.webp`, 1500×900). 같은 이름으로 덮으면 된다.
