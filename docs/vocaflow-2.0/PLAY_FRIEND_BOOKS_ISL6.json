@@ -1,0 +1,851 @@
+{
+ "schema": "vocaflow/play-friend-books@1",
+ "made": "2026-12-29 41차",
+ "island": 6,
+ "design": "main/docs/vocaflow-2.0/PLAY_FRIEND_BOOKS_AND_GOODS_DESIGN.md §2",
+ "for": "D3 쪽 그림(scene 한 줄) · 구현(책 · 문항)",
+ "rules": [
+  "주인공은 이름 없이 you · 그림은 뒷모습(얼굴 없음).",
+  "글은 그 레벨을 마친 자리의 아는 낱말(대본 검사와 같은 규칙)만.",
+  "문항: 다시 말하기(ask · model) 넷 · 세 문장 쓰기(prompt · model) 둘 — 아이 글은 고치지 않고 받는다.",
+  "틀려도 도움을 받아 지나간다. 쪽만 넘겨서는 마쳐지지 않는다.",
+  "무섭지 않게 — 무서운 것 쪽은 포근하게.",
+  "장면의 친구 생김새는 ROSTER art(첫 모습) · Rok 은 세일러 모자 · 파란 리본 없이, Ren 은 닮음 고친 실루엣으로."
+ ],
+ "books": [
+  {
+   "friend": "Ren",
+   "title": "Ren and the Empty Book",
+   "funny": "고래 역을 하다 욕조에서 한 시간 떠 있었다(8쪽)",
+   "twist": "가장 좋은 수수께끼의 답 — 새 선장은 너",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Ren. I live inside an old book in the castle of stories.",
+     "scene": "A navy, big-eared storyteller in a cape steps out of an old book (silhouette changed from the reference; not fox-warrior-like)."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "Before the quiet, I was the captain of every adventure.",
+     "scene": "Ren in a captain's hat at the wheel of a paper ship."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I like a good mystery. I follow every clue to the end.",
+     "scene": "Ren follows footprints with a lantern."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I invent stories about the desert, the valley and the shore.",
+     "scene": "Ren's book shows a desert, a valley and a shore."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid of an empty page. It has no joy.",
+     "scene": "Ren holds up a blank page with a worried face (gentle, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "fears",
+     "text": "With no stories, I am only a shadow.",
+     "scene": "Ren's shadow is bigger than Ren, but soft."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "When I tell a story, I act every part.",
+     "scene": "Ren acts a king, a ship and a bird, cape flying."
+    },
+    {
+     "n": 8,
+     "part": "habit",
+     "text": "Once I played a whale. I floated in the bath for an hour!",
+     "scene": "Funny: Ren floats in a bathtub with a paper whale tail."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "Then the quiet passed. The pages of my book turned white.",
+     "scene": "The day the quiet passed: the words slide off Ren's book."
+    },
+    {
+     "n": 10,
+     "part": "gone",
+     "text": "I stayed in the empty book for a long time.",
+     "scene": "Ren curls up inside the blank book."
+    },
+    {
+     "n": 11,
+     "part": "gone",
+     "text": "Nobody opened it. Nobody read it.",
+     "scene": "Dust settles on the closed book."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "Then you opened my book. \"Who is in this story? Where are we?\"",
+     "scene": "The hero (back view) opens the book; Ren rises out of it."
+    },
+    {
+     "n": 13,
+     "part": "meet",
+     "text": "You remembered the islands: the gray island, the island of names.",
+     "scene": "Small pictures of earlier islands appear around the hero."
+    },
+    {
+     "n": 14,
+     "part": "meet",
+     "text": "With every word, a picture returned and started to shine.",
+     "scene": "Pictures glow back onto the pages."
+    },
+    {
+     "n": 15,
+     "part": "twist",
+     "text": "\"Tell me what happened first. I want to hear it all.\"",
+     "scene": "Ren sits down eagerly, chin in hands."
+    },
+    {
+     "n": 16,
+     "part": "twist",
+     "text": "And the clue? The big mystery is you, the new captain!",
+     "scene": "Surprise: Ren places the captain's hat on the hero's head."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "retell",
+     "ask": "What happened to the book of Ren?",
+     "model": "The pages turned white."
+    },
+    {
+     "kind": "retell",
+     "ask": "What do you remember?",
+     "model": "I remember the islands."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened first, then next?",
+     "model": "First the pages turned white. Then you opened the book."
+    },
+    {
+     "kind": "retell",
+     "ask": "Why is Ren afraid of an empty page?",
+     "model": "It has no joy and no story."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences about an adventure.",
+     "model": "I walked to the shore. I looked for a clue. I was happy."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences to Ren.",
+     "model": "Hello, Ren. I like your stories. Tell me a new one."
+    }
+   ],
+   "island": 6,
+   "level_id": "l26",
+   "level_title": "이야기의 뼈대",
+   "ref": "friends-isl6.jpg 윗줄 1째",
+   "words": [
+    "shadow",
+    "desert",
+    "valley",
+    "float",
+    "joy",
+    "mystery",
+    "invent",
+    "shine",
+    "adventure",
+    "shore",
+    "captain",
+    "clue"
+   ],
+   "check": {
+    "at": "i6-l26-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 16,
+    "ok": true
+   }
+  },
+  {
+   "friend": "Lum",
+   "title": "Lum and the Light",
+   "funny": "달을 등불인 줄 알고 내려앉으려다 너무 멀었다(8쪽)",
+   "twist": "등불이 너의 마음으로 가는 길 전체를 비춘다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Lum. I live in a little show house beyond the clouds.",
+     "scene": "A purple moth with feathery antennae and a cape stands in a tiny puppet-show house above the clouds."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "I carry a light and look into dark places.",
+     "scene": "Lum holds a lantern and peers into a dark corner."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I like to gather small, smooth stones.",
+     "scene": "Lum fills its cape with smooth pebbles."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I like to explain the magic of light to my friends.",
+     "scene": "Lum shows friends how light makes rainbows on the wall."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid of fog. In fog, nobody can see my light.",
+     "scene": "Soft fog; Lum's lantern glows faintly (gentle, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "fears",
+     "text": "I am also afraid of being asleep for too long.",
+     "scene": "Lum yawns and pinches its cheek to stay awake."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "I always fly into lamps. Silly me!",
+     "scene": "Lum flies into a lamp and wobbles."
+    },
+    {
+     "n": 8,
+     "part": "habit",
+     "text": "One night, I tried to land on the moon. It was too far!",
+     "scene": "Funny: Lum flaps toward the moon and stops, tiny against the sky."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "Then the quiet passed near me. I started to disappear, like fog.",
+     "scene": "The day the quiet passed: Lum becomes misty and faint."
+    },
+    {
+     "n": 10,
+     "part": "gone",
+     "text": "I was there, but I was not alive in the story.",
+     "scene": "Lum stands pale beside a blank picture book."
+    },
+    {
+     "n": 11,
+     "part": "gone",
+     "text": "Nobody remembered my name.",
+     "scene": "Friends walk past without looking."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "Then you opened a big empty picture book.",
+     "scene": "The hero (back view) opens a big blank book."
+    },
+    {
+     "n": 13,
+     "part": "meet",
+     "text": "It reminded you of the island of names.",
+     "scene": "A memory of calling names on the earlier island glows above the book."
+    },
+    {
+     "n": 14,
+     "part": "meet",
+     "text": "\"You called my name, so I am here.\"",
+     "scene": "Lum steps out of the page, bright again."
+    },
+    {
+     "n": 15,
+     "part": "twist",
+     "text": "The pages started to bloom with color.",
+     "scene": "Flowers and colors bloom across the pages."
+    },
+    {
+     "n": 16,
+     "part": "twist",
+     "text": "And my light? It shows the whole way home, to your heart!",
+     "scene": "Surprise: Lum's lantern lights a glowing path from the book to the hero."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "retell",
+     "ask": "What does Lum gather?",
+     "model": "Small, smooth stones."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened when the quiet passed?",
+     "model": "Lum started to disappear, like fog."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened first, then next?",
+     "model": "First you opened the book. Then you called the name."
+    },
+    {
+     "kind": "retell",
+     "ask": "Why is Lum afraid of fog?",
+     "model": "Nobody can see the light in fog."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences about a light.",
+     "model": "I have a small light. It is warm. It shows the way."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences to Lum.",
+     "model": "Hello, Lum. Your light is magic. Thank you."
+    }
+   ],
+   "island": 6,
+   "level_id": "l27",
+   "level_title": "마음과 까닭",
+   "ref": "friends-isl6.jpg 윗줄 4째",
+   "words": [
+    "bloom",
+    "fog",
+    "alive",
+    "asleep",
+    "beyond",
+    "gather",
+    "magic",
+    "remind",
+    "silly",
+    "smooth",
+    "whole",
+    "explain"
+   ],
+   "check": {
+    "at": "i6-l27-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 16,
+    "ok": true
+   }
+  },
+  {
+   "friend": "Vox",
+   "title": "Vox and the Train",
+   "funny": "재채기를 했더니 기차가 코 위에(8쪽)",
+   "twist": "목소리가 돌아왔다 — 전보다 더 크게",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Vox. A little village and a train live on my back.",
+     "scene": "A red dragon (no fire) carries a tiny village and a toy train on its back."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "I am the guide of the village. I protect every house.",
+     "scene": "Vox stands guard as villagers wave from windows."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I like to stand tall and tell stories in a big voice.",
+     "scene": "Vox stands straight, telling a story to a crowd."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I am proud of my village. My village is proud of me.",
+     "scene": "Villagers cheer for Vox."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid of edges. My train can fall!",
+     "scene": "Vox stops near the edge of a hill; the train wobbles (cosy, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "fears",
+     "text": "So I keep my balance. I take a deep breath and stay calm.",
+     "scene": "Vox balances carefully, eyes closed, breathing slowly."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "Every morning, I stretch. The train goes around and around.",
+     "scene": "Vox stretches; the train circles on its back."
+    },
+    {
+     "n": 8,
+     "part": "habit",
+     "text": "One morning, I sneezed, and the train ended up on my nose!",
+     "scene": "Funny: the toy train sits on Vox's nose after a sneeze."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "Then the quiet passed. I opened my mouth, but my voice was not there.",
+     "scene": "The day the quiet passed: Vox opens its mouth with no sound."
+    },
+    {
+     "n": 10,
+     "part": "gone",
+     "text": "My heart beat fast. It was a struggle to speak.",
+     "scene": "Vox holds its chest, trying to speak."
+    },
+    {
+     "n": 11,
+     "part": "gone",
+     "text": "Pem guided you to the old room.",
+     "scene": "Pem the sky whale leads the hero (back view) into an old room."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "On the wall was a picture of a small friend.",
+     "scene": "A mural shows a small friend surrounded by storytellers."
+    },
+    {
+     "n": 13,
+     "part": "meet",
+     "text": "\"That is Hum. Hum was the first friend.\"",
+     "scene": "Pem points at the small friend on the mural."
+    },
+    {
+     "n": 14,
+     "part": "meet",
+     "text": "I stepped out and stayed next to you.",
+     "scene": "Vox steps out from the mural and stands beside the hero."
+    },
+    {
+     "n": 15,
+     "part": "twist",
+     "text": "Let me connect the islands with my train, from engine to end.",
+     "scene": "Vox stretches its train like a bridge between islands."
+    },
+    {
+     "n": 16,
+     "part": "twist",
+     "text": "And my voice? It is back, stronger than before!",
+     "scene": "Surprise: Vox calls out loud and the whole village cheers."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "retell",
+     "ask": "What lives on the back of Vox?",
+     "model": "A village and a train."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened to the voice of Vox?",
+     "model": "The voice was not there."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened first, then next?",
+     "model": "First Pem guided you. Then Vox stepped out."
+    },
+    {
+     "kind": "retell",
+     "ask": "Why does Vox stay calm?",
+     "model": "The train can fall."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences about your home.",
+     "model": "My home is small. I like my room. My family is there."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences to Vox.",
+     "model": "Hello, Vox. Your voice is big. I like your train."
+    }
+   ],
+   "island": 6,
+   "level_id": "l28",
+   "level_title": "설명하는 글",
+   "ref": "friends-isl6-extra.jpg 윗줄 5째",
+   "words": [
+    "protect",
+    "balance",
+    "guide",
+    "edge",
+    "connect",
+    "breath",
+    "stretch",
+    "engine",
+    "struggle",
+    "beat",
+    "proud",
+    "calm"
+   ],
+   "check": {
+    "at": "i6-l28-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 16,
+    "ok": true
+   }
+  },
+  {
+   "friend": "Wim",
+   "title": "Wim and the Letter",
+   "funny": "쌍둥이 두 역을 혼자 하다 자기와 싸운다(8쪽)",
+   "twist": "빈 편지는 네가 기쁨으로 채우라는 것",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Wim. I carry a shadow show on my back.",
+     "scene": "A purple lynx carries a little shadow-play stage on its back."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "I play every part: the king, the twins and the poet.",
+     "scene": "Wim's shadows show a king, twins and a poet."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I am curious about every story.",
+     "scene": "Wim leans in to listen to a story."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I like to leap over streams and chase my own shadow.",
+     "scene": "Wim leaps over a stream chasing its shadow."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid of loud noises. They make my shadows run away.",
+     "scene": "A loud bang; Wim's shadows scatter (cosy, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "fears",
+     "text": "When I am scared, my fur bursts out like a ball.",
+     "scene": "Wim's fur puffs out round."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "In my show, I talk to myself in ten voices.",
+     "scene": "Wim plays many characters at once."
+    },
+    {
+     "n": 8,
+     "part": "habit",
+     "text": "One day, I played both twins and started a fight with myself!",
+     "scene": "Funny: Wim argues with its own shadow twin."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "Then the quiet passed. My shadows stopped moving.",
+     "scene": "The day the quiet passed: the shadow stage goes still."
+    },
+    {
+     "n": 10,
+     "part": "gone",
+     "text": "My show was dark. No light, no tale.",
+     "scene": "The stage light is off."
+    },
+    {
+     "n": 11,
+     "part": "gone",
+     "text": "Pem explained, \"No one talked to Hum.\"",
+     "scene": "Pem tells the story to the hero (back view)."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "\"Hum could not remember its words.\"",
+     "scene": "A small shadow figure holds an empty speech bubble."
+    },
+    {
+     "n": 13,
+     "part": "meet",
+     "text": "\"Hum wanted other words. But words do not stay in a box.\"",
+     "scene": "Words flutter out of an open box like butterflies."
+    },
+    {
+     "n": 14,
+     "part": "meet",
+     "text": "Then I leaped out with a flash. I put a letter in your hand.",
+     "scene": "Wim appears in a flash of light and gives the hero a letter."
+    },
+    {
+     "n": 15,
+     "part": "twist",
+     "text": "Write to Hum. A letter can charm anyone.",
+     "scene": "Wim smiles and points to the letter."
+    },
+    {
+     "n": 16,
+     "part": "twist",
+     "text": "And the letter? It was empty, so you can fill it with delight!",
+     "scene": "Surprise: the hero opens the letter; it is blank, glowing softly."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "retell",
+     "ask": "What does Wim carry?",
+     "model": "A shadow show."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened to the shadows?",
+     "model": "They stopped moving."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened first, then next?",
+     "model": "First Pem explained. Then Wim put a letter in your hand."
+    },
+    {
+     "kind": "retell",
+     "ask": "Why was the letter empty?",
+     "model": "So you can fill it with delight."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences to Hum.",
+     "model": "Hello, Hum. I am your friend. Let's talk."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences about a tale you like.",
+     "model": "I like a tale about a king. He is kind. It is funny."
+    }
+   ],
+   "island": 6,
+   "level_id": "l29",
+   "level_title": "여러 갈래 글",
+   "ref": "friends-isl6-extra.jpg 윗줄 2째",
+   "words": [
+    "stream",
+    "loud",
+    "twin",
+    "charm",
+    "flash",
+    "burst",
+    "delight",
+    "poet",
+    "curious",
+    "tale",
+    "chase",
+    "leap"
+   ],
+   "check": {
+    "at": "i6-l29-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 16,
+    "ok": true
+   }
+  },
+  {
+   "friend": "Gav",
+   "title": "Gav and the Whisper",
+   "funny": "휘파람을 너무 불어 물고기 백 마리가 코 위에서 춤(8쪽)",
+   "twist": "「Hum 은 우리 친구」를 소리 내어 알린다 — 이야기의 주인은 너",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Gav. A tiny island with a light tower sits on my back.",
+     "scene": "A pale-blue whale carries a tiny island with a lighthouse on its back."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "I swim near the cliffs, and I follow the tide.",
+     "scene": "Gav swims along tall cliffs."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I like to whisper. My whisper is small, but it never stops.",
+     "scene": "Gav whispers to a little fish."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I like to bounce on the waves and swing in the wind.",
+     "scene": "Gav bounces on waves."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid to speak aloud. Everybody can hear me!",
+     "scene": "Gav blushes as everyone turns to look (cosy, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "fears",
+     "text": "So I whisper, and I whistle a soft song.",
+     "scene": "Gav whistles softly; little notes float up."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "When I whistle, little fish come and dance.",
+     "scene": "Fish dance around Gav."
+    },
+    {
+     "n": 8,
+     "part": "habit",
+     "text": "One day, I whistled too much. A hundred fish danced on my nose!",
+     "scene": "Funny: a crowd of fish dance on Gav's nose."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "Then the quiet passed. My light turned off.",
+     "scene": "The day the quiet passed: the lighthouse on Gav's back goes dark."
+    },
+    {
+     "n": 10,
+     "part": "gone",
+     "text": "I whispered, but nobody answered.",
+     "scene": "Gav whispers to an empty sea."
+    },
+    {
+     "n": 11,
+     "part": "meet",
+     "text": "Then you walked up the last stairs to the tower.",
+     "scene": "The hero (back view) climbs the final stairs of the castle tower."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "I whispered, \"Write it. Your story can wake the sea.\"",
+     "scene": "Gav floats beside the tower window, whispering."
+    },
+    {
+     "n": 13,
+     "part": "meet",
+     "text": "You started to write every island in your story.",
+     "scene": "The hero writes; small pictures of each island glow."
+    },
+    {
+     "n": 14,
+     "part": "meet",
+     "text": "Hum was waiting at the top. \"Forgive me,\" Hum whispered.",
+     "scene": "A small shy friend (Hum) sits at the top holding an empty speech bubble."
+    },
+    {
+     "n": 15,
+     "part": "twist",
+     "text": "You smiled with ease. \"It is OK. I am here.\"",
+     "scene": "The hero sits down next to Hum."
+    },
+    {
+     "n": 16,
+     "part": "twist",
+     "text": "Then I announced it aloud: \"Hum is our friend! The master of stories is you!\"",
+     "scene": "Surprise: shy Gav speaks loudly for the first time; the lighthouse shines over the whole sea."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "retell",
+     "ask": "What sits on the back of Gav?",
+     "model": "A tiny island with a light tower."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened to the light?",
+     "model": "It turned off."
+    },
+    {
+     "kind": "retell",
+     "ask": "What happened first, then next?",
+     "model": "First you walked up the stairs. Then you started to write."
+    },
+    {
+     "kind": "retell",
+     "ask": "Why does Gav whisper?",
+     "model": "Gav is afraid to speak aloud."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences about the sea.",
+     "model": "The sea is blue. I see a whale. It can whistle."
+    },
+    {
+     "kind": "write_three_sentences",
+     "prompt": "Write three sentences to Gav.",
+     "model": "Hello, Gav. Your whisper is kind. Thank you."
+    }
+   ],
+   "island": 6,
+   "level_id": "l30",
+   "level_title": "나의 글",
+   "ref": "friends-isl6.jpg 윗줄 5째",
+   "words": [
+    "whisper",
+    "cliff",
+    "tide",
+    "bounce",
+    "whistle",
+    "aloud",
+    "announce",
+    "forgive",
+    "tiny",
+    "swing",
+    "master",
+    "ease"
+   ],
+   "check": {
+    "at": "i6-l30-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 16,
+    "ok": true
+   }
+  }
+ ],
+ "judge": {
+  "by": "Claude 한 번 · 2026-12-29 41차",
+  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100% · 문장 길이 안) · 다섯 마디 · 우스운 일 · 뜻밖의 끝 · 무서운 장면 없음",
+  "notes": [
+   "섬 6 다섯 권은 대본의 섬 6 만남(Ren · Lum · Vox · Wim · Gav)과 같은 일을 친구 쪽에서 다시 들려준다 — Hum 의 이야기가 이어진다.",
+   "Ren 그림은 닮음 고친 실루엣이 나온 뒤에.",
+   "Vox 끝의 louder 는 loud 를 아직 안 배워 stronger 로."
+  ]
+ }
+}
