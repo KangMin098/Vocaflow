@@ -1,3 +1,4 @@
+// scripts/play-world/bake/demos/story.tsx
 import * as PIXI from 'pixi.js'
 import { selfAt } from './components/kids/papercut/motion/grow/cast'
 import { buildStory } from './components/kids/papercut/motion/story/story-scene'
@@ -10,6 +11,7 @@ const w = window as any, q = new URLSearchParams(location.search)
   cap.anchor.set(.5,1)
   cap.position.set(innerWidth*.5,innerHeight*.97)
   app.stage.addChild(cap)
-  const h = await buildStory({ PIXI, app, root, size: () => ({ w: innerWidth, h: innerHeight }), reduced: q.get('r') === '1' } as any, { scene: sceneOf(id)!, who: selfAt(q.get('h') === 'zig' ? 'zig' : 'pip', q.get('h') === 'zig' || isl === 6 ? 3 : isl >= 4 ? 2 : 1), from: q.get('film') ? afterFilm(sceneOf(id)!) : 0, onLine: l => { cap.text = l?.text ?? '' } })
-  let t = 0; w.h = h; w.go = async (s: number) => { for (let i = 0; i < Math.max(1, Math.round(s * 60)); i++) { t += 1 / 60; h.tick(1 / 60, t); app.render(); await null; await null; await null } }; w.app = app; w.ready = 1
+  const h = await buildStory({ PIXI, app, root, size: () => ({ w: innerWidth, h: innerHeight }), reduced: q.get('r') === '1' } as any, { scene: sceneOf(id)!, who: selfAt((q.get('h') ?? 'pip') as any, Number(q.get('g') ?? (q.get('h') === 'zig' || isl === 6 ? 3 : isl >= 4 ? 2 : 1)) as 1 | 2 | 3), from: q.has('cut') ? Number(q.get('cut')) : q.get('film') ? afterFilm(sceneOf(id)!) : 0, onLine: l => { cap.text = l?.text ?? '' } })
+  let t = 0; for (let i=0;i<Number(q.get('seek'));i++) { t += 1/60; h.tick(1/60,t); await Promise.resolve() }
+  w.h = h; w.go = async (s: number) => { for (let i = 0; i < Math.max(1, Math.round(s * 60)); i++) { t += 1 / 60; h.tick(1 / 60, t); app.render(); await null; await null; await null } }; w.app = app; w.ready = 1
 })().catch(e => { w.err = String(e.stack); console.error(w.err) })

@@ -54,7 +54,18 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
   const draw = () => {
     for (const a of all) {
       const pick = a.who === chosen && four.includes(a), going = a.walk > 0 && a.walk < 1, k = a.h / BODY_RIG.height
-      const o = going ? { ...step(a.P, ((clock + a.t0) * 13) % 8), sx: 1, sy: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.P, a.hi, clock + a.t0) : { ...rest(a.P, clock + a.t0, reduced), sx: 1, sy: 1 }
+      // 도착 뒤 옆걸음으로 체중을 받고, 발이 멎은 다음 시선을 돌린다.
+      const lastStep = !reduced && going && !entered && a.walk > 0.91
+      const braking = !reduced && !going && !entered && a.hi >= 0 && a.hi < 0.52
+      const o = braking || lastStep ? { ...rest(a.P, clock), sx: 1, sy: 1 } : going ? { ...step(a.P, ((clock + a.t0) * 13) % 8), sx: 1, sy: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.P, a.hi, clock + a.t0) : { ...rest(a.P, clock + a.t0, reduced), sx: 1, sy: 1 }
+      if (lastStep) {
+        a.P.act('walk-a')
+        o.y = -34 * Math.sin(Math.PI * (a.walk - 0.91) / 0.09)
+      } else if (braking) {
+        a.P.act(a.hi < 0.31 ? 'walk-a' : 'greet')
+        a.P.turn(1 - a.hi / 0.52)
+        a.P.joint('body').rotation = 0.065 * (1 - a.hi / 0.52)
+      }
       if (!going && a.hi < 0) { // 서 있는 아이들은 나와 있는 아이를 본다
         const c = four.find(f => f.who === chosen)!; if (!pick && entered) { const d = Math.sign(c.x - a.x); a.P.turn(0.7 * d); a.P.joint('head').rotation += 0.05 * d } else if (pick && ended === 0) a.P.face('smile')
       }
@@ -69,7 +80,8 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
       // 그림자는 갑판을 따라가고 몸만 떠오른다. 출발과 돌아올 때 한쪽 무릎을 든다.
       const hop = reduced ? 0 : Math.sin(Math.PI * e)
       if (hop > 0.16 && !going) a.P.act('walk-a')
-      a.P.view.position.set(o.x * k, o.y * k - 70 * hop); a.P.view.scale.set(k * o.sx, k * o.sy); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, hop - o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
+      const arriving = !entered && a.hi >= 0
+      a.P.view.position.set(arriving ? 0 : o.x * k, (arriving ? 0 : o.y * k) - 70 * hop); a.P.view.scale.set(arriving ? k : k * o.sx, arriving ? k : k * o.sy); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, hop - o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
       a.P.view.alpha = 1
     }
   }
@@ -84,7 +96,7 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
     async enter(sound) {
       sound('swish')
       const lead = old.map((a, i) => walk(a, a.x, 0.62, 0.08 * (old.length - 1 - i)).then(() => greet(a, 0.8)))
-      const come = four.map((a, i) => { const late = 0.36 * (next.length - 1 - i); return walk(a, a.x, 0.95, late).then(() => { sound('tap'); return greet(a, 0.36) }) })
+      const come = four.map((a, i) => { const late = 0.36 * (next.length - 1 - i); return walk(a, a.x, 1.05, late).then(() => { sound('tap'); return greet(a, 0.36) }) })
       await Promise.all([...lead, ...come]); entered = true; void tw.run(0.46, k => { four[0].out = k }, EASE.linear)
     },
     choose(w, sound) { if (ended || w === chosen) { const a = four.find(f => f.who === w); if (a && a.hi < 0 && !ended) { sound('tap'); void greet(a) } return } const was = four.find(f => f.who === chosen)!, a = four.find(f => f.who === w)!; chosen = w; sound('lift'); void tw.run(0.46, k => { was.out = Math.min(was.out, 1 - k); a.out = Math.max(a.out, k) }, EASE.linear); void greet(a) },

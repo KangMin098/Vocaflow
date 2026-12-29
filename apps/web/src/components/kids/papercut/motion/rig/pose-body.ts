@@ -131,10 +131,11 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
     if (go) {
       if (!rig.still) clock += DT; since += DT; const c = choosePose(q, grounded, now, meant)
       const stepping = !snap && tramp(q)
-      if (!snap && meant && ['air', 'prepare', 'land', 'sit'].includes(meant) && has(meant)) {
+      const cue = meant === 'land-up' ? 'land' : meant
+      if (!snap && cue && !stepping && ['air', 'prepare', 'land', 'sit', 'walk-a', 'greet'].includes(cue) && has(cue)) {
         // 발이 닿는 시각은 장면이 안다. 예약된 차렷이 동작 사이에 끼지 않게 한다.
-        if (now.name !== meant) { from = headOf(now); since = 0 }
-        now = { name: meant, flip: now.flip, swap: false }; next = null; half = false
+        if (now.name !== cue) { from = headOf(now); since = 0 }
+        now = { name: cue, flip: now.flip, swap: false }; next = null; half = false
       } else if (stepping) { /* 걸음이 자세를 정했다 */ }
       else if (snap) { now = { name: c.name, flip: c.flip, swap: c.swap }; since = 9; next = null }
       else if (next) { lead += DT; if (lead >= POSE_LEAD) { from = headOf(now); now = next; next = null; since = 0 } }
@@ -145,6 +146,7 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
     }
     const pose = art.poses[now.name], f = now.flip ? -1 : 1, h = headOf(now), hx = pose.head[0], hy = pose.head[1]
     // 잇기: 가기 전에는 뒤 그림 쪽으로 기울고, 바뀐 뒤에는 앞 그림 쪽에서 돌아온다
+    const releasing = meant === 'land-up' && now.name === 'land'
     const to = next ? headOf(next) : null, a = to ? 0.42 * soft(0, POSE_LEAD, lead) : 0, b = 0.46 * (1 - soft(0, POSE_EASE, since)), jx = (to ? (to[0] - h[0]) * a : (from[0] - h[0]) * b * (since < 1 ? 1 : 0)) * f, jy = 0.85 * (to ? (to[1] - h[1]) * a : (from[1] - h[1]) * b * (since < 1 ? 1 : 0)) /* 머리가 눌렸다 늘어나 보이지 않게 위아래는 조금만 */
     const sunk = now.name === 'sit' && rig.view.label !== 'seated' ? rig.seat() : 0, ring = since < 1 && !feet && !bob ? Math.sin(21 * since) * Math.exp(-6 * since) : 0, still = rig.still ? 0 : 1, sy = 1 + 0.008 * Math.sin(clock * 2.1) * still - 0.007 * ring, lean = cap(J('body').rotation, 0.3) * f * 0.7, like = LIKE[now.name]?.[0] ?? {}, nod = cap(J('head').rotation, 0.3) * f * (now.name === 'curious' || now.name === 'listen' ? 0.3 : 0.7), lag = hair.value * 0.5 + 2.2 * Math.sin(clock * 2.7) * still
     const hands: { x: number; y: number; dx: number; dy: number }[] = []
@@ -159,6 +161,15 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
         const out = Math.abs(U - hx) / hw, tip = head * Math.max(0, Math.min(1, (out - 0.55) / 0.6)); x += lag * tip; y += drop.value * 0.35 * tip + (V < hy - hs * 0.13 ? drop.value * 0.2 : 0); if (V < hy - hs * 0.15) x += lag * 1.4 * Math.min(1, (hy - hs * 0.15 - V) / (hs * 0.1)) // 머리카락 끝과 정수리 머리
         x += turn * 3 * head * Math.max(0, 1 - out * out)
         for (const t of hands) { const e = ((U - t.x) ** 2 + (V - t.y) ** 2) / r2; if (e < 6) { const w = Math.exp(-e); x += t.dx * w; y += t.dy * w } }
+        if (releasing) {
+          const lift = soft(0.045, 0.14, since)
+          y -= tall * 0.044 * up * lift
+          x -= tall * 0.028 * up * lift
+          for (const hand of hands) if (hand.y > fy - tall * 0.18) {
+            const d = ((U - hand.x) ** 2 + (V - hand.y) ** 2) / r2
+            y -= tall * 0.115 * lift * Math.exp(-d)
+          }
+        }
         if (pose.loose) for (const t of pose.loose) { const e = ((U - t[0]) ** 2 + (V - t[1]) ** 2) / rl; if (e < 6) { const w = Math.exp(-e); x += lag * 1.2 * w - 5 * ring * w; y += drop.value * 0.3 * w } }
         pos[i] = (x - fx) * f * (1 + 0.45 * (1 - sy)) * k * wx; pos[i + 1] = (y - fy) * sy * k * wy - sunk
       }

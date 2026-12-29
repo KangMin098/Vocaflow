@@ -82,6 +82,13 @@ export function sheetBuddy(PIXI: SceneContext['PIXI'], art0: SheetArt, sheet0: T
     speed += ((dt > 0 ? Math.abs(move) / dt / size : 0) - speed) * 0.35; floor = Number.isNaN(floor) || first || jumpy ? Y : Math.max(Y, floor - size * 0.14 * DT); if (hung > 0.07) floor = Y /* 높이가 멎었으면 디딘 것이다(숨은 자리에서 더 높은 땅으로 나온 때) */; touch += dt; let want = frameAt(act, at), foot = 0
     let walking = 0
     const profile = gait(art.friend), STEP = profile.step
+    if (!go && !still && speed > 0.22 && move && act === 'rest' && floor - Y < size * 0.02) {
+      // 휘는 그림은 발 전체가 공중에 있을 때만 다음 디딤으로 옮긴다.
+      far += Math.abs(move) / (size * STEP)
+      walking = Math.sign(move)
+      const step = far % 1
+      foot = (0.25 - step + soft((step - 0.5) * 2)) * STEP * h * walking * flip
+    }
     if (go) {
       if (floor - Y > size * (now === AIR ? 0.06 : ALOFT)) { want = AIR; touch = 0 } else if (touch < 0.1) want = DOWN
       else if (speed > 0.22 && act !== 'grow') { walking = Math.sign(move) || way; if (walking !== way) { way = walking; turn() } far += Math.abs(move) / size / STEP; want = WALK + (Math.floor(far) % 2); foot = (0.5 - (far % 1)) * STEP * h * Math.sign(move) * flip }
@@ -95,12 +102,17 @@ export function sheetBuddy(PIXI: SceneContext['PIXI'], art0: SheetArt, sheet0: T
     const p = buddyPose(act, at, t, still), c = crown(now), to = next >= 0 ? crown(next) : null, a = to ? 0.4 * soft(lead / LEAD) : 0, b = since < EASE ? 0.45 * (1 - soft(since / EASE)) : 0, jx = to ? (to.x - c.x) * a : (from.x - c.x) * b, jy = to ? (to.y - c.y) * a : (from.y - c.y) * b
     const vx = first ? 0 : Math.max(-30, Math.min(30, move * flip)), vy = first || jumpy ? 0 : Math.max(-30, Math.min(30, Y + p.y * high - was.y)); was.x = X; was.y = Y + p.y * high; if (!still) { side.velocity -= vx * 7; drop.velocity -= vy * 6; side.step(DT); drop.step(DT) }
     gaze.x += (gaze.tx - gaze.x) * 0.2; gaze.y += (gaze.ty - gaze.y) * 0.2; const ring = since < 0.7 ? Math.sin(20 * since) * Math.exp(-6.5 * since) : 0, sy = p.sy * (1 - 0.03 * ring), sx = p.sx * (1 + 0.015 * ring)
+    const phase = far % 1
     const lay2 = (rest: Float32Array, pos: Float32Array, n: number) => { for (let i = 0; i < n; i++) {
       const X0 = rest[i * 2], Y0 = rest[i * 2 + 1], v = Math.max(0, -Y0 / high), out = X0 / half, far = Math.max(0, Math.abs(out) - 0.55) / 0.45, tip = far * far * Math.min(1, v * 2.2), top = Math.max(0, v - 0.82) / 0.18
       let x = X0 * sx + (jx + gaze.x * 0.5) * v * v, y = Y0 * sy + jy * v + p.nod * high * 0.02 * Math.max(0, v - 0.4)
       const bend = p.bend * v * v, r = -y; x += r * Math.sin(bend * 0.72); y += X0 * Math.sin(bend) * v
       if (walking && profile.bend) x += Math.sin(far * Math.PI) * h * 0.048 * (1 - v)
-      if (foot) x += foot * (1 - v) * (1 - v) /* 디딘 발은 땅에 붙고 몸이 지나간다 */
+      if (!go && walking) {
+        const sole = 1 - soft((v - 0.06) / 0.55)
+        x += foot * sole
+        y -= Math.sin(Math.PI * Math.max(0, 2 * phase - 1)) * h * 0.064
+      } else if (foot) x += foot * (1 - v) * (1 - v) /* 디딘 발은 땅에 붙고 몸이 지나간다 */
       x += side.value * (0.5 * tip + 0.35 * top) + (still ? 0 : Math.sin(t * 2.2 + out) * high * 0.006 * (tip + top)); y += drop.value * 0.5 * tip - p.wag * Math.sign(out) * high * 0.05 * tip
       pos[i * 2] = x + p.x * high; pos[i * 2 + 1] = y + p.y * high
     } }
