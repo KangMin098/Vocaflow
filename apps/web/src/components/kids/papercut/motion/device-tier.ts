@@ -7,6 +7,7 @@
 //   평균 fps 가 LOW_FPS 미만이거나 LONG_MS 를 넘는 프레임이 LONG_COUNT 개 이상이면 'low'. 페이지마다 한 번 재고, 결과는 <html data-motion-tier>.
 // 시험·측정용 고정: ?play_motion_tier=low|normal (이 페이지만).
 'use client'
+import { experimentalOverridesAllowed } from '@/lib/play-device/experimental-overrides'
 
 export type MotionTier = 'normal' | 'low'
 
@@ -47,7 +48,8 @@ export function sampleMotionTier(): void {
   started = true
   const root = document.documentElement
   let forced: string | null = null
-  try { forced = new URLSearchParams(window.location.search).get('play_motion_tier') } catch { /* 주소 없음 */ }
+  // 운영에서는 주소로 단계를 고정하지 않는다(R64 검수 10) — 늘 잰다.
+  if (experimentalOverridesAllowed()) { try { forced = new URLSearchParams(window.location.search).get('play_motion_tier') } catch { /* 주소 없음 */ } }
   if (forced === 'low' || forced === 'normal') {
     root.dataset.motionTier = forced
     window.__pcTier = { tier: forced, fps: 0, long: 0, frames: 0, forced: true }

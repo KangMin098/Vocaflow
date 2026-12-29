@@ -67,7 +67,7 @@ describe('PaperChoice — listen-and-choose as a papercut scene', () => {
     expect(button('해').classList.contains('pc-glint')).toBe(true)
     click(button('해'))
     expect(feedback).toHaveBeenLastCalledWith('correct')
-    await act(async () => { button('다음 활동').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    await act(async () => { button('Next activity').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledTimes(1)
     expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true, firstResponse: ['moon'] })
   })
@@ -83,7 +83,7 @@ describe('PaperChoice — listen-and-choose as a papercut scene', () => {
     expect(tiles?.getAttribute('data-word')).toBe('sun')
     expect([...tiles!.querySelectorAll('.pc-cutletter-glyph')].map(el => el.textContent)).toEqual(['s', 'u', 'n'])
     expect(mocks.sfxStep).not.toHaveBeenCalledWith('paper-flap', 4)
-    await act(async () => { button('다음 활동').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    await act(async () => { button('Next activity').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: true, assisted: false, firstResponse: ['sun'] })
   })
 
@@ -117,7 +117,7 @@ describe('PaperChoice — listen-and-choose as a papercut scene', () => {
       // 59차: 한국어 안내 녹음은 틀지 않는다 — 그 소리가 나도 핍은 듣는 척하지 않고, 귀 단추도 그것을 틀지 않는다(영어 한마디 클립이 올 때만).
       renderPaper(listen(), play, vi.fn(), vi.fn(), '/kids/media/test/listen.wav')
       expect(pip().getAttribute('data-pip')).not.toBe('listen')
-      click(button('핍 안내 다시 듣기'))
+      click(button('Pip 안내 다시 듣기'))
       expect(play).not.toHaveBeenCalledWith('/kids/media/test/listen.wav')
     } finally { vi.useRealTimers() }
   })

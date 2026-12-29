@@ -5,6 +5,7 @@
 // 기기에서 바꾸기: ?play_gameart=on|off → 이 기기에 기억. ?play_gameart=default 는 기억을 지운다.
 'use client'
 import { useEffect, useState } from 'react'
+import { experimentalOverridesAllowed } from '@/lib/play-device/experimental-overrides'
 
 export const PLAY_GAMEART_KEY = 'everyen-play-gameart'
 const PARAM = 'play_gameart'
@@ -17,8 +18,9 @@ export function defaultGameArt(env: { NODE_ENV?: string; NEXT_PUBLIC_PLAY_GAMEAR
   return parseGameArt(env.NEXT_PUBLIC_PLAY_GAMEART) ?? env.NODE_ENV === 'development'
 }
 
-/** 주소 → 기억 → 기본값 순. 주소 값은 기억한다. */
-export function resolveGameArt(search: string, storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null, fallback: boolean): boolean {
+/** 주소 → 기억 → 기본값 순. 주소 값은 기억한다. 운영(allow=false)에서는 주소·기억을 무시한다(R64 검수 10). */
+export function resolveGameArt(search: string, storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null, fallback: boolean, allow: boolean = experimentalOverridesAllowed()): boolean {
+  if (!allow) return fallback
   const asked = new URLSearchParams(search).get(PARAM)
   if (asked === 'default') { try { storage?.removeItem(PLAY_GAMEART_KEY) } catch { /* 저장 거부 */ } return fallback }
   const fromUrl = parseGameArt(asked)

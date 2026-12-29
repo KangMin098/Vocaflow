@@ -12,7 +12,7 @@ describe('museumGoal · goalLine (가까운 목표가 맨 위)', () => {
     const goal = museumGoal(museum, 'animal')!
     expect(goal).toMatchObject({ kind: 'fill', left: 2, current: true })
     expect(goal.hall.id).toBe('animal')
-    expect(goalLine(goal, false)).toBe('동물관 완성까지 2칸')
+    expect(goalLine(goal, false)).toBe('Animals Hall: 2 more to finish')
   })
   it('다른 전시실이 더 가까우면 그 전시실(current=false), 같으면 지금 전시실', () => {
     // 동물관 1칸 + 음식관 5칸 중 4칸 → 음식관이 1칸 남아 더 가깝다
@@ -22,7 +22,7 @@ describe('museumGoal · goalLine (가까운 목표가 맨 위)', () => {
     expect(goal.kind).toBe('fill')
     expect(goal.hall.id).toBe('food')
     expect(goal.current).toBe(false)
-    expect(goalLine(goal, false)).toBe('음식관 완성까지 1칸')
+    expect(goalLine(goal, false)).toBe('Food Hall: 1 more to finish')
     // 같은 남은 수면 지금 보고 있는 전시실이 목표
     const tie = buildMuseum(g(0), [...animals.slice(0, animals.length - 1), ...food.slice(0, food.length - 1)])
     expect(museumGoal(tie, 'food')?.hall.id).toBe('food')
@@ -32,8 +32,8 @@ describe('museumGoal · goalLine (가까운 목표가 맨 위)', () => {
     const museum = buildMuseum(g(6))
     const goal = museumGoal(museum, 'animal')!
     expect(goal.kind).toBe('fill')
-    expect(goalLine(goal, true)).toBe('동물관 빈 받침대 2칸')
-    expect(goalLine(goal, true)).not.toContain('완성')
+    expect(goalLine(goal, true)).toBe('Animals Hall: 2 empty stands')
+    expect(goalLine(goal, true)).not.toContain('finish')
   })
   it('열린 전시실이 모두 찼으면 다음 잠긴 전시실 문 열기까지, 목표가 없으면 null', () => {
     const built = buildMuseum(g(0), animals)
@@ -42,7 +42,7 @@ describe('museumGoal · goalLine (가까운 목표가 맨 위)', () => {
     expect(openHalls(museum).map(hall => hall.id)).toEqual(['animal'])
     const goal = museumGoal(museum, 'animal')!
     expect(goal).toMatchObject({ kind: 'locked', need: 100 - animals.length, current: false })
-    expect(goalLine(goal, false)).toBe(`음식관 문 열기까지 낱말 ${100 - animals.length}개`)
+    expect(goalLine(goal, false)).toBe(`${100 - animals.length} more words to open Food Hall`)
     const full = { ...museum, halls: museum.halls.map(hall => ({ ...hall, complete: true, unlockAt: 0 })) }
     expect(museumGoal(full, 'animal')).toBeNull()
   })
@@ -108,7 +108,7 @@ describe('기다리는 기증 카드가 있으면 완성이 아니다(「나중�
     const goal = museumGoal(museum, 'animal', ['cat', 'dog'])!
     expect(goal).toMatchObject({ kind: 'donate', cards: 2, current: true })
     expect(goal.hall.id).toBe('animal')
-    expect(goalLine(goal, false)).toBe('기증 카드 2장을 놓으면 동물관 완성!')
+    expect(goalLine(goal, false)).toBe('Place 2 cards to finish Animals Hall!')
     // 다른 전시실을 보고 있어도 목표는 카드가 기다리는 동물관(남은 일 2 < 다른 전시실 빈 칸)
     expect(museumGoal(museum, 'food', ['cat', 'dog'])).toMatchObject({ kind: 'donate', current: false })
     // 카드를 다 놓으면 그 전시실은 목표에서 빠진다

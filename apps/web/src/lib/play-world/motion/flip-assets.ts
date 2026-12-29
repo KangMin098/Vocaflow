@@ -14,13 +14,14 @@ import type { Who } from '@/components/kids/papercut/motion/grow/cast'
 import { lookAt, grownPicks } from '@/lib/play-world/friends/hero-looks'
 import type { Picks } from '@/components/kids/papercut/motion/grow/growth'
 import { LEVELS_PER_ISLAND, type Roster } from '@/lib/play-world/friends/roster'
+import { atlas2Of, fxUrls, r64UrlBytes } from './media-r64'
 
 export const MOTION_BASE = `https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/${bundle.bucket}/${bundle.prefix}`
 const OBJECTS = bundle.objects as Record<string, number>
 /** 올린 것만 주소로 준다. 없으면 null */
 export const motionUrl = (key: string): string | null => (key in OBJECTS ? `${MOTION_BASE}/${key}` : null)
 /** 올린 것의 크기(바이트). 없으면 0 */
-export const motionBytes = (url: string): number => OBJECTS[url.startsWith(MOTION_BASE + '/') ? url.slice(MOTION_BASE.length + 1) : ''] ?? 0
+export const motionBytes = (url: string): number => OBJECTS[url.startsWith(MOTION_BASE + '/') ? url.slice(MOTION_BASE.length + 1) : ''] ?? r64UrlBytes(url)
 
 /** 이름(Who) → 벌 이름(kit-모습). ari-2 · ari-3 도 자리가 있다 */
 export const KIT_OF: ReadonlyMap<Who, string> = new Map(Object.entries(HERO_KITS).flatMap(([kit, first]) => ([1, 2, 3] as const).map(n => [HERO_SEAT[first][n - 1], `${kit}-${n}`] as [Who, string])))
@@ -46,7 +47,7 @@ export const flipStorageOn = (): boolean => on
 /** 한 벌의 판과 멈춘 자세 전부(+ sit) */
 export function heroBundleUrls(who: Who): string[] {
   const key = KIT_OF.get(who); if (!key) return []
-  return [`anime/hero/${key}.webp`, ...[...HERO_POSES, 'sit'].map(p => `anime/still/${key}-${p}.webp`)].map(motionUrl).filter((u): u is string => !!u)
+  return [`anime/hero/${key}.webp`, ...[...HERO_POSES, 'sit'].map(p => `anime/still/${key}-${p}.webp`)].map(motionUrl).filter((u): u is string => !!u).concat(atlas2Of(key)?.url ?? [])
 }
 /** 말벗 이름의 두 모습(a · b) */
 export const friendSheetUrls = (name: string): string[] => ['a', 'b'].map(l => motionUrl(`anime/friend/${name.toLowerCase()}-${l}.webp`)).filter((u): u is string => !!u)
@@ -57,6 +58,8 @@ export function islandMotionUrls(island: number, picks: Picks, roster: Roster): 
   const add = (w: Who | undefined) => { if (w) for (const u of heroBundleUrls(w)) out.add(u) }
   add(looks[now]); if (island === 3 || island === 5) add(looks[lookAt(island)])
   for (const f of roster.friends) if (f.level > (island - 1) * LEVELS_PER_ISLAND && f.level <= island * LEVELS_PER_ISLAND) for (const u of friendSheetUrls(f.name)) out.add(u)
+  // 64차 4A: 효과 판 열둘(약 1.7 MB)은 어느 섬에서나 쓰인다
+  for (const u of fxUrls()) out.add(u)
   return [...out]
 }
 export const urlsBytes = (urls: readonly string[]): number => urls.reduce((a, u) => a + motionBytes(u), 0)

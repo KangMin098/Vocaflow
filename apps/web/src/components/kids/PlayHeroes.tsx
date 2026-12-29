@@ -17,14 +17,16 @@ import { reducedMotion } from './papercut/PapercutRoot'
 import { setCraft } from './papercut/motion/craft/craft-state'
 import { friendWords } from './papercut/motion/craft/friends'
 import type { Group, Who } from './papercut/motion/grow/cast'
-import { growthNow, setGrowth, watchGrowth, type Growth } from './papercut/motion/grow/growth'
+import { growthNow, pokeGrowth, setGrowth, watchGrowth, type Growth } from './papercut/motion/grow/growth'
 import { growthOf } from './papercut/motion/grow/progress'
 import type { TrickWord } from './papercut/motion/grow/tricks'
 import { UnitEndGate, type UnitEndMeet } from './papercut/motion/day/UnitEndGate'
 import { endsUnit } from './papercut/motion/day/unit-end'
-import { layeredOf } from './papercut/motion/rig/layered-art'
+import { layeredOf, setNewHeroes } from './papercut/motion/rig/layered-art'
 import { grownPicks, pickOnOpen, setHeroNames } from '@/lib/play-world/friends/hero-looks'
 import { islandMotionUrls, setFlipStorage } from '@/lib/play-world/motion/flip-assets'
+import { setWordAnime } from '@/lib/play-content/flat-art'
+import { setFriendBlink } from './papercut/motion/rig/sheet-buddy'
 import { ROSTER } from '@/lib/play-world/friends/roster'
 import { prefetchDay, withPictures } from '@/lib/play-device/day-prefetch'
 
@@ -41,7 +43,8 @@ let session: { child: string; done: readonly string[]; band: AgeBand | null } | 
 /** 61차 PLAY_FRIENDS: 켜지면 한 아이가 세 모습으로 자란다(첫 모습의 고른 아이 → 같은 결의 무리 2 · 3). 꺼져 있으면 무리마다 고른 아이(지금 그대로) */
 let friendsMode = false
 /** 63차 3: 켜지면 주인공 판을 Storage 그림으로(고르기 · 홈 · 만남 · 자람 · 등대가 같은 그림) */
-export function setHeroFriends(on: boolean): void { friendsMode = on; setHeroNames(on); setFlipStorage(on) }
+/** 64차 걷기: 서버에서는 요청마다 값을 바꾸지 않는다 — 모듈 전역이 다음 요청(다른 아이 · 다른 보호자)으로 새지 않게 프로세스의 스위치 값만 쓴다 */
+export function setHeroFriends(given: boolean): void { const on = typeof window === 'undefined' ? process.env.PLAY_FRIENDS === '1' : given; friendsMode = on; setHeroNames(on); setFlipStorage(on); setWordAnime(on); setFriendBlink(on) /* 64차 4B */; if (setNewHeroes(on) && typeof window !== 'undefined') queueMicrotask(pokeGrowth) /* 64차: D2 새 주인공 그림 · 한 아이가 자람도 이 스위치 아래 */ }
 /** 63차 3: 지금 섬에 쓸 움직임 그림만 미리 받는다(그 섬의 모습 · 섬 3 · 5 는 자란 모습 · 그 섬 말벗) */
 export function prefetchIslandMotion(store: HeroStore, growth: Growth): void {
   const urls = islandMotionUrls(Math.min(6, growth.islandsDone + 1), store.picks, ROSTER)
@@ -159,6 +162,7 @@ export function PipCorner({ growth, store, words, audioOf, typing, paused, quiet
 
 /** 코스 화면을 열 때 값을 넘긴다(홈을 거치지 않았을 때만) */
 export function useCourseHeroes(child: string, unitId: string | null | undefined, friends = false): void {
+  setHeroFriends(friends) // 64차 걷기: 첫 그림부터 서버와 같은 값(효과에서만 켜면 코스 화면 주소가 어긋났다)
   useEffect(() => { setHeroFriends(friends); heroesAtCourse(child, unitId) }, [child, unitId, friends])
 }
 

@@ -7,6 +7,8 @@ import { BellRing, CloudOff, Download, KeyRound, LogOut, RotateCcw, Settings2, U
 import { Moru } from '../Moru'
 import { PlayAccessibilityProvider } from '../PlayAccessibility'
 import { PlayLocalRecordingsProvider } from '../PlayLocalRecordings'
+import { lockDeviceVoices } from '@/lib/play-guardian/voice-lock'
+import { dropGuardianGrant } from '@/lib/play-port/guardian-grant'
 import { PlayRecallProvider } from '../PlayRecall'
 import { KidsUsageSession } from '../KidsUsage'
 import { ParentalGate, PLAY_BACK_EVENT, useParentalGate } from './ParentalGate'
@@ -69,7 +71,7 @@ export function PlayAppProvider({ session, baseUrl, appVersion, storeUrl, openEx
   useEffect(() => { void boot() }, [boot])
   useEffect(() => session.onChange(signedIn => { if (!signedIn) setPhase(current => (current === 'ready' ? 'signed-out' : current)) }), [session])
 
-  const signedOut = useCallback(() => { appMedia.clear(); void session.signOut(); setChild(null); setPhase('signed-out') }, [session, setChild])
+  const signedOut = useCallback(() => { appMedia.clear(); lockDeviceVoices(); void dropGuardianGrant(); void session.signOut(); setChild(null); setPhase('signed-out') }, [session, setChild])
   // 아이 고르기·만들기는 서버 확인 뒤 앱이 고른 아이를 기억한다(쿠키가 없으므로).
   const port = useMemo<PlayCommands>(() => ({
     ...http.port,

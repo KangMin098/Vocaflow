@@ -46,7 +46,7 @@ export function FriendsSceneView({ scene, onEnd, components = FRIENDS_SCENE_COMP
   useEffect(() => { if (!Custom && !video && !still && !quiet.current) { quiet.current = true; onEnd() } }, [Custom, video, still, onEnd])
   return <div role="dialog" aria-modal="true" aria-label="Story" data-friends-scene={scene.id} data-scene-kind={scene.kind} data-slot="friends-scene" style={cover} onClick={onEnd}>
     {Custom ? <Custom scene={scene} onEnd={onEnd} />
-      : video ? <video src={video} poster={still} autoPlay playsInline style={{ width: 'min(96vw, 960px)', maxHeight: '70vh' }} onEnded={onEnd} onError={() => setVideoFailed(true)} />
+      : video ? <video src={video} poster={still} autoPlay muted playsInline preload="auto" style={{ width: 'min(96vw, 960px)', maxHeight: '70vh' }} onEnded={onEnd} onError={() => setVideoFailed(true)} />
       : still ? <img src={still} alt="" style={{ width: 'min(90vw, 720px)', height: 'auto' }} /> : null}
     {!Custom && scene.lines.length > 0 && <ul lang="en" style={{ listStyle: 'none', margin: 0, padding: 0, color: '#fff', fontSize: 22, textAlign: 'center' }}>
       {scene.lines.map((l, i) => <li key={i}>{l.text}</li>)}

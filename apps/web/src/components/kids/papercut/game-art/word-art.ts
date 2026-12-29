@@ -8,6 +8,7 @@
  */
 import { WORD_ART } from './word-art.generated'
 import { ISLAND1_WORD_MOTION } from '../motion/word-motion'
+import { wordAnimeArt } from '@/lib/play-content/flat-art'
 
 const ISLAND1 = Object.keys(ISLAND1_WORD_MOTION)
 
@@ -25,7 +26,7 @@ export function wordArtMissing(table: Readonly<Record<string, string>> = WORD_AR
 export function wordArt(word: string | undefined, on: boolean, table: Readonly<Record<string, string>> = WORD_ART): string | null {
   if (!on || !word) return null
   const src = table[word.toLowerCase()]
-  return typeof src === 'string' && src.length > 0 ? src : null
+  return typeof src === 'string' && src.length > 0 ? wordAnimeArt(src) : null /* 64차 4B: PLAY_FRIENDS 면 애니 결 */
 }
 
 /** 한 화면의 낱말 묶음: 모두 새 그림이 있을 때만 낱말(소문자) → 주소, 하나라도 없으면 null(화면 전체 옛 그림) */

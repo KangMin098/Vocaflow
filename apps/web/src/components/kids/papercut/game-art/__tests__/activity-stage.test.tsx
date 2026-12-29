@@ -54,7 +54,7 @@ describe('activity island stages', () => {
       await click('[aria-label="달"]')
       expect(complete).not.toHaveBeenCalled()
       await click('[aria-label="해"]')
-      await click('[aria-label^="다음"]')
+      await click('[aria-label^="Next"]')
       expect(complete).toHaveBeenCalledTimes(1)
       expect(complete.mock.calls[0][0]).toEqual({ independent: true, activityId: activity.id, kind: 'listen', firstCorrect: false, assisted: false, firstResponse: ['moon'] })
     })

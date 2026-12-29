@@ -18,6 +18,10 @@ export const islandPlace = (n: number): PlaceName => `isl${Math.min(6, Math.max(
 export const lightPlace = (n: number): PlaceName => `lh${Math.min(6, Math.max(1, Math.round(n)))}` as PlaceName
 /** 마친 레벨의 수 → 그 레벨이 있는 섬 */
 export const islandOfLevel = (levels: number): number => Math.min(6, Math.max(1, Math.ceil(levels / 5)))
+/** 놀이의 새 뒤(칸의 자리는 옛 그림과 같다). 새 주인공이 아니면 옛 그림 */
+export const playBack = (name: 'valley' | 'post' | 'theatre', old: string): string => (animeNow() ? `/kids/papercut/anime/play/${name}.webp` : old)
+/** 배경을 스타일 표가 까는 놀이용 */
+export const newBack = (name: 'valley' | 'theatre'): { backgroundImage: string } | undefined => (animeNow() ? { backgroundImage: `url(/kids/papercut/anime/play/${name}.webp)` } : undefined)
 export const BUSH_ART = '/kids/papercut/anime/bg/bush.webp'
 /** 해와 등대 불의 자리(판의 화소). 거기서만 빛이 숨 쉰다 */
 export const GLOWS: Partial<Record<PlaceName, readonly { x: number; y: number; r: number; lamp?: boolean }[]>> = {

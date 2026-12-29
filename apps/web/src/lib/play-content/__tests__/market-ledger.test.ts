@@ -18,7 +18,7 @@ describe('coin ledger', () => {
   })
   it('adds garden harvest profit as income when given', () => {
     const ledger = coinLedger({ ...base, gardenEarned: 9 }, COIN_RULES)
-    expect(ledger.income.find(line => line.key === 'harvest')).toEqual({ key: 'harvest', label: '정원 수확', amount: 9, scope: 'total' })
+    expect(ledger.income.find(line => line.key === 'harvest')).toEqual({ key: 'harvest', label: '정원 수확', en: 'Garden harvest', amount: 9, scope: 'total' })
   })
   it('counts only care inside this week', () => {
     const care = [{ price: 5, day: 99 }, { price: 8, day: 100 }, { price: 20, day: 106 }, { price: 10, day: 107 }]
@@ -35,7 +35,7 @@ describe('coin ledger', () => {
   })
   it('bar ratios are relative to the largest line', () => {
     expect(ledgerRatios(coinLedger(base, COIN_RULES).spend)).toEqual([0, 0, 80 / 140, 1, 12 / 140, 0])
-    expect(ledgerRatios([{ key: 'a', label: 'a', amount: 0, scope: 'week' }])).toEqual([0])
+    expect(ledgerRatios([{ key: 'a', label: 'a', en: 'a', amount: 0, scope: 'week' }])).toEqual([0])
   })
   it('week start matches the growth week rule', () => {
     for (const today of [100, 101, 106, 107]) {
@@ -122,8 +122,8 @@ describe('owl greeting', () => {
 describe('ledgerByScope', () => {
   it('한 기준의 들어온·쓴 금화를 같은 눈금으로 잰다', async () => {
     const { ledgerByScope } = await import('../market')
-    const ledger = { income: [{ key: 'a', label: 'a', amount: 50, scope: 'week' as const }, { key: 'b', label: 'b', amount: 900, scope: 'total' as const }],
-      spend: [{ key: 'c', label: 'c', amount: 100, scope: 'week' as const }] }
+    const ledger = { income: [{ key: 'a', label: 'a', en: 'a', amount: 50, scope: 'week' as const }, { key: 'b', label: 'b', en: 'b', amount: 900, scope: 'total' as const }],
+      spend: [{ key: 'c', label: 'c', en: 'c', amount: 100, scope: 'week' as const }] }
     const week = ledgerByScope(ledger, 'week')
     expect(week.map(line => [line.key, line.tone, line.ratio])).toEqual([['a', 'in', 0.5], ['c', 'out', 1]])
     expect(ledgerByScope(ledger, 'total').map(line => line.ratio)).toEqual([1])

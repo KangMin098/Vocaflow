@@ -67,7 +67,7 @@ for f in sorted(glob.glob(f'{RAW}/flat-*.png')):
         if os.path.getsize(f'{OUT_FL}/{i}.webp') <= 450 * 1024: break
     man[f'flat/{i}'] = {'webp': f'flat/{i}.webp', 'sha256': sha(f'{OUT_FL}/{i}.webp'), 'w': 2048, 'h': 1280, 'q': q, 'bytes': os.path.getsize(f'{OUT_FL}/{i}.webp')}
 # ---- 아이템 ----
-for f in sorted(glob.glob(f'{RAW}/item-*.png') + glob.glob(f'{RAW}/prop-*.png')):
+for f in sorted(glob.glob(f'{RAW}/item-*.png') + glob.glob(f'{RAW}/prop-*.png') + glob.glob(f'{RAW}/deco-*.png')):
     i = os.path.basename(f)[:-4]
     if only and not any(i.startswith(o) for o in only): continue
     im = Image.open(f).convert('RGBA'); bb = im.getchannel('A').getbbox()

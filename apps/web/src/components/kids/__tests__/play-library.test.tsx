@@ -53,7 +53,7 @@ describe('Play picture-book library', () => {
     expect(begin).toHaveBeenCalledOnce()
     expect(other).not.toHaveBeenCalled()
     expect(host.querySelector('dialog[aria-label="Read the book again"] [aria-label="5장 중 2장"]')).not.toBeNull()
-    await click('다음 활동')
+    await click('Next activity')
     expect(page).toHaveBeenCalledWith('past-book-read', 1)
     expect(mocks.play).not.toHaveBeenCalledWith(entries[1].activity.instructionAudio)
     await click('Close the book')

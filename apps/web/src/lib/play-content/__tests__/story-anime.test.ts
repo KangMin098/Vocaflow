@@ -21,10 +21,10 @@ describe('story anime pages', () => {
     expect(storyAnimePage('b1', 1, 'I see green.', table)).toBeNull()
     expect(animeIllustrations('zz', ills, true, table)).toEqual(ills)
   })
-  it('generated table: islands 1-3, every file exists', () => {
+  it('generated table: islands 1-6, every file exists', () => {
     const books = (raw as { books: Record<string, { pages: Record<string, { src: string }> }> }).books
     const srcs = Object.values(books).flatMap(b => Object.values(b.pages).map(p => p.src))
-    expect(srcs.length).toBe(582)
+    expect(srcs.length).toBe(1177)
     const pub = join(__dirname, '../../../../public')
     for (const s of srcs.slice(0, 40)) expect(existsSync(join(pub, s))).toBe(true)
   })

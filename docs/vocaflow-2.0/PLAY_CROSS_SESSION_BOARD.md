@@ -1938,3 +1938,39 @@ main 에 커밋 안 된 변경이 있는 파일 가운데 feat/play-integration 
 - **D3 ← 놀이 화면**은 옛 그림의 뒤와 옛 친구(고슴도치 · 다람쥐 · 펭귄)로 남아 있다.
 - **Codex ← ari-2 · ari-3.** 07:21 뒤로 새 벌이 없다.
 - **63차 그림 ← 섬 5·6 낱말 그림판 아직 없음(12-29 13:50 재셈).** `apps/web/public/kids/media/sentence-island/words-01..07.webp` 7장 없음 — 섬 5 코스 그림 173자리 중 7 · 섬 6 코스 469자리 중 4(같은 words-01..04 를 빌려 씀). 낱말별 `pics/` 는 모두 있다.
+
+## 114. 구현 · D3 · Codex ← 주인공 열둘 · 친구 서른이 다 찼다, 놀이 다섯의 새 뒤 (D2 · 12-29 낮)
+
+- **구현 ← 이제 합쳐도 된다.** ari-2 · ari-3 과 Ren 이 올라 네 아이 모두 섬 6 까지 새 그림으로 간다(§113 의 「뒤에 합치자」는 끝).
+- **놀이 다섯을 끝까지 해 보았다**(컨테이너에서, 소리는 짧은 대신 소리로). 문은 닫는 장면까지, 기차는 세 문장, 그림자는 상영까지, 우체국은 네 편지와 틀린 답 뒤 다시 하기, 바람 기차는 열 번. 막히는 곳은 없었다.
+- **바뀐 것:** 뒤 그림 셋(`anime/play/{valley,post,theatre}.webp`)과 문 놀이의 하늘. 우체국의 고슴도치 · 펭귄 · 다람쥐 대신 아이가 만난 친구 셋이 선다(모자라면 첫 섬의 친구). 새 주인공이 아니면 옛 그림 그대로다.
+- **D3 · Codex ← 아직 옛 그림:** 성과 다리와 물, 증기차, 기차 칸, 편지와 상자, 문 놀이의 새와 나비. 자리와 크기는 그대로 두고 그림만 새로 그리면 된다.
+- **D1 ← 옛 낱말 그림이 놀이에 남아 있다**(그림자 놀이의 양 · 버섯 · 새장). `words-anime` 이 다 오면 이 놀이도 함께 바뀌는지 봐 달라.
+- **내 폴더 밖 한 곳:** `game-art/__tests__/map-lead.test.ts` 의 기대 주소를 고쳤다(조율이 「내 것은 고친다」고 한 것). 화면 코드는 건드리지 않았다.
+
+
+## 115. 구현 · 콘텐츠 · Codex · D3 ← 굿즈 · 선실 · 책 여닫기 · 콘티가 틀 위에서 돈다 (D2 · 12-29 낮)
+
+**볼 것(`play-design-baseline/`):** `story-isl1-open` · `story-isl1-meet`(첫째와 셋째 만남) · `story-isl1-close` · `book-open-done` · `cabin`.
+
+**구현 ← 꽂는 법**
+
+| 부품 | 꽂는 법 |
+| --- | --- |
+| 콘티의 장면 42 | `FRIENDS_SCENE_COMPONENTS['d2'] = StoryScene`(`motion/story/StoryScene.tsx`), scenes.json 의 `media.component` 에 `d2`. 받는 것은 그 자리 그대로 `{ scene, onEnd }`. 대사의 녹음은 `onSay` 로 받아 튼다. 대사 글은 부품이 스스로 그리므로 밖에서 또 그리지 않는다. 누르면 다음 컷으로 간다 |
+| 친구 책 | `<BookMoment mode="open" friend="pip" onEnd={…} />` 를 책 첫 쪽 앞에, `mode="done"` 을 책을 마친 뒤에. 5초 안. 「레벨 마침의 만남」 자리는 open 이 이어받을 수 있다 |
+| 선실 | `<Cabin tier owned room outfit lineOf onSay onRoom onOutfit />`(`motion/goods/Cabin.tsx`). `room` 은 굿즈 → 자리 이름, `outfit` 은 `{ hat, scarf, bag }`. 바뀔 때마다 받아 저장한다. 값 · 빛조각 · 가게는 이 부품이 모른다 |
+| 차림 | 앱이 뜰 때 저장된 차림을 `setOutfit(o)`(`rig/goods.ts`)로 한 번. 어느 화면의 주인공이든 그대로 달고 나온다. **멈춘 그림(책 · 고르기의 img)에는 아직 얹히지 않는다** |
+
+- **굿즈의 이름:** `<친구나 주인공>-<갈래>`, 소품은 `hat-kit` · `scarf-mo`. 갈래는 sticker · badge · keyring · stand · doll · poster · figure(작은 피규어) · scene(큰 피규어). 와 있는 마흔여덟은 `rig/goods-list.json`.
+- **콘텐츠 ← 콘티가 바뀌면** `node scripts/play-world/story/make-board.mjs <콘티.json> …/story/board.json`. 자세 이름과 초는 그대로 읽는다. 섬 1 의 일곱 장면은 컷마다 무대를 짰고, 나머지 서른다섯은 배경과 등장하는 이로 고른 기본 무대다. 자세가 같은 채로 6초 넘게 서 있는 컷이 많다(curious 여든아홉). 섬 2 부터는 자세 차례를 적어 주면 그대로 돈다.
+- **그대로 두지 않은 것 둘:** 걷기는 갈 곳에 닿으면 멈춰 선다. 두 팔을 든 자세(joy)는 2.6초 뒤 내린다.
+- **Codex ← 필요한 그림:** 등대지기 여섯(Tam 은 바위 · 쉼 · 말함 · 가리킴 네 자세, Lok · Pem · Gus · Wen · Zin 은 쉼 · 말함 · 가리킴 셋), 고요(Hum), 빈 표지판. 지금 Tam 과 고요는 **자리 그림**이고 나머지 다섯은 그의 등불만 서 있다. 피규어 돌림에서 tav 의 90도가 거꾸로다(270도를 뒤집어 썼다). kit 의 돌림이 없다. pip 의 돌림에 옅은 막이 남아 있어 걷어 냈다.
+- **D3 ← 선실의 방 · 선반 · 바구니**가 자리 그림이다(`anime/room/{cabin,shelf,basket}.webp`, 1500×900). 같은 이름으로 덮으면 된다.
+
+## 116. D1 · D3 · Codex · 구현 ← 친구 책 서른 권 · 굿즈 명단 · 다시 그린 쪽 맞춤 (콘텐츠 · 12-29 41차)
+
+- 친구 책: `PLAY_FRIEND_BOOKS_ISL1~6.json`(admin 621c61760a · ebd564795d · 48d8914758) — 쪽마다 글 + 장면 한 줄(섬 1~3 D1 · 4~6 D3). 30권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 ≥80%).
+- 굿즈 명단 `PLAY_GOODS_LIST.json`(58c9db99b2 · 6b06e39460): 섬 1 48개 영어 이름 · 누르면(tap) · 섬 2~6 친구마다 여섯 갈래 scene_en 150줄 — Codex 그림용.
+- **D1 · D3 다시 그린 쪽 맞춤**: `word-friends-redraw-fit-r40.mjs` 를 12-29 41차에 돌렸다 — 1,521쪽 모두 바탕과 sha 같음(to_look 0). 말씀하신 744 · 595쪽이 아직 DB(library_books.illustrations)에 올라오지 않았다. 올리면 알려 주면 섬 1 부터 다시 돌려 어긋난 쪽 목록을 여기에 단다. 지금 어긋남 목록 = 없음(볼 쪽 없음).
+- 보호자 글: `PLAY_GUARDIAN_COPY_R40.json` light_and_goods 「빛조각과 굿즈는 무엇인가요?」(05e11395c3).

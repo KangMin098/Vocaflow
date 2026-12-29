@@ -4,6 +4,7 @@
 // 장면마다 media 하나: 영상 주소(video) · D2 장면 컴포넌트 키(component) · 멈춘 그림(still) 가운데 있는 것. 없으면 장면은 조용히 뜨지 않는다.
 // 아이마다 한 번만 — 이 기기에 「본 장면」을 둔다(말벗 seen 과 같은 방식 · 서버 값 없음). 진행을 막지 않는다.
 import raw from './scenes.json'
+import { islandOpening } from '../motion/media-r64'
 import { islandTravel } from './island-travel'
 
 export type SceneKind = 'island-open' | 'level-finish' | 'island-finish'
@@ -43,7 +44,17 @@ export function cleanScenes(input: unknown): FriendsScene[] {
   return out
 }
 
-export const SCENES: FriendsScene[] = cleanScenes(raw)
+/** 64차 4A: 섬마다 처음 들어설 때 콘티 장면 앞에 트는 8초 영상(주인공 없음 · 개발 Storage). 같은 「본 장면」 기록으로 한 번만 */
+export function withArrivals(scenes: readonly FriendsScene[]): FriendsScene[] {
+  const out: FriendsScene[] = []
+  for (let island = 1; island <= 6; island++) {
+    const o = islandOpening(island)
+    if (o) out.push({ id: `i${island}-arrive`, kind: 'island-open', island, lines: [], media: { video: o.video, still: o.poster } })
+  }
+  return [...out, ...scenes.filter(s => !out.some(a => a.id === s.id))]
+}
+
+export const SCENES: FriendsScene[] = withArrivals(cleanScenes(raw))
 
 /** 띄울 수 있는가: 영상 · 컴포넌트 · 멈춘 그림 가운데 하나라도 있어야 한다 */
 export const playable = (s: FriendsScene): boolean => !!(s.media && (s.media.video || s.media.component || s.media.still))
@@ -56,7 +67,8 @@ export function frontierScenes(levelsDone: number, scenes: readonly FriendsScene
   const find = (pred: (s: FriendsScene) => boolean) => { const s = scenes.find(pred); if (s) out.push(s) }
   if (done > 0) find(s => s.kind === 'level-finish' && s.level === done)
   if (done > 0 && done % 5 === 0) find(s => s.kind === 'island-finish' && s.island === done / 5)
-  if (done < 30) find(s => s.kind === 'island-open' && s.island === Math.floor(done / 5) + 1)
+  // 섬 여는 자리는 영상(i<n>-arrive) → 콘티 장면 차례로 모두
+  if (done < 30) for (const s of scenes) if (s.kind === 'island-open' && s.island === Math.floor(done / 5) + 1) out.push(s)
   return out
 }
 

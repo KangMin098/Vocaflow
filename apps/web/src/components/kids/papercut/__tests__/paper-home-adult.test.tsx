@@ -21,6 +21,8 @@ const mocks = vi.hoisted(() => ({ play: vi.fn(), stop: vi.fn(), track: vi.fn() }
 vi.mock('../../useKidsAudio', () => ({ useKidsAudio: () => ({ ...mocks, retry: vi.fn(), failed: false, playing: false, activeSrc: null, position: null }) }))
 vi.mock('@/lib/analytics/client', () => ({ track: mocks.track }))
 vi.mock('next/image', () => ({ default: ({ src, alt, className }: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement('img', { src, alt: alt ?? '', className }) }))
+// R64 보호자 재확인: 기록은 서버 권한이 있을 때만 열린다 — 이 시험은 문 → 관문 → 리포트 흐름만 보므로 살아 있는 권한으로 둔다
+vi.mock('@/lib/play-port/guardian-grant', () => ({ guardianGrantActive: async () => true, openGuardianGrant: async () => ({ ok: true, expiresAt: 0 }), dropGuardianGrant: async () => undefined }))
 vi.mock('next/link', () => ({ default: ({ children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a> }))
 
 const audio = '/kids/media/test/audio.mp3'
@@ -104,7 +106,7 @@ describe('paper home — parent door is pressable over the game-art backdrop (17
     expect(far).not.toBeNull()
     expect(mid).not.toBeNull()
     expect(far.hasAttribute('data-react')).toBe(false)
-    const door = control('보호자 문')
+    const door = control('Grown-ups')
     // 같은 장 안에서 문이 바탕 그림보다 뒤에 그려진다(위에 놓인다)
     expect(far.compareDocumentPosition(door) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     await act(async () => door.click())
@@ -120,7 +122,7 @@ describe('paper home — parent door → gate → report (17차 #8)', () => {
     }
     await render(<KidsHome availability={{ course, reason: 'ready' }} profiles={[{ id: 'leaf-child', name: '나무', avatar: 'leaf' }]} selectedProfileId="leaf-child" initialProgress={0} rewards={rewards} />)
     expect(host.querySelector('.pc-root[data-papercut-screen="home"]')).not.toBeNull()
-    await click('보호자 문')
+    await click('Grown-ups')
     const instruction = host.querySelector('[data-testid="kids-gate-instruction"]')?.textContent ?? ''
     expect(instruction).not.toBe('')
     for (const word of instruction.replace(' 순서로 눌러 주세요.', '').split(', ')) await click(`숫자 ${NUMBER_WORDS.indexOf(word)}`)

@@ -8,6 +8,7 @@ import { thenAndNow } from '@/lib/play-content/growth'
 import { postcardVoiceKey } from '@/lib/play-content/expedition'
 import { validCoursePair, type OutputConfirmations } from '@/lib/play-content/output-confirmations'
 import { confirmPlayOutput, playOutputConfirmed } from '@/app/kids/_data/output-confirmation-actions'
+import { DeviceVoicesLocked, deviceVoicesLocked, VOICE_UNLOCK_EVENT } from '@/lib/play-guardian/voice-lock'
 
 /** 기본 「들었어요」 포트 — 서버 동작(보호자 소유 확인)으로 확인 표시만 보낸다. 소리·blob 은 보내지 않는다. 목록은 보호자 화면에서 쓰지 않는다. */
 export const serverOutputConfirmations: OutputConfirmations = {
@@ -40,13 +41,16 @@ function database(): Promise<IDBDatabase> {
     request.onblocked = () => reject(new Error('Device storage unavailable'))
   })
 }
+/** 로그아웃 뒤 잠긴 보관함(R64 검수 02): 읽기는 비어 있고 쓰기는 거절 — 보호자 재확인 뒤 잠금이 풀린다. */
 export const playLocalRecordingStore: PlayLocalRecordingStore = {
   async read(childId) {
+    if (deviceVoicesLocked()) return null
     const db = await database()
     try { return await new Promise<PlayLocalRecordingRecord | null>((resolve, reject) => { const tx = db.transaction('children', 'readonly'), request = tx.objectStore('children').get(childId); request.onsuccess = () => resolve(request.result ?? null); request.onerror = () => reject(request.error) }) }
     finally { db.close() }
   },
   async write(record) {
+    if (deviceVoicesLocked()) throw new DeviceVoicesLocked()
     const db = await database()
     try { await new Promise<void>((resolve, reject) => { const tx = db.transaction('children', 'readwrite'); tx.objectStore('children').put(record); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error) }) }
     finally { db.close() }
@@ -67,6 +71,9 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
   const queue = useRef<Promise<unknown>>(Promise.resolve())
   const consent = useRef(0)
   const callbacks = useRef({ store, now }); callbacks.current = { store, now }
+  // 보호자 재확인으로 잠금이 풀리면 다시 읽는다(R64 검수 02).
+  const [reread, setReread] = useState(0)
+  useEffect(() => { const again = () => setReread(value => value + 1); window.addEventListener(VOICE_UNLOCK_EVENT, again); return () => window.removeEventListener(VOICE_UNLOCK_EVENT, again) }, [])
   useEffect(() => {
     alive.current = true
     let cancelled = false
@@ -76,7 +83,7 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
       setReady(true)
     }).catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true; alive.current = false }
-  }, [childId])
+  }, [childId, reread])
   const mutate = useCallback((update: (previous: PlayLocalRecordingRecord) => PlayLocalRecordingRecord) => {
     const task = queue.current.catch(() => {}).then(async () => {
       if (!alive.current) return

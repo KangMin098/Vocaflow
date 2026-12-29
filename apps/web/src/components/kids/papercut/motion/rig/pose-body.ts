@@ -2,12 +2,13 @@
 // 자세 살 — 자세마다 따로 그린 그림을 넘긴다. 장면은 지금처럼 보이지 않는 관절만 돌리고, 여기서 그 관절에 가장 가까운 그림을 고른다. 그래서 장면을 고치지 않는다.
 // 넘기는 사이는 짧게 휘어 잇는다: 앞 그림의 머리가 뒤 그림 쪽으로 먼저 가고(0.05초), 뒤 그림이 거기서 시작해 제자리로 온다(0.12초).
 // 그림 사이의 작은 움직임(손을 흔듦 · 고개 · 숨 · 머리카락과 가방의 늦음)은 그물 한 장이 맡는다. 그리기 부름은 하나에서 셋.
-import type { Container, Mesh, Texture } from 'pixi.js'
+import type { Container, Mesh, Sprite, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import type { Body } from '../grow/stages'
 import { Spring } from '../core'
 import type { Pin } from './layered-art'
 import type { MeshBody, SkinMood } from './mesh-body'
+import { BAG_AT, goodUrl, outfitNow, spotsOf, watchOutfit } from './goods'
 
 type Cell = { frame: readonly [number, number, number, number]; /** 판에서의 자리 */ at: Pin }
 export type PoseArt = {
@@ -81,6 +82,21 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
     const s = made.get(a.name); if (!s || a.name === b.name || Math.max(far('l'), far('r'), Math.hypot(head1(b)[0] - head1(a)[0], head1(b)[1] - head1(a)[1]) / tall * 1.6, wide_) < GHOST_AT) return
     ghost = { s, at: 0, x: rig.view.x, y: rig.view.y, from: rig.view.scale.x || 1 }
   }, head1 = (p: Chosen) => headOf(p)
+  // 단 것들: 그림을 휘는 셈에 점 하나를 태워 자리를 얻는다. 열쇠고리와 배지는 추처럼 늦게 흔들린다
+  const spots = spotsOf(art), bits: { s: Sprite; what: 'hat' | 'scarf' | 'bag'; i: number; key: boolean; a: number; v: number; x: number; y: number; on: boolean }[] = [], one = { rest: [0, 0], pos: new Float32Array(2) }; let asked = 0, dead = false
+  const goods = () => {
+    if (!spots) return; const o = outfitNow(), my = ++asked, want = [...(o.scarf ? [['scarf', o.scarf, 0] as const] : []), ...o.bag.map((id, i) => ['bag', id, i] as const), ...(o.hat ? [['hat', o.hat, 0] as const] : [])]
+    const put = () => { if (dead || my !== asked) return; for (const b of bits.splice(0)) b.s.destroy(); for (const [what, id, i] of want) { const t = PIXI.Assets.get<Texture>(goodUrl(id)); if (!t) continue; if (!t.source.autoGenerateMipmaps) { t.source.autoGenerateMipmaps = true; t.source.updateMipmaps() } /* 아주 작게 그린다 */ const s = new PIXI.Sprite(t), key = id.endsWith('-keyring'); s.label = 'own'; s.zIndex = what === 'bag' ? 5 + i : what === 'scarf' ? 4 : 9; s.anchor.set(0.5, what === 'hat' ? 0.56 : what === 'scarf' ? 0.06 : key ? 0.06 : 0.5); s.visible = false; box.addChild(s); bits.push({ s, what, i, key, a: 0, v: 0, x: 0, y: 0, on: false }) } dirty = true; if (rig.still) fit() }
+    if (!want.length) { put(); return } const urls = want.map(w => goodUrl(w[1])); if (urls.every(u => PIXI.Assets.get(u))) put(); else void Promise.allSettled(urls.map(u => PIXI.Assets.load(u))).then(put)
+  }
+  const hang = (warp: (s: { rest: number[]; pos: Float32Array }) => void, f: number, live: boolean) => {
+    const w = spots?.[now.name]; for (const b of bits) {
+      const at = !w ? null : b.what === 'hat' ? [w[0], w[1], w[4]] : b.what === 'scarf' ? [w[2], w[3], w[4]] : w[8] ? [w[5] + BAG_AT[b.i][0] * hs * 0.9, w[6] + BAG_AT[b.i][1] * hs * 0.9, w[7]] : null; b.s.visible = !!at; if (!at) { b.on = false; continue }
+      one.rest[0] = at[0]; one.rest[1] = at[1]; warp(one); const x = one.pos[0], y = one.pos[1], wide = (b.what === 'hat' ? 0.4 : b.what === 'scarf' ? 0.225 : b.key ? 0.1 : 0.1) * hs * k
+      if (b.what === 'bag') { const gx = x + rig.view.x / (rig.view.scale.x || 1), gy = y + rig.view.y / (rig.view.scale.y || 1); if (live) { const dx = b.on ? cap(gx - b.x, 60) : 0, dy = b.on ? cap(gy - b.y, 60) : 0; b.v += (-150 * b.a - 5.5 * b.v) * DT + (dx * 0.05 + dy * 0.015 * (b.i % 2 ? 1 : -1)) * (b.key ? 1 : 0.45); b.a = cap(b.a + b.v * DT, 0.9) } b.x = gx; b.y = gy; b.on = true }
+      const z = wide / b.s.texture.width; b.s.position.set(x, y); b.s.rotation = b.what === 'bag' ? b.a + (b.key ? 0 : (b.i - 1) * 0.08) : ((at[2] * Math.PI) / 180) * f + (b.what === 'hat' ? cap(J('head').rotation, 0.3) * 0.7 : 0); b.s.scale.set(b.what === 'bag' ? z : z * f, z)
+    }
+  }
   const fit = () => {
     const go = awake || first; if (!go && !dirty) return; awake = false; dirty = false
     const q = read(), snap = first || rig.still
@@ -100,7 +116,7 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
     const hands: { x: number; y: number; dx: number; dy: number }[] = []
     if (pose.hands) for (const s of ['l', 'r'] as const) { const at = pose.hands[s]; if (!at) continue; const real = (s === 'l') !== now.swap ? q.l : q.r, want = like[s] ?? DOWN, d = s === 'l' ? -1 : 1, arm = tall * 0.24, far = Math.hypot(real[0] - want[0], real[1] - want[1]), hold = far > 0.9 ? 0.9 / far : 1; hands.push({ x: at[0], y: at[1], dx: d * (real[0] - want[0]) * arm * 0.42 * hold, dy: (real[1] - want[1]) * arm * 0.42 * hold }) }
     const n0 = hy + hs * 0.12, n1 = hy + hs * 0.38, neck = hy + hs * 0.2, r2 = (tall * 0.085) ** 2, rl = (tall * 0.12) ** 2, hw = hs * 0.2, turn = cap(mood.turn, 1) * f
-    const warp = (s: Skin) => {
+    const warp = (s: { rest: ArrayLike<number>; pos: Float32Array; mesh?: Mesh }) => {
       const { rest, pos } = s
       for (let i = 0; i < rest.length; i += 2) {
         const U = rest[i], V = rest[i + 1], head = 1 - soft(n0, n1, V), up = Math.min(1, Math.max(0, (fy - V) / (fy - hy))); let x = U + jx * head + jx * 0.35 * up * (1 - head), y = V + jy * up
@@ -111,7 +127,7 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
         if (pose.loose) for (const t of pose.loose) { const e = ((U - t[0]) ** 2 + (V - t[1]) ** 2) / rl; if (e < 6) { const w = Math.exp(-e); x += lag * 1.2 * w - 5 * ring * w; y += drop.value * 0.3 * w } }
         pos[i] = (x - fx) * f * (1 + 0.45 * (1 - sy)) * k; pos[i + 1] = (y - fy) * sy * k - sunk
       }
-      s.mesh.geometry.getBuffer('aPosition').update(); s.mesh.visible = true
+      if (s.mesh) { s.mesh.geometry.getBuffer('aPosition').update(); s.mesh.visible = true }
     }
     // 머리에 쓴 것이 그림의 머리를 따라가게 머리 관절을 옮긴다. 종이로 만든 지닌 것(가방 · 망토)은 새 그림에 제 것이 있어 걸지 않는다
     { const stand = art.poses.front ?? art.poses[start], r0 = rig.rest('head'); J('head').position.set(r0.x + ((h[0] - fx) - (stand.head[0] - fx)) * k + jx * f * k, r0.y + (h[1] - stand.head[1] + jy) * k - sunk) }
@@ -120,8 +136,9 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
     if (ghost && !rig.still) { const g = ghost, u = g.at / GHOST_S, q = made.get(now.name); if (u >= 1 || g.s === q) ghost = null; else { const z = made.size && rig.root.scale.x * (rig.view.scale.x || 1) || 1; g.s.mesh.visible = true; g.s.mesh.alpha = 0.34 * (1 - u); g.s.mesh.position.set((g.x - rig.view.x) / z, (g.y - rig.view.y) / z); g.s.mesh.zIndex = -1 } }
     warp(sew(now.name, pose, NX, NY)); const shut = !mood.open || mood.happy || (!rig.still && openFor > 4.2), over = (id: string) => { const c = art.patches[`${now.name}-${id}`]; if (c) warp(sew(`${now.name}-${id}`, c, 4, 3)) }
     if (shut) over('blink'); if (mood.mouth === 'open' ? !pose.open : pose.open || mood.mouth === 'small' || mood.mouth === 'sad') over(mood.mouth === 'open' ? 'open' : mood.mouth === 'small' || mood.mouth === 'sad' ? 'round' : 'smile')
-    first = false
+    hang(warp, f, !snap && go); first = false
   }
   const holder = new PIXI.Container(); holder.label = 'own'; rig.root.addChild(holder); holder.onRender = () => { dirty = true; fit() }
-  return { points: (NX + 1) * (NY + 1), pose: () => now.name, fit: () => { dirty = true; fit() }, tick() { awake = true }, mood(m) { Object.assign(mood, m) }, hand(s, shape) { aim[s] = shape === 'point' }, handAt(s) { const p = art.poses[now.name], h = p.hands?.[now.swap ? (s === 'l' ? 'r' : 'l') : s]; return h ? { x: (h[0] - fx) * (now.flip ? -1 : 1) * k, y: (h[1] - fy) * k } : null }, act(n) { meant = n; return !!n && has(n) }, wear() {}, tuck() {}, cloth() {}, destroy() { if (!holder.destroyed) holder.destroy(); if (!box.destroyed) box.destroy({ children: true }); made.clear() } }
+  goods(); const unwatch = watchOutfit(goods)
+  return { goods, points: (NX + 1) * (NY + 1), pose: () => now.name, fit: () => { dirty = true; fit() }, tick() { awake = true }, mood(m) { Object.assign(mood, m) }, hand(s, shape) { aim[s] = shape === 'point' }, handAt(s) { const p = art.poses[now.name], h = p.hands?.[now.swap ? (s === 'l' ? 'r' : 'l') : s]; return h ? { x: (h[0] - fx) * (now.flip ? -1 : 1) * k, y: (h[1] - fy) * k } : null }, act(n) { meant = n; return !!n && has(n) }, wear() {}, tuck() {}, cloth() {}, destroy() { dead = true; unwatch(); if (!holder.destroyed) holder.destroy(); if (!box.destroyed) box.destroy({ children: true }); made.clear() } }
 }

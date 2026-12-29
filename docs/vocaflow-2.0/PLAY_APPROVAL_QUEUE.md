@@ -578,6 +578,38 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
 - 결과(같은 날): 적용은 두 파일 가운데 아직 없는 행만(파일의 `where not exists` 와 같은 결과) — b120 뒤 코스 완료 120행 · 단원 확인 +6, b155 뒤 155행 · 단원 확인 +7. 브라우저로 푼 것: 레벨 4 승급 5/5 · 레벨 5 승급 1차 2/5(걷기 도구 잘못) · 2차 5/5. 끔 걷기에서 검사62-섬1 이 브라우저로 단원 확인과 레벨 1 승급(5/5)을 남겼다. 지우기 0.
 
+## 32. 64차 — 책 완독 별 얼리기(검수 03 · 2026-12-29 · 상시 승인 · 함수 바꾸기만 · 지우기 0 · DROP 0)
+
+- 대상: 개발 프로젝트 함수 3 — 새 helper `public.play_book_stars(uuid,uuid)`(완독 시각 < 2026-12-29T00:00:00+09:00 만 센다 · 그 전 규칙 그대로) · `kids_rewards_write`(md5 ed6cc7bf…) · `play_rewards_write`(md5 a9eb675b…)의 구매 분기 옛 책 별 집계식 한 줄을 helper 호출로(동적 replace · 한 번만 맞을 때만 · 아니면 예외로 전체 되돌림).
+- 영향: 그 시각부터의 완독은 별 0. 기록 행은 그대로(보고용). 적용 전 확인: 그 시각 뒤 완독 2행 = 검사 아이 b6d30f39-… 한 아이 · 산 물건 0 → 잔액이 쓴 별보다 작아지는 아이 0.
+- 파일: `scripts/db/r64-book-stars-freeze/up.sql` sha256 `ad3dba88f1def03edd96d6874b8e907f25a650cada50d584aee532ebf6734aca` · 되돌리기 `down.sql` sha256 `ba9981c134f29edc71ae759c0d414bb21c74d6366b1757c0b6c53b5f53bd211e`(helper 호출 → 옛 집계식 · helper 는 남김).
+- 결과(같은 날): apply_migration `r64_book_stars_freeze`(up.sql 본문 · BEGIN/COMMIT 빼고) 성공. 뒤 md5(prosrc): kids_rewards_write `1829f1e8188619e70e0c1af4fd1103fe` · play_rewards_write `75b9981695ddbbf85e209677524f822d` · play_book_stars `0527593cb93b1bd62bf9544c27b169e4`. 두 함수 모두 helper 호출 1 · 옛 집계식 0. 지우기 0.
+
+## 64차 4A — 섬 여는 영상 · 효과 · 주인공 둘째 자세 판 · 큰 피규어 돌려 보기를 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
+
+- 버킷 `play-story-anim`(공개 · mp4 · 10 MB) 앞머리 `island-open/v1/` — 섬 여는 영상 6(`isl1~6.mp4`, 8초 · 주인공 없음).
+- 버킷 `book-reader-assets`(공개 · webp/jpeg · 5 MB) 앞머리 `play-motion/v1/` — `island-open/isl1~6.jpg`(영상 첫 정지 그림 6) · `fx/<이름>.webp`(효과 판 12) · `anime/hero2/<벌>.webp`(둘째 자세 판 12) · `goods/pip-scene-spin.webp` · `goods/tug-scene-spin.webp`(큰 피규어 여덟 장 이은 판 2 — 앞의 48 굿즈 그림은 D2 가 이미 public 에 넣어 다시 올리지 않음).
+- 개수 38 · 크기 37,429,292 바이트(약 35.7 MB) · 목록 `apps/web/src/lib/play-world/motion/media-r64.json` sha256 `b9ac0ebe7dadfdc8854197e5474340c6685fab0490989820819e0d61929ef6e2` · 실행 `scripts/play/r64-media.mjs plan|upload`.
+- 앱은 PLAY_FRIENDS === '1' 일 때만 읽는다. 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 38 / 38 올림 · 실패 0 · 37,429,292 바이트. 지우기 0.
+
+## 64차 4B — 선실 · 항구 가게 배경과 소품, Ren 말벗 판을 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
+
+- 버킷 `book-reader-assets`(공개 · webp · 5 MB) 앞머리 `play-motion/v1/` — `goods-room/flat-cabin1~3.webp` · `goods-room/flat-harbor-shop.webp`(배경 4) · `goods-room/items/<이름>.webp`(소품 51 — deco 18 · item 6 · prop 27, 원본 `art-src/game/anime-world/items` 이 public 에 없어 올린다) · `anime/friend/ren-a.webp` · `ren-b.webp`(63차 30 에서 빠진 Ren 판 2 — public 의 것 그대로).
+- 개수 57 · 크기 11,335,432 바이트(약 10.8 MB) · 목록 `apps/web/src/lib/play-world/friends/goods-art.json` sha256 `a18ddb8ddcfb23132c2a8b00aeaee1be9706aa1f7ad27b26e7dfd95a3d8f631b` · `motion-bundle.json`(Ren 두 줄 더함) sha256 `81d5a6742554209eeb0a968e6a182d2f5b2d79ae2504bc6bba79bdf6c2f2a151` · 실행 `scripts/play/r64-goods-art.mjs plan|upload`.
+- 낱말 그림 503 · 친구 눈 감은 60 · 섬 4~6 이야기 쪽 595 는 D1 · D3 가 이미 public 에 넣어 올리지 않는다(그 자리 그대로 읽음).
+- 앱은 PLAY_FRIENDS === '1' 일 때만 읽는다. 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 57 / 57 올림 · 실패 0 · 11,335,432 바이트. 지우기 0.
+
+## 64차 5 브라우저 걷기 — 새 검사 아이 검사64-섬1 을 섬 1 마지막 코스 앞까지 당기기 (2026-12-29 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 보호자 검사 계정의 새 아이 `검사64-섬1`(36b833d3-14f9-46b6-a503-857c9d6bf34a, 걷기 화면의 「프로필 만들기」로 만든 1행) 한 아이만. 다른 아이 · 다른 표는 건드리지 않는다.
+- 파일: `docs/vocaflow-2.0/play-approval/r64-walk/advance-154-promo.sql` sha256 `435306984e7a40937823a173ba140c96439b8146ebd90c2681b0291639a193d9` — 62차 `advance-154.sql`(대장 29)의 아이 id 만 바꾼 것 ① 오늘(KST) 마친 코스 행 completed_at 을 2026-01-01+ordinal 일로 옮김 ② 섬 1 코스 ordinal 0..153 가운데 없는 행 ③ 없는 단원 확인 통과 행(5/5) + ④ 레벨 1~4 승급 통과 행(`play_assessment_receipts` · 5/5 · 검사62-섬1b 가 브라우저로 낸 답과 같음) 가운데 없는 것. 레벨 5 승급 · 섬 마침 · 섬 2 첫 코스는 브라우저로 걷는다.
+- 왜: 개발 서버가 다른 작업의 HMR 로 한 화면 컴파일에 수 분씩 걸려 154 코스 · 승급 4 를 브라우저로 걷기 어렵다.
+- 되돌리기: 이 아이의 행만 지우면 된다(`child_id = '36b833d3-…'` 의 kids_curriculum_progress · kids_curriculum_quiz_receipts · play_assessment_receipts). 지우기라 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): `scripts/db/apply-approved-sql.mjs`(sha 대조 · 관리 API)로 적용. 뒤 이 아이 코스 완료 154행 · 단원 확인 30행 · 승급 통과 4행(레벨 1~4). 지우기 0. 섬 1 첫 코스(ordinal 0)는 그 전에 브라우저로 열었으나 개발 서버가 코스 화면을 6분 넘게 띄우지 못해 걷지 못했다.
+- 덧붙임(같은 날 · 같은 아이 · 고치기만): 브라우저로 마지막 코스(ordinal 154)를 마친 뒤 하루 한 번 제약으로 단원 확인 · 레벨 5 승급을 이어 걷지 못해, 오늘 마친 행의 날짜만 옮긴다 — `play-approval/r64-walk/shift-today.sql` sha256 `0c6014442914a00703145829cb2f2444c87fd4abf2c324efa10997061a77f868`(위 파일의 ① 과 같은 한 문장). 되돌리기: 그 행의 completed_at 을 오늘로 되돌리면 된다(지우기 없음).
+- 결과(같은 날): shift-today 적용 · 1행 날짜 옮김 · 지우기 0.
 
 ## 말벗 움직임 그림 — 2026-12-29 · 했다
 

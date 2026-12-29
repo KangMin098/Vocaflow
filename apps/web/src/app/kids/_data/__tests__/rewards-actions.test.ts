@@ -9,6 +9,8 @@ vi.mock('../rewards-server', () => ({ kidsRewardsContext: mocks.context, loadKid
 vi.mock('../profiles', () => ({ guardianClient: mocks.guardian, ownedChild: mocks.owned, UUID: /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: mocks.admin }))
 vi.mock('../load-course', () => ({ loadKidsCourse: mocks.course }))
+// 보호자 재확인 권한(R64) — 여기서는 통과시킨다. 거절 경로는 guardian-grant-r64.test.ts
+vi.mock('../guardian-grant', () => ({ requireGuardianGrant: async () => undefined }))
 import { beginKidsBookRead, beginKidsCourse, beginKidsUsage, equipKidsRoomItem, purchaseKidsRoomItem, recordKidsBookPage, recordKidsUsage, reloadKidsRewards, setKidsDailyLimit } from '../rewards-actions'
 const now = new Date('2026-12-07T03:00:00Z'), child = 'child', guardian = 'guardian'
 const reference = '10000000-0000-4000-8000-000000000001', course = KIDS_COURSES[0]

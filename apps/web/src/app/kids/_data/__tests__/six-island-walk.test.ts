@@ -47,7 +47,9 @@ const shelfBooks = shelfFixture.books.map(b => ({ ...b, illustrations: editionIl
 const shelf = todayBookShelf(shelfRows, shelfBooks, { devOpen })
 const walksShelf = pictureWalkShelf(shelfRows, shelfBooks, word => word, { devOpen })
 // 58차: 소리는 디스크 또는 37차 cedar 색인(Storage 주소 · 일부러 조용한 자리)이면 있음 — 앱 load-course 와 같은 문턱.
-const onDisk = (asset: string) => mediaPresent(asset, a => existsSync(join(process.cwd(), 'public', a)) || !!editionVoiceClip(edition, a))
+// 64차: 걷기가 날마다 마친 코스 전부의 파일을 다시 existsSync 로 물어 섬 하나에 40분을 넘겼다(CPU 의 절반 이상) — 걷는 동안 파일은 그대로라 자리마다 한 번만 묻는다.
+const diskSeen = new Map<string, boolean>()
+const onDisk = (asset: string) => { let hit = diskSeen.get(asset); if (hit === undefined) diskSeen.set(asset, hit = mediaPresent(asset, a => existsSync(join(process.cwd(), 'public', a)) || !!editionVoiceClip(edition, a))); return hit }
 const levels = manifest.islands.flatMap(island => island.levels)
 const courseById = new Map(manifest.courses.map(c => [c.id, c]))
 const counts = new Map(manifest.courses.map(c => [c.id, c.activities.length]))
@@ -58,6 +60,14 @@ function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5
 // assume-files: 파일이 모두 왔다고 보고 진행 · 책 · 복습 · 계단만 잰다(걷기 전용).
 type Gate = 'all-media' | 'dev-silent-audio' | 'assume-files'
 const ready = (missing: string[], gate: Gate) => gate === 'assume-files' || courseMediaReady(missing, gate)
+/** 코스가 그 관문에서 열리는가 — 코스 · 관문마다 한 번만 센다(64차 · 날마다 마친 코스 전부를 다시 세던 것). */
+const readyMemo = new Map<string, boolean>()
+function courseReady(course: KidsCourse, gate: Gate): boolean {
+  const key = `${gate}|${course.id}`
+  let hit = readyMemo.get(key)
+  if (hit === undefined) readyMemo.set(key, hit = ready(courseGateAssets(course).filter(a => !onDisk(a)), gate))
+  return hit
+}
 type Child = { name: string; accuracy: number; seed: number }
 type DayLog = {
   day: number; child: string; status: string; courseId: string | null; unitId: string | null; island: number | null; stage: string | null
@@ -185,7 +195,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000, only?: number): { log: D
     }
     // 오늘의 책(홈 · 코스 뒤): 같은 날 코스를 끝냈으면 홈에 책 자리. 아이는 고른 책을 읽는다.
     if (island) {
-      const done = progress.filter(r => r.completed_at).map(r => courseById.get(r.course_id)!).filter(c => ready(courseGateAssets(c).filter(a => !onDisk(a)), gate))
+      const done = progress.filter(r => r.completed_at).map(r => courseById.get(r.course_id)!).filter(c => courseReady(c, gate))
       // 58차: 서버 learnedWordsOf 와 같이 사이트 낱말(sight-pop 정답)도 배운 낱말(activityReadWords).
       const learned = [...new Set(done.flatMap(c => c.activities.flatMap(activityReadWords)))]
       const slot = todayBookSlot({ order: stage ? STAGE_INFO[stage].order : 'course-first', deferLastActivity: false, atLastActivity: false, courseOpen: false, bookReadAt: [], now }, 'home')
@@ -259,8 +269,9 @@ describe.runIf(process.env.PLAY_WALK === '1' && !!ONLY)(`섬 하나 걷기 — �
 
 // 한 번에 약 21분(아이 셋 × 관문 셋) — 평소 test:play 에서는 돌지 않고 PLAY_WALK=1 일 때만 돈다(돌지 않은 것은 통과가 아니다).
 describe.runIf(process.env.PLAY_WALK === '1' && !ONLY)('여섯 섬 걷기 — 가상 아이 셋 · 905 코스', () => {
-  const results = (process.env.PLAY_WALK === '1' ? Object.fromEntries((['all-media', 'dev-silent-audio', 'assume-files'] as const).map(gate => [gate, CHILDREN.map(child => ({ child, result: walk(child, gate) }))])) : {}) as Record<'all-media' | 'dev-silent-audio' | 'assume-files', { child: Child; result: ReturnType<typeof walk> }[]>
-  if (process.env.PLAY_WALK === '1' && process.env.WALK_OUT) {
+  // 64차: runIf 가 거짓이어도 vitest 는 describe 몸을 모은다 — 섬 하나 걷기(ONLY)에서도 여기서 905 코스 전체를 걸어 수집이 30분 넘게 멈췄다.
+  const results = (process.env.PLAY_WALK === '1' && !ONLY ? Object.fromEntries((['all-media', 'dev-silent-audio', 'assume-files'] as const).map(gate => [gate, CHILDREN.map(child => ({ child, result: walk(child, gate) }))])) : {}) as Record<'all-media' | 'dev-silent-audio' | 'assume-files', { child: Child; result: ReturnType<typeof walk> }[]>
+  if (process.env.PLAY_WALK === '1' && !ONLY && process.env.WALK_OUT) {
     writeFileSync(process.env.WALK_OUT, JSON.stringify(Object.fromEntries(Object.entries(results).map(([gate, rows]) => [gate, rows.map(({ child, result }) => ({ child: child.name, accuracy: child.accuracy, summary: summary(result), days: result.log }))])), null, 1) + '\n')
   }
 

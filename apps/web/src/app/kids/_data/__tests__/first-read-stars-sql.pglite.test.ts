@@ -6,10 +6,12 @@ import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { PGlite } from '@electric-sql/pglite'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { bookStars, FIRST_READ_STARS_FROM, type KidsBookReceipt } from '../rewards'
+import { BOOK_STARS_FROZEN_AT, bookStars, FIRST_READ_STARS_FROM, type KidsBookReceipt } from '../rewards'
 
 const dir = resolve(process.cwd(), '../../scripts/db/r10-first-read-stars')
 const read = (name: string) => readFileSync(resolve(dir, name), 'utf8')
+// R64 — 지금 DB 의 helper 는 r64(완독 별 얼림). R10 파일은 기록·되돌리기용으로 남는다.
+const r64 = (name: string) => readFileSync(resolve(dir, '../r64-book-stars-freeze', name), 'utf8')
 const UP = ['up.sql', 'up-after-dev-channel.sql'] as const
 const DOWN = ['down.sql', 'down-after-dev-channel.sql'] as const
 /** 승인 러너(approved-sql-lib functionBodies)와 같은 자르기: AS $tag$ … $tag$ 사이 글자. */
@@ -58,19 +60,29 @@ describe('R10 cutoff has one source on each side and both sides agree', () => {
 const guardian = '11111111-1111-4111-8111-111111111111'
 const children = Array.from({ length: 40 }, (_, i) => `${String(i + 1).padStart(8, '0')}-0000-4000-8000-000000000000`)
 // 기준일 앞뒤 KST 자정 경계(UTC 15:00)를 꼭 넣는다
-const fixed = ['2026-12-25T14:59:59.999Z', '2026-12-25T15:00:00.000Z', '2026-12-24T15:00:00.000Z', '2026-12-26T14:59:59.000Z', '2026-12-01T01:00:00.000Z', '2027-01-10T01:00:00.000Z']
+const fixed = ['2026-12-25T14:59:59.999Z', '2026-12-25T15:00:00.000Z', '2026-12-24T15:00:00.000Z', '2026-12-26T14:59:59.000Z', '2026-12-01T01:00:00.000Z', '2027-01-10T01:00:00.000Z', '2026-12-28T14:59:59.999Z', '2026-12-28T15:00:00.000Z']
 let seed = 20261226
 const rand = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n }
 const at = () => rand(3) === 0 ? fixed[rand(fixed.length)] : new Date(Date.parse('2026-12-20T00:00:00Z') + rand(14 * 24) * 3600000 + rand(60) * 60000).toISOString()
 const receipt = (i: number, child: number, book: string, completed: string | null): KidsBookReceipt & { child: string } =>
   ({ child: children[child], read_id: `r${i}`, course_id: 'c', revision: '1', book_id: book, page_count: 1, page_receipts: [], opened_at: completed ?? '2026-12-20T00:00:00Z', completed_at: completed })
 
+describe('R64 freeze — DB and app share one cutover instant', () => {
+  it('the TIMESTAMPTZ literal equals the app constant and the date rule is unchanged', () => {
+    const helper = statement(r64('up.sql'), 'play_book_stars')
+    expect([...helper.matchAll(/TIMESTAMPTZ '([^']+)'/g)].map(m => m[1])).toEqual([BOOK_STARS_FROZEN_AT])
+    expect(helper).toContain(`DATE '${FIRST_READ_STARS_FROM}'`)
+    expect(r64('up.sql')).not.toMatch(/(DELETE|TRUNCATE|DROP)/)
+    expect(r64('down.sql')).not.toMatch(/(DELETE|TRUNCATE|DROP)/)
+  })
+})
+
 describe('R10 DB helper counts the same stars as bookStars', () => {
   let db: PGlite
   beforeAll(async () => {
     db = new PGlite()
     await db.exec('CREATE TABLE public.kids_book_reads(read_id text PRIMARY KEY,child_id uuid NOT NULL,guardian_id uuid NOT NULL,book_id text NOT NULL,completed_at timestamptz)')
-    await db.exec(statement(read('up.sql'), 'play_book_stars'))
+    await db.exec(statement(r64('up.sql'), 'play_book_stars'))
   })
   afterAll(async () => { await db.close() })
   it('agrees for every child on random and KST-boundary fixtures', async () => {
@@ -92,6 +104,8 @@ describe('R10 DB helper counts the same stars as bookStars', () => {
       [['2026-12-25T14:59:59.999Z', '2026-12-25T15:00:00.000Z'], 1], // 12-25 KST(옛 규칙 별) → 12-26 KST 다시 읽기(별 0)
       [['2026-12-25T15:00:00.000Z', '2026-12-26T15:00:00.000Z'], 1], // 기준일 첫 완독 한 번
       [['2026-12-01T01:00:00.000Z', '2026-12-01T05:00:00.000Z', '2026-12-02T01:00:00.000Z'], 2], // 옛 규칙: 하루 한 번
+      [['2026-12-28T15:00:00.000Z'], 0], // R64 얼림 시각부터는 별 0
+      [['2026-12-28T14:59:59.999Z', '2026-12-28T15:00:00.000Z'], 1],
       [[], 0],
     ]
     let i = 0

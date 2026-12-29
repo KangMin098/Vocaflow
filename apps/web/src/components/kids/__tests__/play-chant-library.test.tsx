@@ -29,7 +29,7 @@ describe('unit chant shelf and exposure playback', () => {
     click('Next words'); expect(host.querySelectorAll('[data-visited=true]')).toHaveLength(0)
     expect(document.activeElement).toBe(button('박자에 맞춰 다음 낱말 듣기'))
     click('박자에 맞춰 다음 낱말 듣기'); expect(play).toHaveBeenLastCalledWith(words[2].audio)
-    click('박자에 맞춰 다음 낱말 듣기'); await act(async () => button('다음 활동').click())
+    click('박자에 맞춰 다음 낱말 듣기'); await act(async () => button('Next activity').click())
     expect(host.querySelector('.play-chant-records')).toBeTruthy(); expect(stop).toHaveBeenCalled()
     expect(track).toHaveBeenLastCalledWith({ name: 'kids_action', props: { action: 'chant_select', activity: 'chant' } })
   })

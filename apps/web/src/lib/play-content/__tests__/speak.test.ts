@@ -1,36 +1,45 @@
 // apps/web/src/lib/play-content/__tests__/speak.test.ts
+// R64(검수 04) — 검수 클립이 있는 낱말만 소리, 없으면 조용히. 브라우저 즉석 음성은 절대 부르지 않는다.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { canSpeakEnglish, speakEnglish } from '../speak'
+import { canSpeakEnglish, reviewedClipKey, speakEnglish } from '../speak'
 
-function fakeWindow(voices: { lang: string }[]) {
-  const spoken: { text: string; lang: string; rate: number }[] = []
-  class Utterance { lang = ''; rate = 1; constructor(public text: string) {} }
-  const synth = { getVoices: () => voices, cancel: vi.fn(), speak: (u: Utterance) => spoken.push({ text: u.text, lang: u.lang, rate: u.rate }) }
-  vi.stubGlobal('window', { speechSynthesis: synth, SpeechSynthesisUtterance: Utterance })
-  vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
-  return { spoken, synth }
+const clips: Record<string, string> = { 'word/cat': '/kids/media/r/word/cat.wav' }
+const lookup = (id: string) => clips[id] ?? null
+
+function fakeAudio() {
+  const played: string[] = []
+  class FakeAudio { constructor(public src: string) {} play() { played.push(this.src); return Promise.resolve() } pause() {} }
+  vi.stubGlobal('Audio', FakeAudio)
+  const speak = vi.fn(), cancel = vi.fn()
+  vi.stubGlobal('speechSynthesis', { speak, cancel, getVoices: () => [{ lang: 'en-US' }] })
+  vi.stubGlobal('SpeechSynthesisUtterance', class { constructor(public text: string) {} })
+  return { played, speak, cancel }
 }
 
 afterEach(() => { vi.unstubAllGlobals() })
 
-describe('speak', () => {
-  it('cannot speak without a browser voice engine', () => {
-    expect(canSpeakEnglish()).toBe(false)
-    expect(() => speakEnglish('hello')).not.toThrow()
+describe('speakEnglish plays reviewed clips only', () => {
+  it('maps one word to its clip key and leaves sentences without a key', () => {
+    expect(reviewedClipKey(' Cat! ')).toBe('word/cat')
+    expect(reviewedClipKey('I like the sea.')).toBeNull()
   })
-
-  it('speaks en-US when English voices exist or are still loading', () => {
-    fakeWindow([])
-    expect(canSpeakEnglish()).toBe(true)
-    const { spoken, synth } = fakeWindow([{ lang: 'en-US' }, { lang: 'ko-KR' }])
-    expect(canSpeakEnglish()).toBe(true)
-    speakEnglish('I like the sea.', 0.6)
-    expect(synth.cancel).toHaveBeenCalled()
-    expect(spoken).toEqual([{ text: 'I like the sea.', lang: 'en-US', rate: 0.6 }])
+  it('plays the reviewed clip when one exists', () => {
+    const { played, speak } = fakeAudio()
+    speakEnglish('Cat', 0.7, lookup)
+    expect(played).toEqual(['/kids/media/r/word/cat.wav'])
+    expect(speak).not.toHaveBeenCalled()
   })
-
-  it('hides listening when the device has no English voice', () => {
-    fakeWindow([{ lang: 'ko-KR' }])
+  it('stays silent without a clip and never uses browser speech', () => {
+    const { played, speak, cancel } = fakeAudio()
+    speakEnglish('dog', 0.85, lookup)
+    speakEnglish('I like the sea.', 0.6, lookup)
+    expect(played).toEqual([])
+    expect(speak).not.toHaveBeenCalled()
+    expect(cancel).not.toHaveBeenCalled()
+  })
+  it('canSpeakEnglish says whether a clip exists for the text', () => {
+    expect(canSpeakEnglish('cat', lookup)).toBe(true)
+    expect(canSpeakEnglish('dog', lookup)).toBe(false)
     expect(canSpeakEnglish()).toBe(false)
   })
 })
