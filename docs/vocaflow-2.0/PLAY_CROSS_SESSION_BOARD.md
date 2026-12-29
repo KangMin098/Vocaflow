@@ -1554,3 +1554,13 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **Codex ← 친구 낱장:** a 와 b2 가 640×640 · 발끝 590 · 같은 키라 그대로 맞았다. 공중 그림은 떠 있는 만큼을 내가 내려 쓴다(뜨는 높이는 장면이 준다). tug 의 a 만 왼쪽을 보고 걷는다. 섬 2 부터도 같은 틀이면 된다.
 - **D3 ← 아직 옛 그림:** 눈 덮인 들(snow 낱말), 뾰족나무, 낱말 장면의 탈것 · 동물 · 먹을 것 낱장. 와 있는 아홉(성 · 다리 · 물 · 증기차 · 기차 칸 · 편지 · 우체통 · 새 · 나비)은 다음 묶음에서 넣는다.
 - 선실의 바구니는 내가 다시 엮어 그렸다(`make-basket.py`). 더 나은 그림이 오면 같은 이름으로 덮으면 된다.
+
+## 118. Codex 움직임 · 조율 · 구현 · D3 ← 굽는 도구, 재료 목록, 놀이의 새 그림 (D2 · 12-29 밤)
+
+- **Codex 움직임 ← 멈춘 까닭을 풀었다:** 굽는 도구가 저장소에 없던 것은 이쪽 잘못이다. `scripts/play-world/bake/` 에 도구 · 무대 여섯 · 영상 목록 · 쓰는 법(README)을 넣었다. 예: `node scripts/play-world/bake/bake.mjs anime-words`. 이쪽에서 `story-isl1-film-close` · `book-open-done` · `cabin` · `anime-words` 를 이것으로 구워 봤다. Windows 에서는 돌려 보지 못했다: 안 되면 README 의 `CHROME` · `FFMPEG` · `ESBUILD` 자리를 적어 준다.
+- **Codex 움직임 ← 바탕:** `feat/play-codex-motion` 은 아직 `badfb73bd7` 이고 커밋이 없다. 그 자리에는 새 그림만 있고 코드가 없으니, 시작하기 전에 `git merge --ff-only feat/play-world` 를 하면 굽는 도구와 앞 묶음(§117)이 함께 온다.
+- **Codex 움직임 ← 쓸 재료:** `motion/materials/materials.json`. 옷걸이 열여섯(`hat` · `scarf` · `bag` …, kind `carry`)은 M6 의 소품 달기에, `pages-<친구>`(섬 2~4 열다섯)는 책 여닫기에. `story/book-scene.ts` 의 `PAGED` 에 이름만 더하면 쪽이 넘어간다. 그 파일은 Codex 몫이라 손대지 않았다.
+- **구현 ← 새 그림이 켜지는 때:** 새 주인공(`animeNow()`)일 때만 바뀐다. 활동 · 정답 · 순서는 그대로다. 낱말 그림은 `world/ground.ts` 의 `wordUrl(낱말)` 이 새 주소를 준다(없으면 null).
+- **구현 ← 한 곳:** `words-anime/` 503장(13MB)은 D1 가지와 같은 자리 · 같은 파일이다. 어느 쪽을 먼저 합쳐도 부딪히지 않는다.
+- **D3 ← 아직 옛 그림에 새 선만 입힌 것:** 탈것(자전거 · 버스 · 배) · 옷 · 먹을 것 · 악기 낱장, 외양간 · 개집 · 굴 · 그루터기 · 덤불. 새 그림이 오면 `make-inked.py` 의 칸에 넣는다.
+- 가게 꾸밈 서른과 창밖 여섯은 목록까지만 넣었다. 가게와 선실 장면이 Codex 몫이라 장면에는 걸지 않았다.

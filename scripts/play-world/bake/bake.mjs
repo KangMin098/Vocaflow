@@ -1,0 +1,100 @@
+// scripts/play-world/bake/bake.mjs
+// 앱의 진짜 장면 코드를 한 장씩 굴려 영상으로 굽는다. 서버(next)도 DB 도 쓰지 않는다. 쓰는 법은 옆의 README.md
+import { spawn, spawnSync } from 'node:child_process'
+import { createRequire } from 'node:module'
+import fs from 'node:fs'
+import http from 'node:http'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../..'), WEB = path.join(ROOT, 'apps/web'), E = process.env
+const OUT = path.resolve(E.OUT ?? path.join(ROOT, 'docs/vocaflow-2.0/play-design-baseline')), FFMPEG = E.FFMPEG ?? 'ffmpeg', [W, H] = (E.SIZE ?? '1280x800').split('x').map(Number), TINT = 7
+const args = process.argv.slice(2), films = JSON.parse(fs.readFileSync(path.join(HERE, 'films.json'), 'utf8'))
+const X264 = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22'], TAIL = ['-movflags', '+faststart']
+const die = m => { console.error(m); process.exit(1) }
+if (spawnSync(FFMPEG, ['-version']).error) die('ffmpeg 가 없다. FFMPEG=<ffmpeg 의 자리> 로 알려 준다')
+
+if (args[0] === '--pair') { // 앞과 지금을 나란히: --pair 옛것.mp4 새것.mp4 나올이름.mp4
+  const r = spawnSync(FFMPEG, ['-v', 'error', '-y', '-i', args[1], '-i', args[2], '-filter_complex', '[0:v]scale=784:-2,pad=iw+16:ih+16:8:8:0xffecd6[a];[1:v]scale=784:-2,pad=iw+16:ih+16:8:8:0xffecd6[b];[a][b]hstack=shortest=1,format=yuv420p', ...X264, ...TAIL, args[3]], { stdio: 'inherit' })
+  process.exit(r.status ?? 1)
+}
+// 목록에 없는 것도 바로 굽는다: --one <demo> "<물음>" <장수> <이름>
+const jobs = args[0] === '--one' ? { [args[4] ?? 'try']: { demo: args[1], cuts: [[args[2], Number(args[3])]] } } : Object.fromEntries((args.length ? args : Object.keys(films)).map(n => [n, films[n] ?? die(`모르는 이름 ${n}\n있는 것: ${Object.keys(films).join(' ')}`)]))
+
+const need = createRequire(path.join(WEB, 'package.json')), { chromium } = need('@playwright/test')
+const esbuild = (() => {
+  if (E.ESBUILD) return need(E.ESBUILD)
+  try { return need('esbuild') } catch { /* 직접 딸린 것이 아니면 pnpm 창고에서 가장 새 것을 찾는다 */ }
+  const store = path.join(ROOT, 'node_modules/.pnpm'), found = fs.existsSync(store) ? fs.readdirSync(store).filter(n => /^esbuild@\d/.test(n)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1) : null
+  return found ? need(path.join(store, found, 'node_modules/esbuild')) : die('esbuild 를 찾지 못했다. pnpm install 을 하거나 ESBUILD=<폴더> 로 알려 준다')
+})()
+
+const PAGE = '<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href=demo.css><style>html,body{margin:0;height:100%;overflow:hidden}</style><div id=root></div><script type=module src=demo.js></script>'
+let built = { js: '', css: '' }, last = ''
+async function bundle(demo) {
+  if (demo === last) return
+  const empty = { name: 'server-only', setup(b) { b.onResolve({ filter: /^server-only$/ }, () => ({ path: 'server-only', namespace: 'empty' })); b.onLoad({ filter: /.*/, namespace: 'empty' }, () => ({ contents: '' })) } }
+  const r = await esbuild.build({ stdin: { contents: fs.readFileSync(path.join(HERE, 'demos', `${demo}.tsx`), 'utf8'), resolveDir: path.join(WEB, 'src'), sourcefile: `${demo}.tsx`, loader: 'tsx' }, bundle: true, write: false, outfile: '/demo.js', format: 'esm', jsx: 'automatic', alias: { '@': path.join(WEB, 'src') }, define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' }, external: ['/kids/*'], loader: { '.woff2': 'dataurl' }, plugins: [empty], logLevel: 'error' })
+  built = { js: '', css: '' }; for (const f of r.outputFiles) built[f.path.endsWith('.css') ? 'css' : 'js'] = f.text
+  last = demo
+}
+const TYPE = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.woff2': 'font/woff2' }
+const server = http.createServer((q, s) => {
+  const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), send = (t, b) => { s.writeHead(200, { 'content-type': t, 'cache-control': 'no-store' }); s.end(b) }
+  if (p === '/') return send('text/html', PAGE); if (p === '/demo.js') return send('text/javascript', built.js); if (p === '/demo.css') return send('text/css', built.css)
+  const f = path.join(WEB, 'public', p); if (!f.startsWith(path.join(WEB, 'public') + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { s.writeHead(404); return s.end() }
+  send(TYPE[path.extname(f)] ?? 'application/octet-stream', fs.readFileSync(f))
+})
+await new Promise(r => server.listen(0, '127.0.0.1', r)); const BASE = `http://127.0.0.1:${server.address().port}/`
+const browser = await chromium.launch({ ...(E.CHROME ? { executablePath: E.CHROME } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+
+/** 할 일 목록을 한 장짜리로 푼다: 숫자 = 그만큼 굴림 · 글 = 부르는 코드 · drag [x,y,x2,y2,장] · tap [x,y] */
+function steps(plan) {
+  const out = []; for (const s of [plan].flat()) {
+    if (typeof s === 'number') for (let i = 0; i < s; i++) out.push(null)
+    else if (typeof s === 'string') out.push(s)
+    else if (s.tap) out.push(`h.down(${s.tap})`, null, null, 'h.up()')
+    else { const [x, y, a, b, n] = s.drag; out.push(`h.down(${x},${y})`, null); for (let i = 1; i <= n; i++) { let u = i / n; u = u * u * (3 - 2 * u); out.push(`h.move(${x + (a - x) * u},${y + (b - y) * u - (Math.abs(b - y) > 1 ? 60 : 0) * Math.sin(Math.PI * u)})`, null) } out.push('h.up()') }
+  } return out
+}
+/** 보기와 보기 사이는 0.25초 크림빛으로 잇는다 */
+const cream = (i, n, first, end) => Math.max(first ? 0 : 1 - i / TINT, end ? 0 : 1 - (n - 1 - i) / TINT, 0)
+
+for (const [name, { demo, cuts, head }] of Object.entries(jobs)) {
+  await bundle(demo); fs.mkdirSync(OUT, { recursive: true })
+  const to = path.join(OUT, `${name}.mp4`), tmp = path.join(OUT, `${name}.tmp.mp4`), enc = spawn(FFMPEG, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '30', '-i', '-', '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', ...X264, ...TAIL, tmp], { stdio: ['pipe', 'inherit', 'inherit'] })
+  const ended = new Promise(r => enc.on('close', r)), write = b => new Promise(r => (enc.stdin.write(b) ? r() : enc.stdin.once('drain', r)))
+  if (head) { // 앞에 붙일 영상의 끝을 1.25배 느리게
+    const src = path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), head.file); if (!fs.existsSync(src)) die(`${src} 가 없다. CODEX_OUT=<play-codex-out 의 자리>`)
+    const n = Math.round(head.sec * 30), r = spawnSync(FFMPEG, ['-v', 'error', '-sseof', String(-head.sec * 0.8), '-i', src, '-vf', `setpts=1.25*(PTS-STARTPTS),fps=30,scale=${W}:${H}${head.seamless ? '' : `,fade=t=out:st=${head.sec - TINT / 30}:d=${TINT / 30}:color=0xffecd6`}`, '-frames:v', String(n), '-f', 'image2pipe', '-c:v', 'mjpeg', '-q:v', '2', '-'], { maxBuffer: 1 << 29 }); await write(r.stdout)
+  }
+  for (const [c, [query, plan]] of cuts.entries()) {
+    const page = await browser.newPage({ viewport: { width: W, height: H } }), first = c === 0 && (!head || head.seamless), end = c === cuts.length - 1; page.on('pageerror', e => console.error(name, query, e.message))
+    if (demo === 'stage') { // 화면째 찍는 길(글 카드도 함께): 시계를 붙들고 1/30초씩 민다
+      await page.clock.install({ time: 0 }); await page.goto(`${BASE}?${query}`); await page.clock.pauseAt(4000)
+      const n = plan; let i = 0
+      for (let tries = 0; i < n && tries < n + 600; tries++) {
+        await page.clock.runFor(33); let shot = await page.screenshot({ type: 'jpeg', quality: 92 })
+        if (i === 0 && shot.length < 90000) { await new Promise(r => setTimeout(r, 40)); continue } // 그림이 아직 오는 중
+        const k = cream(i, n, first, end); if (k > 0) { await page.evaluate(v => { let d = document.getElementById('zz-cream'); if (!d) { d = document.createElement('div'); d.id = 'zz-cream'; d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#ffecd6;pointer-events:none'; document.body.append(d) } d.style.opacity = String(v) }, k); shot = await page.screenshot({ type: 'jpeg', quality: 92 }); await page.evaluate(() => { document.getElementById('zz-cream').style.opacity = '0' }) }
+        await write(shot); i++
+      }
+      if (!i) console.error(name, query, '아무것도 그려지지 않았다')
+    } else {
+      await page.goto(`${BASE}?${query}`); await page.waitForFunction('window.ready||window.err', null, { timeout: 120_000 }); const err = await page.evaluate('window.err'); if (err) die(`${name} ${query}\n${err}`)
+      const list = steps(plan), n = list.filter(s => s === null).length; let i = 0
+      for (const s of list) {
+        if (s !== null) { await page.evaluate(s); continue }
+        const url = await page.evaluate(async k => { await window.go(1 / 30); const v = window.app.canvas; if (!k) return v.toDataURL('image/jpeg', 0.92); const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; const g = c.getContext('2d'); g.drawImage(v, 0, 0); g.globalAlpha = k; g.fillStyle = '#ffecd6'; g.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92) }, cream(i++, n, first, end))
+        await write(Buffer.from(url.split(',')[1], 'base64'))
+      }
+    }
+    await page.close()
+  }
+  enc.stdin.end(); if (await ended) die(`${name} 굽기 실패`)
+  fs.renameSync(tmp, to)
+  // 눈으로 볼 모음 한 장: SHEET=1 이면 1초에 한 장씩 여섯 줄
+  if (E.SHEET) spawnSync(FFMPEG, ['-v', 'error', '-y', '-i', to, '-vf', `fps=${E.SHEET},scale=360:-2,tile=6x8`, '-frames:v', '1', path.join(OUT, `${name}.sheet.jpg`)])
+  console.log(name, Math.round(fs.statSync(to).size / 1024), 'KB')
+}
+await browser.close(); server.close()

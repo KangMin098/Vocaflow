@@ -1,0 +1,18 @@
+{
+  "anime-first-pick": {"demo": "place", "cuts": [["s=meet", [95, "choose('tug')", 45, "choose('fen')", 45, "choose('zig')", 45, "choose('pip')", 45, "done()", 70]]]},
+  "anime-friend": {"demo": "place", "cuts": [["s=friend&f=pip&lv=1&h=zig&say=1", 150], ["s=friend&f=tug&lv=2&h=zig", 110], ["s=friend&f=pip&lv=1&h=zig&m=grow", 115]]},
+  "anime-grow": {"demo": "place", "cuts": [["s=grow&g=1&done=3&h=pip", 105], ["s=grow&g=2&done=5&h=pip", 110]]},
+  "hero1-grow": {"demo": "place", "cuts": [["s=grow&g=1&done=3&h=tug", 105], ["s=grow&g=2&done=5&h=tug", 110]]},
+  "anime-places": {"demo": "place", "cuts": [["s=home&done=0&lv=2&t=11", 110], ["s=home&done=3&t=11&h=tug", 110], ["s=home&done=5&t=11&h=fen", 110], ["s=arrive&i=1&h=pip", 165], ["s=leave&i=3&done=3&h=tug", 165], ["s=sea&done=6&h=fen", 165]]},
+  "hero1-friend": {"demo": "place", "cuts": [["s=friend&f=mip&lv=3&h=pip", 120], ["s=friend&f=tav&lv=4&h=pip", 110], ["s=friend&f=mip&lv=3&h=pip&m=grow", 115]]},
+  "grow-friend": {"demo": "place", "cuts": [["s=grow&g=1&done=3&h=fen", 105], ["s=grow&g=2&done=5&h=fen", 110], ["s=friend&f=dov&lv=5&h=fen", 120], ["s=friend&f=dov&lv=5&h=fen&m=grow", 115]]},
+  "anime-words": {"demo": "stage", "cuts": [["k=do&w=sit&g=0", 175], ["k=move&w=jump&g=0", 150], ["k=feel&w=happy&g=0", 150]]},
+  "new-art-words": {"demo": "stage", "cuts": [["k=animal&w=bird&g=0", 150], ["k=animal&w=horse&g=0", 135], ["k=animal&w=cow&g=0", 130], ["k=weather&w=snow&g=0", 105], ["k=homeword&w=tree&g=0", 105], ["k=build&w=hat&g=0", 120]]},
+  "story-isl1-open": {"demo": "story", "head": {"file": "island-open-2/isl1.mp4", "sec": 2.5, "seamless": true}, "cuts": [["id=i1-open", 1200]]},
+  "story-isl1-meet": {"demo": "story", "cuts": [["id=i1-l1", 540], ["id=i1-l3", 540]]},
+  "story-isl1-close": {"demo": "story", "cuts": [["id=i1-close", 1200]]},
+  "story-isl1-film-close": {"demo": "story", "head": {"file": "island-close/isl1.mp4", "sec": 3, "seamless": false}, "cuts": [["id=i1-close&film=1", 300]]},
+  "friend-two-ways": {"demo": "two", "cuts": [["f=a", 250], ["f=b", 250]]},
+  "book-open-done": {"demo": "book", "cuts": [["m=open&f=pip", 142], ["m=done&f=tug&h=fen", 150]]},
+  "cabin": {"demo": "cabin", "cuts": [["h=pip&g=2&few=1", [36, {"drag": [826.7, 711.2, 195.6, 497.8, 26]}, 50, {"drag": [976.1, 718.3, 195.6, 551.2, 26]}, 50, {"drag": [727.2, 716.5, 195.6, 551.2, 26]}, 54, {"drag": [876.5, 711.2, 586.7, 364.5, 26]}, 34, {"tap": [371.6, 160.0]}, 62, {"drag": [595.6, 355.6, 1069.4, 355.6, 41]}, 60, {"tap": [240.0, 266.7]}, 60]]]}
+}
