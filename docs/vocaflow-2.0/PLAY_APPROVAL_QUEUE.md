@@ -787,3 +787,27 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - `video/play-motion/codex-motion/e1cc52fbcca8c59a/book-open-done.mp4`
 
 최종 검수 대상은 영상 61편과 WebP 62개다. 섬 6 다섯째 만남은 `29bb97b12e3011ba/story/isl6-l5.mp4`를 쓴다. 앞서 올린 `acc853d24b5b6969/story/isl6-l5.mp4`는 비교용 이전 판이다. 검수 영상은 무음이다.
+
+### Codex 그림 · 등대지기/Hum 및 섬 2·3 굿즈 개발 Storage 납품
+
+했다: 등대지기 6명×5자세 및 Hum 4단계(새 그림 33장+기존 잠 원본 복사 1장), 섬 2·3 굿즈 각 30품목과 피규어 각 40방향을 제작·직접 검수하고 개발 Storage에 올렸다. 결과는 저장소 밖 play-codex-out/keepers-motion·goods-isl2·goods-isl3에 보존했다.
+
+개발 book-reader-assets의 최종 선택 이미지 300개(48+126+126)를 공개 GET으로 다시 받아 SHA-256·바이트 일치를 확인했다. 아래 경로는 덮어쓰기 없는 내용 해시 경로다.
+
+- 7개: book-reader-assets/play-motion/keepers-motion/tam/4b40abf1f6e1c9c22b2a065b45366d0e62dd156700f9359a9b70cf39e89fc945/
+- 7개: book-reader-assets/play-motion/keepers-motion/gus/31e533a94b1211309f8a333366a826760e62528f1b944d1fe99c3a7247e88773/
+- 7개: book-reader-assets/play-motion/keepers-motion/wen/b2f7eac6d79eef3bfe8d9af00686a19f06af45c8bee01b1af529219ab5bbd3b9/
+- 7개: book-reader-assets/play-motion/keepers-motion/lok/a5fe2838012934e057b00fd1a240f94658b5aefcd3a1f87c3185f3cab55b2972/
+- 7개: book-reader-assets/play-motion/keepers-motion/zin/e7f581b70b15a034dbfabb9110c6511835cabc46618363f5c7c77adcaa610ed6/
+- 7개: book-reader-assets/play-motion/keepers-motion/pem/05edb207dbb4f97ac12339e9b88dcb4a2fb0fbe6c9e067a1b1531244995c9c25/
+- 6개: book-reader-assets/play-motion/keepers-motion/hum/e44c217a0328fb2a27a6d5f03dab0e092b413a7e7fe3b2eda2973684d7c9cfa8/
+- 섬 2 126개: book-reader-assets/play-motion/goods-isl2/6177bd8cc2a6193e519c7fafcf094a0ac7dd62ad3a25046a9da3c4935a2b100a/
+- 섬 3 126개: book-reader-assets/play-motion/goods-isl3/d89a42d2551d236afa3cd197140ec457c4e8f88d1fbca53f08d8e6a5a26f7624/
+
+각 README와 generation/size/validation/storage-uploads.json에 생성 원본·측정·잔여 차이·업로드 증거를 기록했다. atlas는 낱장 RGBA와 대조했다. 굿즈 manifest 12개는 버킷의 application/json 거부로 로컬에만 보존했다. Hum 보정 전 6객체도 삭제하지 않고 보존하며 최종 사용 목록에서 제외했다. 새로 쓴 객체는 누적 306개이고 최종 선택은 300개다.
+
+품질 전체 통과가 아니다: 머리 ±3% 전량 확증, 무늬/장식 수·위치, 상품 회전의 물리적 일관성에 남은 차이가 있어 qualityApproved=false를 유지했다. 운영 스위치·발행 코스·DB 행은 바꾸지 않았다. b2와 추가 책 자세는 다른 실행의 제작을 보존했으며 이 세션의 산출물에 포함하지 않는다.
+
+검증: 이미지 크기·alpha·파일 해시 및 검수판 직접 확인. 문서만 main에 기록하므로 앱 시험·tsc는 실행하지 않았다. 원격 push·PR·Actions는 최신 LOCAL_FAST 지시에 따라 하지 않았다.
+
+묶음 끝 · 2026-12-29 20:20
