@@ -19,7 +19,8 @@ it('173컷 전부에서 보이는 화자만 0.3초 뒤 말하며 총 시간과 �
     s.cuts.forEach((c,i)=>{
       n++
       const q = cues[i], id = s.id + ' ' + i
-      expect(c.lines).toEqual(raw[k].cuts[i].lines)
+      const original = raw[k].cuts[i]
+      expect(c.lines).toEqual('lines' in original ? original.lines : undefined)
       if (s.kind === 'meet') {
         expect(c.s,id).toBeGreaterThanOrEqual(3)
         expect(c.s,id).toBeLessThanOrEqual(8)
