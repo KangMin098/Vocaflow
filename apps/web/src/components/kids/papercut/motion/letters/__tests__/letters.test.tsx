@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PART_USES, validateSequence } from '../../castle/sequence'
-import { LETTERS_SEQUENCES } from '../letters-scene'
+import { LETTERS_SEQUENCES, SWEEP_S, sweepAt } from '../letters-scene'
 import { seedOf } from '../../../cut-shapes'
 import { CUT_LETTER_PAPERS } from '../../../PaperCutWord'
 import { layoutX, LETTERS_CATALOG, LETTERS_PARTS, moveOf, swapAt, swapTiles, tileHeight, tileWidth, wordTiles } from '../parts'
@@ -16,4 +16,8 @@ describe('글자 친구', () => {
   it('바꾸기: 남는 글자는 색을 지키고, 새 글자는 떠난 글자와도 옆 글자와도 다른 색', () => { for (const [a, b] of [['c a t', 'h a t'], ['m a p', 'm a n'], ['s i p', 'sh i p'], ['c a t', 'c u t']]) { const f = a.split(' '), t = b.split(' '), at = swapAt(f, t)!, old = wordTiles(f.join('')), tiles = swapTiles(f, t, at), start = t.slice(0, at).join('').length; expect(tiles).toHaveLength(t.join('').length + f[at].length); expect(tiles.slice(0, start)).toEqual(old.slice(0, start)); expect(tiles.slice(start + t[at].length, t.join('').length)).toEqual(old.slice(start + f[at].length)); const fresh = tiles.slice(start, start + t[at].length).map(x => x.fill); for (const near of [old[start].fill, old[start - 1]?.fill, old[start + f[at].length]?.fill]) expect(fresh).not.toContain(near) } })
   it('다섯 글자까지 핍과 책상을 넘지 않는다', () => { for (const w of [['c', 'a', 't'], ['s', 't', 'o', 'p'], ['c', 'r', 'i', 's', 'p']]) { const h = tileHeight(w), x = layoutX(w.map(u => tileWidth(u, h)), 74, 660); expect(x[0] - tileWidth(w[0], h) / 2).toBeGreaterThan(178); expect(x[x.length - 1] + tileWidth(w[w.length - 1], h) / 2).toBeLessThan(1150) } })
   it('너비가 달라도 가운데가 맞고 겹치지 않는다', () => { const w = [60, 180, 90], x = layoutX(w, 10, 640); expect(x[0] - w[0] / 2 + (x[2] + w[2] / 2)).toBeCloseTo(1280); expect(x[1] - w[1] / 2 - (x[0] + w[0] / 2)).toBeCloseTo(10) })
+  it('구슬은 낱말이 들리는 동안에만 줄을 훑는다. 앞의 빈 소리에서는 기다리고, 소리가 없으면 짧게 지나간다', () => {
+    const v = { start: 0.3, end: 0.9 }; expect(sweepAt(0.2, v)).toBe(0); expect(sweepAt(0.6, v)).toBeCloseTo(0.5); expect(sweepAt(1, v)).toBe(1)
+    expect(sweepAt(SWEEP_S, null)).toBe(1); expect(sweepAt(SWEEP_S, { start: 0, end: 0, missing: true })).toBe(1); expect(sweepAt(0.1, { start: 0, end: 0.01 })).toBeCloseTo(0.5)
+  })
 })

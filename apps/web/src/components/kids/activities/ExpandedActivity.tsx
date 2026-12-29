@@ -1,5 +1,7 @@
 // apps/web/src/components/kids/activities/ExpandedActivity.tsx
 'use client'
+import { QuietWord } from '../papercut/motion/pick/QuietWord'
+import { PickStage } from '../papercut/motion/pick/PickStage'
 import { useRef, useState } from 'react'
 import { Check, Ear, Equal, Music2, RefreshCw, Ship, Volume2 } from 'lucide-react'
 import { chantPicture } from '@/lib/play-content/reviewed-phonics-pictures'
@@ -50,7 +52,8 @@ export function ExpandedActivity({ activity, play, onComplete, onFeedback }: Kid
   function visit(word: { word: string; audio: string }) { setActive(word.word); play(word.audio); setVisited(previous => previous.includes(word.word) ? previous : [...previous, word.word]) }
   const target = 'target' in activity ? activity.target : 'sequence' in activity ? activity.sequence[Math.min(response.length, activity.sequence.length - 1)] : null
   return <div className={`kids-activity-board play-expanded play-${activity.kind}`} data-kind={activity.kind} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
-    {target && <button className="kids-prompt" aria-label="문제 소리 다시 듣기" onClick={() => play(target.audio)}><span className="kids-card-art" aria-hidden="true">{activity.kind === 'picture-match' || activity.kind === 'word-find' ? <KidsFigure word={target} size={140} /> : <Ear size={68} />}</span><Volume2 size={30} /></button>}
+    {activity.kind === 'picture-match' ? <PickStage /> : <PickStage kind={activity.kind} />}
+    {target && <button className="kids-prompt" aria-label="문제 소리 다시 듣기" onClick={() => play(target.audio)}><span className="kids-card-art" aria-hidden="true">{activity.kind === 'picture-match' || activity.kind === 'word-find' ? <KidsFigure word={target} size={140} /> : <Ear size={68} />}</span><QuietWord word={target} /><Volume2 size={30} /></button>}
     {'sequence' in activity && <div className={`play-sequence ${activity.kind === 'listen-order' ? 'play-cargo-sequence' : ''}`} role="list" aria-label="고른 순서">{activity.sequence.map((_, index) => {
       const picked = activity.choices.find(word => word.word === response[index])
       return <span key={index} role="listitem" data-filled={index < response.length} aria-label={`${index + 1}번째 ${index < response.length ? '골랐어요' : '기다려요'}`}>

@@ -5,6 +5,7 @@ import type { Container, Sprite, Texture } from 'pixi.js'
 import { fitStage } from '../castle/gate-scene'
 import { pipMaker } from '../castle/pip-actor'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
+import { paced } from '../voice-window'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
@@ -12,6 +13,7 @@ import type { SceneContext } from '../PixiStage'
 import sequences from './animals-sequences.json'
 import { makeAnimalsKit, type AnimalsArt } from './parts'
 import { animalArt, animalRig } from '../rig/animal-rig'
+import { grounded, groundPair, oneSheet } from '../world/ground'
 
 export const ANIMALS = ['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 'bear'] as const
 export type AnimalName = (typeof ANIMALS)[number]
@@ -30,12 +32,12 @@ export const hops = (k: number, n: number) => Math.abs(Math.sin(Math.PI * n * Ma
 
 export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: { assets: AnimalsAssets; animal: AnimalName; picture: string }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, who = input.animal, urls = [A.atlas, A.sky, A.field, A.pipSheet, A.pipSit, A.pipCheer, input.picture, animalArt(input.animal)]
+  const A = grounded(input.assets), who = input.animal, urls = [A.atlas, A.sky, A.field, A.pipSheet, A.pipSit, A.pipCheer, input.picture, animalArt(input.animal)]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(71), kit = makeAnimalsKit(PIXI, tex(A.atlas))
-  const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
+  const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field))
   const world = new PIXI.Container(), back = new PIXI.Container(), mid = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
-  root.addChild(sky, field, world); world.addChild(back, mid, front, fx)
+  root.addChild(sky, field, world); const flat = oneSheet(ctx, [sky, field]); world.addChild(back, mid, front, fx)
   const put = <T extends Container>(to: Container, s: T, x: number, y: number) => { s.position.set(x, y); to.addChild(s); return s }
   const shadowAt = (to: Container, x: number, y: number, w: number) => put(to, new PIXI.Graphics().ellipse(0, 0, w, 10).fill({ color: 0x2c4a1c, alpha: 0.28 }), x, y)
   const prop = (to: Container, art: AnimalsArt, x: number, y = GROUND, w = 0) => { if (w) shadowAt(to, x, y + 2, w); return put(to, kit.sprite(art, 0.5, 1), x, y) }
@@ -137,19 +139,19 @@ export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: {
     let z = Math.max(w / 1500, h / 900, fit.scale * 1.05), y = fit.y + 548 * fit.scale
     if (y - 558 * z > 0) y = 558 * z
     if (y + 342 * z < h) z = Math.max(z, (h - y) / 342)
-    for (const s of [sky, field]) { s.scale.set(z); s.position.set(w / 2, y) }
+    for (const s of [sky, field]) { s.scale.set(z); s.position.set(w / 2, y) } flat.print(w, h)
     io.onFit(fit)
   }
   const s0 = size(); relayout(s0.w, s0.h)
   let player: SequencePlayer | null = null
   return {
     urls, used: () => ['animal', ...kit.used()], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
-    shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null },
+    shed(f) { off.add(f) }, resize: relayout, destroy() { flat.clear(); tw.clear(); player = null },
     tick(dt, now) {
       tw.advance(dt); player?.advance(dt); pip.tick(dt, now); shade.alpha = Math.max(0.25, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },
-    play(name, hooks) { return new Promise<void>(res => { const q = ANIMALS_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(name, hooks) { return new Promise<void>(res => { const q = ANIMALS_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(paced(q, io.voice?.()), (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Play, RotateCcw, Volume2 } from 'lucide-react'
 import { useKidsAudio } from '@/components/kids/useKidsAudio'
 import { sfx } from '@/lib/play-content/sfx'
+import { PlayCrowd, PlayTier, usePlayTier } from '../play/PlayTier'
 import { toggleScene, type ShadowLesson } from './round'
 import '../../fonts/play-fonts.css'
 import styles from './shadow.module.css'
@@ -16,7 +17,7 @@ const SCENE_LIMIT_MS = 9000
 
 export function ShadowPlay({ lesson, onExit }: Props) {
   const [hung, setHung] = useState<number[]>([]), [show, setShow] = useState<{ how: 'show' | 'listen'; step: number } | null>(null), [ended, setEnded] = useState(false)
-  const { play, stop } = useKidsAudio(7000), run = useRef(0), timer = useRef<ReturnType<typeof setTimeout>>()
+  const tier = usePlayTier(), { play, stop } = useKidsAudio(7000), run = useRef(0), timer = useRef<ReturnType<typeof setTimeout>>()
   useEffect(() => () => { run.current++; clearTimeout(timer.current); stop() }, [stop])
   const halt = useCallback(() => { run.current++; clearTimeout(timer.current); stop(); setShow(null) }, [stop])
   /** order 의 장면을 하나씩 들려준다. 소리가 막혀도 다음으로 간다 */
@@ -35,7 +36,8 @@ export function ShadowPlay({ lesson, onExit }: Props) {
   const touch = (i: number) => { if (show) halt(); setEnded(false); sfx(hung.includes(i) ? 'lift' : 'drop'); setHung(h => toggleScene(h, i)) }
   const full = hung.length === lesson.scenes.length, on = show?.how === 'show' ? hung[show.step] : null, told = show?.how === 'listen' ? show.step : null
   return <main className={styles.game} lang="en" aria-label="Shadow theatre">
-    <div className={styles.stage} data-dark={on !== null || undefined}>
+    <div className={styles.stage} data-dark={on !== null || undefined} data-tier={tier}>
+      <PlayTier place="theatre" />{tier === 3 && <span className={styles.beams} aria-hidden="true" />}
       <button type="button" className={styles.listen} aria-label="Listen to the story" data-busy={told !== null || undefined} onClick={() => tell('listen', lesson.scenes.map((_, i) => i))}><Volume2 aria-hidden="true" /></button>
       <div className={styles.screen} aria-hidden="true">{[0, 1, 2].map(i => <i key={i} data-next={(!show && hung.length === i) || undefined} />)}</div>
       {lesson.shown.map((i, tray) => {
@@ -45,7 +47,7 @@ export function ShadowPlay({ lesson, onExit }: Props) {
           <img src={lesson.scenes[i].image} alt="" draggable={false} />
         </button>
       })}
-      <span className={styles.crowd} aria-hidden="true" />
+      <PlayCrowd className={styles.crowd} />
       {full && !show && <div className={styles.bar}>
         <button type="button" onClick={() => tell('show', hung)}>{ended ? <RotateCcw aria-hidden="true" /> : <Play aria-hidden="true" />}{ended ? 'Again' : 'Play'}</button>
         {ended && onExit && <button type="button" onClick={onExit}>Done</button>}

@@ -60,7 +60,7 @@ export function buildWearScene(ctx: SceneContext, io: ShellIO, input: { assets: 
     // 벽의 나무 옷걸이 대: 큰 것은 여기 그대로 걸려 있다
     const top = 250; rail.roundRect(BX - 200, top, 400, 24, 10).fill(0xc98b4e).roundRect(BX - 200, top, 400, 8, 4).fill(0xe2ad72).roundRect(BX - 5, top + 18, 10, 34, 5).fill(0x8f98a3)
     own.position.set(X, GROUND + 2); P.view.position.set(X, GROUND); big.scale.set(size); worn.scale.set(at); worn.position.set(spec.x - j[0], spec.y - j[1]); worn.zIndex = spec.z; P.joint(spec.on).addChild(worn); d.world.addChild(rail, own, big, P.view, fly)
-    const HY = top + 44 + 150, home = { x: X + (spec.x - 963) * kk, y: GROUND + (spec.y - 1760) * kk }
+    const HY = top + 44 + 150, home = ((q: { x: number; y: number }) => ({ x: X + q.x, y: GROUND + q.y }))(P.spot(spec.x, spec.y))
     let on = 0, turn = 0
     return {
       draw() {

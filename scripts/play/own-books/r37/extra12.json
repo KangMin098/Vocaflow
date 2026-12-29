@@ -1,0 +1,491 @@
+{
+ "own-cast-pip": {
+  "opening": {
+   "word": "bird",
+   "illustration": 1
+  },
+  "words": [
+   "bird",
+   "tree",
+   "forest",
+   "compass",
+   "bed",
+   "song"
+  ],
+  "q2": {
+   "prompt_ko": "「bed」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    0,
+    4,
+    6
+   ],
+   "answer": 0
+  },
+  "talk_en": "Pip sees a small bird in a tree. Pip looks at the compass.",
+  "usage": {
+   "read": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "10쪽·한두 문장짜리 짧은 글이라 1~4단계 혼자 읽기와 읽어 주기에 맞다."
+  }
+ },
+ "own-cast-tug": {
+  "opening": {
+   "word": "feather",
+   "illustration": 1
+  },
+  "words": [
+   "feather",
+   "hill",
+   "rocks",
+   "tree",
+   "wind",
+   "head"
+  ],
+  "q2": {
+   "prompt_ko": "「hill」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    0,
+    2,
+    9
+   ],
+   "answer": 1
+  },
+  "talk_en": "Tug is brave. Tug climbs the tree.",
+  "usage": {
+   "read": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "10쪽·한두 문장짜리 짧은 글이라 1~4단계 혼자 읽기와 읽어 주기에 맞다."
+  }
+ },
+ "own-cast-fen": {
+  "opening": {
+   "word": "sprout",
+   "illustration": 1
+  },
+  "words": [
+   "sprout",
+   "flowers",
+   "lake",
+   "cup",
+   "water",
+   "grass"
+  ],
+  "q2": {
+   "prompt_ko": "「cup」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    2,
+    5,
+    9
+   ],
+   "answer": 1
+  },
+  "talk_en": "Fen walks slow, slow, slow. Fen waters the flowers.",
+  "usage": {
+   "read": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "10쪽·한두 문장짜리 짧은 글이라 1~4단계 혼자 읽기와 읽어 주기에 맞다."
+  }
+ },
+ "own-cast-zig": {
+  "opening": {
+   "word": "pinwheel",
+   "illustration": 1
+  },
+  "words": [
+   "pinwheel",
+   "boat",
+   "lake",
+   "water",
+   "paper",
+   "head"
+  ],
+  "q2": {
+   "prompt_ko": "「boat」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    0,
+    3,
+    9
+   ],
+   "answer": 1
+  },
+  "talk_en": "Zig and Fen make a paper boat. The wind pushes the boat.",
+  "usage": {
+   "read": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "10쪽·한두 문장짜리 짧은 글이라 1~4단계 혼자 읽기와 읽어 주기에 맞다."
+  }
+ },
+ "own-cast-bix": {
+  "opening": {
+   "word": "goggles",
+   "illustration": 0
+  },
+  "words": [
+   "goggles",
+   "flower",
+   "bee",
+   "fish",
+   "stone",
+   "moon"
+  ],
+  "q2": {
+   "prompt_ko": "「bee」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    1,
+    5,
+    9
+   ],
+   "answer": 0
+  },
+  "talk_en": "Bix sees small fish in a line. The stone is white and pretty.",
+  "usage": {
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "10쪽이지만 쪽마다 문장이 둘셋이라 3단계 이상 혼자 읽기, 낮은 단계는 읽어 주기로 맞다."
+  }
+ },
+ "own-cast-rok": {
+  "opening": {
+   "word": "helmet",
+   "illustration": 0
+  },
+  "words": [
+   "helmet",
+   "lamp",
+   "rope",
+   "wall",
+   "sea",
+   "apples"
+  ],
+  "q2": {
+   "prompt_ko": "「sea」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    2,
+    7,
+    9
+   ],
+   "answer": 1
+  },
+  "talk_en": "Rok is brave. Rok holds the rope with his strong arms.",
+  "usage": {
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "10쪽이지만 쪽마다 문장이 둘셋이라 3단계 이상 혼자 읽기, 낮은 단계는 읽어 주기로 맞다."
+  }
+ },
+ "own-cast-kol": {
+  "opening": {
+   "word": "notebook",
+   "illustration": 1
+  },
+  "words": [
+   "notebook",
+   "map",
+   "tree",
+   "river",
+   "rock",
+   "stone"
+  ],
+  "q2": {
+   "prompt_ko": "「river」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    0,
+    3,
+    9
+   ],
+   "answer": 1
+  },
+  "talk_en": "Kol sees a tree, a river, and a red rock. Your notebook is a good map!",
+  "usage": {
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "10쪽이지만 쪽마다 문장이 둘셋이라 3단계 이상 혼자 읽기, 낮은 단계는 읽어 주기로 맞다."
+  }
+ },
+ "own-cast-jot": {
+  "opening": {
+   "word": "kite",
+   "illustration": 1
+  },
+  "words": [
+   "kite",
+   "hill",
+   "grass",
+   "clouds",
+   "bed",
+   "tail"
+  ],
+  "q2": {
+   "prompt_ko": "「bed」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    0,
+    4,
+    7
+   ],
+   "answer": 0
+  },
+  "talk_en": "Jot runs fast up the hill. The kite goes up and up!",
+  "usage": {
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "10쪽이지만 쪽마다 문장이 둘셋이라 3단계 이상 혼자 읽기, 낮은 단계는 읽어 주기로 맞다."
+  }
+ },
+ "own-cast-ren": {
+  "opening": {
+   "word": "cape",
+   "illustration": 1
+  },
+  "words": [
+   "bag",
+   "book",
+   "fish",
+   "bird",
+   "boat",
+   "fire"
+  ],
+  "q2": {
+   "prompt_ko": "「boat」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    1,
+    4,
+    13
+   ],
+   "answer": 1
+  },
+  "talk_en": "Ren sits on a warm rock and watches. Ren tells the new story in a soft voice.",
+  "usage": {
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ]
+   },
+   "verdict": "reject",
+   "why_ko": "글은 open 에 맞지만 8·9·13쪽 등장인물 그림(조트·복스 없음, 출연진 아닌 동물)이 글과 어긋나 다시 그리기 전에는 열지 않는다."
+  }
+ },
+ "own-cast-lum": {
+  "opening": {
+   "word": "river",
+   "illustration": 2
+  },
+  "words": [
+   "frog",
+   "bee",
+   "flower",
+   "cave",
+   "mouse",
+   "fire"
+  ],
+  "q2": {
+   "prompt_ko": "「frog」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    2,
+    7,
+    13
+   ],
+   "answer": 0
+  },
+  "talk_en": "I can see a little light.",
+  "usage": {
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "14쪽에 쪽마다 문장이 넷 안팎이라 open 혼자 읽기, 5단계 이상 읽어 주기에 맞다."
+  }
+ },
+ "own-cast-vox": {
+  "opening": {
+   "word": "river",
+   "illustration": 4
+  },
+  "words": [
+   "horn",
+   "basket",
+   "bread",
+   "apples",
+   "river",
+   "stone"
+  ],
+  "q2": {
+   "prompt_ko": "「basket」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    0,
+    2,
+    13
+   ],
+   "answer": 1
+  },
+  "talk_en": "We go to the river.",
+  "usage": {
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "14쪽에 쪽마다 문장이 넷 안팎이라 open 혼자 읽기, 5단계 이상 읽어 주기에 맞다."
+  }
+ },
+ "own-cast-wim": {
+  "opening": {
+   "word": "bells",
+   "illustration": 0
+  },
+  "words": [
+   "bells",
+   "sun",
+   "moon",
+   "crown",
+   "deer",
+   "fox"
+  ],
+  "q2": {
+   "prompt_ko": "「fox」 그림이 있는 쪽은 어디인가요?",
+   "choices": [
+    3,
+    7,
+    13
+   ],
+   "answer": 1
+  },
+  "talk_en": "Wim puts on a crown of flowers. Now Wim is the moon.",
+  "usage": {
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "mode": "alone"
+   },
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ]
+   },
+   "verdict": "agree",
+   "why_ko": "14쪽에 쪽마다 문장이 넷 안팎이라 open 혼자 읽기, 5단계 이상 읽어 주기에 맞다."
+  }
+ },
+ "_fix_r37": "lum·vox: 꾸러미 검사(여는 장면·대화 카드는 Play 범위 낱말만) 뒤 콘텐츠가 고침 — 여는 낱말 river(lum 3쪽 · vox 5쪽 글), 대화 카드는 범위 안 낱말. 여는 그림은 사람 확인 묶음에"
+}

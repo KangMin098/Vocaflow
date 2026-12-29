@@ -1,0 +1,222 @@
+{
+ "accepted": 16,
+ "still_fail": 18,
+ "accepted_texts": [
+  "okay",
+  "I want a night light.",
+  "Bee, what do you do?",
+  "I realise my basket is empty!",
+  "I practise every day.",
+  "I want to see my neighbour, too.",
+  "Mamma, look at the park!",
+  "I realise I do not want to go home!",
+  "It is so colourful!",
+  "I think it is a metre long!",
+  "I know apples have fibre.",
+  "It is OK now, Mamma!",
+  "It is smaller than the big foot.",
+  "I think a cup of rain water is fun!",
+  "But it can not go by itself.",
+  "I change colour in my dreams."
+ ],
+ "still": [
+  {
+   "clip": "2471f07eb18bf4128b5c",
+   "group": "c4",
+   "kind": "word",
+   "text": "full",
+   "heard": [
+    "4",
+    "for",
+    "Four."
+   ]
+  },
+  {
+   "clip": "173f7423cc6214fb30db",
+   "group": "c4",
+   "kind": "word",
+   "text": "than",
+   "heard": [
+    "但",
+    "van",
+    "Ben."
+   ]
+  },
+  {
+   "clip": "25de5fcce9715d7144a4",
+   "group": "c4",
+   "kind": "word",
+   "text": "you'll",
+   "heard": [
+    "유울",
+    "ewel",
+    "Juhl"
+   ]
+  },
+  {
+   "clip": "b5d76c09f5a6cc86dbfd",
+   "group": "c4",
+   "kind": "word",
+   "text": "hop",
+   "heard": [
+    "합",
+    "Hob.",
+    "Hab."
+   ]
+  },
+  {
+   "clip": "2f01fa6cc4ac30382523",
+   "group": "c5",
+   "kind": "word",
+   "text": "thin",
+   "heard": [
+    "Finn",
+    "fin.",
+    "Finn."
+   ]
+  },
+  {
+   "clip": "092715e371c7a3ccdc8d",
+   "group": "c5",
+   "kind": "word",
+   "text": "caw",
+   "heard": [
+    "卡",
+    "car.",
+    "Ca."
+   ]
+  },
+  {
+   "clip": "534d72df43f971f5d25f",
+   "group": "c5",
+   "kind": "word",
+   "text": "mamma",
+   "heard": [
+    "",
+    "you",
+    "Assez."
+   ]
+  },
+  {
+   "clip": "6c2bc99645419f5d2f51",
+   "group": "c5",
+   "kind": "word",
+   "text": "we'll",
+   "heard": [
+    "Will",
+    "will",
+    "Wil"
+   ]
+  },
+  {
+   "clip": "6a971794fae632ed0b87",
+   "group": "c5",
+   "kind": "pair",
+   "text": "factory. thin.",
+   "heard": [
+    "Factory, fin",
+    "factory, fin",
+    "Factory fin"
+   ]
+  },
+  {
+   "clip": "eaedfd1c95744d835795",
+   "group": "c5",
+   "kind": "pair",
+   "text": "thick. dig.",
+   "heard": [
+    "Fig, dig",
+    "thicc, dig.",
+    "Fic, dig."
+   ]
+  },
+  {
+   "clip": "d68f8e234f041d5e3ff6",
+   "group": "c3",
+   "kind": "word",
+   "text": "cheap",
+   "heard": [
+    "",
+    "You",
+    "火は消えた。"
+   ]
+  },
+  {
+   "clip": "44211fe331cdd84c1c41",
+   "group": "c3",
+   "kind": "word",
+   "text": "poor",
+   "heard": [
+    "4",
+    "core",
+    "Pour."
+   ]
+  },
+  {
+   "clip": "ff23a59f25b21aea97dc",
+   "group": "n5",
+   "kind": "narration",
+   "text": "Caw, caw!",
+   "heard": [
+    "卡 卡",
+    "Car, car.",
+    "カーか。"
+   ]
+  },
+  {
+   "clip": "41fed049c89cb3048ec3",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu lifts her right hand.",
+   "heard": [
+    "Datu lifts her right hand.",
+    "Dapu lifts her right hand.",
+    "Dato lifts her right hand."
+   ]
+  },
+  {
+   "clip": "0999c74d0af7cadc77fa",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu can’t dance!",
+   "heard": [
+    "Gabbo can't dance.",
+    "Gapu can't dance.",
+    "Gapu can't dance."
+   ]
+  },
+  {
+   "clip": "90108ddb29ffa22144f7",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu is too slow .",
+   "heard": [
+    "Gaku is too slow.",
+    "Gaku is too slow.",
+    "Gaku is too slow."
+   ]
+  },
+  {
+   "clip": "6ea34c646b7b88c436e5",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Ammachi!",
+   "heard": [
+    "amici",
+    "AH MA CHI",
+    "A machi."
+   ]
+  },
+  {
+   "clip": "bb23e56fd68414787a32",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"Ammachi!",
+   "heard": [
+    "Amachi",
+    "Amachi!",
+    "Amachi"
+   ]
+  }
+ ]
+}

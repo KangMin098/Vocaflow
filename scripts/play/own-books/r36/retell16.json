@@ -1,0 +1,441 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-own-retell16-r36",
+  "at": "2026-12-28T00:11:05.948Z",
+  "kind": "ai_draft",
+  "items": [
+    {
+      "id": "own-cast-lum",
+      "themes": [
+        "family_friends",
+        "feelings"
+      ],
+      "picture_q": {
+        "page": 4,
+        "en": "What color is the flower?",
+        "ko": "꽃은 무슨 색이에요?",
+        "look_for_ko": "벌이 앉아 있고 Lum 이 들여다보는 꽃의 색"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Lum finds a dark ___. Then Lum helps a little ___. At the end, the ___ shows the way home.",
+        "frame_ko": "처음에 Lum 이 깜깜한 ___ 을 찾아요. 그다음 Lum 이 작은 ___ 를 도와요. 끝에 ___ 이 집으로 가는 길을 비춰요.",
+        "hint_words": [
+          "cave",
+          "mouse",
+          "lantern",
+          "home"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own-cast-rok",
+      "themes": [
+        "feelings",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 8,
+        "en": "What do the friends eat at the top?",
+        "ko": "친구들은 꼭대기에서 무엇을 먹어요?",
+        "look_for_ko": "언덕 꼭대기에 앉은 셋이 먹는 샌드위치와 사과"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Rok climbs the ___. Then the friends hold the ___. At the end, Rok's ___ is bright on the road.",
+        "frame_ko": "처음에 Rok 이 ___ 을 올라가요. 그다음 친구들이 ___ 을 잡아요. 끝에 Rok 의 ___ 이 길을 밝혀요.",
+        "hint_words": [
+          "wall",
+          "rope",
+          "lamp",
+          "friends"
+        ]
+      },
+      "question_note": "Rok 시트·2쪽 그림에 가슴에 멘 밧줄이 있어 보기 1·8쪽에도 밧줄이 보일 수 있음 — 그림이 오면 '잡은' 장면이 5쪽에만 또렷한지 확인",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own-cast-vox",
+      "themes": [
+        "feelings",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 14,
+        "en": "What color is the story horn?",
+        "ko": "이야기 뿔피리는 무슨 색이에요?",
+        "look_for_ko": "잠든 Vox 머리맡에 놓인 뿔피리의 색"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "The friends come to a fast ___. Vox jumps on the big ___ first. At the end, they eat by the ___.",
+        "frame_ko": "친구들이 물살 빠른 ___ 에 와요. Vox 가 맨 먼저 큰 ___ 위로 뛰어요. 끝에 모두 ___ 가에서 먹어요.",
+        "hint_words": [
+          "river",
+          "stone",
+          "lake",
+          "horn"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own-cast-wim",
+      "themes": [
+        "school_play",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 2,
+        "en": "What is on Wim's back?",
+        "ko": "Wim 의 등에는 무엇이 있어요?",
+        "look_for_ko": "등 뒤에 단 웃는 해와 조는 달"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "Wim wants to make a ___. The friends are ___, so Wim plays every ___.",
+        "frame_ko": "Wim 은 ___ 를 하고 싶어요. 친구들이 ___ 서, Wim 이 모든 ___ 을 맡아요.",
+        "hint_words": [
+          "show",
+          "busy",
+          "part",
+          "king",
+          "dragon"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-a-1",
+      "themes": [
+        "vehicles",
+        "home_town"
+      ],
+      "picture_q": {
+        "page": 13,
+        "en": "What color is the ribbon?",
+        "ko": "리본은 무슨 색이에요?",
+        "look_for_ko": "토끼 인형 목에 묶인 작은 리본의 색"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Nam finds a gray ___ on the bus. Then the girl reads ___ on the ribbon. At the end, the boy gets his rabbit at the river ___.",
+        "frame_ko": "처음에 남이 버스에서 회색 ___ 를 찾아요. 그다음 여자아이가 리본에서 ___ 를 읽어요. 끝에 남자아이가 강 ___ 옆에서 토끼를 받아요.",
+        "hint_words": [
+          "rabbit",
+          "Bo",
+          "bridge",
+          "ribbon"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-a-2",
+      "themes": [
+        "vehicles",
+        "nature"
+      ],
+      "picture_q": {
+        "page": 18,
+        "en": "How many green islands can Hana see?",
+        "ko": "하나는 초록 섬을 몇 개 볼 수 있어요?",
+        "look_for_ko": "안개가 걷힌 바다 멀리 보이는 초록 섬 셋"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, the ferry stops in the ___. Then they hear a ___. At the end, people with ___ show the way.",
+        "frame_ko": "처음에 나룻배가 ___ 속에서 멈춰요. 그다음 ___ 소리가 들려요. 끝에 ___ 을 든 사람들이 길을 알려 줘요.",
+        "hint_words": [
+          "fog",
+          "bell",
+          "lamps",
+          "soup"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-a-3",
+      "themes": [
+        "vehicles",
+        "feelings"
+      ],
+      "picture_q": {
+        "page": 15,
+        "en": "What color is the lighthouse?",
+        "ko": "등대는 무슨 색이에요?",
+        "look_for_ko": "바닷가 바위 위에 선 등대의 색"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Ari and Granny go by ___. Then, in the dark ___, Ari counts to ten. At the end, Ari can see the ___.",
+        "frame_ko": "처음에 아리와 할머니가 ___ 를 타요. 그다음 깜깜한 ___ 에서 아리가 열까지 세요. 끝에 아리가 ___ 를 봐요.",
+        "hint_words": [
+          "train",
+          "tunnel",
+          "sea",
+          "cows"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-b-1",
+      "themes": [
+        "food",
+        "home_town"
+      ],
+      "picture_q": {
+        "page": 9,
+        "en": "How many red tomatoes does Granny Lee give?",
+        "ko": "이 할머니는 빨간 토마토를 몇 개 줘요?",
+        "look_for_ko": "문 앞에서 건네는 빨간 토마토 두 개"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Mina has only one ___. Then the neighbors put food in the ___. At the end, everybody eats the ___ together.",
+        "frame_ko": "처음에 미나에게는 ___ 하나뿐이에요. 그다음 이웃들이 ___ 에 먹을 것을 넣어요. 끝에 모두 함께 ___ 를 먹어요.",
+        "hint_words": [
+          "carrot",
+          "pot",
+          "soup",
+          "bowls"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-b-2",
+      "themes": [
+        "food",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 16,
+        "en": "What color is the bowl for the pears?",
+        "ko": "배를 담은 그릇은 무슨 색이에요?",
+        "look_for_ko": "부엌 식탁에서 노란 배가 담긴 그릇의 색"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Hana writes a ___. At the market, there are no ___, so she writes ___. At the end, Granny loves the messy list.",
+        "frame_ko": "처음에 하나가 ___ 을 써요. 시장에 ___ 가 없어서 ___ 라고 고쳐 써요. 끝에 할머니가 지저분한 목록을 좋아해요.",
+        "hint_words": [
+          "list",
+          "apples",
+          "pears",
+          "chicken",
+          "moon bread"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-b-3",
+      "themes": [
+        "home_town"
+      ],
+      "picture_q": {
+        "page": 8,
+        "en": "What color is the fire truck?",
+        "ko": "소방차는 무슨 색이에요?",
+        "look_for_ko": "열린 소방서 문 안에서 반짝이는 소방차의 색"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Somi and Granny meet a ___. Then they meet the mail woman and a ___. At the end, Somi says good morning to the whole ___.",
+        "frame_ko": "처음에 소미와 할머니가 ___ 를 만나요. 그다음 우편 배달원과 ___ 을 만나요. 끝에 소미가 온 ___ 에 아침 인사를 해요.",
+        "hint_words": [
+          "baker",
+          "firefighter",
+          "librarian",
+          "town"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-c-1",
+      "themes": [
+        "home_town",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 4,
+        "en": "How many swings are in the park?",
+        "ko": "공원에 그네가 몇 개 있어요?",
+        "look_for_ko": "언덕 위 공원 참나무 곁의 그네 둘"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Mina draws a ___ of her new town. Then she comes out of the ___ and does not know the way. At the end, she finds a new friend, ___.",
+        "frame_ko": "처음에 미나가 새 마을 ___ 를 그려요. 그다음 ___ 에서 나와 길을 몰라요. 끝에 새 친구 ___ 를 만나요.",
+        "hint_words": [
+          "map",
+          "library",
+          "bread shop",
+          "Hana"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-c-2",
+      "themes": [
+        "stem",
+        "nature"
+      ],
+      "picture_q": {
+        "page": 10,
+        "en": "What shadow animals are on the wall?",
+        "ko": "벽에 어떤 그림자 동물이 있어요?",
+        "look_for_ko": "흰 벽에 비친 토끼 그림자와 새 그림자"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, the kitchen ___ stops. Then Juno puts a ___ at the end of the shadow. At the end, his shadow clock says it is ___ time.",
+        "frame_ko": "처음에 부엌 ___ 가 멈춰요. 그다음 주노가 그림자 끝에 ___ 을 놓아요. 끝에 그림자 시계가 ___ 시간이라고 알려 줘요.",
+        "hint_words": [
+          "clock",
+          "stone",
+          "shadow",
+          "lunch"
+        ]
+      },
+      "question_note": "보기 4·12쪽도 주노가 막대 그림자 끝에 돌을 놓는 장면이라 '세 번째' 돌인지 그림만으로 가리기 어려울 수 있음 — 8쪽 막대 바로 옆 돌·남쪽 높은 해가 또렷한지 확인",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-c-3",
+      "themes": [
+        "stem",
+        "nature"
+      ],
+      "picture_q": {
+        "page": 18,
+        "en": "How many beans are in the pod?",
+        "ko": "꼬투리 안에 콩이 몇 알 있어요?",
+        "look_for_ko": "마른 꼬투리를 열자 보이는 갈색 콩 네 알"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Sora puts one pot in the sun and one in a ___. Then the dark bean grows tall and ___. At the end, one bean makes more ___.",
+        "frame_ko": "처음에 소라가 화분 하나는 햇빛에, 하나는 ___ 안에 둬요. 그다음 어둠 속 콩이 길고 ___ 자라요. 끝에 콩 하나가 더 많은 ___ 을 만들어요.",
+        "hint_words": [
+          "box",
+          "yellow",
+          "beans",
+          "sprout"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-d-1",
+      "themes": [
+        "folk_tale"
+      ],
+      "picture_q": {
+        "page": 15,
+        "en": "What color are the tiny hats?",
+        "ko": "아주 작은 모자는 무슨 색이에요?",
+        "look_for_ko": "미나 곁에 놓인 털실 모자 두 개의 색"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Otto has leather for one pair of ___. Then two tiny ___ make shoes at night. At the end, Otto and Mina make new ___ for them.",
+        "frame_ko": "처음에 오토에게는 ___ 한 켤레 만들 가죽뿐이에요. 그다음 밤에 꼬마 ___ 둘이 구두를 만들어요. 끝에 오토와 미나가 그들에게 새 ___ 을 만들어 줘요.",
+        "hint_words": [
+          "shoes",
+          "elves",
+          "clothes",
+          "hats"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-d-2",
+      "themes": [
+        "folk_tale",
+        "animals"
+      ],
+      "picture_q": {
+        "page": 11,
+        "en": "What does Kapi see in the sky?",
+        "ko": "카피는 하늘에서 무엇을 봐요?",
+        "look_for_ko": "가하의 등에 탄 카피가 가리키는 하늘의 무지개"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Kapi gives Gaha sweet ___. Then Gaha carries Kapi on his ___. At the end, Kapi says, \"Friends do not ___ friends.\"",
+        "frame_ko": "처음에 카피가 가하에게 달콤한 ___ 를 줘요. 그다음 가하가 카피를 ___ 에 태워요. 끝에 카피가 「친구는 친구를 ___ 지 않아」 라고 말해요.",
+        "hint_words": [
+          "fruit",
+          "back",
+          "trick",
+          "share",
+          "monkey"
+        ]
+      },
+      "question_note": "",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "id": "own4-d-3",
+      "themes": [
+        "folk_tale",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 10,
+        "en": "How many huge gourds are on the roof?",
+        "ko": "지붕 위에 커다란 박이 몇 개 있어요?",
+        "look_for_ko": "덩굴 덮인 초가지붕 위의 큰 흰 박 셋"
+      },
+      "picture_q_status": "draft_from_art_plan",
+      "retell": {
+        "frame_en": "First, Heungbu helps a little ___. Then the swallow gives him a ___. At the end, the huge ___ are full of rice and coats.",
+        "frame_ko": "처음에 흥부가 작은 ___ 를 도와요. 그다음 제비가 흥부에게 ___ 을 줘요. 끝에 커다란 ___ 에서 쌀과 외투가 나와요.",
+        "hint_words": [
+          "swallow",
+          "seed",
+          "gourds",
+          "frogs"
+        ]
+      },
+      "question_note": "정답 12쪽(둘째 박: 외투·신발)의 그림 계획(art)이 비어 있음 — 그림 계획을 채우거나 그림이 온 뒤 외투·신발이 보이는지 확인 필요",
+      "verdict": "ok",
+      "why": ""
+    }
+  ]
+}

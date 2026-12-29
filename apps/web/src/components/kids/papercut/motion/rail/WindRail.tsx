@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { ArrowRight, RotateCcw, X } from 'lucide-react'
 import { PixiStage, type SceneContext } from '../PixiStage'
 import { buildEngine, buttonX, controlY, type Engine } from './engine'
+import { PlayHero, PlayTier } from '../play/PlayTier'
 import { RailRound, slots, travel, verbs, type Point, type RailAttempt, type Verb } from './round'
 import styles from './rail.module.css'
 
@@ -109,6 +110,8 @@ export function WindRail({ random, onAttempt }: Props) {
     <div className={styles.stage}>
       {reduced !== undefined && <PixiStage name="wind-rail" build={build} reduced={reduced}
         onReady={() => setPhase('ready')} onFallback={() => setPhase('unavailable')} />}
+      <PlayTier place="valley" />
+      <PlayHero at={[10, 62, 27]} answer={r && phase === 'result' ? (correct ? (r.misses >= 2 ? 'helped' : 'right') : 'again') : null} reduced={reduced} />
       {phase === 'loading' && <p role="status">…</p>}
       {phase === 'unavailable' && <p role="alert">Railway unavailable</p>}
       {phase === 'ready' && <button className={styles.start} type="button" ref={focus} onClick={next}>Play</button>}

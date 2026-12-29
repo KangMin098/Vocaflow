@@ -1,0 +1,20 @@
+{
+ "plan_sha": "e72b3e84d0ab17eac02af2241bb53591d710053acc89b44bfca396de5db468d2",
+ "at": "2026-12-28T09:42:08.687Z",
+ "result": [
+  {
+   "id": "own-cast-lum",
+   "bookId": "1b8e569a-1795-4400-93e8-f5fbac0b5724",
+   "uploaded": 0,
+   "bundle": "revision 1",
+   "release": "dev · 754a2d681641"
+  },
+  {
+   "id": "own-cast-vox",
+   "bookId": "73aabd9e-db8c-4a27-97dc-c22baeeb0f53",
+   "uploaded": 0,
+   "bundle": "revision 1",
+   "release": "dev · 970a53b38645"
+  }
+ ]
+}

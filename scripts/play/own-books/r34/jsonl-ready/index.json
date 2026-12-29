@@ -1,0 +1,74 @@
+{
+ "made": "2026-12-28 34차(06:15 조율 5) · 보내지 않음",
+ "model": "gemini-3.8-flash-tts",
+ "voice": "Sulafat",
+ "base_r32": {
+  "lines": 3100,
+  "seconds": 11313,
+  "dir": "../../open-books/reviews/r32/jsonl-ready (그대로 · 대조만)"
+ },
+ "added": {
+  "lines": 1577,
+  "seconds": 10712,
+  "by_kind": {
+   "cast": {
+    "books": 12,
+    "lines": 388,
+    "words": 2454,
+    "seconds": 2186
+   },
+   "stage4": {
+    "books": 12,
+    "lines": 1189,
+    "words": 9573,
+    "seconds": 8526
+   }
+  },
+  "per_word_seconds": 0.891,
+  "only_pass": true,
+  "estimate": {
+   "dollars_batch": 1.21,
+   "dollars_interactive": 2.41
+  }
+ },
+ "total": {
+  "lines": 4677,
+  "seconds": 22025,
+  "dollars_batch": 2.48,
+  "dollars_interactive": 4.96
+ },
+ "parts": [
+  {
+   "file": "own-01.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "own-02.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "own-03.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "own-04.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "own-05.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "own-06.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "own-07.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "own-08.jsonl",
+   "lines": 177
+  }
+ ]
+}

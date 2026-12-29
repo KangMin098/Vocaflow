@@ -18,5 +18,5 @@ export type PlayCourseData =
   | { view: 'unit-check'; key: string; childId: string; quiz: ComponentProps<typeof KidsUnitQuiz>['quiz'] }
   | { view: 'support'; key: string; childId: string; quiz: Support['quiz']; supportIndex: Support['supportIndex']; lastQuiz: NonNullable<KidsCurriculumState['lastQuiz']> }
   /** motion: PLAY_MOTION_ENABLED === '1' 일 때만 온다(없으면 움직임 부품을 하나도 놓지 않는다) */
-  | { view: 'complete'; key: string; childId: string; course: Course; rewardsEnabled: boolean; motion?: PlayMotionView }
-  | { view: 'player'; key: string; childId: string; course: Course; rewardsEnabled: boolean; initialProgress: number | undefined; motion?: PlayMotionView }
+  | { view: 'complete'; key: string; childId: string; course: Course; rewardsEnabled: boolean; motion?: PlayMotionView; /** 61차 PLAY_FRIENDS === '1' 일 때만 */ friends?: true }
+  | { view: 'player'; key: string; childId: string; course: Course; rewardsEnabled: boolean; initialProgress: number | undefined; motion?: PlayMotionView; /** 61차 PLAY_FRIENDS === '1' 일 때만 */ friends?: true }

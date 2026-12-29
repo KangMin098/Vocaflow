@@ -1,0 +1,297 @@
+{
+ "made": "2026-12-28 37차 21:20 ④ 대안 견본",
+ "bix_lines": [
+  {
+   "text": "Duck can swim, but it cannot jump.",
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/915bceb9-b20f-436f-9f50-44a1c69f17ee/clear/eb5817527230c05462ec868f3173f791f336ce3b35306fd4e435bb6dc6adbfbc.wav",
+   "voices": {
+    "ash": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/898c7a53de0a9a7400ab.wav",
+     "ok": true,
+     "pitch": 122
+    },
+    "sage": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/sage/474c253288a0b66eb566.wav",
+     "ok": true,
+     "pitch": 183
+    },
+    "ballad": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/ballad/3486978582dec308d8f4.wav",
+     "ok": true,
+     "pitch": 173
+    },
+    "marin": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/marin/43b7c5cb0b074b0456bc.wav",
+     "ok": true,
+     "pitch": 213
+    }
+   }
+  },
+  {
+   "text": "2 snails hear a croak,",
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/90a2a3b7c0bf5547397cf467eaf55861669015cc6615dea44a24ea731db8b667.wav",
+   "voices": {
+    "ash": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/f26b109abdffbd41a2e5.wav",
+     "ok": true,
+     "pitch": 110
+    },
+    "sage": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/sage/067a28fb3e5a302399da.wav",
+     "ok": true,
+     "pitch": 194
+    },
+    "ballad": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/ballad/5f0b902a4c464ffdb368.wav",
+     "ok": true,
+     "pitch": 186
+    },
+    "marin": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/marin/86a3d9b1f72bc0abae2e.wav",
+     "ok": true,
+     "pitch": 200
+    }
+   }
+  },
+  {
+   "text": "We like to visit Grandma’s village.",
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e4886200-0a88-4863-9324-b004f98238be/clear/9b7988572e7c54e1a9e84e249f7524c330d9eb97b6a0449de08fe69d894a0160.wav",
+   "voices": {
+    "ash": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/d94be73cf4f879af9c61.wav",
+     "ok": true,
+     "pitch": 102
+    },
+    "sage": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/sage/e78813bd7a420ad707e8.wav",
+     "ok": true,
+     "pitch": 214
+    },
+    "ballad": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/ballad/77d4e30524f9aefc9cf6.wav",
+     "ok": true,
+     "pitch": 149
+    },
+    "marin": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/marin/2f65a02e39d825c2a172.wav",
+     "ok": true,
+     "pitch": 186
+    }
+   }
+  },
+  {
+   "text": "Bird has two legs.",
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/d2955483-4c51-4176-89bd-f1f1feaae2d8/clear/da34603bac81719f97e2fbaca3114143e6b21b20ea7dfbd5e94a970c5897258f.wav",
+   "voices": {
+    "ash": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/fe402f52c580228cab48.wav",
+     "ok": true,
+     "pitch": 132
+    },
+    "sage": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/sage/fa08be036addacd489b4.wav",
+     "ok": true,
+     "pitch": 210
+    },
+    "ballad": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/ballad/184070cb1b3cf02ebd66.wav",
+     "ok": true,
+     "pitch": 243
+    },
+    "marin": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/marin/1df5e159fd204b5534d2.wav",
+     "ok": true,
+     "pitch": 233
+    }
+   }
+  },
+  {
+   "text": "Miri likes to crunch her toast.",
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/8eac6478-452e-48ab-8373-567159745c22/clear/2be09f68bb06c5bc208ae197d8fafc039f55db8e78ecd4b521b7f94b0786c8f7.wav",
+   "voices": {
+    "ash": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/d2aa03ee36348bc8f805.wav",
+     "ok": true,
+     "pitch": 130
+    },
+    "sage": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/sage/bf36cea81915b7aae5f6.wav",
+     "ok": true,
+     "pitch": 211
+    },
+    "ballad": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/ballad/20d525b9d865a3b82eff.wav",
+     "ok": true,
+     "pitch": 154
+    },
+    "marin": {
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/marin/aff599ea96805c54e957.wav",
+     "ok": true,
+     "pitch": 205
+    }
+   }
+  }
+ ],
+ "bix_book": {
+  "title": "Help Me Find a Crayon",
+  "unit": "i4-l16-u1",
+  "voices": [
+   {
+    "voice": "ash",
+    "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/ash/book-fed6b3f651c5af0e.wav",
+    "ok": 14,
+    "n": 14,
+    "fails": [],
+    "pitch": 117
+   },
+   {
+    "voice": "sage",
+    "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/sage/book-df52ff903757a5b1.wav",
+    "ok": 14,
+    "n": 14,
+    "fails": [],
+    "pitch": 191
+   },
+   {
+    "voice": "ballad",
+    "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/ballad/book-0ad1a66b51d70dc3.wav",
+    "ok": 14,
+    "n": 14,
+    "fails": [],
+    "pitch": 173
+   },
+   {
+    "voice": "marin",
+    "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix-alt/marin/book-9211ff3c783b53af.wav",
+    "ok": 14,
+    "n": 14,
+    "fails": [],
+    "pitch": 202
+   }
+  ]
+ },
+ "sea4_book": {
+  "title": "Can We Count Our Cats?",
+  "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+  "n": 35,
+  "gemini": [
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   null,
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/6c64abbd0a2bcceb8329d084e65f90f8851f1c5c1953980fba619037f783aefb.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   null,
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/fc28ca77adcd486ca633ff2841a384e0ff1133b8f46b37015cf729d4761688ee.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/37ad19067258d3f44d87cc37ed85f5a62a92158be4d01940fb668f7c55750a03.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/c13b991264c57dc4c35be9a0e240304728825d25e890bfc8da1495ee4af0db17.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   null,
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0c295f1103b37144c0a3b8c18587c7d6e9b0f12301a05bcd6af9436314bcf859.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   null,
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/1c583d3465a7578fe477cb52d35cb91d7c1f252dd78c2dfa1827456852a6f151.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/4c069eb3351e9cad6258bb8748b504addff535f857cbaf42bf746cb7ae5ee8a7.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/7db252f18abf05f9c60bac78787a7069eab926aff817b981e22c1c8ecc0bbd49.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   null,
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/6eb8142de75dc6f025ad0944ac1d2adbb47fc580e877f515df41b73679084d4b.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   null,
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/97f5d7ac2b3a3599d4bb56e1fa54fcb90d749aa81303415509511f548dbb28ea.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/6b7f040e3d2e2caf965f12d8e42bae9867de7f5a156a3e8d6b4a541ec198375f.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/d002effd3c4903575d6be2d6a3c331742f5dbe646cea4be8da3812e128b379d1.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/c1b2f7c249ef52734f297389d9f46d24c0c3d23ebedf2688e5a9859a4540b1ec.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/b1d533cc6ef6453c01ba0abab24614127d085996e37824645101956f3d201bd3.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/6ed98a918d0b8412b7bf6720a350c0d88084fb4ffb0e232e60343f4991bbfc95.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/3601b9d3746d2c1c31111ca2a65c65850fa2c4088b3781468ccc74020d1e426f.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/849669e57e52459be333b71e133a42a564eed628f164dfba7f42a6c39499cc51.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/a99925d059e51c5ba55210b7e03e0087c1ca601e080018075374a5b5a4d847cd.wav",
+   "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/961d2dc9973c0136d5356ff659319d04d5663563e94242c989de77613c4af697.wav"
+  ],
+  "pages": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   5,
+   5,
+   5,
+   6,
+   6,
+   6,
+   7,
+   7,
+   7,
+   8,
+   8,
+   8,
+   9,
+   9,
+   9,
+   10,
+   10,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11
+  ],
+  "voices": [
+   {
+    "voice": "sage",
+    "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea4/sage/book-a6a1e58c7fd1c7d3.wav",
+    "ok": 34,
+    "n": 35,
+    "fails": [
+     "0 Zero cats."
+    ],
+    "pitch": 195
+   },
+   {
+    "voice": "verse",
+    "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea4/verse/book-700aa6afb2c87938.wav",
+    "ok": 34,
+    "n": 35,
+    "fails": [
+     "0 Zero cats."
+    ],
+    "pitch": 153
+   },
+   {
+    "voice": "shimmer",
+    "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea4/shimmer/book-a1b0e5d07ade088a.wav",
+    "ok": 33,
+    "n": 35,
+    "fails": [
+     "0 Zero cats.",
+     "A white cat and a grey cat are sleeping."
+    ],
+    "pitch": 167
+   },
+   {
+    "voice": "cedar",
+    "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea4/cedar/book-05bcf888e31a08df.wav",
+    "ok": 33,
+    "n": 35,
+    "fails": [
+     "0 Zero cats.",
+     "3 Three cats."
+    ],
+    "pitch": 146
+   }
+  ]
+ },
+ "usd_est": 0.171
+}

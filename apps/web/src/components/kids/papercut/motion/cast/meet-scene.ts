@@ -12,6 +12,7 @@ import { BODY_SHEET, castOf, castSheet, type Group, type Who } from '../grow/cas
 import { hello, rest, step } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
+import { groundPair } from '../world/ground'
 
 const P = '/kids/papercut', SKY = `${P}/weather/sky-bg.webp`, FIELD = `${P}/weather/field.webp`
 /** 들어와 다 설 때까지(ms). 섬을 떠나는 장면(leave-meet)과 더해 앞의 5.4초를 넘지 않는다 */
@@ -19,17 +20,21 @@ export const MEET_MS = 2400
 const GROUND = 668, FRONT = 730
 /** 장면에 서는 자리: 거쳐 온 아이들은 왼쪽, 다음 무리는 오른쪽에 고르게 */
 export function meetSpots(before: number, next: number): { before: number[]; next: number[] } {
-  const left = before > 1 ? 330 : 230, gap = Math.min(250, (1210 - left - 130) / Math.max(1, next)), mid = (left + 130 + 1210) / 2
-  return { before: before > 1 ? [92, 268] : [160], next: Array.from({ length: next }, (_, i) => mid + (i - (next - 1) / 2) * gap) }
+  if (!before) return { before: [], next: Array.from({ length: next }, (_, i) => 640 + (i - (next - 1) / 2) * 268) } // 처음 만날 때는 넷뿐이다
+  const left = before > 1 ? 352 : 236, gap = Math.min(250, (1210 - left - 130) / Math.max(1, next)), mid = (left + 130 + 1210) / 2
+  return { before: before > 1 ? [122, 292] : [166], next: Array.from({ length: next }, (_, i) => mid + (i - (next - 1) / 2) * gap) }
 }
-export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; enter: (sound: (n: string) => void) => Promise<void>; choose: (w: Who, sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void }
+export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; enter: (sound: (n: string) => void) => Promise<void>; choose: (w: Who, sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void; /** 앞에 나온 아이가 말한다. now 는 말이 시작된 뒤의 초, talk 는 말하는 토막. null 을 주면 입을 다문다 */ tell: (t: { now: () => number; talk: readonly (readonly [number, number])[] } | null) => void }
+
+/** 넷이 서는 차례. 그 무리의 넷이 아니면 정한 차례 */
+export const standing = (group: Group, order?: readonly Who[]): Who[] => { const given = castOf(group); return order && order.length === given.length && given.every(w => order.includes(w)) ? [...order] : given }
 
 export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; /** 넷이 서는 차례(나이대). 그 무리의 넷이 아니면 정한 차례 */ order?: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
-  const { PIXI, root, size, reduced } = ctx, given = castOf(input.group), next = input.order && input.order.length === given.length && given.every(w => input.order!.includes(w)) ? [...input.order] : given, sheets = [...next, ...input.before].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))
-  // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금의 들판. 홈을 세우지 못하면 들판에서 만난다
-  const hill = new PIXI.Container(), place = input.group > 1 ? await buildHomeScene({ ...ctx, root: hill }, { tier: input.group as 2 | 3, marks: 0, time: 'day', clear: true }).catch(() => null) : null
+  const { PIXI, root, size, reduced } = ctx, next = standing(input.group, input.order), sheets = [...next, ...input.before].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))
+  // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금 홈의 그림 세 장. 홈을 세우지 못하면 들판에서 만난다
+  const hill = new PIXI.Container(), place = await buildHomeScene({ ...ctx, root: hill }, { tier: input.group, marks: 0, time: 'day', clear: true }).catch(() => null)
   await PIXI.Assets.load([SKY, FIELD, BODY_SHEET, ...sheets]); const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), spots = meetSpots(input.before.length, next.length)
-  const sky = new PIXI.Sprite(tex(SKY)), field = new PIXI.Sprite(tex(FIELD)), world = new PIXI.Container(); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520); world.sortableChildren = true; root.addChild(sky, field, hill, world); sky.visible = field.visible = !place
+  const { sky, field } = groundPair(PIXI, tex(SKY), tex(FIELD)), world = new PIXI.Container(); world.sortableChildren = true; root.addChild(sky, field, hill, world); sky.visible = field.visible = !place
   // 고르는 것은 앞의 넷이다: 뒤는 옅은 종이 한 장 너머로 물린다
   const haze = new PIXI.Graphics().rect(0, 0, 10, 10).fill(0xf6fbff); haze.alpha = 0.34; if (place) hill.addChild(haze)
   // 이 순간의 움직임은 여섯 아이의 것이다. 뒤는 한 장으로 찍어 두고 다시 그리지 않는다
@@ -41,16 +46,22 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
   const old = input.before.map((w, i) => make(w, spots.before[i], -190 - 120 * (input.before.length - 1 - i), i === input.before.length - 1 ? 300 : 262, i)), four = next.map((w, i) => make(w, spots.next[i], -330 - 190 * (next.length - 1 - i), 346, i + 2)), all = [...old, ...four]
   /** 하나 걸러 한 발 뒤에 서서 뿔과 귀가 서로 가리지 않는다 */
   const ground = (a: Actor) => GROUND - (four.indexOf(a) % 2 === 1 ? 46 : 0)
-  let clock = 0, chosen: Who = next[0], ended = 0, entered = false
+  let clock = 0, chosen: Who = next[0], ended = 0, entered = false, telling: { who: Who; now: () => number; talk: readonly (readonly [number, number])[] } | null = null, said = 0
   const draw = () => {
     for (const a of all) {
       const pick = a.who === chosen && four.includes(a), going = a.walk > 0 && a.walk < 1, k = a.h / BODY_RIG.height
-      const o = going ? { ...step(a.P, ((clock + a.t0) * 13) % 8), sx: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.P, a.hi, clock + a.t0) : { ...rest(a.P, clock + a.t0, reduced), sx: 1 }
+      const o = going ? { ...step(a.P, ((clock + a.t0) * 13) % 8), sx: 1, sy: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.P, a.hi, clock + a.t0) : { ...rest(a.P, clock + a.t0, reduced), sx: 1, sy: 1 }
       if (!going && a.hi < 0) { // 서 있는 아이들은 나와 있는 아이를 본다
         const c = four.find(f => f.who === chosen)!; if (!pick && entered) { const d = Math.sign(c.x - a.x); a.P.turn(0.7 * d); a.P.joint('head').rotation += 0.05 * d } else if (pick && ended === 0) a.P.face('smile')
       }
+      // 첫 말: 말하는 토막에서만 입이 열리고, 한 손을 펴 아이를 부른다. 다른 아이를 누르면 곧바로 그친다
+      if (telling?.who === a.who && !going) {
+        const now = telling.now(), on = telling.talk.some(([x, y]) => now >= x && now < y); said += ((on ? 1 : 0) - said) * 0.18
+        a.P.mouth(on && Math.sin(now * 15) > -0.15 ? 'mouthOpen' : 'mouthSmile')
+        if (!reduced) { a.P.joint('head').rotation += 0.035 * said * Math.sin(now * 5.2); if (a.hi < 0) { a.P.openHand('r', true); a.P.joint('arm-upper-r').rotation = -(a.P.stage() === 1 ? 0.95 : 1.1) * said } }
+      }
       if (ended > 0 && (pick || a === old[old.length - 1])) { const s = pick ? 'l' : 'r', d = pick ? 1 : -1; a.P.front(`arm-upper-${s}`, true); a.P.openHand(s, true); a.P.joint(`arm-upper-${s}`).rotation = d * (a.P.stage() === 1 ? 1.75 : 2) * Math.min(1, ended * 2); a.P.face('happy') } // 손을 맞잡는다
-      const e = EASE.out(a.out), z = 1 + 0.12 * e, x = a.at; a.P.view.position.set(o.x * k, o.y * k); a.P.view.scale.set(k * o.sx, k); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, -o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
+      const e = EASE.out(a.out), z = 1 + 0.12 * e, x = a.at; a.P.view.position.set(o.x * k, o.y * k); a.P.view.scale.set(k * o.sx, k * o.sy); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, -o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
       a.P.view.alpha = 1
     }
   }
@@ -70,9 +81,10 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
     },
     choose(w, sound) { if (ended || w === chosen) { const a = four.find(f => f.who === w); if (a && a.hi < 0 && !ended) { sound('tap'); void greet(a) } return } const was = four.find(f => f.who === chosen)!, a = four.find(f => f.who === w)!; chosen = w; sound('lift'); void tw.run(0.26, k => { was.out = Math.min(was.out, 1 - k); a.out = Math.max(a.out, k) }, EASE.linear); void greet(a) },
     async done(sound) {
-      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1]; entered = true; sound('finish'); await walk(a, lead.at + 214, reduced ? 0 : 0.3 + Math.abs(a.at - lead.at) / 1500); a.walk = 1
+      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1], to = lead ? lead.at + 214 : 640; entered = true; sound('finish'); if (Math.abs(a.at - to) > 6) await walk(a, to, reduced ? 0 : 0.3 + Math.abs(a.at - to) / 1500); a.walk = 1 // 처음 만날 때는 앞선 아이가 없다: 가운데로 나와 아이에게 손을 흔든다
       for (const f of four) if (f !== a) void greet(f, 0.9); await tw.run(0.9, k => { ended = Math.max(0.001, k) }, EASE.linear)
     },
     skip() { tw.finish() },
+    tell(t) { telling = t ? { who: chosen, ...t } : null; if (!t) said = 0 },
   }
 }

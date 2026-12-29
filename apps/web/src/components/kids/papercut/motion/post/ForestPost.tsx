@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { ArrowRight, RotateCcw, X } from 'lucide-react'
 import { PixiStage, type SceneContext } from '../PixiStage'
 import { buildPost, destination, parcel, zone, type PostScene } from './scene'
+import { PlayHero, PlayTier } from '../play/PlayTier'
 import { PostRound, parse, type Attempt, type View } from './round'
 import styles from './post.module.css'
 
@@ -104,6 +105,8 @@ export function ForestPost({ sessionId, onAttempt }: Props) {
     <div className={styles.stage}>
       {reduced !== undefined && <PixiStage name="forest-post" build={build} reduced={reduced}
         onReady={() => setPhase('ready')} onFallback={() => setPhase('unavailable')} />}
+      <PlayTier place="post" />
+      <PlayHero at={[9.5, 97, 30]} answer={result && phase === 'result' ? (right ? (result.hinted ? 'helped' : 'right') : 'again') : null} reduced={reduced} />
       {phase === 'loading' && <p role="status">…</p>}
       {phase === 'unavailable' && <p role="alert">Post office unavailable</p>}
       {phase === 'ready' && <button type="button" className={styles.start} ref={focus} onClick={next}>Play</button>}

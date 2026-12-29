@@ -7,9 +7,11 @@ import { pipMaker } from '../castle/pip-actor'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
-import { artFoot, BENCH } from '../machine/machine-scene'
+import { artFoot, BENCH, TALLER } from '../machine/machine-scene'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
+import { benchUrl } from '../world/ground'
 import type { SceneContext } from '../PixiStage'
+import { stageNow } from '../grow/stages'
 import sequences from './market-sequences.json'
 import { makeMarketKit } from './parts'
 
@@ -30,7 +32,7 @@ export const needleAt = (count: number) => ((count - 3) * 54 * Math.PI) / 180
 
 export async function buildMarketScene(ctx: SceneContext, io: ShellIO, input: MarketInput): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, back0 = input.name === 'oven' ? A.kitchen : A.market
+  const A = input.assets, back0 = benchUrl(input.name === 'oven' ? A.kitchen : A.market)
   const urls = [A.atlas, back0, A.pipSheet, A.pipSit, A.pipCheer, input.item, ...(input.name === 'hand' && input.guest ? [input.guest] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(53), kit = makeMarketKit(PIXI, tex(A.atlas))
@@ -44,7 +46,7 @@ export async function buildMarketScene(ctx: SceneContext, io: ShellIO, input: Ma
   const picture = (url: string, w: number) => { const t = tex(url); if (!foot.has(url)) foot.set(url, artFoot(t)); const s = new PIXI.Sprite(t); s.anchor.set(0.5, foot.get(url)); s.scale.set(w / Math.max(t.width, t.height)); return s }
 
   // ── 핍 ──
-  const pip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)(input.name === 'hand' ? 208 : 184)
+  const pip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)((input.name === 'hand' ? 208 : 184) * TALLER[stageNow()])
   const feet = { x: input.name === 'hand' ? 262 : input.name === 'oven' ? 236 : 300, y: BENCH }
   const shade = shadow(actors, feet.x, 50, BENCH + 3); put(actors, pip.view, feet.x, feet.y)
 

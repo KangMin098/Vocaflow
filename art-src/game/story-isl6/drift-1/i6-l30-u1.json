@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 1,
+ "last": 10,
+ "drift": true,
+ "what": "On the right, Ren’s head and tuft look smaller, and his cloak is stretched into a long flying shape instead of matching the left page’s fuller drape and the sheet.",
+ "fix": "Restore Ren’s head-to-body proportion to about 1:2.4, keep the star band and upright tuft at their sheet-matched size, and return the cloak to the left page’s fuller drape."
+}

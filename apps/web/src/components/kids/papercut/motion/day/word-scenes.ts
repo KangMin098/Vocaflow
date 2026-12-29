@@ -41,8 +41,8 @@ export type WordScene =
   | { scene: 'more' | 'give' | 'in'; word: string }
   | { scene: 'item'; word: string }
   | { scene: 'slot'; word: string; template: SlotTemplate; picture: PictureRef; spec?: MeaningEntry['spec'] }
-  | { scene: 'build'; word: string; units: string[] }
-  | { scene: 'swap'; word: string; units: string[]; from: { word: string; units: string[] } }
+  | { scene: 'build'; word: string; units: string[]; /** 섬 3: 게임 그림이 없는 낱말의 앱 그림 */ picture?: PictureRef }
+  | { scene: 'swap'; word: string; units: string[]; picture?: PictureRef; from: { word: string; units: string[]; picture?: PictureRef } }
 /** audio = 그 코스가 이미 쓰는 녹음. 없는 소리를 만들지 않는다 */
 export type PlannedScene = WordScene & { audio: string }
 export type ScenePlan = ReadonlyMap<number, PlannedScene>
@@ -119,12 +119,28 @@ export function sceneOptions(a: KidsActivity, art: Art): PlannedScene[] {
   })
 }
 
+/** 섬 3 에서 소리를 다룬 활동(글자 바꾸기 · 글자 놓기 · 빠진 글자) 뒤에는 뜻만이 아니라 글자가 소리가 되고 이어져 낱말이 되는 틀로 보인다.
+ *  새 장면을 더하지 않는다: 이미 잡힌 뜻 장면 하나를 바꿀 뿐이고 길이는 오히려 짧다. 규칙대로 읽히지 않거나 그림이 없는 낱말은 그대로 둔다 */
+const SOUNDED: ReadonlySet<KidsActivity['kind']> = new Set(['word-change', 'letter-tiles', 'missing-letter'])
+const WORD_PICTURE: MeaningEntry = { picture: 'word' } as MeaningEntry
+export function soundScene(a: KidsActivity, was: PlannedScene): PlannedScene {
+  if (!SOUNDED.has(a.kind) || (was.scene !== 'slot' && was.scene !== 'move')) return was
+  if (a.kind !== 'word-change' && a.kind !== 'letter-tiles' && a.kind !== 'missing-letter') return was
+  const word = a.target.word.toLowerCase(), units = spellUnits(word), picture = slotPicture(WORD_PICTURE, a.target); if (word !== was.word || !units || !picture) return was
+  if (a.kind === 'word-change') { const from = spellUnits(a.from.word), old = slotPicture(WORD_PICTURE, a.from); if (from && old && from.length === units.length && from.filter((u, i) => u !== units[i]).length === 1) return { scene: 'swap', word, units, picture, from: { word: a.from.word.toLowerCase(), units: from, picture: old }, audio: was.audio } }
+  return { scene: 'build', word, units, picture, audio: was.audio }
+}
+
 export const SCENES_PER_COURSE = 2
 /** 유닛의 첫째 날 끝에만 나와, 앞선 낱말에 밀리면 한 번도 장면이 없는 낱말. 첫째 날에는 이것부터 잡고 둘째 날에는 앞선 낱말에 자리를 준다
  *  (이런 유닛은 두 날에 같은 두 낱말 자리를 다룬다. 시험이 섬 1 의 뜻 장면이 모두 한 번은 나오는지 지킨다) */
 const LATE = new Set(['sit', 'sad', 'leg', 'mouse', 'rice'])
 /** 코스 하나의 계획: 활동 번호(0부터) → 그 활동을 마친 뒤의 장면 */
-export function planScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'>, art: Art, limit = SCENES_PER_COURSE): ScenePlan {
+export function planScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'> & { unitId?: string }, art: Art, limit = SCENES_PER_COURSE): ScenePlan {
+  const plan = pickScenes(course, art, limit)
+  return course.unitId?.startsWith('i3-') ? new Map([...plan].map(([i, s]) => [i, soundScene(course.activities[i], s)])) : plan
+}
+function pickScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'>, art: Art, limit: number): ScenePlan {
   // 새 후보를 기존 순환에 섞으면 이미 유일한 날에 서던 말(sun 등)이 밀린다.
   // 먼저 기존 계획을 그대로 잡고 그 뒤 남는 자리를 채운다.
   const options: Option[] = course.activities.slice(0, -1).flatMap((a, index) => sceneOptions(a, art).map(plan => ({

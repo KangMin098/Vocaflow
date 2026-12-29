@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 1,
+ "last": 10,
+ "drift": true,
+ "what": "Right-page Ren’s head is noticeably oversized relative to his body, and the headband tuft is shorter and less upright than on the left and character sheet.",
+ "fix": "Reduce Ren’s head to restore the roughly 1:2.4 head-to-body proportion, and match the sheet’s red star band with its tall upright purple tuft."
+}

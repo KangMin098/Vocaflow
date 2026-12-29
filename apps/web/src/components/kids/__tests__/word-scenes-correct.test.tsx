@@ -15,11 +15,11 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn(), push: 
 vi.mock('next/image', () => ({ default: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement('img', { src, alt: alt ?? '' }) }))
 vi.mock('next/link', () => ({ default: ({ children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a> }))
 vi.mock('../Activities', () => ({ KidsActivityView: (props: { activity: { id: string; kind: KidsAttempt['kind'] }; onComplete: (a: KidsAttempt) => void }) => <button type="button" data-testid="finish-activity" onClick={() => props.onComplete({ activityId: props.activity.id, kind: props.activity.kind, firstCorrect: mocks.correct, assisted: false, firstResponse: ['sun'] })}>done</button> }))
-// 톱니문: 덮였다는 소식만 바로 준다
-vi.mock('@/components/kids/papercut/motion/machine/MachineMoment', () => ({
-  GearTransition: React.forwardRef(function Gears(_p, ref) {
+// 활동 사이의 이음: 덮였다는 소식만 바로 준다
+vi.mock('@/components/kids/papercut/motion/day/TurnTransition', () => ({
+  TurnTransition: React.forwardRef(function Turn(_p, ref) {
     React.useImperativeHandle(ref, () => ({ used: () => [], async run(a: unknown, b?: () => unknown) { await ((typeof a === 'function' ? a : b) as () => unknown)() } }), [])
-    return <div data-fake-cover="gears" />
+    return <div data-fake-cover="turn" />
   }),
 }))
 // 진짜 훅처럼: 꺼져 있으면(enabled=false) 계획이 비어 아무것도 띄우지 않는다

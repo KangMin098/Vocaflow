@@ -8,7 +8,7 @@ import type { KidsActivity, KidsCourse } from '@/components/kids/contracts'
 import { buildIslandOne } from '@/lib/play-content/island-one'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
 import { WORD_ART } from '../../../game-art/word-art.generated'
-import { UNGRADED, handledWords, meaningScene, planScenes, spellUnits } from '../word-scenes'
+import { UNGRADED, handledWords, meaningScene, planScenes, soundScene, spellUnits } from '../word-scenes'
 
 const stub = vi.hoisted(() => ({ ready: true, props: null as null | { onReady: () => void; onEnd: () => void; line: { text: string } } }))
 vi.mock('@/components/kids/useKidsAudio', () => ({ useKidsAudio: () => ({ play: vi.fn((_: string, o?: { onEnd?: () => void }) => { o?.onEnd?.(); return Promise.resolve() }), stop: vi.fn() }) }))
@@ -90,4 +90,16 @@ describe('띄우고 걷기 — 길을 막지 않는다', () => {
   it('다음 장면은 앞선 활동에서부터 데운다: 지금 자리부터 가장 가까운 장면', () => { const c = all.find(q => planScenes(q, WORD_ART).size === 2)!, plan = planScenes(c, WORD_ART), [a, b] = [...plan.keys()].sort((x, y) => x - y); expect(nextSceneAt(plan, 0)).toBe(a); expect(nextSceneAt(plan, a)).toBe(a); expect(nextSceneAt(plan, a + 1)).toBe(b); expect(nextSceneAt(plan, b + 1)).toBeNull() })
   it('그림이 다 준비됐는데 무대가 늦으면 조금 더 기다리고, 그래도 안 되면 넘어간다', async () => { pixi.load = () => Promise.resolve(); stub.ready = false; await mount(true); let over = false; await act(async () => { void h.show(0).then(() => { over = true }) }); await act(async () => { await new Promise(r => setTimeout(r, SCENE_WAIT_MS + 60)) }); expect(over).toBe(false); await act(async () => { await new Promise(r => setTimeout(r, SCENE_GRACE_MS)) }); expect(over).toBe(true); expect(tracked.list.map(x => x.action)).toEqual(['scene_late']) })
   it('그림을 받지 못했으면 기다리지 않고 scene_art', async () => { pixi.load = () => Promise.reject(new Error('x')); stub.ready = false; await mount(true); await act(async () => { void h.show(0) }); await act(async () => { await new Promise(r => setTimeout(r, SCENE_WAIT_MS + 60)) }); expect(tracked.list.map(x => x.action)).toEqual(['scene_art']) })
+})
+
+describe('섬 3 의 소리 장면', () => {
+  const pic = (n: string) => ({ src: `/kids/media/word-island/${n}.webp`, x: 0, y: 0, columns: 1, rows: 1 }), w = (word: string) => ({ word, ko: word, audio: `/a/${word}.wav`, picture: pic(word) }) as never
+  const was = (word: string) => ({ scene: 'slot', word, template: 'puppet', picture: pic(word), audio: `/a/${word}.wav` }) as never
+  it('글자를 바꾼 활동 뒤에는 바뀌는 글자 하나가 보이고, 한 조각이 넘게 다르면 새로 이어 붙인다', () => {
+    const swap = soundScene({ kind: 'word-change', from: w('ship'), target: w('shop') } as never, was('shop')); expect(swap).toMatchObject({ scene: 'swap', word: 'shop', units: ['sh', 'o', 'p'], from: { units: ['sh', 'i', 'p'] }, audio: '/a/shop.wav' })
+    expect(soundScene({ kind: 'word-change', from: w('cat'), target: w('shop') } as never, was('shop'))).toMatchObject({ scene: 'build', units: ['sh', 'o', 'p'] })
+  })
+  it('규칙대로 읽히지 않는 낱말, 그림이 없는 낱말, 소리를 다루지 않은 활동은 그대로 둔다', () => {
+    for (const a of [{ kind: 'letter-tiles', target: w('story') }, { kind: 'letter-tiles', target: { word: 'ship', ko: 'x', audio: 'y' } }, { kind: 'spell-pick', target: w('ship') }]) { const old = was((a.target as { word: string }).word); expect(soundScene(a as never, old)).toBe(old) }
+  })
 })

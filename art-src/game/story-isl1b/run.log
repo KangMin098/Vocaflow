@@ -1,0 +1,131 @@
+== sky-things
+sky-things/p2 ['위쪽 색이 1쪽과 다름(150)']
+sky-things/p3 ['위쪽 색이 1쪽과 다름(156)']
+sky-things/p7 ['위쪽 색이 1쪽과 다름(181)']
+1 FAIL Remove Pip; the sentence only mentions the sun.
+2 FAIL Remove Pip and match page 1’s stage lighting and colours.
+3 FAIL Remove Pip and match page 1’s stage lighting and colours.
+4 FAIL Remove Pip; the sentence only mentions blue rain.
+5 FAIL Remove Pip; the sentence only mentions a red cup.
+6 FAIL Remove Pip; the sentence only mentions a book.
+7 FAIL Show a moon instead of an egg and match page 1’s stage.
+sky-things done
+== colors
+colors/p4 ['위쪽 색이 1쪽과 다름(127)']
+4 FAIL Match the warm peach tabletop stage and camera distance used on the neighboring pages.
+colors done
+== numbers
+numbers/p2 ['위쪽 색이 1쪽과 다름(172)']
+1 FAIL Remove the red page number in the corner.
+2 FAIL Remove the red page number and match page 1's bright blue sky stage.
+3 FAIL Remove the red page number in the corner.
+4 FAIL Remove the red page number in the corner.
+5 FAIL Remove the red page number in the corner.
+6 FAIL Remove the red page number in the corner.
+numbers done
+== animals
+animals/p6 ['위쪽 색이 1쪽과 다름(84)']
+5 FAIL Match the grassy stage, lighting, and palette used on page 1.
+6 FAIL Match the grassy stage, lighting, and palette used on page 1.
+animals done
+== my-room
+5 FAIL Remove the cat; show Pip in the green-striped beanie, pink leaf, yellow vest, and navy shorts.
+6 FAIL Show only the orange cat; remove the extra character and keep Pip out of this page.
+my-room done
+== first-picnic
+1 FAIL Remove Pip so the page shows only the sun.
+first-picnic done
+== body-friends
+3 FAIL Show Pip’s pink felt ear and matching beanie; keep the same warm stage and framing.
+5 FAIL Match page 1’s closer framing and seamless warm backdrop.
+6 FAIL Show Pip’s foot with the same warm backdrop and framing as page 1.
+7 FAIL Match page 1’s warm seamless stage and closer camera distance.
+body-friends done
+== my-family
+5 FAIL Show four family members only, with Pip in the beanie, yellow vest, and navy shorts; remove the extra baby.
+6 FAIL Show five family members including the baby, and give Pip the green striped beanie, yellow vest, and navy shorts.
+my-family done
+== breakfast
+6 FAIL The cake and Pip are shown, but the sentence asks a question; make Pip’s expression or gesture clearly uncertain.
+7 FAIL Remove the extra axolotl; show Pip celebrating the shared cake. Match the page 1 tabletop framing and background.
+breakfast done
+== move-together
+6 FAIL Pip is wearing the beanie, vest, and shorts in bed, but Mom appears without the stated vest and shorts; move Mom out of view or dress her in the consistent outfit. Keep the same outdoor stage and camera framing as the other pages.
+move-together done
+== big-small
+3 FAIL Match the wider, full-stage camera framing used on page 1.
+4 FAIL Match page 1’s wider camera distance and stage framing.
+5 FAIL Add Pip in the correct outfit and match page 1’s wider stage framing.
+6 FAIL Add Pip in the correct outfit and match page 1’s wider stage framing.
+big-small done
+== everyday-review
+2 FAIL Remove the sun; the sentence mentions Pip running, not the sun.
+4 FAIL Remove Pip; the sentence only mentions a big horse.
+5 FAIL Remove Pip; the sentence only mentions a red car.
+6 FAIL Remove Pip; the sentence only mentions a small mouse.
+7 FAIL Match the wider camera distance used on the neighboring pages.
+8 FAIL Match the neighboring pages’ brighter stage lighting while keeping the moon and sleeping pose.
+everyday-review done
+== dress-up
+dress-up done
+== animal-homes
+animal-homes done
+== warm-cold
+warm-cold/p4 ['위쪽 색이 1쪽과 다름(217)']
+4 FAIL Replace Pip’s hat with the green striped beanie and pink leaf; match the warm tabletop stage and lighting.
+6 FAIL Remove the extra adult axolotl; show Pip with Mom and a hot cup, keeping Pip’s established outfit.
+warm-cold done
+== feelings
+feelings done
+== garden-trip
+4 FAIL Match page 1's softer lighting and camera distance.
+5 FAIL Use page 1's camera distance and stage framing.
+6 FAIL Match the neighboring pages' camera distance and framing.
+garden-trip done
+== outside-review
+2 FAIL Match page 1's camera distance; the hat is shown much larger.
+3 FAIL Match page 1's camera distance; the shoe is shown much larger.
+7 FAIL Match the neighboring pages' camera distance; Pip is much larger in frame.
+8 FAIL Match the neighboring pages' camera distance; Pip is much larger in frame.
+outside-review done
+== hands-help
+4 FAIL Remove the unmentioned table.
+5 FAIL Remove the unmentioned table.
+hands-help done
+== feet-go
+feet-go done
+== look-listen
+look-listen done
+== night-day
+1 FAIL Remove the sentence lettering.
+night-day done
+== snack-party
+3 FAIL Show the three characters eating bread with their hands; remove the extra yellow food props.
+4 FAIL Keep the happy characters but remove the cups, which the sentence does not mention.
+snack-party done
+== together-review
+5 FAIL Remove Pip’s extra arm and leg; show only the leg being identified.
+together-review done
+== color-room
+color-room done
+== count-picnic
+count-picnic done
+== family-trip
+family-trip done
+== animal-sounds
+animal-sounds done
+== opposite-play
+3 FAIL Match page 1’s wider camera distance.
+4 FAIL Match page 1’s stage and wider camera distance.
+5 FAIL Match page 1’s wider camera distance.
+6 FAIL Match page 1’s wider camera distance.
+7 FAIL Match page 1’s wider camera distance.
+opposite-play done
+== island-review
+5 FAIL Match page 1's camera distance; Pip is much larger.
+6 FAIL Match page 1's camera distance; Pip is much larger.
+8 FAIL Match page 1's camera distance; Pip and bed dominate the frame.
+island-review done
+== colors-race-01
+colors-race-01 done
+ALLDONE

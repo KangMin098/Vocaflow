@@ -18,6 +18,7 @@ import { friendArt, friendOf } from '../rig/friend-rig'
 import type { Group, Who } from '../grow/cast'
 import { ARRIVAL_WAIT_MS, loadPassage, MELT_MS, passageImages, passagesAfter, PassageRun } from './passage'
 import { endsUnit, unitFlagLength, unitPlace, unitWord } from './unit-end'
+import '../../fonts/play-fonts.css'
 
 const P = '/kids/papercut'
 const loadFlag = () => import('../world/IslandOpening').then(m => m.UnitFlag)
@@ -25,9 +26,10 @@ const loadPlan = () => Promise.all([import('@/lib/play-content/curriculum-plan')
 const UnitFlag = dynamic(loadFlag, { ssr: false })
 const loadSymbol = () => import('../symbol/SymbolMoment').then(m => m.SymbolGrow)
 const SymbolGrow = dynamic(loadSymbol, { ssr: false })
+const GrowMoment = dynamic(() => import('../cast/OneMoment').then(m => m.GrowMoment), { ssr: false })
 const MeetMoment = dynamic(() => import('../cast/MeetMoment').then(m => m.MeetMoment), { ssr: false })
 /** 섬 3 · 5 를 떠난 바로 뒤에 다음 무리를 만난다(게시판 §78). 부르는 쪽이 고른 아이를 기기에 둔다 */
-export type UnitEndMeet = { group: Group; before: readonly Who[]; order?: readonly Who[]; onPick: (who: Who) => void; onEnd: () => void }
+export type UnitEndMeet = { group: Group; before: readonly Who[]; order?: readonly Who[]; /** 있으면 고르지 않고 같은 아이가 자란다(섬 3 · 5 마침). to 는 selfAt(from, group). onPick 은 부르지 않는다 */ grow?: { from: Who; to: Who }; onPick: (who: Who) => void; onEnd: () => void }
 const symbolAssets = (island: SymbolIsland) => { const friend = friendOf(island); return { atlas: `${P}/symbol/${SYMBOLS[island].name}-atlas.webp`, pip: `${P}/body/body-atlas.webp`, machine: `${P}/machine/machine-atlas.webp`, sky: `${P}/weather/sky-bg.webp`, field: `${P}/weather/field.webp`, ...(friend ? { friend: { name: friend, atlas: friendArt(friend) } } : {}) } }
 const SEA = {
   bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const,
@@ -58,9 +60,16 @@ async function plan(course: KidsCourse) {
   const trick = symbol && level && place ? trickAtEnd(level, place.unitInLevel) : null
   return place ? { place, symbol, trick, said: unitWord(course, art.WORD_ART) } : null
 }
+/** 낱말 카드(.gb-word · 읽기 글꼴 Andika 700)의 글꼴 — 늦게 오면 다른 글꼴로 떴다가 바뀌었다(게시판 §82). 받을 때까지 기다리되 FONT_WAIT_MS 를 넘기지 않는다 */
+export const FONT_WAIT_MS = 600
+export function readFont(fonts: Pick<FontFaceSet, 'load'> | undefined = typeof document === 'undefined' ? undefined : document.fonts, wait = FONT_WAIT_MS): Promise<void> {
+  if (!fonts) return Promise.resolve()
+  return Promise.race([fonts.load("700 78px 'Andika'", 'Aa').then(() => undefined, () => undefined), new Promise<void>(res => { setTimeout(res, wait) })])
+}
 /** 마지막 활동에 들어갈 때 부른다 — 깃발 장면의 코드와 그림을 미리 받아 빈 화면을 없앤다. 유닛의 마지막 날이 아니면 아무것도 받지 않는다. */
 export function prefetchUnitEnd(course: KidsCourse): void {
   if (!endsUnit(course)) return
+  void readFont()
   void Promise.all([plan(course), import('pixi.js')]).then(([p]) => {
     if (!p) return
     void (p.symbol ? loadSymbol() : loadFlag()).catch(() => undefined)
@@ -82,7 +91,7 @@ export function UnitEndGate({ course, enabled, short = false, verbAudio, meetAft
   useEffect(() => {
     if (state !== 'ask') return
     let live = true
-    plan(course).then(p => {
+    Promise.all([plan(course), readFont()]).then(([p]) => {
       if (!live) return
       if (!p) { finish(); return }
       let storage: Storage | null = null
@@ -115,7 +124,7 @@ export function UnitEndGate({ course, enabled, short = false, verbAudio, meetAft
     <div ref={frame} data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
       {/* 섬을 다 마친 날: 다 지은 상징물이 옅어지며 바다가 드러난다. 떠나는 장면은 그 뒤에 미리 서 있다 */}
       {passage && behind && <PassageRun steps={passagesAfter(state.flag.islandNo)} go={sailing} length={short ? 'short' : 'full'} reduced={state.reduced} onReady={() => { afloat.current = true }} onEnd={left} />}
-      {meeting && state !== 'ask' && <div data-meet={meeting.group} style={{ position: 'absolute', inset: 0, zIndex: 20 }}><MeetMoment group={meeting.group} before={meeting.before} order={meeting.order} reduced={state.reduced} onPick={meeting.onPick} onEnd={() => { meeting.onEnd(); finish() }} /></div>}
+      {meeting && state !== 'ask' && <div data-meet={meeting.group} style={{ position: 'absolute', inset: 0, zIndex: 20 }}>{meeting.grow ? <GrowMoment from={meeting.grow.from} to={meeting.grow.to} reduced={state.reduced} onEnd={() => { meeting.onEnd(); finish() }} /> : <MeetMoment group={meeting.group} before={meeting.before} order={meeting.order} reduced={state.reduced} onPick={meeting.onPick} onEnd={() => { meeting.onEnd(); finish() }} />}</div>}
       <div aria-hidden={sailing || undefined} style={{ position: 'absolute', inset: 0, zIndex: 9, opacity: sailing ? 0 : 1, transition: state !== 'ask' && state.reduced ? 'none' : `opacity ${MELT_MS}ms ease`, pointerEvents: sailing ? 'none' : 'auto' }}>
       {state !== 'ask' && !sunk && (state.symbol
         ? <SymbolGrow assets={symbolAssets(state.symbol.island)} island={state.symbol.island} n={state.symbol.n} picture={state.flag.picture} trick={state.trick ?? undefined} length={state.length} reduced={state.reduced} {...show} />

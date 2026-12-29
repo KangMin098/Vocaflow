@@ -4,6 +4,7 @@ import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage } from '../castle/gate-scene'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
+import { paced } from '../voice-window'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
@@ -97,7 +98,7 @@ export async function buildColorScene(ctx: SceneContext, io: ShellIO, input: { a
       clock += dt; tw.advance(dt); player?.advance(dt); draw(); shade.alpha = Math.max(0.3, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life > 0.8) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += 760 * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / 0.8) ** 3 }
     },
-    play(name, hooks) { return new Promise<void>(res => { const q = COLOR_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(name, hooks) { return new Promise<void>(res => { const q = COLOR_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(paced(q, io.voice?.()), (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

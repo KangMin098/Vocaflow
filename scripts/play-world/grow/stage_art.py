@@ -2,11 +2,12 @@
 # 좌표는 관절 핍의 조립 판(2006 너비, 땅 1800). 자세한 비례는 SHAPES 한 곳에만 있다. make_skeleton.py 가 불러 쓴다.
 import numpy as np, cv2, json
 SKIN, SKIN2, GOLD, NAVY, GREEN, CREAM, CORD, DARK = (250, 148, 160), (247, 103, 122), (247, 176, 22), (38, 51, 90), (46, 122, 70), (250, 236, 208), (226, 150, 18), (24, 32, 58)
-# a = 머리 배율, 머리(모자 꼭대기~턱 755) : 몸(턱~땅) = 1:1.4 / 1:1.8
+# a = 머리 배율, 머리(모자 꼭대기~턱 755) : 몸(턱~땅) = 1:1.52 / 1:2.4
 SHAPES = {
     1: dict(a=1.0, ratio=1.07, torso=384, sx=(768, 1158), sy=16, arm=306, leg=(800, 1128), aw=(98, 84), lw=(124, 110), tall=1.0),
     2: dict(a=.93, ratio=1.52, torso=446, sx=(790, 1136), sy=54, arm=414, leg=(830, 1096), aw=(92, 72), lw=(122, 92), tall=1.05),
-    3: dict(a=.92, ratio=1.8, torso=520, sx=(792, 1134), sy=58, arm=492, leg=(834, 1092), aw=(104, 82), lw=(136, 112), tall=1.07),
+    # 셋째는 옷이 아니라 몸이 자란 것이다: 머리가 작고 어깨가 넓고 팔다리가 길다(12-28)
+    3: dict(a=.76, ratio=2.4, torso=528, sx=(778, 1148), sy=50, arm=600, leg=(842, 1084), aw=(98, 74), lw=(132, 100), tall=1.17),
 }
 for s in SHAPES.values(): s['chin'] = 1800 - 755 * s['a'] * s['ratio']; s['neck'] = s['chin'] + 16; s['hip'] = s['neck'] + s['torso']; s['shoulder'] = s['neck'] + s['sy']; s['knee'] = s['hip'] + (1800 - s['hip']) * .5
 SHAPES[1].update(chin=990, neck=1024, hip=1408, shoulder=1040, knee=1576)
@@ -57,6 +58,10 @@ def hand(p, x, y, side, w, k=1.0):
     """아래로 늘어뜨린 손: 손바닥, 손가락 셋, 엄지. side -1 = 화면 왼쪽 손(엄지가 몸 쪽)"""
     t = -side
     if LEVEL == 1: p.lay(p.tube((x + t * w * .3, y - 10 * k), (x + t * w * .56, y + 20 * k), 36 * k, 32 * k), SKIN, 8, .15); p.lay(p.poly(smooth([(x - w * .52, y - 34 * k), (x, y - 44 * k), (x + w * .52, y - 34 * k), (x + w * .6, y + 10 * k), (x + w * .34, y + 44 * k), (x - w * .34, y + 44 * k), (x - w * .6, y + 10 * k)])), SKIN, 11, .1); return
+    if LEVEL == 3: # 다 자란 손: 손바닥이 갸름하고 손가락이 하나씩 떨어져 느슨하게 굽는다. 검지가 가장 곧다
+        p.lay(p.tube((x + t * w * .3, y - 20 * k), (x + t * w * .74, y + 24 * k), 32 * k, 28 * k), SKIN, 8, .24); p.lay(p.tube((x + t * w * .74, y + 24 * k), (x + t * w * .66, y + 52 * k), 28 * k, 22 * k), SKIN, 8, .1)
+        for dx, L, c in ((-t * .46, 58, .1), (-t * .16, 74, .06), (t * .16, 82, .0)): a, b, e = (x + dx * w * .8, y + 6 * k), (x + dx * w * 1.02, y + (L * .62) * k), (x + dx * w * 1.02 + t * c * w, y + L * k); p.lay(p.tube(a, b, 28 * k, 25 * k), SKIN, 8, .34, (2, 3), 4); p.lay(p.tube(b, e, 25 * k, 20 * k), SKIN, 8, .1, (2, 3), 3)
+        p.lay(p.poly(smooth([(x - w * .46, y - 40 * k), (x, y - 50 * k), (x + w * .46, y - 40 * k), (x + w * .54, y + 2 * k), (x + w * .44, y + 24 * k), (x, y + 32 * k), (x - w * .44, y + 24 * k), (x - w * .54, y + 2 * k)])), SKIN, 10, .16, (1, 3), 5, .05); return
     long = LEVEL >= 2; p.lay(p.tube((x + t * w * .34, y - 16 * k), (x + t * w * (.72 if long else .56), y + (32 if long else 26) * k), 32 * k, 26 * k), SKIN, 8, .2)
     for i, (dx, L) in enumerate(((-.4, 60), (.0, 72), (.38, 62)) if long else ((-.36, 52), (.0, 62), (.34, 54))): p.lay(p.tube((x + dx * w * .82, y + 8 * k), (x + dx * w * (1.3 if long else .98), y + L * k), (28 if long else 33) * k, (24 if long else 29) * k), SKIN, 8, .3, (2, 3), 4)
     p.lay(p.poly(smooth([(x - w * .52, y - 34 * k), (x, y - 44 * k), (x + w * .52, y - 34 * k), (x + w * .6, y + 6 * k), (x + w * .5, y + 30 * k), (x, y + 38 * k), (x - w * .5, y + 30 * k), (x - w * .6, y + 6 * k)])), SKIN, 10, .16, (1, 3), 5, .05)
@@ -86,7 +91,7 @@ def pieces(n, compass, emblem=None):
         else:
             p.lay(p.tube((x, sh), e, wa * 1.12, wa * 1.04), GOLD, 11); [band(p, (x, sh), e, k, wa * 1.1, w_) for k, w_ in ((.62, 15), (.72, 6))]
         done(f'arm-upper-{s}', p, (x, sh))
-        p = Part(min(e[0], h[0]) - 90, e[1] - 80, max(e[0], h[0]) + 90, h[1] + 100); p.lay(p.tube(e, (h[0], h[1] - 24), wa * .84, wb * .86), SKIN, 11); hand(p, h[0], h[1], d, wb, {1: 1.0, 2: 1.2, 3: 1.18}[n])
+        p = Part(min(e[0], h[0]) - 90, e[1] - 80, max(e[0], h[0]) + 90, h[1] + 100); p.lay(p.tube(e, (h[0], h[1] - 24), wa * .84, wb * .86), SKIN, 11); hand(p, h[0], h[1], d, wb, {1: 1.0, 2: 1.2, 3: 1.3}[n])
         if n == 3: k = .44; m = (e[0] + (h[0] - e[0]) * k, e[1] + (h[1] - e[1]) * k); p.lay(p.tube(e, m, wa * 1.04, wa * 1.0), GOLD, 11, .5); u = np.array([h[1] - e[1], -(h[0] - e[0])]) / np.hypot(h[0] - e[0], h[1] - e[1]); v = np.array([-u[1], u[0]]); c = np.array(m) + v * wa * .3; p.lay(p.line([c + u * wa * .56, c - u * wa * .56], 30), GOLD, 9, .5, (1, 6), 6); p.stitch([c + u * wa * .5, c - u * wa * .5], w=3.4, dash=10, gap=8)
         done(f'arm-lower-{s}', p, e)
         lx, (wu, wl) = S['leg'][i], S['lw']; done(f'leg-upper-{s}', leg_upper(n, lx, hip, knee, d), (lx, hip)); done(f'leg-lower-{s}', leg_lower(n, lx, knee, d), (lx, knee))

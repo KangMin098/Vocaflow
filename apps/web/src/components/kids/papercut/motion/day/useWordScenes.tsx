@@ -15,6 +15,8 @@ import { moveArt } from '../life/move-art'
 import type { SlotScene } from '../thing/ThingMoment'
 import type { BeastSpec, PuppetSpec, RideSpec, WearSpec } from '../thing/parts'
 import { useArrival } from './passage'
+import { benchUrl, groundUrl } from '../world/ground'
+import { measureVoice, voiceWindowNow } from '../voice-window'
 import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
 
 const P = '/kids/papercut'
@@ -70,9 +72,16 @@ const SLOT_ART: Readonly<Record<Slot['template'], string[]>> = {
 type Art = Readonly<Record<string, string>>
 const kinArt = (art: Art) => ({ mom: art.mom, dad: art.dad, baby: art.baby, brother: art.brother, sister: art.sister })
 /** 섬 2 의 글자 활동에는 그 섬의 친구(연필 고슴도치)가 곁에서 본다. 섬 1 에서는 아직 만나지 않았다 */
-export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => (course.unitId?.startsWith('i2-') ? { ...DESK, friend: { name: 'hedgehog' as const, atlas: `${P}/friends/hedgehog-atlas.webp` } } : DESK)
+export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => { const n = course.unitId?.startsWith('i2-') ? 'hedgehog' as const : course.unitId?.startsWith('i3-') ? 'frog' as const : null; return n ? { ...DESK, friend: { name: n, atlas: `${P}/friends/${n}-atlas.webp` } } : DESK }
 /** 그 장면이 쓰는 코드 묶음과 그림(미리 받기) */
 export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
+  const { code, images } = plainAssets(s, art)
+  // 뒤는 지금 걷는 섬의 것으로 바뀐다(world/ground). 데울 때도 같은 것을 데운다
+  if (s.scene === 'weather' && s.word === 'snow') return { code, images }
+  const room = s.scene !== 'color' && s.scene !== 'size'
+  return { code, images: images.map(u => benchUrl(groundUrl(groundUrl(room ? groundUrl(u, 'room') : u, 'sky'), 'field'))) }
+}
+function plainAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
   const pip = Object.values(PIP), pic = (...w: string[]) => w.flatMap(x => (art[x] ? [art[x]] : []))
   if (s.scene === 'slot') return { code: s.template === 'item' ? 'machine' : 'thing', images: [...SLOT_ART[s.template], s.picture.src] }
   if (s.scene === 'weather') return { code: 'weather', images: [WEATHER.atlas, WEATHER.sky, WEATHER.field, ...(s.word === 'snow' ? [WEATHER.snowField] : []), ...pip, ...(['rain', 'snow', 'wind'].includes(s.word) ? [] : pic(s.word))] }
@@ -94,7 +103,7 @@ export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof loa
   if (s.scene === 'wear') return { code: 'thing', images: Object.values(WEAR) }
   if (s.scene === 'door') return { code: 'thing', images: Object.values(DOOR) }
   if (s.scene === 'crane' || s.scene === 'item') return { code: 'machine', images: [MACHINE.atlas, MACHINE.bg, ...pip, ...(s.scene === 'item' ? pic(s.word) : [])] }
-  if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...pic(s.word), ...(s.scene === 'swap' ? pic(s.from.word) : [])] }
+  if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...(s.picture ? [s.picture.src] : pic(s.word)), ...(s.scene === 'swap' ? (s.from.picture ? [s.from.picture.src] : pic(s.from.word)) : [])] }
   return { code: 'market', images: [MARKET.atlas, s.scene === 'oven' ? MARKET.kitchen : MARKET.market, ...pip, ...(s.scene === 'oven' ? pic(s.word) : s.scene === 'count' ? pic('cup') : s.scene === 'give' ? pic('bread', 'cat') : pic('bread'))] }
 }
 
@@ -109,7 +118,7 @@ export const nextSceneAt = (plan: ScenePlan, from: number): number | null => { c
 /** 무슨 일이 있어도 이만큼이면 넘어간다 */
 export const SCENE_LIMIT_MS = 12_000
 const SAY_LIMIT_MS = 4000
-const REST_MS = 500
+const REST_MS = 500, VOICE_REST_MS = 120
 
 /** 데워진 뒤 이만큼 지나, 활동하는 동안 한가한 틈에 다음 장면을 세워 멈춰 둔다(앞 화면이 넘어가는 움직임과 겹치지 않게) */
 export const SCENE_BUILD_AFTER_MS = 900
@@ -144,6 +153,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     let live = true
     const { code, images } = sceneAssets(next, art)
     if (code === 'letters') { const desk = deskFor(course); if ('friend' in desk) images.push(desk.friend.atlas) }
+    void measureVoice(next.audio) // 말이 나는 때를 미리 잰다
     const heat = () => Promise.all([load[code](), import('pixi.js').then(PIXI => PIXI.Assets.load(images))]).then(() => { failed.current.delete(at); if (live) { warm.current = at; setHot(at) } }, () => { failed.current.add(at) })
     void heat()
     const again = setTimeout(() => void heat(), REWARM_MS)
@@ -197,7 +207,11 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     onReady: () => { built.current = now.index; if (!now.live) return; if (!shown.current) note(now.index, 'shown'); shown.current = true; setReady(true) },
     // 미리 세우다 못 그렸으면 조용히 걷는다. 차례가 오면 처음부터 다시 한다
     onEnd: () => { if (now.live) timers.current.push(setTimeout(settle, REST_MS)); else { built.current = -1; setNow(null) } },
-    line: { text: now.plan.word, play: () => new Promise<void>(r => { setTimeout(r, SAY_LIMIT_MS); void play(now.plan.audio, { rate: 1, onEnd: () => r() }) }) },
+    // 뒤에 붙은 빈 소리는 기다리지 않는다. 소리가 없는 낱말은 글자와 몸짓만으로 곧바로 간다
+    line: { text: now.plan.word, voice: () => voiceWindowNow(now.plan.audio), play: () => new Promise<void>(r => {
+      const v = voiceWindowNow(now.plan.audio); if (v?.missing) { r(); return }
+      setTimeout(r, SAY_LIMIT_MS); void play(v?.clip ?? now.plan.audio, { rate: 1, onEnd: () => r() }).then(() => { if (v) setTimeout(r, v.end * 1000 + VOICE_REST_MS) })
+    }) },
   } : null
   const s = now?.plan, a = art ?? {}, desk = useMemo(() => deskFor(course), [course]), family = useMemo(() => ({ pip: BODY.atlas, life: LIFE, room: COLOR.bg, kin: kinArt(art ?? {}) }), [art])
   const slot = useMemo(() => (s?.scene === 'slot' ? slotScene(s) : null), [s])
@@ -232,8 +246,8 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'more' && <MoreScale key={now.key} assets={MARKET} item={a.bread} {...p} />}
       {s.scene === 'give' && <GiveWord key={now.key} assets={MARKET} item={a.bread} guest={a.cat} {...p} />}
       {s.scene === 'in' && <InBasket key={now.key} assets={MARKET} item={a.bread} {...p} />}
-      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={a[s.word]} {...p} />}
-      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: a[s.from.word] }} to={{ units: s.units, picture: a[s.word] }} {...p} />}
+      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={s.picture ?? a[s.word]} {...p} />}
+      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: s.from.picture ?? a[s.from.word] }} to={{ units: s.units, picture: s.picture ?? a[s.word] }} {...p} />}
       </div>
     </div>
   ) : null

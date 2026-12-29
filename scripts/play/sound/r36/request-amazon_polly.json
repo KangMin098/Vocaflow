@@ -1,0 +1,853 @@
+{
+ "provider": "amazon_polly",
+ "verdict_r35": "예",
+ "api": "POST https://polly.<region>.amazonaws.com/v1/speech (SynthesizeSpeech)",
+ "sent": false,
+ "voices": [
+  "Ivy (어린이 · neural)",
+  "Kevin (어린이 · neural)",
+  "Joanna (어른 · neural)"
+ ],
+ "requests": [
+  {
+   "id": "amazon_polly/Ivy/w1",
+   "line": "w1",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">cup</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/w2",
+   "line": "w2",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">egg</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/w3",
+   "line": "w3",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">jacket</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/w4",
+   "line": "w4",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">skate</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/w5",
+   "line": "w5",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">rainbow</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/s1",
+   "line": "s1",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is my red cup.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/s2",
+   "line": "s2",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">It is my orange cat!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/s3",
+   "line": "s3",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I need my blue jacket.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/s4",
+   "line": "s4",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">A puppy and a ball! I am glad.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/s5",
+   "line": "s5",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is a green leaf.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/n1",
+   "line": "n1",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/n2",
+   "line": "n2",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/n3",
+   "line": "n3",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/n4",
+   "line": "n4",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/n5",
+   "line": "n5",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/q1",
+   "line": "q1",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Where is a bird?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/q2",
+   "line": "q2",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Which birds are different?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/q3",
+   "line": "q3",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Which picture shows the dog finding the child?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/q4",
+   "line": "q4",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Who makes a pair of pants?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Ivy/q5",
+   "line": "q5",
+   "voice": "Ivy",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Ivy",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Can the wind lift a tree?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/w1",
+   "line": "w1",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">cup</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/w2",
+   "line": "w2",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">egg</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/w3",
+   "line": "w3",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">jacket</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/w4",
+   "line": "w4",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">skate</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/w5",
+   "line": "w5",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">rainbow</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/s1",
+   "line": "s1",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is my red cup.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/s2",
+   "line": "s2",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">It is my orange cat!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/s3",
+   "line": "s3",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I need my blue jacket.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/s4",
+   "line": "s4",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">A puppy and a ball! I am glad.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/s5",
+   "line": "s5",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is a green leaf.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/n1",
+   "line": "n1",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/n2",
+   "line": "n2",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/n3",
+   "line": "n3",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/n4",
+   "line": "n4",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/n5",
+   "line": "n5",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/q1",
+   "line": "q1",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Where is a bird?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/q2",
+   "line": "q2",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Which birds are different?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/q3",
+   "line": "q3",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Which picture shows the dog finding the child?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/q4",
+   "line": "q4",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Who makes a pair of pants?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Kevin/q5",
+   "line": "q5",
+   "voice": "Kevin",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Kevin",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Can the wind lift a tree?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/w1",
+   "line": "w1",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">cup</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/w2",
+   "line": "w2",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">egg</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/w3",
+   "line": "w3",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">jacket</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/w4",
+   "line": "w4",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">skate</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/w5",
+   "line": "w5",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"85%\">rainbow</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/s1",
+   "line": "s1",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is my red cup.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/s2",
+   "line": "s2",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">It is my orange cat!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/s3",
+   "line": "s3",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I need my blue jacket.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/s4",
+   "line": "s4",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">A puppy and a ball! I am glad.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/s5",
+   "line": "s5",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is a green leaf.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/n1",
+   "line": "n1",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/n2",
+   "line": "n2",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/n3",
+   "line": "n3",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/n4",
+   "line": "n4",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/n5",
+   "line": "n5",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/q1",
+   "line": "q1",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Where is a bird?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/q2",
+   "line": "q2",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Which birds are different?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/q3",
+   "line": "q3",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Which picture shows the dog finding the child?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/q4",
+   "line": "q4",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Who makes a pair of pants?</prosody></speak>"
+   }
+  },
+  {
+   "id": "amazon_polly/Joanna/q5",
+   "line": "q5",
+   "voice": "Joanna",
+   "body": {
+    "Engine": "neural",
+    "VoiceId": "Joanna",
+    "LanguageCode": "en-US",
+    "OutputFormat": "mp3",
+    "SampleRate": "24000",
+    "TextType": "ssml",
+    "Text": "<speak><prosody rate=\"90%\">Can the wind lift a tree?</prosody></speak>"
+   }
+  }
+ ]
+}

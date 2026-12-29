@@ -3,14 +3,17 @@
 // 여섯 섬 걷기(코드 · 54차): 가상 아이 셋(다 맞힘 · 반쯤 · 거의 틀림)이 섬 1 첫날부터 섬 6 끝까지 개발 꾸러미(story-island-release · 905 코스)를 하루 한 코스씩 걷는다.
 // 진행은 실제 순수 함수(projectCurriculum · 승급 문턱 · receiptEvidence/reviewWords · stairOfCourse/currentStage · todayBookSlot/pickTodayBook)로 낸다.
 // 날마다 적는 것: 오늘의 책 유무와 까닭 · 유닛 확인/승급이 제때 열렸는가 · 복습 낱말 수 · 계단(섬 · 구간) 변화 · 빠진 소리/그림 수 · 막힘.
-// DB 에는 닿지 않는다(책장은 fixtures/shelf-snapshot.json — scripts/play/walk/snapshot-shelf.mjs 가 찍은 개발 DB 승인 책).
+// DB 에는 닿지 않는다(책장은 fixtures/shelf-snapshot.json — scripts/play/walk/snapshot-shelf.mts 가 찍은 개발 DB 승인 책 + 개발 열림 책(섬 3~6 맞춤 이야기 포함 · 열린 바다 전용 뺌)).
 // 사전 관문(kid_core · kid_safe)은 DB 라 여기서 재지 않는다 — 꾸러미 낱말은 섬마다 관문 SQL 끝에서 모두 통과를 단언했다(승인 묶음 §7·§9·§11·§13).
 // PLAY_WALK=1 로 돌린다. WALK_OUT=<파일> 을 주면 날마다의 기록을 그 파일에 쓴다.
+// 60차: 섬 하나씩 — PLAY_WALK_ISLAND=<1~6> 이면 그 섬만 걷는다(앞 섬은 모두 마친 기록으로 채우고, 다음 섬에 올라서면 끝).
+//   PLAY_WALK_GATES=assume-files,dev-silent-audio 처럼 관문을 고를 수 있다(기본 셋 다). 판: 기본은 섬 1·2 새 판 isl12-e2 를 입힌다
+//   (책장 쪽 그림 · 새 물음 · 판 소리 지도에 있는 소리는 있음) — PLAY_WALK_EDITION=base 면 판 없이 옛 판(@1) 그대로.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
-import { activityWords, courseAssets, quizAssets, type KidsActivity, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
+import { activityReadWords, type KidsActivity, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
 import { pickTodayBook, todayBookSlot, bookCoverage } from '@/lib/play-content/book-reads'
 import { todayBookShelf, withDevOpenRows, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
 import { pictureWalkOffer, pictureWalkShelf } from '@/lib/play-content/picture-walk'
@@ -20,8 +23,9 @@ import { projectCurriculum, type CurriculumProgress, type CurriculumQuizReceipt 
 import { receiptEvidence, reviewDailyLimit, reviewWords, type WordEvidence } from '../word-memory'
 import { stairOfCourse } from '../receipt-response'
 import { currentStage } from '../day-plan-server'
-import { courseMediaReady } from '../media-gate'
+import { courseGateAssets, courseMediaReady, mediaPresent, quizGateAssets } from '../media-gate'
 import { PROMOTION_SUPPORT_AFTER } from '../expansion'
+import { editionElements, editionIllustrations, editionVoiceClip, readPlayEdition } from '@/lib/play-content/play-edition'
 
 type Manifest = {
   islands: { id: string; levels: { id: string; unitIds: string[] }[] }[]
@@ -31,14 +35,19 @@ type Manifest = {
 }
 const root = resolve(process.cwd(), '../..')
 const manifest = JSON.parse(readFileSync(resolve(root, 'scripts/play/bundle/dev-channel/story-island-release.manifest.json'), 'utf8')) as Manifest
+// 책장 고정 자료 — 다시 찍기: apps/web 에서 tsx(--conditions=react-server)로 scripts/play/walk/snapshot-shelf.mts(개발 DB 읽기만).
 const shelfFixture = JSON.parse(readFileSync(resolve(process.cwd(), 'src/app/kids/_data/__tests__/fixtures/shelf-snapshot.json'), 'utf8')) as { bundles: ShelfBundleRow[]; books: ShelfBook[]; devOpen: string[]; devBundles: ShelfBundleRow[] }
 // 개발 환경 책장(today-book-server loadBookShelves 와 같은 순서): 승인 꾸러미 + 개발 열림 책(§27)의 release:'dev' 판.
 const devOpen = new Set(shelfFixture.devOpen)
+// 60차: 새 판(isl12-e2) — edition-isl12-walk 와 같이 책장 행 · 책 쪽 그림에 판을 입힌다.
+const edition = process.env.PLAY_WALK_EDITION === 'base' ? null : readPlayEdition({ edition: JSON.parse(readFileSync(resolve(root, 'scripts/play/edition/isl12-e2/edition.json'), 'utf8')) })
 const shelfRows = withDevOpenRows(shelfFixture.bundles, shelfFixture.devBundles.filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
-const shelfBooks = shelfFixture.books.map(b => ({ ...b, illustrations: Array.isArray(b.illustrations) ? b.illustrations : [] }))
+  .map(row => ({ ...row, elements: editionElements(row.book_id, row.elements as Record<string, unknown>, edition) as ShelfBundleRow['elements'] }))
+const shelfBooks = shelfFixture.books.map(b => ({ ...b, illustrations: editionIllustrations(b.id, Array.isArray(b.illustrations) ? b.illustrations : [], edition).illustrations }))
 const shelf = todayBookShelf(shelfRows, shelfBooks, { devOpen })
 const walksShelf = pictureWalkShelf(shelfRows, shelfBooks, word => word, { devOpen })
-const onDisk = (asset: string) => existsSync(join(process.cwd(), 'public', asset))
+// 58차: 소리는 디스크 또는 37차 cedar 색인(Storage 주소 · 일부러 조용한 자리)이면 있음 — 앱 load-course 와 같은 문턱.
+const onDisk = (asset: string) => mediaPresent(asset, a => existsSync(join(process.cwd(), 'public', a)) || !!editionVoiceClip(edition, a))
 const levels = manifest.islands.flatMap(island => island.levels)
 const courseById = new Map(manifest.courses.map(c => [c.id, c]))
 const counts = new Map(manifest.courses.map(c => [c.id, c.activities.length]))
@@ -71,12 +80,31 @@ function noBookWhy(slot: string, island: number, learned: string[], read: Set<st
   return `배운 낱말이 모자람(가장 높은 책 ${(best * 100).toFixed(0)}%)`
 }
 
-function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: number; finished: boolean } {
+/** 그 섬(1~6)의 유닛 id. */
+const unitsOfIsland = (n: number) => new Set(manifest.islands[n - 1].levels.flatMap(level => level.unitIds))
+
+function walk(child: Child, gate: Gate, maxDays = 4000, only?: number): { log: DayLog[]; days: number; finished: boolean } {
   const random = rng(child.seed)
   const progress: CurriculumProgress[] = []
   const quizzes: CurriculumQuizReceipt[] = []
   const promotions = new Set<string>()
   const evidence: WordEvidence[] = []
+  if (only && only > 1) {
+    // 섬 하나 걷기: 앞 섬은 모두 마친 기록(코스 · 확인 첫 시도 통과 · 승급 통과)으로 채운다. 낱말 기억은 그 아이 정답률로 첫날 하루 전에 쌓는다(가정).
+    const before = new Date(Date.UTC(2027, 0, 1, 9) - 86400000).toISOString()
+    for (let n = 1; n < only; n++) {
+      for (const level of manifest.islands[n - 1].levels) promotions.add(level.id)
+      for (const unit of manifest.units.filter(u => unitsOfIsland(n).has(u.id))) {
+        for (const id of unit.courseIds) {
+          const course = courseById.get(id)!
+          for (const activity of course.activities as KidsActivity[]) evidence.push(...receiptEvidence(activity, { correct: random() < child.accuracy, assisted: false }, new Date(before)))
+          progress.push({ course_id: id, revision: course.revision, ordinal: manifest.courses.findIndex(c => c.id === id), activity_index: course.activities.length, completed_at: before })
+        }
+        const quiz = manifest.quizzes.find(q => q.unitId === unit.id)!
+        quizzes.push({ id: `${unit.id}-1`, unit_id: unit.id, revision: quiz.revision, attempt_no: 1, answers: quiz.questions.map(q => ({ questionId: q.id, choiceWord: q.answer })), score: quiz.questions.length, assisted: false, submitted_at: before, support_answers: [], support_completed_at: null })
+      }
+    }
+  }
   const read = new Set<string>()
   const log: DayLog[] = []
   let lastStair: number | null = null, lastStage: string | null = null
@@ -98,6 +126,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
     const unitId = state.unitId
     const island = unitId ? stairOfCourse({ unitId }, manifest.islands) ?? null : null
     const stage = currentStage(unitId, manifest.islands)
+    if (only && island !== null && island > only && !promotionLevel) return { log, days: day, finished: true }
     const entry: DayLog = { day, child: child.name, status: state.status, courseId: state.courseId, unitId, island, stage, did: 'course', book: null, bookWhy: '', reviews: 0, missing: { audio: 0, picture: 0 } }
     if (island !== lastStair || stage !== lastStage) { if (lastStair !== null) entry.stepUp = `섬 ${lastStair}→${island} · 구간 ${lastStage}→${stage}`; lastStair = island; lastStage = stage }
     const due = reviewWords(evidence, now)
@@ -117,7 +146,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
     } else if (state.status === 'quiz' || state.status === 'support') {
       const unit = manifest.units.find(u => u.id === state.unitId)!
       const quiz = manifest.quizzes.find(q => q.unitId === unit.id)!
-      const missing = quizAssets(quiz).filter(a => !onDisk(a))
+      const missing = quizGateAssets(quiz).filter(a => !onDisk(a))
       if (!ready(missing, gate)) { entry.did = 'blocked'; entry.blocked = `확인 ${unit.id} 파일 없음(${missing.length})`; log.push(entry); return { log, days: day + 1, finished: false } }
       const prior = quizzes.filter(r => r.unit_id === unit.id)
       const attempt = prior.length + 1
@@ -129,7 +158,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
       entry.did = 'quiz'; entry.quiz = { attempt, score, passed: score >= 4 }
     } else if (state.status === 'course' && state.courseId) {
       const course = courseById.get(state.courseId)!
-      const missing = courseAssets(course).filter(a => !onDisk(a))
+      const missing = courseGateAssets(course).filter(a => !onDisk(a))
       entry.missing = { audio: missing.filter(a => /\.(wav|mp3|m4a)$/.test(a)).length, picture: missing.filter(a => !/\.(wav|mp3|m4a)$/.test(a)).length }
       if (!ready(missing, gate)) { entry.did = 'blocked'; entry.blocked = `코스 ${course.id} 파일 없음(소리 ${entry.missing.audio} · 그림 ${entry.missing.picture})` }
       else {
@@ -141,7 +170,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
         if (state.status === 'quiz') {
           const unit = manifest.units.find(u => u.id === state.unitId)!
           const quiz = manifest.quizzes.find(q => q.unitId === unit.id)!
-          const qMissing = quizAssets(quiz).filter(a => !onDisk(a))
+          const qMissing = quizGateAssets(quiz).filter(a => !onDisk(a))
           if (!ready(qMissing, gate)) { entry.did = 'blocked'; entry.blocked = `확인 ${unit.id} 파일 없음(${qMissing.length})` }
           else {
             const answers = quiz.questions.map(q => ({ questionId: q.id, choiceWord: random() < child.accuracy ? q.answer : (q.choices.find(c => c.word !== q.answer)?.word ?? q.answer) }))
@@ -156,8 +185,9 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
     }
     // 오늘의 책(홈 · 코스 뒤): 같은 날 코스를 끝냈으면 홈에 책 자리. 아이는 고른 책을 읽는다.
     if (island) {
-      const done = progress.filter(r => r.completed_at).map(r => courseById.get(r.course_id)!).filter(c => ready(courseAssets(c).filter(a => !onDisk(a)), gate))
-      const learned = [...new Set(done.flatMap(c => c.activities.flatMap(activityWords).map(w => w.word.toLowerCase())))]
+      const done = progress.filter(r => r.completed_at).map(r => courseById.get(r.course_id)!).filter(c => ready(courseGateAssets(c).filter(a => !onDisk(a)), gate))
+      // 58차: 서버 learnedWordsOf 와 같이 사이트 낱말(sight-pop 정답)도 배운 낱말(activityReadWords).
+      const learned = [...new Set(done.flatMap(c => c.activities.flatMap(activityReadWords)))]
       const slot = todayBookSlot({ order: stage ? STAGE_INFO[stage].order : 'course-first', deferLastActivity: false, atLastActivity: false, courseOpen: false, bookReadAt: [], now }, 'home')
       const pick = slot === 'none' ? null : pickTodayBook(shelf, { learnedWords: learned, readBookIds: [...read], now, island: bookPickIsland(island), meetings: [...read].map(bookId => ({ bookId, at: '' })), decodePassed: false })
       const walks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && bookPickIsland(island) === 1), slotOpen: slot !== 'none', hasReadAloud: !!pick, walks: walksShelf, readBookIds: [...read] })
@@ -192,11 +222,43 @@ function summary(result: ReturnType<typeof walk>) {
     blocked: blocked.map(d => d.blocked), noBookDays: noBook.length, noBookWhy: why,
     reviewsAvg: +(log.reduce((n, d) => n + d.reviews, 0) / Math.max(1, log.length)).toFixed(2),
     stepUps: log.filter(d => d.stepUp).map(d => `${d.day}일 ${d.stepUp}`),
+    bookDaysByIsland: bookDaysBy(log, d => d.island),
+    unitsWithoutBook: unitsWithoutBook(log),
   }
 }
 
+/** 섬(또는 유닛)마다 책 있는 날 / 날 수. */
+function bookDaysBy(log: readonly DayLog[], key: (d: DayLog) => string | number | null): Record<string, { days: number; book: number }> {
+  const out: Record<string, { days: number; book: number }> = {}
+  for (const d of log) { const k = d.island ? key(d) : null; if (k === null) continue; const o = (out[k] ??= { days: 0, book: 0 }); o.days++; if (d.book) o.book++ }
+  return out
+}
+/** 58차: 책 있는 날이 하루도 없는 유닛(섬 1~6 · 그 유닛에 머문 날 기준). */
+function unitsWithoutBook(log: readonly DayLog[]): string[] {
+  return Object.entries(bookDaysBy(log, d => d.unitId)).filter(([, o]) => o.book === 0).map(([unit]) => unit)
+}
+
+const ONLY = process.env.PLAY_WALK_ISLAND ? Number(process.env.PLAY_WALK_ISLAND) : undefined
+const GATES = (process.env.PLAY_WALK_GATES?.split(',') ?? ['all-media', 'dev-silent-audio', 'assume-files']) as Gate[]
+
+// 60차: 섬 하나씩(PLAY_WALK_ISLAND) — 그 섬만 아이 셋 × 고른 관문으로 걷고 기록을 낸다. 파일이 다 왔다고 보면 셋 다 그 섬을 끝낸다.
+describe.runIf(process.env.PLAY_WALK === '1' && !!ONLY)(`섬 하나 걷기 — 섬 ${ONLY}`, () => {
+  // 걷기는 it 안에서(수집 단계에서 돌면 vitest 가 결과를 내지 않고 멈춰 있었다 — 60차) · 시간 한도 45분.
+  it('섬 하나의 코스 수만큼 걷는다(파일이 다 왔다고 볼 때 아이 셋 모두 끝)', () => {
+    const results = (ONLY ? Object.fromEntries(GATES.map(gate => [gate, CHILDREN.map(child => ({ child, result: walk(child, gate, 4000, ONLY) }))])) : {}) as Record<Gate, { child: Child; result: ReturnType<typeof walk> }[]>
+    if (ONLY && process.env.WALK_OUT) {
+      writeFileSync(process.env.WALK_OUT, JSON.stringify({ island: ONLY, edition: edition?.id ?? 'base', gates: Object.fromEntries(Object.entries(results).map(([gate, rows]) => [gate, rows.map(({ child, result }) => ({ child: child.name, summary: { ...summary(result), coursesInIsland: result.log.filter(d => d.did === 'course' && d.courseId && !d.blocked && d.island === ONLY).length, lastDay: result.log.at(-1) } }))])) }, null, 1) + '\n')
+    }
+    const want = manifest.units.filter(u => unitsOfIsland(ONLY!).has(u.id)).reduce((n, u) => n + u.courseIds.length, 0)
+    for (const { child, result } of results['assume-files'] ?? []) {
+      expect(result.finished, child.name).toBe(true)
+      expect(result.log.filter(d => d.did === 'course' && d.courseId && !d.blocked).length, child.name).toBe(want)
+    }
+  }, 45 * 60_000)
+})
+
 // 한 번에 약 21분(아이 셋 × 관문 셋) — 평소 test:play 에서는 돌지 않고 PLAY_WALK=1 일 때만 돈다(돌지 않은 것은 통과가 아니다).
-describe.runIf(process.env.PLAY_WALK === '1')('여섯 섬 걷기 — 가상 아이 셋 · 905 코스', () => {
+describe.runIf(process.env.PLAY_WALK === '1' && !ONLY)('여섯 섬 걷기 — 가상 아이 셋 · 905 코스', () => {
   const results = (process.env.PLAY_WALK === '1' ? Object.fromEntries((['all-media', 'dev-silent-audio', 'assume-files'] as const).map(gate => [gate, CHILDREN.map(child => ({ child, result: walk(child, gate) }))])) : {}) as Record<'all-media' | 'dev-silent-audio' | 'assume-files', { child: Child; result: ReturnType<typeof walk> }[]>
   if (process.env.PLAY_WALK === '1' && process.env.WALK_OUT) {
     writeFileSync(process.env.WALK_OUT, JSON.stringify(Object.fromEntries(Object.entries(results).map(([gate, rows]) => [gate, rows.map(({ child, result }) => ({ child: child.name, accuracy: child.accuracy, summary: summary(result), days: result.log }))])), null, 1) + '\n')
@@ -208,12 +270,13 @@ describe.runIf(process.env.PLAY_WALK === '1')('여섯 섬 걷기 — 가상 아�
     expect(manifest.courses).toHaveLength(905)
   })
 
-  it('모든 파일을 요구하면(지금 운영 규칙) 섬 3 첫 코스에서 막힌다 — 소리가 아직 없다', () => {
+  // 59차: 활동 안내 소리(한국어 guide-*.wav)는 문턱이 세지 않는다 — all-media 도 개발 채널과 같은 자리(섬 5 첫 유닛 낱말 그림)까지 간다.
+  it('모든 파일을 요구하면(지금 운영 규칙) 섬 5 첫 유닛의 그림에서 막힌다 — 안내 소리는 더 막지 않는다', () => {
     for (const { result } of results['all-media']) {
       const s = summary(result)
       expect(s.finished).toBe(false)
       // M7 1 도움 뒤에는 거의 틀리는 아이도 섬 3 에 닿는다 — 셋 모두 같은 자리(소리)에서 멈춘다.
-      expect(s.blocked[0]).toMatch(/i3-l11-u1/)
+      expect(s.blocked[0]).toMatch(/i5-l21-u1.*소리 0 · 그림 [1-9]/)
     }
   })
 
@@ -236,6 +299,19 @@ describe.runIf(process.env.PLAY_WALK === '1')('여섯 섬 걷기 — 가상 아�
       expect(s.promotionPassed).toBe(29)
       // 도움은 셋째 시도부터만 — 첫 두 시도는 「도움 받음」이 아니다.
       for (const d of result.log) if (d.promotion) expect(d.promotion.assisted).toBe(d.promotion.attempt > PROMOTION_SUPPORT_AFTER)
+    }
+  })
+
+  // 57차 바닥(책장 2026-12-28 · 섬 3~6 맞춤 이야기 넣은 뒤 잰 값): 섬마다 책 있는 날이 이 밑으로 내려가면 책장·고르기가 조용히 줄어든 것이다.
+  // 잰 값(세 아이 같음): 섬 1 = 날 수 전부 · 섬 2 = 하루~넷 모자람 · 섬 3 = 7(맞춤 이야기 6 + 승인 1) · 섬 4 = 30(맞춤 이야기 30 전부) · 섬 5·6 = 0
+  // (섬 5·6 이야기는 코스 낱말을 다 알아도 뜻 낱말 비율 0.64~0.82 — 혼자 읽기 98% 에 못 미치고 또렷한 벌 소리가 없어 들으며 읽기도 아님). 늘면 바닥을 올린다.
+  it('섬마다 책 있는 날 바닥 — 섬 1·2 거의 매일 · 섬 3 ≥ 7 · 섬 4 ≥ 30(맞춤 이야기)', () => {
+    for (const { child, result } of results['assume-files']) {
+      const byIsland = new Map<number, { days: number; book: number }>()
+      for (const d of result.log) if (d.island) { const o = byIsland.get(d.island) ?? { days: 0, book: 0 }; o.days++; if (d.book) o.book++; byIsland.set(d.island, o) }
+      for (const island of [1, 2]) expect(byIsland.get(island)!.book, `${child.name} 섬 ${island}`).toBeGreaterThanOrEqual(byIsland.get(island)!.days - 5)
+      expect(byIsland.get(3)!.book, `${child.name} 섬 3`).toBeGreaterThanOrEqual(7)
+      expect(byIsland.get(4)!.book, `${child.name} 섬 4`).toBeGreaterThanOrEqual(30)
     }
   })
 

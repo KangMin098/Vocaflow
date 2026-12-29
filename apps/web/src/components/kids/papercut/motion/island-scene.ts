@@ -7,6 +7,7 @@
 import type { Container, MeshPlane, Particle, ParticleContainer, Sprite, Texture } from 'pixi.js'
 import { ambientScale, PathFollower, seeded, Spring, SPRINGS, type Feature, type Pt } from './core'
 import { deformPip, PIP_MESH_COLS, PIP_MESH_ROWS, poseOf, vertexParts, type PipPart } from './pip-mesh'
+import { heroMapPip } from './cast/hero-pose'
 import { PIP_WEIGHTS } from './pip-weights'
 import type { SceneContext, SceneHandle } from './PixiStage'
 
@@ -92,7 +93,8 @@ function pieces(ctx: SceneContext): Record<string, Texture> {
 
 type Live = { p: Particle; vx: number; vy: number; life: number; max: number; spin: number; kind: string }
 
-export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInput): Promise<IslandSceneHandle> {
+export async function buildIslandScene(ctx: SceneContext, given: IslandSceneInput): Promise<IslandSceneHandle> {
+  const input = { ...given, pip: heroMapPip(given.pip) } // 지도의 핍도 지금의 「나」
   const { PIXI, root, size, reduced } = ctx
   const urls = [input.bg, ...Object.values(input.nodeArt), input.pip.idle, input.pip.walkA, input.pip.walkB, ...(input.pip.blink ? [input.pip.blink] : []), ...(input.pip.point ? [input.pip.point] : []), ...(input.pip.sheet ? [input.pip.sheet.url] : []), ...input.nodes.flatMap(n => (n.flag ? [n.flag] : []))]
   const unique = [...new Set(urls)]
@@ -257,7 +259,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
     const w = pose ? PIP_WEIGHTS[pose] : null
     pipParts = w ? vertexParts(w) : null
     const t = pip.texture
-    const feet = w?.anchors.feet ?? [50, 96]
+    const feet = w?.anchors.feet ?? (input.pip === given.pip ? [50, 96] : [50, 99.4])
     pip.pivot.set((feet[0] / 100) * t.width, (feet[1] / 100) * t.height)
   }
   // 시트 칸 텍스처(한 번 잘라 둔다) — 칸은 무게 지도가 없어 그물 휨 없이 그대로 그린다

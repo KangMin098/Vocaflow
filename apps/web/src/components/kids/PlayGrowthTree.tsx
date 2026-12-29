@@ -38,6 +38,7 @@ import './play-growth-tabs.css'
 import { HubWalletProvider } from './HubWalletContext'
 import { playTransition } from './play-view-transition'
 import './kids-motto.css'
+import './papercut/motion/pick/paper-band.css'
 
 const GROWTH_TABS = [
   { id: 'buddy', label: '동료', en: 'Buddies', icon: <img className="play-art-icon" src="/kids/icons/companions.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'home', label: '집', en: 'Home', icon: <img className="play-art-icon" src="/kids/icons/home.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'garden', label: '정원', en: 'Garden', icon: <img className="play-art-icon" src="/kids/icons/garden.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'market', label: '시장', en: 'Market', icon: <img className="play-art-icon" src="/kids/icons/market.webp" alt="" width={28} height={28} draggable={false} /> },
@@ -642,7 +643,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
     {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
     {childId && <WeekGoalCheer childId={childId} growth={growth} />}
     {childId && <StairUpCheer childId={childId} growth={growth} />}
-    <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> <EnKo en="My English Tree" ko="나의 영어 나무" /></h2>
+    <h2 id="play-growth-title" className="play-growth-title pk-band"><Sprout size={30} aria-hidden /> <EnKo en="My English Tree" ko="나의 영어 나무" /></h2>
     <div className="play-hub">
     <div className="play-hub-hero">
     {childId && <GrowthGain childId={childId} growth={growth} />}

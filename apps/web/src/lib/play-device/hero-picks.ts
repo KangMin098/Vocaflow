@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-device/hero-picks.ts
-// 고른 주인공(PLAY_CHARACTER_GROWTH_DESIGN §13 · 게시판 §78) — 이 기기에만, 아이마다 하나. 서버로 보내지 않는다.
-//   { picks: { 1?, 2?, 3? }, me?, say?, met? }
+// 고른 주인공(PLAY_CHARACTER_GROWTH_DESIGN §13 · 게시판 §78) — 이 기기에, 아이마다 하나.
+// 57차: 서버 칸(kids_child_profiles.hero_picks)에도 둔다 — 기기를 바꿔도 이어진다. 둘이 다르면 늦게 고친 쪽(at). 횟수 · 점수 없음.
+//   { picks: { 1?, 2?, 3? }, me?, say?, met?, at? }
 //   picks = 만나는 장면에서 고른 아이 · me = 홈에서 「나」로 되돌린 앞선 주인공 · say = 지은 말 한 줄 · met = 만나는 장면을 이미 본 무리
 // 단계(무리)는 저장하지 않는다: 마친 섬 수에서 매번 셈한다(groupAt). 틀린 값은 멈추지 않고 버린다 → 그 무리의 첫째.
 // 지닌 것 · 재주 · 지은 말은 주인공 이름에 묶지 않는다(바꿔도 그대로).
@@ -8,7 +9,8 @@ import { castOf, firstOf, groupOf, isWho, TEMPER, type Group, type Temper, type 
 import { groupAt, journey, type Growth, type Picks } from '@/components/kids/papercut/motion/grow/growth'
 import { growthOf, type UnitRow } from '@/components/kids/papercut/motion/grow/progress'
 
-export type HeroStore = { picks: Picks; me?: Who; say?: string; met: Group[] }
+/** at = 마지막으로 고친 때(ISO). 서버 값과 견줄 때 늦은 쪽을 따른다 */
+export type HeroStore = { picks: Picks; me?: Who; say?: string; met: Group[]; at?: string }
 type Memory = Pick<Storage, 'getItem' | 'setItem'> | null
 
 const PREFIX = 'everyen-play-heroes:'
@@ -26,7 +28,7 @@ export function cleanHeroes(raw: unknown): HeroStore {
   const given = r.picks && typeof r.picks === 'object' ? (r.picks as Record<string, unknown>) : {}
   for (const g of GROUPS) { const w = given[g] ?? given[String(g)]; if (isWho(w) && groupOf(w) === g) picks[g] = w }
   const met = Array.isArray(r.met) ? [...new Set(r.met.filter(isGroup))].sort() : []
-  return { picks, met, ...(isWho(r.me) ? { me: r.me } : {}), ...(typeof r.say === 'string' && r.say.trim() ? { say: r.say.slice(0, SAY_LIMIT) } : {}) }
+  return { picks, met, ...(isWho(r.me) ? { me: r.me } : {}), ...(typeof r.say === 'string' && r.say.trim() ? { say: r.say.slice(0, SAY_LIMIT) } : {}), ...(validAt(r.at) ? { at: new Date(r.at).toISOString() } : {}) }
 }
 
 export function readHeroes(storage: Memory, childId: string): HeroStore {
@@ -40,6 +42,36 @@ export function writeHeroes(storage: Memory, childId: string, base: HeroStore, c
   if (!childId) return next
   try { storage?.setItem(PREFIX + childId, JSON.stringify(next)) } catch { /* 저장 거부 — 다음에 열면 첫째 */ }
   return next
+}
+
+/** 고친 때로 쓸 수 있는 값인가(ISO 날짜 글) */
+function validAt(v: unknown): v is string { return typeof v === 'string' && v.length <= 40 && Number.isFinite(Date.parse(v)) }
+const atMs = (s: HeroStore | null | undefined) => (s?.at ? Date.parse(s.at) : -Infinity)
+/** 아직 아무것도 고르거나 짓지 않은 값 */
+export const emptyHeroes = (s: HeroStore | null | undefined): boolean => !s || (!Object.keys(s.picks).length && !s.met.length && !s.me && !s.say)
+
+/**
+ * 57차: 기기 값과 서버 값을 견준다 — 늦게 고친 쪽(at)을 따른다. 같으면 기기 쪽.
+ *  - use: 이 기기가 쓸 값 · push: 서버에 보낼 값(서버가 낡았거나 비었을 때) · 없으면 null
+ *  - 고친 때가 없는 옛 기기 값(57차 전)은 가장 이른 것으로 치되, 서버가 비었으면 now 를 붙여 올린다
+ */
+export function reconcileHeroes(local: HeroStore, server: unknown, now: string): { use: HeroStore; push: HeroStore | null } {
+  const remote = server == null ? null : cleanHeroes(server)
+  const usable = remote && !emptyHeroes(remote) && remote.at ? remote : null
+  if (usable && atMs(usable) > atMs(local)) return { use: usable, push: null }
+  if (emptyHeroes(local)) return { use: local, push: null }
+  const stamped = local.at ? local : { ...local, at: now }
+  return { use: stamped, push: !usable || atMs(stamped) > atMs(usable) ? stamped : null }
+}
+/** 서버 칸에 넣는 모양(picks · me · say · met · at 만). 고친 때가 없으면 보내지 않는다 */
+export function heroesForServer(s: HeroStore): Record<string, unknown> | null {
+  if (!s.at) return null
+  return { picks: s.picks, met: s.met, at: s.at, ...(s.me ? { me: s.me } : {}), ...(s.say ? { say: s.say } : {}) }
+}
+/** 이 기기에 값을 그대로 적는다(서버에서 받은 값 · 고친 때 그대로) */
+export function storeHeroes(storage: Memory, childId: string, value: HeroStore): void {
+  if (!childId) return
+  try { storage?.setItem(PREFIX + childId, JSON.stringify(cleanHeroes(value))) } catch { /* 저장 거부 */ }
 }
 
 /** 그 무리에서 이 아이의 주인공. 고르지 않았거나 틀린 이름이면 첫째 */

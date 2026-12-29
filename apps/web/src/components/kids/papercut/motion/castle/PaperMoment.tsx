@@ -2,6 +2,7 @@
 // 큰 순간을 화면에 띄우는 층 — 유닛 마침 · 레벨 승급 · 깜짝 손님, 그리고 장면 전환.
 // 저장·보상·금화를 만들지 않는다. 부모가 마친 유닛 수와 들려줄 말(검증된 녹음)을 넘긴다.
 'use client'
+import type { VoiceWindow } from '../voice-window'
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import { guardedCover } from '../guard'
@@ -13,7 +14,7 @@ import { buildTransitionScene, type TransitionHandle, type TransitionKind } from
 import './gate-bridge.css'
 
 /** 그 순간 들려주고 보여 줄 영어. play 는 말이 끝나면 풀린다 */
-export type SpokenLine = { text: string; play: () => Promise<void> }
+export type SpokenLine = { text: string; play: () => Promise<void>; /** 목소리가 나는 때(잰 것이 있으면). 뜻 장면의 몸짓을 여기에 맞춘다 */ voice?: () => VoiceWindow | null }
 export type PaperMomentProps = {
   name: MomentName
   assets: GateAssets

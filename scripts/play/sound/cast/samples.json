@@ -1,0 +1,1674 @@
+{
+ "made": "2026-12-28 37차 20:00 ⑤ 배역 견본",
+ "roles": {
+  "teacher": {
+   "voice": "marin",
+   "who": "선생님(낱말 · 문장 · 안내 · 물음 · 승급과 확인) · 전 섬 같은 목소리",
+   "why": "과녁(213~218Hz)에 가장 가까움: Speech 213Hz · Realtime 202Hz — 두 길에서 높이가 거의 같다"
+  },
+  "pip": {
+   "voice": "coral",
+   "who": "섬 1~3 이야기꾼(핍 · 아기자기)",
+   "why": "밝고 가벼운 결 · 선생님(marin)과 음색이 갈림"
+  },
+  "bix": {
+   "voice": "ash",
+   "who": "섬 4~5 이야기꾼(Bix · 탐험가)",
+   "why": "낮고 힘 있는 결 · 억양 폭 8.3반음"
+  },
+  "ren": {
+   "voice": "ballad",
+   "who": "섬 6 이야기꾼(Ren · 이야기꾼)",
+   "why": "억양 폭이 가장 넓음(10.5반음) · 들려주는 결"
+  },
+  "sea_calm": {
+   "voice": "sage",
+   "who": "열린 바다 — 잠 · 밤 · 자연 · 조용한 책",
+   "why": "부드럽고 느림(2.4낱말/초)"
+  },
+  "sea_play": {
+   "voice": "verse",
+   "who": "열린 바다 — 웃긴 · 놀이 · 동물 장난 책",
+   "why": "표정 있는 결"
+  },
+  "sea_quest": {
+   "voice": "echo",
+   "who": "열린 바다 — 모험 · 여행 · 탈것 책",
+   "why": "또렷한 남성 결 · 쉼이 분명"
+  },
+  "sea_fact": {
+   "voice": "shimmer",
+   "who": "열린 바다 — 앎(과학 · 몸 · 숫자 · 색) 책",
+   "why": "고르고 차분"
+  },
+  "sea_life": {
+   "voice": "alloy",
+   "who": "열린 바다 — 집 · 학교 · 가족 · 하루 책",
+   "why": "중립 · 친근"
+  },
+  "sea_tale": {
+   "voice": "cedar",
+   "who": "열린 바다 — 옛이야기 · 민담 · 단계 4 긴 이야기",
+   "why": "낮고 깊은 이야기 결"
+  }
+ },
+ "lines": [
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "basket",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/45f2939878b6da77557f.wav",
+   "ok": true,
+   "after": {
+    "pitch": 183,
+    "wps": 1.67,
+    "lufs": -17.8,
+    "seconds": 1.13
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/fa76d99ad957d952.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "splash",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/839dd999602b41eb9971.wav",
+   "ok": true,
+   "after": {
+    "pitch": 234,
+    "wps": 1.14,
+    "lufs": -17.8,
+    "seconds": 1.4
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/31d58043e5d08e03.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "summer",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/c86a54fc074fbc6ef875.wav",
+   "ok": true,
+   "after": {
+    "pitch": 202,
+    "wps": 2.08,
+    "lufs": -17.5,
+    "seconds": 1.03
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/e83664255c6963e9.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "Where is a butterfly?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/05a53cb1e2745ccf8277.wav",
+   "ok": true,
+   "after": {
+    "pitch": 183,
+    "wps": 2.44,
+    "lufs": -17,
+    "seconds": 2.14
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/9a305e3c2d34395f.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "Birds and butterflies are different.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/24eec562e6461a3de3ce.wav",
+   "ok": true,
+   "after": {
+    "pitch": 177,
+    "wps": 2.03,
+    "lufs": -17.4,
+    "seconds": 3.06
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/fe8a3daaa1fd89f2.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "Which animal eats meat?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/a2adb643e51e7e226a02.wav",
+   "ok": true,
+   "after": {
+    "pitch": 200,
+    "wps": 2.33,
+    "lufs": -17.1,
+    "seconds": 2.26
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/800a4f7a8cd19fb6.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "How many legs? Two!",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/bd6cd48ef147ff5f3a6f.wav",
+   "ok": true,
+   "after": {
+    "pitch": 237,
+    "wps": 2,
+    "lufs": -17.5,
+    "seconds": 2.55
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/b510fb2b05d5750e.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "Are the two the same?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/bb07b37d75a067818450.wav",
+   "ok": true,
+   "after": {
+    "pitch": 194,
+    "wps": 2.27,
+    "lufs": -17.1,
+    "seconds": 2.71
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/8eb2c7ec67d132b9.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "Four animals eat plants. The lion is different.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/42718c36f1e34a4e22a3.wav",
+   "ok": true,
+   "after": {
+    "pitch": 209,
+    "wps": 1.99,
+    "lufs": -17.4,
+    "seconds": 4.68
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/ae72175e097bd365.wav"
+  },
+  {
+   "group": "teacher",
+   "role": "teacher",
+   "voice": "marin",
+   "text": "How many fish here?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/teacher/8ac1164bf476c53fa2b7.wav",
+   "ok": true,
+   "after": {
+    "pitch": 224,
+    "wps": 2.02,
+    "lufs": -17.5,
+    "seconds": 2.5
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/gemini/d1b91fff95e87db7.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "pip",
+   "voice": "coral",
+   "text": "Horse eats banana trees.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/d46e9e2f9fc01b5c0535.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 188,
+    "wps": 1.79,
+    "lufs": -17.3,
+    "seconds": 2.8
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/8709cf4e-468e-4798-84bc-07c4f1a6661e/clear/3ee8875312d33c6eb2c7be4dab6a830f907c9c6846ed4cedb76810608b06227b.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "pip",
+   "voice": "coral",
+   "text": "There are shoes for all occasions.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/01f0b53a60b6715ea148.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 223,
+    "wps": 2,
+    "lufs": -17.4,
+    "seconds": 3.6
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a0879b4f-810c-470f-ac7d-037d25b54206/clear/274787ec3e3b1bc83ea4e3b81b47f3cdb6776ab6ab7c559c052c5f26b29d8907.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "pip",
+   "voice": "coral",
+   "text": "Why is the sky blue?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/4a51be9196499c291d95.wav",
+   "ok": true,
+   "mood": "curious",
+   "after": {
+    "pitch": 154,
+    "wps": 2.45,
+    "lufs": -17.6,
+    "seconds": 2.53
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/168bd317-f05d-4f35-945d-5dea82f77ae6/clear/30ae10fd6890ecad1d6fe8e4c787cdb7a10bb56b240fb14452ca221d8639143e.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "pip",
+   "voice": "coral",
+   "text": "How do you sleep, bird?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/4bde8293843599fb5ad2.wav",
+   "ok": true,
+   "mood": "calm",
+   "after": {
+    "pitch": 178,
+    "wps": 1.98,
+    "lufs": -17.6,
+    "seconds": 3.02
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/a8118d5cc711d9de65b2cb06b3a4a0552925063100220d6ab62783a2a077a154.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "pip",
+   "voice": "coral",
+   "text": "One day, Mr Sloth came to visit.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/f9bb8ad3aba2c0537201.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 211,
+    "wps": 2.06,
+    "lufs": -17.5,
+    "seconds": 3.9
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/74e3c76587351d773f7e98266cff37e4fe0c4d0e919f9cb5475106472fdafb83.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "bix",
+   "voice": "ash",
+   "text": "Duck can swim, but it cannot jump.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/898c7a53de0a9a7400ab.wav",
+   "ok": true,
+   "mood": "excited",
+   "after": {
+    "pitch": 122,
+    "wps": 2.24,
+    "lufs": -17.6,
+    "seconds": 3.62
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/915bceb9-b20f-436f-9f50-44a1c69f17ee/clear/eb5817527230c05462ec868f3173f791f336ce3b35306fd4e435bb6dc6adbfbc.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "bix",
+   "voice": "ash",
+   "text": "2 snails hear a croak,",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/f26b109abdffbd41a2e5.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 110,
+    "wps": 2.17,
+    "lufs": -17.2,
+    "seconds": 2.82
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/90a2a3b7c0bf5547397cf467eaf55861669015cc6615dea44a24ea731db8b667.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "bix",
+   "voice": "ash",
+   "text": "We like to visit Grandma’s village.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/d94be73cf4f879af9c61.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 102,
+    "wps": 2.21,
+    "lufs": -17.5,
+    "seconds": 3.24
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e4886200-0a88-4863-9324-b004f98238be/clear/9b7988572e7c54e1a9e84e249f7524c330d9eb97b6a0449de08fe69d894a0160.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "bix",
+   "voice": "ash",
+   "text": "Bird has two legs.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/fe402f52c580228cab48.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 132,
+    "wps": 2.38,
+    "lufs": -17.4,
+    "seconds": 2.27
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/d2955483-4c51-4176-89bd-f1f1feaae2d8/clear/da34603bac81719f97e2fbaca3114143e6b21b20ea7dfbd5e94a970c5897258f.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "bix",
+   "voice": "ash",
+   "text": "Miri likes to crunch her toast.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/bix/d2aa03ee36348bc8f805.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 130,
+    "wps": 2.29,
+    "lufs": -17.5,
+    "seconds": 3.15
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/8eac6478-452e-48ab-8373-567159745c22/clear/2be09f68bb06c5bc208ae197d8fafc039f55db8e78ecd4b521b7f94b0786c8f7.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "ren",
+   "voice": "ballad",
+   "text": "Cat on a TRIANGLE roof",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/a636c9629c5f343f4ae5.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 191,
+    "wps": 1.84,
+    "lufs": -17.5,
+    "seconds": 3.43
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/clear/19ed6bdff124690b2702c95409b46ab7b6d92d22bfb4a8107854dca7a1cc6fc7.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "ren",
+   "voice": "ballad",
+   "text": "A black cat is eating red meat.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/4ca51fb2bd424eca0e9d.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 143,
+    "wps": 2.32,
+    "lufs": -17.3,
+    "seconds": 3.52
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/fc28ca77adcd486ca633ff2841a384e0ff1133b8f46b37015cf729d4761688ee.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "ren",
+   "voice": "ballad",
+   "text": "Komal Ma’am is showing 1A Dance steps for Wednesday’s class play.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/7c930dca4f173083c95a.wav",
+   "ok": true,
+   "mood": "excited",
+   "after": {
+    "pitch": 158,
+    "wps": 2.12,
+    "lufs": -17.5,
+    "seconds": 5.72
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ac5eecf0-c1ce-440d-8b11-16725c042677/clear/559294c38e3c6d68d6c3779af20f4b553d6cd3a786fdf8a0e4af0592d5bebd70.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "ren",
+   "voice": "ballad",
+   "text": "I see a cat.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/17f5d4c1981b376fd9ef.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 196,
+    "wps": 2.3,
+    "lufs": -17.4,
+    "seconds": 2.24
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/77e24485f6e90cec269c6a4b536407a47fd15ec00fa5603101a523fd9a2e7924.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "ren",
+   "voice": "ballad",
+   "text": "When the last school bell rang, all the children laughed and screamed with joy.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/2a2044f22416e3476ea0.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 179,
+    "wps": 2.31,
+    "lufs": -17.6,
+    "seconds": 6.73
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e298f9cb-03f5-4cec-b11f-080a00207e40/clear/4608e34aae1eb164fd246cc42b73d6ac1dd77ad96d70120a0c021841b1020c96.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_calm",
+   "voice": "sage",
+   "text": "Only if you help me make it, eh?\"",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/ff5f90d982cbf3442736.wav",
+   "ok": true,
+   "mood": "curious",
+   "after": {
+    "pitch": 204,
+    "wps": 2.61,
+    "lufs": -17.1,
+    "seconds": 3.56
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/clear/639380720ff8cab79eac99f15123a29a45c6c6e471dd49bc7011f1d25d89212a.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_calm",
+   "voice": "sage",
+   "text": "My name is Jilly.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/97a16f9bb50d753b3b23.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 202,
+    "wps": 2.27,
+    "lufs": -17.4,
+    "seconds": 2.23
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/56f9b5d9e0e4e712c15a2542976bfa6c0cfecf0c83808ff9ce5c5f690f494e55.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_calm",
+   "voice": "sage",
+   "text": "I heard that Granddad is sick.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/92789d7e3f7df08b17b6.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 180,
+    "wps": 2.59,
+    "lufs": -17.3,
+    "seconds": 2.79
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/161650de-9cbc-4c32-a96b-98768c7badf7/clear/b683ca8a111c63e2a7e0bb9b8c505a1908a657d54c855b6b9e9532bef6e13d7a.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_calm",
+   "voice": "sage",
+   "text": "Thongdy asks his friends to go and play volleyball at the school playground.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/abb4adf7b1d68000afde.wav",
+   "ok": false,
+   "mood": "excited",
+   "after": {
+    "pitch": 185,
+    "wps": 2.32,
+    "lufs": -17.4,
+    "seconds": 6.09
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/3f1d245b-3f5e-462b-8444-6526800fa2cc/clear/197e8089ca012960dc3568b76b219e7bdd10e1f0d8853c9cb4607b2acefc787c.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_calm",
+   "voice": "sage",
+   "text": "Here is a brown bear.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/3d5ee3040bd062c94982.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 184,
+    "wps": 2.63,
+    "lufs": -17.2,
+    "seconds": 2.34
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0e5d5e97-072d-4c3c-9629-4596ab8cdf77/clear/be881cac19c8666623048bc525a05e52ca04806c6fa8b85c831b438ef7970289.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_play",
+   "voice": "verse",
+   "text": "Horse eats banana trees.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_play/3421d11a80c357a0ceca.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 169,
+    "wps": 2.08,
+    "lufs": -17.4,
+    "seconds": 2.45
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/8709cf4e-468e-4798-84bc-07c4f1a6661e/clear/3ee8875312d33c6eb2c7be4dab6a830f907c9c6846ed4cedb76810608b06227b.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_play",
+   "voice": "verse",
+   "text": "There are shoes for all occasions.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_play/0bf2bad8dac53d2524c5.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 146,
+    "wps": 2,
+    "lufs": -17.6,
+    "seconds": 3.51
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a0879b4f-810c-470f-ac7d-037d25b54206/clear/274787ec3e3b1bc83ea4e3b81b47f3cdb6776ab6ab7c559c052c5f26b29d8907.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_play",
+   "voice": "verse",
+   "text": "Why is the sky blue?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_play/9df8f769b0b19a7429bb.wav",
+   "ok": true,
+   "mood": "curious",
+   "after": {
+    "pitch": 145,
+    "wps": 2.63,
+    "lufs": -17.7,
+    "seconds": 2.42
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/168bd317-f05d-4f35-945d-5dea82f77ae6/clear/30ae10fd6890ecad1d6fe8e4c787cdb7a10bb56b240fb14452ca221d8639143e.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_play",
+   "voice": "verse",
+   "text": "How do you sleep, bird?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_play/b8503fe2d217e1f670ba.wav",
+   "ok": true,
+   "mood": "calm",
+   "after": {
+    "pitch": 150,
+    "wps": 2.23,
+    "lufs": -17.1,
+    "seconds": 2.72
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/a8118d5cc711d9de65b2cb06b3a4a0552925063100220d6ab62783a2a077a154.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_play",
+   "voice": "verse",
+   "text": "One day, Mr Sloth came to visit.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_play/09d03e42fc707eb79c2d.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 163,
+    "wps": 2.27,
+    "lufs": -17.5,
+    "seconds": 3.58
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/74e3c76587351d773f7e98266cff37e4fe0c4d0e919f9cb5475106472fdafb83.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_quest",
+   "voice": "echo",
+   "text": "Duck can swim, but it cannot jump.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_quest/cb0d8bcf1f2477c2ccad.wav",
+   "ok": true,
+   "mood": "excited",
+   "after": {
+    "pitch": 137,
+    "wps": 2.15,
+    "lufs": -17.5,
+    "seconds": 3.76
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/915bceb9-b20f-436f-9f50-44a1c69f17ee/clear/eb5817527230c05462ec868f3173f791f336ce3b35306fd4e435bb6dc6adbfbc.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_quest",
+   "voice": "echo",
+   "text": "2 snails hear a croak,",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_quest/d2a819616b8fa331ee76.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 120,
+    "wps": 2.43,
+    "lufs": -17.4,
+    "seconds": 2.6
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/90a2a3b7c0bf5547397cf467eaf55861669015cc6615dea44a24ea731db8b667.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_quest",
+   "voice": "echo",
+   "text": "We like to visit Grandma’s village.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_quest/0869bcafbecbfb32367c.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 106,
+    "wps": 2.26,
+    "lufs": -17.6,
+    "seconds": 3.2
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e4886200-0a88-4863-9324-b004f98238be/clear/9b7988572e7c54e1a9e84e249f7524c330d9eb97b6a0449de08fe69d894a0160.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_quest",
+   "voice": "echo",
+   "text": "Bird has two legs.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_quest/72da4f0dd5efa1c499c3.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 113,
+    "wps": 2.56,
+    "lufs": -17.5,
+    "seconds": 2.12
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/d2955483-4c51-4176-89bd-f1f1feaae2d8/clear/da34603bac81719f97e2fbaca3114143e6b21b20ea7dfbd5e94a970c5897258f.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_quest",
+   "voice": "echo",
+   "text": "Miri likes to crunch her toast.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_quest/162f34663d756e078e5d.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 135,
+    "wps": 2.61,
+    "lufs": -17.3,
+    "seconds": 2.83
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/8eac6478-452e-48ab-8373-567159745c22/clear/2be09f68bb06c5bc208ae197d8fafc039f55db8e78ecd4b521b7f94b0786c8f7.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "text": "Cat on a TRIANGLE roof",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_fact/ef158d411a0d4d549f17.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 176,
+    "wps": 2.58,
+    "lufs": -17.6,
+    "seconds": 2.63
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/clear/19ed6bdff124690b2702c95409b46ab7b6d92d22bfb4a8107854dca7a1cc6fc7.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "text": "A black cat is eating red meat.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_fact/3549eb275a321b8eaacf.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 146,
+    "wps": 2.63,
+    "lufs": -17.9,
+    "seconds": 3.17
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/fc28ca77adcd486ca633ff2841a384e0ff1133b8f46b37015cf729d4761688ee.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "text": "Komal Ma’am is showing 1A Dance steps for Wednesday’s class play.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_fact/9798ba26ca5334ee9ea3.wav",
+   "ok": true,
+   "mood": "excited",
+   "after": {
+    "pitch": 153,
+    "wps": 2.46,
+    "lufs": -17.4,
+    "seconds": 5.01
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ac5eecf0-c1ce-440d-8b11-16725c042677/clear/559294c38e3c6d68d6c3779af20f4b553d6cd3a786fdf8a0e4af0592d5bebd70.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "text": "I see a cat.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_fact/066e61fe35e21c0e04b6.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 158,
+    "wps": 3.33,
+    "lufs": -16.8,
+    "seconds": 1.74
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/77e24485f6e90cec269c6a4b536407a47fd15ec00fa5603101a523fd9a2e7924.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "text": "When the last school bell rang, all the children laughed and screamed with joy.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_fact/d26020da58bb2d962fff.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 158,
+    "wps": 2.59,
+    "lufs": -17.5,
+    "seconds": 5.92
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e298f9cb-03f5-4cec-b11f-080a00207e40/clear/4608e34aae1eb164fd246cc42b73d6ac1dd77ad96d70120a0c021841b1020c96.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_life",
+   "voice": "alloy",
+   "text": "Only if you help me make it, eh?\"",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_life/5391ae7bc13dce0b6e94.wav",
+   "ok": true,
+   "mood": "curious",
+   "after": {
+    "pitch": 161,
+    "wps": 2.84,
+    "lufs": -17.1,
+    "seconds": 3.34
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/clear/639380720ff8cab79eac99f15123a29a45c6c6e471dd49bc7011f1d25d89212a.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_life",
+   "voice": "alloy",
+   "text": "My name is Jilly.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_life/a3548b433efc9d53597d.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 143,
+    "wps": 2.6,
+    "lufs": -17.2,
+    "seconds": 2.04
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/56f9b5d9e0e4e712c15a2542976bfa6c0cfecf0c83808ff9ce5c5f690f494e55.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_life",
+   "voice": "alloy",
+   "text": "I heard that Granddad is sick.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_life/6d10d6fa38245c533eaf.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 144,
+    "wps": 2.7,
+    "lufs": -17.3,
+    "seconds": 2.73
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/161650de-9cbc-4c32-a96b-98768c7badf7/clear/b683ca8a111c63e2a7e0bb9b8c505a1908a657d54c855b6b9e9532bef6e13d7a.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_life",
+   "voice": "alloy",
+   "text": "Thongdy asks his friends to go and play volleyball at the school playground.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_life/df209a33977a8c612918.wav",
+   "ok": false,
+   "mood": "excited",
+   "after": {
+    "pitch": 141,
+    "wps": 2.72,
+    "lufs": -17.5,
+    "seconds": 5.39
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/3f1d245b-3f5e-462b-8444-6526800fa2cc/clear/197e8089ca012960dc3568b76b219e7bdd10e1f0d8853c9cb4607b2acefc787c.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_life",
+   "voice": "alloy",
+   "text": "Here is a brown bear.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_life/a1cc671cacc6270fe3b8.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 153,
+    "wps": 2.72,
+    "lufs": -17.5,
+    "seconds": 2.4
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0e5d5e97-072d-4c3c-9629-4596ab8cdf77/clear/be881cac19c8666623048bc525a05e52ca04806c6fa8b85c831b438ef7970289.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "text": "Horse eats banana trees.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_tale/f343e2afdfe4fca70a8a.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 143,
+    "wps": 2.27,
+    "lufs": -17.2,
+    "seconds": 2.29
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/8709cf4e-468e-4798-84bc-07c4f1a6661e/clear/3ee8875312d33c6eb2c7be4dab6a830f907c9c6846ed4cedb76810608b06227b.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "text": "There are shoes for all occasions.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_tale/04273aeb5eac93747d77.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 141,
+    "wps": 2.48,
+    "lufs": -17.3,
+    "seconds": 2.95
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a0879b4f-810c-470f-ac7d-037d25b54206/clear/274787ec3e3b1bc83ea4e3b81b47f3cdb6776ab6ab7c559c052c5f26b29d8907.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "text": "Why is the sky blue?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_tale/43386eda9937be427067.wav",
+   "ok": true,
+   "mood": "curious",
+   "after": {
+    "pitch": 150,
+    "wps": 2.72,
+    "lufs": -17.3,
+    "seconds": 2.38
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/168bd317-f05d-4f35-945d-5dea82f77ae6/clear/30ae10fd6890ecad1d6fe8e4c787cdb7a10bb56b240fb14452ca221d8639143e.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "text": "How do you sleep, bird?",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_tale/0fc4c9ba86cf241e9e1f.wav",
+   "ok": true,
+   "mood": "calm",
+   "after": {
+    "pitch": 177,
+    "wps": 2.78,
+    "lufs": -17.5,
+    "seconds": 2.35
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/a8118d5cc711d9de65b2cb06b3a4a0552925063100220d6ab62783a2a077a154.wav"
+  },
+  {
+   "group": "narrator",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "text": "One day, Mr Sloth came to visit.",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_tale/2207022509a4b936cb9c.wav",
+   "ok": true,
+   "mood": "plain",
+   "after": {
+    "pitch": 141,
+    "wps": 2.61,
+    "lufs": -17.2,
+    "seconds": 3.27
+   },
+   "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/74e3c76587351d773f7e98266cff37e4fe0c4d0e919f9cb5475106472fdafb83.wav"
+  }
+ ],
+ "books": [
+  {
+   "book_id": "f002e755-5ab0-4b01-9c58-96f370e257c4",
+   "title": "Animal Homes",
+   "role": "pip",
+   "voice": "coral",
+   "island": 1,
+   "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/book/4a85b53c1b62c4578564.wav",
+   "sentences": [
+    {
+     "page": 1,
+     "text": "I see a cat.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/77e24485f6e90cec269c6a4b536407a47fd15ec00fa5603101a523fd9a2e7924.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/beea1a57961cc8fe1a13.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 1,
+     "text": "I see a box.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/0d57a45f2489cf18c1913249664d5ef3b28fc739a001c5ff8d309ea9f0e96edd.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/8ca81207d644cc75ef20.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 2,
+     "text": "I see a bird.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/5d89aaa4c2090d896fe1e0df01594d42e9db08f49b3249b1e74233763a4d976b.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/16b8668e4f76fa5ed4f2.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 2,
+     "text": "I see a tree.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/c8083c90990806d7aef4b4b14967ee520caf7de1e42fd694710087e475324297.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/babe977306b1e32f4af2.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 3,
+     "text": "I see a fish.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/4ed3fe93c7c09c96bc4d7750a572aad2f8fdaf3f2ecf37628399177f90742fac.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/959ae0af67a9579e78df.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 3,
+     "text": "I see water.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/129eb0a69cd036bf02eb817dc0014ad23dfa65ac58122fe6a713b02f0aba8e81.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/0f03f68a112eb94518a9.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 4,
+     "text": "I see a dog.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/eb7992bfa48145786de6d0e002db0c41f67e274826895c25e42e88a3d64c55ee.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/24bd1542cbdbfd52ef17.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 4,
+     "text": "I see a bed.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/a45e9a355c706a097d838fdb0cd0c2e9c2b0c2584f2eb0da0a7148b27a4a86b1.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/16e2c57c9bc5d19a63a0.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "coral"
+    },
+    {
+     "page": 5,
+     "text": "I see a mouse.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/4544f87fa1e79c4880879b385b3d95a97f91250c2d32a6d6377d6c51178668e0.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/0eafdc0c08cdea74caed.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 5,
+     "text": "I see a shoe.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/404fff912ab981417e857c279a1c7872d467eb55e641965fa5f3f7be10e5cc03.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/13b9fa8a1d30ff0b1843.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "coral"
+    },
+    {
+     "page": 6,
+     "text": "A cow and a horse!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/f002e755-5ab0-4b01-9c58-96f370e257c4/clear/b378d69a7d5a23f4034585ef5b031aa2e9848aa25eafd6304659858f0e6700dc.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/pip/b2ff2c3c9a8ba7443861.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "coral"
+    }
+   ]
+  },
+  {
+   "book_id": "6faeac0f-62ab-4cc1-897f-e349681fed23",
+   "title": "Who Is in My Story?",
+   "role": "ren",
+   "voice": "ballad",
+   "island": 6,
+   "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/book/d984ee7caa8569837cd2.wav",
+   "sentences": [
+    {
+     "page": 1,
+     "text": "Who is in my story?",
+     "note": "girl",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/8929ccd252e26544c567.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "ballad"
+    },
+    {
+     "page": 1,
+     "text": "Here is a girl.",
+     "note": "girl",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/c57c49b4717b019db913.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 1,
+     "text": "She wants to go to the desert.",
+     "note": "girl",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/9d4ee8e206a3f294d2e0.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 2,
+     "text": "Here is a clock.",
+     "note": "clock",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/0e1b83e4f37e4d59396d.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 2,
+     "text": "Tap, tap!",
+     "note": "clock",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/0620cc76c98afc0de189.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "ballad"
+    },
+    {
+     "page": 2,
+     "text": "Can this clock ring an alarm?",
+     "note": "clock",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/83280f6fed52a8be553f.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "ballad"
+    },
+    {
+     "page": 3,
+     "text": "The girl and the clock are in my story.",
+     "note": "girl clock",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/1789c84301770441fe08.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 3,
+     "text": "I hope the alarm can wake her up.",
+     "note": "girl clock",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/5ec9df98011d899c5b44.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 4,
+     "text": "Who is in my story now?",
+     "note": "camel",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/d6b77e6a321f479f992f.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "ballad"
+    },
+    {
+     "page": 4,
+     "text": "Here is a camel.",
+     "note": "camel",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/74a1d6122a823cf96fd4.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 4,
+     "text": "I think it can walk in the desert.",
+     "note": "camel",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/f0e994fb686c778c094b.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 5,
+     "text": "Look at the sun.",
+     "note": "sun",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/feeddaea2a31d164bc43.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 5,
+     "text": "I think the desert is very hot.",
+     "note": "sun",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/1b4da5f44639a663752e.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 6,
+     "text": "I hope the camel can bend down.",
+     "note": "camel",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/5b19cb2e9a08d5f8ee0c.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 6,
+     "text": "The girl wants to sit in its shadow.",
+     "note": "camel",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/d54a7776b01419e20fdc.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 7,
+     "text": "Here is a table.",
+     "note": "table",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/c350eb903aa33288571f.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 7,
+     "text": "Do we need furniture in the desert?",
+     "note": "table",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/4283ee753abc7fd57bab.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "ballad"
+    },
+    {
+     "page": 7,
+     "text": "No!",
+     "note": "table",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/1ea35dbeacc00752dc8c.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "ballad"
+    },
+    {
+     "page": 8,
+     "text": "Who is this?",
+     "note": "cat",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/6b8a4c843bebbd2e6a20.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "ballad"
+    },
+    {
+     "page": 8,
+     "text": "It is a cat.",
+     "note": "cat",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/abe7f91de908353f7972.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 8,
+     "text": "Can the cat come too?",
+     "note": "cat",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/33f6abab0bddaba6035a.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "ballad"
+    },
+    {
+     "page": 9,
+     "text": "Who is in my story now?",
+     "note": "girl cat",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/d6b77e6a321f479f992f.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "ballad"
+    },
+    {
+     "page": 9,
+     "text": "I see a girl and a cat.",
+     "note": "girl cat",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/d0531835032f2ecb505f.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "ballad"
+    },
+    {
+     "page": 10,
+     "text": "Tap, tap!",
+     "note": "dog",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/0620cc76c98afc0de189.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "ballad"
+    },
+    {
+     "page": 10,
+     "text": "Who is at the door?",
+     "note": "dog",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/49b190925ffbe72750d2.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "ballad"
+    },
+    {
+     "page": 10,
+     "text": "I think it is a dog!",
+     "note": "dog",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/ren/31fe3ae181111cd11fa3.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "ballad"
+    }
+   ]
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "title": "Sleepy Mr Sloth",
+   "role": "sea_calm",
+   "voice": "sage",
+   "island": null,
+   "whole": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/book/606d87bb4790661c020f.wav",
+   "sentences": [
+    {
+     "page": 1,
+     "text": "One day, Mr Sloth came to visit.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/74e3c76587351d773f7e98266cff37e4fe0c4d0e919f9cb5475106472fdafb83.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/230ea75493c346f00c43.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "sage"
+    },
+    {
+     "page": 1,
+     "text": "He said: I’m sleepy!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/c0f0e56b87d43ee430754c65e6211ff7b33d88ab2237efcb966c25de8e53b17b.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9f1ed14b41befc50e853.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 1,
+     "text": "I need a good branch for a bed!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/972813283901b8591faf87950591640926a57f4b5ecee5aa029afd26d82aeef4.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/aac60093c510a4a52d99.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "sage"
+    },
+    {
+     "page": 2,
+     "text": "I’m quite good at climbing.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/decafb3da4026ad2faacd86cf965647b09bd0959d18525e991a8163b3ee097f2.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/c70b8ee7de00b5ed9bb5.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "sage"
+    },
+    {
+     "page": 2,
+     "text": "I know how to swing.",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/b5669dce9e12e6b9e069.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "sage"
+    },
+    {
+     "page": 2,
+     "text": "But sleeping’s my favourite, favourite thing!",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/ee8c3ecac6184a2ff78f.wav",
+     "ok": false,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 3,
+     "text": "This branch looks lovely!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/923b66194c52b229e5fc.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 3,
+     "text": "I think I’ll sleep here.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/332c0daba8cb7ec35b83.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "sage"
+    },
+    {
+     "page": 3,
+     "text": "And you?",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9e5c870741aeb44c18fc.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "sage"
+    },
+    {
+     "page": 3,
+     "text": "Don’t you think that’s a splendid idea?",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9e3d1001598ad8a5d538.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "sage"
+    },
+    {
+     "page": 4,
+     "text": "Oh no, Mr Sloth!",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/752de0dc77bba58e0193.wav",
+     "ok": true,
+     "mood": "surprise",
+     "voice": "sage"
+    },
+    {
+     "page": 4,
+     "text": "A giraffe’s eating there!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/5ae5f2e999e52e3b30da6741a9317cb42d8b101a76b3fb4bc8bbadb7300dce9a.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/5cb7bedbcc51b34112e3.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 4,
+     "text": "He might think you’re lunch and start nibbling your hair!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/27b58fe33d9f064895df59d93110c21417ecb38112a1b3026b7f771848a407cb.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/be5522a09d298c01f598.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 5,
+     "text": "This branch looks lovely!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/923b66194c52b229e5fc.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 5,
+     "text": "I think I’ll sleep here.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/332c0daba8cb7ec35b83.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "sage"
+    },
+    {
+     "page": 5,
+     "text": "And you?",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9e5c870741aeb44c18fc.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "sage"
+    },
+    {
+     "page": 5,
+     "text": "Don’t you think that’s a splendid idea?",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9e3d1001598ad8a5d538.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "sage"
+    },
+    {
+     "page": 6,
+     "text": "Oh no, Mr Sloth!",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/752de0dc77bba58e0193.wav",
+     "ok": true,
+     "mood": "surprise",
+     "voice": "sage"
+    },
+    {
+     "page": 6,
+     "text": "There’s a beehive right there!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/55820df46923a9c972bb770d5c55f3a94a08ed598430cc487a804113880e6350.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/65165c73aa19d1ca13ba.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 6,
+     "text": "You’ll never get sleep with those bees everywhere!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/0ce3d25365e9ce02893581a5add62498388311556894526d3b629e92cddac223.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/cb4a88e55ca335395a48.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "sage"
+    },
+    {
+     "page": 7,
+     "text": "This branch looks lovely!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/923b66194c52b229e5fc.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 7,
+     "text": "I think I’ll sleep here.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/332c0daba8cb7ec35b83.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "sage"
+    },
+    {
+     "page": 7,
+     "text": "And you?",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9e5c870741aeb44c18fc.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "sage"
+    },
+    {
+     "page": 7,
+     "text": "Don’t you think that’s a splendid idea?",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9e3d1001598ad8a5d538.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "sage"
+    },
+    {
+     "page": 8,
+     "text": "Oh no, Mr Sloth, that’s a snake over there!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/8326726a77c01c798a3ae37a9ec1780e8bbacb7411489574a98f6ed5aec9e36f.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/14942f510c669a7e7eeb.wav",
+     "ok": true,
+     "mood": "surprise",
+     "voice": "sage"
+    },
+    {
+     "page": 8,
+     "text": "Not a branch!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/337ff177b419f02c16d3025a60ec874aa0fb1878b645e93bc123b6fec382b1c8.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/b2f4c95e38e93048b4ae.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 8,
+     "text": "Poor old snake.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/d804ad818c7a8bca323e17c78dcbd3fe3bbe9b7827d262118dfaf48bb3f58a53.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/81ad937008f1801eb428.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "sage"
+    },
+    {
+     "page": 8,
+     "text": "You gave him quite a scare.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/8fad4f4300835ba3d1b8aeb6a5482998a8ed2842ab83e182ad6a3fcc620b28cf.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/4388a6594fe98b03d1b0.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "sage"
+    },
+    {
+     "page": 9,
+     "text": "This branch looks lovely!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/923b66194c52b229e5fc.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 9,
+     "text": "I think I’ll sleep here.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/332c0daba8cb7ec35b83.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "sage"
+    },
+    {
+     "page": 9,
+     "text": "And you?",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9e5c870741aeb44c18fc.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "sage"
+    },
+    {
+     "page": 9,
+     "text": "Don’t you think that’s a splendid idea?",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/9e3d1001598ad8a5d538.wav",
+     "ok": true,
+     "mood": "curious",
+     "voice": "sage"
+    },
+    {
+     "page": 10,
+     "text": "Oh no, Mr Sloth!",
+     "gemini": null,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/752de0dc77bba58e0193.wav",
+     "ok": true,
+     "mood": "surprise",
+     "voice": "sage"
+    },
+    {
+     "page": 10,
+     "text": "There’s a bird squawking there!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/cf4aeead7787c0d10c1fac7b93f71a933f796439fce4c6a0809bc08c24e8a960.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/bb7b773993aa47377637.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 10,
+     "text": "You’ll never get sleep with that noise in the air!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/6af350228df3f3a7492dccb42c86d08700f24b2f99eb6399f32317fab0088f38.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/abe634847f0bd258928b.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "sage"
+    },
+    {
+     "page": 11,
+     "text": "Try climb one more branch, Mr Sloth!",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/d5c5d0176cc49078789a9ec171f9cc82974aec6f20de3a56c21c4c78f6bd28c7.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/29b28d9a6305fbb6793a.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    },
+    {
+     "page": 11,
+     "text": "they all said.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/c2f9e4a1d7165d39cb99f698054e69c51abde7605554420393ed4778672ec9e4.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/393783d97655ca5641db.wav",
+     "ok": true,
+     "mood": "plain",
+     "voice": "sage"
+    },
+    {
+     "page": 11,
+     "text": "And that branch was just the right one for his bed.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/2c7806572f0e8149bab2ddcd3f1168b3de91e5eeb223320db146f4c95f4c275d.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/ad3490d1f9a8dd668699.wav",
+     "ok": true,
+     "mood": "calm",
+     "voice": "sage"
+    },
+    {
+     "page": 12,
+     "text": "The bird and the snake, the giraffe and each bee were happy to have Mr Sloth in their tree.",
+     "gemini": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/f76a9ab48ea5f768b3693d5dbda11532eb00b614a89d5d677198113aa0426908.wav",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast-sample/sea_calm/d87707988c0796987f7a.wav",
+     "ok": true,
+     "mood": "excited",
+     "voice": "sage"
+    }
+   ]
+  }
+ ],
+ "usd_est": 0.096,
+ "ok": {
+  "lines": "53/55",
+  "book_sentences": "75/76"
+ }
+}

@@ -1,0 +1,17 @@
+/* apps/web/src/components/kids/papercut/motion/day/screen-fit.css — 활동 화면을 아주 낮은 화면과 아주 넓은 화면에 맞춘다. 보통 패드(1180×820 · 1366×1024)에는 아무것도 하지 않는다.
+   쓰는 법: KidsApp.tsx 에서 paper-activity-stage.css 다음에 이 파일을 한 줄 import */
+/* 전화기를 눕힌 화면(높이 480 아래): 활동 화면을 한 묶음으로 줄여 잘리지 않게. 누를 곳은 44px 을 지킨다 */
+@media (max-height: 480px) and (orientation: landscape) {
+  .pc-root .kids-world.kids-course.pc-course[data-scene] { zoom: .7; height: calc(100svh / .7) !important; min-height: 0 !important; }
+  .pc-root .pc-course :is(.pc-activity-stage, .pc-tiles-stage, img[class*='-stage'][data-game-layer]):not(.pb-stage) { width: calc(100vw / .7) !important; height: calc(100svh / .7) !important; max-width: none; }
+  .pc-root .kids-world.pc-course .kids-trace-scene .kids-trace-pad { width: 332px !important; max-height: 250px !important; } /* 다음 단추까지 한 화면에 */
+  .pc-root .pb-scene { min-height: 0; height: 100%; }
+  .pc-root .pb-scene[data-art-on='on'] { --pb-w: min(60cqw, 84cqh); --pb-top: 17cqh; }
+  .pc-root .pb-scene[data-art-on='on'][data-book-art='story'] { --pb-w: min(64cqw, 92cqh); --pb-top: 17cqh; }
+  .pc-root .pc-course .kids-build-pieces button, .pc-root .pc-course .kids-choices button.kids-answer { min-height: 64px !important; }
+}
+/* 아주 넓은 화면(배율 1 의 2560×1600 따위): 글자와 단추가 콩알만 해지지 않게 같은 묶음을 키운다 */
+@media (min-width: 1900px) and (min-height: 1100px) and (orientation: landscape) {
+  .pc-root .kids-world.kids-course.pc-course[data-scene] { zoom: 1.65; height: calc(100svh / 1.65) !important; }
+  .pc-root .pc-course :is(.pc-activity-stage, .pc-tiles-stage, img[class*='-stage'][data-game-layer]):not(.pb-stage) { width: calc(100vw / 1.65) !important; height: calc(100svh / 1.65) !important; max-width: none; }
+}

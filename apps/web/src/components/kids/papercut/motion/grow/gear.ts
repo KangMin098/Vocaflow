@@ -7,7 +7,7 @@ import type { SceneContext } from '../PixiStage'
 import atlas from './gear-atlas.json'
 import type { Who } from './cast'
 import { growthNow, wornKeepsakes, type Keepsake } from './growth'
-import { fitGear, onPart, pinGear, STAGES, type Stage } from './stages'
+import { fitGear, frameData, onPart, pinGear, type Body, type Stage } from './stages'
 
 export const GEAR_ATLAS = '/kids/papercut/grow/gear-atlas.webp'
 export type GearPiece = keyof typeof atlas.pieces
@@ -32,7 +32,7 @@ export function looseKeepsake(PIXI: SceneContext['PIXI'], sheet: Texture, k: Kee
 /** 한가운데서 가장 긴 쪽(조립 판) */
 export const KEEPSAKE_SIZE: Readonly<Record<Keepsake, number>> = { conch: 300, pencil: 600, bell: 182, bag: 262, cap: 850, cape: 1030 }
 
-type Rig = { view: Container; joint: (n: string) => Container; /** 지금 입고 있는 몸의 단계 */ stage: () => Stage; who: () => Who; /** 모자를 쓰면 제 모자나 볏을 감춘다 */ hat: (on: boolean) => void; data: { parts: Record<string, { joint: number[] }> } }
+type Rig = { view: Container; joint: (n: string) => Container; /** 지금 입고 있는 몸의 단계 */ stage: () => Stage; /** 지금의 뼈대 */ body: () => Body; who: () => Who; /** 모자를 쓰면 제 모자나 볏을 감춘다 */ hat: (on: boolean) => void; data: { parts: Record<string, { joint: number[] }> } }
 export type Worn = {
   /** 프레임마다 한 번: 몸이 움직인 만큼 매달린 것이 늦게 따라온다 */ sway: () => void
   /** 지니는 것을 바꾼다 */ wear: (list: readonly Keepsake[]) => void
@@ -44,16 +44,16 @@ export type Worn = {
 export function wearGear(PIXI: SceneContext['PIXI'], rig: Rig, first: readonly Keepsake[] = wornKeepsakes(growthNow().islandsDone)): Worn {
   let on: { k: Keepsake; box: Container; hang: { c: Container; spring: Spring; by: number }[] }[] = [], list: readonly Keepsake[] = [], gone = false, heard = false
   const size = new Map<Keepsake, number>(), was = { x: 0, y: 0, r: 0, first: true }
-  const spot = (joint: string, x: number, y: number) => { const st = rig.stage(); if (st > 1 && joint === 'body') { const j = STAGES[st as 2 | 3].joint.body; return { x: x - j[0], y: y - j[1] } } const [px, py] = onPart(st, joint, x, y); return { x: px, y: py } }
+  const spot = (joint: string, x: number, y: number) => { const st = rig.body(), S = frameData(st); if (S && joint === 'body') { const j = S.joint.body; return { x: x - j[0], y: y - j[1] } } const [px, py] = onPart(st, joint, x, y); return { x: px, y: py } }
   const build = (sheet: Texture) => {
     for (const o of on) for (const c of [o.box, ...o.hang.map(h => h.c)]) if (!c.destroyed) c.destroy({ children: true })
-    on = []; rig.hat(list.some(k => GEAR[k].hides === 'beanie'))
+    on = []; const hung = frameData(rig.body()) !== null /* 둘째 · 셋째 무리는 이마(물안경 · 띠 · 보석)와 볏이 그 아이다: 모자는 쓰지 않고 가방에 건다 */; rig.hat(!hung && list.some(k => GEAR[k].hides === 'beanie'))
     for (const k of list) {
       const g = GEAR[k], made = { k, box: new PIXI.Container(), hang: [] as { c: Container; spring: Spring; by: number }[] }
       for (const n of [...g.pieces, ...(rig.who() === 'pip' ? g.keep ?? [] : [])]) {
-        const p = PIECES[n], s: Sprite = new PIXI.Sprite(gearTexture(PIXI, sheet, n)), f = fitGear(rig.stage(), n), at = spot(p.joint, f.x, f.y); s.anchor.set(0.5); s.scale.set(f.sx / atlas.scale, f.sy / atlas.scale)
+        const at_ = n === 'cap' && hung, p = at_ ? { ...PIECES[n], joint: 'body', z: PIECES.bag.z + 1 } : PIECES[n], s: Sprite = new PIXI.Sprite(gearTexture(PIXI, sheet, n)), f = fitGear(rig.body(), n), at = spot(p.joint, f.x, f.y); s.anchor.set(0.5); s.scale.set(f.sx / atlas.scale, f.sy / atlas.scale)
         const holder = new PIXI.Container(); holder.zIndex = p.z
-        if (g.swing?.of.includes(n)) { const q = pinGear(rig.stage(), n, g.swing.at), pin = spot(p.joint, q[0], q[1]); holder.position.set(pin.x, pin.y); s.position.set(at.x - pin.x, at.y - pin.y); made.hang.push({ c: holder, spring: new Spring(0, { stiffness: g.swing.soft, damping: g.swing.soft ** 0.5 * 0.55 }), by: g.swing.by }) } else { holder.position.set(at.x, at.y) }
+        if (g.swing?.of.includes(n)) { const q = pinGear(rig.body(), n, g.swing.at), pin = spot(p.joint, q[0], q[1]); holder.position.set(pin.x, pin.y); s.position.set(at.x - pin.x, at.y - pin.y); made.hang.push({ c: holder, spring: new Spring(0, { stiffness: g.swing.soft, damping: g.swing.soft ** 0.5 * 0.55 }), by: g.swing.by }) } else { holder.position.set(at.x, at.y) }
         holder.addChild(s); holder.label = `gear-${k}`; rig.joint(p.joint).addChild(holder); if (!made.hang.some(h => h.c === holder)) made.hang.push({ c: holder, spring: new Spring(0), by: 0 })
       }
       on.push(made)

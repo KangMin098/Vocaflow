@@ -128,8 +128,8 @@ const MOVES: Readonly<Record<MoveWord, (K: Kit) => Move>> = {
   },
   drink: K => {
     const { d } = K, P = d.pip, cup = cutter<keyof typeof mealAtlas.frames>(K.ctx.PIXI, K.tex(K.A.meal), mealAtlas)('juice', 0.5, 0.5), own = shadow(K.ctx, 100), k0 = cup.scale.x * (150 / 352) * mealAtlas.scale; woods(K, [[190, 'crownA', 0.74], [1110, 'pine', 0.8]]); own.position.set(640, GROUND + 3); d.world.addChild(own, P.view, cup)
-    return { draw: q => { const near = q.n ? EASE.inOut(clamp(q.k / 0.26)) * (1 - EASE.inOut(clamp((q.k - 0.7) / 0.3))) : 0, gulp = near > 0.9 && !d.still ? Math.sin(q.t * 13) : 0, ax = lerp(966, 900, near), ay = lerp(1235, 965, near); P.view.position.set(640, GROUND); P.joint('head').rotation += 0.07 * near; for (const s of ['l', 'r'] as const) { P.front(`arm-upper-${s}`, true); P.reach(s, ax + (s === 'l' ? -96 : 96), ay + 60, s === 'l' ? -1 : 1) }
-      cup.position.set(640 + (ax - 963) * U, GROUND + (ay - 1760) * U); cup.scale.set(k0); cup.rotation = 0.62 * near + 0.02 * gulp; if (near > 0.8) { P.eyes(false); P.mouth('mouthSmile') } else if (q.n && q.k > 0.8) P.mouth('mouthOpen') } }
+    return { draw: q => { const near = q.n ? EASE.inOut(clamp(q.k / 0.26)) * (1 - EASE.inOut(clamp((q.k - 0.7) / 0.3))) : 0, gulp = near > 0.9 && !d.still ? Math.sin(q.t * 13) : 0, ax = lerp(966, 900, near), ay = lerp(1235, P.stage() === 1 ? 965 : 1035, near); P.view.position.set(640, GROUND); P.joint('head').rotation += 0.07 * near; for (const s of ['l', 'r'] as const) { P.front(`arm-upper-${s}`, true); P.reach(s, ax + (s === 'l' ? -96 : 96), ay + 60, s === 'l' ? -1 : 1) }
+      const c = P.spot(ax, ay); cup.position.set(640 + c.x, GROUND + c.y); cup.scale.set(k0); cup.rotation = 0.62 * near + 0.02 * gulp; if (near > 0.8) { P.eyes(false); P.mouth('mouthSmile') } else if (q.n && q.k > 0.8) P.mouth('mouthOpen') } }
   },
 }
 

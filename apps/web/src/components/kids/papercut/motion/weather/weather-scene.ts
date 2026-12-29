@@ -5,6 +5,7 @@ import type { Container, Sprite, Texture } from 'pixi.js'
 import { fitStage } from '../castle/gate-scene'
 import { pipMaker } from '../castle/pip-actor'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
+import { paced } from '../voice-window'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import { artFoot } from '../machine/machine-scene'
@@ -12,6 +13,7 @@ import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { makeWeatherKit } from './parts'
 import sequences from './weather-sequences.json'
+import { grounded, groundPair } from '../world/ground'
 
 export type WeatherAssets = { atlas: string; sky: string; field: string; snowField: string; pipSheet: string; pipSit: string; pipCheer: string }
 export const WEATHER_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
@@ -32,12 +34,12 @@ export const THING = { x: 800, stop: 590, back: 452 } as const
 
 export async function buildWeatherScene(ctx: SceneContext, io: ShellIO, input: WeatherInput): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, W = input.word, urls = [A.atlas, A.sky, A.field, ...(W === 'snow' ? [A.snowField] : []), A.pipSheet, A.pipSit, A.pipCheer, ...(input.picture ? [input.picture] : [])]
+  const W = input.word, A = W === 'snow' ? input.assets : grounded(input.assets), urls = [A.atlas, A.sky, A.field, ...(W === 'snow' ? [A.snowField] : []), A.pipSheet, A.pipSit, A.pipCheer, ...(input.picture ? [input.picture] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(61), kit = makeWeatherKit(PIXI, tex(A.atlas))
   // 하늘 그림(1500×900)과 들판(380줄부터)은 같은 자리에 겹친다. 해·달은 그 사이에서 뜬다
-  const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)), white = W === 'snow' ? new PIXI.Sprite(tex(A.snowField)) : null
-  sky.anchor.set(0.5, 0.62); for (const f of [field, white]) if (f) f.anchor.set(0.5, (558 - 380) / 520)
+  const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field)), white = W === 'snow' ? new PIXI.Sprite(tex(A.snowField)) : null
+  if (white) white.anchor.set(0.5, (558 - 380) / 520)
   const high = new PIXI.Container(), world = new PIXI.Container(), back = new PIXI.Container(), actors = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
   root.addChild(sky, high, field); if (white) { white.alpha = 0; root.addChild(white) } root.addChild(world); world.addChild(back, actors, front, fx)
   const put = <T extends Container>(to: Container, s: T, x: number, y: number) => { s.position.set(x, y); to.addChild(s); return s }
@@ -181,7 +183,7 @@ export async function buildWeatherScene(ctx: SceneContext, io: ShellIO, input: W
       pip.tick(dt, now); shade.alpha = Math.max(0.25, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.scale.set(b.s.scale.x * (1 + b.grow * dt)); b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },
-    play(name, hooks) { return new Promise<void>(res => { const q = WEATHER_SEQUENCES[name as WeatherName]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(name, hooks) { return new Promise<void>(res => { const q = WEATHER_SEQUENCES[name as WeatherName]; if (!q) { res(); return } player = new SequencePlayer(paced(q, io.voice?.()), (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

@@ -11,6 +11,7 @@ import { fitStage } from '../castle/gate-scene'
 import { SequencePlayer, type PartSpec, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, Spring, type Feature } from '../core'
+import { isCut } from '../cuts'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { GEAR_ATLAS, KEEPSAKE_SIZE, looseKeepsake } from '../grow/gear'
@@ -18,8 +19,11 @@ import { castSheet } from '../grow/cast'
 import { groupAt, growthNow, KEEPSAKES, leadOf, wornKeepsakes, type Keepsake } from '../grow/growth'
 import { seatOf } from '../grow/stages'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
+import { moveArm, moveReach } from '../grow/stances'
 import { PIP_AT, pipRig } from '../rig/pip-rig'
+import { airNow, fallOf, gradeOf, isDark, ISLE6_LIGHTS, orbOf, soften, worldTier } from './air'
 import { CLOUDS } from './island-scene'
+import { seaArt } from './sea-art'
 import sequences from './passage-sequences.json'
 
 export type PassageKind = 'leave' | 'arrive' | 'sea'
@@ -58,8 +62,11 @@ function lightArt(PIXI: SceneContext['PIXI']) {
   return { beam, glow, rays, destroy: () => { for (const t of [beam, glow, rays]) t.destroy(true) } }
 }
 
+/** 단계 2 · 3 의 깊이: 먼 섬 띠는 천천히, 앞의 바위는 빨리 지나간다 */
+export const LANES = { far: 0.34, near: 1.62 } as const
+
 export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: { assets: PassageAssets; kind: PassageKind; from?: string; to: string; /** 떠난 장면에 바로 이어질 때: 배가 이미 그 자리에 있다 */ berthed?: boolean; gift?: Gift }): Promise<ShellHandle> {
-  const { PIXI, root, size, reduced } = ctx, A = input.assets, kind = input.kind, urls = [A.bg, ...A.waves, ...A.clouds, A.boat, A.pip, A.flag, input.to, ...(kind === 'leave' && input.from ? [input.from] : []), ...(kind === 'sea' ? [A.mound] : []), ...(input.gift ? ['still' in input.gift.giver ? input.gift.giver.still : input.gift.giver.atlas] : [])]
+  const { PIXI, root, size, reduced } = ctx, A0 = input.assets, tier = worldTier(), more = seaArt(A0.bg, tier), A = { ...A0, bg: more.bg ?? A0.bg, waves: more.waves ?? A0.waves }, air = airNow(), kind = input.kind, urls = [...more.extra, A.bg, ...A.waves, ...A.clouds, A.boat, A.pip, A.flag, input.to, ...(kind === 'leave' && input.from ? [input.from] : []), ...(kind === 'sea' ? [A.mound] : []), ...(input.gift ? ['still' in input.gift.giver ? input.gift.giver.still : input.gift.giver.atlas] : [])]
   // 이 섬을 떠나는 것은 이 섬을 함께 걸은 주인공이다(진도는 이미 다음으로 넘어가 있다). 셋째 · 다섯째 섬이면 짧게 떠나고, 다음 무리를 만나는 장면(cast/meet-scene)이 잇는다
   const who = leadOf({ ...growthNow(), ...(input.gift ? { islandsDone: input.gift.island - 1 } : {}) }), meets = !!input.gift && groupAt(input.gift.island) !== groupAt(input.gift.island - 1)
   await PIXI.Assets.load([...urls, ...(input.gift ? [GEAR_ATLAS] : []), ...(who === 'pip' ? [] : [castSheet(who)])])
@@ -68,12 +75,21 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const bg = new PIXI.Sprite(tex(A.bg)); bg.anchor.set(0.5, 400 / 900)
   const world = new PIXI.Container(), layer = () => { const c = new PIXI.Container(); world.addChild(c); return c }
   const shine = layer(), back = layer(), isles = layer(), sky = layer(), mid = layer(), shipLane = layer(), front = layer(), tint = layer(), light = layer(), fx = layer()
-  root.addChild(bg, world)
-  const DEPTH: [Container, number][] = [[shine, 0.9], [back, 0.94], [isles, 1], [sky, 1.06], [mid, 1.02], [shipLane, 1.1], [front, 1.22], [light, 1], [fx, 1.1]]
+  // 단계 2: 앞 · 가운데 · 뒤가 다른 빠르기로 지나간다. 단계 3: 때와 날씨가 이어진 채 간다
+  const strip = (u: string | undefined, y: number, k: number) => { if (!u) return null; const x = tex(u), t = new PIXI.TilingSprite({ texture: x, width: 7200, height: x.height * k }); t.tileScale.set(k); t.position.set(-2300, y); return t }
+  const farLane = new PIXI.Container(), nearLane = new PIXI.Container(), farIsles = strip(more.far, 402 - 170 * 0.86, 0.86), rocks = strip(more.near, 616, 1); if (farIsles) { farIsles.alpha = 0.9; farIsles.tilePosition.x = 90; farLane.addChild(farIsles) }
+  if (rocks) { rocks.tilePosition.x = 240; const last = new PIXI.TilingSprite({ texture: tex(A.waves[1]), width: 7200, height: 146 }); last.position.set(-2300, 838); last.tilePosition.set(60, -1); nearLane.addChild(rocks, last, new PIXI.Graphics().rect(-2300, 980, 7200, 1600).fill(0x127078)) }
+  const orb = tier === 3 && kind !== 'sea' && more.light ? orbOf(PIXI, tex(more.light), air, { x: 900, y: 150, w: 2200, h: 300 }) : null; if (orb) farLane.addChildAt(orb.view, 0)
+  world.addChildAt(farLane, 0); world.addChildAt(nearLane, world.getChildIndex(tint))
+  if (tier === 3 && kind !== 'sea') { const g = gradeOf(air); bg.tint = mid.tint = front.tint = nearLane.tint = g; sky.tint = soften(g, 0.72); isles.tint = soften(g, 0.5); shipLane.tint = soften(g, 0.28); if (farIsles) farIsles.tint = g }
+  const fall = tier === 3 ? fallOf(ctx, reduced ? 'clear' : air.weather) : null
+  root.addChild(bg, world); if (fall) root.addChild(fall.view)
+  const DEPTH: [Container, number][] = [[shine, 0.9], [back, 0.94], [isles, 1], [sky, 1.06], [mid, 1.02], [shipLane, 1.1], [front, 1.22], [light, 1], [fx, 1.1], [farLane, LANES.far], [nearLane, LANES.near]]
 
   // ── 섬 ──
   const stand = (url: string, at: { x: number; y: number; w: number }) => { const s = new PIXI.Sprite(tex(url)); s.anchor.set(0.5, 0.965); const u = at.w / s.texture.width; s.scale.set(u); s.position.set(at.x, at.y); const shade = new PIXI.Graphics().ellipse(at.x, at.y - 26, at.w * 0.47, 34).fill({ color: 0x0f5f5f, alpha: 0.32 }); isles.addChild(shade, s); return { s, u, shade } }
   const old = kind === 'leave' && input.from ? stand(input.from, PLACE.from) : null, next = stand(input.to, PLACE.to)
+  const homes = tier === 3 && kind !== 'sea' && more.light && isDark(air.time) && input.to.endsWith('map-island-6.webp') ? ISLE6_LIGHTS.filter((_, i) => !isCut('glow') || i % 3 === 0).map(([u, v, k]) => { const s = new PIXI.Sprite(tex(more.light!)), W0 = next.s.texture.width * next.u, H0 = next.s.texture.height * next.u; s.anchor.set(0.5); s.blendMode = 'add'; s.tint = 0xffbf5c; s.scale.set((150 * k) / s.texture.width); s.position.set(PLACE.to.x + (u - 0.5) * W0, PLACE.to.y + (v - 0.965) * H0); s.alpha = 0; isles.addChild(s); return s }) : []
   /** 솟음: 0 = 물에 반쯤 · 1 = 다 섬. 눌림은 스프링이 맡아 내려앉고 나서도 조금 출렁인다 */
   let up = 0
   const squash = new Spring(0, { stiffness: 170, damping: 11 })
@@ -111,6 +127,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   tilt.addChild(hull, pip.view, flag, lipArt, lip); boat.addChild(tilt)
   const under = new PIXI.Graphics().ellipse(0, 6, 138, 15).fill({ color: 0x0c4f52, alpha: 0.35 }); shipLane.addChild(under, boat)
   let at: number = kind === 'leave' ? PLACE.dock : input.berthed ? PLACE.rest : PLACE.rest - 700, was: number = at
+  const lantern = tier === 3 && more.light && isDark(air.time) ? new PIXI.Sprite(tex(more.light)) : null; if (lantern) { lantern.anchor.set(0.5); lantern.blendMode = 'add'; lantern.tint = 0xffc061; lantern.scale.set(420 / lantern.texture.width); light.addChild(lantern) }
   const lean = new Spring(0, { stiffness: 60, damping: 7 })
 
   // ── 책 섬 · 등대 불빛 ──
@@ -138,13 +155,17 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
     for (const [i, g] of ['1', '2', '3'].entries()) { J(`gill-l${g}`).rotation = 0.05 * Math.sin(clock * 2.6 + i) * calm - lean.value * 0.5; J(`gill-r${g}`).rotation = -0.05 * Math.sin(clock * 2.6 + i) * calm - lean.value * 0.5 }
     if (waving > 0) { pip.front('arm-upper-l', true); J('arm-upper-l').rotation = 1.12 * waving + 0.08 * waving * Math.sin(clock * 8.4 - 0.7) * (reduced ? 0 : 1); J('arm-lower-l').rotation = waving * (0.55 + 0.46 * Math.sin(clock * 8.4) * (reduced ? 0 : 1)); J('head').rotation -= 0.1 * waving; pip.eyes(true, -9 * waving, -3 * waving); if (waving > 0.4) pip.mouth('mouthOpen') }
     if (pointing > 0) { pip.front('arm-upper-r', true); J('arm-upper-r').rotation = -1.42 * pointing; pip.openHand('r', false); J('arm-lower-r').rotation = -0.12 * pointing + 0.05 * breath; J('head').rotation += 0.09 * pointing; pip.eyes(true, 10 * pointing, -5 * pointing, 1 + 0.1 * pointing) }
-    if (joy > 0) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, s === 'r' && joy > 0.5); J(`arm-upper-${s}`).rotation = d * 1.3 * joy; J(`arm-lower-${s}`).rotation = d * joy * (0.42 + 0.3 * flap) } if (joy > 0.4) pip.mouth('mouthOpen') }
+    if (joy > 0 && pip.stage() > 1) { // 깃발은 왼손에. 둘째는 앞을 가리키며 알려 주고, 셋째는 가슴에 손을 얹고 떠나온 이야기를 기억한다
+      const three = pip.stage() === 3; for (const s of ['l', 'r'] as const) pip.front(`arm-upper-${s}`, true)
+      moveArm(pip, 'l', three ? 1.5 : 1.35, 0.4 + (three ? 0.12 : 0.26) * flap, joy)
+      if (three) { moveReach(pip, 'r', 1010, 1176, joy, -1); pip.hand('r', joy > 0.5 ? 'soft' : null); J('head').rotation += 0.05 * joy; if (joy > 0.4) pip.face('proud') } else { moveArm(pip, 'r', -1.36, -0.1, joy); pip.hand('r', joy > 0.5 ? 'point' : null); if (joy > 0.4) pip.face('happy') }
+    } else if (joy > 0) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, s === 'r' && joy > 0.5); J(`arm-upper-${s}`).rotation = d * 1.3 * joy; J(`arm-lower-${s}`).rotation = d * joy * (0.42 + 0.3 * flap) } if (joy > 0.4) pip.mouth('mouthOpen') }
     const held = Math.max(waving, joy); flag.visible = held > 0.05
     if (flag.visible) { const h = pip.at(tilt, 'arm-lower-l', PIP_AT.hand.l[0], PIP_AT.hand.l[1]), drag = waving > joy ? Math.sin(clock * 8.4 - 0.9) : Math.sin(clock * 9.5 - 0.9); flag.position.set(h.x, h.y); flag.scale.set(EASE.back(clamp(held * 1.1))); flag.rotation = -0.34 + (reduced ? 0 : 0.34 * drag * held); cloth.skew.y = reduced ? 0 : 0.16 * Math.sin(clock * 11 - 1.6) }
     // 날아오는 것을 눈으로 좇고 두 팔을 벌려 받는다
     const reach = toss >= 0 && toss < 1 ? EASE.inOut(clamp(toss * 2.2)) : on && squashPip > 0 ? squashPip : 0
     if (reach > 0 && !reduced) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, true); J(`arm-upper-${s}`).rotation = d * 1.05 * reach; J(`arm-lower-${s}`).rotation = d * 0.7 * reach } const u = clamp(toss); pip.eyes(true, -12 * (1 - u) * reach, (-14 * hump(u) - 4) * reach, 1.08); J('head').rotation -= 0.12 * (1 - u) * reach; pip.mouth('mouthOpen') }
-    pip.view.position.set(seat.x, seat.y + sink() - leapBy * hump(jump)); pip.view.scale.set((236 / BODY_RIG.height) * (1 - 0.05 * hump(jump * 2)), (236 / BODY_RIG.height) * (1 + 0.07 * hump(jump)) * (1 - 0.09 * hump(squashPip)))
+    pip.view.position.set(seat.x, seat.y + sink() - leapBy * [1, 0.7, 0.36][pip.stage() - 1] * hump(jump)); pip.view.scale.set((236 / BODY_RIG.height) * (1 - 0.05 * hump(jump * 2)), (236 / BODY_RIG.height) * (1 + 0.07 * hump(jump)) * (1 - 0.09 * hump(squashPip)))
   }
 
   // ── 카메라 ──
@@ -175,6 +196,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
     if (!reduced) squash.step(dt)
     const press = reduced ? 0 : squash.value; next.s.position.set(PLACE.to.x, PLACE.to.y + 74 * (1 - up) + swell(PLACE.to.x) * 0.25); next.s.scale.set(next.u * (0.92 + 0.08 * up) * (1 + 0.5 * press), next.u * (0.92 + 0.08 * up) * (1 - press)); next.shade.alpha = 0.35 + 0.65 * up
     if (old) old.s.y = PLACE.from.y + swell(PLACE.from.x) * 0.2
+    homes.forEach((s, i) => { s.alpha = clamp(up * 3 - 2 - i * 0.06) * (0.9 + 0.08 * Math.sin(clock * 2.4 + i)) })
     rays.rotation = clock * 0.05 * (reduced ? 0 : 1)
     // 구름: 숨쉬기 → 들이쉬기(가운데로 모임) → 갈라짐. 덩이마다 조금씩 늦고, 멀리 갈수록 옅다
     for (const p of puffs) {
@@ -196,6 +218,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
     waves.forEach((w, i) => { w.tilePosition.x = (clock * (i ? 17 : -11) + Math.sin(clock * (0.5 + i * 0.2)) * 14) * (reduced ? 0 : 1); w.y = [612, 716][i] + Math.sin(clock * 1.1 + i * 1.9) * 4 * calm })
     for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.k += dt / 1.3; if (r.k >= 1) { r.g.destroy(); rings.splice(i, 1); continue } r.g.clear(); for (const lag of [0, 0.2]) { const k = clamp(r.k * 1.2 - lag); if (k > 0) r.g.ellipse(0, 0, r.w * (0.5 + 0.55 * EASE.out(k)), 15 + 24 * EASE.out(k)).stroke({ width: 11 * (1 - k) + 1.5, color: 0xd8f5ec, alpha: 0.5 * (1 - k) }) } }
     for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; if (b.spin) b.s.rotation += b.spin * dt; if (b.grow) { b.s.scale.x += b.grow * dt; b.s.scale.y += b.grow * 0.3 * dt } b.s.alpha = b.a * (1 - (b.life / b.max) ** 2) }
+    orb?.tick(clock); fall?.tick(clock, W, H); if (lantern) { lantern.position.set(at + 60, PLACE.y - 60 + swell(at)); lantern.alpha = 0.75 + 0.06 * Math.sin(clock * 3.1) }
     shoot()
   }
 
@@ -229,10 +252,12 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const relayout = (w: number, h: number) => { W = w; H = h; fit = fitStage(w, h); shoot(); io.onFit(fit) }
   const s0 = size(); relayout(s0.w, s0.h); draw(0)
   let player: SequencePlayer | null = null
+  // 비치지 않는 큰 빛 · 어둠은 그리지 않는다(투명해도 화면을 한 번 더 칠한다)
+  const unseen: Container[] = [rays, dusk, halo, ...beams.map(o => o.b)]
   return {
-    urls, used: () => ['island', 'clouds', 'boat', 'pip', ...(gift ? ['friend'] : []), ...(kind === 'sea' ? ['light'] : [])], ambient: reduced ? [] : ['waves', 'clouds', 'boat'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
-    shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null; art.destroy() },
-    tick(dt) { clock += dt; calm = ambientScale(io.listening(), reduced); tw.advance(dt); player?.advance(dt); draw(dt) },
+    urls, used: () => ['island', 'clouds', 'boat', 'pip', ...(gift ? ['friend'] : []), ...(kind === 'sea' ? ['light'] : [])], ambient: reduced ? [] : ['waves', 'clouds', 'boat', ...(tier > 1 ? ['depth'] : []), ...(tier === 3 ? ['air'] : [])], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length + (fall?.count() ?? 0) }),
+    shed(f) { off.add(f); if (f === 'particles') fall?.thin() }, resize: relayout, destroy() { tw.clear(); player = null; art.destroy(); fall?.destroy() },
+    tick(dt) { clock += dt; calm = ambientScale(io.listening(), reduced); tw.advance(dt); player?.advance(dt); draw(dt); for (const q of unseen) q.visible = q.alpha > 0.004 },
     play(asked, hooks) { const name = meets && asked.startsWith('leave') ? asked.replace('leave', 'leave-meet') : asked; sounds = hooks; quick = name.endsWith('-short') ? 0.42 : 1; if (quick < 1 && kind !== 'leave') { at = was = PLACE.rest } return new Promise<void>(res => { const q = PASSAGE_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }

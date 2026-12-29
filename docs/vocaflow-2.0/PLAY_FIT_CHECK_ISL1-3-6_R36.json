@@ -1,0 +1,1975 @@
+{
+ "made": "2026-12-28 36차 ②(08:30 조율 2) · 콘텐츠 세션",
+ "judge": {
+  "model": "claude-opus-5-5",
+  "actor": "claude-fit-judge-r36",
+  "kind": "ai_review",
+  "criteria": "scripts/play/own-books/r35/_FIT_JUDGE_R35_PROMPT.md + r36/_FIT_JUDGE_R36_NOTE.md",
+  "note": "Claude 한 번(ai_review) · 모든 그림을 열어 봄"
+ },
+ "scope": {
+  "island1": "world-b story-isl1b 다시 그린 31편 208쪽 — 발행 코스, 물음은 목록만",
+  "island3": "D1 앞 17편(papercut 공개) + D3 뒤 10편(world-b story-isl3b · p1 은 D1 몫)",
+  "island6": "D3 story-isl6 가운데 D3 판정(t1)이 모두 통과한 5편만 — 나머지 25편은 D3 이 고치는 중"
+ },
+ "summary": {
+  "island1": {
+   "stories": 31,
+   "pages": 208,
+   "pictures_seen": 208,
+   "page_issues": 7,
+   "no_picture": 0,
+   "questions": {
+    "gives_away": 11,
+    "ambiguous": 2,
+    "answer_missing": 2,
+    "ok": 16
+   }
+  },
+  "island3": {
+   "stories": 27,
+   "pages": 229,
+   "pictures_seen": 221,
+   "page_issues": 7,
+   "no_picture": 8,
+   "questions": {
+    "ok": 24,
+    "answer_missing": 1,
+    "ambiguous": 2
+   }
+  },
+  "island6": {
+   "stories": 5,
+   "pages": 45,
+   "pictures_seen": 45,
+   "page_issues": 1,
+   "no_picture": 0,
+   "questions": {
+    "ok": 3,
+    "gives_away": 1,
+    "ambiguous": 1
+   }
+  }
+ },
+ "for_d1": [
+  {
+   "story_id": "unit-fit3-i3-l12-u3",
+   "page": 7,
+   "kind": "wrong",
+   "text_says": "This is a baby.",
+   "picture_shows": "아기가 아니라 초록 모자를 쓴 주인공 아이(아홀로틀)가 그려져 있음",
+   "fix_for_d1": "보닛·기저귀 차림의 작은 아기 아홀로틀로 다시 그리기"
+  },
+  {
+   "story_id": "unit-fit3-i3-l12-u3",
+   "page": 8,
+   "kind": "wrong",
+   "text_says": "The baby and a pencil.",
+   "picture_shows": "아기가 아니라 초록 모자를 쓴 주인공 아이(아홀로틀)가 그려져 있음",
+   "fix_for_d1": "같은 아기 아홀로틀이 연필을 든 모습으로 다시 그리기"
+  },
+  {
+   "story_id": "unit-fit3-i3-l12-u3",
+   "page": 9,
+   "kind": "wrong",
+   "text_says": "The baby can draw the sun.",
+   "picture_shows": "아기가 아니라 초록 모자를 쓴 주인공 아이(아홀로틀)가 그려져 있음",
+   "fix_for_d1": "같은 아기 아홀로틀이 해를 그리는 모습으로 다시 그리기"
+  },
+  {
+   "story_id": "unit-fit3-i3-l12-u4",
+   "page": 8,
+   "kind": "wrong",
+   "text_says": "Speak, baby! The baby is happy.",
+   "picture_shows": "아기가 아니라 초록 모자를 쓴 주인공 아이(아홀로틀)가 그려져 있음",
+   "fix_for_d1": "주인공 대신 웃는 아기 아홀로틀(보닛·기저귀)로 다시 그리기"
+  }
+ ],
+ "for_d3": [
+  {
+   "story_id": "unit-fit-my-room",
+   "island": 1,
+   "page": 5,
+   "kind": "missing",
+   "text_says": "I see my box and a cat!",
+   "picture_shows": "열린 상자와 핍만 있고 고양이가 없다",
+   "fix_for_d1": "상자 옆(또는 상자 안)에 주황 고양이를 함께 그린다"
+  },
+  {
+   "story_id": "unit-fit-my-family",
+   "island": 1,
+   "page": 5,
+   "kind": "wrong",
+   "text_says": "One, two, three, four in my family.",
+   "picture_shows": "엄마(보라)·아빠(청록)·핍·누나(노랑) 넷 — 3쪽의 파란 옷 형이 빠지고 핍이 대신 서 있다",
+   "fix_for_d1": "넷 가운데 핍 대신 3쪽의 파란 셔츠·파란 바지 형을 세운다"
+  },
+  {
+   "story_id": "unit-fit-my-family",
+   "island": 1,
+   "page": 6,
+   "kind": "wrong",
+   "text_says": "We are five with the baby!",
+   "picture_shows": "엄마·아빠·핍·누나·아기 — 파란 옷 형이 없다",
+   "fix_for_d1": "핍 대신 파란 옷 형을 넣어 가족 넷 + 아기로 맞춘다"
+  },
+  {
+   "story_id": "unit-fit-breakfast",
+   "island": 1,
+   "page": 6,
+   "kind": "missing",
+   "text_says": "Is it my cake?",
+   "picture_shows": "갸웃하는 핍만 있고 케이크가 없다",
+   "fix_for_d1": "핍 앞에 천으로 덮였거나 반쯤 보이는 케이크를 그린다"
+  },
+  {
+   "story_id": "unit-fit-look-listen",
+   "island": 1,
+   "page": 2,
+   "kind": "wrong",
+   "text_says": "This is my ear.",
+   "picture_shows": "분홍 머리 옆에 갈색 고리와 살구색 원판만 크게 확대되어 있어 귀로 알아보기 어렵다(다른 책의 핍 귀는 분홍 고리인데 여기는 갈색)",
+   "fix_for_d1": "핍의 얼굴 옆모습이 보이게 넓게 잡고 분홍 둥근 귀를 또렷이, 손가락으로 귀를 가리키게 그리기"
+  },
+  {
+   "story_id": "unit-fit-together-review",
+   "island": 1,
+   "page": 2,
+   "kind": "missing",
+   "text_says": "Here are my brother and my sister.",
+   "picture_shows": "핍(초록 모자)과 노란 원피스 여자아이 둘만 있다 — 말하는 '나'가 핍이면 남자 형제가 없다",
+   "fix_for_d1": "핍 옆에 다른 옷차림의 남자 형제 아이와 여자 형제 아이를 함께 그리기"
+  },
+  {
+   "story_id": "unit-fit-family-trip",
+   "island": 1,
+   "page": 5,
+   "kind": "missing",
+   "text_says": "I see my brother and my sister.",
+   "picture_shows": "핍(초록 모자)과 노란 원피스 여자아이 둘만 있다 — 말하는 '나'가 핍이면 남자 형제가 없다",
+   "fix_for_d1": "핍이 바라보는 쪽에 남자 형제 아이와 여자 형제 아이를 함께 그리기"
+  },
+  {
+   "story_id": "unit-fit3-i3-l15-u1",
+   "island": 3,
+   "page": 5,
+   "kind": "wrong",
+   "text_says": "I see the moon in the dark.",
+   "picture_shows": "초승달은 있으나 하늘 대부분이 밝은 낮 하늘색이고 풀밭도 환해 '어두운 밤'으로 보이지 않음",
+   "fix_for_d1": "하늘 전체를 짙은 남색 밤하늘로 바꾸고 풀밭도 어둡게 해 달이 밤에 뜬 장면으로 그린다"
+  },
+  {
+   "story_id": "unit-fit3-i3-l15-u4",
+   "island": 3,
+   "page": 7,
+   "kind": "missing",
+   "text_says": "Mom, can I call autumn fall?",
+   "picture_shows": "주인공과 단풍나무 그림이 그려진 종이만 있고 엄마가 없음",
+   "fix_for_d1": "주인공 옆에 엄마(같은 아홀로틀 어른)를 넣어 주인공이 엄마에게 그림을 보여 주며 묻는 장면으로 그린다"
+  },
+  {
+   "story_id": "unit-fit3-i3-l15-u5",
+   "island": 3,
+   "page": 3,
+   "kind": "wrong",
+   "text_says": "I see a bank. We need money!",
+   "picture_shows": "부엌 조리대 위 민트색 돼지 저금통과 동전 두 개 — 은행 건물이 아님",
+   "fix_for_d1": "주인공과 엄마가 바깥에서 은행 건물(기둥·문·동전 표시, 글자 없이)을 바라보는 장면으로 그린다"
+  },
+  {
+   "story_id": "unit-fit6-i6-l28-u4",
+   "island": 6,
+   "page": 1,
+   "kind": "wrong",
+   "text_says": "My little brother wants a train. Here is how I make one",
+   "picture_shows": "아직 만들기 전인데 빨간 칸·청록 기관차·노란 바퀴가 다 달린 완성된 장난감 기차가 이미 바닥에 있고 주인공이 그것을 밀어 준다",
+   "fix_for_d1": "완성된 기차를 빼고, 동생이 기차를 갖고 싶어 손을 뻗거나 기차 그림을 가리키는 장면으로 다시 그린다"
+  }
+ ],
+ "no_picture": [
+  {
+   "story_id": "unit-fit3-i3-l14-u1",
+   "page": 1,
+   "owner": "D1(p1 — D3 뒤 절반 편의 첫 쪽)"
+  },
+  {
+   "story_id": "unit-fit3-i3-l14-u2",
+   "page": 1,
+   "owner": "D1(p1 — D3 뒤 절반 편의 첫 쪽)"
+  },
+  {
+   "story_id": "unit-fit3-i3-l14-u4",
+   "page": 1,
+   "owner": "D1(p1 — D3 뒤 절반 편의 첫 쪽)"
+  },
+  {
+   "story_id": "unit-fit3-i3-l14-u6",
+   "page": 1,
+   "owner": "D1(p1 — D3 뒤 절반 편의 첫 쪽)"
+  },
+  {
+   "story_id": "unit-fit3-i3-l15-u2",
+   "page": 1,
+   "owner": "D1(p1 — D3 뒤 절반 편의 첫 쪽)"
+  },
+  {
+   "story_id": "unit-fit3-i3-l15-u3",
+   "page": 1,
+   "owner": "D1(p1 — D3 뒤 절반 편의 첫 쪽)"
+  },
+  {
+   "story_id": "unit-fit3-i3-l15-u4",
+   "page": 1,
+   "owner": "D1(p1 — D3 뒤 절반 편의 첫 쪽)"
+  },
+  {
+   "story_id": "unit-fit3-i3-l15-u5",
+   "page": 1,
+   "owner": "D1(p1 — D3 뒤 절반 편의 첫 쪽)"
+  }
+ ],
+ "island1_question_list": [
+  {
+   "story_id": "unit-fit-sky-things",
+   "title": "The Sun, the Moon, and My Egg",
+   "prompt_ko": "빨간 컵은 어느 그림에 있었나요?",
+   "choices_pages": [
+    4,
+    5,
+    6
+   ],
+   "answer_page": 5,
+   "verdict": "gives_away",
+   "why": "5쪽은 빨간 컵 하나만 화면 가득이고 다른 고름 쪽은 비·책이라 글 없이 바로 고른다 — 고칠 안: 고름 쪽에 빨간 책(6쪽)처럼 빨간 물건이 함께 있는 쪽을 넣거나 물음을 '컵'만 묻게"
+  },
+  {
+   "story_id": "unit-fit-colors",
+   "title": "Pip Is Pink",
+   "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+   "choices_pages": [
+    4,
+    5,
+    6
+   ],
+   "answer_page": 5,
+   "verdict": "gives_away",
+   "why": "5쪽은 초록 모자 하나만 크게 있고 다른 고름 쪽은 해·알이라 비교 없이 바로 고른다 — 고칠 안: 핍의 초록 모자가 보이는 1~3쪽을 고름에 넣어 견주게"
+  },
+  {
+   "story_id": "unit-fit-numbers",
+   "title": "One, Two, Three",
+   "prompt_ko": "컵 세 개는 어느 그림에 있었나요?",
+   "choices_pages": [
+    1,
+    2,
+    3
+   ],
+   "answer_page": 3,
+   "verdict": "gives_away",
+   "why": "3쪽은 컵 셋이 주인공이고 다른 고름 쪽은 해·별이라 셈 없이 '컵'만 보고 고른다 — 고칠 안: 고름을 수가 다른 같은 물건 쪽(2쪽 별 둘·4쪽 모자 둘·6쪽 알 둘)과 섞어 '셋'을 세게"
+  },
+  {
+   "story_id": "unit-fit-animals",
+   "title": "Is It a Bird?",
+   "prompt_ko": "노란 새는 어느 그림에 있었나요?",
+   "choices_pages": [
+    1,
+    3,
+    5
+   ],
+   "answer_page": 3,
+   "verdict": "ambiguous",
+   "why": "고름 5쪽(Is it a bird?)에 날개 달고 나는 노랑·주황 물고기가 있어 '노란 새'로 보일 수 있다 — 고칠 안: 고름에서 5쪽을 빼고 2쪽(갈색 개)이나 4쪽(소)으로 바꾸기"
+  },
+  {
+   "story_id": "unit-fit-my-room",
+   "title": "Here Is My Box",
+   "prompt_ko": "고양이는 어느 그림에 있었나요?",
+   "choices_pages": [
+    2,
+    3,
+    5
+   ],
+   "answer_page": 5,
+   "verdict": "answer_missing",
+   "why": "정답 5쪽 그림에 고양이가 없다(고양이는 고름 밖 6쪽에만 있음) — 고칠 안: 5쪽을 고양이 넣어 다시 그리거나 정답·고름을 6쪽으로 옮기기"
+  },
+  {
+   "story_id": "unit-fit-body-friends",
+   "title": "This Is My Head",
+   "prompt_ko": "발은 어느 그림에 있었나요?",
+   "choices_pages": [
+    3,
+    4,
+    6
+   ],
+   "answer_page": 6,
+   "verdict": "gives_away",
+   "why": "6쪽은 발 하나만 화면 가득이고 다른 고름 쪽(귀·입)은 핍 얼굴이라 바로 고른다 — 고칠 안: 7쪽(손과 발)을 고름에 넣어 견주게"
+  },
+  {
+   "story_id": "unit-fit-breakfast",
+   "title": "Here Is My Bread",
+   "prompt_ko": "빵은 어느 그림에 있었나요?",
+   "choices_pages": [
+    1,
+    3,
+    5
+   ],
+   "answer_page": 1,
+   "verdict": "gives_away",
+   "why": "1쪽은 빵 한 조각만 화면 가득이고 다른 고름 쪽은 우유·알이라 바로 고른다 — 고칠 안: 빵이 함께 나오는 다른 쪽이 없으니 물음 대상을 견줄 거리가 있는 것으로 바꾸기"
+  },
+  {
+   "story_id": "unit-fit-everyday-review",
+   "title": "The Sun and the Moon",
+   "prompt_ko": "말은 어느 그림에 있었나요?",
+   "choices_pages": [
+    3,
+    4,
+    5
+   ],
+   "answer_page": 4,
+   "verdict": "gives_away",
+   "why": "4쪽은 말 하나만 화면 가득이고 다른 고름 쪽은 나무·차라 바로 고른다 — 고칠 안: 동물이 나오는 6쪽(쥐)을 고름에 넣어 견주게"
+  },
+  {
+   "story_id": "unit-fit-dress-up",
+   "title": "My Hat and My Shoe",
+   "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+   "choices_pages": [
+    1,
+    2,
+    3
+   ],
+   "answer_page": 3,
+   "verdict": "gives_away",
+   "why": "3쪽은 노란 신발 하나만 크게 있고 다른 고름 쪽은 머리·모자라 바로 고른다 — 고칠 안: 노란 신발이 있는 4쪽·6쪽과 견주게 하되 정답 하나로 남게 물음을 '신발 한 짝'으로 좁히기"
+  },
+  {
+   "story_id": "unit-fit-garden-trip",
+   "title": "My Yellow Shoe",
+   "prompt_ko": "신발은 어느 그림에 있었나요?",
+   "choices_pages": [
+    1,
+    4,
+    5
+   ],
+   "answer_page": 5,
+   "verdict": "gives_away",
+   "why": "정답 5쪽은 화면 절반을 차지하는 노란 신발 하나가 주인공이고 1·4쪽(나무·해)에는 신발이 없어 글 없이 바로 고른다 — 고칠 안: 보기에 신발이 작게 보이는 6쪽을 넣거나 보기를 신발 없는 비슷한 장면으로 바꾸기"
+  },
+  {
+   "story_id": "unit-fit-outside-review",
+   "title": "Sun, Rain, and Me",
+   "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+   "choices_pages": [
+    2,
+    3,
+    4
+   ],
+   "answer_page": 2,
+   "verdict": "ambiguous",
+   "why": "핍이 모든 쪽에서 초록 모자를 쓰고 있어 보기 3·4쪽에도 초록 모자가 보인다 — 고칠 안: 2쪽에서 모자를 손에 들거나 벗어 둔 물건으로 그리고 다른 쪽은 모자를 바꾸기, 또는 물음 대상을 노란 신발(3쪽)·비(4쪽)로 바꾸기"
+  },
+  {
+   "story_id": "unit-fit-feet-go",
+   "title": "My Leg and Me",
+   "prompt_ko": "말은 어느 그림에 있었나요?",
+   "choices_pages": [
+    1,
+    4,
+    5
+   ],
+   "answer_page": 5,
+   "verdict": "gives_away",
+   "why": "정답 5쪽은 말 한 마리만 크게 있고 1·4쪽은 핍만 있어 비교 없이 고른다 — 고칠 안: 보기에 다른 네 발 동물 장면을 섞거나 말이 작게 나오는 쪽을 보기로"
+  },
+  {
+   "story_id": "unit-fit-look-listen",
+   "title": "Is This My Leg?",
+   "prompt_ko": "귀는 어느 그림에 있었나요?",
+   "choices_pages": [
+    1,
+    2,
+    3
+   ],
+   "answer_page": 2,
+   "verdict": "answer_missing",
+   "why": "정답 2쪽의 귀가 갈색 원판으로만 보여 아이가 귀로 알아보기 어렵다 — 고칠 안: 2쪽 그림을 귀가 분명한 장면으로 다시 그리기(물음은 그대로)"
+  },
+  {
+   "story_id": "unit-fit-snack-party",
+   "title": "Bread and Milk",
+   "prompt_ko": "컵에 우유를 따르는 그림은 어느 쪽이었나요?",
+   "choices_pages": [
+    1,
+    2,
+    5
+   ],
+   "answer_page": 2,
+   "verdict": "gives_away",
+   "why": "정답 2쪽만 컵에 우유를 붓는 큰 컵 하나이고 1·5쪽은 빵뿐이라 비교 없이 고른다 — 고칠 안: 보기에 우유 컵이 이미 놓인 6쪽을 넣어 '붓는' 장면을 가려내게 하기"
+  },
+  {
+   "story_id": "unit-fit-opposite-play",
+   "title": "Big and Small",
+   "prompt_ko": "뜨거운 컵은 어느 그림에 있었나요?",
+   "choices_pages": [
+    3,
+    4,
+    5
+   ],
+   "answer_page": 4,
+   "verdict": "gives_away",
+   "why": "정답 4쪽만 김 나는 큰 빨간 컵이 있고 3·5쪽은 핍 혼자라 비교 없이 고른다 — 고칠 안: 보기에 다른 컵·물건이 나오는 쪽을 넣거나 3·5쪽에 차가운 물건을 두기"
+  }
+ ],
+ "to_fix_questions": [
+  {
+   "story_id": "unit-fit3-i3-l12-u2",
+   "book_id": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+   "prompt_ko": "곰 인형은 어느 그림에 있었나요?",
+   "choices_pages": [
+    5,
+    6,
+    7
+   ],
+   "answer_page": 7,
+   "verdict": "answer_missing",
+   "why": "7쪽 장난감 그림에 곰 인형이 없음(공·오리·트럭뿐) — 물음을 「장난감」으로 바꾸거나 곰 인형을 그려 넣기"
+  },
+  {
+   "story_id": "unit-fit3-i3-l13-u3",
+   "book_id": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+   "prompt_ko": "공은 어느 그림에 있었나요?",
+   "choices_pages": [
+    3,
+    4,
+    5
+   ],
+   "answer_page": 4,
+   "verdict": "ambiguous",
+   "why": "틀린 보기 5쪽(장난감 더미)에도 빨간 공이 크게 있어 4쪽과 답이 둘 — 5쪽에서 공을 빼거나 물음을 바꾸기"
+  },
+  {
+   "story_id": "unit-fit3-i3-l15-u3",
+   "book_id": "de6747d9-c597-44c6-be11-04d415c116db",
+   "prompt_ko": "모자는 어느 그림에 있었나요?",
+   "choices_pages": [
+    4,
+    5,
+    8
+   ],
+   "answer_page": 5,
+   "verdict": "ambiguous",
+   "why": "주인공이 모든 쪽에서 똑같은 초록 털모자를 쓰고 있어 오답 choices인 4쪽(파란 재킷)·8쪽(노란 버스) 그림에도 모자가 크게 보임 — 물음 낱말을 jacket·bus 등 주인공 차림에 없는 물건으로 바꾸거나 5쪽 모자를 다른 모양으로 구별"
+  },
+  {
+   "story_id": "unit-fit6-i6-l28-u2",
+   "book_id": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+   "prompt_ko": "무지개는 어느 그림에 있었나요?",
+   "choices_pages": [
+    4,
+    6,
+    8
+   ],
+   "answer_page": 8,
+   "verdict": "gives_away",
+   "why": "8쪽 무지개가 화면 전체를 감싸는 커다란 주인공이라 다른 보기(비구름·나무)와 견줄 필요 없이 바로 고른다 — 다른 쪽에 작은 무지개 조각을 두거나 덜 눈에 띄는 대상으로 물음을 바꾸는 안"
+  },
+  {
+   "story_id": "unit-fit6-i6-l28-u4",
+   "book_id": "0146d265-3a5a-4931-9fde-d0b057429da6",
+   "prompt_ko": "완성된 기차는 어느 그림에 있었나요?",
+   "choices_pages": [
+    2,
+    5,
+    7
+   ],
+   "answer_page": 7,
+   "verdict": "ambiguous",
+   "why": "보기 5쪽(테이프 붙이는 장면)에도 바퀴·굴뚝·빨간 칸이 다 달린 거의 완성된 기차가 크게 보여 7쪽과 헷갈린다(기관차 색만 청록↔파랑) — 보기 5쪽을 3쪽(종이 말기)으로 바꾸거나 물음을 「파란 기관차」로 좁히는 안"
+  }
+ ],
+ "items": [
+  {
+   "island": 1,
+   "story_id": "unit-fit-sky-things",
+   "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "title": "The Sun, the Moon, and My Egg",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "빨간 컵은 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     6
+    ],
+    "answer_page": 5,
+    "verdict": "gives_away",
+    "why": "5쪽은 빨간 컵 하나만 화면 가득이고 다른 고름 쪽은 비·책이라 글 없이 바로 고른다 — 고칠 안: 고름 쪽에 빨간 책(6쪽)처럼 빨간 물건이 함께 있는 쪽을 넣거나 물음을 '컵'만 묻게"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-colors",
+   "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+   "title": "Pip Is Pink",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     6
+    ],
+    "answer_page": 5,
+    "verdict": "gives_away",
+    "why": "5쪽은 초록 모자 하나만 크게 있고 다른 고름 쪽은 해·알이라 비교 없이 바로 고른다 — 고칠 안: 핍의 초록 모자가 보이는 1~3쪽을 고름에 넣어 견주게"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-numbers",
+   "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "title": "One, Two, Three",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "컵 세 개는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 3,
+    "verdict": "gives_away",
+    "why": "3쪽은 컵 셋이 주인공이고 다른 고름 쪽은 해·별이라 셈 없이 '컵'만 보고 고른다 — 고칠 안: 고름을 수가 다른 같은 물건 쪽(2쪽 별 둘·4쪽 모자 둘·6쪽 알 둘)과 섞어 '셋'을 세게"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-animals",
+   "book_id": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+   "title": "Is It a Bird?",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "노란 새는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     3,
+     5
+    ],
+    "answer_page": 3,
+    "verdict": "ambiguous",
+    "why": "고름 5쪽(Is it a bird?)에 날개 달고 나는 노랑·주황 물고기가 있어 '노란 새'로 보일 수 있다 — 고칠 안: 고름에서 5쪽을 빼고 2쪽(갈색 개)이나 4쪽(소)으로 바꾸기"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-my-room",
+   "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
+   "title": "Here Is My Box",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [
+    {
+     "page": 5,
+     "kind": "missing",
+     "text_says": "I see my box and a cat!",
+     "picture_shows": "열린 상자와 핍만 있고 고양이가 없다",
+     "fix_for_d1": "상자 옆(또는 상자 안)에 주황 고양이를 함께 그린다"
+    }
+   ],
+   "question": {
+    "prompt_ko": "고양이는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "answer_missing",
+    "why": "정답 5쪽 그림에 고양이가 없다(고양이는 고름 밖 6쪽에만 있음) — 고칠 안: 5쪽을 고양이 넣어 다시 그리거나 정답·고름을 6쪽으로 옮기기"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-first-picnic",
+   "book_id": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+   "title": "Pip and the Yellow Bag",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "핍이 문 앞에 있는 그림은 어느 것인가요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-body-friends",
+   "book_id": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+   "title": "This Is My Head",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "발은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     6
+    ],
+    "answer_page": 6,
+    "verdict": "gives_away",
+    "why": "6쪽은 발 하나만 화면 가득이고 다른 고름 쪽(귀·입)은 핍 얼굴이라 바로 고른다 — 고칠 안: 7쪽(손과 발)을 고름에 넣어 견주게"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-my-family",
+   "book_id": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+   "title": "We Are a Family",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [
+    {
+     "page": 5,
+     "kind": "wrong",
+     "text_says": "One, two, three, four in my family.",
+     "picture_shows": "엄마(보라)·아빠(청록)·핍·누나(노랑) 넷 — 3쪽의 파란 옷 형이 빠지고 핍이 대신 서 있다",
+     "fix_for_d1": "넷 가운데 핍 대신 3쪽의 파란 셔츠·파란 바지 형을 세운다"
+    },
+    {
+     "page": 6,
+     "kind": "wrong",
+     "text_says": "We are five with the baby!",
+     "picture_shows": "엄마·아빠·핍·누나·아기 — 파란 옷 형이 없다",
+     "fix_for_d1": "핍 대신 파란 옷 형을 넣어 가족 넷 + 아기로 맞춘다"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 옷을 입은 사람은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     3,
+     4
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-breakfast",
+   "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+   "title": "Here Is My Bread",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [
+    {
+     "page": 6,
+     "kind": "missing",
+     "text_says": "Is it my cake?",
+     "picture_shows": "갸웃하는 핍만 있고 케이크가 없다",
+     "fix_for_d1": "핍 앞에 천으로 덮였거나 반쯤 보이는 케이크를 그린다"
+    }
+   ],
+   "question": {
+    "prompt_ko": "빵은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     3,
+     5
+    ],
+    "answer_page": 1,
+    "verdict": "gives_away",
+    "why": "1쪽은 빵 한 조각만 화면 가득이고 다른 고름 쪽은 우유·알이라 바로 고른다 — 고칠 안: 빵이 함께 나오는 다른 쪽이 없으니 물음 대상을 견줄 거리가 있는 것으로 바꾸기"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-move-together",
+   "book_id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "title": "I Run and I Sit",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "아이가 빵을 먹는 그림은 어느 것인가요?",
+    "choices_pages": [
+     2,
+     4,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-big-small",
+   "book_id": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+   "title": "A Horse and a Mouse",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "쥐는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-everyday-review",
+   "book_id": "47c13874-25ba-431a-8309-dd16425f4881",
+   "title": "The Sun and the Moon",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "말은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 4,
+    "verdict": "gives_away",
+    "why": "4쪽은 말 하나만 화면 가득이고 다른 고름 쪽은 나무·차라 바로 고른다 — 고칠 안: 동물이 나오는 6쪽(쥐)을 고름에 넣어 견주게"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-dress-up",
+   "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+   "title": "My Hat and My Shoe",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 3,
+    "verdict": "gives_away",
+    "why": "3쪽은 노란 신발 하나만 크게 있고 다른 고름 쪽은 머리·모자라 바로 고른다 — 고칠 안: 노란 신발이 있는 4쪽·6쪽과 견주게 하되 정답 하나로 남게 물음을 '신발 한 짝'으로 좁히기"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-animal-homes",
+   "book_id": "9d6fd43a-4c8a-4a61-ac77-5fd9af58de45",
+   "title": "I See a Mouse and My Shoe",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "물고기는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 2,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-warm-cold",
+   "book_id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+   "title": "A Hot Cup",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "파란 모자를 쓴 그림은 어느 것인가요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 2,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-feelings",
+   "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "title": "Rain or Sun, I Am Happy",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "비구름이 있는 그림은 어느 것인가요?",
+    "choices_pages": [
+     1,
+     3,
+     5
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-garden-trip",
+   "book_id": "81433e16-a65d-4b86-ac04-65e7d40b7cf5",
+   "title": "My Yellow Shoe",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "신발은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     4,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "gives_away",
+    "why": "정답 5쪽은 화면 절반을 차지하는 노란 신발 하나가 주인공이고 1·4쪽(나무·해)에는 신발이 없어 글 없이 바로 고른다 — 고칠 안: 보기에 신발이 작게 보이는 6쪽을 넣거나 보기를 신발 없는 비슷한 장면으로 바꾸기"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-outside-review",
+   "book_id": "5e4215a7-6db1-4457-b564-73c9e8cb509f",
+   "title": "Sun, Rain, and Me",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     4
+    ],
+    "answer_page": 2,
+    "verdict": "ambiguous",
+    "why": "핍이 모든 쪽에서 초록 모자를 쓰고 있어 보기 3·4쪽에도 초록 모자가 보인다 — 고칠 안: 2쪽에서 모자를 손에 들거나 벗어 둔 물건으로 그리고 다른 쪽은 모자를 바꾸기, 또는 물음 대상을 노란 신발(3쪽)·비(4쪽)로 바꾸기"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-hands-help",
+   "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+   "title": "This Is My Arm",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     4,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-feet-go",
+   "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+   "title": "My Leg and Me",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "말은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     4,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "gives_away",
+    "why": "정답 5쪽은 말 한 마리만 크게 있고 1·4쪽은 핍만 있어 비교 없이 고른다 — 고칠 안: 보기에 다른 네 발 동물 장면을 섞거나 말이 작게 나오는 쪽을 보기로"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-look-listen",
+   "book_id": "16ff4a10-01c5-4130-92b1-3de7bf91489d",
+   "title": "Is This My Leg?",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [
+    {
+     "page": 2,
+     "kind": "wrong",
+     "text_says": "This is my ear.",
+     "picture_shows": "분홍 머리 옆에 갈색 고리와 살구색 원판만 크게 확대되어 있어 귀로 알아보기 어렵다(다른 책의 핍 귀는 분홍 고리인데 여기는 갈색)",
+     "fix_for_d1": "핍의 얼굴 옆모습이 보이게 넓게 잡고 분홍 둥근 귀를 또렷이, 손가락으로 귀를 가리키게 그리기"
+    }
+   ],
+   "question": {
+    "prompt_ko": "귀는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 2,
+    "verdict": "answer_missing",
+    "why": "정답 2쪽의 귀가 갈색 원판으로만 보여 아이가 귀로 알아보기 어렵다 — 고칠 안: 2쪽 그림을 귀가 분명한 장면으로 다시 그리기(물음은 그대로)"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-night-day",
+   "book_id": "1008b391-6cb1-412f-b054-974939c418f7",
+   "title": "The Sun and the Moon",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "별은 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     4,
+     5
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-snack-party",
+   "book_id": "6de8fc8b-615f-4365-85ce-5b49615ee3a6",
+   "title": "Bread and Milk",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 6,
+   "pages_seen": 6,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "컵에 우유를 따르는 그림은 어느 쪽이었나요?",
+    "choices_pages": [
+     1,
+     2,
+     5
+    ],
+    "answer_page": 2,
+    "verdict": "gives_away",
+    "why": "정답 2쪽만 컵에 우유를 붓는 큰 컵 하나이고 1·5쪽은 빵뿐이라 비교 없이 고른다 — 고칠 안: 보기에 우유 컵이 이미 놓인 6쪽을 넣어 '붓는' 장면을 가려내게 하기"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-together-review",
+   "book_id": "6b4a9585-8d1d-455c-8b3c-1317dac9b938",
+   "title": "My Happy Family",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [
+    {
+     "page": 2,
+     "kind": "missing",
+     "text_says": "Here are my brother and my sister.",
+     "picture_shows": "핍(초록 모자)과 노란 원피스 여자아이 둘만 있다 — 말하는 '나'가 핍이면 남자 형제가 없다",
+     "fix_for_d1": "핍 옆에 다른 옷차림의 남자 형제 아이와 여자 형제 아이를 함께 그리기"
+    }
+   ],
+   "question": {
+    "prompt_ko": "아기는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     3,
+     5
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-color-room",
+   "book_id": "81014e84-5d18-4303-9261-3d179c7b71aa",
+   "title": "My Yellow Shoe",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     7
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-count-picnic",
+   "book_id": "b642c367-f195-4c99-bbc3-aa9914c1c765",
+   "title": "One, Two, Three",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "컵 세 개가 있던 그림은 어느 것인가요?",
+    "choices_pages": [
+     2,
+     3,
+     6
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-family-trip",
+   "book_id": "350419bc-c3f1-4ebd-95d9-b83973d5bc91",
+   "title": "My Family and Our Car",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [
+    {
+     "page": 5,
+     "kind": "missing",
+     "text_says": "I see my brother and my sister.",
+     "picture_shows": "핍(초록 모자)과 노란 원피스 여자아이 둘만 있다 — 말하는 '나'가 핍이면 남자 형제가 없다",
+     "fix_for_d1": "핍이 바라보는 쪽에 남자 형제 아이와 여자 형제 아이를 함께 그리기"
+    }
+   ],
+   "question": {
+    "prompt_ko": "아빠는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     4
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-animal-sounds",
+   "book_id": "e12bf339-936a-45e5-8c8a-a910649e7423",
+   "title": "My Ear",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "쥐는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     4
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-opposite-play",
+   "book_id": "53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008",
+   "title": "Big and Small",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "뜨거운 컵은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 4,
+    "verdict": "gives_away",
+    "why": "정답 4쪽만 김 나는 큰 빨간 컵이 있고 3·5쪽은 핍 혼자라 비교 없이 고른다 — 고칠 안: 보기에 다른 컵·물건이 나오는 쪽을 넣거나 3·5쪽에 차가운 물건을 두기"
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-island-review",
+   "book_id": "087d8a73-5c29-41ba-93b0-a7233ec8b278",
+   "title": "The Sun and the Moon",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "비는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     4,
+     7
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 1,
+   "story_id": "unit-fit-colors-race-01",
+   "book_id": "20d4f869-2729-45d6-8137-ca3a167b3242",
+   "title": "I Can Run",
+   "drawn_by": "D3(world-b story-isl1b · 다시 그린 판)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "노란 신발 두 짝은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     5,
+     6
+    ],
+    "answer_page": 6,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l11-u1",
+   "book_id": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+   "title": "Show Me a Ship!",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 9,
+   "pages_seen": 9,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "오리는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     5
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l11-u2",
+   "book_id": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+   "title": "Can I Choose My Lunch?",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "피자는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     4
+    ],
+    "answer_page": 2,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l11-u4",
+   "book_id": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+   "title": "Morning! Can You Sing?",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "기타는 어느 그림에 있었나요?",
+    "choices_pages": [
+     6,
+     7,
+     8
+    ],
+    "answer_page": 7,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l11-u5",
+   "book_id": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+   "title": "Come and Kick!",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "고양이는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     6
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l11-u6",
+   "book_id": "3292396e-f0f6-432f-b626-ed803fae2e31",
+   "title": "Can I Pick the Gold?",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "인형은 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     4
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l12-u1",
+   "book_id": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+   "title": "The Evening Song",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 9,
+   "pages_seen": 9,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "반지는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     4,
+     6
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l12-u2",
+   "book_id": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+   "title": "A Clean Place to Play",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "곰 인형은 어느 그림에 있었나요?",
+    "choices_pages": [
+     5,
+     6,
+     7
+    ],
+    "answer_page": 7,
+    "verdict": "answer_missing",
+    "why": "7쪽 장난감 그림에 곰 인형이 없음(공·오리·트럭뿐) — 물음을 「장난감」으로 바꾸거나 곰 인형을 그려 넣기"
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l12-u3",
+   "book_id": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+   "title": "Can I Draw It?",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 9,
+   "pages_seen": 9,
+   "page_issues": [
+    {
+     "page": 7,
+     "kind": "wrong",
+     "text_says": "This is a baby.",
+     "picture_shows": "아기가 아니라 초록 모자를 쓴 주인공 아이(아홀로틀)가 그려져 있음",
+     "fix_for_d1": "보닛·기저귀 차림의 작은 아기 아홀로틀로 다시 그리기"
+    },
+    {
+     "page": 8,
+     "kind": "wrong",
+     "text_says": "The baby and a pencil.",
+     "picture_shows": "아기가 아니라 초록 모자를 쓴 주인공 아이(아홀로틀)가 그려져 있음",
+     "fix_for_d1": "같은 아기 아홀로틀이 연필을 든 모습으로 다시 그리기"
+    },
+    {
+     "page": 9,
+     "kind": "wrong",
+     "text_says": "The baby can draw the sun.",
+     "picture_shows": "아기가 아니라 초록 모자를 쓴 주인공 아이(아홀로틀)가 그려져 있음",
+     "fix_for_d1": "같은 아기 아홀로틀이 해를 그리는 모습으로 다시 그리기"
+    }
+   ],
+   "question": {
+    "prompt_ko": "장미는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     6,
+     7
+    ],
+    "answer_page": 6,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l12-u4",
+   "book_id": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+   "title": "Stop and Smile!",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 9,
+   "pages_seen": 9,
+   "page_issues": [
+    {
+     "page": 8,
+     "kind": "wrong",
+     "text_says": "Speak, baby! The baby is happy.",
+     "picture_shows": "아기가 아니라 초록 모자를 쓴 주인공 아이(아홀로틀)가 그려져 있음",
+     "fix_for_d1": "주인공 대신 웃는 아기 아홀로틀(보닛·기저귀)로 다시 그리기"
+    }
+   ],
+   "question": {
+    "prompt_ko": "물고기는 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l12-u5",
+   "book_id": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+   "title": "I Want a Kind Friend",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 9,
+   "pages_seen": 9,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "편지는 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     6,
+     7
+    ],
+    "answer_page": 6,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l12-u6",
+   "book_id": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+   "title": "We Plan to Travel",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "택시는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     6,
+     7
+    ],
+    "answer_page": 6,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l13-u1",
+   "book_id": "bfbbd246-7fab-4c23-bd12-b22eb1cde318",
+   "title": "We Make a Cake",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 10,
+   "pages_seen": 10,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "바나나는 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     6
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l13-u2",
+   "book_id": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+   "title": "It Is Time to Hike",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 10,
+   "pages_seen": 10,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "물은 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     2
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l13-u3",
+   "book_id": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+   "title": "Is the Puppy Home Alone?",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 7,
+   "pages_seen": 7,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "공은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 4,
+    "verdict": "ambiguous",
+    "why": "틀린 보기 5쪽(장난감 더미)에도 빨간 공이 크게 있어 4쪽과 답이 둘 — 5쪽에서 공을 빼거나 물음을 바꾸기"
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l13-u4",
+   "book_id": "df15f4d7-3724-43c5-be1a-e53c97565347",
+   "title": "I Introduce My Robot",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 9,
+   "pages_seen": 9,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "카메라는 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     5,
+     6
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l13-u5",
+   "book_id": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+   "title": "I Want to Play a Game",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "카드는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     5,
+     3
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l13-u6",
+   "book_id": "40787b43-462d-4471-be2c-217463351e79",
+   "title": "A Nice Place to Skate",
+   "drawn_by": "D1(papercut 공개 그림)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "choices_pages": [
+     5,
+     3,
+     6
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l14-u1",
+   "book_id": "01f5718c-2de3-424f-b3c8-25c207db09f5",
+   "title": "A Gray Day",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 9,
+   "pages_seen": 8,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "no_picture"
+    }
+   ],
+   "question": {
+    "prompt_ko": "연필은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     6
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l14-u2",
+   "book_id": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+   "title": "Lunch at the Beach",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 9,
+   "pages_seen": 8,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "no_picture"
+    }
+   ],
+   "question": {
+    "prompt_ko": "고기는 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     6
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l14-u4",
+   "book_id": "9636a967-908c-4cb5-8382-95941c6ecf41",
+   "title": "I Want Good Soup",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 8,
+   "pages_seen": 7,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "no_picture"
+    }
+   ],
+   "question": {
+    "prompt_ko": "당근은 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     4
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l14-u6",
+   "book_id": "32607d96-bfaa-43bd-8f67-26209537de32",
+   "title": "My Good Day",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 8,
+   "pages_seen": 7,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "no_picture"
+    }
+   ],
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "choices_pages": [
+     5,
+     6,
+     7
+    ],
+    "answer_page": 6,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l15-u1",
+   "book_id": "31eb1c00-f437-4559-a565-312f8244b363",
+   "title": "Is the Market Far?",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 9,
+   "pages_seen": 9,
+   "page_issues": [
+    {
+     "page": 5,
+     "kind": "wrong",
+     "text_says": "I see the moon in the dark.",
+     "picture_shows": "초승달은 있으나 하늘 대부분이 밝은 낮 하늘색이고 풀밭도 환해 '어두운 밤'으로 보이지 않음",
+     "fix_for_d1": "하늘 전체를 짙은 남색 밤하늘로 바꾸고 풀밭도 어둡게 해 달이 밤에 뜬 장면으로 그린다"
+    }
+   ],
+   "question": {
+    "prompt_ko": "달은 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     5,
+     7
+    ],
+    "answer_page": 5,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l15-u2",
+   "book_id": "eca71449-b364-4dfc-8b77-f05774bca81a",
+   "title": "My Sport at the Store",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 9,
+   "pages_seen": 8,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "no_picture"
+    }
+   ],
+   "question": {
+    "prompt_ko": "축구공은 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     4,
+     6
+    ],
+    "answer_page": 2,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l15-u3",
+   "book_id": "de6747d9-c597-44c6-be11-04d415c116db",
+   "title": "Hurry, Hurry!",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 9,
+   "pages_seen": 8,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "no_picture"
+    }
+   ],
+   "question": {
+    "prompt_ko": "모자는 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     8
+    ],
+    "answer_page": 5,
+    "verdict": "ambiguous",
+    "why": "주인공이 모든 쪽에서 똑같은 초록 털모자를 쓰고 있어 오답 choices인 4쪽(파란 재킷)·8쪽(노란 버스) 그림에도 모자가 크게 보임 — 물음 낱말을 jacket·bus 등 주인공 차림에 없는 물건으로 바꾸거나 5쪽 모자를 다른 모양으로 구별"
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l15-u4",
+   "book_id": "69981517-a85e-4cb5-aff6-4765ca95e707",
+   "title": "I Want to Draw Autumn",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 8,
+   "pages_seen": 7,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "no_picture"
+    },
+    {
+     "page": 7,
+     "kind": "missing",
+     "text_says": "Mom, can I call autumn fall?",
+     "picture_shows": "주인공과 단풍나무 그림이 그려진 종이만 있고 엄마가 없음",
+     "fix_for_d1": "주인공 옆에 엄마(같은 아홀로틀 어른)를 넣어 주인공이 엄마에게 그림을 보여 주며 묻는 장면으로 그린다"
+    }
+   ],
+   "question": {
+    "prompt_ko": "새는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     4,
+     7
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l15-u5",
+   "book_id": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+   "title": "Party Day",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 8,
+   "pages_seen": 7,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "no_picture"
+    },
+    {
+     "page": 3,
+     "kind": "wrong",
+     "text_says": "I see a bank. We need money!",
+     "picture_shows": "부엌 조리대 위 민트색 돼지 저금통과 동전 두 개 — 은행 건물이 아님",
+     "fix_for_d1": "주인공과 엄마가 바깥에서 은행 건물(기둥·문·동전 표시, 글자 없이)을 바라보는 장면으로 그린다"
+    }
+   ],
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     4,
+     7
+    ],
+    "answer_page": 4,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 3,
+   "story_id": "unit-fit3-i3-l15-u6",
+   "book_id": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+   "title": "An Autumn Party",
+   "drawn_by": "D3(world-b story-isl3b · p1 은 D1 공개 그림)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "토끼는 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     6,
+     7
+    ],
+    "answer_page": 6,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 6,
+   "story_id": "unit-fit6-i6-l26-u5",
+   "book_id": "c4fc5552-6f41-478f-8db9-44598951696e",
+   "title": "Tell It Again",
+   "drawn_by": "D3(world-b story-isl6 · 미커밋 · D3 판정 통과 편)",
+   "pages": 10,
+   "pages_seen": 10,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "바늘은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     5,
+     7
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 6,
+   "story_id": "unit-fit6-i6-l26-u6",
+   "book_id": "c1a800fc-a780-42ac-9d95-6e305bfff4aa",
+   "title": "My Story Map",
+   "drawn_by": "D3(world-b story-isl6 · 미커밋 · D3 판정 통과 편)",
+   "pages": 10,
+   "pages_seen": 10,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "라디오는 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     7,
+     9
+    ],
+    "answer_page": 7,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 6,
+   "story_id": "unit-fit6-i6-l28-u2",
+   "book_id": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+   "title": "What Can the Wind Lift?",
+   "drawn_by": "D3(world-b story-isl6 · 미커밋 · D3 판정 통과 편)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "무지개는 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     6,
+     8
+    ],
+    "answer_page": 8,
+    "verdict": "gives_away",
+    "why": "8쪽 무지개가 화면 전체를 감싸는 커다란 주인공이라 다른 보기(비구름·나무)와 견줄 필요 없이 바로 고른다 — 다른 쪽에 작은 무지개 조각을 두거나 덜 눈에 띄는 대상으로 물음을 바꾸는 안"
+   }
+  },
+  {
+   "island": 6,
+   "story_id": "unit-fit6-i6-l28-u3",
+   "book_id": "5482ab47-211f-44f5-a249-173b465647c4",
+   "title": "The Switch Is Too High",
+   "drawn_by": "D3(world-b story-isl6 · 미커밋 · D3 판정 통과 편)",
+   "pages": 9,
+   "pages_seen": 9,
+   "page_issues": [],
+   "question": {
+    "prompt_ko": "바나나 두 개는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     5
+    ],
+    "answer_page": 3,
+    "verdict": "ok",
+    "why": ""
+   }
+  },
+  {
+   "island": 6,
+   "story_id": "unit-fit6-i6-l28-u4",
+   "book_id": "0146d265-3a5a-4931-9fde-d0b057429da6",
+   "title": "How I Make a Toy Train",
+   "drawn_by": "D3(world-b story-isl6 · 미커밋 · D3 판정 통과 편)",
+   "pages": 8,
+   "pages_seen": 8,
+   "page_issues": [
+    {
+     "page": 1,
+     "kind": "wrong",
+     "text_says": "My little brother wants a train. Here is how I make one",
+     "picture_shows": "아직 만들기 전인데 빨간 칸·청록 기관차·노란 바퀴가 다 달린 완성된 장난감 기차가 이미 바닥에 있고 주인공이 그것을 밀어 준다",
+     "fix_for_d1": "완성된 기차를 빼고, 동생이 기차를 갖고 싶어 손을 뻗거나 기차 그림을 가리키는 장면으로 다시 그린다"
+    }
+   ],
+   "question": {
+    "prompt_ko": "완성된 기차는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     5,
+     7
+    ],
+    "answer_page": 7,
+    "verdict": "ambiguous",
+    "why": "보기 5쪽(테이프 붙이는 장면)에도 바퀴·굴뚝·빨간 칸이 다 달린 거의 완성된 기차가 크게 보여 7쪽과 헷갈린다(기관차 색만 청록↔파랑) — 보기 5쪽을 3쪽(종이 말기)으로 바꾸거나 물음을 「파란 기관차」로 좁히는 안"
+   }
+  }
+ ]
+}

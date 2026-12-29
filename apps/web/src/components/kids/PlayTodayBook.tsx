@@ -57,7 +57,7 @@ const openActivity = (pick: TodayBookPick) => pick.reading === 'listen_read' ? '
 /** 고른 뒤 정답 그림을 서버에 묻는다 — 아이 화면 값에는 정답이 없다(withoutAnswers). 없으면(미리보기) 책 값의 정답을 쓴다. */
 export type TodayBookChecker = (bookId: string, index: number, choice: string) => Promise<{ answer: string }>
 
-export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecord, onCheck, onMore, now = () => new Date() }: { pick: TodayBookPick; childId?: string | null; /** 보완 10.3: 아이의 섬(책 level 이 아니다) — 없으면 다시 말하기 없음. */ island?: number | null; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker; onMore?: TodayBookMore; now?: () => Date }) {
+export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecord, onCheck, onMore, onDone, now = () => new Date() }: { pick: TodayBookPick; childId?: string | null; /** 보완 10.3: 아이의 섬(책 level 이 아니다) — 없으면 다시 말하기 없음. */ island?: number | null; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker; onMore?: TodayBookMore; /** 57차: 끝 화면에서 닫았을 때(열린 바다 읽은 뒤 한 가지로 넘어간다) — 도중에 닫으면 부르지 않는다 */ onDone?: (bookId: string) => void; now?: () => Date }) {
   // 지금 읽는 책 — 처음엔 오늘의 책, 다 읽으면 「한 권 더」에서 고른 책.
   const [current, setCurrent] = useState<{ pick: TodayBookPick; source: 'today' | 'more'; startPage: number }>({ pick: todayPick, source: 'today', startPage: 0 })
   const { pick, source } = current
@@ -135,6 +135,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
     pageSeconds.current = []
   }
   function close() {
+    const finished = step === 'done' ? book.id : null
     leaveRetell(book.id, true)
     setWatching(false)
     turn.current++
@@ -143,6 +144,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
     stop()
     setOpen(false)
     setCurrent({ pick: todayPick, source: 'today', startPage: 0 }); setMode(todayPick.mode)
+    if (finished) onDone?.(finished)
   }
   function begin() {
     turn.current++

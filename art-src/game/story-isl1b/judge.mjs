@@ -1,0 +1,17 @@
+// art-src/game/story-isl1b/judge.mjs — 한 편의 쪽 그림을 접촉 시트(쪽 번호·문장)로 묶어 만들지 않은 Codex 모델이 한 번 판정한다(ai_review).
+// 사용: node judge.mjs <이야기 id> [시도]  → judge/<id>.t<k>.json
+import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'
+const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1'))
+const short = process.argv[2]; const k = process.argv[3] || '1'; const sid = short
+const st = JSON.parse(fs.readFileSync(path.join(HERE, 'pages.json'), 'utf8'))[sid].map((p) => [p.n, p.text])
+const ns = st.map((x) => x[0])
+const py = `from PIL import Image,ImageDraw\nns=${JSON.stringify(ns)}\nR=r'${HERE}'\ncols=3;rows=(len(ns)+2)//3\nsh=Image.new('RGB',(1440,rows*320),(236,236,230))\nfor i,n in enumerate(ns):\n    f=R+('/${sid}/p%d.png'%n)\n    try: im=Image.open(f).convert('RGB').resize((480,320))\n    except Exception: continue\n    sh.paste(im,((i%3)*480,(i//3)*320));ImageDraw.Draw(sh).text(((i%3)*480+8,(i//3)*320+6),str(n),fill=(255,0,0))\nsh.save(R+'/judge/_contact-${short}.png')`
+fs.mkdirSync(path.join(HERE, 'judge'), { recursive: true })
+spawnSync('python', ['-c', py], { stdio: 'inherit' })
+const want = st.map(([n, t]) => `${n}. "${t}"`).join('\n')
+const prompt = `You are an independent reviewer of a children's picture book. The attached image is a contact sheet of the book's pages (the small red page numbers in the corners were added by the contact sheet, they are NOT part of the pictures: ignore them completely, they are never text_free violations). Page 1 is the reference page (stage, light, materials). The hero is Pip, a pink felt axolotl with a green striped beanie with a pink leaf, a yellow vest and navy shorts (same outfit on every page; a plain blue shirt and no beanie means the OLD design and is wrong). Pages and their sentences:\n${want}\nFor each page n give JSON fields: n, matches_text (shows what the sentence says: objects, counts, colours, actions; nothing important missing), nothing_extra (no important people/animals/objects the sentence does not mention; NOTE: the speaker "I", "my", "we" in a sentence is Pip, so Pip standing in the scene as the speaker is NOT extra, but any other character or object the sentence does not mention is), text_free (no letters/numbers/logos), no_human (no human face or person), hero_ok (if a character appears it is Pip with the beanie, yellow vest and navy shorts; no other character stands in for Pip), stage_consistent (same stage, colours, light, camera distance as page 1 and neighbouring pages), felt_style (cut-paper/needle-felt volume), full_bleed (no frame, border or white strip), pass (all true), fix (short fix if not pass else ""). Output ONLY a JSON array, no prose.`
+const out = path.join(HERE, 'judge', `${short}.t${k}.raw.txt`)
+const r = spawnSync('codex', ['exec', '--skip-git-repo-check', '-s', 'read-only', '-C', HERE, '-m', process.env.JUDGE_MODEL || 'gpt-6-luna', '-i', path.join(HERE, 'judge', `_contact-${short}.png`), '-o', out, '-'], { input: prompt, shell: true, encoding: 'utf8', maxBuffer: 1 << 28 })
+let j = null; try { const t = fs.readFileSync(out, 'utf8'); j = JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1)) } catch (e) { /* 아래 */ }
+fs.writeFileSync(path.join(HERE, 'judge', `${short}.t${k}.json`), JSON.stringify({ model: process.env.JUDGE_MODEL || 'gpt-6-luna', kind: 'ai_review', exit: r.status, cells: j }, null, 1))
+console.log(j ? j.map((c) => `${c.n} ${c.pass ? 'PASS' : 'FAIL ' + c.fix}`).join('\n') : `judge failed exit ${r.status}`)

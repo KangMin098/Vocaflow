@@ -1,0 +1,421 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-pages58-review-4",
+ "reviewed_at": "2026-12-28T04:22:58.193Z",
+ "stories": [
+  {
+   "id": "unit-fit3-i3-l15-u1",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Moon only on page 5 among choices 2,5,7; Pip is the same across all new pages.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "933e64461982e62978d995c5f135e43e9c72ba6bde1d2915f12b39abcf814adf",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Gray winding road with a small market stall far away."
+    },
+    {
+     "page": 3,
+     "sha256": "aee489357e0a7e00c618090a58e6a55831990ac200d77b6ca5b2ac8bea10de79",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip climbing a green hill."
+    },
+    {
+     "page": 4,
+     "sha256": "b1bac61cbf7a9e3b30f2379360e0e35820774e27a0eac74251052784abf665a0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Big green tree with forest trees behind."
+    },
+    {
+     "page": 5,
+     "sha256": "7e055a1799bd151bb707debfd7078af72eee09ce1d9309b05d5163f3666cdb20",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Crescent moon in a dark night sky."
+    },
+    {
+     "page": 6,
+     "sha256": "f0ba314080fd3ca31fb4d2b73da3d25e23b605048f463875112a5e077164b5d6",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Paper bag clearly shown, market stall in the distance."
+    },
+    {
+     "page": 7,
+     "sha256": "200ac7286ff9411c46f2d715e080f2f21c28ac20735f6b76bb9a27a3c8224830",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Single red apple."
+    },
+    {
+     "page": 8,
+     "sha256": "f945d9e45aa71377a14767848b586d524aac51a1398673270b9d5a4ff3e9f133",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow banana."
+    },
+    {
+     "page": 9,
+     "sha256": "11bf91c37384ed84a0db17fd29783d50c06e1182c4693e4ac136a9f862bf7fd6",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Apple and banana on a home market stall."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l15-u2",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Soccer ball only on page 2 among choices 2,4,6; Pip and the door set stay consistent.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "c4d36033a635c3623ba82e40d9c26b8e693a60eda2c1318517a042fa4989a3d6",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Black-and-white soccer ball beside Pip."
+    },
+    {
+     "page": 3,
+     "sha256": "a1437ba87f85e7723860c8ea5ffc9f5715d23b80326a83b6f641e1a681713d27",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip kicking a red ball."
+    },
+    {
+     "page": 4,
+     "sha256": "98333ea06b928f96b20291f45d7176f3ec6c0c77a707486a196e3390b7ed8328",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pair of red skis."
+    },
+    {
+     "page": 5,
+     "sha256": "71e4d525db6815f4839e9d0f05934fcd74a7642940e84c26a8a8d02acb2585a0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Blue puffy winter coat."
+    },
+    {
+     "page": 6,
+     "sha256": "d1684799594e63968ca996324e33703263674430a118c8ba727be51466d15777",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Closed cardboard box."
+    },
+    {
+     "page": 8,
+     "sha256": "78a8938a66935a7f8735ccc1e9ff4b64fd4e31de0f910b3139f61ddfd66e0aef",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Blue helmet."
+    },
+    {
+     "page": 9,
+     "sha256": "274a257ed40e14d7e2c79de4acc4c811188d3c52964c140cee07074bd5219d39",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Box, helmet and a skateboard shown."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l15-u3",
+   "question_ok": false,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Page 5 shows Pip reaching for a green hat, but Pip wears the same green beanie (a hat) on choice pages 4 and 8 too, so a child could pick those.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "00807d12689a78cd8c5e355a00160e0533e42cf78095dce91d0826b7895dc72b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Blue sock."
+    },
+    {
+     "page": 3,
+     "sha256": "6cbe38df0ed7dc0c90351ec030632ff4226d5f0270db6e3ce9e5fd14279fbfea",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow shoe."
+    },
+    {
+     "page": 4,
+     "sha256": "100cd2ff1d2dcc43b3bb7875a4d1f363cf1edc02313289f0f3a6b5f19fadfc97",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Blue jacket."
+    },
+    {
+     "page": 5,
+     "sha256": "024c154720459987ec3bc16e61958e6e64395655096f46503df711194ce14335",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bare-headed Pip grabbing a green hat."
+    },
+    {
+     "page": 6,
+     "sha256": "5a8404230da73dac4e319f524f4580aafab8342d5a5e5326d2102187319be13f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Green backpack with a book."
+    },
+    {
+     "page": 7,
+     "sha256": "2e285b8a0349af17f3627535e3e22327a431f7f3dd1deff7112850fd9afcbd43",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Book with a green cover."
+    },
+    {
+     "page": 8,
+     "sha256": "0c339c849dfa6e74392376261e9df3689f0ba48352c0af96b04f5750fc4e7b51",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow bus."
+    },
+    {
+     "page": 9,
+     "sha256": "f707f13165040c77161828de6042b97cc4170d6288af5233aa418777875f1e2a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holding up a yellow shirt."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l15-u4",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Bird only on page 4 among choices 2,4,7; Pip and the paper stack stay consistent.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "66863ace8a1a3dd16c2947f1601b0e22ac63a1a2804e2a9e4b1c8550870f3d6f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow pencil with a visible point."
+    },
+    {
+     "page": 3,
+     "sha256": "5b6dbdb2389ae04f48f26b7b16da76119c07c64e4f3415e1c45b3ccb5d453011",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Green tree visible while Pip starts drawing."
+    },
+    {
+     "page": 4,
+     "sha256": "e777152bcc3746fa39fb65b6ddbc1b6711e9991401dd97a66ecf90a195698f94",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow chick plus a drawing of it."
+    },
+    {
+     "page": 5,
+     "sha256": "9a91f0ae20363a89a50f2241f42b611ae5e3f1de778e699334425adbade732db",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow sun and a sun drawing."
+    },
+    {
+     "page": 6,
+     "sha256": "911a4c6c30989a6f1104c252679406684214730b56b474a8f3221a424aea7d7f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Soccer ball and a football game drawing."
+    },
+    {
+     "page": 7,
+     "sha256": "8c5eabd975afe3307704e8c9f3264c65171b24d083d813b256e4b6c10623b62d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Mom axolotl and Pip with an autumn tree drawing."
+    },
+    {
+     "page": 8,
+     "sha256": "58f95322cf5e92fe34893a93b091ea8b606d9dde8bf9605926da70a3ad472903",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pencil drawing a fall leaf on paper."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l15-u5",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Cake only on old page 4 among choices 2,4,7; Pip and the brown dog stay consistent on new pages.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "070e1e4561d9285a7e73786a3aca2e4f4912aaab139ce9bb583592a117b828ec",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip talking to Mom in the kitchen."
+    },
+    {
+     "page": 7,
+     "sha256": "da491002a220e2d409ee0e03bbb3dc80cbc885f086d540646355e46a805bd581",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Sleepy brown dog lying down, reads as lazy."
+    },
+    {
+     "page": 8,
+     "sha256": "b5b36565a4e82fc8b714837fa4e3c628b3feb8ac8b6399047498afa4f91d2e96",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holding a cake next to the brown dog."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l15-u6",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Rabbit only on page 6 among choices 4,6,7; Pip is consistent across new pages.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "d218de7be02f219cff09640c8c2f41899a8ade60554f522b76ab4da041e10c06",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holding a bag near a market stall."
+    },
+    {
+     "page": 3,
+     "sha256": "c1f285ee93917bc9ba805e1889c2b04b59dae49bedd6da3d55122522becede11",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Orange juice and a watermelon."
+    },
+    {
+     "page": 4,
+     "sha256": "00e5481a642f00076d0e15a2c369601aab2065d13d4d4e158c38871ad15f2956",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip thinking of a pizza store."
+    },
+    {
+     "page": 5,
+     "sha256": "2dd46e6f831975835368d249b837b165261d186f2486b7585702e225b0dbb899",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Guitar."
+    },
+    {
+     "page": 6,
+     "sha256": "ba22055fd5742303fb59453512ad5ba94ee39e9a01274d63d45e03c2ccce355b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "White rabbit."
+    },
+    {
+     "page": 7,
+     "sha256": "03281c6beceaa2c5fecfd20ffbb23e77aec99554b29dc5fb45d9f541261a980e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Rain falling as Pip hurries."
+    },
+    {
+     "page": 8,
+     "sha256": "4161de7ae483c6a176d0819522260d5aa3681ee7707a49bd300140de44828a3f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "House with an open door."
+    }
+   ]
+  }
+ ]
+}

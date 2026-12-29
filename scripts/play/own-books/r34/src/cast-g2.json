@@ -1,0 +1,69 @@
+{ "writer": "Claude Opus 5.5", "books": [
+  { "id": "own-cast-bix", "kind": "cast", "who": "bix", "theme": "nature", "title": "Bix and the White Stone", "title_ko": "Bix 와 하얀 돌",
+    "summary_ko": "궁금한 것이 많은 맥 Bix 는 돋보기로 벌을 들여다보고, 고글을 쓰고 깊은 호수 바닥까지 헤엄쳐 내려가요.\n바닥에서 찾은 하얀 돌을 Pip 과 함께 들여다보니 작은 별 무늬가 있었어요.",
+    "premeet": ["goggles"],
+    "pages": [
+      { "n": 1, "text": "Bix wakes up in the morning. The sun is warm and bright. His goggles sit on his head.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로 — 긴 주둥이 · 이마에 올린 고글 · 옅은 볼 무늬 · 크림색 테 귀). 아침 햇살이 드는 방 침대에서 막 일어나 기지개를 켜는 Bix, 고글은 이마 위, 허리에 돋보기. 창밖에 밝은 해." },
+      { "n": 2, "text": "Bix walks to the garden. His long nose touches a red flower. A small bee is on the flower.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로). 꽃밭에서 몸을 기울여 긴 주둥이를 빨간 꽃에 갖다 대고 킁킁 냄새 맡는 Bix. 꽃잎 위에 작은 노란 벌 한 마리." },
+      { "n": 3, "text": "Bix looks at the bee with his glass. The bee is big in the glass! Bix smiles a big smile.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로). 허리에서 꺼낸 돋보기를 벌에 대고 들여다보는 Bix, 돋보기 안의 벌이 크게 보인다. 다른 손으로 벌을 가리키며 활짝 웃는 얼굴." },
+      { "n": 4, "text": "Bix walks to the lake. His friend Pip is at the lake. Pip looks at the water.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로)와 친구 Pip(시트 pip-stages.jpg 닻 그대로). 맑은 호숫가에 나란히 선 둘, Pip 이 물을 가리키고 Bix 가 그쪽으로 몸을 기울인다." },
+      { "n": 5, "text": "The water is deep and dark. Bix wants to see the bottom. Bix asks, \"Is there a fish down there?\"", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로)와 Pip(시트 pip-stages.jpg). 호숫가 가장자리에 쪼그려 앉아 짙은 물속을 궁금한 얼굴로 들여다보는 Bix. 물은 깊고 어둡다." },
+      { "n": 6, "text": "Bix's goggles cover his eyes. He jumps in the water. He swims down and down.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로). 고글을 이마에서 눈으로 내려 쓰고 호수로 뛰어드는 Bix, 물방울이 튄다. 물속으로 내려가는 모습." },
+      { "n": 7, "text": "Bix sees small fish in a line. At the bottom there is a white stone.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로, 고글을 눈에 씀). 물속에서 한 줄로 헤엄치는 작은 물고기들을 가리키는 Bix. 모래 바닥에 둥근 하얀 돌 하나." },
+      { "n": 8, "text": "The stone is white and pretty. Bix brings it up to Pip.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로)와 Pip(시트 pip-stages.jpg). 물 위로 올라와 둥근 하얀 돌을 두 손으로 Pip 에게 내미는 Bix, 젖은 털에서 물방울이 떨어진다. Pip 이 반가워한다." },
+      { "n": 9, "text": "Bix and Pip look at the stone with the glass. There is a small star on it! Bix and Pip smile.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로)와 Pip(시트 pip-stages.jpg). 호숫가 풀밭에 머리를 맞대고 앉아 돋보기로 하얀 돌을 함께 들여다보는 둘. 돌 위에 작은 별 무늬, 둘 다 웃는다." },
+      { "n": 10, "text": "In the evening, Bix sees the moon and stars. The white stone is on his desk. Bix goes to bed and sleeps.", "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로). 저녁 창가에서 달과 별을 올려다보는 Bix, 책상 위에 별 무늬 하얀 돌. 곁의 침대가 포근하다." }
+    ],
+    "question": { "prompt_ko": "하얀 돌은 어느 그림에서 찾았나요?", "choices": [1, 6, 9], "answer": 1, "evidence": { "illustration": 6, "basis": "text", "quote": "At the bottom there is a white stone." } } },
+
+  { "id": "own-cast-rok", "kind": "cast", "who": "rok", "theme": "family_friends", "title": "Rok Climbs First", "title_ko": "Rok 이 먼저 올라요",
+    "summary_ko": "씩씩한 오소리 Rok 은 Tug, Kol 과 산에 오르다 높은 바위 벽을 만나요. 먼저 올라가 밧줄을 잡고 친구들을 불러요.\n어두워진 저녁, 헬멧 등불로 집에 가는 길을 비추고 포근하게 잠들어요.",
+    "premeet": ["lamp", "rope"],
+    "pages": [
+      { "n": 1, "text": "Rok wakes up in the morning. His yellow helmet is on his head. There is a lamp on his helmet.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로 — 흰 줄과 검은 줄 얼굴 · 등불 달린 노란 헬멧 · 가슴에 감은 밧줄 · 등의 작은 청록 깃발). 아침 방에서 노란 헬멧을 쓰고 씩 웃는 Rok, 헬멧 앞의 등불." },
+      { "n": 2, "text": "Rok and his friends go on a hike. Tug and Kol come with Rok.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로)과 친구 Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 집 앞에서 모인 셋, Rok 이 앞장서 가슴의 밧줄을 고쳐 멘다." },
+      { "n": 3, "text": "They walk up the green hill. Rok walks first and sings a song.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 초록 언덕길을 오르는 셋, 맨 앞의 Rok 이 입을 벌려 노래하며 걷는다. 등의 청록 깃발이 흔들린다." },
+      { "n": 4, "text": "There is a big rock wall on the hill. The wall is tall. Tug looks up.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 언덕 끝에 높은 바위 벽, Tug 이 고개를 젖혀 올려다본다. Rok 은 벽을 보며 주먹을 쥔다." },
+      { "n": 5, "text": "Rok is brave. He climbs the wall first. At the top, he holds his rope.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로). 바위 벽을 먼저 타고 올라간 Rok, 벽 위에 서서 가슴에 감았던 밧줄을 풀어 두 손으로 단단히 잡는다." },
+      { "n": 6, "text": "Rok calls his friends. \"Come up! Hold the rope!\"", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로)과 아래의 Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 벽 위에서 한 손을 크게 흔들며 부르는 Rok, 밧줄이 아래로 늘어져 있다." },
+      { "n": 7, "text": "Tug holds the rope and climbs. Kol climbs slow and quiet. Rok holds the rope with his strong arms.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 밧줄을 잡고 오르는 Tug, 그 아래 천천히 오르는 Kol. 위에서 Rok 이 두 팔로 밧줄을 꽉 잡는다." },
+      { "n": 8, "text": "On the mountain, they see the sea and sky. They eat sandwiches and apples. The three friends are glad.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 산꼭대기에 나란히 앉아 샌드위치와 사과를 먹는 셋, 멀리 파란 바다와 하늘." },
+      { "n": 9, "text": "In the evening, the road down is dark. Rok turns on his lamp. The lamp is bright on the road.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 저녁의 어두운 내리막길, Rok 의 헬멧 등불이 켜져 길을 환하게 비춘다. 앞장선 Rok 뒤로 두 친구." },
+      { "n": 10, "text": "Rok and his friends walk home. Rok eats a warm dinner. His helmet is on the chair, and Rok sleeps.", "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로). 따뜻한 저녁을 먹은 뒤 침대에서 잠든 Rok, 의자 위에 노란 헬멧과 감아 둔 밧줄." }
+    ],
+    "question": { "prompt_ko": "Rok 이 밧줄을 잡은 그림은 어느 것인가요?", "choices": [0, 4, 7], "answer": 1, "evidence": { "illustration": 4, "basis": "text", "quote": "At the top, he holds his rope." } } },
+
+  { "id": "own-cast-kol", "kind": "cast", "who": "kol", "theme": "nature", "title": "Kol and the Map", "title_ko": "Kol 과 지도",
+    "summary_ko": "차분한 카멜레온 Kol 은 Bix 와 숲을 걸으며 큰 나무, 강, 빨간 바위를 공책에 지도로 그려요.\n오후에 길이 헷갈리자 가만히 앉아 공책을 펴고, 지도를 따라 함께 집에 돌아와요.",
+    "premeet": [],
+    "pages": [
+      { "n": 1, "text": "Kol wakes up in the morning. He sits at his window. Kol is quiet.", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로 — 높이 쓸어 올린 청록 볏 · 고리 진 반쯤 감은 눈 · 둥글게 만 꼬리 · 술 달린 망토와 공책). 아침 창가에 가만히 앉아 바깥을 보는 Kol, 꼬리를 둥글게 말았다." },
+      { "n": 2, "text": "Kol's notebook and pen are on his belt. Kol walks to the forest with Bix.", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 친구 Bix(시트 cast-bix.jpg). 허리띠에 공책과 펜을 단 Kol 이 Bix 와 숲길 어귀로 걸어간다." },
+      { "n": 3, "text": "Bix runs to a big tree. Kol stops and looks.", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 큰 나무로 달려가는 Bix, 그 뒤에 멈춰 서서 가만히 주위를 지켜보는 Kol." },
+      { "n": 4, "text": "Kol sees a tree, a river, and a red rock. He draws a map in his notebook.", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로). 큰 나무 · 강 · 빨간 바위가 보이는 숲에서 공책을 펴고 펜으로 작은 지도를 그리는 Kol. 공책에 나무·강·바위 그림." },
+      { "n": 5, "text": "In the afternoon, the trees look the same. Bix looks here and there. \"Is home this way or that way?\"", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 오후의 숲, 비슷한 나무들 사이에서 Bix 가 이쪽저쪽을 가리키며 고개를 갸웃한다." },
+      { "n": 6, "text": "Kol stops. He sits on a stone. He opens his notebook and looks at his map.", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로). 둥근 돌에 차분히 앉아 공책을 펴고 지도를 들여다보는 Kol, 반쯤 감은 눈. 옆에서 Bix(시트 cast-bix.jpg)가 몸을 기울여 같이 본다." },
+      { "n": 7, "text": "\"Here is the river and the red rock,\" Kol says. \"Home is this way.\"", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 공책의 지도를 손가락으로 짚은 뒤 한쪽 길을 조용히 가리키는 Kol." },
+      { "n": 8, "text": "They walk to the river and the red rock. Bix sees the big tree. There is home!", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 강과 빨간 바위를 지나 걷는 둘, 저 앞에 큰 나무와 집이 보이고 Bix 가 반가워 가리킨다." },
+      { "n": 9, "text": "Bix smiles at Kol. \"Your notebook is a good map!\" Kol smiles a small smile.", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 집 앞에서 활짝 웃는 Bix, 공책을 든 Kol 이 작게 미소 짓는다." },
+      { "n": 10, "text": "In the evening, Kol writes in his notebook. \"A good day in the forest with Bix.\" Kol sleeps.", "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로). 저녁 책상 등 아래서 공책에 글을 적는 Kol, 술 달린 망토는 의자에 걸어 두었다. 그 옆 침대에서 꼬리를 말고 잠든 모습." }
+    ],
+    "question": { "prompt_ko": "Kol 이 지도를 그린 그림은 어느 것인가요?", "choices": [2, 3, 8], "answer": 1, "evidence": { "illustration": 3, "basis": "text", "quote": "He draws a map in his notebook." } } },
+
+  { "id": "own-cast-jot", "kind": "cast", "who": "jot", "theme": "school_play", "title": "Jot Is the Wind", "title_ko": "Jot 은 바람이에요",
+    "summary_ko": "장난꾸러기 하늘다람쥐 Jot 은 언덕에서 Zig 와 연을 날리려 해요. 바람이 조용해 연이 떨어지자 「내가 바람이야!」 하고 달려요.\n뛰고 돌다 풀밭에 우습게 넘어지고, 진짜 바람이 오자 연이 구름까지 날아올라요.",
+    "premeet": ["kite"],
+    "pages": [
+      { "n": 1, "text": "Jot wakes up in the morning. He jumps on his bed, one, two, three!", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로 — 등에 멘 연 · 크게 말린 꼬리 · 털 술 귀 · 빨강·흰 줄 머리띠). 아침 침대 위에서 하나 둘 셋 통통 뛰는 Jot, 커다란 꼬리가 출렁인다." },
+      { "n": 2, "text": "Jot's kite is blue and yellow. His big tail is soft. Jot turns and turns.", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 등에 청록·노랑 연을 메고 방 한가운데서 빙글빙글 도는 Jot, 말린 꼬리가 따라 돈다." },
+      { "n": 3, "text": "Jot runs to the big green hill. His friend Zig is on the hill. Zig smiles at Jot.", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로)과 친구 Zig(시트 cast-zig.jpg). 초록 언덕으로 달려가는 Jot, 언덕 위에서 Zig 가 기다린다." },
+      { "n": 4, "text": "Jot says, \"Fly, kite!\" But the wind is quiet. The kite falls down on the grass.", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로)과 Zig(시트 cast-zig.jpg). 연을 높이 던졌지만 바람이 없어 풀밭에 툭 떨어진 연, Jot 이 볼을 부풀린다." },
+      { "n": 5, "text": "Jot thinks. He smiles a big smile. \"I am the wind!\"", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 턱을 괴고 생각하다가 장난스럽게 활짝 웃으며 두 팔을 벌리는 Jot. 옆에서 Zig(시트 cast-zig.jpg)가 바라본다." },
+      { "n": 6, "text": "Jot runs fast up the hill. He holds the kite line. The kite goes up and up!", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 연줄을 잡고 언덕 위로 신나게 달리는 Jot, 뒤에서 연이 점점 떠오른다." },
+      { "n": 7, "text": "Jot jumps and turns in the sky. He falls on his soft tail in the grass.", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 공중에서 한 바퀴 돌고 커다란 꼬리를 깔고 풀밭에 엉덩방아로 우습게 내려앉은 Jot, 머리띠가 비뚤어졌다." },
+      { "n": 8, "text": "Zig turns and falls in the grass. The two friends smile at the sky.", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로)과 Zig(시트 cast-zig.jpg). Jot 을 따라 빙글 돌다 풀밭에 굴러 누운 Zig, 둘이 나란히 누워 하늘을 보고 웃는다." },
+      { "n": 9, "text": "The wind comes. The kite flies up to the clouds. Jot and Zig run with it.", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로)과 Zig(시트 cast-zig.jpg). 바람이 불어 청록·노랑 연이 구름까지 날아오르고, 연줄을 잡은 Jot 과 Zig 가 함께 달린다." },
+      { "n": 10, "text": "In the evening, Jot jumps in bed. He says, \"I am a kite!\" Jot sleeps with a big smile.", "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 저녁 침대로 두 팔 벌려 폴짝 뛰어드는 Jot, 벽에 연이 걸려 있다. 활짝 웃는 얼굴로 잠든다." }
+    ],
+    "question": { "prompt_ko": "연이 구름까지 날아오른 그림은 어느 것인가요?", "choices": [1, 3, 8], "answer": 2, "evidence": { "illustration": 8, "basis": "text", "quote": "The kite flies up to the clouds." } } }
+] }

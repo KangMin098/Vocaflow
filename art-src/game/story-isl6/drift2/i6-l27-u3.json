@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 3,
+ "last": 9,
+ "drift": true,
+ "what": "The right-page Ren has a noticeably larger head and softer, less defined silhouette; his cloak is broader and the band-and-tuft look altered.",
+ "fix": "Reduce Ren’s head to match the left page’s roughly 1:2.4 head-to-body proportion, restore the fitted star-trimmed cloak, and match the sheet’s red headband with its centered star and upright purple tuft."
+}

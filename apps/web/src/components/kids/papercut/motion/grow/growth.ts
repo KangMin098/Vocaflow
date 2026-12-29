@@ -32,6 +32,8 @@ const chosen = (g: Growth, n: Group): Who => { const w = g.picks?.[n]; return is
 /** 지금까지 거쳐 온 주인공들(앞에서부터). 마지막이 지금 무리의 주인공 */
 export const journey = (g: Growth = now): Who[] => ([1, 2, 3] as const).filter(n => n <= groupAt(g.islandsDone)).map(n => chosen(g, n))
 /** 지금 「나」 */
+/** 그 무리의 이야기꾼: 아이가 고른 주인공, 고르기 전이면 첫째 */
+export const tellerOf = (n: Group, g: Growth = now): Who => chosen(g, n)
 export const leadOf = (g: Growth): Who => { const all = journey(g); return g.me && all.includes(g.me) ? g.me : all[all.length - 1] }
 export const leadNow = (): Who => leadOf(now)
 /** 곁 친구로 나오는 앞선 주인공들(지금 「나」는 빼고) */

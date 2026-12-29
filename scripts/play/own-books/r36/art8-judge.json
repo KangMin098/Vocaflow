@@ -1,0 +1,302 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-own-art8-r36",
+  "at": "2026-12-28T00:12:27Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "id": "own-cast-pip",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [
+        {
+          "page": 7,
+          "kind": "wrong",
+          "text_says": "Pip looks at the compass. The compass shows the way south.",
+          "picture_shows": "핍이 해 드는 자기 방 침대 위에 앉아 나침반을 봄 — 6쪽의 크고 어두운 숲이 아니다(숲에서 길을 잃은 장면이 집 안으로 바뀜)",
+          "fix_for_d1": "6쪽과 같은 어두운 숲길에 서서 두 손으로 나침반을 들여다보는 핍으로 다시 그린다(침대·창문 빼기)"
+        },
+        {
+          "page": 9,
+          "kind": "wrong",
+          "text_says": "In the evening, Pip sings the bird song.",
+          "picture_shows": "창밖 나뭇가지의 새가 노란 새 — 2~5쪽의 그 새는 파란 새(흰 배)다",
+          "fix_for_d1": "창밖 새를 2~5쪽과 같은 파란 새(흰 배·노란 부리)로 바꾼다"
+        },
+        {
+          "page": 10,
+          "kind": "wrong",
+          "text_says": "The bird sleeps in the tree.",
+          "picture_shows": "창밖 나뭇가지에서 자는 새가 노란 새 — 앞쪽의 파란 새와 다른 새로 보인다",
+          "fix_for_d1": "자는 새를 파란 새(흰 배)로 바꾼다"
+        }
+      ],
+      "question": {
+        "verdict": "ambiguous",
+        "why": "나침반은 핍이 늘 목에 거는 물건이라 2·9쪽 그림에도 크게 보이고, 9쪽은 손을 나침반에 대고 있어 답이 둘로 보일 수 있다 — 늘 지닌 물건 대신 '새와 함께 노래한' 장면을 묻는다(2쪽은 새만 봄, 6쪽은 새 없음).",
+        "fixed": {
+          "prompt_ko": "핍이 새와 함께 노래한 그림은 어느 것인가요?",
+          "choices": [1, 3, 5],
+          "answer": 1,
+          "evidence": { "basis": "text", "illustration": 3, "quote": "Pip sings with it." }
+        }
+      },
+      "after_read": {
+        "themes": ["animals", "nature"],
+        "picture_q": { "page": 2, "en": "What color is the bird?", "ko": "새는 무슨 색이에요?", "look_for_ko": "창밖 나뭇가지 위에 앉은 새의 색" },
+        "retell": {
+          "frame_en": "First, Pip ___ with the bird. Then Pip looks at the ___. At the end, Pip walks ___ to home.",
+          "frame_ko": "처음에 핍은 새와 함께 ___. 그다음 핍은 ___ 를 봐요. 끝에 핍은 ___ 쪽으로 걸어 집에 가요.",
+          "hint_words": ["sings", "compass", "south", "forest", "tree"]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-tug",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [
+        {
+          "page": 3,
+          "kind": "wrong",
+          "text_says": "Tug and Pip walk to a big hill.",
+          "picture_shows": "터그 옆에 노란 병아리가 걷는다 — 핍(분홍 우파루파·초록 털모자·나침반)이 아니다. 4·5쪽도 같은 병아리, 9쪽에만 진짜 핍이 나온다",
+          "fix_for_d1": "3·4·5쪽의 노란 병아리를 9쪽과 같은 핍(분홍 깃 아가미·초록 줄무늬 털모자·노란 조개·나침반)으로 바꾼다"
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": ["feelings", "nature"],
+        "picture_q": { "page": 4, "en": "How many big rocks are on the hill?", "ko": "언덕 위에 큰 바위가 몇 개 있어요?", "look_for_ko": "언덕 꼭대기의 둥근 회색 바위(셋)" },
+        "retell": {
+          "frame_en": "First, Tug jumps up the ___. Then the wind takes Tug's ___. At the end, Tug ___ the tree.",
+          "frame_ko": "처음에 터그는 ___ 위로 뛰어올라요. 그다음 바람이 터그의 ___ 을 가져가요. 끝에 터그는 나무를 ___.",
+          "hint_words": ["rocks", "feather", "climbs", "wind", "tree"]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-fen",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [
+        {
+          "page": 7,
+          "kind": "wrong",
+          "text_says": "Fen walks fast. The water falls!",
+          "picture_shows": "옆 꽃밭의 꽃이 이미 꼿꼿하고 싱싱하며 흙도 갈라지지 않았다(8쪽도 같음) — 3·4쪽의 시든 꽃이 물을 주기(9쪽) 전에 살아나 있다",
+          "fix_for_d1": "7·8쪽의 꽃밭을 3·4쪽처럼 고개 숙인 시든 꽃·갈라진 흙으로 맞춘다"
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": ["nature", "feelings"],
+        "picture_q": { "page": 6, "en": "What color is the cup?", "ko": "컵은 무슨 색이에요?", "look_for_ko": "펜이 호수에 담근 컵의 색" },
+        "retell": {
+          "frame_en": "First, the flowers are ___. Then Fen fills a ___ with water. At the end, Fen walks ___ and waters the flowers.",
+          "frame_ko": "처음에 꽃들이 ___. 그다음 펜은 ___ 에 물을 담아요. 끝에 펜은 ___ 걸어서 꽃에 물을 줘요.",
+          "hint_words": ["dry", "cup", "slow", "lake", "water"]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-zig",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [],
+      "question": {
+        "verdict": "ambiguous",
+        "why": "바람개비는 지그가 늘 머리에 단 물건이라 3·10쪽 그림에도 똑같이 보이고, 7쪽의 '돈다'는 표시는 작은 선 두 개뿐이라 그림만으로 가르기 어렵다 — 늘 지닌 물건 대신 '바람이 배를 민' 장면을 묻는다.",
+        "fixed": {
+          "prompt_ko": "바람이 종이배를 밀어 준 그림은 어느 것인가요?",
+          "choices": [2, 7, 9],
+          "answer": 1,
+          "evidence": { "basis": "text", "illustration": 7, "quote": "The wind pushes the boat." }
+        }
+      },
+      "after_read": {
+        "themes": ["nature", "school_play"],
+        "picture_q": { "page": 3, "en": "What color is the paper boat?", "ko": "종이배는 무슨 색이에요?", "look_for_ko": "탁자 위 종이배의 색" },
+        "retell": {
+          "frame_en": "First, Zig and Fen make a paper ___. Then the water is ___ and the boat stays. At the end, the ___ pushes the boat.",
+          "frame_ko": "처음에 지그와 펜은 종이 ___ 를 만들어요. 그다음 물이 ___ 배가 가만히 있어요. 끝에 ___ 이 배를 밀어요.",
+          "hint_words": ["boat", "quiet", "wind", "dances", "pinwheel"]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-bix",
+      "pages": 10,
+      "pages_seen": 9,
+      "page_issues": [
+        {
+          "page": 2,
+          "kind": "no_picture",
+          "text_says": "Bix walks to the garden. His long nose touches a red flower. A small bee is on the flower.",
+          "picture_shows": "그림 파일 p2.png 가 0바이트(빈 파일)라 열리지 않는다",
+          "fix_for_d1": "꽃밭에서 긴 코로 빨간 꽃을 건드리는 빅스와 꽃 위의 작은 벌을 새로 그린다"
+        },
+        {
+          "page": 3,
+          "kind": "wrong",
+          "text_says": "Bix looks at the bee with his glass. The bee is big in the glass!",
+          "picture_shows": "빅스가 아침 방 침대 속에 앉아 돋보기로 벌을 본다 — 2쪽의 꽃밭·빨간 꽃이 없다",
+          "fix_for_d1": "꽃밭에서 빨간 꽃 위 벌을 돋보기로 들여다보는 빅스로 다시 그린다(침대·창문 빼기)"
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "정답(7쪽 바닥의 하얀 돌)은 또렷하고 다른 고른 쪽에는 돌이 없다. 다만 고른 쪽 하나인 2쪽 그림 파일이 비어 있어 아이가 빈 그림을 보게 된다 → 그림이 있는 4·6쪽으로 바꾼 안을 함께 적는다(물음·답은 같음).",
+        "fixed": {
+          "prompt_ko": "하얀 돌은 어느 그림에서 찾았나요?",
+          "choices": [3, 5, 6],
+          "answer": 2,
+          "evidence": { "basis": "text", "illustration": 6, "quote": "At the bottom there is a white stone." }
+        }
+      },
+      "after_read": {
+        "themes": ["animals", "stem"],
+        "picture_q": { "page": 7, "en": "How many fish are in the line?", "ko": "줄지어 헤엄치는 물고기는 몇 마리예요?", "look_for_ko": "빅스 손끝 앞에 한 줄로 가는 주황 물고기(다섯)" },
+        "retell": {
+          "frame_en": "First, Bix looks at the ___ with his glass. Then he swims down and finds a white ___. At the end, there is a small ___ on it.",
+          "frame_ko": "처음에 빅스는 돋보기로 ___ 을 봐요. 그다음 물속으로 내려가 하얀 ___ 을 찾아요. 끝에 그 위에 작은 ___ 이 있어요.",
+          "hint_words": ["bee", "stone", "star", "goggles", "fish"]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-kol",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [
+        {
+          "page": 6,
+          "kind": "wrong",
+          "text_says": "He opens his notebook and looks at his map.",
+          "picture_shows": "콜이 펼친 것은 허리의 작은 공책이 아니라 커다란 인쇄 지도책(나무·갈림길만, 4쪽에서 그린 강·빨간 바위 없음)이다 — 7쪽도 큰 책",
+          "fix_for_d1": "6·7쪽을 4쪽과 같은 작은 갈색 공책으로 바꾸고, 펼친 쪽에 4쪽에서 그린 나무·강·빨간 바위 지도를 보인다"
+        },
+        {
+          "page": 10,
+          "kind": "wrong",
+          "text_says": "In the evening, Kol writes in his notebook. ... Kol sleeps.",
+          "picture_shows": "한 그림에 콜이 둘 — 책상에서 공책에 쓰는 콜과 침대에서 자는 콜이 동시에 있다",
+          "fix_for_d1": "콜을 하나만 그린다(책상 위 공책을 덮고 침대에서 자는 콜, 또는 쓰는 콜 한 명)"
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": ["family_friends", "stem"],
+        "picture_q": { "page": 8, "en": "What is by the big tree?", "ko": "큰 나무 옆에 무엇이 있어요?", "look_for_ko": "오른쪽 큰 나무 아래의 작은 집" },
+        "retell": {
+          "frame_en": "First, Kol draws a ___ in his notebook. Then the trees look the ___. At the end, they find ___ with the map.",
+          "frame_ko": "처음에 콜은 공책에 ___ 를 그려요. 그다음 나무들이 다 ___ 보여요. 끝에 지도로 ___ 을 찾아요.",
+          "hint_words": ["map", "same", "home", "river", "rock"]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-jot",
+      "pages": 10,
+      "pages_seen": 9,
+      "page_issues": [
+        {
+          "page": 3,
+          "kind": "no_picture",
+          "text_says": "Jot runs to the big green hill. His friend Zig is on the hill. Zig smiles at Jot.",
+          "picture_shows": "그림 파일 p3.png 가 0바이트(빈 파일)라 열리지 않는다",
+          "fix_for_d1": "커다란 초록 언덕으로 뛰어가는 조트와 언덕 위에서 웃는 지그를 새로 그린다"
+        },
+        {
+          "page": 5,
+          "kind": "wrong",
+          "text_says": "Jot thinks. He smiles a big smile. \"I am the wind!\"",
+          "picture_shows": "조트와 지그가 방 안 침대 위에 서 있다 — 4·6쪽은 바깥 초록 언덕인데 이 쪽만 집 안으로 바뀌었다",
+          "fix_for_d1": "4쪽과 같은 초록 언덕 풀밭에서 활짝 웃으며 두 팔을 벌린 조트(옆에 지그, 풀 위에 떨어진 연)로 다시 그린다"
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": ["school_play", "nature"],
+        "picture_q": { "page": 9, "en": "How many bows are on the kite?", "ko": "연 꼬리에 리본이 몇 개 있어요?", "look_for_ko": "구름 곁 연 꼬리의 리본(셋)" },
+        "retell": {
+          "frame_en": "First, the wind is ___ and the kite falls. Then Jot runs fast up the ___. At the end, the kite flies up to the ___.",
+          "frame_ko": "처음에 바람이 ___ 연이 떨어져요. 그다음 조트가 ___ 위로 빨리 달려요. 끝에 연이 ___ 까지 날아올라요.",
+          "hint_words": ["quiet", "hill", "clouds", "kite", "wind"]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-ren",
+      "pages": 14,
+      "pages_seen": 14,
+      "page_issues": [
+        {
+          "page": 8,
+          "kind": "wrong",
+          "text_says": "Pip, Tug, Fen and Zig are there. Bix, Rok, Kol and Jot are there. Lum, Vox and Wim are there too.",
+          "picture_shows": "모닥불 둘레의 친구들이 곰·여우·얼룩말·병아리·강아지·코뿔소·코알라·부엉이·파랑새 등 다른 동물들이다 — 핍·터그·펜·지그·빅스·콜·조트가 하나도 보이지 않는다(9~11쪽도 같은 무리)",
+          "fix_for_d1": "8~11쪽 모닥불 둘레를 글에 적힌 친구들(핍·터그·펜·지그·빅스·록·콜·조트·럼·복스·윔)로 바꿔 그린다"
+        },
+        {
+          "page": 13,
+          "kind": "wrong",
+          "text_says": "The story comes to an end, and the friends clap and laugh. \"Again, Ren, again!\" says Wim.",
+          "picture_shows": "낮 햇살이 드는 방 침대에 앉은 렌과 처음 보는 친구 셋(토끼·다람쥐·수달) — 밤 모닥불 자리가 아니다",
+          "fix_for_d1": "12쪽에 이어 밤 바닷가 모닥불 둘레에서 친구들이 손뼉 치고 웃고 렌이 작게 웃는 장면으로 다시 그린다"
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "정답(5쪽 따뜻한 바위에 앉아 물고기·새·배를 봄)은 또렷하고 2쪽(방)·8쪽(모닥불)과 헷갈리지 않는다. 다만 choices 가 [4,1,7] 로 정렬돼 있지 않아 정렬한 안을 함께 적는다(같은 쪽·같은 답).",
+        "fixed": {
+          "prompt_ko": "Ren 이 따뜻한 바위에 앉아 물고기와 새와 배를 바라본 것은 어느 그림이었나요?",
+          "choices": [1, 4, 7],
+          "answer": 1,
+          "evidence": { "basis": "text", "illustration": 4, "quote": "Ren sits on a warm rock and watches." }
+        }
+      },
+      "after_read": {
+        "themes": ["family_friends", "feelings"],
+        "picture_q": { "page": 6, "en": "What is in Ren's book?", "ko": "Ren 의 책에는 무엇이 있어요?", "look_for_ko": "펼친 책에 그려진 물고기·새·배" },
+        "retell": {
+          "frame_en": "First, Ren sees a fish, a bird and a ___. Then Ren writes a new ___. At the end, Ren tells it with arms, legs and ___.",
+          "frame_ko": "처음에 렌은 물고기와 새와 ___ 를 봐요. 그다음 렌은 새 ___ 를 써요. 끝에 렌은 팔과 다리와 ___ 로 이야기를 들려줘요.",
+          "hint_words": ["boat", "story", "tail", "quiet", "friends"]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+ "made": "2026-12-28 36차 ⑤ · 콘텐츠 세션",
+ "sent": false,
+ "note": "요청 파일만 — 보내지 않았고 소리를 만들지 않았다. ElevenLabs 는 약관 「아니오」라 뺐고, 사람 녹음은 같은 20줄 대본을 성우 견적에 붙인다.",
+ "lines": 20,
+ "chars": 787,
+ "by_kind": {
+  "word": 5,
+  "sentence": 5,
+  "narration": 5,
+  "question": 5
+ },
+ "by_island": {
+  "1": 8,
+  "3": 8,
+  "6": 4
+ },
+ "providers": {
+  "amazon_polly": {
+   "verdict_r35": "예",
+   "voices": [
+    "Ivy (어린이 · neural)",
+    "Kevin (어린이 · neural)",
+    "Joanna (어른 · neural)"
+   ],
+   "requests": 60,
+   "price": "Neural US$16 / 1M 글자(첫 12개월 월 1M 무료)",
+   "usd_per_voice": 0.0126,
+   "usd_all_voices": 0.0378
+  },
+  "google_cloud_tts": {
+   "verdict_r35": "예(Neural2 · WaveNet) / 모름(Chirp 3 HD · Gemini-TTS)",
+   "voices": [
+    "en-US-Neural2-F",
+    "en-US-Neural2-D",
+    "en-US-Wavenet-H"
+   ],
+   "requests": 60,
+   "price": "Neural2 US$16 / 1M 글자(월 1M 무료)",
+   "usd_per_voice": 0.0126,
+   "usd_all_voices": 0.0378
+  },
+  "azure_ai_speech": {
+   "verdict_r35": "예(유료 S0 만)",
+   "voices": [
+    "en-US-AnaNeural (어린이)",
+    "en-US-AvaNeural",
+    "en-US-AndrewNeural"
+   ],
+   "requests": 60,
+   "price": "모름(가격 페이지가 금액을 가림 · 옛 단가 US$15 / 1M 이면)",
+   "usd_per_voice": 0.0118,
+   "usd_all_voices": 0.0354
+  },
+  "openai_tts": {
+   "verdict_r35": "예(보호자 동의 · AI 음성 공개)",
+   "voices": [
+    "coral",
+    "marin",
+    "cedar"
+   ],
+   "requests": 60,
+   "price": "tts-1-hd US$30 / 1M 글자(gpt-4o-mini-tts 오디오 토큰 단가는 R35 에서 확인 못 함)",
+   "usd_per_voice": 0.0236,
+   "usd_all_voices": 0.0708
+  }
+ },
+ "sample": [
+  {
+   "id": "w1",
+   "kind": "word",
+   "island": 1,
+   "text": "cup",
+   "from": "unit-fit-sky-things"
+  },
+  {
+   "id": "w2",
+   "kind": "word",
+   "island": 1,
+   "text": "egg",
+   "from": "unit-fit-sky-things"
+  },
+  {
+   "id": "w3",
+   "kind": "word",
+   "island": 3,
+   "text": "jacket",
+   "from": "unit-fit3-i3-l15-u3"
+  },
+  {
+   "id": "w4",
+   "kind": "word",
+   "island": 3,
+   "text": "skate",
+   "from": "unit-fit3-i3-l13-u6"
+  },
+  {
+   "id": "w5",
+   "kind": "word",
+   "island": 6,
+   "text": "rainbow",
+   "from": "unit-fit6-i6-l28-u2"
+  },
+  {
+   "id": "s1",
+   "kind": "sentence",
+   "island": 1,
+   "text": "Here is my red cup.",
+   "from": "unit-fit-sky-things p5"
+  },
+  {
+   "id": "s2",
+   "kind": "sentence",
+   "island": 1,
+   "text": "It is my orange cat!",
+   "from": "unit-fit-my-room p6"
+  },
+  {
+   "id": "s3",
+   "kind": "sentence",
+   "island": 3,
+   "text": "I need my blue jacket.",
+   "from": "unit-fit3-i3-l15-u3 p4"
+  },
+  {
+   "id": "s4",
+   "kind": "sentence",
+   "island": 3,
+   "text": "A puppy and a ball! I am glad.",
+   "from": "unit-fit3-i3-l12-u2 p8"
+  },
+  {
+   "id": "s5",
+   "kind": "sentence",
+   "island": 6,
+   "text": "Here is a green leaf.",
+   "from": "unit-fit6-i6-l28-u2 p3"
+  },
+  {
+   "id": "n1",
+   "kind": "narration",
+   "island": 1,
+   "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "from": "unit-fit-colors p1·p2·p4·p5·p7"
+  },
+  {
+   "id": "n2",
+   "kind": "narration",
+   "island": 1,
+   "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "from": "unit-fit-animals p3~p6"
+  },
+  {
+   "id": "n3",
+   "kind": "narration",
+   "island": 3,
+   "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "from": "unit-fit3-i3-l14-u1 p7~p9"
+  },
+  {
+   "id": "n4",
+   "kind": "narration",
+   "island": 3,
+   "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "from": "unit-fit3-i3-l13-u6 p2·p3"
+  },
+  {
+   "id": "n5",
+   "kind": "narration",
+   "island": 6,
+   "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "from": "unit-fit6-i6-l28-u2 p6·p8"
+  },
+  {
+   "id": "q1",
+   "kind": "question",
+   "island": 1,
+   "text": "Where is a bird?",
+   "from": "앱 물음 소리(guide)"
+  },
+  {
+   "id": "q2",
+   "kind": "question",
+   "island": 1,
+   "text": "Which birds are different?",
+   "from": "앱 물음 소리(guide)"
+  },
+  {
+   "id": "q3",
+   "kind": "question",
+   "island": 3,
+   "text": "Which picture shows the dog finding the child?",
+   "from": "앱 책 물음(book-questions)"
+  },
+  {
+   "id": "q4",
+   "kind": "question",
+   "island": 3,
+   "text": "Who makes a pair of pants?",
+   "from": "앱 책 물음(book-questions)"
+  },
+  {
+   "id": "q5",
+   "kind": "question",
+   "island": 6,
+   "text": "Can the wind lift a tree?",
+   "from": "unit-fit6-i6-l28-u2 p6(글 속 물음)"
+  }
+ ],
+ "listen_ko": [
+  "같은 20줄을 길·목소리마다 차례로 듣는다(낱말 → 문장 → 낭독 → 물음).",
+  "볼 것: 낱말 끝소리가 또렷한가 · 아이 귀에 빠르지 않은가 · 물음 끝이 올라가는가 · Pip 같은 이름을 바르게 읽는가 · 같은 목소리로 6시간을 들어도 지치지 않는가."
+ ]
+}

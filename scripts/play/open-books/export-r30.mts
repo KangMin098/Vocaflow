@@ -30,7 +30,7 @@ const NOW = val('now') ?? new Date().toISOString()
 const SKIP = new Set((val('skip') ?? '').split(',').filter(Boolean).flatMap((f) => (JSON.parse(fs.readFileSync(f, 'utf8')).items as { bookId: string }[]).map((x) => x.bookId)))
 const FIRST = Number(val('first-chunk') ?? 1)
 // 32차: --only <id 목록 파일(쉼표·줄바꿈)> — 그 책만 고른다(새로 꾸러미를 만든 열린 바다 새 책).
-const ONLY = val('only') ? new Set(fs.readFileSync(val('only')!, 'utf8').split(/[s,]+/).filter(Boolean)) : null
+const ONLY = val('only') ? new Set(fs.readFileSync(val('only')!, 'utf8').split(/[\s,]+/).filter(Boolean)) : null
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 if (!url.includes('jajenrevcbmrpaliomxv')) throw new Error('개발 DB 가 아니다')
 const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
