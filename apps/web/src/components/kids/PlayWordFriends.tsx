@@ -12,6 +12,8 @@ import { reducedMotion } from './papercut/PapercutRoot'
 import type { Who } from './papercut/motion/grow/cast'
 import { leadNow } from './papercut/motion/grow/growth'
 import type { BuddyArt } from './papercut/motion/rig/buddy-rig'
+import { FriendGoodsCorner } from './PlayFriendGoods'
+import { readBooks } from '@/lib/play-world/friends/books'
 import { friendToMeet, keepGrown, markFriendSeen, seenFriends, type FriendView, type WordFriendsView } from '@/lib/play-world/friends/friends'
 
 /** 임시 등대지기 그림(사람 얼굴 · 글자 없음) — D2 의 keeper 그림이 오면 이 한 줄만 바꾼다 */
@@ -50,14 +52,18 @@ export function FriendMeet({ friend, hero, onEnd }: { friend: FriendView; /** �
 /** 홈의 한 칸: 만난 말벗들. 자란 말벗(look 2)은 data-look 으로 구분한다(임시 그림은 두 모습이 같아 크기와 테두리로만 다르다) */
 export function FriendsShelf({ view: given, onChangeHero, childId }: { view: WordFriendsView; onChangeHero?: () => void; /** 없으면 홈의 아이(useFriendMeet) */ childId?: string | null }) {
   // 62차: 한번 자란 말벗은 자란 모습 그대로(이 기기의 자란 표 · 명단 never_back)
-  const [view, setView] = useState(given), who = childId ?? shelfChild
+  // 63차: 친구는 책을 마친 뒤에만 함께한다(책 표 · 이 기기). 아직이면 덧층(FriendGoodsCorner)의 책 표지로 보인다
+  const [view, setView] = useState(given), [joined, setJoined] = useState<number[]>([]), [epoch, setEpoch] = useState(0), who = childId ?? shelfChild
   useEffect(() => { setView(who ? keepGrown(given, deviceMemory(), who) : given) }, [given, who])
+  useEffect(() => { setJoined(who ? readBooks(deviceMemory(), who).done : []) }, [who, epoch])
+  const living = view.friends.filter(f => joined.includes(f.level))
   return <section aria-label="My friends" data-slot="friends-shelf" style={{ margin: '0 0 16px', display: 'grid', gap: 12 }}>
-    {view.friends.length > 0 && <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-      {view.friends.map(f => <li key={f.id} data-friend={f.level} data-look={f.look}>
+    {living.length > 0 && <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+      {living.map(f => <li key={f.id} data-friend={f.level} data-look={f.look}>
         <img src={f.image} alt={f.name} width={f.look === 2 ? 96 : 72} height={f.look === 2 ? 96 : 72} style={{ borderRadius: 16, outline: f.look === 2 ? '4px solid #e9b949' : 'none' }} />
       </li>)}
     </ul>}
+    {who && <FriendGoodsCorner view={view} childId={who} onJoined={() => setEpoch(e => e + 1)} />}
     {onChangeHero && <button type="button" className="kids-button" style={{ ...button, justifySelf: 'start' }} aria-label="Change hero" onClick={onChangeHero}>Change hero</button>}
   </section>
 }
