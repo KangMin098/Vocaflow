@@ -14,6 +14,7 @@ import type { SceneContext, SceneHandle } from '../PixiStage'
 import { animeNow, lightPlace } from '../world/anime'
 import { arrive, keepVolume } from '../principles'
 import { fx, fxUrl } from '../rig/fx'
+import { sheetArt, sheetBuddy } from '../rig/sheet-buddy'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import { FLOOR, momentStage, speaking, type Backdrop, type Talk } from './moment-stage'
 import type { Texture } from 'pixi.js'
@@ -30,10 +31,18 @@ export function growing(k: number): { rise: number; gaze: number; press: number;
 export type GrowHandle = SceneHandle & { hit: HitBox; enter: (sound: (n: string) => void) => Promise<void>; /** 누르면 다시 인사한다 */ poke: (sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void; tell: (t: Talk | null) => void }
 
 export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: Who; backdrop?: Backdrop; onFit: (f: Fit) => void }): Promise<GrowHandle> {
-  const { PIXI, reduced } = ctx, tw = new Tweens(reduced), anime = animeNow(input.from) && animeNow(input.to), urls = [BODY_SHEET, ...(anime && !reduced ? (['light-gather', 'growth', 'spark-large'] as const).map(fxUrl) : []), ...[input.from, input.to].flatMap(w => artSheet(w) ?? [])]; await PIXI.Assets.load(urls)
+  const { PIXI, reduced } = ctx, tw = new Tweens(reduced), anime = animeNow(input.from) && animeNow(input.to), pal = anime ? sheetArt(groupOf(input.to) === 2 ? 'vun' : 'wem') : null, urls = [...(pal ? [pal.sheet] : []), BODY_SHEET, ...(anime && !reduced ? (['light-gather', 'growth', 'spark-large'] as const).map(fxUrl) : []), ...[input.from, input.to].flatMap(w => artSheet(w) ?? [])]; await PIXI.Assets.load(urls)
   const S = await momentStage(ctx, groupOf(input.to), input.onFit, input.backdrop, anime ? lightPlace(groupOf(input.to) === 2 ? 3 : 5) : undefined), kit = makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)), k = HIGH / BODY_RIG.height, box = new PIXI.Container(); box.position.set(X, FLOOR); S.world.addChild(box)
+  const friend = pal && sheetBuddy(PIXI, pal, PIXI.Assets.get<Texture>(pal.sheet), HIGH * .54, reduced)
+  if (friend) {
+    const shadow = S.shade(HIGH * .54)
+    shadow.position.set(X + 345, FLOOR)
+    friend.view.position.set(X + 345, FLOOR)
+    friend.toward(-1)
+    S.world.addChild(shadow, friend.view)
+  }
   const rig = (w: Who) => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, HIGH, w), hold = new PIXI.Container(), cut = new PIXI.Graphics(); hold.addChild(R.view); box.addChild(hold, cut); return { R, hold, cut } }
-  const shade = S.shade(HIGH); box.addChild(shade); const behind = new PIXI.Graphics(), up = fx(PIXI, 'growth', 900), gather = fx(PIXI, 'light-gather', 620); gather.view.y = -HIGH * 0.36; box.addChild(behind, up.view, gather.view); const old = rig(input.from), now = rig(input.to), front = new PIXI.Graphics(), veil = fx(PIXI, 'growth', 760), star = fx(PIXI, 'spark-large', 1080); box.addChild(front, veil.view, star.view); veil.view.alpha = 0.55; star.view.y = -HIGH * 0.5
+  const shade = S.shade(HIGH); box.addChild(shade); const behind = new PIXI.Graphics(), up = fx(PIXI, 'growth', 900), gather = fx(PIXI, 'light-gather', 620); gather.view.y = -HIGH * 0.36; box.addChild(behind, up.view, gather.view); const old = rig(input.from), now = rig(input.to), front = new PIXI.Graphics(), veil = fx(PIXI, 'growth', 760), star = fx(PIXI, 'spark-large', 884); box.addChild(front, veil.view, star.view); veil.view.alpha = 0.55; star.view.y = -HIGH * 0.61
   const COLORS = [0xffd45e, 0xff8fa3, 0x7fd3e6, 0xa7dd6a], r = seeded(31), motes = Array.from({ length: 26 }, (_, i) => ({ a: r() * 6.28, d: 150 + 170 * r(), h: r(), c: COLORS[i % 4], s: 4 + 7 * r(), v: 0.6 + r() }))
   const TOP = 560; let clock = 0, g = reduced ? 1 : 0, hi = -1, telling: Talk | null = null
   /** 감아 오르는 띠: 앞쪽과 뒤쪽을 나누어 그려 몸을 두른다 */
@@ -46,13 +55,17 @@ export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: 
     if (!back) for (const m of motes) { const pull = 1 - 0.72 * level, a = m.a + clock * m.v * 1.6, y = -(m.h * 0.9 + 0.1 * Math.sin(clock * 2 + m.a)) * TOP * (0.25 + 0.75 * level); on.circle(Math.cos(a) * m.d * pull, y + Math.sin(a) * 30, m.s * (0.6 + 0.4 * Math.sin(clock * 6 + m.a))).fill({ color: m.c, alpha: glow * 0.9 }) }
   }
   const lookDown = (P: PipRig, on: number) => { if (on <= 0) return; if (on > 0.4) P.act('curious'); moveReach(P, 'l', 860, 1150, on, 1); moveReach(P, 'r', 1066, 1150, on, -1); for (const s of ['l', 'r'] as const) { P.front(`arm-upper-${s}`, true); P.openHand(s, on > 0.5) } P.joint('head').rotation += 0.05 * on; P.eyes(true, 0, 13 * on) }
-  const draw = () => {
+  const draw = (dt = 0) => {
+    if (friend) {
+      friend.act(g < SWAP ? 'rest' : g < .72 ? 'wow' : 'joy', c01((g - .72) / .28))
+      friend.tick(dt)
+    }
     const G0 = growing(g), G = anime ? { ...G0, rise: g < SWAP ? 0 : 1 } : G0, going = g > 0 && g < 1, sec = going && anime ? (g * GROW_MS) / 1000 : -1; up.show(sec - 0.56); veil.show(sec - 0.56); gather.show(sec - 0.06); star.show(sec - (SWAP * GROW_MS) / 1000 + 0.45); const showOld = !reduced && G.rise < 1, showNew = reduced || G.rise > 0
     // 별이 올라올 때 몸을 작게 접고 같은 발자리에서 다시 펼친다.
     const tuck = anime && going && !reduced ? ease(c01((g - 0.36) / 0.14)) * (1 - ease(c01((g - 0.56) / 0.17))) : 0
     old.hold.scale.set(1 - 0.17 * tuck); now.hold.scale.set(1 - 0.17 * tuck)
     old.hold.alpha = now.hold.alpha = anime && going && !reduced ? ease(c01(Math.abs(g - SWAP) / 0.11)) : 1;  old.hold.visible = showOld; now.hold.visible = showNew
-    if (showOld) { const o = rest(old.R, clock, reduced); lookDown(old.R, G.gaze); if (G.press > 0.05) { old.R.face('calm'); for (const s of ['l', 'r'] as const) { old.R.joint(`leg-upper-${s}`).rotation += (s === 'l' ? 1 : -1) * 0.14 * G.press; old.R.joint(`leg-lower-${s}`).rotation -= (s === 'l' ? 1 : -1) * 0.2 * G.press } } const v = keepVolume(1 - 0.09 * G.press + 0.05 * G.rise); old.R.view.position.set(o.x * k, (o.y + 26 * G.press) * k); old.R.view.scale.set(k * v.sx, k * v.sy) }
+    if (showOld) { const o = rest(old.R, clock, reduced); lookDown(old.R, G.gaze); if (G.press > 0.05) { old.R.face('calm'); for (const s of ['l', 'r'] as const) { old.R.joint(`leg-upper-${s}`).rotation += (s === 'l' ? 1 : -1) * 0.14 * G.press; old.R.joint(`leg-lower-${s}`).rotation -= (s === 'l' ? 1 : -1) * 0.2 * G.press } } const v = keepVolume(1 - 0.09 * G.press + 0.05 * G.rise); old.R.view.position.set(o.x * k, anime ? 0 : (o.y + 26 * G.press) * k); old.R.view.scale.set(k * v.sx, k * v.sy) }
     if (showNew) {
       const P = now.R, o = hi >= 0 && hi < 1 ? hello(P, hi, clock) : { ...rest(P, clock, reduced), sx: 1, sy: 1 }
       if (going) { // 띠를 따라 두 팔이 활짝 열리고, 내려앉으며 가라앉는다. 그다음 제 손을 보고 아이를 본다
@@ -60,7 +73,7 @@ export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: 
         for (const [s, d] of [['l', 1], ['r', -1]] as const) { P.front(`arm-upper-${s}`, true); P.joint(`arm-upper-${s}`).rotation = d * 0.86 * G.spread; P.joint(`arm-lower-${s}`).rotation = d * (1.05 + 0.12 * Math.sin(clock * 9 + d)) * G.spread; if (G.spread > 0.4) P.openHand(s, true) } P.joint('head').rotation -= 0.05 * G.spread; if (G.rise < 1 || G.spread > 0.6) P.face('calm'); if (anime && g >= SWAP && g < 0.72) P.act('joy'); else if (!anime && G.rise >= 0.6 && G.spread > 0.2 && g < 0.7) P.act('joy'); lookDown(P, G.own); if (G.own > 0.4) P.act('front'); if (g > 0.9) P.face('happy'); else if (G.own > 0.4) P.face('surprised')
       }
       if (telling && hi < 0) { const on = speaking(telling); P.mouth(on && Math.sin(telling.now() * 15) > -0.15 ? 'mouthOpen' : 'mouthSmile') }
-      const big = going ? 1 + (GREW - 1) * arrive((g - 0.52) / 0.2) : GREW; P.view.position.set(o.x * k * big, o.y * k * big); P.view.scale.set(k * o.sx * big, k * o.sy * big); shade.scale.set(big)
+      const big = going ? 1 + (GREW - 1) * arrive((g - 0.52) / 0.2) : GREW; P.view.position.set(o.x * k * big, anime ? 0 : o.y * k * big); P.view.scale.set(k * o.sx * big, k * o.sy * big); shade.scale.set(big)
     }
     // 띠가 지나간 아래는 새 모습, 위는 앞 모습
     const y = -G.rise * TOP; old.cut.clear(); now.cut.clear(); if (showOld && showNew) { old.cut.rect(-420, y - 900, 840, 900).fill(0xffffff); now.cut.rect(-420, y, 840, 900).fill(0xffffff); old.hold.mask = old.cut; now.hold.mask = now.cut } else { old.hold.mask = now.hold.mask = null }
@@ -69,7 +82,7 @@ export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: 
   draw()
   const greet = (s: number) => { if (reduced) return Promise.resolve(); hi = 0; return tw.run(s, v => { hi = v >= 1 ? -1 : v }, EASE.linear) }
   return {
-    urls: [...urls, ...S.urls], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: g > 0 && g < 1 ? motes.length : 0 }), resize: S.resize, destroy() { tw.clear(); S.destroy() }, tick(dt) { clock += dt; tw.advance(dt); draw() },
+    urls: [...urls, ...S.urls], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: g > 0 && g < 1 ? motes.length : 0 }), resize: S.resize, destroy() { tw.clear(); S.destroy() }, tick(dt) { clock += dt; tw.advance(dt); draw(dt) },
     hit: { x: X - 150, y: FLOOR - 560, w: 300, h: 590 },
     async enter(sound) { if (reduced) { g = 1; return } sound('lift'); await tw.run(GROW_MS / 1000, v => { const was = g; g = Math.max(0.0001, v); if (was < 0.24 && g >= 0.24) sound('chime'); if (was < 0.7 && g >= 0.7) sound('tap') }, EASE.linear) },
     poke(sound) { if (hi < 0 && g >= 1) { sound('tap'); void greet(0.9) } }, async done(sound) { sound('finish'); await greet(0.9) }, skip() { tw.finish() }, tell(t) { telling = t },

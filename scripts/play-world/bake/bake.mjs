@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../..'), WEB = path.join(ROOT, 'apps/web'), E = process.env
 const OUT = path.resolve(E.OUT ?? path.join(ROOT, 'docs/vocaflow-2.0/play-design-baseline')), FFMPEG = E.FFMPEG ?? 'ffmpeg', [outputWidth, outputHeight] = (E.SIZE ?? '1280x800').split('x').map(Number), TINT = 7
 const args = process.argv.slice(2), films = JSON.parse(fs.readFileSync(path.join(HERE, 'films.json'), 'utf8'))
+Object.assign(films, JSON.parse(fs.readFileSync(path.join(HERE,'voyage.json'),'utf8')))
 const X264 = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22'], TAIL = ['-movflags', '+faststart']
 const die = m => { console.error(m); process.exit(1) }
 if (spawnSync(FFMPEG, ['-version']).error) die('ffmpeg 가 없다. FFMPEG=<ffmpeg 의 자리> 로 알려 준다')
@@ -108,7 +109,7 @@ for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs))
     await page.close()
   }
   for (const file of tail ?? []) {
-    const src = path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), file)
+    const src = file.startsWith('@out/') ? path.join(OUT,file.slice(5)) : path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), file)
     if (!fs.existsSync(src)) die(src + ' 가 없다')
     const film = spawn(FFMPEG, ['-v','error','-i',src,'-an','-vf', 'fps=30,scale=' + W + ':' + H + ',fade=t=in:d=0.24:color=0xffecd6', '-f','image2pipe','-c:v','mjpeg','-q:v','2','-'], {stdio:['ignore','pipe','inherit']})
     const done = new Promise(resolve => film.once('close',resolve))

@@ -885,3 +885,44 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - video/play-motion/codex-motion/69e4392d4dd15af9/habits-isl4.mp4
 - video/play-motion/codex-motion/997574c3484d6db3/habits-isl5.mp4
 - video/play-motion/codex-motion/5b9c48fe69ed5c34/habits-isl6.mp4
+
+## 움직임 M10 · 개발 Storage
+
+7개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- video/play-motion/codex-motion/9aa2c2cd3f997b06/grow-isl3.mp4
+- video/play-motion/codex-motion/a4ac4ff1a7ec28e3/grow-isl5.mp4
+- video/play-motion/codex-motion/0ab85b39e9be315d/keeper-lights.mp4
+- video/play-motion/codex-motion/7c41bcdbb62107d2/diary-pages.mp4
+- video/play-motion/codex-motion/b6693d8612056369/sail6.mp4
+- video/play-motion/codex-motion/cce74ca823dc2747/diary6.mp4
+- video/play-motion/codex-motion/256917bd62cd0a25/wake-and-sail.mp4
+
+## 움직임 M10ART · 개발 Storage
+
+24개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- book-reader-assets/play-motion/codex-motion/bc28c764994b95ec/diary-i1-kit.webp
+- book-reader-assets/play-motion/codex-motion/191015a1f2dde215/diary-i1-jun.webp
+- book-reader-assets/play-motion/codex-motion/3a1e633ca2f23105/diary-i1-mo.webp
+- book-reader-assets/play-motion/codex-motion/b1f6c96bde60b389/diary-i1-ari.webp
+- book-reader-assets/play-motion/codex-motion/c0e51cf3c774b569/diary-i2-kit.webp
+- book-reader-assets/play-motion/codex-motion/da9021d2f78a6a85/diary-i2-jun.webp
+- book-reader-assets/play-motion/codex-motion/ea714a7044e4d139/diary-i2-mo.webp
+- book-reader-assets/play-motion/codex-motion/3e76371f05a65e74/diary-i2-ari.webp
+- book-reader-assets/play-motion/codex-motion/918528502a1697bf/diary-i3-kit.webp
+- book-reader-assets/play-motion/codex-motion/0ca0b9a4761e2fb8/diary-i3-jun.webp
+- book-reader-assets/play-motion/codex-motion/c483272fceca80a1/diary-i3-mo.webp
+- book-reader-assets/play-motion/codex-motion/8b8088d328ed518b/diary-i3-ari.webp
+- book-reader-assets/play-motion/codex-motion/21b8cb98656130e2/diary-i4-kit.webp
+- book-reader-assets/play-motion/codex-motion/74a37c90f775f1cd/diary-i4-jun.webp
+- book-reader-assets/play-motion/codex-motion/5a44a8b272aec4f8/diary-i4-mo.webp
+- book-reader-assets/play-motion/codex-motion/55d9a9ec91ded7dd/diary-i4-ari.webp
+- book-reader-assets/play-motion/codex-motion/a571c9b0f358ba84/diary-i5-kit.webp
+- book-reader-assets/play-motion/codex-motion/cb8da8d823b7ea6e/diary-i5-jun.webp
+- book-reader-assets/play-motion/codex-motion/25f5762bf02913e1/diary-i5-mo.webp
+- book-reader-assets/play-motion/codex-motion/966f218ed373cec1/diary-i5-ari.webp
+- book-reader-assets/play-motion/codex-motion/126fdc20d1ad6bb2/diary-i6-kit.webp
+- book-reader-assets/play-motion/codex-motion/88c21b82850a750f/diary-i6-jun.webp
+- book-reader-assets/play-motion/codex-motion/0bd11e30fe17136c/diary-i6-mo.webp
+- book-reader-assets/play-motion/codex-motion/2017c5bfa19f6b33/diary-i6-ari.webp

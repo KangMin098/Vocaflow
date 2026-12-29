@@ -49,3 +49,11 @@ Windows PowerShell 에서는 앞에 `$env:OUT="D:/…"; $env:SHEET="2";` 처럼 
 - `home-life-isl1`, `goods-moves`, `book-open-done`은 films.json의 viewport를 우선한다. 터치와 끌기 좌표 기준은 1280×800이다.
 - 검수 페이지 안에서만 새 주인공과 친구 눈 깜박임을 켠다. 가게 미리보기는 `cabin`의 `shop=1`에서 `h.collect()`와 `h.select(번호)`를 부른다. 실제 잔액이나 구매 상태는 바꾸지 않는다.
 - 친구 자세는 `python scripts/play-world/bake/pack-moves.py`로 묶는다. 첫 모습은 friends-motion, 성장 모습은 아홉 장이 다 있는 friends-motion-b2에서 읽는다.
+
+## 섬을 마칠 때
+
+voyage.json의 여섯 등대는 keeper-lights, 두 번의 성장은 grow-isl3과 grow-isl5, 일기 여섯은 diary-pages로 굽는다. 섬 6 마침은 같은 OUT으로 아래 순서로 실행한다. @out/은 이 실행의 출력 폴더다.
+
+`node scripts/play-world/bake/bake.mjs sail6 diary6 wake-and-sail`
+
+승급 양쪽은 VoyageMoment에 island와 kind(before 또는 after), onEnd를 넘긴다. 도움 여부나 점수는 받지 않는다. 이야기 마침은 StoryScene이 일기를 열고 섬 6에서는 그 앞에 항해를 붙인다. 새 주인공 스위치를 따르며 일기 그림은 hero-diary/i1~i6의 네 주인공을 그대로 쓴다.
