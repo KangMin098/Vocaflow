@@ -19,7 +19,7 @@ for n in sys.argv[1:]:
         q=im[y0:y1,x0:x1].copy(); q[...,3]=a[y0:y1,x0:x1]; cells.append(q)
     if cells[0] is None: print('rest 없음',n,bad); continue
     k=min(470/cells[0].shape[0],*[(S-40)/max(c.shape[0],c.shape[1]) for c in cells if c is not None])
-    os.makedirs(f'{APP}/{n}',exist_ok=True)
+    D=n.replace('-','/'); os.makedirs(f'{APP}/{D}',exist_ok=True)
     for i,q in enumerate(cells):
         if q is None: continue
         r=q.astype(np.float32); r[...,:3]*=r[...,3:]/255
@@ -28,5 +28,5 @@ for n in sys.argv[1:]:
         o=np.zeros((S,S,4),np.uint8); y=FOOT-r.shape[0]; x=(S-r.shape[1])//2
         y2=max(y,0); r=r[y2-y:]; xx=max(x,0); r=r[:,max(-x,0):max(-x,0)+S-xx]
         o[y2:y2+r.shape[0],xx:xx+r.shape[1]]=r[:S-y2,:]
-        cv2.imwrite(f'{APP}/{n}/{POSES[i]}.webp',o,[cv2.IMWRITE_WEBP_QUALITY,92])
+        cv2.imwrite(f'{APP}/{D}/{POSES[i]}.webp',o,[cv2.IMWRITE_WEBP_QUALITY,92])
     print('오림',n,'배율',round(k,2),'검사',bad or '통과')

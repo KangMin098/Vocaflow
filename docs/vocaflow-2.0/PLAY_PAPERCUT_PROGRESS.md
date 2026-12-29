@@ -135,3 +135,10 @@
 - red(물감 얼룩)는 한 번 고쳐도 가운데 흰 구멍이 남아 전달하지 않음 → PLAY_LATER(옛 `papercut/words/red.webp` 사용).
 - 친구 눈 감은 모습 60장(30명 × 2단계): rest 낱장을 참조로 같은 몸짓 · 크기에서 눈만 감게(`friend-closed/gen.py`, rest 와 같은 상자로 `deliver.py`) → `papercut/friend/<이름>/<a|b>-closed.webp` 640². Opus 55/60 통과, lod-a · lod-b · vun-b · wem-b · fen-a(한쪽 눈이 떠 보임)를 두 눈 모두 감도록 한 번 고침 → 눈 확인 통과(작은 낱장은 확대 확인 못 함).
 - 원본 `C:/vf-raw/words-anime` · `C:/vf-raw/friend-closed`(고치기 전 `*.r0.png`). 친구 책 쪽 그림은 `PLAY_FRIEND_BOOKS_ISL1.json` 이 아직 안 올라와 대기.
+
+## 2026-12-29 (조율 16:00 묶음 1) — 등대지기 감은 눈 · 고요(Hum) · 친구 견줌 그림 · red
+- 등대지기 여섯 감은 눈 6장(`keepers/closed.py`, rest 와 같은 상자) → `papercut/keeper/<이름>/closed.webp`. 고요(Hum)는 PLAY_WORD_FRIENDS_STORY 의 「작고 외로운 · 첫 이야기의 가장 오래된 말벗 · 빈 말풍선을 안고 모은 색을 든」 것에 따라 사람 아닌 보송한 작은 존재로 설계: 잠든 모습(`keeper/hum/asleep/`, 색이 바랜 라벤더 · 시든 잎 · 다섯 몸짓 모두 눈 감음) · 깨어난 모습(`keeper/hum/awake/`, 같은 몸에 색 · 초록 잎이 돌아옴). 몸짓 rest · greet · talk · joy · closed 640² 발 y=590(Hum 은 웅크린 몸이라 바닥 선만 맞춤). 잠든 모습 처음 판은 눈이 떠 있어 한 번 고침.
+- 다른 모델(Opus) 한 번: 알려진 캐릭터 연상 모두 약함(Hum 은 솜털+잎이라 옅게 먼지 요정 결 — 큰 문제 아님으로 판정). 눈 감은 6장 통과(tam 의 rest 는 원래 반달 눈이라 차이가 작음 · pem 은 확대로 확인). 잠든 Hum 몸짓 차이가 작다는 지적은 잠든 모습이라 그대로 둠.
+- 친구의 자란 모습 기준 그림: 서른 명의 a-rest · b-rest 를 같은 배율 · 발 맞춤으로 나란히(`friend-pairs/make.py`) → `papercut/friend/_pairs/<이름>.jpg` + `pairs.json`(a_h · b_h 픽셀, 비율). b 가 a 의 1.0~1.25배(mub 1.0 · hev 1.1 · mip 1.13 · lum 1.16 · bix 1.17 · teb 1.18, 나머지 1.2~1.25).
+- red 낱말: 「채운 덩어리, 구멍 없음」으로 다시 뽑아 통과(눈 확인) → `papercut/words-anime/red.webp`, PLAY_LATER 줄 뺌. 약한 쪽 3장(l11-u6 p1·p6, outside-review p6)은 앞 묶음에서 이미 고침.
+- 원본 `C:/vf-raw/keeper/`(ref · sheet · closed). 친구 책 쪽 그림(3번)은 `PLAY_FRIEND_BOOKS_ISL1.json` 대기.
