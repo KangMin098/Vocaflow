@@ -577,3 +577,10 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - 파일(29에서 sha256 기록 · 바뀜 없음): `play-approval/r62-walk/advance-b120.sql` `7b75a5df52c5fa815f847096a2117706c21a3d4f5f7a0baa1422b5919b1d4636` → 레벨 4 승급은 브라우저로 → `advance-b155.sql` `d296bff022511b04aa05eff2f907ff8dbb2b8e6b6ea00dc2601e46f78a7854e8` → 섬 마침은 브라우저로.
 - 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
 - 결과(같은 날): 적용은 두 파일 가운데 아직 없는 행만(파일의 `where not exists` 와 같은 결과) — b120 뒤 코스 완료 120행 · 단원 확인 +6, b155 뒤 155행 · 단원 확인 +7. 브라우저로 푼 것: 레벨 4 승급 5/5 · 레벨 5 승급 1차 2/5(걷기 도구 잘못) · 2차 5/5. 끔 걷기에서 검사62-섬1 이 브라우저로 단원 확인과 레벨 1 승급(5/5)을 남겼다. 지우기 0.
+
+## 섬 마침·항해 영상과 대표 그림을 개발 Storage에 올림 (2026-12-29)
+
+- 새 파일만 올렸다. 공개 버킷 play-story-anim의 island-close/v1/isl{1…6}.mp4 6편과 island-sail/v1/sail{1…5}.mp4 5편은 74,204,017바이트다.
+- book-reader-assets의 play-motion/v1/island-close/isl{1…6}.jpg와 play-motion/v1/island-sail/sail{1…5}.jpg는 첫 정지 그림 11장, 4,373,945바이트다.
+- 공개 주소에서 22개를 읽어 원본과 SHA-256 및 형식을 대조했다. 작업 폴더 _sail29/islands.json 목록 SHA-256은 087237c49789e4d02f9877f515dcaecd8aae203c47bac64ffa1eab28e874164e다.
+- 앱은 말벗 장면에서만 읽는다. 복구할 때는 장면 연결을 되돌린다. SQL 쓰기, 버킷 변경, 덮어쓰기, 삭제는 없었다.

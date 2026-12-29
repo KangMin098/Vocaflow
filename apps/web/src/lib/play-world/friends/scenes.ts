@@ -4,6 +4,7 @@
 // 장면마다 media 하나: 영상 주소(video) · D2 장면 컴포넌트 키(component) · 멈춘 그림(still) 가운데 있는 것. 없으면 장면은 조용히 뜨지 않는다.
 // 아이마다 한 번만 — 이 기기에 「본 장면」을 둔다(말벗 seen 과 같은 방식 · 서버 값 없음). 진행을 막지 않는다.
 import raw from './scenes.json'
+import { islandTravel } from './island-travel'
 
 export type SceneKind = 'island-open' | 'level-finish' | 'island-finish'
 export type SceneMedia = { video?: string; component?: string; still?: string }
@@ -59,15 +60,26 @@ export function frontierScenes(levelsDone: number, scenes: readonly FriendsScene
   return out
 }
 
+/** 콘티의 마침 뒤, 다음 섬을 열기 전에만 붙인다. 직접 넘긴 장면 목록은 그대로 쓴다. */
+function playbackScenes(done: number, custom?: readonly FriendsScene[]): FriendsScene[] {
+  const slots = frontierScenes(done, custom)
+  if (custom && custom !== SCENES) return slots
+  return slots.flatMap(scene => scene.kind === 'island-finish' ? [scene, ...islandTravel(scene.island)] : [scene])
+}
+
 /** 이번에 띄울 장면들: 서 있는 자리 가운데 보지 않았고 media 가 있는 것 */
-export const scenesToShow = (levelsDone: number, seen: readonly string[], scenes: readonly FriendsScene[] = SCENES): FriendsScene[] =>
-  frontierScenes(levelsDone, scenes).filter(s => playable(s) && !seen.includes(s.id))
+export const scenesToShow = (levelsDone: number, seen: readonly string[], scenes?: readonly FriendsScene[]): FriendsScene[] =>
+  playbackScenes(levelsDone, scenes).filter(s => playable(s) && !seen.includes(s.id))
 
 /** 미리 받을 장면: 지금 자리와 다음 레벨을 마치면 설 자리. 영상 · 멈춘 그림 주소만(컴포넌트는 앱 묶음에 있다) */
-export function sceneMediaAhead(levelsDone: number, scenes: readonly FriendsScene[] = SCENES): string[] {
-  const near = [...frontierScenes(levelsDone, scenes), ...frontierScenes(levelsDone + 1, scenes)]
+export function sceneMediaAhead(levelsDone: number, scenes?: readonly FriendsScene[]): string[] {
+  const near = [...playbackScenes(levelsDone, scenes), ...playbackScenes(levelsDone + 1, scenes)]
   const out = new Set<string>()
-  for (const s of near) { if (s.media?.video) out.add(s.media.video); if (s.media?.still) out.add(s.media.still) }
+  for (const scene of near) {
+    // 큰 마침·항해 영상은 실제 재생할 때 받고, 그 전에는 대표 그림만 받는다.
+    if (scene.media?.video && !scene.id.endsWith('-film')) out.add(scene.media.video)
+    if (scene.media?.still) out.add(scene.media.still)
+  }
   return [...out]
 }
 
