@@ -17,12 +17,12 @@ import { reducedMotion } from './papercut/PapercutRoot'
 import { setCraft } from './papercut/motion/craft/craft-state'
 import { friendWords } from './papercut/motion/craft/friends'
 import type { Group, Who } from './papercut/motion/grow/cast'
-import { growthNow, setGrowth, watchGrowth, type Growth } from './papercut/motion/grow/growth'
+import { growthNow, pokeGrowth, setGrowth, watchGrowth, type Growth } from './papercut/motion/grow/growth'
 import { growthOf } from './papercut/motion/grow/progress'
 import type { TrickWord } from './papercut/motion/grow/tricks'
 import { UnitEndGate, type UnitEndMeet } from './papercut/motion/day/UnitEndGate'
 import { endsUnit } from './papercut/motion/day/unit-end'
-import { layeredOf } from './papercut/motion/rig/layered-art'
+import { layeredOf, setNewHeroes } from './papercut/motion/rig/layered-art'
 import { grownPicks, pickOnOpen, setHeroNames } from '@/lib/play-world/friends/hero-looks'
 import { islandMotionUrls, setFlipStorage } from '@/lib/play-world/motion/flip-assets'
 import { ROSTER } from '@/lib/play-world/friends/roster'
@@ -41,7 +41,7 @@ let session: { child: string; done: readonly string[]; band: AgeBand | null } | 
 /** 61차 PLAY_FRIENDS: 켜지면 한 아이가 세 모습으로 자란다(첫 모습의 고른 아이 → 같은 결의 무리 2 · 3). 꺼져 있으면 무리마다 고른 아이(지금 그대로) */
 let friendsMode = false
 /** 63차 3: 켜지면 주인공 판을 Storage 그림으로(고르기 · 홈 · 만남 · 자람 · 등대가 같은 그림) */
-export function setHeroFriends(on: boolean): void { friendsMode = on; setHeroNames(on); setFlipStorage(on) }
+export function setHeroFriends(on: boolean): void { friendsMode = on; setHeroNames(on); setFlipStorage(on); if (setNewHeroes(on) && typeof window !== 'undefined') queueMicrotask(pokeGrowth) /* 64차: D2 새 주인공 그림 · 한 아이가 자람도 이 스위치 아래 */ }
 /** 63차 3: 지금 섬에 쓸 움직임 그림만 미리 받는다(그 섬의 모습 · 섬 3 · 5 는 자란 모습 · 그 섬 말벗) */
 export function prefetchIslandMotion(store: HeroStore, growth: Growth): void {
   const urls = islandMotionUrls(Math.min(6, growth.islandsDone + 1), store.picks, ROSTER)
