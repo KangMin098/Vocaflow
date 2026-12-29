@@ -6,6 +6,7 @@
 // - 쪽 소리는 새 파일을 만들지 않고 그 쪽 문장 클립을 차례로 잇는다(start = 앞 문장 초 + 문장 사이 쉼).
 import index from './voice-openai-r37.json'
 import g12Index from './voice-openai-g12.json'
+import castIndex from './voice-openai-cast.json'
 import { isProductionNodeEnv } from '@/lib/play-factory/audio-provenance'
 import { NARRATION_SCHEMA, SENTENCE_GAP_SECONDS, sentenceKind, type BookNarrationV2, type NarrationClip } from './narration'
 
@@ -21,6 +22,10 @@ export interface OpenaiVoiceIndex {
   /** 책 → 문장 id → [클립(빠지면 null), 초, file_sha256, 글] */
   narr: Record<string, Record<string, [string | null, number, string | null, string]>>
   silent: string[]
+  /** 63차 배역 색인(PLAY_FRIENDS === '1' · 운영 밖): 앱 경로 → 전체 주소. swap 보다 먼저 본다. */
+  cast?: Record<string, { url: string; seconds: number }>
+  /** 배역 색인의 주소 뿌리(isOpenaiClipUrl 이 함께 센다) */
+  castBase?: string
 }
 
 /** 섬 1·2 지금 앱 소리 바꾸기(게시판 §92 · map-g12) — 개발 · 시험 환경 전용 색인. 빠진 152줄은 없다(옛 소리 그대로). */
@@ -37,12 +42,35 @@ export function openaiForEnv(base: OpenaiVoiceIndex, dev: OpenaiDevIndex, nodeEn
 
 export const OPENAI_VOICE_BASE = index as unknown as OpenaiVoiceIndex
 export const OPENAI_VOICE_G12 = g12Index as unknown as OpenaiDevIndex
-export const OPENAI_VOICE = openaiForEnv(OPENAI_VOICE_BASE, OPENAI_VOICE_G12, process.env.NODE_ENV)
+/** 63차 배역 색인(teacher = marin · 섬 1~3 이야기꾼 = coral) — build-override.mjs 가 cast/map 에서 만든다. swap 값 = '<목소리>/<클립>'. */
+export interface OpenaiCastIndex { base: string; voices: Record<string, string>; swap: Record<string, string>; lines: Record<string, { clip: string; voice: string; role: string; island: number | null; seconds: number }>; seconds: Record<string, number> }
+export const OPENAI_VOICE_CAST = castIndex as unknown as OpenaiCastIndex
+
+/**
+ * 배역 색인 얹기: PLAY_FRIENDS === '1' 이고 운영이 아닐 때만(발행된 섬 1 코스 소리는 그대로). 꺼지면 같은 객체를 그대로 돌려준다(지금과 같다).
+ */
+export function withCast(voice: OpenaiVoiceIndex, cast: OpenaiCastIndex, env: Record<string, string | undefined>): OpenaiVoiceIndex {
+  if (env.PLAY_FRIENDS !== '1' || isProductionNodeEnv(env.NODE_ENV)) return voice
+  const over: Record<string, { url: string; seconds: number }> = {}
+  for (const [path, vc] of Object.entries(cast.swap)) over[path] = { url: `${cast.base}${vc}.wav`, seconds: cast.seconds[vc.split('/')[1]] ?? 0 }
+  return { ...voice, cast: over, castBase: cast.base }
+}
+
+/** 말벗 한마디 · 등대지기 대사(키 friend/<이름>/<n> · keeper/...) 소리. 스위치가 꺼졌거나 운영이면 null. */
+export function castLineAudio(key: string, cast: OpenaiCastIndex = OPENAI_VOICE_CAST, env: Record<string, string | undefined> = process.env): { url: string; seconds: number; audio_source: 'openai_tts' } | null {
+  if (env.PLAY_FRIENDS !== '1' || isProductionNodeEnv(env.NODE_ENV)) return null
+  const l = cast.lines[key]
+  return l ? { url: `${cast.base}${l.voice}/${l.clip}.wav`, seconds: l.seconds, audio_source: 'openai_tts' } : null
+}
+
+export const OPENAI_VOICE = withCast(openaiForEnv(OPENAI_VOICE_BASE, OPENAI_VOICE_G12, process.env.NODE_ENV), OPENAI_VOICE_CAST, process.env)
 const silentSet = new WeakMap<OpenaiVoiceIndex, Set<string>>()
 const silentOf = (v: OpenaiVoiceIndex) => { let s = silentSet.get(v); if (!s) { s = new Set(v.silent); silentSet.set(v, s) } return s }
 
 /** 앱 경로의 덮어쓰기: { url } = cedar 클립 · 'silent' = 조용한 자리 · null = 색인 밖(앞 판 그대로). */
 export function openaiOverride(src: string, voice: OpenaiVoiceIndex = OPENAI_VOICE): { url: string; seconds: number; audio_source: 'openai_tts' } | 'silent' | null {
+  const c = voice.cast?.[src]
+  if (c) return { url: c.url, seconds: c.seconds, audio_source: 'openai_tts' }
   const clip = voice.swap[src]
   if (clip) return { url: `${voice.base}${clip}.wav`, seconds: voice.seconds[clip] ?? 0, audio_source: 'openai_tts' }
   return silentOf(voice).has(src) ? 'silent' : null
@@ -55,7 +83,7 @@ export function openaiCovers(src: string, voice: OpenaiVoiceIndex = OPENAI_VOICE
 
 /** 덮어쓰기 주소가 cedar 클립인가(실패해도 옛 녹음으로 돌아가지 않을 소리). */
 export function isOpenaiClipUrl(url: string, voice: OpenaiVoiceIndex = OPENAI_VOICE): boolean {
-  return url.startsWith(voice.base)
+  return url.startsWith(voice.base) || (!!voice.castBase && url.startsWith(voice.castBase))
 }
 
 /**
