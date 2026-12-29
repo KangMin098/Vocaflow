@@ -21,6 +21,7 @@ export function canSpeakEnglish(text?: string, lookup: Lookup = reviewed): boole
 }
 
 /** 클립 목록은 빌드 때 정해져 바뀌지 않는다(useSyncExternalStore 구독용 · 아무것도 하지 않는다). */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- 구독 꼴을 맞추려고 받기만 한다
 export function subscribeVoices(_listener: () => void): () => void {
   return () => {}
 }
@@ -30,6 +31,7 @@ let playing: HTMLAudioElement | null = null
  * 영어로 들려주기 — 검수 클립이 있으면 그 녹음을 틀고(앞서 틀던 클립은 멈춘다), 없으면 조용히 넘어간다.
  * rate 는 예전 호출과 맞추려고 받기만 한다(녹음은 속도를 바꾸지 않는다).
  */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- 예전 호출과 맞추려고 받기만 한다
 export function speakEnglish(text: string, _rate = 0.85, lookup: Lookup = reviewed): void {
   try {
     if (typeof Audio === 'undefined') return

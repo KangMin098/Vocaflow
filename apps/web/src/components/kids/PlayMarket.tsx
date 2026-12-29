@@ -314,7 +314,6 @@ function OwlOrderCard({ order, delivered, daysLeft, left, held, onCheck }: {
       </> : choices.length ? <>
         <ul className="play-market-order-souvenirs" aria-label="Pick a souvenir">
           {choices.map(entry => {
-            const item = souvenirKind(entry.id)
             const missed = feedback?.result === 'wrong-kind' && feedback.kind === entry.id
             return <li key={entry.id}>
               <button type="button" className="play-market-pick play-market-pick-souvenir" aria-pressed={kind === entry.id} data-missed={missed || undefined} aria-label={souvenirName(entry.id)}
