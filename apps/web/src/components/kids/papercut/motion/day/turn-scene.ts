@@ -13,6 +13,7 @@ import { leadNow } from '../grow/growth'
 import { clamp, hump, moveArm, step, stance } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { pipRig } from '../rig/pip-rig'
+import { animeNow } from '../world/anime'
 
 export type TurnHandle = SceneHandle & { run: (onCovered: () => void | Promise<void>) => Promise<void> }
 export const TURN_S = { cover: 0.27, open: 0.29 } as const
@@ -36,7 +37,7 @@ export function turnAt(kind: TurnKind, t: number, w: number, h: number, u: numbe
 export async function buildTurnScene(ctx: SceneContext): Promise<TurnHandle> {
   const { PIXI, root, size, reduced } = ctx, who = leadNow(), sheet = artSheet(who) ? [artSheet(who)!] : []
   await PIXI.Assets.load([BODY_SHEET, GRAIN, ...sheet])
-  const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(false), R = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, tex(BODY_SHEET)).sprite, 380, who), kind = TURN_OF[R.stage()], art = ART[kind]
+  const drape = animeNow(who); const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(false), R = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, tex(BODY_SHEET)).sprite, 380, who), kind = TURN_OF[R.stage()], art = drape ? [`${P}/anime/bg/turn-${kind === 'hill' ? 'meadow' : 'cloth'}.webp`] : ART[kind]
   await PIXI.Assets.load(art)
   const layer = new PIXI.Container(), man = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, 96, 15).fill({ color: 0x1d2a14, alpha: 0.24 }); layer.addChild(shade); man.addChild(R.view); layer.visible = false; root.addChild(layer)
   let panel: Sprite | null = null, made = '', t = 0, clock = 0
@@ -47,7 +48,12 @@ export async function buildTurnScene(ctx: SceneContext): Promise<TurnHandle> {
     const rnd = seeded(who.length * 7 + 5), u = unit(w, h), e = TURN_EDGE * u, c = new PIXI.Container(), W = w + e * 2, H = h + e * 2, g = new PIXI.Graphics(), pic = (url: string, x: number, y: number, wide: number, r = 0) => { const s = new PIXI.Sprite(tex(url)); s.anchor.set(0.5, 0.95); s.scale.set((wide * u) / s.texture.width); s.position.set(x, y); s.rotation = r; return s }
     const wave = (y0: number, high: number, len: number, ph: number) => { const a: number[] = []; for (let x = 0; x <= W + 24; x += 24) a.push(x, y0 - high * Math.sin(x / (len * u) + ph) - high * 0.4 * Math.sin(x / (len * 0.43 * u) + ph * 2)); return a }
     const grain = (mask: Container, tint: number, a: number) => { const s = new PIXI.TilingSprite({ texture: tex(GRAIN), width: W, height: H }); s.tileScale.set(u); s.blendMode = 'multiply'; s.tint = tint; s.alpha = a; s.mask = mask; return s }
-    if (kind === 'hill') {
+    if (drape) { // 새 그림: 풀밭이나 천 한 장이 물결치는 가장자리로 지나간다
+      const s = new PIXI.Sprite(tex(art[0])), z = Math.max(W / s.texture.width, (kind === 'hill' ? H * 1.75 : H) / s.texture.height); s.scale.set(z); s.position.set((W - s.texture.width * z) / 2, kind === 'hill' ? H - s.texture.height * z : (H - s.texture.height * z) / 2)
+      const side = (x: number, d: number) => { const a: number[] = []; for (let i = 0; i <= 40; i++) { const y = (H * i) / 40; a.push(x + d * 26 * u * Math.sin(i * 0.5) + 0.1 * (H / 2 - y), y) } return a }, back = (a: number[]) => { const b: number[] = []; for (let i = a.length - 2; i >= 0; i -= 2) b.push(a[i], a[i + 1]); return b }
+      const line = kind === 'hill' ? wave(e * 0.4, 26 * u, 230, 0.6) : null, shape = line ? [...line, W + 24, H, 0, H] : [...side(e * 0.45, -1), ...back(side(W - e * 0.45, 1))], cutter = new PIXI.Graphics().poly(shape).fill(0xffffff); s.mask = cutter
+      c.addChild(new PIXI.Graphics().poly(shape.map((v, i) => (line ? (i % 2 ? v - 12 * u : v) : i % 2 ? v : v + (i < shape.length / 2 ? -14 : 14) * u))).fill({ color: 0x4a2030, alpha: 0.24 }), s, cutter, new PIXI.Graphics().poly(line ?? shape, !line).stroke({ width: 7 * u, color: line ? 0xf0ff9e : 0xffe9a8, alpha: 0.9 }))
+    } else if (kind === 'hill') {
       const rows: [number, number, number, number][] = [[0.36, 0x4f9a34, 210, 0.4], [0.56, 0x67ae35, 260, 1.9], [0.8, 0x7fbf38, 330, 3.2], [2.5, 0x8cc83a, 420, 0.9], [4.1, 0x99d040, 380, 2.4]] // 뒤 언덕부터 세 겹. 겹마다 밑에 그림자
       rows.forEach(([y, col, len, ph], i) => {
         const line = wave(e * y, 24 * u, len, ph), hill = (dy: number) => [...line.map((v, j) => (j % 2 ? v + dy : v)), W + 24, H, 0, H]
@@ -85,7 +91,7 @@ export async function buildTurnScene(ctx: SceneContext): Promise<TurnHandle> {
     const { w, h } = size(), u = unit(w, h), e = TURN_EDGE * u, at = turnAt(kind, t, w, h, u), k = (380 / BODY_RIG.height), J = R.joint; panel.position.set(at.x - e, at.y - e * (kind === 'hill' ? 1.1 : 1))
     const hold = t >= 1 && t <= 1, breath = hold ? Math.sin(clock * 5) * 0.01 : 0
     if (kind === 'hill') { // 솟는 언덕에 튕겨 올라 한 번 폴짝, 내려가는 언덕과 함께 쏙
-      const up = hump(clamp(t / 1.5)), o = step(R, t < 0.35 ? 8 : t < 1.35 ? 11 : 13), squash = t < 0.35 ? 0.12 * (1 - t / 0.35) : 0; if (t >= 0.35) R.face('happy')
+      const up = hump(clamp(t / 1.5)), o = step(R, t < 0.35 ? 8 : t < 1.35 ? 11 : 13), squash = t < 0.35 ? 0.12 * (1 - t / 0.35) : 0; if (t >= 0.35) R.face('happy'); R.act(drape ? (up > 0.12 ? 'air' : 'prepare') : null)
       R.view.position.set(o.x * k, o.y * k * 0.4); R.view.scale.set(k * (1 + squash), k * (1 - squash + breath)); man.position.set(w / 2, Math.min(h * 0.86, h * 0.86) + at.y * 0.94 - 150 * u * up); man.rotation = 0.1 * Math.sin(t * Math.PI)
     } else if (kind === 'map') { // 지도 끝을 한 손에 쥐고 달린다
       const o = step(R, (t * 6) % 8, true); R.front('arm-upper-l', true); moveArm(R, 'l', 1.35, 0.1, 1); R.hand('l', 'fist'); R.face('smile')
@@ -103,7 +109,7 @@ export async function buildTurnScene(ctx: SceneContext): Promise<TurnHandle> {
     async run(onCovered) {
       tw.clear(); const { w, h } = size()
       if (reduced) {
-        const g = new PIXI.Graphics().rect(0, 0, w, h).fill(FLAT[kind]); g.alpha = 0; root.addChild(g)
+        const g = new PIXI.Graphics().rect(0, 0, w, h).fill(drape ? (kind === 'hill' ? 0x9fd04a : 0xe7b4dc) : FLAT[kind]); g.alpha = 0; root.addChild(g)
         await tw.run(TURN_STILL_S, k => { g.alpha = k }); await onCovered(); await tw.run(TURN_STILL_S, k => { g.alpha = 1 - k }); g.destroy(); return
       }
       bake(w, h); t = 0; layer.visible = true; draw()

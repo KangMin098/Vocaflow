@@ -34,7 +34,7 @@ export async function buildArrival(ctx: SceneContext, io: ShellIO, input: { kind
   const draw = (dt: number) => {
     const B = beats(k), t = clock, going = B.walk > 0 && B.walk < 1 && !reduced, x = FROM + (X - FROM) * B.walk; let q: { x: number; y: number; sx?: number; sy?: number } = { x: 0, y: 0 }
     P.reset(); P.act(null)
-    if (going) q = step(P, Math.floor(t * 12) % 8); else if (B.wave > 0 && B.wave < 1) q = hello(P, B.wave, t); else if (B.glad > 0 && B.glad < 1) q = react(P, 'right', B.glad, t); else { q = rest(P, t, reduced); if (B.walk >= 1 && k < 0.7) { P.turn(0.8); if (leave) { if (B.give > 0 && P.act('talk')) P.face('oh') } else { P.act(B.look > 0.12 ? 'point' : null); P.face('happy') } } else P.face('happy') }
+    if (going) q = step(P, Math.floor(t * 12) % 8); else if (B.wave > 0 && B.wave < 1) q = hello(P, B.wave, t); else if (B.glad > 0 && B.glad < 1) q = react(P, 'right', B.glad, t); else { q = rest(P, t, reduced); if (B.walk >= 1 && k < 0.7) { P.turn(0.8); if (leave) { if (B.give > 0 && (B.give < 1 ? P.act('surprise') : P.act('carry') || P.act('talk'))) P.face(B.give < 1 ? 'oh' : 'happy') } else { P.act(B.look > 0.12 ? 'point' : null); P.face('happy') } } else P.face('happy') }
     P.view.position.set(x + q.x * k0, Y + q.y * k0); P.view.scale.set(k0 * (q.sx ?? 1), k0 * (q.sy ?? 1)); foot.x = x
     pals.forEach((b, i) => { const g = B.give, w = B.wave; if (g > 0 && g < 1 && i === 0) b.R.act('hello', g); else if (B.glad > 0 && B.glad < 1) b.R.act('joy', clamp(B.glad * 1.05 - i * 0.05)); else if (w > 0 && w < 1) b.R.act('hello', clamp(w)); else b.R.act('rest', 0); b.R.look(-6, 0); b.R.tick(dt) })
     if (gift && pals.length) { // 친구 앞에서 떠올라 아이의 손 앞으로 온다. 거기 머문다

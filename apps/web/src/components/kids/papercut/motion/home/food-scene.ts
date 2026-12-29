@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/home/food-scene.ts
 // 먹을 것 — milk · water: 병(물병)을 기울여 컵에 따르고 핍이 빨대로 마신다. 둘은 똑같이 움직이고 담긴 것만 다르다. rice: 쌀자루에서 그릇으로 쏟아져 소복해지고 한 입 먹는다. egg: 하나가 깨져 달걀부침이 되고 하나는 그대로 남는다.
+import { inked } from '../world/ground'
 import { EASE } from '../castle/tweens'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
@@ -13,7 +14,7 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k, arc = (k: num
 const MOUTH = [966, 838] as const
 
 export function buildFoodScene(ctx: SceneContext, io: ShellIO, input: { assets: FoodAssets; word: FoodWord }): Promise<ShellHandle> {
-  const A = input.assets, w = input.word, PIXI = ctx.PIXI
+  const A = inked(input.assets), w = input.word, PIXI = ctx.PIXI
   return stageAct(ctx, io, { back: { kind: 'kitchen', url: A.kitchen }, pip: A.pip, sheet: A.food, height: PIP.h, plays: HOME_SEQUENCES }, (d, sheet) => {
     const cut = cutFood(PIXI, sheet); d.world.addChild(shade(ctx, PIP.x, 74), d.pip.view); d.pip.view.position.set(PIP.x, TOP)
     return w === 'egg' ? eggAct(ctx, d, cut) : w === 'rice' ? riceAct(ctx, d, cut) : drinkAct(ctx, d, cut, w)

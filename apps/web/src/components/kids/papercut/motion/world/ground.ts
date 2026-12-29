@@ -14,14 +14,25 @@ type Kind = keyof typeof SWAP
 /** 주소 하나를 그 섬의 것으로. 바꿀 것이 아니면 그대로 */
 export function groundUrl(url: string, kind: Kind, island = islandNow()): string {
   if (animeNow() && url.endsWith(SWAP[kind]) && (kind === 'sky' || kind === 'field' || kind === 'room')) return url.slice(0, -SWAP[kind].length) + (kind === 'room' ? '/anime/bg/stage-room.webp' : `/anime/bg/stage${island}-${kind}.webp`) // 새 주인공은 새 그림의 무대에 선다
+  if (animeNow() && url.endsWith(SWAP[kind])) return `${url.slice(0, -SWAP[kind].length)}/anime/bg/bench-${kind}.webp`
   if (island < 4 || !url.endsWith(SWAP[kind])) return url
   return url.slice(0, -SWAP[kind].length) + (kind !== 'sky' && kind !== 'field' ? `/world/${kind}${island < 6 ? 2 : 3}.webp` : `/world/ground${island}-${kind}.webp`)
 }
+/** 새 그림의 결로 옮긴 낱말 장면의 조각들(칸의 자리는 옛 그림과 같다). scripts/play-world/layered/props/make-inked.py 가 짓는다 */
+export const INKED = ['home/home', 'home/food', 'life/life', 'weather/weather', 'thing/beast', 'thing/door', 'thing/meal', 'thing/ride', 'thing/snack', 'thing/tune', 'thing/wear', 'color/color', 'machine/machine'] as const
+export const inkedUrl = (url: string): string => { const n = animeNow() ? INKED.find(k => url.endsWith(`/${k}-atlas.webp`)) : null; return n ? `${url.slice(0, -`/${n}-atlas.webp`.length)}/anime/atlas/${n.split('/')[1]}.webp` : url }
+/** 장면이 받은 묶음에서 조각 그림만 바꾼다. 새 주인공이 아니면 그대로 */
+export function inked<T extends object>(assets: T): T { const out = { ...assets } as Record<string, unknown>; for (const [k, v] of Object.entries(out)) if (typeof v === 'string') out[k] = inkedUrl(v); return out as T }
+/** 바다를 지나는 장면의 그림(하늘과 바다 · 물결 · 섬 · 종이배 · 깃발 · 구름 · 나루)을 새 그림으로. 이름과 크기가 같다. scripts/play-world/layered/props/make-sea.py 가 짓는다 */
+const AT_SEA = /\/(?:world\/)?(sea-bg|sea2-bg|sea3-bg|wave2-[12]|sea-wave-[12]|map-island-[1-6]|map-boat|map-cloud-[abc]|flag-[abc]|harbor-pier|prop-pinwheel)\.webp$/
+export const seaUrl = (url: string): string => (animeNow() ? url.replace(AT_SEA, (_, n: string) => `/anime/sea/${/^sea\d-bg$/.test(n) ? 'sea-bg' : n}.webp`) : url)
+/** 실내라야 하는 낱말(침대 · 잠 · 문)의 방. 새 주인공이 아니면 그대로 */
+export const indoorUrl = (url: string): string => (animeNow() && url.endsWith(SWAP.room) ? `${url.slice(0, -SWAP.room.length)}/anime/bg/room-in.webp` : url)
 /** 부엌 · 시장 · 기계방: 어느 것이든 제 것으로 */
 export const benchUrl = (url: string, island = islandNow()): string => (['kitchen', 'market', 'machine'] as const).reduce((u, k) => groundUrl(u, k, island), url)
 /** 장면이 받은 그림 묶음에서 뒤만 바꾼다 */
 export function grounded<T extends object>(assets: T, island = islandNow()): T {
-  const out = { ...assets } as Record<string, unknown>
+  const out = inked(assets) as Record<string, unknown>
   for (const k of ['sky', 'field', 'room'] as const) if (typeof out[k] === 'string') out[k] = groundUrl(out[k], k, island)
   return out as T
 }

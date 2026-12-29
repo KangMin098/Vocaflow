@@ -18,7 +18,7 @@ import { grounded, groundPair, oneSheet } from '../world/ground'
 export type FeelAssets = { pip: string; things: string; sky: string; field: string }
 export const STATE_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
 /** 핍은 오른쪽에 선다: 위 가운데에는 낱말 카드가 뜬다 */
-const GROUND = 660, HEIGHT = 520, X = 880, GILLS = [['gill-l', 1], ['gill-r', -1]] as const
+const GROUND = 660, HEIGHT = 520, X = 905, GILLS = [['gill-l', 1], ['gill-r', -1]] as const
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
 
 export async function buildFeelScene(ctx: SceneContext, io: ShellIO, input: { assets: FeelAssets; word: FeelWord }): Promise<ShellHandle> {

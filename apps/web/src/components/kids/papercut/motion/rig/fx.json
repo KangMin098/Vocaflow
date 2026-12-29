@@ -1,0 +1,14 @@
+{
+  "book-open": {"n": 16, "at": [128, 190]},
+  "breeze": {"n": 12, "at": [128, 128], "loop": true},
+  "color-bloom": {"n": 16, "at": [128, 128]},
+  "foot-dust": {"n": 16, "at": [128, 188]},
+  "friend-ring": {"n": 16, "at": [128, 128]},
+  "growth": {"n": 16, "at": [128, 215]},
+  "light-gather": {"n": 16, "at": [128, 128]},
+  "ripple": {"n": 12, "at": [128, 128], "loop": true},
+  "spark-large": {"n": 16, "at": [128, 128]},
+  "spark-small": {"n": 12, "at": [128, 128], "loop": true},
+  "splash": {"n": 16, "at": [128, 188]},
+  "word-bubble": {"n": 16, "at": [128, 211]}
+}

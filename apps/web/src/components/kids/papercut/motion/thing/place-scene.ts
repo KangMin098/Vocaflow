@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/thing/place-scene.ts
 // 장소: 들판에 그 곳이 팝업 종이처럼 일어서고, 핍이 폴짝폴짝 그 앞까지 가서 두 팔을 든다. 「거기에 갔다」만 보여 준다.
+import { inked } from '../world/ground'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { makeBodyKit } from '../body/parts'
@@ -12,7 +13,7 @@ import { THING_SEQUENCES } from './parts'
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k, arc = (k: number) => Math.sin(Math.PI * k)
 export type PlaceAssets = { pip: string; home: string; sky: string; field: string }
 export function buildPlaceScene(ctx: SceneContext, io: ShellIO, input: { assets: PlaceAssets; word: string; picture: PictureRef }): Promise<ShellHandle> {
-  const A = input.assets, PIXI = ctx.PIXI, FLOOR = 628, X = 800, W = 620, H = 430
+  const A = inked(input.assets), PIXI = ctx.PIXI, FLOOR = 628, X = 800, W = 620, H = 430
   return stageAct(ctx, io, { back: { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: A.home, height: 250, plays: THING_SEQUENCES, more: [input.picture.src] }, (d, sheet, tex) => {
     const tree = cutHome(PIXI, sheet), bits = makeBodyKit(PIXI, tex(A.pip)).sprite, place = pictureCut(PIXI, tex(input.picture.src), input.picture)(input.word, 0.5, 1), k = Math.min(W / place.texture.width, H / place.texture.height), wide = place.texture.width * k
     const shade = (w: number, a = 0.26) => new PIXI.Graphics().ellipse(0, 0, w, 12).fill({ color: 0x2c4a1c, alpha: a }), under = shade(wide * 0.5), own = shade(54)

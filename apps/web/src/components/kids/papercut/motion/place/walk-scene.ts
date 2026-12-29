@@ -15,6 +15,8 @@ import { groupAt } from '../grow/growth'
 import { clamp, hello, hump, rest, step } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
+import { animeNow } from '../world/anime'
+import { seaUrl } from '../world/ground'
 
 const P = '/kids/papercut', W = `${P}/world`, SEAS = [`${W}/sea-bg.webp`, `${W}/sea2-bg.webp`, `${W}/sea3-bg.webp`] as const, PIER = `${W}/harbor-pier.webp`, WHEEL = `${W}/prop-pinwheel.webp`, WAVES = [`${W}/wave2-1.webp`, `${W}/wave2-2.webp`] as const, CLOUDS = [`${P}/map-cloud-a.webp`, `${P}/map-cloud-c.webp`] as const
 export const ISLANDS = 6
@@ -35,24 +37,24 @@ export type WalkHandle = SceneHandle & { ask: (on: boolean) => Promise<void>; an
 
 export async function buildWalkScene(ctx: SceneContext, input: { start: number; guide: Who }): Promise<WalkHandle> {
   const { PIXI, root, size, reduced } = ctx, tw = new Tweens(reduced), guide = input.guide, sheets = (l: readonly Who[]) => l.flatMap(w => artSheet(w) ?? [])
-  const first = Math.min(ISLANDS, Math.max(1, Math.round(input.start))), urls = [...SEAS, PIER, WHEEL, ...WAVES, ...CLOUDS, BODY_SHEET, ...sheets([guide])]
-  await PIXI.Assets.load([...urls, ...[first, first + 1].filter(n => n <= ISLANDS).map(islandArt)]); let gone = false
+  const first = Math.min(ISLANDS, Math.max(1, Math.round(input.start))), drawn = animeNow(), at_ = (l: readonly string[]) => l.map(seaUrl), seasU = at_(SEAS), wavesU = at_(WAVES), cloudsU = at_(CLOUDS), pierU = seaUrl(PIER), wheelU = seaUrl(WHEEL), isleU = (n: number) => seaUrl(islandArt(n)), urls = [...new Set(seasU), pierU, wheelU, ...wavesU, ...cloudsU, BODY_SHEET, ...sheets([guide])]
+  await PIXI.Assets.load([...urls, ...[first, first + 1].filter(n => n <= ISLANDS).map(isleU)]); let gone = false
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), kit = makeBodyKit(PIXI, tex(BODY_SHEET))
-  const seas = SEAS.map((u, i) => { const s = new PIXI.Sprite(tex(u)); s.anchor.set(0.5, 400 / 900); s.alpha = i ? 0 : 1; root.addChild(s); return s }), world = new PIXI.Container(), far = new PIXI.Container(), isles = new PIXI.Container(), mid = new PIXI.Container(), deck = new PIXI.Container(), folk = new PIXI.Container(), front = new PIXI.Container(); folk.sortableChildren = true
+  const seas = seasU.map((u, i) => { const s = new PIXI.Sprite(tex(u)); s.anchor.set(0.5, 400 / 900); s.alpha = i ? 0 : 1; root.addChild(s); return s }), world = new PIXI.Container(), far = new PIXI.Container(), isles = new PIXI.Container(), mid = new PIXI.Container(), deck = new PIXI.Container(), folk = new PIXI.Container(), front = new PIXI.Container(); folk.sortableChildren = true
   root.addChild(world); world.addChild(far, isles, mid, deck, folk, front)
   const X = (n: number) => 640 + (n - 1) * GAP, span = GAP * (ISLANDS - 1) + 4200
-  for (let i = 0; i < 12; i++) { const s = new PIXI.Sprite(tex(CLOUDS[i % 2])); s.anchor.set(0.5); s.scale.set((150 + (i % 3) * 46) / s.texture.width); s.position.set(-200 + i * 470, 128 + (i * 97) % 170); s.alpha = 0.92; far.addChild(s) }
+  for (let i = 0; i < 12; i++) { const s = new PIXI.Sprite(tex(cloudsU[i % 2])); s.anchor.set(0.5); s.scale.set((150 + (i % 3) * 46) / s.texture.width); s.position.set(-200 + i * 470, 128 + (i * 97) % 170); s.alpha = 0.92; far.addChild(s) }
   // 섬은 다가갈 때 그림이 와 있으면 된다. 늦게 오면 그때 솟는다
   const land: (Sprite | null)[] = Array.from({ length: ISLANDS + 1 }, () => null)
-  const place = (n: number) => { if (gone || land[n]) return; const t = tex(islandArt(n)); if (!t) return; const shade = new PIXI.Graphics().ellipse(X(n), 640, 270, 26).fill({ color: 0x0c4f52, alpha: 0.3 }), s = new PIXI.Sprite(t); s.anchor.set(0.5, 0.965); s.scale.set(560 / t.width); s.position.set(X(n), 648); isles.addChild(shade, s); land[n] = s }
+  const place = (n: number) => { if (gone || land[n]) return; const t = tex(isleU(n)); if (!t) return; const shade = new PIXI.Graphics().ellipse(X(n), 640, 270, 26).fill({ color: 0x0c4f52, alpha: 0.3 }), s = new PIXI.Sprite(t); s.anchor.set(0.5, 0.965); s.scale.set(560 / t.width); s.position.set(X(n), 648); isles.addChild(shade, s); land[n] = s }
   place(first); place(first + 1)
-  const wave = WAVES.map((u, i) => { const t = new PIXI.TilingSprite({ texture: tex(u), width: span, height: 146 }); t.tilePosition.y = -1; t.position.set(-1900, [628, 768][i]); (i ? front : mid).addChild(t); return t }); mid.addChild(new PIXI.Graphics().rect(-1900, 772, span, 200).fill(0x1c8a8c)); const deep = [0xd3e6ea, 0xb7d3da, 0x9fc2cc, 0x8bb3c0, 0x7aa5b4, 0x6d99aa, 0x628ea0, 0x5a8698, 0x547f91, 0x4f798b, 0x4b7486, 0x487082, 0x466d7f, 0x446b7d].map((c, i) => { const t = new PIXI.TilingSprite({ texture: tex(WAVES[i % 2]), width: span, height: 146 }); t.tilePosition.set(i * 170, -1); t.position.set(-1900, 878 + i * 104); front.addChild(t); return { t, c } }); front.addChild(new PIXI.Graphics().rect(-1900, 2372, span, 1800).fill(0x0b4b52)) // 물음 뒤에 깔리는 깊은 물: 겹겹이 어두워진다
-  const boards = new PIXI.TilingSprite({ texture: tex(PIER), width: span, height: 260 }); boards.tileScale.set(0.72); boards.height = 187; boards.position.set(-1900, DECK - 34); deck.addChild(boards)
+  const wave = wavesU.map((u, i) => { const t = new PIXI.TilingSprite({ texture: tex(u), width: span, height: 146 }); t.tilePosition.y = -1; t.position.set(-1900, [628, 768][i]); (i ? front : mid).addChild(t); return t }); mid.addChild(new PIXI.Graphics().rect(-1900, 772, span, 200).fill(drawn ? 0x2292bc : 0x1c8a8c)); const deep = [0xd3e6ea, 0xb7d3da, 0x9fc2cc, 0x8bb3c0, 0x7aa5b4, 0x6d99aa, 0x628ea0, 0x5a8698, 0x547f91, 0x4f798b, 0x4b7486, 0x487082, 0x466d7f, 0x446b7d].map((c, i) => { const t = new PIXI.TilingSprite({ texture: tex(wavesU[i % 2]), width: span, height: 146 }); t.tilePosition.set(i * 170, -1); t.position.set(-1900, 878 + i * 104); front.addChild(t); return { t, c } }); front.addChild(new PIXI.Graphics().rect(-1900, 2372, span, 1800).fill(0x0b4b52)) // 물음 뒤에 깔리는 깊은 물: 겹겹이 어두워진다
+  const boards = new PIXI.TilingSprite({ texture: tex(pierU), width: span, height: 260 }); boards.tileScale.set(0.72); boards.height = 187; boards.position.set(-1900, DECK - 34); deck.addChild(boards)
   // 다리 난간의 바람개비: 답할 때마다 똑같이 휙 돈다. 수를 세는 것이 아니라 늘 같은 다섯이다
-  const wheels = Array.from({ length: (ISLANDS + 1) * 2 }, (_, i) => { const c = new PIXI.Container(), x = X(1) - GAP * 0.72 + (i * GAP) / 2, pole = new PIXI.Graphics().roundRect(-4, -122, 8, 124, 4).fill(0xf6efe0).roundRect(-4, -122, 3, 124, 2).fill({ color: 0xc9b999, alpha: 0.6 }), w = new PIXI.Sprite(tex(WHEEL)); w.anchor.set(0.5); w.scale.set(74 / w.texture.width); w.y = -122; c.addChild(pole, w); c.position.set(x, DECK - 22); deck.addChild(c); return w }); let spin = 0, turn = 0
+  const wheels = Array.from({ length: (ISLANDS + 1) * 2 }, (_, i) => { const c = new PIXI.Container(), x = X(1) - GAP * 0.72 + (i * GAP) / 2, pole = new PIXI.Graphics().roundRect(-4, -122, 8, 124, 4).fill(0xf6efe0).roundRect(-4, -122, 3, 124, 2).fill({ color: 0xc9b999, alpha: 0.6 }), w = new PIXI.Sprite(tex(wheelU)); w.anchor.set(0.5); w.scale.set(74 / w.texture.width); w.y = -122; c.addChild(pole, w); c.position.set(x, DECK - 22); deck.addChild(c); return w }); let spin = 0, turn = 0
 
   type Actor = { who: Who; R: PipRig; box: Container; x: number; walk: number; hi: number; t0: number }
-  const make = (who: Who, x: number, i: number, h = TALL): Actor => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who, false), box = new PIXI.Container(); box.addChild(new PIXI.Graphics().ellipse(0, 0, h * 0.24, h * 0.034).fill({ color: 0x3a2410, alpha: 0.3 }), R.view); box.position.set(x, DECK + 10); folk.addChild(box); return { who, R, box, x, walk: 0, hi: -1, t0: i * 0.9 } }
+  const make = (who: Who, x: number, i: number, h = TALL): Actor => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who, false), box = new PIXI.Container(); box.label = 'mover'; box.addChild(new PIXI.Graphics().ellipse(0, 0, h * 0.24, h * 0.034).fill({ color: 0x3a2410, alpha: 0.3 }), R.view); box.position.set(x, DECK + 10); folk.addChild(box); return { who, R, box, x, walk: 0, hi: -1, t0: i * 0.9 } }
   const me = make(guide, X(first) - 60, 0), crowd: Actor[] = []
   let clock = 0, at = first, nod = 0, lift = 0, push = 0, cam = me.x, W0 = 1, H0 = 1, settled = false, busy: Promise<unknown> = Promise.resolve()
   const pose = (a: Actor) => {
@@ -81,16 +83,16 @@ export async function buildWalkScene(ctx: SceneContext, input: { start: number; 
   const greet = (a: Actor, s = 1) => { if (reduced) return Promise.resolve(); a.hi = 0; return tw.run(s, k => { a.hi = k >= 1 ? -1 : k }, EASE.linear) }
   /** 앞의 움직임이 끝난 뒤에 다음을 한다. 빨리 눌러도 겹치지 않는다 */
   const queue = <T,>(f: () => Promise<T>): Promise<T> => { const p = busy.then(f, f); busy = p.catch(() => undefined); return p }
-  const ahead = (n: number, more: string[] = []) => { const list = [...(n <= ISLANDS && !land[n] ? [islandArt(n)] : []), ...more]; if (list.length) void PIXI.Assets.load(list).then(() => place(n), () => undefined) }
+  const ahead = (n: number, more: string[] = []) => { const list = [...(n <= ISLANDS && !land[n] ? [isleU(n)] : []), ...more]; if (list.length) void PIXI.Assets.load(list).then(() => place(n), () => undefined) }
   { const s = size(); W0 = s.w; H0 = s.h; draw(0) }
   return {
-    urls: [...urls, ...Array.from({ length: ISLANDS }, (_, i) => islandArt(i + 1))], ambient: reduced ? [] : ['breath', 'wave', 'pinwheel'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: 0 }), resize(w, h) { W0 = w; H0 = h; draw(0) }, destroy() { gone = true; tw.clear() },
+    urls: [...urls, ...Array.from({ length: ISLANDS }, (_, i) => isleU(i + 1))], ambient: reduced ? [] : ['breath', 'wave', 'pinwheel'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: 0 }), resize(w, h) { W0 = w; H0 = h; draw(0) }, destroy() { gone = true; tw.clear() },
     tick(dt) { clock += dt; tw.advance(dt); draw(dt) }, island: () => at, skip() { tw.finish() },
     ask(on) { ahead(at + 1, sheets(greeters(at, guide))); const a = lift; return queue(() => tw.run(0.5, k => { lift = a + ((on ? 1 : 0) - a) * k }, EASE.inOut)) },
     answer(sound) { if (settled) return; sound('tap'); spin = reduced ? 0 : 9; void tw.run(0.55, k => { nod = k >= 1 ? 0 : k }, EASE.linear) },
     cross: sound => queue(async () => {
       if (at >= ISLANDS || settled) return at
-      const n = at + 1; await PIXI.Assets.load(islandArt(n)).catch(() => undefined); if (gone) return at; place(n); sound('swish'); const c0 = cam, l0 = lift
+      const n = at + 1; await PIXI.Assets.load(isleU(n)).catch(() => undefined); if (gone) return at; place(n); sound('swish'); const c0 = cam, l0 = lift
       void tw.run(CROSS_S + 0.1, k => { cam = c0 + (X(n) - 60 - c0) * k; lift = l0 * (1 - hump(k) * 0.55) }, EASE.inOut); await go(me, X(n) - 60, CROSS_S); lift = l0; at = n; ahead(n + 1); return at
     }),
     settle: sound => queue(async () => {

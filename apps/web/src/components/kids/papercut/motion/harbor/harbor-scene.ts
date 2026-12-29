@@ -11,7 +11,7 @@ import type { SceneContext, SceneHandle } from '../PixiStage'
 import { pipRig } from '../rig/pip-rig'
 import { EASE, Tweens } from '../castle/tweens'
 import { airNow, fallOf, gradeOf, isDark, orbOf, soften } from '../world/air'
-import { animeNow, placeUrls } from '../world/anime'
+import { animeNow } from '../world/anime'
 import { oneSheet } from '../world/ground'
 import { liveAct, lifeNow } from '../world/home-life'
 import { seaArt } from '../world/sea-art'
@@ -22,7 +22,7 @@ const LAND = 716
 
 export async function buildHarborScene(ctx: SceneContext, input: { themes: readonly HarborTheme[]; onFit: (f: Fit) => void; listening?: () => boolean; base?: string }): Promise<HarborHandle> {
   const { PIXI, root, size, reduced } = ctx, B = input.base ?? '/kids/papercut', w = (n: string) => `${B}/world/${n}.webp`, sea = seaArt(w('sea-bg'), 3), U = { hull: w('harbor-hull'), sail: w('harbor-sail'), pier: w('harbor-pier'), lamp: w('prop-lamp') }, me = leadNow(), air = airNow(), g = gradeOf(air)
-  const fresh = animeNow(me), SEA_ = placeUrls('harbor')[0], DECK_ = '/kids/papercut/anime/bg/stage-room.webp', pictures = [...new Set(input.themes.map(t => t.picture))], urls = [...(fresh ? [SEA_, DECK_] : []), sea.bg!, ...sea.waves!, ...sea.extra, ...Object.values(U), BODY_SHEET, ...(artSheet(me) ? [artSheet(me)!] : [])]; await PIXI.Assets.load(urls)
+  const fresh = animeNow(me), SEA_ = '/kids/papercut/anime/bg/open-sea.webp', DECK_ = '/kids/papercut/anime/bg/stage-room.webp', pictures = [...new Set(input.themes.map(t => t.picture))], BOATS = ['a', 'b', 'c'].map(n => `/kids/papercut/anime/item/prop-sailboat-${n}.webp`), LAMP_ = '/kids/papercut/anime/item/prop-lantern.webp', urls = [...(fresh ? [SEA_, DECK_, ...BOATS, LAMP_] : []), sea.bg!, ...sea.waves!, ...sea.extra, ...Object.values(U), BODY_SHEET, ...(artSheet(me) ? [artSheet(me)!] : [])]; await PIXI.Assets.load(urls)
   // 돛 그림 하나가 없어도 항구는 선다
   const got = new Map((await Promise.all(pictures.map(async u => [u, await PIXI.Assets.load<Texture>(u).catch(() => null)] as const))).filter(q => q[1]) as [string, Texture][])
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), bg = new PIXI.Container(), paint = new PIXI.Sprite(tex(fresh ? SEA_ : sea.bg!)); /* 물끝이 원점 */ paint.anchor.set(0.5, fresh ? 806 / 1280 : 400 / 900); if (fresh) paint.scale.set(1500 / 2048); bg.addChild(paint)
@@ -38,8 +38,8 @@ export async function buildHarborScene(ctx: SceneContext, input: { themes: reado
   const spots = berths(input.themes.length)
   const boats = input.themes.map((t, i) => {
     const s = spots[i], hull = new PIXI.Sprite(tex(U.hull)), rig = new PIXI.Sprite(tex(U.sail)), box = new PIXI.Container(), tilt = new PIXI.Container(), pic = got.get(t.picture), shade = new PIXI.Graphics().ellipse(0, 4, 150, 14).fill({ color: 0x0c3f52, alpha: 0.32 })
-    hull.anchor.set(0.5, 0.8); hull.tint = HULLS[i % HULLS.length]; rig.anchor.set(0.5, 1); rig.position.set(0, -76); tilt.addChild(rig)
-    if (pic) { const p = new PIXI.Sprite(pic); p.anchor.set(0.5); p.scale.set(168 / Math.max(pic.width, pic.height)); p.position.set(0, -76 - 170); tilt.addChild(p) }
+    hull.anchor.set(0.5, 0.8); hull.tint = HULLS[i % HULLS.length]; rig.anchor.set(0.5, 1); rig.position.set(0, -76); tilt.addChild(rig); /* 새 그림의 배는 돛까지 한 장이다 */ const whole = fresh ? new PIXI.Sprite(tex(BOATS[i % 3])) : null; if (whole) { hull.visible = rig.visible = false; whole.anchor.set(0.5, 0.93); whole.scale.set(400 / whole.texture.width); tilt.addChild(whole) }
+    if (pic) { const p = new PIXI.Sprite(pic); p.anchor.set(0.5); p.scale.set((whole ? 128 : 168) / Math.max(pic.width, pic.height)); p.position.set(whole ? -34 : 0, whole ? -186 : -76 - 170); tilt.addChild(p) }
     tilt.addChild(hull); box.addChild(shade, tilt); box.position.set(s.x, s.y); box.scale.set(s.k); box.tint = fresh ? 0xffffff : soften(g, 0.35); (s.y > 540 ? front : back).addChildAt(box, 0)
     if (isDark(air.time)) { const glow = new PIXI.Sprite(tex(sea.light!)); glow.anchor.set(0.5); glow.blendMode = 'add'; glow.tint = 0xffc061; glow.alpha = 0.5; glow.scale.set(420 / glow.texture.width); glow.position.set(0, -230); tilt.addChild(glow) }
     return { t, s, box, tilt, out: 0, p: rnd() * 6 }
@@ -48,7 +48,7 @@ export async function buildHarborScene(ctx: SceneContext, input: { themes: reado
   world.setChildIndex(back, world.getChildIndex(mid)); const foam = strip(sea.waves![1], 668, 1, 148); foam.tint = g; foam.tilePosition.set(300, -1); land.addChild(foam); foam.visible = !fresh
   // ── 나루와 주인공 ──
   const pier = fresh ? new PIXI.TilingSprite({ texture: new PIXI.Texture({ source: tex(DECK_).source, frame: new PIXI.Rectangle(0, 592, 1500, 308) }), width: 4500, height: 308 }) : new PIXI.TilingSprite({ texture: tex(U.pier), width: 4500, height: 260 }); pier.position.set(-1610, 640); if (fresh) land.addChild(new PIXI.Graphics().rect(-1610, 940, 4500, 1400).fill(0x9a5528)); else pier.tint = soften(g, 0.6); land.addChild(pier)
-  for (const x of [330, 1236]) { const l = new PIXI.Sprite(tex(U.lamp)); l.anchor.set(0.5, 0.97); l.scale.set(0.44); l.position.set(x, 716); l.tint = soften(g, 0.4); land.addChild(l); if (isDark(air.time)) { const o = new PIXI.Sprite(tex(sea.light!)); o.anchor.set(0.5); o.blendMode = 'add'; o.tint = 0xffb347; o.scale.set(260 / o.texture.width); o.position.set(x, 716 - 122); land.addChild(o) } }
+  for (const x of [330, 1236]) { const l = new PIXI.Sprite(tex(fresh ? LAMP_ : U.lamp)); l.anchor.set(0.5, 0.97); l.scale.set(fresh ? 150 / l.texture.height : 0.44); l.position.set(x, 716); l.tint = soften(g, 0.4); land.addChild(l); if (isDark(air.time)) { const o = new PIXI.Sprite(tex(sea.light!)); o.anchor.set(0.5); o.blendMode = 'add'; o.tint = 0xffb347; o.scale.set(260 / o.texture.width); o.position.set(x, 716 - 122); land.addChild(o) } }
   const kit = makeBodyKit(PIXI, tex(BODY_SHEET)), h = 262, P = pipRig(PIXI, BODY_RIG, kit.sprite, h, me), k0 = h / BODY_RIG.height, feet = { x: 168, y: LAND + 6 }; land.addChild(new PIXI.Graphics().ellipse(feet.x, feet.y, 62, 9).fill({ color: 0x3a2028, alpha: 0.3 }), P.view)
   let clock = 0, chosen: (typeof boats)[number] | null = null, point = 0, view = { w: 1, h: 1 }
   const relayout = (W: number, H: number) => { view = { w: W, h: H }; const f = fitStage(W, H); world.scale.set(f.scale); world.position.set(f.x, f.y); bg.scale.set(Math.max(W / 1500, H / 900, f.scale * 1.02)); bg.position.set(W / 2, f.y + 400 * f.scale); const z = bg.scale.x; if (bg.y - 400 * z > 0) bg.scale.set(z * (bg.y / (400 * z))); flat.print(W, H); input.onFit(f) }

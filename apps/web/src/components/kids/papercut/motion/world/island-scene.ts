@@ -11,7 +11,9 @@ import { isCut } from '../cuts'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { airNow, gradeOf, isDark, ISLE6_LIGHTS, orbOf, soften, worldTier } from './air'
-import { seaArt } from './sea-art'
+import { animeNow } from './anime'
+import { seaUrl } from './ground'
+import { seaArt, type SeaArt } from './sea-art'
 import { FLAG_CLOTH, FLAG_SPOTS, flagsBefore } from './flag-spots'
 import sequences from './island-sequences.json'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
@@ -43,10 +45,13 @@ export const ISLAND_NEAR = { x: 760, y: 664, w: 690 } as const
 /** 새 깃발을 크게 보여 주는 자리(핍의 배 뒤 — 깃대 밑의 풀은 물결에 가린다)와 배율 · 꽂힌 뒤의 배율 */
 const HELD = { x: 268, y: 676, k: 3.4 } as const, NEW_K = 1.25
 
+/** 새 그림의 섬은 가운데가 큰 것 하나다. 깃발은 발치의 풀밭을 따라 선다 */
+const DRAWN_SPOTS = [[0.2, 0.87], [0.8, 0.87], [0.31, 0.935], [0.69, 0.935], [0.42, 0.965], [0.58, 0.965]] as const
+
 export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { assets: IslandAssets; island: string; flag?: FlagInput }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const F = input.flag, ISLE = F ? ISLAND_NEAR : ISLAND
-  const tier = worldTier(F?.islandNo), sea2 = seaArt(input.assets.bg, tier), air = airNow(), A = { ...input.assets, bg: sea2.bg ?? input.assets.bg, waves: sea2.waves ?? input.assets.waves }, urls = [...sea2.extra, A.bg, ...A.waves, ...A.clouds, A.boat, A.pipSheet, A.pipSit, A.pipCheer, input.island, ...(F ? [...F.flags, ...(F.picture ? [F.picture] : []), ...(F.friend ? [F.friend.atlas] : [])] : [])]
+  const F = input.flag ? { ...input.flag, flags: input.flag.flags.map(seaUrl) as unknown as FlagInput['flags'] } : undefined, drawn = animeNow(), ISLE_URL = seaUrl(input.island), ISLE = F ? ISLAND_NEAR : ISLAND
+  const tier = worldTier(F?.islandNo), sea2: SeaArt = drawn ? { extra: [] } : seaArt(input.assets.bg, tier), air = airNow(), A: IslandAssets = drawn ? { ...input.assets, bg: seaUrl(input.assets.bg), waves: input.assets.waves.map(seaUrl) as unknown as IslandAssets['waves'], clouds: input.assets.clouds.map(seaUrl) as unknown as IslandAssets['clouds'], boat: seaUrl(input.assets.boat) } : { ...input.assets, bg: sea2.bg ?? input.assets.bg, waves: sea2.waves ?? input.assets.waves }, urls = [...sea2.extra, A.bg, ...A.waves, ...A.clouds, A.boat, A.pipSheet, A.pipSit, A.pipCheer, ISLE_URL, ...(F ? [...F.flags, ...(F.picture ? [F.picture] : []), ...(F.friend ? [F.friend.atlas] : [])] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(77)
   const bg = new PIXI.Sprite(tex(A.bg)); bg.anchor.set(0.5, 400 / 900)
@@ -54,10 +59,10 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
   root.addChild(bg, world); world.addChild(far, sky, sea, near)
   if (sea2.far) { const t = tex(sea2.far), s = new PIXI.TilingSprite({ texture: t, width: 4200, height: t.height * 0.86 }); s.tileScale.set(0.86); s.alpha = 0.9; s.position.set(-1460, 402 - t.height * 0.86); s.tilePosition.x = 200; if (tier === 3) s.tint = gradeOf(air); world.addChildAt(s, 0) }
   const orb = tier === 3 && sea2.light ? orbOf(PIXI, tex(sea2.light), air, { x: 200, y: 140, w: 1700, h: 300 }) : null; if (orb) world.addChildAt(orb.view, 0)
-  if (tier === 3) { const g = gradeOf(air); bg.tint = near.tint = g; sky.tint = soften(g, 0.72); far.tint = soften(g, 0.5); sea.tint = soften(g, 0.28) }
+  if (tier === 3 && !drawn) { const g = gradeOf(air); bg.tint = near.tint = g; sky.tint = soften(g, 0.72); far.tint = soften(g, 0.5); sea.tint = soften(g, 0.28) }
 
   // ── 섬: 물에서 조금 잠긴 채 있다가 솟는다 ──
-  const isle = new PIXI.Sprite(tex(input.island)); isle.anchor.set(0.5, 0.965)
+  const isle = new PIXI.Sprite(tex(ISLE_URL)); isle.anchor.set(0.5, 0.965)
   const unit = ISLE.w / isle.texture.width
   const setIsle = (k: number) => { isle.scale.set(unit * (0.9 + 0.1 * k)); isle.position.set(ISLE.x, ISLE.y + 26 * (1 - k)) }
   setIsle(F ? 1 : 0); far.addChild(isle)
@@ -72,7 +77,7 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
   const poles: Flag[] = [], wave = { k: 0 }
   let fresh: (Flag & { x: number; y: number }) | null = null
   if (F) {
-    const { standing } = flagsBefore(F.unitInLevel), spots = FLAG_SPOTS[F.islandNo], W = 96
+    const { standing } = flagsBefore(F.unitInLevel), spots = drawn ? DRAWN_SPOTS : FLAG_SPOTS[F.islandNo], W = 96
     for (const i of [...Array(standing + 1).keys()].sort((p, q) => spots[p][1] - spots[q][1])) { // 먼 것부터 그린다
       const tone = i % 3, view = new PIXI.Container(), cloth = new PIXI.Container(), art = new PIXI.Sprite(tex(F.flags[tone])), t = art.texture
       art.anchor.set(0.2, 0.93); cloth.addChild(art); cloth.scale.set(W / t.width); view.addChild(cloth)
@@ -95,13 +100,13 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
   const puffs = (F ? [] : CLOUDS).map(c => { const s = new PIXI.Sprite(tex(A.clouds[c.art])); s.anchor.set(0.5); const u = c.w / s.texture.width; s.scale.set(c.flip ? -u : u, u); s.position.set(c.x, c.y); sky.addChild(s); return { s, c, away: 0 } })
   const setClouds = (k: number) => { for (const p of puffs) { p.away = k; p.s.alpha = k > 0.75 ? 1 - (k - 0.75) / 0.25 : 1 } }
 
-  const waves = A.waves.map((u, i) => { const t = new PIXI.TilingSprite({ texture: tex(u), width: 4200, height: 148 }); t.tilePosition.y = -1; t.position.set(-1460, [612, 706][i]); if (tier === 3 && !i) t.tint = gradeOf(air); (i ? near : sea).addChild(t); return t })
-  near.addChild(new PIXI.Graphics().rect(-1460, 848, 4200, 1600).fill(0x1a7675))
+  const waves = A.waves.map((u, i) => { const t = new PIXI.TilingSprite({ texture: tex(u), width: 4200, height: 148 }); t.tilePosition.y = -1; t.position.set(-1460, [612, 706][i]); if (tier === 3 && !i && !drawn) t.tint = gradeOf(air); (i ? near : sea).addChild(t); return t })
+  near.addChild(new PIXI.Graphics().rect(-1460, 848, 4200, 1600).fill(drawn ? 0x14709e : 0x1a7675))
 
   // ── 배와 핍: 핍은 뱃전 뒤에 선다 ──
   const boat = new PIXI.Container(), hull = new PIXI.Sprite(tex(A.boat)); hull.anchor.set(0.5, 0.86); const bu = 300 / hull.texture.width; hull.scale.set(bu)
   const pip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)(168)
-  const pipBase = { x: -62, y: -58 }; pip.view.position.set(pipBase.x, pipBase.y); pip.sit()
+  const pipBase = drawn ? { x: -66, y: -40 } : { x: -62, y: -58 }; pip.view.position.set(pipBase.x, pipBase.y); pip.sit()
   // 뱃전 앞 종이만 다시 얹어 다리를 가린다
   const hullFront = new PIXI.Sprite(tex(A.boat)); hullFront.anchor.copyFrom(hull.anchor); hullFront.scale.copyFrom(hull.scale)
   const lip = new PIXI.Graphics().poly([-150, -132, -95, -92, -22, -62, 0, -58, 26, -64, 98, -94, 150, -126, 150, 60, -150, 60]).fill(0xffffff); hullFront.mask = lip

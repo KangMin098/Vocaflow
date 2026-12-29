@@ -18,14 +18,14 @@ import { firstKnown, partAt, PART_WORDS, pick, TOUCH_S, type Target } from './ho
 import { buildPlace } from './place'
 
 /** 주인공이 오가는 두 자리와 발밑(판의 화소). 키는 판의 높이에 견준 몫 */
-export const DECK = { a: 640, b: 1010, y: 1066, hero: 0.345, friends: [[1370, 1010], [1640, 1062]], tall: 0.245 } as const
+export const DECK = { a: 640, b: 1010, y: 1066, hero: 0.345, friends: [[1330, 1010], [1580, 1050]], tall: 0.245 } as const
 const at = (x: number, y: number) => () => ({ x, y })
 const T = (words: readonly string[], x: number, y: number, rx: number, ry: number): Target => ({ words, at: at(x, y), rx, ry })
 /** 배마다 누를 것. 앞의 것부터 찾는다 */
 const DECKS: Record<Group, readonly Target[]> = {
-  1: [T(['box', 'water'], 1850, 740, 130, 150), T(['ship', 'boat', 'white'], 340, 330, 330, 330), T(['cloud', 'pink', 'white'], 1480, 330, 420, 130), T(['ship', 'boat', 'brown'], 1100, 760, 900, 110)],
-  2: [T(['sun', 'yellow'], 266, 205, 110, 110), T(['flag', 'red'], 940, 60, 140, 60), T(['lamp', 'light'], 480, 730, 70, 110), T(['window', 'house', 'door'], 230, 680, 230, 270), T(['cloud', 'white'], 1780, 300, 260, 220), T(['ship', 'boat', 'white', 'wind'], 1120, 420, 520, 400), T(['sea', 'water', 'blue'], 1500, 800, 520, 60)],
-  3: [T(['book', 'window', 'house'], 330, 620, 340, 300), T(['flag', 'red'], 1560, 90, 300, 90), T(['star', 'ship', 'boat'], 1500, 400, 380, 270), T(['ship', 'boat', 'white'], 860, 480, 260, 260), T(['cloud', 'pink'], 600, 180, 420, 130)],
+  1: [T(['box', 'brown'], 1694, 790, 100, 120), T(['flower', 'red', 'pink'], 1850, 822, 90, 80), T(['ship', 'boat', 'white'], 270, 420, 240, 260), T(['cloud', 'pink', 'white'], 633, 280, 400, 180), T(['ship', 'boat', 'brown'], 1100, 790, 900, 100)],
+  2: [T(['sun', 'yellow'], 80, 60, 210, 160), T(['flag', 'red'], 900, 210, 190, 100), T(['lamp', 'light'], 770, 400, 70, 100), T(['window', 'house', 'door'], 230, 530, 250, 330), T(['cloud', 'white'], 1910, 210, 140, 190), T(['ship', 'boat', 'white', 'wind'], 1120, 320, 430, 330), T(['sea', 'water', 'blue'], 1640, 1150, 210, 110)],
+  3: [T(['book', 'window', 'house'], 270, 600, 330, 280), T(['flag', 'red'], 1055, 60, 350, 80), T(['star', 'ship', 'boat'], 1644, 230, 360, 230), T(['ship', 'boat', 'white'], 1150, 380, 280, 270), T(['cloud', 'pink'], 460, 170, 250, 140)],
 }
 const GROUNDS = (g: Group): readonly Target[] => [T(['sky', g === 2 ? 'blue' : 'pink'], PLACE_W / 2, 260, PLACE_W, 500), T(['ship', 'boat', 'walk'], PLACE_W / 2, 1040, PLACE_W, 330)]
 /** 가장 나중에 만난 친구(그림이 있는 것만) */
@@ -47,7 +47,7 @@ export async function buildAnimeHome(ctx: SceneContext, input: HomeSceneInput): 
       const l = lifeNow(t, 0, time, weather, pals.length > 0); P.reset(); P.act(null); let q: { x: number; y: number; sx?: number; sy?: number }
       if (w.go && !touched) { q = step(P, Math.floor(t * 11) % 8); P.turn(0.9 * w.go) }
       else if (touched) { q = touched.person === 0 && touched.part === 'hand' ? hello(P, clamp(u), t) : rest(P, t, reduced); if (touched.person === 0) { if (touched.part === 'head') { P.joint('head').rotation += 0.17 * Math.sin(u * 4 * Math.PI); P.face('happy') } else if (touched.part === 'foot') { q.y -= 60 * hump(clamp(u / 0.4)); P.face('happy') } } else { const d = touched.x < x ? -1 : 1; P.turn(0.9 * d); P.act('point'); P.face('happy') } }
-      else { q = liveAct(P, l.act, l.k, t, pals.length ? 1 : 0); if (l.act === 'own' && l.k > 0.04 && l.k < 0.96) P.act('read') }
+      else { q = liveAct(P, l.act, l.k, t, pals.length ? 1 : 0); if (l.act === 'own' && l.k > 0.04 && l.k < 0.96) P.act(l.k > 0.5 && l.k < 0.58 ? 'page-turn' : 'read'); if (l.act === 'yawn' && l.k > 0.16 && l.k < 0.88) P.act('sleepy') }
       P.view.position.set(x + q.x * k0, DECK.y + q.y * k0); P.view.scale.set(k0 * (q.sx ?? 1), k0 * (q.sy ?? 1)); foot.x = x
     }
     for (const b of pals) {
