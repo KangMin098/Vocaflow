@@ -1,48 +1,56 @@
 // scripts/play/friends-scenes-from-story.mjs
-// 62차 6 — PLAY_WORD_FRIENDS_STORY.md(§1 이야기 대본)에서 장면 자리 42개(섬 여는 6 · 레벨 만남 30 · 섬 마침 6)를 뽑아
-// apps/web/src/lib/play-world/friends/scenes.json 을 만든다. 이미 채운 media 는 그대로 둔다(재실행 안전).
-// 아이 화면용 영어 대사만 싣는다(`[EN <자리>] 말하는 이: "..."`). 「틀」 줄(아이 글 자리)과 §3 주인공별 줄은 싣지 않는다.
+// 62차 6 · 63차 5 — 말벗 장면 자리 42개(섬 여는 6 · 레벨 만남 30 · 섬 마침 6)를 스토리보드
+// docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORYBOARD.json(42 장면 · 173 컷)에서 뽑아
+// apps/web/src/lib/play-world/friends/scenes.json 을 만든다. 아이 화면용 영어 대사만 싣는다(한국어 줄 · 빈 줄은 버린다).
+// media: 이미 채운 값은 그대로 두고(재실행 안전), 없으면 public/kids/friends-scenes/<id>.mp4 · <id>.webp 가 실제로 있을 때만 채운다.
+// 파일이 없으면 media 가 없다 → 그 장면은 뜨지 않는다.
 // 쓰기: node scripts/play/friends-scenes-from-story.mjs        확인만: --check (다르면 exit 1)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const storyPath = join(root, 'docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORY.md')
+const boardPath = join(root, 'docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORYBOARD.json')
 const outPath = join(root, 'apps/web/src/lib/play-world/friends/scenes.json')
+const publicDir = join(root, 'apps/web/public')
+const HANGUL = /[ㄱ-ㆎ가-힣]/
+const KIND = { open: 'island-open', meet: 'level-finish', close: 'island-finish' }
 
-const text = readFileSync(storyPath, 'utf8').replace(/\r\n/g, '\n')
-const start = text.indexOf('## 1. 이야기 대본'), end = text.indexOf('## 2. 보호자용 줄거리')
-const body = text.slice(start, end)
-
-const lines = new Map()
-for (const m of body.matchAll(/\[EN (i[1-6]-(?:open|close|l[1-5]))\] ([^:`]+): "([^"]+)"/g)) {
-  const [, slot, speaker, line] = m
-  if (speaker.trim() === '틀' || /[ㄱ-ㆎ가-힣]/.test(speaker + line)) continue
-  if (!lines.has(slot)) lines.set(slot, [])
-  lines.get(slot).push({ speaker: speaker.trim(), text: line.trim() })
-}
-
+const board = JSON.parse(readFileSync(boardPath, 'utf8'))
 const old = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) : { scenes: [] }
-const media = new Map((old.scenes ?? []).filter(s => s.media).map(s => [s.id, s.media]))
+const kept = new Map((old.scenes ?? []).filter(s => s.media).map(s => [s.id, s.media]))
+
+function foundMedia(id) {
+  const video = `/kids/friends-scenes/${id}.mp4`, still = `/kids/friends-scenes/${id}.webp`
+  const m = {}
+  if (existsSync(join(publicDir, video))) m.video = video
+  if (existsSync(join(publicDir, still))) m.still = still
+  return Object.keys(m).length ? m : null
+}
 
 const scenes = []
-for (let island = 1; island <= 6; island++) {
-  const row = (id, kind, level) => {
-    const s = { id, kind, island, ...(level ? { level } : {}), lines: lines.get(id) ?? [] }
-    if (media.has(id)) s.media = media.get(id)
-    scenes.push(s)
+for (const s of board.scenes ?? []) {
+  const kind = KIND[s.kind]
+  if (!kind || !/^i[1-6]-(open|close|l[1-5])$/.test(s.id)) continue
+  const island = s.island
+  const level = kind === 'level-finish' ? (island - 1) * 5 + Number(s.id.slice(-1)) : undefined
+  const lines = []
+  for (const c of s.cuts ?? []) for (const l of c.lines ?? []) {
+    const speaker = String(l.who ?? '').trim(), text = String(l.en ?? '').trim()
+    if (!speaker || !text || HANGUL.test(speaker + text)) continue
+    lines.push({ speaker, text })
   }
-  row(`i${island}-open`, 'island-open')
-  for (let l = 1; l <= 5; l++) row(`i${island}-l${l}`, 'level-finish', (island - 1) * 5 + l)
-  row(`i${island}-close`, 'island-finish')
+  const row = { id: s.id, kind, island, ...(level ? { level } : {}), seconds: s.seconds, cuts: (s.cuts ?? []).length, lines }
+  const media = kept.get(s.id) ?? foundMedia(s.id)
+  if (media) row.media = media
+  scenes.push(row)
 }
 
-const out = JSON.stringify({ source: 'docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORY.md §1', scenes }, null, 2) + '\n'
+const out = JSON.stringify({ source: 'docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORYBOARD.json', scenes }, null, 2) + '\n'
 if (process.argv.includes('--check')) {
   const same = existsSync(outPath) && readFileSync(outPath, 'utf8') === out
   console.log(same ? 'scenes.json up to date' : 'scenes.json differs')
   process.exit(same ? 0 : 1)
 }
 writeFileSync(outPath, out)
-console.log(`scenes ${scenes.length} · with lines ${scenes.filter(s => s.lines.length).length} · with media ${media.size}`)
+console.log(`scenes ${scenes.length} · cuts ${scenes.reduce((n, s) => n + s.cuts, 0)} · with lines ${scenes.filter(s => s.lines.length).length} · with media ${scenes.filter(s => s.media).length}`)

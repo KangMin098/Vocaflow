@@ -55,6 +55,12 @@ export function FriendsSceneView({ scene, onEnd, components = FRIENDS_SCENE_COMP
   </div>
 }
 
+/** 63차: 홈 덮개 차례 — 이야기 장면이 먼저, 장면이 모두 끝나야 말벗 만남(둘이 겹치지 않는다). 다른 덮개가 있으면 둘 다 기다린다 */
+export function friendsOverlay({ scene, meet, blocked }: { scene: boolean; meet: boolean; blocked: boolean }): 'scene' | 'meet' | null {
+  if (blocked) return null
+  return scene ? 'scene' : meet ? 'meet' : null
+}
+
 /** 홈에 한 줄로 놓는 자리. 띄울 장면이 없으면 아무것도 그리지 않는다 */
 export function FriendsScenes({ childId, view, hidden }: { childId: string | null; view: WordFriendsView | undefined; hidden?: boolean }) {
   const { scene, onEnd } = useFriendsScenes(childId, view)

@@ -10,7 +10,7 @@ import { cleanScenes, frontierScenes, markSceneSeen, sceneMediaAhead, scenesToSh
 
 vi.mock('@/lib/play-device/day-prefetch', () => ({ prefetchDay: vi.fn(() => Promise.resolve({ files: 0, bytes: 0, failed: 0, ms: 0 })) }))
 import { prefetchDay } from '@/lib/play-device/day-prefetch'
-import { FriendsSceneView, FriendsScenes } from '../PlayFriendsScenes'
+import { FriendsSceneView, FriendsScenes, friendsOverlay } from '../PlayFriendsScenes'
 import type { WordFriendsView } from '@/lib/play-world/friends/friends'
 
 const HANGUL = /[ㄱ-ㆎ가-힣]/
@@ -97,5 +97,22 @@ describe('scene view', () => {
     const { container } = render(<FriendsScenes childId="c" view={undefined} />)
     expect(container.innerHTML).toBe('')
     expect(prefetchDay).not.toHaveBeenCalled()
+  })
+})
+
+describe('63차 storyboard scenes', () => {
+  it('scenes.json comes from the storyboard: 42 slots, 173 cuts, English only, no media until files exist', () => {
+    const raw = JSON.parse(readFileSync(join(__dirname, '../../../lib/play-world/friends/scenes.json'), 'utf8')) as { source: string; scenes: { cuts: number; media?: unknown }[] }
+    expect(raw.source).toContain('PLAY_WORD_FRIENDS_STORYBOARD.json')
+    expect(raw.scenes).toHaveLength(42)
+    expect(raw.scenes.reduce((n, s) => n + s.cuts, 0)).toBe(173)
+    expect(SCENES.every(s => s.lines.every(l => !HANGUL.test(l.text + l.speaker)))).toBe(true)
+    for (const s of SCENES) if (!s.media) expect(scenesToShow(s.kind === 'level-finish' ? s.level! : 0, [], [s])).toEqual([])
+  })
+  it('scene first, then the friend meeting; never both; other covers block both', () => {
+    expect(friendsOverlay({ scene: true, meet: true, blocked: false })).toBe('scene')
+    expect(friendsOverlay({ scene: false, meet: true, blocked: false })).toBe('meet')
+    expect(friendsOverlay({ scene: true, meet: true, blocked: true })).toBeNull()
+    expect(friendsOverlay({ scene: false, meet: false, blocked: false })).toBeNull()
   })
 })
