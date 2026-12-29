@@ -114,3 +114,10 @@
 - 고친 뒤 눈으로 23쪽 확인 — 대부분 통과. 남은 약함: l11-u6 p1·p6 의 아빠가 잎귀 없는 크림색(→ PLAY_LATER).
 - 알려진 캐릭터 연상 · 글자 · 누를 곳 · 사람 얼굴: 없음.
 - 다음: 섬 4~6 은 D3 · 닮음 고침(Rok · Ren · 약한 다섯) · 섬 1 낱말 그림 견본 20장.
+
+## 2026-12-29 (조율 06:50 1번 · 3번) — 닮음 고침 6명 + Rok · 섬 1 낱말 그림 애니 견본 20장
+- 닮음 고침: 콘텐츠 닮음 칸의 방향대로 참조를 다시 그려(`friend-sheets/refix.py`) 낱장을 다시 그림 — mip(무지개를 배 → 꼬리 끝) · teb(얼굴을 조개 밖 위로) · mub(뾰족한 꼬리 · 잎 모양 날개) · fub(방울을 귀 → 꼬리 · 목, 귀는 둥근 맨귀) · ren(눈표범 점무늬 · 은회색 · 둥근 귀 · 머리 깃 없음) · hev. Rok 은 앞서 모자 · 리본을 뺀 낱장 그대로 두고 다른 모델로 확인. 전달 폴더 `papercut/friend/<이름>/`(ren 새로, 나머지는 덮어씀 · 29→30명).
+- 다른 모델(Opus): 6명 + Rok 7명 가운데 hev 만 탈락 — 잎 우산이 토토로 장면을 떠올림 → 우산을 아예 빼고 노란 비 모자 · 파란 물뿌리개로 한 번 고침 → 통과(연상 없음). mip · teb · mub · fub · ren · rok 모두 통과(연상 없음; mip 는 구름 날개새 결이 아주 약하게).
+- Ren 낱장이 생겨 이야기 쪽 Ren 이 필요한 쪽은 전부 섬 6(183쪽)이라 D3 몫 — 이쪽은 손대지 않음.
+- 낱말 그림 견본 20장(섬 1: cat cake bird book car cup bag bed bread cow dog egg fish hat horse moon shoe star sun tree): 옛 종이 결 그림을 뜻 참고로 투명 바탕 애니 결로 다시(`words-anime/gen.py`), 384² webp → `papercut/words-anime/<낱말>.webp`(옛 `papercut/words` 는 그대로). Opus 20/20 통과(글자 · 연상 없음). 견본 비교판 `C:/vf-raw/words-anime/_cmp.jpg`(저장소 밖). 전체 76장을 바꿀지는 견본을 보고 결정.
+- 원본 png 는 저장소 밖 `C:/vf-raw/`(friend-ref · friend-sheet · words-anime; 고치기 전 판 `*.r1.png` · `*.r2.png`).
