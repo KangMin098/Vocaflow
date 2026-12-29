@@ -149,7 +149,7 @@ describe('papercut course frame pieces', () => {
     const onClick = vi.fn(() => new Promise<void>(resolve => { release = resolve }))
     paper(<Next onClick={onClick} />)
     expectPaperClean()
-    const next = button('다음 활동')
+    const next = button('Next activity')
     expect(next.querySelector('[data-papercut-art="Footprint"]')).not.toBeNull()
     await act(async () => { next.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(next.getAttribute('aria-busy')).toBe('true')

@@ -44,7 +44,7 @@ describe('desk and cave reuse in actual activity controllers', () => {
       const done = vi.fn()
       await render(island, 'letter-tiles', false, done)
       for (const letter of 'taccat') await act(async () => host.querySelector<HTMLButtonElement>(`[aria-label="글자 ${letter}"]`)!.click())
-      await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="다음 활동"]')!.click())
+      await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="Next activity"]')!.click())
       expect(done).toHaveBeenCalledWith({ independent: true, activityId: 'tiles', kind: 'letter-tiles', firstCorrect: false, assisted: false, firstResponse: ['t', 'a', 'c'] })
     })
   }

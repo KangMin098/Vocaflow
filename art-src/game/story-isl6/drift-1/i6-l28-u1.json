@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 3,
+ "last": 8,
+ "drift": true,
+ "what": "Ren’s head is noticeably larger relative to his body on the right; his cloak and band-and-tuft remain broadly consistent.",
+ "fix": "Reduce Ren’s head to restore the sheet’s roughly 1:2.4 head-to-body proportion, keeping the same cloak and red headband with star and purple tuft as on the left."
+}

@@ -11,6 +11,7 @@ import { checkTodayBookAnswer, loadMoreBooks, loadTodayRereads, recordListenOnly
 import { checkGuideDictation, checkGuideFirstResponse, loadGuideBooksFor, loadGuideMail, loadGuideReadBooks, markGuideLinkDone, resumeGuide, saveGuideMoments } from '@/app/kids/_data/guide-actions'
 import { GuideHomeShelf, type GuideHomeActions } from './guide/GuideHomeShelf'
 import { finishStemTrial } from '@/app/kids/_data/guide-actions'
+import { usePlayArt } from '@/lib/play-device/art-mode'
 
 /** 이끎 흐름의 서버 액션 묶음(웹). 패드 앱은 같은 모양을 HTTP 로 채운다. */
 function guideActions(childId: string): GuideHomeActions {
@@ -48,7 +49,10 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
     return () => { live = false }
   }, [childId])
   const todaySlot = useRef<HTMLDivElement>(null)
-  const guide = data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} readVersion={readVersion}
+  // D2 §95 라: 종이 홈에서는 홈 위의 두 띠(「Today's book」 입구 · 책장/읽기 도구)를 걷는다 — 홈 안의 책과 나무 집이 같은 일을 한다.
+  // 오늘의 책 입구는 홈의 책이 누르는 자리라 DOM 에 남기고 보이지만 않게 한다(paper-today-flow.css [data-paper-home]).
+  const paper = usePlayArt() === 'papercut'
+  const guide = !paper && data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} readVersion={readVersion}
     today={todayBook ? { book: todayBook.book, start: () => todaySlot.current?.querySelector<HTMLButtonElement>('[data-destination="today-book"]')?.click() } : undefined} /> : null
   const home = <>{guide}<KidsHome key={childId ?? 'none'} {...bindHome(data, port)} /></>
   // 구간 가: 읽어 줄 책이 없을 때만 그림 산책(계약 판 10). 기록은 기기의 「본 책」에만.
@@ -59,7 +63,7 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   </>
   if (!todayBook) return home
   return <>
-    <div ref={todaySlot} className="kids-today-book-first" data-slot="first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
+    <div ref={todaySlot} className="kids-today-book-first" data-slot="first" data-paper-home={paper || undefined} style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
       <PlayTodayBook key={childId} childId={childId} pick={todayBook} island={todayBook.island} onRecord={childId ? (bookId, mode, responses, reading) => recordTodayBookRead(childId, bookId, mode, responses, reading).then(result => {
         setReadVersion(n => n + 1)
         return result

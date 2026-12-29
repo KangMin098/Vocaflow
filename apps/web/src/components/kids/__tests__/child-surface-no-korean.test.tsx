@@ -23,6 +23,18 @@ import { PlayGarden } from '../PlayGarden'
 import { PlayAppOffline, PlayAppSplash, PlayAppUpdate } from '../app/PlayApp'
 import { KidsAvatar, KidsHoldExit, KidsJourney, KidsRewardStars, KidsRoomPreview } from '../KidsJourney'
 import { KIDS_COURSES } from '@/app/kids/_data/catalog'
+import { PlayMuseum } from '../PlayMuseum'
+import { PlayMarket } from '../PlayMarket'
+import { PlayHome } from '../PlayHome'
+import { HubWalletProvider } from '../HubWalletContext'
+import { buildMuseum, goalLine, MISC_WING_EN, MUSEUM_HALLS, museumGoal, TOPIC_WINGS } from '@/lib/play-content/museum'
+import { coinLedger, MARKET_GOODS, owlGreeting, type LedgerInput } from '@/lib/play-content/market'
+import { DECORATIONS } from '@/lib/play-content/decorations'
+import { SEEDS } from '@/lib/play-content/garden'
+import { FURNITURE } from '@/lib/play-content/home'
+import { COMPANIONS } from '@/lib/play-content/companions'
+import { PLACES } from '@/lib/play-content/expedition'
+import { heroName } from '../papercut/motion/cast/hero-name'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 
 const REPO = path.resolve(__dirname, '../../../../../..')
@@ -32,29 +44,35 @@ const rel = (file: string) => path.relative(KIDS, file).split(path.sep).join('/'
 /** 보호자 화면(한국어 허용): 파일 전체 또는 파일#최상위 함수 */
 const GUARDIAN = new Set([
   'KidsGuardian.tsx', 'PlayAccessibilitySettings.tsx', 'PlayCurriculumPreview.tsx', 'PlayDeviceSetup.tsx',
-  'PlayGuardianAccount.tsx', 'PlayGuardianDecodeCheck.tsx', 'PlayGuardianExpansion.tsx', 'PlayGuardianExport.tsx', 'PlayGuardianNotifications.tsx',
+  'PlayAiMadeNote.tsx', 'PlayGuardianAccount.tsx', 'PlayGuardianDecodeCheck.tsx', 'PlayGuardianExpansion.tsx', 'PlayGuardianExport.tsx', 'PlayGuardianHeroNotes.tsx', 'PlayGuardianNotifications.tsx', 'PlayGuardianReauth.tsx',
   'PlayGuardianScope.tsx', 'PlayGuardianWorksheets.tsx', 'PlayLearningPlan.tsx', 'PlayListenOnlySetting.tsx', 'PlayWeeklyReport.tsx',
   'app/ParentalGate.tsx', 'guide/AdultBand.tsx', 'guide/GuardianExploreCard.tsx', 'guide/GuardianGuideToday.tsx', 'guide/GuideWeekReport.tsx',
   'KidsApp.tsx#AdultDialog', 'KidsJourney.tsx#KidsParentGate', 'PlayOffline.tsx#PlayOfflinePreparationPanel', 'PlayOffline.tsx#OfflineUnlock', 'PlayOffline.tsx#OfflineGuardianTools', 'PlayLocalRecordings.tsx#PlayLocalRecordingPanel', 'PlayLocalRecordings.tsx#PlayHeardButton', 'PlayPraiseVoice.tsx#PlayPraiseRecorder',
   'app/PlayApp.tsx#PlayAppLogin', 'app/PlayApp.tsx#GuardianCorner', 'app/PlayApp.tsx#WeeklyNudgeToggle',
   // 57차: 개발 전용 속도 재기(/dev/play-speed · 어른이 기기에서 재는 화면 · 운영 404)
   'papercut/motion/world/speed/SpeedRun.tsx',
+  // M7 17: 처음 시작 정하기의 보호자 고르기 · 보호자 화면의 시작 섬 낮추기(아이 찾기 화면 StartFinderPlay 는 허용하지 않는다)
+  'PlayStartFinder.tsx#PlayStartGuardianChoice', 'PlayGuardianStartLower.tsx',
+  // 검수 08: 동료의 집 안 보호자 사진첩(보호자 확장 화면 PlayGuardianExpansion 에서만 그린다)
+  'PlayHome.tsx#PlayHomeGuardianAlbum',
 ])
 /** 아직 한국어가 보이는 아이 화면(R9 다음 차례) — 고치면 여기서 뺀다. 새 파일은 여기에 넣지 않는다 */
 const CHILD_PENDING = new Set([
-  'PlayCompanions.tsx', 'PlayDuoGame.tsx', 'PlayExpedition.tsx', 'PlayFreeChoice.tsx', 'PlayFriendsBook.tsx', 'PlayGhostRun.tsx',
-  'PlayGraduationRoute.tsx', 'PlayHome.tsx', 'PlayInterestPicker.tsx', 'PlayMarket.tsx', 'PlayMission.tsx', 'PlayMonthlyCollection.tsx',
-  'PlayMuseum.tsx', 'PlayOpenCinema.tsx', 'PlayOpenRoom.tsx', 'PlaySeasonTrack.tsx', 'PlaySpaces.tsx', 'guide/GuideDictation.tsx',
+  'PlayCompanions.tsx', 'PlayDuoGame.tsx', 'PlayFreeChoice.tsx', 'PlayFriendsBook.tsx', 'PlayGhostRun.tsx',
+  'PlayGraduationRoute.tsx', 'PlayInterestPicker.tsx', 'PlayMission.tsx', 'PlayMonthlyCollection.tsx',
+  'PlayOpenCinema.tsx', 'PlayOpenRoom.tsx', 'PlaySpaces.tsx', 'guide/GuideDictation.tsx',
 ])
 /** R9 로 고친 아이 화면 — 남은 아이 화면 목록에 다시 넣을 수 없다 */
 const R9_FIXED = ['PetPlay.tsx', 'PlayGarden.tsx', 'guide/StemJourney.tsx', 'guide/StemEvidence.tsx', 'app/PlayApp.tsx']
+/** 64차: 데이터(lib/play-content)의 한국어가 아이 화면에 새던 화면 — 남은 목록에 다시 넣을 수 없다 */
+const DATA_FIXED = ['PlayMuseum.tsx', 'PlayMarket.tsx', 'PlayHome.tsx']
 
 describe('R9 정적 검사 — 아이 화면 JSX 에 보이는 한국어', () => {
   const files = componentFiles(KIDS)
 
   it('허용·남은 목록의 파일이 실제로 있고, 고친 화면은 남은 목록에 없다', () => {
     for (const entry of [...GUARDIAN, ...CHILD_PENDING]) expect(existsSync(path.join(KIDS, entry.split('#')[0])), entry).toBe(true)
-    for (const fixed of R9_FIXED) expect(CHILD_PENDING.has(fixed), fixed).toBe(false)
+    for (const fixed of [...R9_FIXED, ...DATA_FIXED]) expect(CHILD_PENDING.has(fixed), fixed).toBe(false)
   })
 
   it('보호자 허용 목록 · 남은 아이 화면 밖의 모든 화면 파일에 보이는 한국어가 없다', () => {
@@ -168,6 +186,75 @@ describe('R9 렌더 검사 — 고친 아이 화면에 한국어가 없다', () 
   it('패드 앱: 여는 중 · 연결 끊김 · 새 버전', async () => {
     await act(async () => root.render(<><PlayAppSplash /><PlayAppOffline onRetry={() => {}} /><PlayAppUpdate storeUrl="https://example.com/app" /></>))
     expect(host.querySelectorAll('main')).toHaveLength(3)
+    expect(koreanOn(host)).toEqual([])
+  })
+})
+
+// ── ③ 데이터 검사(64차): lib/play-content 값 중 아이 화면(박물관·장터·집)이 그리는 영어 칸 + 그 화면의 렌더 ──
+describe('R9 데이터 검사 — 아이 화면이 그리는 자료 값에 한국어가 없다', () => {
+  it('박물관 전시실 이름·명판·목표 줄 · 장터 상품·꽃·기념품·장부·인사 · 가구 · 동료 이름 · 주인공 이름', () => {
+    const pair = (key: string, value: string): [string, string] => [key, value]
+    const values: [string, string][] = [
+      ...MUSEUM_HALLS.map(hall => pair(`hall ${hall.id}`, hall.en)),
+      ...TOPIC_WINGS.map(wing => pair(`wing ${wing.id}`, wing.en)),
+      pair('wing-misc', MISC_WING_EN),
+      ...DECORATIONS.map(item => pair(`decor ${item.id}`, item.en)),
+      ...SEEDS.map(seed => pair(`seed ${seed.id}`, seed.english)),
+      ...FURNITURE.map(item => pair(`furniture ${item.id}`, item.en)),
+      ...MARKET_GOODS.map(good => pair(`good ${good.id}`, `${good.en} ${good.english}`)),
+      ...COMPANIONS.map(companion => pair(`companion ${companion.id}`, companion.en)),
+      ...PLACES.flatMap(place => place.souvenirs.map(item => pair(`souvenir ${item.id}`, item.en))),
+      ...Array.from({ length: 24 }, (_, hour) => pair(`greeting ${hour}`, owlGreeting(hour))),
+      pair('hero pip', heroName('pip')),
+    ]
+    const full = buildMuseum(growth, MUSEUM_HALLS.flatMap(hall => [...hall.words]), [])
+    for (const hall of full.halls) if (hall.plaque) values.push(pair(`plaque ${hall.id}`, hall.plaque))
+    expect(full.halls.some(hall => hall.plaque)).toBe(true)
+    for (const known of [0, 2, 5, 40, 120]) {
+      const museum = buildMuseum({ ...growth, knownWords: undefined, learnedWords: undefined, words: { ...growth.words, known } }, null, [])
+      const goal = museumGoal(museum, museum.halls[0].id, [])
+      if (goal) values.push(pair(`goal ${known}`, goalLine(goal, true)), pair(`goal words ${known}`, goalLine(goal, false)))
+    }
+    const donate = museumGoal(full, full.halls[0].id, ['bear'])
+    if (donate) values.push(pair('goal donate', goalLine(donate, false)))
+    const input = { weekStart: 0, playsTotal: 9, playsWeek: 3, daysTotal: 5, daysWeek: 2, wordsTotal: 4, marketTotal: 3, orderTotal: 2, eventTotal: 1, gardenEarned: 1, care: [{ day: 1, price: 2 }], decorTotal: 1, homeTotal: 1, gardenTotal: 1, goodsTotal: 1 } as unknown as LedgerInput
+    const ledger = coinLedger(input, { play: 1, word: 1, day: 1 })
+    for (const line of [...ledger.income, ...ledger.spend]) values.push(pair(`ledger ${line.key}`, line.en))
+    expect(values.length).toBeGreaterThan(100)
+    expect(values.filter(([, value]) => !value || HANGUL.test(value))).toEqual([])
+  })
+
+  it('박물관: 기증 의식 · 전시실 칩마다 · 진열품 살펴보기 · 수 방식', async () => {
+    const animals = [...MUSEUM_HALLS[0].words]
+    await act(async () => root.render(<PlayMuseum growth={growth} childId="kid-museum" knownWords={[...animals, 'zebra', 'purple', 'quokka']} />))
+    expect(host.querySelector('.play-museum-ritual')).not.toBeNull()
+    expect(koreanOn(host)).toEqual([])
+    for (let guard = 0; guard < 20 && host.querySelector('.play-museum-ritual-gift button'); guard++) {
+      await act(async () => host.querySelector<HTMLButtonElement>('.play-museum-ritual-gift button')!.click())
+      const slot = host.querySelector<HTMLButtonElement>('.play-museum-ritual-stand:not([data-filled]) .play-museum-ritual-slot')
+      if (!slot) break
+      await act(async () => slot.click())
+      expect(koreanOn(host)).toEqual([])
+    }
+    await act(async () => root.render(<PlayMuseum key="again" growth={growth} childId="kid-museum" knownWords={[...animals, 'zebra', 'purple', 'quokka']} />))
+    expect(koreanOn(host)).toEqual([])
+    const tabs = [...host.querySelectorAll<HTMLButtonElement>('.play-museum-tabs [role=tab]')]
+    expect(tabs.length).toBeGreaterThan(2)
+    for (const tab of tabs) { await act(async () => tab.click()); expect(koreanOn(host), tab.dataset.hall).toEqual([]) }
+    await act(async () => tabs[0].click())
+    const look = host.querySelector<HTMLButtonElement>('.play-museum-case[data-filled] button')
+    if (look) { await act(async () => look.click()); expect(koreanOn(host)).toEqual([]) }
+    await act(async () => root.render(<PlayMuseum key="count" growth={{ ...growth, knownWords: undefined, learnedWords: undefined, words: { ...growth.words, known: 30 } }} childId="kid-count" />))
+    expect(koreanOn(host)).toEqual([])
+  })
+
+  it('장터 · 집(지갑 안)', async () => {
+    const rich: PlayGrowth = { ...growth, skills: { listen: s(400), speak: s(200), read: s(200), write: s(200) }, words: { known: 160, met: 160, next: 200, previous: 100 }, playDays: 40 }
+    await act(async () => root.render(<HubWalletProvider shown><PlayMarket growth={rich} childId="kid-market-r9" companionName={COMPANIONS[0].en} /></HubWalletProvider>))
+    expect(host.querySelector('.play-market-greet')).not.toBeNull()
+    for (const details of host.querySelectorAll('details')) details.open = true
+    expect(koreanOn(host)).toEqual([])
+    await act(async () => root.render(<HubWalletProvider shown><PlayHome growth={rich} childId="kid-home-r9" companion={null} /></HubWalletProvider>))
     expect(koreanOn(host)).toEqual([])
   })
 })

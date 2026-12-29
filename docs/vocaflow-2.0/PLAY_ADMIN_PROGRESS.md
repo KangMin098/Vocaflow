@@ -1387,3 +1387,112 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - 소리 JSONL(보내지 않음): 3,100 + 단계 4 1,189 + 캐릭터 388 = 4,677줄 · 약 22,025초 · 배치 약 $2.48(대화형 $4.96) · `own-books/r34/jsonl-ready` — 위 권리 「아니오」로 Gemini 길은 운영 전 결정 필요.
 - DB 쓰기 0 · 삭제 0 · 책 DB 들이기는 아직(쪽 그림이 먼저).
 - 남은 일: 단계 4 책 DB 들이기(그림 뒤) · 물음 없는 4권(§79) · Gemini 운영 사용 결정(M7).
+
+## 35차(2026-12-28 · 콘텐츠 세션 · 조율 07:55 — 소리는 만들지 않음)
+
+- ① 소리 길 조사(조사만 · 가입·결제·API 0) `PLAY_TTS_OPTIONS_R35.json`: Google Cloud TTS(Neural2·WaveNet) 예 · Chirp 3 HD·Gemini-TTS 모름 · Azure 예(유료 등급만) · Polly 예(FAQ 가 COPPA 대상 앱 허용) · ElevenLabs 아니오(서면 승인 없이는 18세 미만 대상 금지) · OpenAI 예(보호자 동의 · 표시) · 사람 녹음 예(약 $11k~30k). 4,677줄 어림 $0~26 · 구글에 물을 영어 문단 `google_question_en`.
+- ② 음원 장부 `scripts/play/sound/r35/audio-ledger-{rows,summary}.json`: Gemini 장부 4,130(9,661초 · 낭독 2,884 · 낱말 880 · 안내 257 · 문장 109) + 비켜 둔 1,872 + voice-g1 swap 88 · 글 빠짐 0 · 말투 12종.
+- **조율의 「SAPI 낱말 775」는 voice-g1/word 파일이며 장부 sha 775/775 일치 — Gemini(Sulafat)다.** 실제 SAPI 는 1,014파일(글자섬 454 · 확장 316 · 교과 109 · 노래 66 …) · 권리 모름 · 앱에서 Gemini 로 바뀌는 것 88.
+- 이야기 영상 mp4 는 6편(+i-run v2) · 낭독은 이미 있던 Gemini 를 얹음 · 영상 낭독 줄 78 · 출처 모를 파일 283 은 따로 표시.
+- ③ 쪽 그림 요청 `PLAY_PAGE_ART_REQUEST_OWN-R35.json`: 캐릭터 책 쪽마다 refs(주인공 시트 + 친구 시트 29쪽) · 단계 4 11권 사람 → 책마다 동물 표(주인공 열둘의 동물 피함 · Kapi 책은 이미 동물) · 글 그대로(검사기 24/24 OK).
+- ④ 물음 없는 4권: quote = 정답 쪽 글 그대로(The Box 새 물음 · Dragons 물음 말 맞춤 · Amma·Puchku quote 채움) · 그림 12장 열어 봄 · 상시 승인 계획 sha `ccf96c41…` → play_book_bundles 4행 저장(release dev 그대로 · DB 확인 4/4) · 읽은 뒤 한 가지 = 33차 판 모음.
+- ⑤ 섬 4·5 60편 글 ↔ 종이 오림 그림(Claude 한 번 · 477쪽 모두 엶) `PLAY_FIT_CHECK_ISL4-5_R35.json`: 어긋난 쪽 5(l16-u4 과학자 3 · l19-u5 엄마 1 · l24-u1 땅콩 1) · 물음 ok 48 · 답이 둘 6 · 그림이 바로 답 6.
+- 커밋(admin): f4ef4a4016 · a5fd7fb765 · 99e62d6153 · bafbe9032c · 76b9e954b6 · fdccbdc810 · 게시판 §83.
+- DB 쓰기 = ④ 4행뿐(상시 승인 · 기록 APPROVAL_QUEUE) · 삭제 0 · 소리 만들기 0 · voice-g1.json 읽기만.
+- 남은 일: 답이 둘인 물음 6의 choices 바꾸기(그림 고침 전 콘텐츠가 할 수 있음) · 섬 6 첫 유닛 1일 홈 책 백지(§82) · 단계 4 책 DB 들이기(그림 뒤) · M7 소리 길 결정.
+
+### 36차 (2026-12-28 08:30 조율 · 콘텐츠)
+- ① 섬 4·5 물음 12(답이 둘 6 · 그림이 바로 답 6) 보기·물음만 고침 → 다른 판정 ok 12/12 · 관문 사유 늘지 않음(--gate-same) · 개발 DB 12행(release dev 그대로) · §83 5쪽은 D1 에 넘긴 것 확인.
+- ② 맞춤 보기(Claude 한 번) `PLAY_FIT_CHECK_ISL1-3-6_R36.json`: 섬 1 208쪽 어긋남 7 · 섬 3 229쪽 어긋남 7(p1 없음 8편) · 섬 6 5편 45쪽 어긋남 1 → D1 4 · D3 11 (§84).
+- ② 물음: 섬 6 2편 적용 · 섬 3 3편은 read_aloud 두 AI 합의라 안 씀(GPT 대기) · 섬 1 발행 코스는 목록만(그림이 바로 답 11 · 답이 둘 2 · 답 없음 2).
+- ③ 홈 표지 규칙 = 첫 장면 그림 쪽 → cover_image_url → 제목 글자판 · 117권 실측: 첫 쪽 낱말 그림 68(규칙으로 풀림 28 · 장면 쪽 없음 40) `PLAY_HOME_COVER_R36.json`.
+- ④ 소리 길 한 장(통합 `PLAY_SOUND_PATH_ONEPAGE.md` · M7 §0 맨 위에 걸음) · 권고 Amazon Polly Neural · 구글 물음 영어 문장.
+- ⑤ 목소리 견본 20줄(낱말·문장·낭독·물음 각 5 · 섬 1·3·6) · 길 넷 요청 파일(목소리 셋 × 20줄 · 보내지 않음 · 길마다 3센트 안쪽).
+- ⑥ 새 책: 그림 다 온 8권 판정 — 쪽 문제 0 은 zig 1권 → Storage 10 · library_books 1 · 묶음 draft r1(개발 공개 없음 — usage 두 AI 합의 필요). 7권 쪽 문제·빈 그림 2 → D1. 그림 없는 16권 읽은 뒤 초안.
+- ⑦ 보호자 글감 둘 `PLAY_GUARDIAN_COPY_R36.json`(캐릭터가 왜 바뀌나요 · 이번 주 지은 말 칸).
+- DB 쓰기 = ① 12 · ② 2 · ⑥ 객체 10·책 1·묶음 1(모두 상시 승인 · APPROVAL_QUEUE) · 삭제 0 · 소리 만들기 0 · voice-g1.json 읽기만.
+- 커밋(admin) f2dffd491d~e2ffb8fab1 · (통합) c26beac7c4 · ac4f89eadf 게시판 §84. 남은 일: 섬 3 물음 3 두 번째 AI · 새 책 7+16권 그림 · 표지 규칙 구현 · 소리 길 고르기.
+
+## 37차 (2026-12-28) — 소리 길 OpenAI TTS (cedar)
+- ① 열쇠: `main/apps/web/.env.local` OPENAI_API_KEY(200). 옛 `.env.vuda.local` 열쇠는 401 — 값은 출력 안 함.
+- ② 견본 20줄 × 6길(Speech cedar·coral·marin·sage · Realtime marin·cedar) → **cedar** 고름(받아 적기 20/20 · Realtime 과 음높이 142/143Hz·음색 0.990 · 따뜻한 낭독). `play-sound-samples/` 6ebc0838a2.
+- ③ 목록 9,534줄·8,653클립(같은 글 한 번). 준비: 섬 3~6 코스 2,250/2,256 · 낭독 섬 4~6 1,346/1,346 · 섬 1·2 바꾸기 4,203/4,355 · 새 책 1,522/1,577.
+- ④ th→f/t 13낱말 다시: 또박또박·문장 속 자르기로 9 회복, than·you'll·we'll·caw 는 목록. 같은 소리 판정(철자·동음·띄어쓰기) 103클립은 사람 듣기 목록.
+- ⑤ 장부 `scripts/play/sound/r37/ledger.jsonl`(openai·모델·목소리·날짜·글 sha·파일 sha) · 지도 `r37/map/`. Gemini·SAPI 파일 지우지 않음.
+- ⑥ 지출 어림 **$7.40**(하루 한도 100달러 안). 낱소리·한국어·Readalong 0 · voice-g1.json 건드리지 않음.
+- ⑦ D: 가득 참 이후 소리는 Storage 에만. 이미 로컬에 있던 wav 가운데 올라간 4,653클립 = 504,547,932바이트(약 504.5MB, C: 임시 폴더 · 지우지 않음).
+- ⑧ AI 표시 한 장 `PLAY_AI_LABEL_R37.md` · 섬 1 물음 15 새 안 `r37/island1-q15-proposals.json` · 사람 확인 묶음 `PLAY_HUMAN_CHECK_R37.json`(탈락 199 · 같은 소리 103 · 다시 만든 9 · 기타 5).
+- ⑨ DB/Storage 쓰기 = 개발 Storage 소리 객체 올림만(상시 승인 · APPROVAL_QUEUE) · 삭제 0 · 운영 0. 게시판 §89·§90·§91·§92·§93.
+- ⑩ 남은 일: 탈락 199 사람 판정 · 지도대로 앱 경로 바꾸기(구현) · 1월 6일 뒤 보충은 Realtime cedar(§91).
+
+## 37차 이어서 (2026-12-28 18:15 조율)
+- ① D2 건넴: `D:/workspace/projects/vocaflow/play-sound-handoff-d2/`(저장소 밖) wav 658 · 49.2MB — 영상 15편 문장 108(섬 4~6 48 새로 만듦) · 뜻 장면 낱말 548(key·thank 빠짐). 지울 후보로 승인 묶음. 게시판 §94.
+- ② 탈락 197 → 15: 말투 바꾸기 33 · +소리 꼴 맞춤 126 · 문장 속 자르기 4 · 처음 소리 맞춤 8 · 다시 2 · Kol=Cole 9. 듣기 한 쪽 `PLAY_LISTEN_R37.html` 276(승급·확인 낱말 44 맨 위).
+- ③ 캐릭터 책 12권 138쪽: Opus 가 쪽마다 보고 Sonnet 이 쓰임 둘째. **lum · vox 개발 공개**(cedar 낭독 narration_v2). 10권 보류 — 쪽 어긋남 6권(ren 3쪽) · 쓰임 구간 다름 4권. wim 8쪽 글 고침 + 소리.
+- ④ 구현 58차 셈으로 글 쪽 막힘은 We Can Act! 의 let 하나 → 꾸러미 미리 만남 let·us(판 4). 섬 3 은 22편 낭독 없음이 막음(다음 묶음).
+- ⑤ 섬 3 낱소리 자리 145 가운데 꼭 필요한 50(첫·끝 글자 · 지금 SAPI 글자 이름) · 견본 열 개 계획만 · M7 #18.
+- ⑥ Realtime cedar 보충 스크립트 · 마른 실행(남은 15 · $0.04) · 견본 5 중 1 통과.
+- ⑦ 섬 1 물음 15 · AI 표시 한 장은 게시판에 없었다 → §95 로 넘김. §94 의 15 파일: enough 만듦 · 한국어 안내 14 는 안 만듦(M7 #19).
+- 지도: 코스 2,254/2,256 · 낭독 1,346/1,346 · 섬 1·2 4,344/4,355 · 새 책 1,575/1,577. 지출 어림 누계 $8.07.
+- DB/Storage 쓰기(상시 승인 · APPROVAL_QUEUE): 소리 객체 · 듣기용 cedar-review 15 · webp 28 · 책 2 · 꾸러미 2(+공개) · We Can Act! 판 4. 삭제 0 · 운영 0 · 한국어·낱소리 소리 0.
+- 남은 일: 섬 3 22편 낭독 · D1 6권 쪽 · 사람 듣기 276 · M7 #18·#19 · 남은 탈락 15.
+
+## 37차 이어서 (20:00 배역)
+- 19:15 ⑤: Realtime 짧은 낱말은 틀 문장 속에서 가려 자름. 탈락 14 가운데 5 통과(than · caw · key 등), 남은 9 는 고유 이름(08a7e97584).
+- 과녁(Gemini Sulafat 60 클립): 낭독 218Hz · 2.0낱말/초 · 쉼 0.22초 · -17.6 LUFS. 문장 249Hz · 1.74.
+- 후보 13 목소리: fable · nova · onyx 는 Realtime 에 없어 뺌. marin 이 과녁 높이(213/202Hz).
+- 배역: 선생님 marin · 핍 coral · Bix ash · Ren ballad · 열린 바다 sage/verse/echo/shimmer/alloy/cedar(배정 규칙 표).
+- 말투: 빠르기 2.0/2.3/2.6 · 쉼 0.5/0.4/0.35 · 쪽 1.0/0.9/0.8 · 새 낱말 살짝 강세 · 장면 감정 다섯 · 모두 -17.5 LUFS.
+- 견본: 줄 53/55 · 책 셋 문장 75/76 통과 · 약 0.10달러. 다른 모델 평은 친근 4~5, 갈림은 echo · alloy · cedar 가 3.
+- 듣기 쪽 「Play 목소리 견주기」(전화기 · 판정 저장): https://claude.ai/artifact/PNdYjf5oqSmkKH6587EERp
+- 표: docs/vocaflow-2.0/PLAY_VOICE_CAST.md · 코드 scripts/play/sound/cast/.
+- 다음: 사용자 판정을 읽고, 다른 말이 없으면 선생님 목소리(섬 1→6)부터 다시 만든다(2027-01-04 까지).
+- 19:15 의 섬 3 낭독 22편 등은 지시대로 멈춤.
+
+## 37차 이어서 (21:20 배역 만들기)
+- 선생님 marin 3,751줄(섬 1~6 · §97 한마디 46 경로) · 섬 1~3 coral 1,324줄(이야기 110권 · hello-g1) → map-teacher-tier1(5,075/5,090).
+- 섬 6 ballad 577줄(31권 · hello-g3) 모두 준비 → map-tier3.
+- 받아 적기: 같은 소리 철자(영국 철자 · 동음이의어 · theatre) 통과를 cast-run 에 넣음. 남은 탈락 15(모두 선생님 줄).
+- 섬 1 책 8권은 낭독 글이 없어 목록 밖 — 구현께 물음(§106).
+- Bix 대안(ash · sage · ballad · marin)과 열린 바다 넷 안(sage · verse · shimmer · cedar) 견본을 듣기 쪽 판 2 에 더함.
+- 섬 3 빈 유닛 셋 이야기를 씀(검사기 OK ★ · 판정 pass) · D1 쪽 그림 요청 목록.
+- 게시판 §106(지도 · 주소 openai/cast/<voice>/ · role 값) · §107(섬 6).
+- 사용자 판정: 아직 0. Bix(섬 4~5) · 열린 바다는 계속 기다림.
+- 지출 누계 약 4.6달러(20:00 이후). 남은 것: 섬 4~5 · 열린 바다 · 새 책.
+- cedar 클립은 지우지 않음 · Storage 만 · 운영 반영 없음.
+
+## 38차 (12-29 00:20 게임 층 · 할 수 있는 것만)
+- 섬의 친구 서른 표 PLAY_WORD_FRIENDS_ROSTER.json: 레벨마다 하나 · CVC 이름 · 지닌 낱말 · 두 모습 · 사연 · 한마디 다섯(473 낱말 검사 통과).
+- 자라는 조건: 묶음 낱말을 다 한 번 이상 복습했고, 복습 간격 가운데값이 7일 이상일 때. 되돌아가지 않는다.
+- 이름 겹침: Wob→Mub · Yop→Nok · Bek→Teb 으로 바꿈. Zig · Lum 은 사용자가 정함. Pip 은 상품 이름으로 홀로 쓰지 않음.
+- 대본 PLAY_WORD_FRIENDS_STORY.md: 섬마다 여는 · 마침 장면 · 레벨 만남 30(18~20초) · 등대지기 여섯(Tam · Gus · Wen · Lok · Zin · Pem).
+- 고요의 실마리 여섯 → 정체는 첫 이야기의 말벗 Hum. 섬 6 의 다시 말하기 · 쓰기로 깨어남.
+- 섬 3~6 영어 대사 112줄은 검사기 통과(처음 74 → 고쳐 112). 섬 1~2 는 몸짓만.
+- 주인공 넷(Kit · Jun · Ari · Mo 가칭): 됨됨이 한 줄 · 세 모습마다 다섯 줄.
+- 이야기 책 208권 표 PLAY_WORD_FRIENDS_BOOKS.json: 글 고칠 곳 2권(작게) · 친구 얼굴 내밀기 30/30 · 쪽 그림 요청 문구.
+- 판정 Claude 한 번(대본 끝 절). 맞수 · 대회 · 도감 · 잡기 · 열매는 넣지 않음.
+- 글 고칠 2권과 쪽 그림 요청은 아직 DB · D1 께 넘기지 않음(다음 묶음).
+
+### 39차 · 2026-12-29 01:15 조율 — 그림 짝 · 닮음 · 쪽 다시 그리기 · voice-g1 · 소리
+1. 친구 서른 모두 Codex 60장 중 하나에 이음(ROSTER `art` · `looks` 그림에 맞춤) · 못 맞춘 친구 0 · 섬 결로 다시 그릴 것 5(Dov · Fen · Mub · Nok · Zig).
+2. 주인공 Kit=hero-1 · Jun=hero-2(한 줄 성격을 씩씩한 돌봄이로) · Ari=hero-4 · Mo=hero-3.
+3. 닮음(그림 직접 + 웹): Rok 도널드 덕 차림 · Ren 루카리오 계열 = 중간, 고칠 방향 적음. 붓꼬리 영원(루브도) · 나무 거북(토대부기)은 강함/중간이라 쓰지 않음.
+4. 쪽 다시 그리기 `PLAY_WORD_FRIENDS_PAGE_REDRAW.json` — 200권 1,177쪽 + 배경 확인 344 + 카메오 30, 섬 1 부터 · 참조 그림 이름.
+5. 글: 「The Sea and the Snow」 my son → my friend dev DB 10곳(APPROVAL_QUEUE · backup) · 「I Am a Bee」는 Mub 꿀벌이라 그대로.
+6. main voice-g1.json 미커밋 변경 = 12-20 gemini-tts.mjs 산출, 내 것 아님 → 게시판 §110(손대지 않기로 한 파일이라 커밋 · 되돌림 없음).
+7. 소리: teacher · tier1 16클립 더 만듦(바뀐 두 문장 포함) → 5,079/5,090, 남은 11은 받아 적기가 계속 안 맞는 선생님 줄.
+8. 지출 이번 약 0.03달러 · 20:00 뒤 누계 약 4.6달러.
+9. 목소리 정해질 때까지 안 만든 줄: 친구 한마디 150 · 등대지기 영어 대사 11(Wen 1 · Lok 2 · Zin 3 · Pem 5).
+10. 듣기 쪽 판정 아직 0건 → 섬 4~5 · 열린 바다는 계속 기다림. 커밋 1a6a2a1f24 · 93486760d7 · 게시판 27e6421e5b.
+
+### 40차 · 2026-12-29 06:50 조율 — 콘티 · 친구 목소리 · 맞춤 검사 · 닮음 한 장 · 보호자 글
+1. 콘티 `PLAY_WORD_FRIENDS_STORYBOARD.json` — 42장면(여는 6 · 마침 6 · 만남 30) 173컷 · 1,090초 · 컷마다 초 · 배경 · 주인공 자세(hero1-motion 키 15) · 친구 몸짓 · 대사.
+2. 섬 1 여는 장면과 Pip 만남은 arrive.mp4(9.6초) 자세 흐름(idle → curious → prepare → air → land → front → walk → greet → wave → joy)을 따름.
+3. 콘티 검사: 키 밖 자세 0 · 장면 길이(S5) 위반 0 · 대사 수 초과 0(i6-close 60초는 넷 허용).
+4. 친구 한마디 · 등대지기 대사 섬 1~3 76줄(친구 75 · Wen 1)을 coral 임시로 만듦 — 76/76 · 탈락 0 · 약 0.05달러 · map-friends-tier1.
+5. 섬 4~6 85줄(친구 75 · Lok 2 · Zin 3 · Pem 5)은 듣기 판정 뒤. 판정 아직 0건.
+6. 맞춤 검사 `word-friends-redraw-fit-r40.mjs` — 다시 그릴 1,521쪽의 지금 그림 sha 를 바탕으로 적음. 새로 그려진 쪽 0 → 볼 것 0.
+7. 다음부터 이 스크립트를 돌리면 바뀐 쪽만 섬 1 부터 queue.json 에 올라오고, 눈으로 본 판정은 state.json looked 에 남김.
+8. 닮음 한 장 `PLAY_WORD_FRIENDS_RESEMBLANCE_SHEET.md` + 그림 모음 r40-resemblance/sheet.jpg(38칸) · 사람 확인 묶음 R37 other 에 한 항목.
+9. 정할 것 5칸: Rok · Ren(중간 · 고친 그림으로 갈지) · 붓꼬리 영원(강함) · 붓 다람쥐 · 팝업북 거북(중간 · 계속 안 쓸지).
+10. 보호자 글 `PLAY_GUARDIAN_COPY_R40.json` — 줄거리 · 「주인공이 왜 자라나요」 · 「친구는 어떻게 만나나요」 · R36 why_hero_changes(Pip → Bix → Ren) 대체.

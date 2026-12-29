@@ -81,6 +81,17 @@ export type KidsAttempt = { activityId: string; kind: KidsActivity['kind']; firs
 /** 모범을 먼저 주는 틀 — 서버가 independent 를 거짓으로 강제한다(PLAY_MOTTO §1.1). */
 export const MODEL_FIRST_KINDS: ReadonlySet<KidsActivity['kind']> = new Set(['repeat', 'trace', 'chant', 'picture-card', 'picture-match', 'word-bingo', 'book'])
 
+/**
+ * 58차: 책 맞춤(오늘의 책 고르기)에서 「배운 낱말」로 세는 낱말(소문자) — activityWords 의 낱말 + 사이트 낱말 터뜨리기(sight-pop)의 정답 낱말.
+ * sight-pop 은 섬 4~6 에서 for · not · too · now 같은 기능어를 가르치지만 activityWords 에 없어(사전 관문·복습·소리 자산이 쓰는 목록)
+ * 가르친 낱말이 모르는 낱말로 세어졌다. 거품(오답) 낱말은 세지 않는다. 복습·근거·보상·읽은 양에는 쓰지 않는다 — 책 맞춤 셈 전용.
+ */
+export function activityReadWords(activity: KidsActivity): string[] {
+  const words = activityWords(activity).map(word => word.word.toLowerCase())
+  if (activity.kind === 'sight-pop' && typeof activity.answer === 'string' && /^[a-z]+(?:'[a-z]+)?$/i.test(activity.answer.trim())) words.push(activity.answer.trim().toLowerCase())
+  return words
+}
+
 export function activityWords(activity: KidsActivity): KidsWord[] {
   if (activity.kind === 'listen' || activity.kind === 'listen-find' || activity.kind === 'listen-move' || activity.kind === 'word-find') return [activity.target, ...activity.choices]
   if (activity.kind === 'listen-order' || activity.kind === 'picture-match' || activity.kind === 'word-bingo') return [...activity.sequence, ...activity.choices]

@@ -1,0 +1,227 @@
+import fs from 'node:fs'
+const W = 'D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin/'
+const steps = JSON.parse(fs.readFileSync(W + 'scripts/play/own-stories/unit-fit-steps-isl1-6.json', 'utf8'))
+const LEVEL_TITLES = [['첫 소리 산책','우리의 하루','바깥 세상','함께 해요','소리 섬 한 바퀴'],['s a t p i n','c k e h r m d','g o u l f b','j z w v y x qu · 글자 이름','CVC 이어 읽기'],['두 글자 한 소리','이어진 자음','마법의 e','모음 짝꿍','r이 바꾸는 모음'],['자주 보는 말 1 · 여럿','자주 보는 말 2 · 동작','낱말 짜임','생활 낱말 무리','교과 낱말 무리'],['좋아하는 것·가진 것','묻고 찾기','수·마음·함께','때·날씨·지금','사람·장소·약속'],['이야기의 뼈대','마음과 까닭','설명하는 글','여러 갈래 글','나의 글']]
+const ISLAND = ['소리 섬','글자 섬','파닉스 섬','낱말 섬','문장 섬','이야기 섬']
+// 레벨 낱말 = 그 레벨 여섯 유닛의 new_words 합(섬 1 은 6·6·6·6·7 유닛)
+const levelWords = (isl, lv) => {
+  const us = steps.units.filter((u) => u.island === isl)
+  const per = isl === 1 ? [[1,6],[7,12],[13,18],[19,24],[25,31]][lv-1] : [(lv-1)*6+1, lv*6]
+  return us.filter((u) => u.unitInIsland >= per[0] && u.unitInIsland <= per[1]).flatMap((u) => u.new_words)
+}
+const known = (isl) => new Set(steps.units.filter((u) => u.island <= isl).flatMap((u) => u.new_words))
+const LEMMA = { be: ['is','am','are','was','were'], i: ['me','my'], you: ['your'], we: ['us','our'], he: ['his','him'], she: ['her'], they: ['them','their'], it: ['its'], have: ['has','had'], do: ['does','did'], go: ['went'], can: ['could'] }
+const NAMES = new Set()
+const ok = (w, k) => {
+  if (k.has(w) || NAMES.has(w)) return true
+  for (const [l, fs2] of Object.entries(LEMMA)) if (k.has(l) && fs2.includes(w)) return true
+  for (const suf of ['s','es','ed','d','ing']) { const b = w.slice(0, -suf.length); if (w.endsWith(suf) && (k.has(b) || k.has(b + 'e') || (b.length > 2 && b.at(-1) === b.at(-2) && k.has(b.slice(0, -1))))) return true }
+  if (w.endsWith('ies') && k.has(w.slice(0, -3) + 'y')) return true
+  return false
+}
+
+const F = [
+// 섬 1 소리 섬 — 잿빛 섬에 색과 소리가 돌아온다
+[1,1,'Pip',['sun','moon','rain','star','red','blue','pink','yellow','green','white','cup','hat'],
+ '궁금하면 먼저 다가가 들여다보고, 들은 소리를 그대로 따라 하는 아이.',
+ '아홀로틀(사람 아님). 잿빛 섬의 첫 빗물 웅덩이에서 깨어났다. 물과 색을 함께 품는 몸이라, 색이 돌아오는 섬의 첫 친구로 맞다(기존 heroes.json 의 생김새를 그대로 따른다).',
+ ['분홍 몸에 깃 아가미가 작게 말려 있고, 털모자 위 노란 조개가 잿빛이다','아가미가 활짝 펴져 해·달·별 빛을 차례로 띠고, 모자의 조개가 노랗게 빛난다'],
+ ['고요가 지나간 뒤 섬의 하늘이 잿빛이 되었다.','핍은 빗물 웅덩이에서 깨어나 해와 달의 이름을 혼자 되뇌었다.','아이가 그 이름을 따라 부르자 하늘에 첫 색이 번졌다.'],
+ ['Red sun!','Blue moon.','Pink, pink, pink!','One star, two stars.','Rain! Hat!']],
+[1,2,'Tug',['run','sit','eat','sleep','up','down','big','small','hand','foot','head','tree'],
+ '크게 뛰고 먼저 해 보는 씩씩한 아이.',
+ '숫양(사람 아님). 섬의 하루를 여는 언덕에서 태어났다. 뛰고 앉고 먹고 자는 하루의 몸짓 낱말을 몸으로 보여 주기 좋다(기존 생김새 그대로).',
+ ['둥근 몸에 작게 말린 뿔, 깃털은 잿빛이다','뿔이 크게 말리고 빨간 깃털이 바람에 서며, 한 번에 언덕을 뛰어오른다'],
+ ['고요가 지나간 뒤 섬의 하루가 멈춰 모두 가만히 서 있었다.','터그는 혼자 뛰어 보았지만 발소리가 나지 않았다.','아이가 「Run!」 하고 부르자 언덕에 첫 발소리가 울렸다.'],
+ ['Run, run!','Up! Up!','Big tree!','Sit down.','Eat, sleep, run!']],
+[1,3,'Mip',['shoe','hair','hot','cold','happy','sad'],
+ '마음이 얼굴빛에 그대로 드러나는, 수줍지만 다정한 아이.',
+ '마음 따라 빛깔이 바뀌는 작은 구름 털뭉치(사람 아님). 바깥 날씨와 마음(덥다·춥다·기쁘다·슬프다)을 배우는 레벨이라, 날씨와 마음을 한 몸에 담은 구름에서 태어났다.',
+ ['손바닥만 한 잿빛 구름. 기쁘면 노랗고 슬프면 파랗게 살짝 물든다','몸이 커지고 털이 부풀어, 마음마다 또렷한 색과 작은 해·눈송이를 띄운다'],
+ ['밉은 고요가 지나간 날부터 무슨 마음인지 아무 색도 띠지 못했다.','추워도 더워도 잿빛이라 아무도 밉의 마음을 알지 못했다.','아이가 「Happy?」 하고 묻자 밉의 볼이 처음 노랗게 물들었다.'],
+ ['Hot! Hot!','Cold, cold.','Happy Mip!','Sad? Up, up!','Red shoes!']],
+[1,4,'Tav',['arm','leg','hand','foot','eye','ear'],
+ '느긋하고 손이 많아 무엇이든 거들어 주는 아이.',
+ '팔이 여섯인 바닷가 불가사리 요정(사람 아님). 「함께 해요」 레벨은 팔·다리·손·발로 같이 움직이는 낱말이라, 팔이 많아 여럿을 한꺼번에 돕는 몸으로 그렸다.',
+ ['손바닥만 한 모래빛 불가사리. 팔 끝이 동글동글하다','팔이 길어지고 끝마다 작은 조개 장갑을 끼며, 몸에 물결 무늬가 돈다'],
+ ['타브는 바닷가 바위 틈에 끼어 혼자 나오지 못했다.','팔은 여섯이나 있었지만 어느 팔을 쓸지 이름이 떠오르지 않았다.','아이가 「Arm! Leg!」 하고 짚어 주자 타브가 바위에서 빠져나왔다.'],
+ ['Arms up!','Legs down.','Hand, hand!','Big eyes.','Ears up!']],
+[1,5,'Dov',['cat','dog','cow','bird','fish','bear','one','two','three','four','five'],
+ '들은 소리를 똑같이 흉내 내기 좋아하는 장난꾸러기 아이.',
+ '동물 소리를 담아 두는 메아리 소라(사람 아님). 섬 한 바퀴를 되짚는 레벨이라, 섬의 동물과 수를 다시 불러 주는 소라 몸에서 태어났다. 이 레벨은 새 낱말이 없어 되짚는 낱말(섬 1 앞 레벨)을 묶음으로 삼는다.',
+ ['작은 분홍 소라에 동그란 눈 둘. 귀를 대면 작게 「음메」 소리가 난다','소라가 나선으로 길어지고, 껍데기 무늬마다 동물 모양 빛이 하나씩 켜진다'],
+ ['고요가 지나간 뒤 섬의 동물들이 소리를 잃었다.','도브는 소라 속에 남은 마지막 메아리를 꼭 쥐고 숨어 있었다.','아이가 동물 이름을 하나씩 부르자 도브가 그 소리를 섬에 돌려주었다.'],
+ ['Cat! Dog!','Two birds.','Five fish!','Big bear!','One, two, three!']],
+// 섬 2 글자 섬 — 표지판의 글자가 흩어졌다
+[2,1,'Fen',['sand','sea','sky','snow','apple','tent','train','table','pencil','nose'],
+ '먼저 가만히 보고 작게 움직이는 차분한 아이.',
+ '사슴(사람 아님). 글자 섬의 첫 산책길 숲에서 태어났다. 가만히 보고 첫 글자를 짚어 주는 성격이 첫 글자(s a t p i n) 레벨과 맞는다(기존 생김새 그대로).',
+ ['작은 나뭇가지 뿔에 떡잎 하나. 다리가 가늘다','뿔 끝이 노랗게 물들고, 뿔 가지가 글자 s 모양으로 휘어 표지판을 받친다'],
+ ['글자 섬의 표지판은 글자가 흩어져 텅 비어 있었다.','펜은 모래 위에 남은 글자 자국을 가만히 지켜보았다.','아이가 s 소리를 내자 펜의 뿔에 첫 글자가 돋아났다.'],
+ ['Snow. Sky.','Green apple.','Big sea.','Small tent.','Sun, sand, sea.']],
+[2,2,'Gub',['key','king','candy','house','heart','hill','rabbit','monkey','drum','dance','desk','room'],
+ '느리지만 한번 마음먹으면 끝까지 하는 우직한 아이.',
+ '글자 숲의 이끼 덩어리 요정(사람 아님). 글자 숲(c k e h r m d) 레벨이라, 이끼 잎이 글자 모양으로 돋아나는 숲의 몸으로 그렸다.',
+ ['둥근 초록 이끼 공에 짧은 다리. 잎이 아직 아무 모양도 아니다','몸이 언덕만큼 부풀고, 등의 잎이 k·h·d 글자 모양으로 자라 꽃을 피운다'],
+ ['거브는 글자 숲 한가운데에서 잎이 돋지 않아 걱정이었다.','잎은 글자 모양으로 자라야 하는데 아무 글자도 기억나지 않았다.','아이가 숲의 낱말을 읽어 주자 거브의 등에 첫 잎이 돋았다.'],
+ ['Red heart!','Big drum!','Dance, dance!','Key! House!','Rabbit, run!']],
+[2,3,'Mub',['gold','grape','garden','grass','clock','truck','puppy','lion','lake','boat','ball','bee'],
+ '부지런하고 무엇이든 동그랗게 모아 두는 아이.',
+ '언덕의 동글 벌집 요정(사람 아님). 글자 언덕(g o u l f b) 레벨이라, 언덕 꽃밭의 벌집에서 태어나 o 처럼 동그란 몸을 가졌다.',
+ ['꿀빛 동그란 몸에 작은 날개. 날개짓이 서툴다','몸에 금빛 육각 무늬가 생기고 날개가 커져 언덕 위를 낮게 난다'],
+ ['언덕의 꽃밭에 이름표가 모두 떨어져 있었다.','머브는 떨어진 글자를 동그랗게 모아 두기만 했다.','아이가 글자를 이어 읽자 머브가 이름표를 제자리에 날라 주었다.'],
+ ['Green grass.','Gold ball!','Bee! Bee!','Big lion.','Boat, lake.']],
+[2,4,'Rup',['jam','juice','jump','zoo','wind','window','violin','fox','queen','quiet','robot','tiger'],
+ '앞장서서 행진하고 노래하는 신나는 아이.',
+ '바람을 타는 종이 깃발 여우(사람 아님). 글자 이름 행진 레벨이라, 행진 깃발에서 태어나 바람(wind)과 여우(fox)를 함께 닮았다.',
+ ['작은 종이 깃발 몸에 여우 귀, 꼬리가 한 장뿐이다','꼬리가 세 장 깃발로 늘고, 깃발마다 글자 이름이 바람에 펄럭인다'],
+ ['글자 이름 행진 날, 깃발들이 모두 하얗게 비어 있었다.','럽은 바람을 타고 날았지만 부를 이름이 없었다.','아이가 A부터 글자 이름을 부르자 럽의 깃발에 글자가 차례로 찍혔다.'],
+ ['Jump, jump!','Quiet fox.','Wind! Window!','Robot, run!','Banana juice!']],
+[2,5,'Nok',['map','cap','bat','fan','pig','win','rock','sock','bus','duck','fun','bell'],
+ '세 글자를 이어 붙이는 놀이를 좋아하는 재빠른 아이.',
+ '세 칸 블록이 이어진 애벌레 모양 존재(사람 아님). CVC 이어 읽기 마을이라, 세 마디가 이어져야 움직이는 몸으로 그렸다.',
+ ['세 마디 초록 몸. 마디가 자꾸 떨어진다','마디가 단단히 이어지고, 마디마다 글자 하나가 빛나 마을 길을 달린다'],
+ ['이어 읽기 마을의 길은 블록이 흩어져 끊겨 있었다.','녹은 마디가 떨어져 한 발짝도 가지 못했다.','아이가 세 소리를 이어 읽자 녹의 마디가 딱 붙어 길을 이었다.'],
+ ['Pig, sit!','Red cap.','Duck, bus, fun!','Wet sock.','Win! Win!']],
+// 섬 3 파닉스 섬 — 말벗들이 소리를 내지 못한다
+[3,1,'Zig',['ship','shop','wash','wish','chair','lunch','think','thing','sing','bath','kick','chicken'],
+ '빙글빙글 돌고 끝에 꼭 농담을 붙이는 장난꾸러기.',
+ '아르마딜로(사람 아님). 두 글자 한 소리 항구에서 깨어났다. 몸을 말아 굴러다니는 버릇이 sh·ch·th 처럼 두 글자가 한 소리로 「말리는」 레벨과 맞는다(기존 생김새 그대로).',
+ ['동그랗게 말린 작은 갑옷, 바람개비가 멈춰 있다','갑옷 띠에 sh·ch·th 무늬가 빛나고, 바람개비가 돌며 소리를 낸다'],
+ ['항구의 배들이 뱃고동 소리를 잃었다.','지그는 몸을 말고 굴러다녔지만 「쉬」 소리 하나 내지 못했다.','아이가 sh 소리를 들려주자 지그의 바람개비가 처음 돌았다.'],
+ ['Ship! Shop! Fish!','Sing, Zig, sing!','Big chicken!','Kick! Kick!','Think, think.']],
+[3,2,'Fub',['drink','song','thank','spring','fly','play','clean','draw','swim','smile','friend','stop'],
+ '다정하고 친구 손을 먼저 잡는 아이.',
+ '다리 난간에 열린 방울 덩굴 요정(사람 아님). 이어진 자음 다리 레벨이라, 두 소리가 손잡듯 이어지는 덩굴 몸을 가졌다.',
+ ['작은 방울 둘이 덩굴로 이어진 몸. 방울이 울리지 않는다','덩굴이 다리를 감아 길어지고, 방울 여럿이 bl·cr·st 소리로 화음을 낸다'],
+ ['다리의 방울들이 소리를 잃고 덩굴이 끊어져 있었다.','퍼브는 끊어진 덩굴 끝을 잡고 친구를 기다렸다.','아이가 두 소리를 이어 말하자 덩굴이 이어지고 방울이 울렸다.'],
+ ['Fly! Swim! Play!','Smile, friend!','Spring song!','Draw, draw!','Drink milk.']],
+[3,3,'Bim',['bake','make','wake','name','ice','nice','time','home','phone','game','skate','note'],
+ '조용히 있다가 꼭 필요한 때 반짝 나타나는 아이.',
+ '등대 불빛에서 태어난 반딧불 요정(사람 아님). 마법의 e 등대 레벨이라, 꼬리 끝의 작은 빛(e)이 앞 소리를 길게 바꾸는 몸으로 그렸다.',
+ ['콩알만 한 몸에 꼬리 빛이 꺼져 있다','꼬리 빛이 별처럼 커지고, 비추는 낱말마다 모음이 길게 빛난다'],
+ ['등대의 불이 꺼져 낱말들이 짧게만 소리 났다.','빔은 꼬리 빛을 켜려 했지만 어떻게 하는지 몰랐다.','아이가 cake 를 길게 읽어 주자 빔의 꼬리에 불이 켜졌다.'],
+ ['Wake! Wake!','Nice name!','Make cake!','Ice skate!','Home time.']],
+[3,4,'Teb',['day','paint','wait','cheese','see','meet','open','cook','look','good','school','new'],
+ '둘이 함께여야 힘이 나는 짝꿍 같은 아이.',
+ '등이 붙은 쌍둥이 조개 시장 요정(사람 아님). 모음 짝꿍 시장 레벨이라, 두 조개가 짝을 이뤄 한 소리를 내는 몸으로 그렸다.',
+ ['조개 반쪽 둘이 떨어져 따로 뒹군다','두 조개가 꼭 맞물려 열리고 닫히며, 안에서 ai·ee·oo 빛 구슬이 구른다'],
+ ['시장의 가게들이 짝을 잃어 문을 닫았다.','테브의 조개 반쪽도 서로를 찾지 못했다.','아이가 모음 짝꿍을 맞춰 읽자 두 조개가 찰칵 맞물렸다.'],
+ ['Good day!','See, see! Look!','Wait, wait.','New paint!','Cook cheese!']],
+[3,5,'Vun',['dark','far','forest','market','warm','turn','first','shirt','voice','party','ready','city'],
+ '흥이 많아 둥둥 북을 치며 사람들을 모으는 아이.',
+ '등에 작은 북을 지고 다니는 숲 거북(사람 아님). r 모음 축제 레벨이라, 「르르르」 울리는 축제 북에서 태어났다.',
+ ['작은 이끼 등딱지에 북이 하나. 북소리가 나지 않는다','등딱지가 축제 등불처럼 빛나고, 북 셋을 지고 숲 축제를 이끈다'],
+ ['숲 축제 날인데 북이 울리지 않아 아무도 오지 않았다.','번은 어두운 숲에서 혼자 북을 두드렸다.','아이가 ar·or·er 소리를 크게 내자 번의 북이 둥둥 울렸다.'],
+ ['Dark forest!','Warm voice.','Turn, turn!','Party! Ready?','First star!']],
+// 섬 4 낱말 섬 — 모두가 서로의 이름을 잊었다
+[4,1,'Bix',['help','keep','film','crayon','news','video','idea','umbrella','art','trip','listen','give'],
+ '킁킁 냄새 맡고, 몸을 기울여 들여다보고, 손가락으로 가리키는 탐험가.',
+ '맥(사람 아님). 이름을 잊은 낱말 섬에서 숨은 이름을 냄새로 찾아내는 탐험가라, 길고 부드러운 주둥이와 돋보기를 가졌다(기존 생김새 그대로).',
+ ['고글을 이마에 올린 작은 맥, 돋보기가 흐리다','초록 조끼에 지도가 늘고, 돋보기에 찾은 낱말이 또렷이 비친다'],
+ ['낱말 섬의 모두가 서로의 이름을 잊었다.','빅스는 주둥이로 킁킁거리며 이름의 냄새를 따라다녔다.','아이가 찾은 이름을 소리 내 읽자 빅스의 돋보기가 환해졌다.'],
+ ['I have a good idea!','Listen to the news.','Look! A video!','Help me, help you.','Give the crayon to Pip.']],
+[4,2,'Rok',['rainbow','castle','island','frog','snake','whale','nest','leaf','seed','picnic','pocket','glove'],
+ '먼저 오르고 손을 흔들어 모두를 부르는 씩씩한 아이.',
+ '오소리(사람 아님). 높은 곳에 먼저 올라 섬을 내려다보는 길잡이라, 헬멧 등불과 밧줄을 가졌다(기존 생김새 그대로).',
+ ['헬멧 등불이 꺼진 작은 오소리, 밧줄이 짧다','등불이 밝게 켜지고 깃발을 높이 들어 성 꼭대기에서 손을 흔든다'],
+ ['성 꼭대기의 깃발이 이름을 잃고 내려와 있었다.','록은 혼자 올라가 깃발을 꽂았지만 무지개가 뜨지 않았다.','아이가 섬의 이름들을 불러 주자 성 위에 무지개가 떴다.'],
+ ['I can see a rainbow!','The frog is in my pocket.','Come to the castle!','A whale! Look!','We have a picnic.']],
+[4,3,'Hev',['weekend','scarf','sweater','jeans','night','light','shower','towel','bridge','mirror','blanket','lamp'],
+ '두 가지를 붙여 새것을 만들기 좋아하는 꼼꼼한 아이.',
+ '두 조각이 딱 맞물리는 조약돌 블록 생물(사람 아님). 낱말 짜임 레벨(week+end 처럼 합쳐진 낱말)이라, 두 몸이 붙어야 하나가 되는 모습으로 그렸다.',
+ ['위아래 두 조약돌이 살짝 어긋나 있다','두 조각이 꼭 맞물리고 이음매에 등불 같은 빛줄이 흐른다'],
+ ['낱말 섬의 다리가 반으로 쪼개져 있었다.','헤브의 몸도 반으로 나뉘어 따로 굴러다녔다.','아이가 두 낱말을 합쳐 읽자 다리와 헤브가 함께 붙었다.'],
+ ['Good night!','The lamp is on.','I like this scarf.','Look in the mirror.','A blanket for you.']],
+[4,4,'Lod',['summer','winter','dish','pot','oven','rocket','planet','dream','coin','gift','puzzle','mask'],
+ '무엇이든 무리 지어 정리하는 차분한 살림꾼.',
+ '서랍이 여럿 달린 둥근 항아리 요정(사람 아님). 생활 낱말 무리 레벨이라, 낱말을 무리별로 서랍에 나눠 담는 몸으로 그렸다.',
+ ['서랍 하나 달린 작은 질그릇, 뚜껑이 덜컥거린다','서랍이 계절 색으로 여럿 늘고, 서랍을 열면 그 무리 낱말이 빛으로 떠오른다'],
+ ['낱말 섬의 부엌과 창고가 뒤죽박죽 섞여 있었다.','로드는 서랍에 무엇을 넣을지 몰라 텅 비워 두었다.','아이가 낱말을 무리 지어 읽자 로드의 서랍이 하나씩 찼다.'],
+ ['In summer, in winter.','A gift for you!','I have a dream.','Put it in the pot.','The rocket can fly!']],
+[4,5,'Mox',['crown','tower','palace','giant','music','bubble','festival','basket','biscuit','hundred','tennis','lesson'],
+ '아는 것을 자랑하기보다 함께 맞혀 보기를 좋아하는 아이.',
+ '왕관을 쓴 커다란 비눗방울 해파리(사람 아님). 교과 낱말 무리 레벨의 끝에서 낱말 섬 궁전 축제를 여는 존재라, 방울마다 낱말을 하나씩 담는다.',
+ ['손바닥만 한 투명 방울, 왕관이 기울어 있다','궁전 탑만큼 커지고 방울 백 개가 둘레를 돌며 저마다 낱말을 비춘다'],
+ ['궁전 탑의 방울들이 이름 없이 둥둥 떠다녔다.','목스는 방울을 세어 보았지만 이름을 몰라 셀 수 없었다.','아이가 이름을 붙여 주자 방울이 줄지어 궁전에 불을 밝혔다.'],
+ ['A big bubble!','Music at the palace.','One hundred bubbles!','The tower is high.','Do you like tennis?']],
+// 섬 5 문장 섬 — 낱말만 외치는 섬
+[5,1,'Kol',['hello','goodbye','wing','fur','mushroom','museum','calendar','village','cottage','minute','half','language'],
+ '가만히 지켜본 뒤 공책에 적는 차분한 아이.',
+ '카멜레온(사람 아님). 낱말만 외치는 섬에서 문장을 공책에 이어 적는 기록꾼이라, 색이 바뀌는 몸과 술 망토를 가졌다(기존 생김새 그대로).',
+ ['공책을 꼭 안은 작은 카멜레온, 색이 한 가지뿐이다','몸빛이 문장의 마디마다 바뀌고, 술 망토에 적은 문장이 실로 수놓인다'],
+ ['문장 섬 마을 사람들은 낱말만 하나씩 외쳤다.','콜은 그 낱말들을 공책에 적었지만 이어지지 않았다.','아이가 「Hello, how are you?」 하고 말하자 콜의 공책에 첫 문장이 이어졌다.'],
+ ['Hello! I am Kol.','I have a notebook.','This village is quiet.','Wait a minute.','Goodbye, see you soon!']],
+[5,2,'Jot',['throw','ride','plane','pop','blow','sweet','smart','cute','purple','spell','answer','message'],
+ '달리고 뛰고 우습게 내려앉는 장난꾸러기.',
+ '하늘다람쥐(사람 아님). 묻고 찾기 레벨에서 연을 타고 날아가 물음을 전하는 심부름꾼이라, 날개막과 연을 가졌다(기존 생김새 그대로).',
+ ['작은 날개막에 연 하나. 연줄이 엉켜 있다','연이 보라 비행기 모양으로 커지고, 꼬리에 물음과 대답 쪽지가 달린다'],
+ ['문장 섬의 쪽지들이 대답 없이 바람에 날렸다.','조트는 쪽지를 주워 날아다녔지만 누구에게 줄지 몰랐다.','아이가 묻고 답하자 조트가 쪽지를 제 주인에게 날라 주었다.'],
+ ['Can you spell it?','Throw the ball to me!','Where is my message?','A purple plane!','Pop! What is the answer?']],
+[5,3,'Zun',['soon','then','year','young','follow','lead','level','quiz','record','round','choice','wonder'],
+ '앞장서기보다 친구를 따라가며 「함께 하자」고 말하는 아이.',
+ '둥근 해시계 돌 위에서 사는 꼬마 해달 모양 별돌이(사람 아님). 수·마음·함께 레벨이라, 해시계 둘레를 함께 돌며 때와 수를 세는 몸으로 그렸다.',
+ ['작은 돌빛 몸에 해 무늬 하나. 혼자 빙빙 돈다','해 무늬가 열둘로 늘어 시계처럼 빛나고, 친구들과 손잡고 둥글게 돈다'],
+ ['문장 섬의 해시계가 멈춰 아무도 때를 몰랐다.','준은 혼자 해시계 둘레를 돌았지만 그림자가 움직이지 않았다.','아이가 「Let us go together」 하고 손을 내밀자 그림자가 다시 돌았다.'],
+ ['Follow me!','Let us go together.','I wonder why.','You lead, I follow.','See you soon!']],
+[5,4,'Tob',['plant','pull','promise','search','shape','count','mix','wave','roll','secret','path','schedule'],
+ '약속은 꼭 지키는 듬직한 아이.',
+ '작은 길 모퉁이의 굴러다니는 도토리 수레 요정(사람 아님). 때·날씨·지금 레벨이라, 날씨에 따라 굴러 길을 찾고 하루 일정을 나르는 몸으로 그렸다.',
+ ['도토리 깍지 모자를 쓴 둥근 몸, 바퀴 하나가 헐겁다','바퀴가 넷으로 늘고 등에 작은 화분을 실어, 날씨마다 길을 밝혀 굴러간다'],
+ ['비바람이 지난 뒤 문장 섬의 길이 사라졌다.','토브는 비밀 길을 찾아 굴렀지만 어디로 가야 할지 몰랐다.','아이가 지금 날씨와 할 일을 문장으로 말하자 길이 다시 보였다.'],
+ ['I promise!','Pull, pull, pull!','It is raining now.','Count the shapes.','Here is a secret path.']],
+[5,5,'Wem',['square','root','wild','lock','journey','shout','coast','knock','storm','silver','cheer','invite'],
+ '반기며 손님을 맞고 모두를 초대하는 너그러운 아이.',
+ '바닷가 큰 나무뿌리에 사는 은빛 고슴도치 문지기(사람 아님). 사람·장소·약속 레벨이라, 문을 두드리는 손님을 맞고 초대장을 나누는 몸으로 그렸다.',
+ ['은빛 가시가 짧은 작은 고슴도치, 열쇠 하나를 쥐었다','가시가 은빛 열쇠처럼 빛나고, 등에 초대장을 꽂아 바닷가 길을 안내한다'],
+ ['폭풍이 지난 뒤 바닷가 마을의 문이 모두 잠겼다.','웸은 열쇠를 쥐고 있었지만 누구를 들여야 할지 몰랐다.','아이가 이름과 장소와 약속을 말하자 웸이 문을 열고 모두를 불렀다.'],
+ ['Knock, knock! Come in!','I invite you!','A storm on the coast!','Let us cheer!','Our journey starts here.']],
+// 섬 6 이야기 섬 — 고요와 겨루지 않고 이야기를 들려준다
+[6,1,'Ren',['shadow','desert','valley','float','joy','mystery','invent','shine','adventure','shore','captain','clue'],
+ '온몸으로 이야기하는, 차분하고 멋있는 이야기꾼.',
+ '눈표범(사람 아님). 이야기의 성으로 가는 길의 이야기꾼이라, 이야기책 주머니와 망토를 가졌다(기존 생김새 그대로).',
+ ['별 띠를 두른 어린 눈표범, 이야기책 주머니가 비어 있다','남색 망토가 바람에 펴지고, 주머니에서 꺼낸 이야기가 빛 그림으로 떠오른다'],
+ ['이야기 섬의 책들은 첫 장만 남고 뒤가 비어 있었다.','렌은 빈 책을 들고 이야기의 뼈대를 찾아 다녔다.','아이가 누가 · 어디서 · 무엇을 했는지 들려주자 렌의 책이 채워졌다.'],
+ ['Every story has a clue.','The captain looks at the shore.','A shadow? It is a mystery!','Our adventure begins here.','Shine, little star, shine.']],
+[6,2,'Lum',['bloom','fog','alive','asleep','beyond','gather','magic','remind','silly','smooth','whole','explain'],
+ '불빛을 들고 안을 들여다보는, 궁금한 것이 많은 아이.',
+ '나방(사람 아님). 안개 낀 마음의 숲에서 까닭을 비춰 보는 존재라, 등불을 들었다(기존 생김새 그대로).',
+ ['솜털 날개가 접힌 작은 나방, 등불이 희미하다','날개가 활짝 펴져 무늬가 마음의 색으로 바뀌고, 등불이 안개를 걷는다'],
+ ['이야기 섬의 숲에 짙은 안개가 내려 아무도 서로의 마음을 몰랐다.','룸은 등불을 들고 「왜 그랬을까」를 찾아 날았다.','아이가 인물의 마음과 까닭을 말하자 안개 속에 꽃이 피었다.'],
+ ['Why? Let me explain.','The fog is beyond the hill.','Flowers bloom like magic.','That is so silly!','Gather around, friends.']],
+[6,3,'Vox',['protect','balance','guide','edge','connect','breath','stretch','engine','struggle','beat','proud','calm'],
+ '곧게 서서 이야기를 크게 부르는 씩씩한 아이.',
+ '용(상상 동물 · 사람 아님). 설명하는 글 레벨에서 순서와 까닭을 크게 알려 주는 길잡이라, 이야기 뿔피리를 가졌다(기존 생김새 그대로). 불을 뿜거나 싸우지 않는다.',
+ ['날개가 작은 아기 용, 뿔피리 소리가 갈라진다','날개가 넓어져 친구들을 감싸고, 뿔피리로 낱말을 순서대로 울린다'],
+ ['이야기 섬의 다리가 끊겨 차례가 엉켜 버렸다.','복스는 뿔피리를 불었지만 무엇이 먼저인지 몰라 소리가 흩어졌다.','아이가 일의 순서를 차례로 말하자 복스의 뿔피리가 길을 이었다.'],
+ ['Take a deep breath.','I will guide you.','Stay calm at the edge.','We connect, step by step.','I am proud of you!']],
+[6,4,'Wim',['stream','loud','twin','charm','flash','burst','delight','poet','curious','tale','chase','leap'],
+ '모든 역을 혼자 다 해 보는 장난스러운 아이.',
+ '산토끼(사람 아님). 시와 옛이야기, 사실과 상상을 오가는 여러 갈래 글 레벨이라, 막대 해와 달을 들고 혼자 여러 역을 한다(기존 생김새 그대로).',
+ ['방울 목깃이 울리지 않는 작은 산토끼, 막대 해만 들었다','막대 해와 달을 함께 들고, 방울 목깃이 운율에 맞춰 울린다'],
+ ['이야기 섬의 옛이야기들이 운율을 잃고 뒤섞였다.','윔은 혼자 모든 역을 맡았지만 이야기가 끝나지 않았다.','아이가 운율을 맞춰 읊자 윔의 방울이 울리며 이야기가 끝을 맺었다.'],
+ ['Leap, leap, over the stream!','I am a curious poet.','My twin is so loud!','Chase me if you can!','What a tale, what a delight!']],
+[6,5,'Gav',['whisper','cliff','tide','bounce','whistle','aloud','announce','forgive','tiny','swing','master','ease'],
+ '작게 속삭이지만 끝까지 말을 거는 다정한 아이.',
+ '물결 거품에서 태어난 작은 고래새끼(사람 아님). 「나의 글」로 섬을 마치는 레벨이자 고요에게 처음 말을 거는 자리라, 아무도 말 걸지 않던 바다의 속삭임에서 태어난 몸으로 그렸다.',
+ ['손바닥만 한 물빛 고래, 숨구멍 소리가 아주 작다','몸이 바다빛으로 커지고, 숨구멍에서 나온 물방울마다 아이가 쓴 낱말이 빛난다'],
+ ['이야기 섬 끝 절벽 아래, 고요는 아무 말 없이 혼자 있었다.','개브는 겁이 났지만 밀물이 올 때마다 작게 속삭였다.','아이가 제 이야기를 소리 내 들려주자 고요가 처음으로 귀를 기울였다.'],
+ ['I whisper to the tide.','Read it aloud with me.','Tiny voice, big heart.','I forgive you. Come home.','Let me announce our story!']],
+]
+for (const f of F) NAMES.add(f[2].toLowerCase())
+const out = []; const report = []; let tot = 0, okc = 0
+for (const [isl, lv, name, words, nature, looks, forms, story, lines] of F) {
+  const lw = new Set(levelWords(isl, lv)); const notIn = words.filter((w) => !lw.has(w))
+  const k = known(isl); const miss = []
+  for (const l of lines) for (const w of l.toLowerCase().match(/[a-z]+/g)) { tot++; if (ok(w, k)) okc++; else miss.push(w) }
+  if (isl <= 2 && lines.some((l) => l.match(/[A-Za-z]+/g).length > 4)) miss.push('LONG')
+  if (!/^[b-df-hj-np-tv-z][aeiou][b-df-hj-np-tv-z]$/i.test(name)) miss.push('NOT-CVC')
+  report.push(`${isl}-${lv} ${name} notInLevel=[${notIn}] miss=[${miss}]`)
+  const n = (isl - 1) * 5 + lv
+  out.push({ no: n, name, island: isl, island_title: ISLAND[isl-1], level: lv, level_id: `l${String(n).padStart(2,'0')}`, level_title: LEVEL_TITLES[isl-1][lv-1],
+    existing_cast: ['Pip','Tug','Fen','Zig','Bix','Rok','Kol','Jot','Ren','Lum','Vox','Wim'].includes(name),
+    words, words_note: notIn.length ? `레벨 새 낱말 밖(되짚는 낱말): ${notIn.join(', ')}` : undefined,
+    nature, looks, forms: { first: forms[0], grown: forms[1] }, story, lines, lines_check: { allowed_through_island: isl, unknown: miss } })
+}
+console.log(report.join('\n')); console.log('coverage', okc, '/', tot)
+fs.writeFileSync('C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/97589042-002c-4bd2-882f-a81d850d8126/scratchpad/friends.json', JSON.stringify({ out, coverage: { known: okc, total: tot } }, null, 2))

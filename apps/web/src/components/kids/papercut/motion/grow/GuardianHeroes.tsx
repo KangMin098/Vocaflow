@@ -3,9 +3,9 @@
 //   GroupsRow  「캐릭터가 왜 바뀌나요」 — 세 무리가 한 줄에. 멈춘 그림 한 장
 //   WeekHero   「이번 주에 한 것」 — 지금의 「나」. 지닌 것과 말로 지은 모습 그대로. 지은 말이 없으면 그냥 지금 모습이다
 'use client'
+import { leadName } from '@/lib/play-world/friends/hero-looks'
 import { useEffect, type CSSProperties } from 'react'
 import { setCraft, type CraftWords } from '../craft/craft-state'
-import { INTRO_NAME } from './cast'
 import { leadOf, setGrowth, type Growth } from './growth'
 import { LeadPicture } from './LeadPicture'
 import css from './guardian-heroes.module.css'
@@ -20,5 +20,5 @@ export function WeekHero({ growth, say, alt, className, style }: { growth: Growt
   const key = JSON.stringify([growth, say?.line])
   // eslint-disable-next-line react-hooks/exhaustive-deps -- 값이 같으면 다시 세우지 않는다
   useEffect(() => { setGrowth(growth); setCraft(say?.line ?? '', say ?? { words: [], pictureOf: () => null }) }, [key])
-  return <span className={`${css.hero} ${className ?? ''}`} style={style}><LeadPicture pose="idle" alt={alt ?? INTRO_NAME[leadOf(growth)]} className={css.who} /></span>
+  return <span className={`${css.hero} ${className ?? ''}`} style={style}><LeadPicture pose="idle" alt={alt ?? leadName(leadOf(growth))} className={css.who} /></span>
 }

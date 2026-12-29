@@ -15,6 +15,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { kstDayStartOf, metReviewDue, sceneReviewDue, newWordsToday, REVIEW_DAILY_MIN, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
 import { isPreShuffle } from '@/lib/play-content/pre-shuffle'
 import { choiceShuffleSince } from './shuffle-since-server'
+import { loadPlacementSeed, type PlacementSeed } from './start-finder-server'
+import { seededReview } from './start-finder-server'
 import { computeGrowth, independentMonthDays, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
@@ -64,7 +66,11 @@ export function reviewWeek(rows: ReviewRow[], words: Map<string, KidsWord>, now:
  * missing: 코스·판을 못 읽었거나 활동을 찾지 못해(최신 판으로도 살리지 못해) 증거에 넣지 못한 영수증 수(다시 만나기 영수증 포함).
  * 0 이 아니면 낱말 수가 실제보다 작게 계산됐을 수 있다 — 나무가 degraded 로 알린다.
  */
-export async function readPlayWordEvidence(db: SupabaseClient, guardianId: string, childId: string): Promise<{ evidence: WordEvidence[]; sceneEvidence: WordEvidence[]; words: Map<string, KidsWord>; reviews: ReviewRow[]; missing: number }> {
+/**
+ * seed: 시작 정하기로 건너뛴 섬 낱말(start-finder-server) — 그 낱말의 다시 만나기 응답은 코스 영수증이 없어도 증거로 받는다.
+ * 만난 낱말(words)에는 넣지 않는다(배운 낱말로 세지 않는다). 코스로 못 맞춘 다시 만나기 응답이 있을 때만 읽는다.
+ */
+export async function readPlayWordEvidence(db: SupabaseClient, guardianId: string, childId: string): Promise<{ evidence: WordEvidence[]; sceneEvidence: WordEvidence[]; words: Map<string, KidsWord>; reviews: ReviewRow[]; missing: number; seed: PlacementSeed | null }> {
   const [{ rows }, { rows: reviewRows }] = await Promise.all([
     // 같은 시각의 기록도 쪽 경계에서 빠지거나 겹치지 않게 기본 키로 순서를 고정한다
     readNewestRows<ReceiptRow>((from, to) => db.from('play_activity_receipts').select('course_id,revision,activity_id,response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
@@ -96,12 +102,14 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
     evidence.push(...receiptEvidence(activity, row.response, new Date(row.created_at), shuffleSince))
   }
   const sceneEvidence: WordEvidence[] = []
+  const unmatched = reviewRows.filter(row => row.choice !== SCENE_CHOICE.yes && row.choice !== SCENE_CHOICE.no && !words.has(row.word))
+  const seed = unmatched.length ? await loadPlacementSeed(db, guardianId, childId) : null
   for (const row of reviewRows) {
     if (row.choice === SCENE_CHOICE.yes || row.choice === SCENE_CHOICE.no) { sceneEvidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) }); continue }
-    if (words.has(row.word)) evidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) })
+    if (words.has(row.word) || seed?.words.has(row.word.toLowerCase())) evidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) })
     else missing++ // 받을 때는 만난 낱말이었다 — 지금 그 낱말의 코스를 못 읽어 빠진 증거다
   }
-  return { evidence, sceneEvidence, words, reviews: reviewRows.filter(row => !row.choice?.startsWith('scene-')), missing }
+  return { evidence, sceneEvidence, words, reviews: reviewRows.filter(row => !row.choice?.startsWith('scene-')), missing, seed }
 }
 
 type KidsCourse = NonNullable<Awaited<ReturnType<typeof loadKidsCourse>>['course']>
@@ -155,14 +163,20 @@ export async function loadPlayReview(childId: string, now: Date, limit?: number)
     const week = reviewWeek(reviews, words, now)
     const guideRows = await guideMomentsStore(db, guardianId).list(childId).catch(() => [] as GuideMomentsRow[])
     const scenes = await sceneItems(childId, guideRows, sceneEvidence, words, now).catch(() => [] as MetScene[])
-    if (words.size < 3) return { due: [], pool: [], week, scenes }
-    const memories = reviewWords(evidence, now, limit).filter(memory => words.has(memory.word))
-    const due = memories.map(memory => words.get(memory.word)!)
+    // 건너뛴 섬 낱말(M7 17)은 보기 그림 모음(pool)과 다시 만나기 대상에만 더한다 — 만난 낱말(words) · 배운 낱말에는 넣지 않는다.
+    const placement = await loadPlacementSeed(db, guardianId, childId)
+    const reachable = new Map<string, KidsWord>([...placement.words.values()].map(word => [word.word, word]))
+    for (const [key, word] of words) reachable.set(key, word)
+    if (reachable.size < 3) return { due: [], pool: [], week, scenes }
+    const memories = reviewWords(evidence, now, limit).filter(memory => reachable.has(memory.word))
+    const due = memories.map(memory => reachable.get(memory.word)!)
     const choices: Record<string, 2 | 3 | 4> = Object.fromEntries(memories.map(memory => [memory.word, reviewChoiceCount(memory)]))
     // 미리 만난 낱말(3권 이상) — 하루 묶음에 남은 자리만큼 첫 다시 만나기로 올린다(보기 2개, 성공 경험).
     const room = (limit ?? REVIEW_DAILY_MIN) - due.length
     if (room > 0) for (const word of metReviewDue(guideMetReview(guideRows), evidence, new Set(words.keys()), now, room)) { due.push(words.get(word)!); choices[word] = 2 }
-    return { due, pool: [...words.values()], week, choices, scenes }
+    // 시작 정하기로 건너뛴 섬 낱말(M7 17) — 남은 자리만큼 첫 다시 만나기로 올린다(보기 2개). 코스 차례대로, 시작을 정한 날 다음부터.
+    for (const word of seededReview(placement, evidence, words, now, (limit ?? REVIEW_DAILY_MIN) - due.length)) { due.push(word); choices[word.word] = 2 }
+    return { due, pool: [...reachable.values()], week, choices, scenes }
   } catch {
     return { due: [], pool: [], week: [] }
   }

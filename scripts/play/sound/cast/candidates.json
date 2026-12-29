@@ -1,0 +1,1824 @@
+{
+ "made": "2026-12-28 37차 20:00 ② 목소리 후보",
+ "instructions": "Warm, friendly English for young children learning English. Clear and natural, a little slow, not exaggerated.",
+ "lines": [
+  "apple",
+  "moon",
+  "friend",
+  "Look and tap.",
+  "Can you find the red ball?",
+  "The cat sits on the mat.",
+  "Pip runs to the big tree.",
+  "Wow! The little bird can fly!",
+  "It is quiet in the forest at night.",
+  "Where did the rabbit go?"
+ ],
+ "voices": [
+  {
+   "voice": "alloy",
+   "pitch": 140,
+   "range_st": 6.7,
+   "wps_sent": 2.78,
+   "pause": 0.22,
+   "lufs": -20.6,
+   "realtime_ok": true,
+   "realtime_pitch": 162,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 1.25,
+     "speech": 0.4,
+     "wps": 2.5,
+     "pitch": 126,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -24.9
+    },
+    {
+     "text": "moon",
+     "seconds": 0.95,
+     "speech": 0.58,
+     "wps": 1.72,
+     "pitch": 148,
+     "range_st": 2.2,
+     "pauses": [],
+     "lufs": -21
+    },
+    {
+     "text": "friend",
+     "seconds": 1.15,
+     "speech": 0.28,
+     "wps": 3.57,
+     "pitch": 98,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -19.3
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 1.4,
+     "speech": 1.18,
+     "wps": 2.54,
+     "pitch": 157,
+     "range_st": 10.7,
+     "pauses": [
+      0.16,
+      0.12
+     ],
+     "lufs": -21.1
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 2.6,
+     "speech": 1.54,
+     "wps": 3.9,
+     "pitch": 139,
+     "range_st": 3.3,
+     "pauses": [],
+     "lufs": -20.4
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2.3,
+     "speech": 1.98,
+     "wps": 3.03,
+     "pitch": 123,
+     "range_st": 7.1,
+     "pauses": [
+      0.36
+     ],
+     "lufs": -22
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.9,
+     "speech": 2.16,
+     "wps": 2.78,
+     "pitch": 140,
+     "range_st": 6.7,
+     "pauses": [
+      0.4
+     ],
+     "lufs": -21.5
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.25,
+     "speech": 2.52,
+     "wps": 2.38,
+     "pitch": 142,
+     "range_st": 6.1,
+     "pauses": [
+      0.6,
+      0.12
+     ],
+     "lufs": -19.5
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.6,
+     "speech": 3.34,
+     "wps": 2.4,
+     "pitch": 137,
+     "range_st": 7.4,
+     "pauses": [
+      0.22,
+      0.26,
+      0.14,
+      0.24,
+      0.12
+     ],
+     "lufs": -20.6
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 2.8,
+     "speech": 1.56,
+     "wps": 3.21,
+     "pitch": 142,
+     "range_st": 5.6,
+     "pauses": [],
+     "lufs": -17.8
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.85,
+    "speech": 1.46,
+    "wps": 2.05,
+    "pitch": 162,
+    "range_st": 12.8,
+    "pauses": [
+     0.5
+    ],
+    "lufs": -20.3
+   }
+  },
+  {
+   "voice": "ash",
+   "pitch": 119,
+   "range_st": 8.3,
+   "wps_sent": 2.7,
+   "pause": 0.2,
+   "lufs": -23,
+   "realtime_ok": true,
+   "realtime_pitch": 121,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 1.9,
+     "speech": 0.5,
+     "wps": 2,
+     "pitch": 86,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -26
+    },
+    {
+     "text": "moon",
+     "seconds": 1.25,
+     "speech": 0.7,
+     "wps": 1.43,
+     "pitch": 120,
+     "range_st": 4.5,
+     "pauses": [],
+     "lufs": -22.9
+    },
+    {
+     "text": "friend",
+     "seconds": 1.25,
+     "speech": 0.62,
+     "wps": 1.61,
+     "pitch": 107,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -28.9
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 2.8,
+     "speech": 1.72,
+     "wps": 1.74,
+     "pitch": 102,
+     "range_st": 8.3,
+     "pauses": [
+      0.56
+     ],
+     "lufs": -26.2
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 2.85,
+     "speech": 1.66,
+     "wps": 3.61,
+     "pitch": 119,
+     "range_st": 7.2,
+     "pauses": [],
+     "lufs": -24.9
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2.45,
+     "speech": 2.14,
+     "wps": 2.8,
+     "pitch": 109,
+     "range_st": 9.1,
+     "pauses": [
+      0.32
+     ],
+     "lufs": -22.6
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.95,
+     "speech": 2.22,
+     "wps": 2.7,
+     "pitch": 119,
+     "range_st": 9.6,
+     "pauses": [
+      0.18
+     ],
+     "lufs": -23
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.75,
+     "speech": 3.02,
+     "wps": 1.99,
+     "pitch": 139,
+     "range_st": 8.3,
+     "pauses": [
+      0.36
+     ],
+     "lufs": -21.5
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.5,
+     "speech": 3.04,
+     "wps": 2.63,
+     "pitch": 100,
+     "range_st": 4,
+     "pauses": [
+      0.16,
+      0.2,
+      0.14
+     ],
+     "lufs": -26.7
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 1.95,
+     "speech": 1.46,
+     "wps": 3.42,
+     "pitch": 141,
+     "range_st": 7.8,
+     "pauses": [],
+     "lufs": -21.9
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.85,
+    "speech": 1.36,
+    "wps": 2.21,
+    "pitch": 121,
+    "range_st": 11,
+    "pauses": [
+     0.12,
+     0.36
+    ],
+    "lufs": -25.6
+   }
+  },
+  {
+   "voice": "ballad",
+   "pitch": 175,
+   "range_st": 10.5,
+   "wps_sent": 2.56,
+   "pause": 0.18,
+   "lufs": -25.8,
+   "realtime_ok": true,
+   "realtime_pitch": 148,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 1.35,
+     "speech": 0.44,
+     "wps": 2.27,
+     "pitch": 239,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -25.7
+    },
+    {
+     "text": "moon",
+     "seconds": 1.8,
+     "speech": 0.7,
+     "wps": 1.43,
+     "pitch": 195,
+     "range_st": 3.1,
+     "pauses": [],
+     "lufs": -23.1
+    },
+    {
+     "text": "friend",
+     "seconds": 1.15,
+     "speech": 0.58,
+     "wps": 1.72,
+     "pitch": 143,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -32.5
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 2.9,
+     "speech": 1.98,
+     "wps": 1.52,
+     "pitch": 246,
+     "range_st": 2.4,
+     "pauses": [
+      0.56,
+      0.32,
+      0.14
+     ],
+     "lufs": -24.5
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 3.55,
+     "speech": 2.34,
+     "wps": 2.56,
+     "pitch": 164,
+     "range_st": 11.1,
+     "pauses": [
+      0.12,
+      0.32
+     ],
+     "lufs": -26.4
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 3.4,
+     "speech": 2.58,
+     "wps": 2.33,
+     "pitch": 167,
+     "range_st": 5.8,
+     "pauses": [
+      0.12,
+      0.42,
+      0.14,
+      0.14
+     ],
+     "lufs": -25.8
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.5,
+     "speech": 1.84,
+     "wps": 3.26,
+     "pitch": 196,
+     "range_st": 10.5,
+     "pauses": [
+      0.2
+     ],
+     "lufs": -28.1
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.95,
+     "speech": 3.26,
+     "wps": 1.84,
+     "pitch": 149,
+     "range_st": 14.8,
+     "pauses": [
+      0.66,
+      0.34,
+      0.12
+     ],
+     "lufs": -22.9
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.7,
+     "speech": 3.04,
+     "wps": 2.63,
+     "pitch": 155,
+     "range_st": 9.9,
+     "pauses": [
+      0.4,
+      0.18,
+      0.16
+     ],
+     "lufs": -27.5
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 2.4,
+     "speech": 1.8,
+     "wps": 2.78,
+     "pitch": 175,
+     "range_st": 15.4,
+     "pauses": [
+      0.12
+     ],
+     "lufs": -27
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 2.05,
+    "speech": 1.58,
+    "wps": 1.9,
+    "pitch": 148,
+    "range_st": 21,
+    "pauses": [
+     0.52,
+     0.3
+    ],
+    "lufs": -28.5
+   }
+  },
+  {
+   "voice": "coral",
+   "pitch": 195,
+   "range_st": 6.5,
+   "wps_sent": 2.72,
+   "pause": 0.16,
+   "lufs": -28.7,
+   "realtime_ok": true,
+   "realtime_pitch": 259,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 0.8,
+     "speech": 0.46,
+     "wps": 2.17,
+     "pitch": 231,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -28.7
+    },
+    {
+     "text": "moon",
+     "seconds": 1.15,
+     "speech": 0.48,
+     "wps": 2.08,
+     "pitch": null,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -28.1
+    },
+    {
+     "text": "friend",
+     "seconds": 1.95,
+     "speech": 1.04,
+     "wps": 0.96,
+     "pitch": 204,
+     "range_st": 1.8,
+     "pauses": [],
+     "lufs": -32.1
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 2.05,
+     "speech": 1.3,
+     "wps": 2.31,
+     "pitch": 195,
+     "range_st": 11.8,
+     "pauses": [
+      0.12,
+      0.48
+     ],
+     "lufs": -29.5
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 3.05,
+     "speech": 1.86,
+     "wps": 3.23,
+     "pitch": 173,
+     "range_st": 6.5,
+     "pauses": [
+      0.16
+     ],
+     "lufs": -30.4
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2.85,
+     "speech": 2.42,
+     "wps": 2.48,
+     "pitch": 179,
+     "range_st": 3.7,
+     "pauses": [
+      0.3,
+      0.24,
+      0.14
+     ],
+     "lufs": -29.1
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.4,
+     "speech": 1.98,
+     "wps": 3.03,
+     "pitch": 218,
+     "range_st": 6.4,
+     "pauses": [
+      0.36
+     ],
+     "lufs": -26.2
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.1,
+     "speech": 2.64,
+     "wps": 2.27,
+     "pitch": 248,
+     "range_st": 10.3,
+     "pauses": [
+      0.4,
+      0.14
+     ],
+     "lufs": -26.9
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.5,
+     "speech": 2.7,
+     "wps": 2.96,
+     "pitch": 187,
+     "range_st": 2.5,
+     "pauses": [
+      0.12,
+      0.16,
+      0.12
+     ],
+     "lufs": -30.9
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 2.3,
+     "speech": 1.84,
+     "wps": 2.72,
+     "pitch": 192,
+     "range_st": 7,
+     "pauses": [
+      0.14
+     ],
+     "lufs": -28.6
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.3,
+    "speech": 1.04,
+    "wps": 2.88,
+    "pitch": 259,
+    "range_st": 6.9,
+    "pauses": [
+     0.12,
+     0.12
+    ],
+    "lufs": -29
+   }
+  },
+  {
+   "voice": "echo",
+   "pitch": 125,
+   "range_st": 9.8,
+   "wps_sent": 2.63,
+   "pause": 0.3,
+   "lufs": -20.6,
+   "realtime_ok": true,
+   "realtime_pitch": 157,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 2.05,
+     "speech": 0.38,
+     "wps": 2.63,
+     "pitch": 108,
+     "range_st": 4.5,
+     "pauses": [],
+     "lufs": -24.3
+    },
+    {
+     "text": "moon",
+     "seconds": 1.5,
+     "speech": 0.6,
+     "wps": 1.67,
+     "pitch": 119,
+     "range_st": 3.3,
+     "pauses": [],
+     "lufs": -20.6
+    },
+    {
+     "text": "friend",
+     "seconds": 2.45,
+     "speech": 0.34,
+     "wps": 2.94,
+     "pitch": 107,
+     "range_st": 9.5,
+     "pauses": [],
+     "lufs": -19.2
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 1.8,
+     "speech": 1.34,
+     "wps": 2.24,
+     "pitch": 132,
+     "range_st": 9.8,
+     "pauses": [
+      0.52
+     ],
+     "lufs": -22
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 4.2,
+     "speech": 2.58,
+     "wps": 2.33,
+     "pitch": 140,
+     "range_st": 11.3,
+     "pauses": [
+      0.18
+     ],
+     "lufs": -18.7
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2.75,
+     "speech": 2.28,
+     "wps": 2.63,
+     "pitch": 103,
+     "range_st": 10.7,
+     "pauses": [
+      0.3,
+      0.3
+     ],
+     "lufs": -21.8
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.3,
+     "speech": 2.1,
+     "wps": 2.86,
+     "pitch": 154,
+     "range_st": 4.3,
+     "pauses": [
+      0.5
+     ],
+     "lufs": -21.2
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.2,
+     "speech": 2.52,
+     "wps": 2.38,
+     "pitch": 125,
+     "range_st": 8.4,
+     "pauses": [
+      0.58,
+      0.16
+     ],
+     "lufs": -20.4
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.1,
+     "speech": 2.24,
+     "wps": 3.57,
+     "pitch": 108,
+     "range_st": 9.9,
+     "pauses": [
+      0.16,
+      0.12,
+      0.14
+     ],
+     "lufs": -22.2
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 2.55,
+     "speech": 1.64,
+     "wps": 3.05,
+     "pitch": 147,
+     "range_st": 12.9,
+     "pauses": [],
+     "lufs": -20.1
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.55,
+    "speech": 1.32,
+    "wps": 2.27,
+    "pitch": 157,
+    "range_st": 18.3,
+    "pauses": [
+     0.4
+    ],
+    "lufs": -25.6
+   }
+  },
+  {
+   "voice": "fable",
+   "pitch": 129,
+   "range_st": 8.6,
+   "wps_sent": 3.09,
+   "pause": 0.22,
+   "lufs": -24.9,
+   "realtime_ok": false,
+   "realtime_pitch": null,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 0.85,
+     "speech": 0.4,
+     "wps": 2.5,
+     "pitch": 195,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -24.4
+    },
+    {
+     "text": "moon",
+     "seconds": 1.3,
+     "speech": 0.58,
+     "wps": 1.72,
+     "pitch": 129,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -25.9
+    },
+    {
+     "text": "friend",
+     "seconds": 2.15,
+     "speech": 0.3,
+     "wps": 3.33,
+     "pitch": 107,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -21.3
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 2.3,
+     "speech": 2,
+     "wps": 1.5,
+     "pitch": 110,
+     "range_st": 9.3,
+     "pauses": [
+      0.66,
+      0.16
+     ],
+     "lufs": -27.6
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 3.15,
+     "speech": 1.94,
+     "wps": 3.09,
+     "pitch": 131,
+     "range_st": 8.7,
+     "pauses": [
+      0.16
+     ],
+     "lufs": -24.9
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2.6,
+     "speech": 1.92,
+     "wps": 3.13,
+     "pitch": 126,
+     "range_st": 8.5,
+     "pauses": [
+      0.26,
+      0.12
+     ],
+     "lufs": -21.6
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.8,
+     "speech": 1.92,
+     "wps": 3.13,
+     "pitch": 126,
+     "range_st": 8,
+     "pauses": [
+      0.22
+     ],
+     "lufs": -25.8
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.25,
+     "speech": 2.58,
+     "wps": 2.33,
+     "pitch": 131,
+     "range_st": 9.4,
+     "pauses": [
+      0.56,
+      0.14
+     ],
+     "lufs": -25.6
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 4.85,
+     "speech": 2.78,
+     "wps": 2.88,
+     "pitch": 126,
+     "range_st": 8.6,
+     "pauses": [
+      0.24,
+      0.12,
+      0.22
+     ],
+     "lufs": -25.8
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 1.6,
+     "speech": 1.24,
+     "wps": 4.03,
+     "pitch": 129,
+     "range_st": 7.9,
+     "pauses": [],
+     "lufs": -24.9
+    }
+   ],
+   "realtime": {
+    "ok": false,
+    "error": "realtime error invalid_value Invalid value: 'fable'. Supported values are: 'alloy', 'ash', 'ballad', 'coral', 'echo', 's"
+   }
+  },
+  {
+   "voice": "nova",
+   "pitch": 176,
+   "range_st": 10.9,
+   "wps_sent": 3.2,
+   "pause": 0.14,
+   "lufs": -19.8,
+   "realtime_ok": false,
+   "realtime_pitch": null,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 1.35,
+     "speech": 0.36,
+     "wps": 2.78,
+     "pitch": 167,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -20.8
+    },
+    {
+     "text": "moon",
+     "seconds": 1.65,
+     "speech": 0.54,
+     "wps": 1.85,
+     "pitch": 176,
+     "range_st": 5.6,
+     "pauses": [],
+     "lufs": -19.8
+    },
+    {
+     "text": "friend",
+     "seconds": 1.75,
+     "speech": 0.38,
+     "wps": 2.63,
+     "pitch": 253,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -18.6
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 1.65,
+     "speech": 1.26,
+     "wps": 2.38,
+     "pitch": 176,
+     "range_st": 12,
+     "pauses": [
+      0.38
+     ],
+     "lufs": -22.2
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 2.25,
+     "speech": 1.48,
+     "wps": 4.05,
+     "pitch": 161,
+     "range_st": 6.1,
+     "pauses": [],
+     "lufs": -20.2
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2.65,
+     "speech": 1.74,
+     "wps": 3.45,
+     "pitch": 158,
+     "range_st": 5.6,
+     "pauses": [
+      0.12
+     ],
+     "lufs": -19.7
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.15,
+     "speech": 2,
+     "wps": 3,
+     "pitch": 194,
+     "range_st": 10.9,
+     "pauses": [
+      0.14,
+      0.12
+     ],
+     "lufs": -20.7
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.55,
+     "speech": 2.44,
+     "wps": 2.46,
+     "pitch": 193,
+     "range_st": 11.9,
+     "pauses": [
+      0.22,
+      0.16
+     ],
+     "lufs": -17.6
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.35,
+     "speech": 2.5,
+     "wps": 3.2,
+     "pitch": 147,
+     "range_st": 6.5,
+     "pauses": [
+      0.14,
+      0.14,
+      0.3,
+      0.14
+     ],
+     "lufs": -21.7
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 1.75,
+     "speech": 1.34,
+     "wps": 3.73,
+     "pitch": 182,
+     "range_st": 11.1,
+     "pauses": [
+      0.12
+     ],
+     "lufs": -19
+    }
+   ],
+   "realtime": {
+    "ok": false,
+    "error": "realtime error invalid_value Invalid value: 'nova'. Supported values are: 'alloy', 'ash', 'ballad', 'coral', 'echo', 'sa"
+   }
+  },
+  {
+   "voice": "onyx",
+   "pitch": 94,
+   "range_st": 4.2,
+   "wps_sent": 3.23,
+   "pause": 0.4,
+   "lufs": -23.2,
+   "realtime_ok": false,
+   "realtime_pitch": null,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 1.05,
+     "speech": 0.42,
+     "wps": 2.38,
+     "pitch": 94,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -24.9
+    },
+    {
+     "text": "moon",
+     "seconds": 1,
+     "speech": 0.6,
+     "wps": 1.67,
+     "pitch": 94,
+     "range_st": 1.6,
+     "pauses": [],
+     "lufs": -22.6
+    },
+    {
+     "text": "friend",
+     "seconds": 1.7,
+     "speech": 0.44,
+     "wps": 2.27,
+     "pitch": 99,
+     "range_st": 4.3,
+     "pauses": [],
+     "lufs": -23.8
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 2.5,
+     "speech": 1.62,
+     "wps": 1.85,
+     "pitch": 104,
+     "range_st": 5.8,
+     "pauses": [
+      0.62
+     ],
+     "lufs": -23
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 3.15,
+     "speech": 1.86,
+     "wps": 3.23,
+     "pitch": 94,
+     "range_st": 3,
+     "pauses": [],
+     "lufs": -23.4
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2,
+     "speech": 1.64,
+     "wps": 3.66,
+     "pitch": 89,
+     "range_st": 3.4,
+     "pauses": [
+      0.24
+     ],
+     "lufs": -23.2
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.25,
+     "speech": 1.84,
+     "wps": 3.26,
+     "pitch": 91,
+     "range_st": 7.2,
+     "pauses": [
+      0.2
+     ],
+     "lufs": -24.4
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.55,
+     "speech": 2.6,
+     "wps": 2.31,
+     "pitch": 93,
+     "range_st": 4.7,
+     "pauses": [
+      0.66
+     ],
+     "lufs": -22.2
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.4,
+     "speech": 2.82,
+     "wps": 2.84,
+     "pitch": 88,
+     "range_st": 3.6,
+     "pauses": [
+      0.14,
+      0.4
+     ],
+     "lufs": -26.4
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 1.85,
+     "speech": 1.38,
+     "wps": 3.62,
+     "pitch": 96,
+     "range_st": 4.2,
+     "pauses": [],
+     "lufs": -22
+    }
+   ],
+   "realtime": {
+    "ok": false,
+    "error": "realtime error invalid_value Invalid value: 'onyx'. Supported values are: 'alloy', 'ash', 'ballad', 'coral', 'echo', 'sa"
+   }
+  },
+  {
+   "voice": "sage",
+   "pitch": 190,
+   "range_st": 5.6,
+   "wps_sent": 2.4,
+   "pause": 0.18,
+   "lufs": -33.3,
+   "realtime_ok": true,
+   "realtime_pitch": 217,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 1.25,
+     "speech": 0.54,
+     "wps": 1.85,
+     "pitch": 206,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -32.4
+    },
+    {
+     "text": "moon",
+     "seconds": 1.75,
+     "speech": 0.7,
+     "wps": 1.43,
+     "pitch": 190,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -29.2
+    },
+    {
+     "text": "friend",
+     "seconds": 1.95,
+     "speech": 0.44,
+     "wps": 2.27,
+     "pitch": 300,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -35.9
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 2.25,
+     "speech": 1.72,
+     "wps": 1.74,
+     "pitch": null,
+     "range_st": null,
+     "pauses": [
+      0.46,
+      0.12
+     ],
+     "lufs": -38.5
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 3.15,
+     "speech": 2.48,
+     "wps": 2.42,
+     "pitch": 163,
+     "range_st": 4.7,
+     "pauses": [
+      0.18
+     ],
+     "lufs": -33.6
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 3.3,
+     "speech": 2.6,
+     "wps": 2.31,
+     "pitch": 182,
+     "range_st": 5.6,
+     "pauses": [
+      0.12,
+      0.18,
+      0.14
+     ],
+     "lufs": -23.2
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 3.2,
+     "speech": 2.12,
+     "wps": 2.83,
+     "pitch": null,
+     "range_st": null,
+     "pauses": [
+      0.18
+     ],
+     "lufs": -36.6
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.6,
+     "speech": 2.94,
+     "wps": 2.04,
+     "pitch": 205,
+     "range_st": 7.8,
+     "pauses": [
+      0.58,
+      0.4
+     ],
+     "lufs": -31.1
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.85,
+     "speech": 3.28,
+     "wps": 2.44,
+     "pitch": null,
+     "range_st": null,
+     "pauses": [
+      0.14,
+      0.34
+     ],
+     "lufs": -33.3
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 2.65,
+     "speech": 2.08,
+     "wps": 2.4,
+     "pitch": 169,
+     "range_st": null,
+     "pauses": [
+      0.12
+     ],
+     "lufs": -36.6
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.7,
+    "speech": 1.4,
+    "wps": 2.14,
+    "pitch": 217,
+    "range_st": null,
+    "pauses": [
+     0.12,
+     0.26
+    ],
+    "lufs": -37.5
+   }
+  },
+  {
+   "voice": "shimmer",
+   "pitch": 149,
+   "range_st": 4.6,
+   "wps_sent": 2.73,
+   "pause": 0.22,
+   "lufs": -22.6,
+   "realtime_ok": true,
+   "realtime_pitch": 196,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 0.8,
+     "speech": 0.4,
+     "wps": 2.5,
+     "pitch": 135,
+     "range_st": 2.9,
+     "pauses": [],
+     "lufs": -23.7
+    },
+    {
+     "text": "moon",
+     "seconds": 0.8,
+     "speech": 0.62,
+     "wps": 1.61,
+     "pitch": 163,
+     "range_st": 3.5,
+     "pauses": [],
+     "lufs": -20
+    },
+    {
+     "text": "friend",
+     "seconds": 1.25,
+     "speech": 0.5,
+     "wps": 2,
+     "pitch": 172,
+     "range_st": 4.6,
+     "pauses": [],
+     "lufs": -23
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 1.75,
+     "speech": 1.26,
+     "wps": 2.38,
+     "pitch": 158,
+     "range_st": 7.9,
+     "pauses": [
+      0.34
+     ],
+     "lufs": -23.5
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 2.45,
+     "speech": 2.08,
+     "wps": 2.88,
+     "pitch": 147,
+     "range_st": 3.2,
+     "pauses": [
+      0.12
+     ],
+     "lufs": -23.2
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2.85,
+     "speech": 2.2,
+     "wps": 2.73,
+     "pitch": 152,
+     "range_st": 3.6,
+     "pauses": [
+      0.36,
+      0.22
+     ],
+     "lufs": -21
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 3.4,
+     "speech": 2.82,
+     "wps": 2.13,
+     "pitch": 144,
+     "range_st": 5.1,
+     "pauses": [
+      0.56,
+      0.22,
+      0.32
+     ],
+     "lufs": -22.6
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 2.8,
+     "speech": 2.64,
+     "wps": 2.27,
+     "pitch": 148,
+     "range_st": 6.4,
+     "pauses": [
+      0.72,
+      0.12
+     ],
+     "lufs": -19.5
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.95,
+     "speech": 2.32,
+     "wps": 3.45,
+     "pitch": 146,
+     "range_st": 3.9,
+     "pauses": [
+      0.18,
+      0.14
+     ],
+     "lufs": -21.1
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 2.3,
+     "speech": 1.64,
+     "wps": 3.05,
+     "pitch": 149,
+     "range_st": 9.2,
+     "pauses": [],
+     "lufs": -23
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.45,
+    "speech": 1.08,
+    "wps": 2.78,
+    "pitch": 196,
+    "range_st": 6.9,
+    "pauses": [
+     0.28
+    ],
+    "lufs": -20.6
+   }
+  },
+  {
+   "voice": "verse",
+   "pitch": 140,
+   "range_st": 6.6,
+   "wps_sent": 2.37,
+   "pause": 0.24,
+   "lufs": -26.2,
+   "realtime_ok": true,
+   "realtime_pitch": 197,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 0.95,
+     "speech": 0.44,
+     "wps": 2.27,
+     "pitch": 140,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -27.9
+    },
+    {
+     "text": "moon",
+     "seconds": 1.8,
+     "speech": 0.6,
+     "wps": 1.67,
+     "pitch": 135,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -27
+    },
+    {
+     "text": "friend",
+     "seconds": 2.2,
+     "speech": 0.44,
+     "wps": 2.27,
+     "pitch": 127,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -28.8
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 3.6,
+     "speech": 1.78,
+     "wps": 1.69,
+     "pitch": 143,
+     "range_st": 11.3,
+     "pauses": [
+      0.42,
+      0.12
+     ],
+     "lufs": -27
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 4.25,
+     "speech": 2.32,
+     "wps": 2.59,
+     "pitch": 136,
+     "range_st": 4.6,
+     "pauses": [
+      0.22
+     ],
+     "lufs": -26.1
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 4.05,
+     "speech": 2.94,
+     "wps": 2.04,
+     "pitch": 136,
+     "range_st": 4.5,
+     "pauses": [
+      0.24,
+      0.32
+     ],
+     "lufs": -22.8
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 3,
+     "speech": 2,
+     "wps": 3,
+     "pitch": 152,
+     "range_st": 6.7,
+     "pauses": [
+      0.2
+     ],
+     "lufs": -29.2
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 4.25,
+     "speech": 3.14,
+     "wps": 1.91,
+     "pitch": 145,
+     "range_st": 8.9,
+     "pauses": [
+      0.48,
+      0.32,
+      0.16
+     ],
+     "lufs": -21.2
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.8,
+     "speech": 3.38,
+     "wps": 2.37,
+     "pitch": 133,
+     "range_st": 4.9,
+     "pauses": [
+      0.3,
+      0.24
+     ],
+     "lufs": -26.2
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 2.45,
+     "speech": 1.88,
+     "wps": 2.66,
+     "pitch": 162,
+     "range_st": 6.6,
+     "pauses": [],
+     "lufs": -24.8
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.45,
+    "speech": 1.14,
+    "wps": 2.63,
+    "pitch": 197,
+    "range_st": 6.8,
+    "pauses": [
+     0.14
+    ],
+    "lufs": -25.5
+   }
+  },
+  {
+   "voice": "marin",
+   "pitch": 213,
+   "range_st": 7.5,
+   "wps_sent": 3.09,
+   "pause": 0.14,
+   "lufs": -22.4,
+   "realtime_ok": true,
+   "realtime_pitch": 202,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 1.1,
+     "speech": 0.42,
+     "wps": 2.38,
+     "pitch": 172,
+     "range_st": 3.2,
+     "pauses": [],
+     "lufs": -25.5
+    },
+    {
+     "text": "moon",
+     "seconds": 1.05,
+     "speech": 0.6,
+     "wps": 1.67,
+     "pitch": 213,
+     "range_st": 5.5,
+     "pauses": [],
+     "lufs": -21.8
+    },
+    {
+     "text": "friend",
+     "seconds": 1,
+     "speech": 0.52,
+     "wps": 1.92,
+     "pitch": 215,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -23.2
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 1.55,
+     "speech": 1.16,
+     "wps": 2.59,
+     "pitch": 208,
+     "range_st": 9.2,
+     "pauses": [
+      0.32
+     ],
+     "lufs": -23.6
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 2.5,
+     "speech": 1.94,
+     "wps": 3.09,
+     "pitch": 115,
+     "range_st": 6.3,
+     "pauses": [],
+     "lufs": -23.8
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 2.75,
+     "speech": 1.94,
+     "wps": 3.09,
+     "pitch": 227,
+     "range_st": 7.5,
+     "pauses": [
+      0.24,
+      0.12
+     ],
+     "lufs": -21.7
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.3,
+     "speech": 1.72,
+     "wps": 3.49,
+     "pitch": 222,
+     "range_st": 12.1,
+     "pauses": [
+      0.12
+     ],
+     "lufs": -21.4
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3.25,
+     "speech": 2.38,
+     "wps": 2.52,
+     "pitch": 255,
+     "range_st": 10.8,
+     "pauses": [
+      0.24,
+      0.12
+     ],
+     "lufs": -20.1
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3,
+     "speech": 2.58,
+     "wps": 3.1,
+     "pitch": 193,
+     "range_st": 6.7,
+     "pauses": [
+      0.14
+     ],
+     "lufs": -22.4
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 2.35,
+     "speech": 1.88,
+     "wps": 2.66,
+     "pitch": 181,
+     "range_st": 8.5,
+     "pauses": [],
+     "lufs": -23.4
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.5,
+    "speech": 0.9,
+    "wps": 3.33,
+    "pitch": 202,
+    "range_st": 17.7,
+    "pauses": [
+     0.18
+    ],
+    "lufs": -23.3
+   }
+  },
+  {
+   "voice": "cedar",
+   "pitch": 154,
+   "range_st": 8.8,
+   "wps_sent": 2.94,
+   "pause": 0.34,
+   "lufs": -22.6,
+   "realtime_ok": true,
+   "realtime_pitch": 142,
+   "rows": [
+    {
+     "text": "apple",
+     "seconds": 0.85,
+     "speech": 0.32,
+     "wps": 3.13,
+     "pitch": 131,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -24.9
+    },
+    {
+     "text": "moon",
+     "seconds": 1.2,
+     "speech": 0.62,
+     "wps": 1.61,
+     "pitch": 133,
+     "range_st": 4.9,
+     "pauses": [],
+     "lufs": -22.3
+    },
+    {
+     "text": "friend",
+     "seconds": 1.2,
+     "speech": 0.4,
+     "wps": 2.5,
+     "pitch": 186,
+     "range_st": null,
+     "pauses": [],
+     "lufs": -19
+    },
+    {
+     "text": "Look and tap.",
+     "seconds": 1.6,
+     "speech": 1.28,
+     "wps": 2.34,
+     "pitch": 154,
+     "range_st": 8.8,
+     "pauses": [
+      0.56
+     ],
+     "lufs": -22.6
+    },
+    {
+     "text": "Can you find the red ball?",
+     "seconds": 2.85,
+     "speech": 2.68,
+     "wps": 2.24,
+     "pitch": 135,
+     "range_st": 9.7,
+     "pauses": [
+      0.12,
+      0.26,
+      0.34
+     ],
+     "lufs": -23.1
+    },
+    {
+     "text": "The cat sits on the mat.",
+     "seconds": 1.95,
+     "speech": 1.58,
+     "wps": 3.8,
+     "pitch": 163,
+     "range_st": 6.1,
+     "pauses": [
+      0.2
+     ],
+     "lufs": -21
+    },
+    {
+     "text": "Pip runs to the big tree.",
+     "seconds": 2.5,
+     "speech": 1.78,
+     "wps": 3.37,
+     "pitch": 193,
+     "range_st": 9.9,
+     "pauses": [
+      0.4
+     ],
+     "lufs": -22.7
+    },
+    {
+     "text": "Wow! The little bird can fly!",
+     "seconds": 3,
+     "speech": 2.16,
+     "wps": 2.78,
+     "pitch": 181,
+     "range_st": 8.1,
+     "pauses": [
+      0.4
+     ],
+     "lufs": -22.7
+    },
+    {
+     "text": "It is quiet in the forest at night.",
+     "seconds": 3.35,
+     "speech": 2.72,
+     "wps": 2.94,
+     "pitch": 143,
+     "range_st": 6.3,
+     "pauses": [
+      0.38,
+      0.12,
+      0.26
+     ],
+     "lufs": -24.8
+    },
+    {
+     "text": "Where did the rabbit go?",
+     "seconds": 1.75,
+     "speech": 1.28,
+     "wps": 3.91,
+     "pitch": 134,
+     "range_st": 13,
+     "pauses": [],
+     "lufs": -20.9
+    }
+   ],
+   "realtime": {
+    "ok": true,
+    "seconds": 1.25,
+    "speech": 0.74,
+    "wps": 4.05,
+    "pitch": 142,
+    "range_st": null,
+    "pauses": [
+     0.2
+    ],
+    "lufs": -23.2
+   }
+  }
+ ]
+}

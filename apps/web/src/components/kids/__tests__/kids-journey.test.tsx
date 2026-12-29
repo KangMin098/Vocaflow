@@ -166,24 +166,23 @@ describe('Kids island journey', () => {
     expect(host.querySelector('.kids-adult-dialog')).toBeNull()
   })
 
-  it('shows playback only for the exact instruction source and clears it on end or other audio', async () => {
+  // 59차: 한국어 안내 녹음(instructionAudio)은 틀지 않는다 — 그 소리가 나도 「말하는 중」이라 하지 않는다(영어 한마디 클립이 올 때만).
+  it('never claims playback for the Korean instruction recording and clears on end or other audio', async () => {
     const distinct = { ...course, activities: course.activities.map(activity => ({ ...activity, instructionAudio: `/instruction-${activity.id}.wav` })) }
     await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio="/instruction-repeat.wav" />)
     const nodes = () => [...host.querySelectorAll<HTMLButtonElement>('.kids-journey-node')]
-    expect(nodes().map(node => node.dataset.speaking)).toEqual(['false', 'false', 'false', 'true', 'false'])
+    expect(nodes().map(node => node.dataset.speaking)).toEqual(['false', 'false', 'false', 'false', 'false'])
     expect(nodes()[1].getAttribute('aria-current')).toBe('step')
-    await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio="/instruction-listen.wav" />)
-    expect(nodes().map(node => node.dataset.speaking)).toEqual(['true', 'false', 'false', 'false', 'false'])
     for (const playingAudio of [null, '/welcome.wav', undefined]) {
       await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio={playingAudio} />)
       expect(host.querySelector('[data-speaking="true"]')).toBeNull()
     }
   })
-  it('plays an upcoming instruction without claiming playback, moving the cursor or awarding completion', async () => {
+  it('taps an upcoming stop without playing Korean audio, moving the cursor or awarding completion', async () => {
     const distinct = { ...course, activities: course.activities.map(activity => ({ ...activity, instructionAudio: `/instruction-${activity.id}.wav` })) }
     await render(<KidsJourney course={distinct} cursor={2} known play={mocks.play} />)
     await click('Read, hear how to play')
-    expect(mocks.play).toHaveBeenCalledWith('/instruction-book.wav')
+    expect(mocks.play).not.toHaveBeenCalledWith('/instruction-book.wav')
     expect(host.querySelector('[data-speaking="true"]')).toBeNull()
     expect([...host.querySelectorAll('.kids-journey-stop')].map(stop => stop.getAttribute('data-state'))).toEqual(['done', 'done', 'current', 'upcoming', 'upcoming'])
     expect(host.querySelector('[aria-current="step"]')?.getAttribute('aria-label')).toBe('First sound, up next, hear how to play')
@@ -212,7 +211,7 @@ describe('Kids island journey', () => {
     let finish!: () => void
     const save = vi.fn(() => new Promise<void>(resolve => { finish = resolve }))
     await render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={save} />)
-    await click('안내 듣고 활동 시작'); await click('해'); await click('다음 활동')
+    await click('안내 듣고 활동 시작'); await click('해'); await click('Next activity')
     await render(<KidsCoursePlayer course={{ ...course, id: 'new-course' }} initialProgress={2} onProgress={vi.fn()} />)
     await act(async () => finish())
     expect(host.querySelector('.kids-progress')?.getAttribute('aria-label')).toBe('Activity 3 of 5')
@@ -224,7 +223,7 @@ describe('Kids island journey', () => {
     await render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={save} />)
     await click('안내 듣고 활동 시작')
     await click('해')
-    await click('다음 활동')
+    await click('Next activity')
     expect(host.querySelector('.kids-progress')?.getAttribute('aria-label')).toBe('Activity 1 of 5')
     // 한국어 room-error 녹음을 자동으로 틀지 않는다 — 영어 한마디 try-again 녹음이 없으면 조용히, 동그란 화살표 그림으로 알린다
     expect(mocks.play).not.toHaveBeenCalledWith('/kids/media/curriculum/room-error.wav')
@@ -310,7 +309,7 @@ describe('Kids island journey', () => {
     expect(host.querySelector('dialog[aria-label="Read the book again"]')).not.toBeNull()
     await click('sun 듣기')
     expect(mocks.play).toHaveBeenCalledWith(audio)
-    await click('다음 활동')
+    await click('Next activity')
     expect(host.querySelector('dialog[aria-label="Read the book again"]')).toBeNull()
     expect(host.querySelector('.kids-reward-stars')?.getAttribute('data-earned')).toBe('3')
     expect(storage).not.toHaveBeenCalled()
@@ -332,7 +331,7 @@ describe('Kids island journey', () => {
     const storage = vi.spyOn(Storage.prototype, 'setItem')
     await render(<KidsHome availability={availability} initialProgress={2} />)
     await click('그림책 다시 읽기')
-    await click('다음 활동')
+    await click('Next activity')
     expect(host.querySelector('dialog[aria-label="Read the book again"]')).toBeNull()
     expect(host.querySelectorAll('.kids-journey-stop[data-state="done"]')).toHaveLength(2)
     expect(host.querySelector('.kids-reward-stars')?.getAttribute('data-earned')).toBe('0')

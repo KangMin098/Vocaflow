@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Heart, Mic, Square, Trash2 } from 'lucide-react'
 import { useVoiceRecorder } from './useVoiceRecorder'
+import { DeviceVoicesLocked, deviceVoicesLocked } from '@/lib/play-guardian/voice-lock'
 
 export const PRAISE_MAX_MS = 10_000
 export interface PraiseClip { childId: string; createdAt: number; blob: Blob }
@@ -23,10 +24,11 @@ async function run<T>(mode: IDBTransactionMode, act: (store: IDBObjectStore) => 
   try { return await new Promise<T>((resolve, reject) => { const request = act(db.transaction('praise', mode).objectStore('praise')); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error) }) }
   finally { db.close() }
 }
+/** 로그아웃 뒤 잠긴 보관함(R64 검수 02)에서는 읽기 비어 있음 · 쓰기/지우기 거절. */
 export const praiseStore: PraiseStore = {
-  read: async childId => { const clip = await run<PraiseClip | undefined>('readonly', store => store.get(childId)); return clip && clip.blob instanceof Blob && clip.blob.type.startsWith('audio/') ? clip : null },
-  write: async clip => { await run('readwrite', store => store.put(clip)) },
-  remove: async childId => { await run('readwrite', store => store.delete(childId)) },
+  read: async childId => { if (deviceVoicesLocked()) return null; const clip = await run<PraiseClip | undefined>('readonly', store => store.get(childId)); return clip && clip.blob instanceof Blob && clip.blob.type.startsWith('audio/') ? clip : null },
+  write: async clip => { if (deviceVoicesLocked()) throw new DeviceVoicesLocked(); await run('readwrite', store => store.put(clip)) },
+  remove: async childId => { if (deviceVoicesLocked()) throw new DeviceVoicesLocked(); await run('readwrite', store => store.delete(childId)) },
 }
 
 /** 보호자 화면: 녹음(최대 10초 — 저절로 멈춤) · 들어 보기 · 지우기. */

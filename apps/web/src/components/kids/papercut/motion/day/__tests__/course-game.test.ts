@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/papercut/motion/day/__tests__/course-game.test.ts
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { activityWords, type KidsCourse } from '@/components/kids/contracts'
 import { buildIslandOne } from '@/lib/play-content/island-one'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
@@ -11,6 +11,8 @@ import { gateOffered } from '@/lib/play-content/motion-places'
 import { CastleRound } from '../../castle-room/round'
 import { StampRound } from '../../stamp/orders'
 import { BlendRound } from '../../blend/round'
+// 섬 1·2 cedar 색인(개발 · 시험 전용 · §92)을 빼고 섬 3~6 색인만 — 이 시험은 로컬 녹음 경로를 본다.
+vi.mock('@/lib/play-content/voice-openai', async (orig) => { const m = await orig<typeof import('@/lib/play-content/voice-openai')>(); return { ...m, OPENAI_VOICE: m.OPENAI_VOICE_BASE } })
 import { courseGame } from '../course-game'
 import { gameMedia } from '../CourseGameOffer'
 

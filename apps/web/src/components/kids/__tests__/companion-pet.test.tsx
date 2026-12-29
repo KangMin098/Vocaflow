@@ -185,7 +185,8 @@ describe('돌봄 독', () => {
     return <PetCare growth={growth} childId={KID} companionName={companions.active?.companion.name} />
   }
   const dock = () => host.querySelector('.play-care-dock')!
-  const dockButton = (label: string) => [...dock().querySelectorAll<HTMLButtonElement>('button')].find(button => button.querySelector('b .kids-sr')?.textContent === label)!
+  const DOCK_EN: Record<string, string> = { 간식: 'Snacks', 장난감: 'Toys', 재주: 'Tricks', 부탁: 'Wish' }
+  const dockButton = (label: string) => [...dock().querySelectorAll<HTMLButtonElement>('button')].find(button => button.querySelector('b [lang="en"]')?.textContent === DOCK_EN[label])!
   const pane = (id: string) => host.querySelector<HTMLElement>(`#play-care-pane-${id}`)!
   const open = () => ['snack', 'toy', 'trick', 'wish'].filter(id => !pane(id).hidden)
 
@@ -194,7 +195,7 @@ describe('돌봄 독', () => {
     const stage = host.querySelector('.play-buddy-stage')
     expect(stage).not.toBeNull()
     expect(stage!.nextElementSibling).toBe(dock())
-    expect([...dock().querySelectorAll('button b')].map(b => b.querySelector('.kids-sr')?.textContent)).toEqual(['간식', '장난감', '재주', '부탁'])
+    expect([...dock().querySelectorAll('button b')].map(b => b.querySelector('.kids-sr'))).toEqual([null, null, null, null]) // 화면 읽기도 영어(검수 08)
     expect([...dock().querySelectorAll('button b [lang="en"]')].map(b => b.textContent)).toEqual(['Snacks', 'Toys', 'Tricks', 'Wish'])
     // 처음에는 오늘의 부탁이 열려 있다
     expect(open()).toEqual(['wish'])

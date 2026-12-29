@@ -5,9 +5,10 @@
 //   <WaitStage state="quiet" small />      활동 위에 얹는 작은 자리(바탕 없음)
 // 이 무대의 그림도 늦거나 끊길 수 있고, 코드가 아직 안 왔을 수도 있다(그래서 늦추는 것도 CSS 가 한다). 그래서 바탕은 받아 올 것이 없는 종이 언덕이고, 주인공은 준비되는 대로 그 위에 선다.
 'use client'
+import { leadName } from '@/lib/play-world/friends/hero-looks'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { heroPoseUrl } from '../cast/hero-pose'
-import { INTRO_NAME, type Who } from '../grow/cast'
+import { type Who } from '../grow/cast'
 import { leadNow } from '../grow/growth'
 import { PixiStage, type SceneContext } from '../PixiStage'
 import { buildWaitScene, WAIT_ART, type Wait, type WaitHandle } from './wait-scene'
@@ -39,7 +40,7 @@ export function WaitStage({ state: asked, who, trying: busy = false, small = fal
     <div className={`${css.root}${className ? ` ${className}` : ''}`} data-wait={state} data-small={small ? '' : undefined} data-up={up ? '' : undefined} style={delay > 0 ? { animationDelay: `${delay}ms`, ...style } : style}>
       <span role="status" className={css.sr} lang="en">{WAIT_LABEL[state]}</span>
       {!small && <Hills state={state} hero={still ? heroPoseUrl(me, state === 'done' ? 'sleepy' : state === 'late' ? 'think' : 'idle') : null} />}
-      <div className={css.scene} role="img" aria-label={INTRO_NAME[me]}><PixiStage key={`${state}-${me}`} name="wait" build={build} reduced={reduced} onReady={() => { setUp(true); onReady?.() }} onFallback={() => { scene.current = null; setStill(true); onReady?.() }} /></div>
+      <div className={css.scene} role="img" aria-label={leadName(me)}><PixiStage key={`${state}-${me}`} name="wait" build={build} reduced={reduced} onReady={() => { setUp(true); onReady?.() }} onFallback={() => { scene.current = null; setStill(true); onReady?.() }} /></div>
       {children ? <div className={css.dock}>{children}</div> : null}
     </div>
   )

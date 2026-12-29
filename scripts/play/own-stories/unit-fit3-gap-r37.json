@@ -1,0 +1,57 @@
+{
+  "island": 3,
+  "writer": "claude-opus-5-5",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l11-u3", "island": 3, "unitNo": 3, "unit": "i3-l11-u3",
+      "title": "Think, Think!", "title_ko": "생각, 생각!", "premeet": [],
+      "pages": [
+        { "n": 1, "picture": { "words": ["map"] }, "text": "A map! I think north is up." },
+        { "n": 2, "picture": { "words": ["coat"] }, "text": "A coat! I think the weather is cold." },
+        { "n": 3, "picture": { "words": ["hat"] }, "text": "A hat! I think the south is hot." },
+        { "n": 4, "picture": { "words": ["sun"] }, "text": "The sun! The weather is hot." },
+        { "n": 5, "picture": { "words": ["rain"] }, "text": "Rain! I think the weather is wet." },
+        { "n": 6, "picture": { "words": ["cake"] }, "text": "A cake! I think this month is my birth month!" },
+        { "n": 7, "picture": { "words": ["man"] }, "text": "My dad! He is happy." },
+        { "n": 8, "picture": { "words": ["cake", "man"] }, "text": "A cake and my dad! It is a happy month." }
+      ],
+      "question": { "prompt_ko": "외투는 어느 그림에 있었나요?", "choices": [0, 1, 3], "answer": 1,
+        "evidence": { "illustration": 1, "basis": "text", "quote": "A coat! I think the weather is cold." } },
+      "why_pictures": "1 지도 카드(북쪽은 생각) · 2 파란 털외투 카드(날씨는 생각) · 3 초록 모자 카드(남쪽은 생각) · 4 해 카드 · 5 비구름 카드(빗방울) · 6 초 꽂힌 케이크 카드(생일 달은 생각) · 7 웃는 남자 카드 · 8 케이크·남자 두 카드(둘 다 보인다만)"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u3", "island": 3, "unitNo": 21, "unit": "i3-l14-u3",
+      "title": "Go, Boat, Go!", "title_ko": "가라, 배야, 가라!", "premeet": [],
+      "pages": [
+        { "n": 1, "picture": { "words": ["boat"] }, "text": "A boat! I want to go." },
+        { "n": 2, "picture": { "words": ["sea"] }, "text": "The sea! Go, boat, go!" },
+        { "n": 3, "picture": { "words": ["key"] }, "text": "A key! I want to hold the key." },
+        { "n": 4, "picture": { "words": ["house"] }, "text": "A home! I hope I can open the door." },
+        { "n": 5, "picture": { "words": ["potato"] }, "text": "A potato! I think it is old." },
+        { "n": 6, "picture": { "words": ["ball"] }, "text": "A red ball! I want a goal." },
+        { "n": 7, "picture": { "words": ["ball"] }, "text": "Kick it low! Goal!" },
+        { "n": 8, "picture": { "words": ["boat", "house"] }, "text": "A boat and a home! I like to go home." }
+      ],
+      "question": { "prompt_ko": "열쇠는 어느 그림에 있었나요?", "choices": [2, 4, 5], "answer": 0,
+        "evidence": { "illustration": 2, "basis": "text", "quote": "A key! I want to hold the key." } },
+      "why_pictures": "1 돛배 카드(가고 싶다는 바람) · 2 파도 바다 카드(외침) · 3 노란 열쇠 카드(쥐고 싶다는 바람) · 4 문 있는 집 카드(열고 싶다는 바람) · 5 반점 감자 카드(오래됐다는 생각) · 6 빨간 공 카드(골은 바람) · 7 공 카드(명령문 외침) · 8 배·집 두 카드(둘 다 보인다만)"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u5", "island": 3, "unitNo": 23, "unit": "i3-l14-u5",
+      "title": "A Flower in Town", "title_ko": "마을의 꽃", "premeet": [],
+      "pages": [
+        { "n": 1, "picture": { "words": ["rain"] }, "text": "Rain! I see a blue cloud." },
+        { "n": 2, "picture": { "words": ["sun"] }, "text": "The sun! I feel the power of the sun." },
+        { "n": 3, "picture": { "words": ["garden"] }, "text": "A garden! I see a yellow flower." },
+        { "n": 4, "picture": { "words": ["rose"] }, "text": "A red rose! I like this flower." },
+        { "n": 5, "picture": { "words": ["bee"] }, "text": "A bee! I like the sound." },
+        { "n": 6, "picture": { "words": ["clock"] }, "text": "A clock! I wait one hour." },
+        { "n": 7, "picture": { "words": ["rose", "bee"] }, "text": "A flower and a bee! I like this town." },
+        { "n": 8, "picture": { "words": ["house"] }, "text": "I go home. I think it is a good town." }
+      ],
+      "question": { "prompt_ko": "벌은 어느 그림에 있었나요?", "choices": [1, 3, 4], "answer": 2,
+        "evidence": { "illustration": 4, "basis": "text", "quote": "A bee! I like the sound." } },
+      "why_pictures": "1 파란 비구름 카드 · 2 해 카드(힘은 느낌) · 3 울타리 정원 카드(노란 꽃 보임) · 4 빨간 장미 카드 · 5 웃는 벌 카드(소리는 마음 말) · 6 시계 카드(기다림은 말하는 이) · 7 장미·벌 두 카드(둘 다 보인다만) · 8 집 카드(마을은 생각)"
+    }
+  ]
+}

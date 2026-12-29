@@ -5,6 +5,31 @@
 > sha 는 이 파일을 쓴 시점(integration 46cc85ac1 위)에 다시 쟀다. 파일이 바뀌면 sha 가 달라지므로 승인 전에 `sha256sum` 으로 다시 대 본다.
 > 꼴은 어드민의 `scripts/play/open-books/reviews/APPROVAL_QUEUE.md` 와 같고, 항목마다 「먼저 필요한 것」을 더했다.
 
+## ⓪ 디스크 — 지워도 되는 것의 후보 (58차 · 2026-12-28 · **사용자 승인 전에는 아무것도 지우지 않는다**)
+
+D: 293G 가운데 남은 자리 **0.7G**(12:40 4.9G → 13:20 0.7G — 다른 작업 공간의 쓰기로 줄고 있다). 읽기만 해서 잰 값(`du -sm`). 저장소 · 커밋된 파일은 넣지 않았다. node_modules 는 pnpm 저장소 링크가 아니라 실제 복사본(파일마다 링크 1)이라 지우면 그만큼 비고, `pnpm install --frozen-lockfile` 로 되살린다. 승인은 줄 번호(예: 「A1 · A2 · C 지워」)로 받는다.
+
+| # | 무엇 | 자리 | 크기 | 되살리기 | 위험 |
+|---|---|---|---|---|---|
+| A1 | 빌드 캐시 `.next` | `worktrees/Vocaflow-play-integration/apps/web/.next` | 4.5G | 다음 `next build`/`next dev` 가 다시 만든다 | 없음(이 세션 · 개발 서버 꺼 둠) |
+| A2 | 빌드 캐시 `.next` | `worktrees/Vocaflow-csat-bundle-samples/apps/web/.next` | 2.8G | 같음 | 없음(마지막 커밋 12-13) |
+| A3 | 빌드 캐시 `.next` | `main/apps/web/.next` | 1.7G | 같음 | main 에서 개발 서버를 띄운 세션이 있으면 그 서버가 멈춘다 |
+| C1 | 쓰지 않는 작업 폴더 node_modules | `Vocaflow-csat-design-20261125`(11-25 · 미커밋 28) | 1.5G | pnpm install | 그 폴더에서 다시 일하려면 설치 2~4분 |
+| C2 | 〃 | `Vocaflow-lecture-a`(11-29 · 미커밋 4) | 1.5G | 〃 | 〃 |
+| C3 | 〃 | `Vocaflow-brand-portfolio-20261205`(12-06 · 미커밋 0) | 1.5G | 〃 | 〃 |
+| C4 | 〃 | `Vocaflow-lcp15-pg`(12-06 · 미커밋 10) | 1.5G | 〃 | 〃 |
+| C5 | 〃 | `Vocaflow-csat-bundle-samples`(12-13 · 미커밋 19) | 1.6G | 〃 | 〃 |
+| D1 | 걷기 캡처 · 시험 스크립트(커밋 안 함) | `worktrees/Vocaflow-play-integration/output/play-walk` | 0.55G | 없음(필요한 캡처는 docs/…/walk-57 에 webp 로 커밋됨) | 지난 걷기 원본 png 를 다시 볼 수 없다 |
+| D2 | 시험 결과 | `Vocaflow-csat-bundle-samples/apps/web/playwright-report` · `Vocaflow-claude-b-vcp-acp-20261109/apps/web/test-results` | 0.1G | 시험을 다시 돌리면 생긴다 | 없음 |
+| D3 | D1(그림) 세션의 커밋 안 된 원본 png 2,917장(60차 추가) | D1 작업 공간 — 위치는 D1 께 확인(구현 쪽 실측 안 함) | 5.26G(조율 수치) | webp+sha 가 커밋돼 있으면 없음 — D1 확인 뒤 | 원본 png 로 다시 뽑을 수 없다 |
+| D4 | world-b 가 D: 가득 참 때 C: 로 옮긴 원본 png(60차 추가) | `C:/Users/kille/art-archive-world-b`(live/ 포함) | 2.6G · png 942(60차 실측) | 저장소에 webp q92+manifest 만 있음 | 원본 png 로 다시 뽑을 수 없다 · C: 자리 |
+
+- **결과(14:40)**: 사용자 승인 A1~A3 · C1~C5. 지우기 명령(`rm -rf`)은 이 세션의 도구 권한에서 거절되어 **지우지 못했다**(그 사이 다른 곳에서 비어 남은 자리 35G). 남은 줄: D1 0.55G · D2 0.1G(승인 안 됨).
+- **권고: A1 · A2 · C1~C5 · D1 · D2 (약 15.6G)** — 모두 다시 만들 수 있다. A3 는 main 을 쓰는 세션이 없을 때만.
+- 넣지 않은 것: 지금 일하는 작업 폴더(play-* · main · 12-20 뒤 커밋)의 node_modules 20.4G — 다른 세션이 쓰고 있다. world-b 는 node_modules 가 3.2G 로 다른 곳의 두 배다(같은 잠금 파일인지 그 세션이 보면 좋다). world-b PNG 2G 는 이미 C: `art-archive-world-b` 로 옮겨졌다.
+- 아직 재는 중: 남은 작업 폴더 스물몇 곳의 node_modules · 그림 raw 원본 · 옛 꾸러미 조각(무시되는 파일) — 끝나면 이 표에 줄을 더한다.
+- 새 큰 파일 멈춤: 승인 전까지 이 세션은 캡처를 jpg, 그림을 webp 로만 만들고 next build · 개발 서버를 돌리지 않는다.
+
 | # | 무엇 | 계획 파일 | sha256(앞 16) | 종류 | 상태 |
 |---|---|---|---|---|---|
 | 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 46fd6fbde6634b1d | Storage 버킷 만들기 + 객체 쓰기 | **적용됨(53차 · 상시 승인 · v2 6편)** |
@@ -421,6 +446,181 @@
 - SQL 고정문 없음(앱 함수 호출만) — 호출 목록 sha256 은 아래 결과에 적는다. 영향: 새 아이 하나에 묶인 행만. 다른 아이 · 운영 0.
 - 복구: 지우지 않는다(삭제는 승인 밖). 걷기 뒤 학년을 null 로 되돌리지 않고 이름에 「검사57」을 남겨 검사 아이로 구분한다.
 - 결과: (적용 뒤 아래에 적는다)
+
+## 25. 섬 6 유닛 이야기(주인공 Ren) · 섬 3 뒤 절반(핍) 쪽 그림 → 새 그림 (58차 · 2026-12-28 · 상시 승인 · 지우기 0)
+
+- 대상: 개발 DB `jajenrevcbmrpaliomxv` 만. 섬 6 자체 이야기 30편(release 'dev' 혼자 읽기) 중 **24편 183쪽** · 섬 3 레벨 14~15 10편(읽어 줄 책 · 대부분 미발행 · l15-u2 만 dev) 중 **9편 55쪽**. 섬 1·2 · 섬 3 앞 절반 · 섬 4·5 · 운영 0. 섬 1 고친 쪽(story-isl1b)은 연결 안 함(새 판 길 대기).
+- 그림: 섬 6 `art-src/game/story-isl6/<id>/pN.webp`(1536x1024 · manifest.json webp sha 대조) · 섬 3 `art-src/game/story-isl3b/<id>/pN.png` → webp quality 82 · 1536x1024(r57 규칙 · png 는 커밋 안 함) · 내용 주소.
+- **쪽 단위**(r57 과 다른 점): 그림 판정(만들지 않은 Codex 모델 gpt-6-luna · 그 편 마지막 시도) 통과 + 이 회차 검수(claude-opus-5-5 · actor `claude-pages58-review-1~4` · 쪽마다 webp sha 결속) 통과 쪽만 바꾼다. 떨어진·없는 쪽 55쪽은 옛 그림(목록 `swap-plan.json` kept_pages). 질문 보기 두 정답 · 일관성 · 낱말 뜻 탈락 편은 전부 옛 그림(섬 6 6편 · 섬 3 1편). 섬 3 새 1쪽 8장은 판정 접촉 시트가 ref/ 의 D1 1쪽을 봤기 때문에 「판정 없음」 → 옛 1쪽.
+- 쓰기: ① Storage `book-reader-assets/own-stories/<id>/<webp sha256>.webp` 새 객체 238개(94,530,626 바이트 · `upsert:false` · 덮지 않음) ② `library_books.illustrations` 33행 — 바뀐 쪽만 url · sha256 새 것 + `art` 출처(alt · idx · words · 다른 쪽 그대로) ③ `play_book_bundles` 33행 `play_book_bundle_save` 새 revision(draft) — 섬 6: solo_read.text_picture_judges · usage_judges 에 새 쪽 sha claude 판정 1건씩 · 섬 3: read_aloud.text_picture_judges 에 claude + gpt-6-luna 그림 판정 2건(aiAgreed) · 옛 판정 남김 · release/dev_gates 빼고 저장 → 개발에 열려 있던 25권만 `setDevRelease(release)`. 계획은 관문 이유가 하나라도 새로 늘면 그 편을 뺀다(늘어난 편 0).
+- 도구 · 기록: `scripts/play/open-books/reviews/r58-isl36-pages/`(swap-isl36.mts sha256 `b4d614c5942de66c69d37d9e673f592a9553583edad07dbe5fefa096f5dc40af` · uploads.json `d78ef5b20003223c87d291ccc2557202f323369b695c6a0b3c0eca2ca5a25a3c` · swap-plan.json `8f505479d029d3093c03d15de31cd8c3c367266777a9cd445469611a6e27f2f0` · pages.json `c8434ce2dfa0edaae7bae13011ef8f59b18d220b4ae145c20ad232474671550f` · answer-1~4.json) · **계획 sha `0163daaf358b0d4892e816a4d9284d8ac507a94f12b5f42b5fed09b09eec8f49`** · actor `cc8cf2ed-6f27-49c9-903a-8da8e05d2db8`(§19 · §21 과 같음).
+- 되돌리기: 백업 `scripts/play/open-books/reviews/r58-isl36-pages/backup-before.json`(33책 앞 illustrations 전체 · 꾸러미 앞 행 전체 elements · 앞 revision 섬 6 r2/r3 · 섬 3 r1). ① `update library_books set illustrations = <백업 값>` ② 백업 elements(release 뺀 것)로 `savePlayBundle` 새 revision → 앞에 열려 있던 책만 `setDevRelease(release)`. 옛 Storage 객체는 그대로라 앞 주소가 바로 산다. 새 객체는 남겨도 무해(지우기는 이 승인 밖).
+- 결과(2026-12-28 적용): Storage 새 객체 238개는 앞 작업자가 이미 올려 두었다(upload-pages.mjs 대조: 238 있음 · 새로 올림 0). 계획을 다시 뽑아 sha `0163daaf…8f49` 같음(파일 sha 넷 그대로) → `--commit`: 책 행 · 꾸러미 새 revision **33권**(섬 6 24편 183쪽 · 섬 3 9편 55쪽 · 옛 그림 쪽 55 · 전부 옛 그림 7편) · 개발에 다시 연 책 **24/25**. 거절 1: 「My Sport at the Store」(unit-fit3-i3-l15-u2) — `narration.audit_missing`(듣기 판정 기록 없음 · 쪽 그림과 무관한 앞서 있던 관문) → 새 revision 은 draft 로 남아 개발에서 닫힘. 다시 열기는 narration-audit.mts 기록 뒤 read-aloud-release-r6.mts. 섬 1·2 손댄 행 0. 백업 `backup-before.json` sha256 `16b872d666196668718c4b5cc0f12c1dcef411cd5593b7c58c9282bb9855ef1e`.
+
+## 26. 캐릭터 책 zig 꾸러미에 cedar 문장 낭독(narration_v2 clear) — 새 revision (59차 · 2026-12-28 · 상시 승인 · 지우기 0)
+
+- 대상: 개발 DB `jajenrevcbmrpaliomxv` 만. DB 에 든 캐릭터 책 3권(own-book-own-cast-zig · lum · vox) 가운데 clear 낭독이 없는 **zig 1권**(책 `3653603d-26e9-404b-bb5e-12c5097d5fcf` · 꾸러미 r1 draft). lum · vox 는 이미 clear 53 · 54문장(건너뜀). 나머지 9권은 DB 에 책 행이 없다(이 작업 밖).
+- 쓰기: `savePlayBundle`(→ `play_book_bundle_save`) 새 revision 2(draft · submit 안 함) — 앞 elements 그대로 + `narration_v2`(draftDirection 문장 17 · 문장마다 clear = map-nb cedar Storage 주소 · file sha256 · 초 · audio_source `openai_tts`) + `narration_sets ['clear']`. 공개(dev release) 안 함 — zig 는 p7 쪽 어긋남(§95)으로 열지 않는다.
+- 도구 · 기록: `scripts/play/own-books/own-books-narration-r59.mts` sha256 `cb7f819b2499f0cf8020bd4fe7a82604e741d1c806f3d1dc5e56b9983dc7e501` · 지도 = feat/play-method-admin `scripts/play/sound/r37/map/map-nb.json`(1,575줄) · 계획 `scripts/play/own-books/r59/narration-plan.json` sha256 `788a6b0443e70ec8bc36fad3e0e0a4c3e3e791c9ae1691b7f8412815d84ccdbb` · **계획 sha `44f3fcb5fb91d070fb45fc14cdcb14058a42f29f78b7a2b555776b225bd91a33`** · actor `cc8cf2ed-6f27-49c9-903a-8da8e05d2db8`.
+- 되돌리기: 백업 `scripts/play/own-books/r59/backup-before.json`(sha256 `355b8b38de6ddbd5f9891acc46b4173ba43f03a2087293098c99e05fa6a80dd3` · r1 elements 전체) → 그 elements 로 `savePlayBundle` 새 revision. r1 행은 그대로 남는다.
+- 결과(2026-12-28 적용): 계획 sha 같음 → zig 꾸러미 **revision 2** 저장(draft · 문장 17 모두 clear cedar). 공개 안 함. 손댄 다른 행 0.
+
+## 27. 섬 1·2 새 판 isl12-e2 — story-island-release@2 를 개발 채널에만 (60차 · 2026-12-28 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 개발 DB `jajenrevcbmrpaliomxv` 만. 새 판 길(PLAY_EDITION_UPGRADE_PATH): @1 행을 덮지 않고 같은 id 의 **새 revision 2** 행을 넣고 `play_bundle_releases` dev 행만 @1 → @2. default(`colors-race-01-release@1`) · 운영 · 발행 섬 1 코스 0. 코스 · 유닛 · 퀴즈 id 와 revision 은 @1 과 같다(905 · 181 · 181 — 이어 하기).
+- 판 내용(`manifest.edition`): ① 섬 1 유닛 이야기 쪽 그림 D3 `story-isl1b` 208쪽 중 **마지막 판정(gpt-6-luna) 통과 177쪽**(30권) — 떨어진 31쪽은 옛 그림 · 쪽 글 sha256 결속 ② D1 「섬 2 이야기」 14편 = 섬 1 이야기와 같은 id 라 D3 판을 씀(섬 2 자체 이야기 새 그림 없음) ③ 소리 지도 `r37-g12`(admin `fe1105f47e` map-g12 · cedar 준비 4,344 · 앱 경로 4,343) — 판이 지도 이름으로 소리를 고른다 ④ 섬 1 물음 15 새 안(admin q15 proposals · 옛 물음 sha 결속).
+- 쓰기: Storage `book-reader-assets/editions/isl12-e2/unit-fit-<id>/<webp sha>.webp` 새 객체 177개(57,906,634 바이트 · `upsert:false`) → `release.sql`(INSERT … SELECT @1 · @1 sha 같을 때만 + dev UPDATE).
+- 도구 · 기록: `scripts/play/edition/isl12-e2/` — release.sql sha256 `c56ea4cbd6a11f1410f0e1d9943ffc51a8ddea554e1a12713640d9f0a99be0ae` · release.rollback.sql `1ab3b60b96a97adb00655c3b2ece8aec74feacc67b639a242acdb0140f65f264` · 새 manifest sha `e0df7d6398276917e1749ccde46d991d55717c98b3676f2535bc16c088222d7a` · **계획 sha `b2f9eabb793fd0fc52528c9e441d3a1d82d7cdcc1a48a36c6e5725416dc56976`**.
+- 되돌리기: `release.rollback.sql`(dev 행을 @1 로 · 고치기만). @2 행은 불변 행이라 남는다(지우기는 따로 승인). Storage 새 객체는 남겨도 무해. 앱은 판 칸이 없으면 옛 판 그대로 보인다.
+- 결과(2026-12-28 20:05 적용): Storage 새 객체 **177개 올림**(있던 것 0 · 실패 0) → `apply-approved-sql.mjs` sha `c56ea4cb…0ae` 같음 → `story-island-release@2` 행 넣음(manifest sha `e0df7d63…2d7a` · 판 `isl12-e2` · 그림 30권 177쪽 · 물음 15 · 소리 경로 4,343) · dev 행 @1 → @2. 확인 SELECT: default 는 `colors-race-01-release@1` 그대로 · @2 에서 판 칸을 뺀 본문 = @1 본문(revision 빼고 같음). 개발 아이 기록(코스 시작 6 · 진행 24 · 활동 영수증 24 · 퀴즈 영수증 4)이 가리키는 코스 · 유닛 모두 @2 에 있다(빠짐 0). 지운 것 0.
+
+## 28. 운영 · 미실행 · 승인 대기 — Play 운영 올리기 SQL (60차 · 2026-12-28 · 운영 프로젝트 · 개발 아님)
+
+- 계획 한 장: [PLAY_PROD_ROLLOUT](./PLAY_PROD_ROLLOUT.md). 이 절의 SQL 은 **아무것도 실행하지 않았다**. 승인 전 적용 금지.
+- 파일 정본: `docs/vocaflow-2.0/play-approval/prod-r60/`. sha256 은 파일 바이트 그대로(LF).
+
+### P1 버킷 셋 — `p1-buckets.sql`
+
+- sha256 `b876ce5b07028c1d8adad55180cc22b5d9824c1aace4bc1c8b83aa2145d7f32e`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p1-buckets.sql
+-- 운영 · 미실행 · 승인 대기. 대상: 운영 프로젝트(개발 jajenrevcbmrpaliomxv 아님).
+-- Play 버킷 셋을 개발과 같은 설정으로 만든다. 이미 있으면 건드리지 않는다.
+-- 앞 검사: select id, public, file_size_limit, allowed_mime_types from storage.buckets where id in ('play-book-audio','play-story-anim','book-reader-assets');
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
+  ('play-book-audio', 'play-book-audio', true, 10485760, array['audio/mpeg','audio/mp4','audio/ogg','audio/webm','audio/wav']),
+  ('play-story-anim', 'play-story-anim', true, 10485760, array['video/mp4']),
+  ('book-reader-assets', 'book-reader-assets', true, 5000000, array['image/webp','image/jpeg','image/png','image/gif'])
+on conflict (id) do nothing;
+```
+
+### P2 운영 default 판 옮기기 — `p2-release-default.sql`
+
+- sha256 `dd21152903a48e53b1953579a37d34e27a9380c1c39f7f0d75db96d3089178de`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p2-release-default.sql
+-- 운영 · 미실행 · 승인 대기. 운영 default 채널을 story-island-release@2(판 isl12-e2)로 옮긴다.
+-- 조건: 지금 default 가 colors-race-01-release@1 이고, @2 행이 같은 manifest sha 로 이미 들어 있을 때만. 아니면 0행.
+update public.play_bundle_releases r
+   set bundle_id = 'story-island-release', bundle_revision = '2'
+ where r.channel = 'default'
+   and r.bundle_id = 'colors-race-01-release' and r.bundle_revision = '1'
+   and exists (select 1 from public.play_content_bundles b
+                where b.id = 'story-island-release' and b.revision = '2'
+                  and b.manifest_sha256 = 'e0df7d6398276917e1749ccde46d991d55717c98b3676f2535bc16c088222d7a');
+```
+
+### P2 되돌리기 — `p2-release-default.rollback.sql`
+
+- sha256 `27e3bd8e5c29ccf7152cebed9e7ce568367985a4424d9f8bf7ea7b7b9e49d587`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p2-release-default.rollback.sql
+-- 운영 · 미실행 · 승인 대기. p2 되돌리기 — default 를 colors-race-01-release@1 로. 고치기만 · 지우기 0.
+update public.play_bundle_releases
+   set bundle_id = 'colors-race-01-release', bundle_revision = '1'
+ where channel = 'default' and bundle_id = 'story-island-release' and bundle_revision = '2';
+```
+
+### P3 Play 경계 REVOKE(막힘) — `p3-revoke.sql`
+
+- sha256 `38f0e43cdc3639773df122283feba57de93bab8a99283287982f64b18c436d0c`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p3-revoke.sql
+-- 운영 · 미실행 · 승인 대기 · 막힘: 앱이 아래 네 표 쓰기를 RPC 로 옮긴 뒤에만(M7 13).
+-- authenticated 의 직접 쓰기 · 기타 권한을 거둔다. 읽기(SELECT)와 RLS 정책은 그대로.
+revoke insert, update, delete on public.kids_course_progress from authenticated;
+revoke insert, update on public.kids_play_hub_state from authenticated;
+revoke insert, update, delete on public.play_guide_moments from authenticated;
+revoke insert on public.play_output_confirmations from authenticated;
+revoke references, trigger on public.kids_child_profiles, public.kids_course_progress, public.kids_play_hub_state,
+  public.play_book_reads, public.play_guide_moments, public.play_output_confirmations, public.play_unit_checks from authenticated;
+```
+
+### P3 되돌리기 — `p3-revoke.rollback.sql`
+
+- sha256 `782d022ae0f3a59a1aa94c1299c34c44996d8b196ac7c1453d50513fdc15fffc`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p3-revoke.rollback.sql
+-- 운영 · 미실행 · 승인 대기. p3 되돌리기 — 거둔 권한을 그대로 돌려준다.
+grant insert, update, delete on public.kids_course_progress to authenticated;
+grant insert, update on public.kids_play_hub_state to authenticated;
+grant insert, update, delete on public.play_guide_moments to authenticated;
+grant insert on public.play_output_confirmations to authenticated;
+grant references, trigger on public.kids_child_profiles, public.kids_course_progress, public.kids_play_hub_state,
+  public.play_book_reads, public.play_guide_moments, public.play_output_confirmations, public.play_unit_checks to authenticated;
+```
+
+## 29. 62차 브라우저 걷기 — 새 검사 아이 검사62-섬1 을 섬 1 레벨 끝 앞까지 당기기 (62차 5 · 2026-12-29 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 개발 프로젝트 · 보호자 검사 계정의 새 아이 `검사62-섬1`(b6d30f39-977e-40b2-a179-cd67a69ceb94, 걷기 화면의 「프로필 만들기」로 만든 1행) 한 아이만. 다른 아이 · 다른 표는 건드리지 않는다.
+- 파일: `docs/vocaflow-2.0/play-approval/r62-walk/advance-<T>.sql` — 섬 1 코스 ordinal T 앞까지(레벨 마지막 코스 하나는 브라우저로 걷는다). 각 파일은 ① 오늘(KST) 마친 코스 행의 completed_at 을 2026-01-01+ordinal 일로 옮기고(하루 한 번 완료 제약) ② 없는 코스 완료 행 ③ 없는 단원 확인 통과 행(발행 꾸러미 정답 5/5)을 넣는다. 승급 평가 기록은 넣지 않는다(브라우저로 푼다).
+- sha256: advance-29 `33bcdac83014c590068f33aef4c04ffdc389f724a2fd3cd906db2a851e1bb06f` · advance-59 `de94759bb2cb4089ad11d91fc450b56ce508d2ec1e9f62dbbef3e79c1d7e014b` · advance-89 `84e2cad529e87ded10c23d99e3ccd3b429a801c3eb3e04203c4a84a04276c89a` · advance-119 `fe823777facca6c150e92586f139815357afd1137cd73ad1466076de3d55f5f6` · advance-149 `44c751def2bf5f2864455542dc52e4f98311a365e62277bfdf1b1051e7887ca9` · advance-154 `5091dee2e4c960006378ec341989f837b42315596e4a29fc53d110f38bdb66b6`
+- 되돌리기: 이 아이의 행만 지우면 된다(`child_id = 'b6d30f39-…'` 의 kids_curriculum_progress · kids_curriculum_quiz_receipts · play_assessment_receipts). 지우기라 따로 명시 승인 전에는 하지 않는다 — 검사 전용 새 아이라 남겨 두어도 다른 아이에 영향이 없다.
+- 덧붙임(같은 날): 첫 아이의 단원 확인 화면에서 걷기 도구가 정답을 못 맞혀(시도 11회 · 도움 기록) 그 아이는 레벨 1 단원 확인에서 멈췄다. 승급 · 레벨 마침 · 섬 마침을 보려고 두 번째 새 아이 `검사62-섬1b`(d37ac2b3-4ced-43de-8a26-19b4d716c05a)를 같은 방법으로 만들고, 레벨 끝(코스 30 · 60 · 90 · 120 · 155 와 그 유닛 단원 확인 통과)까지 넣는다. 승급 평가는 브라우저로 푼다. 파일 `advance-b30/b60/b90/b120/b155.sql` · sha256 `ab08fd6f94ebc9fe5df077ea540db3836ac8e3385b2b0c9570d53641ad981474` · `77d766866b0941fc73d1ad24f2b516d8791f39e347ee232497f7d633bd96e462` · `9cdc25cd89dee00ca29ee8fa778f800b6cf8dbacd7a3afa3b6be6f190957aa42` · `7b75a5df52c5fa815f847096a2117706c21a3d4f5f7a0baa1422b5919b1d4636` · `d296bff022511b04aa05eff2f907ff8dbb2b8e6b6ea00dc2601e46f78a7854e8`. 되돌리기는 위와 같다(이 아이 행만 · 지우기라 별도 승인).
+
+## 30. 63차 3 — 주인공 · 말벗 움직임 그림 묶음을 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0)
+
+- 버킷: `book-reader-assets`(공개 · 이미 있음 · webp 허용 · 한 파일 5 MB 한도 — play-story-anim 은 mp4 만 받아 바꿈) · 앞머리 `play-motion/v1/` · 대상 3 갈래 `anime/hero/`(주인공 자세 판 12 — 열 벌 + 새 ari-2 · ari-3) · `anime/still/`(멈춘 자세 192 — 12 벌 × 16) · `anime/friend/`(말벗 판 58 — 29 × 두 모습).
+- 개수 262 · 크기 31,620,908 바이트(약 30.2 MB) · 목록 `apps/web/src/lib/play-world/motion/motion-bundle.json` sha256 `2ed9161ca2eb303b08d7eef5e71d5372d4bf0f8e136ba096ae746cefabf47374`.
+- 앱은 PLAY_FRIENDS === '1' 일 때만 이 주소로 읽는다(꺼지면 지금 그대로 public 그림). 새 ari-2 · ari-3 판은 저장소에 넣지 않는다(Storage 만).
+- 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 262 / 262 올림 · 실패 0 · 31,620,908 바이트. 첫 시도(play-story-anim)는 mime 거부로 0 건이 올라 남은 것이 없다.
+
+## 31. 63차 8 브라우저 걷기 — 29의 검사62-섬1b 를 레벨 4 끝 · 섬 1 끝까지 당기기 (2026-12-29 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 29와 같은 검사 아이 `검사62-섬1b`(d37ac2b3-4ced-43de-8a26-19b4d716c05a) 한 아이만. 적용 전 상태: 코스 완료 90행 · 승급 L1(1차 1/5 · 2차 5/5) · L2 · L3 통과.
+- 파일(29에서 sha256 기록 · 바뀜 없음): `play-approval/r62-walk/advance-b120.sql` `7b75a5df52c5fa815f847096a2117706c21a3d4f5f7a0baa1422b5919b1d4636` → 레벨 4 승급은 브라우저로 → `advance-b155.sql` `d296bff022511b04aa05eff2f907ff8dbb2b8e6b6ea00dc2601e46f78a7854e8` → 섬 마침은 브라우저로.
+- 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
+- 결과(같은 날): 적용은 두 파일 가운데 아직 없는 행만(파일의 `where not exists` 와 같은 결과) — b120 뒤 코스 완료 120행 · 단원 확인 +6, b155 뒤 155행 · 단원 확인 +7. 브라우저로 푼 것: 레벨 4 승급 5/5 · 레벨 5 승급 1차 2/5(걷기 도구 잘못) · 2차 5/5. 끔 걷기에서 검사62-섬1 이 브라우저로 단원 확인과 레벨 1 승급(5/5)을 남겼다. 지우기 0.
+
+## 32. 64차 — 책 완독 별 얼리기(검수 03 · 2026-12-29 · 상시 승인 · 함수 바꾸기만 · 지우기 0 · DROP 0)
+
+- 대상: 개발 프로젝트 함수 3 — 새 helper `public.play_book_stars(uuid,uuid)`(완독 시각 < 2026-12-29T00:00:00+09:00 만 센다 · 그 전 규칙 그대로) · `kids_rewards_write`(md5 ed6cc7bf…) · `play_rewards_write`(md5 a9eb675b…)의 구매 분기 옛 책 별 집계식 한 줄을 helper 호출로(동적 replace · 한 번만 맞을 때만 · 아니면 예외로 전체 되돌림).
+- 영향: 그 시각부터의 완독은 별 0. 기록 행은 그대로(보고용). 적용 전 확인: 그 시각 뒤 완독 2행 = 검사 아이 b6d30f39-… 한 아이 · 산 물건 0 → 잔액이 쓴 별보다 작아지는 아이 0.
+- 파일: `scripts/db/r64-book-stars-freeze/up.sql` sha256 `ad3dba88f1def03edd96d6874b8e907f25a650cada50d584aee532ebf6734aca` · 되돌리기 `down.sql` sha256 `ba9981c134f29edc71ae759c0d414bb21c74d6366b1757c0b6c53b5f53bd211e`(helper 호출 → 옛 집계식 · helper 는 남김).
+- 결과(같은 날): apply_migration `r64_book_stars_freeze`(up.sql 본문 · BEGIN/COMMIT 빼고) 성공. 뒤 md5(prosrc): kids_rewards_write `1829f1e8188619e70e0c1af4fd1103fe` · play_rewards_write `75b9981695ddbbf85e209677524f822d` · play_book_stars `0527593cb93b1bd62bf9544c27b169e4`. 두 함수 모두 helper 호출 1 · 옛 집계식 0. 지우기 0.
+
+## 64차 4A — 섬 여는 영상 · 효과 · 주인공 둘째 자세 판 · 큰 피규어 돌려 보기를 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
+
+- 버킷 `play-story-anim`(공개 · mp4 · 10 MB) 앞머리 `island-open/v1/` — 섬 여는 영상 6(`isl1~6.mp4`, 8초 · 주인공 없음).
+- 버킷 `book-reader-assets`(공개 · webp/jpeg · 5 MB) 앞머리 `play-motion/v1/` — `island-open/isl1~6.jpg`(영상 첫 정지 그림 6) · `fx/<이름>.webp`(효과 판 12) · `anime/hero2/<벌>.webp`(둘째 자세 판 12) · `goods/pip-scene-spin.webp` · `goods/tug-scene-spin.webp`(큰 피규어 여덟 장 이은 판 2 — 앞의 48 굿즈 그림은 D2 가 이미 public 에 넣어 다시 올리지 않음).
+- 개수 38 · 크기 37,429,292 바이트(약 35.7 MB) · 목록 `apps/web/src/lib/play-world/motion/media-r64.json` sha256 `b9ac0ebe7dadfdc8854197e5474340c6685fab0490989820819e0d61929ef6e2` · 실행 `scripts/play/r64-media.mjs plan|upload`.
+- 앱은 PLAY_FRIENDS === '1' 일 때만 읽는다. 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 38 / 38 올림 · 실패 0 · 37,429,292 바이트. 지우기 0.
+
+## 64차 4B — 선실 · 항구 가게 배경과 소품, Ren 말벗 판을 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
+
+- 버킷 `book-reader-assets`(공개 · webp · 5 MB) 앞머리 `play-motion/v1/` — `goods-room/flat-cabin1~3.webp` · `goods-room/flat-harbor-shop.webp`(배경 4) · `goods-room/items/<이름>.webp`(소품 51 — deco 18 · item 6 · prop 27, 원본 `art-src/game/anime-world/items` 이 public 에 없어 올린다) · `anime/friend/ren-a.webp` · `ren-b.webp`(63차 30 에서 빠진 Ren 판 2 — public 의 것 그대로).
+- 개수 57 · 크기 11,335,432 바이트(약 10.8 MB) · 목록 `apps/web/src/lib/play-world/friends/goods-art.json` sha256 `a18ddb8ddcfb23132c2a8b00aeaee1be9706aa1f7ad27b26e7dfd95a3d8f631b` · `motion-bundle.json`(Ren 두 줄 더함) sha256 `81d5a6742554209eeb0a968e6a182d2f5b2d79ae2504bc6bba79bdf6c2f2a151` · 실행 `scripts/play/r64-goods-art.mjs plan|upload`.
+- 낱말 그림 503 · 친구 눈 감은 60 · 섬 4~6 이야기 쪽 595 는 D1 · D3 가 이미 public 에 넣어 올리지 않는다(그 자리 그대로 읽음).
+- 앱은 PLAY_FRIENDS === '1' 일 때만 읽는다. 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 57 / 57 올림 · 실패 0 · 11,335,432 바이트. 지우기 0.
+
+## 64차 5 브라우저 걷기 — 새 검사 아이 검사64-섬1 을 섬 1 마지막 코스 앞까지 당기기 (2026-12-29 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 보호자 검사 계정의 새 아이 `검사64-섬1`(36b833d3-14f9-46b6-a503-857c9d6bf34a, 걷기 화면의 「프로필 만들기」로 만든 1행) 한 아이만. 다른 아이 · 다른 표는 건드리지 않는다.
+- 파일: `docs/vocaflow-2.0/play-approval/r64-walk/advance-154-promo.sql` sha256 `435306984e7a40937823a173ba140c96439b8146ebd90c2681b0291639a193d9` — 62차 `advance-154.sql`(대장 29)의 아이 id 만 바꾼 것 ① 오늘(KST) 마친 코스 행 completed_at 을 2026-01-01+ordinal 일로 옮김 ② 섬 1 코스 ordinal 0..153 가운데 없는 행 ③ 없는 단원 확인 통과 행(5/5) + ④ 레벨 1~4 승급 통과 행(`play_assessment_receipts` · 5/5 · 검사62-섬1b 가 브라우저로 낸 답과 같음) 가운데 없는 것. 레벨 5 승급 · 섬 마침 · 섬 2 첫 코스는 브라우저로 걷는다.
+- 왜: 개발 서버가 다른 작업의 HMR 로 한 화면 컴파일에 수 분씩 걸려 154 코스 · 승급 4 를 브라우저로 걷기 어렵다.
+- 되돌리기: 이 아이의 행만 지우면 된다(`child_id = '36b833d3-…'` 의 kids_curriculum_progress · kids_curriculum_quiz_receipts · play_assessment_receipts). 지우기라 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): `scripts/db/apply-approved-sql.mjs`(sha 대조 · 관리 API)로 적용. 뒤 이 아이 코스 완료 154행 · 단원 확인 30행 · 승급 통과 4행(레벨 1~4). 지우기 0. 섬 1 첫 코스(ordinal 0)는 그 전에 브라우저로 열었으나 개발 서버가 코스 화면을 6분 넘게 띄우지 못해 걷지 못했다.
+- 덧붙임(같은 날 · 같은 아이 · 고치기만): 브라우저로 마지막 코스(ordinal 154)를 마친 뒤 하루 한 번 제약으로 단원 확인 · 레벨 5 승급을 이어 걷지 못해, 오늘 마친 행의 날짜만 옮긴다 — `play-approval/r64-walk/shift-today.sql` sha256 `0c6014442914a00703145829cb2f2444c87fd4abf2c324efa10997061a77f868`(위 파일의 ① 과 같은 한 문장). 되돌리기: 그 행의 completed_at 을 오늘로 되돌리면 된다(지우기 없음).
+- 결과(같은 날): shift-today 적용 · 1행 날짜 옮김 · 지우기 0.
+
+## 말벗 움직임 그림 — 2026-12-29 · 했다
+
+사용자 대화 「DB,스토리지, PUSH ,, main 통합」과 후속 「잠금해제」 범위. 그림 660개를 `book-reader-assets/play-motion/friends-motion/20261229-v1/`, 검수 MP4 60개를 `play-story-anim/play-motion/friends-motion/20261229-v1/`에 새로 올렸다. 총 720개·185,104,894바이트, 공개 GET SHA-256 720/720 일치. 기존 객체 덮어쓰기·삭제·버킷 정책 변경 없음. 별도 DB 표/행 변경 불필요: 코드 자산 목록으로 연결하며 Storage 객체 메타데이터만 Storage API가 기록했다. 상세 `PLAY_FRIENDS_MOTION_ASSETS.md`, 파일별 경로/해시/좌표/잔여 차이는 `apps/web/src/lib/play-world/motion/friends-motion-bundle.json`. 그림 품질 미승인 상태를 보존하고 기존 운영 그림·스위치는 바꾸지 않았다.
+
+## 섬 마침·항해 영상과 대표 그림을 개발 Storage에 올림 (2026-12-29)
+
+- 새 파일만 올렸다. 공개 버킷 play-story-anim의 island-close/v1/isl{1…6}.mp4 6편과 island-sail/v1/sail{1…5}.mp4 5편은 74,204,017바이트다.
+- book-reader-assets의 play-motion/v1/island-close/isl{1…6}.jpg와 play-motion/v1/island-sail/sail{1…5}.jpg는 첫 정지 그림 11장, 4,373,945바이트다.
+- 공개 주소에서 22개를 읽어 원본과 SHA-256 및 형식을 대조했다. 작업 폴더 _sail29/islands.json 목록 SHA-256은 087237c49789e4d02f9877f515dcaecd8aae203c47bac64ffa1eab28e874164e다.
+- 앱은 말벗 장면에서만 읽는다. 복구할 때는 장면 연결을 되돌린다. SQL 쓰기, 버킷 변경, 덮어쓰기, 삭제는 없었다.
 
 ### Codex 움직임 · 개발 Storage 5개 업로드 완료
 

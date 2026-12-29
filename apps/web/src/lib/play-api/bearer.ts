@@ -5,7 +5,7 @@
 import 'server-only'
 import { NextResponse } from 'next/server'
 import { runPlayRequest } from './context'
-import { corsHeaders } from './handler'
+import { corsHeaders, guardianGrantHeader } from './handler'
 
 const BEARER = /^Bearer ([A-Za-z0-9._-]{20,4096})$/
 
@@ -15,7 +15,7 @@ export async function withPlayBearer(request: Request, handler: (bearer: boolean
   const token = BEARER.exec(header)?.[1]
   const cors = corsHeaders(request)
   if (!token) return NextResponse.json({ error: { code: 'unauthorized', retryable: false } }, { status: 401, headers: cors })
-  const response = await runPlayRequest({ token, childId: null }, () => handler(true))
+  const response = await runPlayRequest({ token, childId: null, guardianGrant: guardianGrantHeader(request) }, () => handler(true))
   for (const [name, value] of Object.entries(cors)) if (name !== 'Vary') response.headers.set(name, value)
   response.headers.append('Vary', 'Authorization')
   response.headers.append('Vary', 'Origin')

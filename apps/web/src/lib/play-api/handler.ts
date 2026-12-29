@@ -30,7 +30,7 @@ export function corsHeaders(request: Request): Record<string, string> {
   const allowed = (process.env.PLAY_APP_ORIGINS ?? DEFAULT_ORIGINS).split(',').map(value => value.trim()).filter(Boolean)
   const base: Record<string, string> = { 'Cache-Control': 'no-store', Vary: 'Origin' }
   if (!origin || !allowed.includes(origin)) return base
-  return { ...base, 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, Idempotency-Key, X-Play-Child, X-Play-App-Version', 'Access-Control-Max-Age': '600' }
+  return { ...base, 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, Idempotency-Key, X-Play-Child, X-Play-App-Version, X-Play-Guardian-Grant', 'Access-Control-Max-Age': '600' }
 }
 
 export function preflight(request: Request): Response {
@@ -49,6 +49,12 @@ function childHeader(request: Request): string | null | false {
   const value = request.headers.get('x-play-child')
   if (value === null || value === '') return null
   return UUID.test(value) ? value : false
+}
+
+/** 보호자 재확인 권한 머리글 — 모양만 거른다(서명·만료는 쓰는 곳에서 확인). */
+export function guardianGrantHeader(request: Request): string | null {
+  const value = request.headers.get('x-play-guardian-grant')
+  return value && /^[A-Za-z0-9._-]{20,200}$/.test(value) ? value : null
 }
 
 async function boundedText(request: Request): Promise<string> {
@@ -78,13 +84,13 @@ export interface PlayApiDeps {
   verify: () => Promise<string>
 }
 
-type Authorized = { token: string; childId: string | null }
+type Authorized = { token: string; childId: string | null; guardianGrant: string | null }
 function authorize(request: Request): Authorized | PlayApiError {
   const token = bearer(request)
   if (!token) return 'unauthorized'
   const childId = childHeader(request)
   if (childId === false) return 'bad_request'
-  return { token, childId }
+  return { token, childId, guardianGrant: guardianGrantHeader(request) }
 }
 
 /** GET 스냅샷(home · course): 토큰 확인 뒤 웹 페이지와 같은 로더를 부른다. */

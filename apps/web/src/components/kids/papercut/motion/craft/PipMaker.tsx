@@ -5,12 +5,13 @@
 //   무리 3  두 문장과 소개 카드
 // 채점 · 보상 · 시계가 없다. 아무것도 누르지 않아도 된다. 저장은 부르는 쪽이 기기에만 한다(onSay).
 'use client'
+import { leadName } from '@/lib/play-world/friends/hero-looks'
 import '../../fonts/play-fonts.css'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useKidsAudio } from '@/components/kids/useKidsAudio'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import { reducedMotion } from '../../PapercutRoot'
-import { INTRO_NAME, type Who } from '../grow/cast'
+import { type Who } from '../grow/cast'
 import { groupAt, type Growth } from '../grow/growth'
 import { LeadPicture } from '../grow/LeadPicture'
 import type { PlacePicture } from '../grow/progress'
@@ -64,7 +65,7 @@ export function PipMaker({ growth, words, pictureOf, audioOf, value = '', onSay,
     <div className={`${styles.maker} ${className ?? ''}`} data-pip-maker={group}>
       <div className={styles.stage}>
         {reduced !== undefined && ok && <PixiStage key={`${growth.islandsDone}|${growth.me ?? ''}|${JSON.stringify(growth.picks ?? {})}`} name="pip-maker" build={build} reduced={reduced} paused={paused || card} onFallback={() => setOk(false)} lazy />}
-        {ok && onMe && spots.map(s => <button key={s.who} type="button" className={styles.friend} aria-label={INTRO_NAME[s.who]} style={{ left: `${s.x * 100}%`, top: `${s.y * 100}%`, width: `${s.w * 100}%`, height: `${s.h * 100}%` }} onClick={() => { sound('chirp'); onMe(s.who) }} />)}
+        {ok && onMe && spots.map(s => <button key={s.who} type="button" className={styles.friend} aria-label={leadName(s.who)} style={{ left: `${s.x * 100}%`, top: `${s.y * 100}%`, width: `${s.w * 100}%`, height: `${s.h * 100}%` }} onClick={() => { sound('chirp'); onMe(s.who) }} />)}
         {group === 3 && said.length > 1 && <button type="button" className={styles.show} aria-label="Card" onClick={() => { sound('flip'); setCard(true) }}><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="5" fill="#fffaf0" stroke="#fff" strokeWidth="2" /><circle cx="24" cy="19" r="8" fill="#f28a2e" /><path d="M13 32h22M13 38h15" stroke="#123f47" strokeWidth="3.4" strokeLinecap="round" /></svg></button>}
       </div>
       {group === 1 ? <div className={styles.lines} aria-live="polite"><div className={styles.strip} data-on="">{picked.length ? picked.map(w => <span key={w} data-kind={w in COLORS ? 'color' : undefined}>{w}</span>) : <span className={styles.gap} />}</div></div> : <div className={styles.lines} aria-live="polite">{pieces.map(strip)}</div>}

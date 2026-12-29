@@ -27,6 +27,14 @@ export type BuddyName = (typeof BUDDY_ORDER)[number]
 /** 그 친구의 그림. 아직 그리지 않았으면 null */
 export function sheetArt(name: string, form: BuddyForm = 'a'): SheetArt | null { const r = ALL[name]?.[form]; return r ? { friend: name, form, sheet: `/kids/papercut/anime/friend/${name}-${form}.webp`, size: [r[0], r[1]], frames: r[2] } : null }
 /** 걷기 둘 · 움츠림 · 공중 · 닿음을 따로 그린 판. 있는 친구만. 장면이 이 판을 함께 올렸을 때만 쓰고, 없으면 쉬는 그림을 휘어 잇는다 */
+/** 64차 4B: 눈 감은 낱장(쉬는 몸짓과 같은 640² 상자 · public/kids/papercut/friend/<이름>/<a|b>-closed.webp). PLAY_FRIENDS 일 때만 깜박인다 — 꺼지면 지금과 같다 */
+let blinkOn = false
+export function setFriendBlink(on: boolean): void { blinkOn = on }
+export const closedArt = (a: Pick<SheetArt, 'friend' | 'form'>): string => `/kids/papercut/friend/${a.friend}/${a.form}-closed.webp`
+/** 깜박임: 쉬는 낱장에서만, 2.8~5초마다 0.13초. t 는 장면 시각(초) — 다음 깜박일 때를 돌려준다 */
+export const BLINK_LEN = 0.13
+export const nextBlinkAfter = (t: number, seed: number): number => t + 2.8 + (((seed * 9301 + Math.floor(t * 1000) * 49297) % 233280) / 233280) * 2.2
+
 const GO = moves as unknown as Partial<Raw>
 export function moveArt(name: string, form: BuddyForm = 'a'): SheetArt | null { const r = (GO[name] as Partial<Raw[string]> | undefined)?.[form]; return r ? { friend: name, form, sheet: sheets[name + '-' + form], size: [r[0], r[1]], frames: r[2] } : null }
 /** 장면이 함께 올릴 움직임 판의 주소 */
@@ -37,7 +45,7 @@ export const buddiesOf = (island: number): readonly BuddyName[] => BUDDY_ORDER.s
 /** 오른쪽을 보고 그린 친구. 나머지는 왼쪽이거나 정면이다 */
 const RIGHT: ReadonlySet<string> = new Set(['mip', 'dov', 'fen', 'fub', 'lod', 'kol', 'zig', 'mox', 'hev', 'jot', 'zun', 'pip-b', 'tug-b', 'rok-b', 'bix-b']), /** 걷는 그림이 왼쪽을 보는 것 */ WALKS_LEFT: ReadonlySet<string> = new Set(['tug-a'])
 const seesRight = (a: SheetArt): boolean => RIGHT.has(a.friend) || RIGHT.has(`${a.friend}-${a.form}`)
-const FOOT = [320, 590] as const, /** 처음 모습의 보통 키(화소) = 장면이 준 키 */ USUAL = 376, NX = 10, NY = 12, /** 감은 눈의 칸 */ LX = 4, LY = 2, SHUT = 0.13, LEAD = 0.05, EASE = 0.1, DT = 1 / 60
+const FOOT = [320, 590] as const, /** 처음 모습의 보통 키(화소) = 장면이 준 키 */ USUAL = 376, NX = 10, NY = 12, /** 감은 눈의 칸 */ LX = 4, LY = 2, SHUT = BLINK_LEN, LEAD = 0.05, EASE = 0.1, DT = 1 / 60
 const AT: Readonly<Record<BuddyAct, number>> = { rest: 0, hello: 1, joy: 2, say: 3, grow: 0, wow: 4 }
 /** 지금 넘겨 둘 낱장. 몸짓의 앞뒤(움츠림 · 가라앉음)는 쉬는 그림이 맡는다 */
 export const frameAt = (a: BuddyAct, k: number): number => (a === 'rest' || k <= 0 || k >= 1 ? 0 : a === 'grow' ? (k < 0.3 ? 0 : k < 0.5 ? 4 : k < 0.9 ? 2 : 0) : k > (a === 'wow' ? 0.04 : 0.13) && k < 0.86 ? AT[a] : 0)
@@ -96,7 +104,7 @@ export function sheetBuddy(PIXI: SceneContext['PIXI'], art0: SheetArt, sheet0: T
       x += side.value * (0.5 * tip + 0.35 * top) + (still ? 0 : Math.sin(t * 2.2 + out) * high * 0.006 * (tip + top)); y += drop.value * 0.5 * tip - p.wag * Math.sign(out) * high * 0.05 * tip
       pos[i * 2] = x + p.x * high; pos[i * 2 + 1] = y + p.y * high
     } }
-    lay2(rest, pos, n); if (lid) { if (t > wink + SHUT) wink = t + 3 + ((wink * 97) % 18) / 10; lid.visible = !still && now === 0 && next < 0 && since > EASE && t >= wink && !!art.frames[5]; if (lid.visible) { lay2(lr, lp, LN); lid.geometry.getBuffer('aPosition').update() } }
+    lay2(rest, pos, n); if (lid) { if (t > wink + SHUT) wink = nextBlinkAfter(t, art.friend.charCodeAt(0)); lid.visible = blinkOn && !still && now === 0 && next < 0 && since > EASE && t >= wink && !!art.frames[5]; if (lid.visible) { lay2(lr, lp, LN); lid.geometry.getBuffer('aPosition').update() } }
     mesh!.geometry.getBuffer('aPosition').update(); first = false
   }
   const turn = () => { flip = way && go ? ((way > 0) !== WALKS_LEFT.has(`${art.friend}-${art.form}`) ? 1 : -1) : faceTo ? ((faceTo > 0) === seesRight(art) ? 1 : -1) : 1; skin.scale.x = flip }

@@ -4,7 +4,7 @@
 import json,os,subprocess,sys,shutil,glob,re,time
 HERE=os.path.dirname(os.path.abspath(__file__)); GAME=os.path.dirname(HERE)
 OLD=os.path.normpath(HERE+'/../../../../Vocaflow-play-integration/art-src/game/story')
-PAGES=json.load(open(f'{HERE}/pages.json',encoding='utf8')); fixes=json.load(open(f'{HERE}/fixes.json',encoding='utf8')) if os.path.exists(f'{HERE}/fixes.json') else {}
+PAGES=json.load(open(f'{HERE}/pages.json',encoding='utf8')); FX=os.environ.get('FIXES','fixes.json'); SUF=os.environ.get('SUF','r1'); fixes=json.load(open(f'{HERE}/{FX}',encoding='utf8')) if os.path.exists(f'{HERE}/{FX}') else {}
 cx=os.environ.get('CODEX_HOME') or os.path.expanduser('~/.codex'); pip=f'{HERE}/ref/ref-pip.png'
 PIP='PIP, the current hero design: a pink felt axolotl with six leaf-like gills, rosy cheeks, a green striped beanie with a pink leaf on top, a yellow vest and navy shorts (use exactly this outfit and look; the old pictures show an older blue-shirt version that must NOT be used)'
 for sid in sys.argv[1].split(','):
@@ -12,7 +12,7 @@ for sid in sys.argv[1].split(','):
     for p in PAGES[sid]:
         n=p['n']; dst=f'{out}/p{n}.png'; fx=fixes.get(sid,{}).get(str(n),'')
         if os.path.exists(dst):
-            if fx and not os.path.exists(f'{out}/p{n}.r1.png'): os.replace(dst,f'{out}/p{n}.r1.png')
+            if fx and not os.path.exists(f'{out}/p{n}.{SUF}.png'): os.replace(dst,f'{out}/p{n}.{SUF}.png')
             else: continue
         old=f'{OLD}/unit-fit-{sid}/p{n}.png'
         if n==1: refs=[pip,old]; names=f'image 1 = {PIP}; image 2 = the OLD page 1 of this book (keep its scene, objects, counts, colours and action; only redo the character design and the look)'

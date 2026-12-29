@@ -1,0 +1,191 @@
+{
+ "made": "2026-12-28 35차(07:55 조율 2) · 콘텐츠 세션 · 읽기만",
+ "sources": [
+  "main scripts/kids/voice/queue/ledger.json(clips · aside_batch · aside_meaning)",
+  "main scripts/kids/voice/queue/queue.json(조각 글)",
+  "main scripts/kids/*/media.json(SAPI 글·목소리)",
+  "main apps/web/public/kids/media(디스크)",
+  "integration art-src/game/story-anim(영상)"
+ ],
+ "gemini": {
+  "live": {
+   "clips": 4130,
+   "seconds": 9661,
+   "by_kind": {
+    "narration": 2884,
+    "sentence": 109,
+    "guide": 257,
+    "word": 880
+   }
+  },
+  "voice_g1_swap": {
+   "files": 88,
+   "missing_text": 0,
+   "by_kind": {
+    "word": 51,
+    "guide": 12,
+    "sentence": 25
+   },
+   "note": "장부 clips 밖의 첫 Gemini 판(voice-g1) — SAPI 경로를 앱에서 바꿔 끼움 · 글은 바뀌는 SAPI 원본의 글"
+  },
+  "aside": {
+   "clips": 1872,
+   "seconds": 5528,
+   "note": "만들었으나 판정 전·뜻 문제로 비켜 둔 것(ledger aside_*) — 같은 글로 다시 만들 때 함께 센다"
+  },
+  "video_narration_clips": 78,
+  "by_voice": {
+   "Sulafat": 5917,
+   "Leda": 12,
+   "Zephyr": 7,
+   "Puck": 6,
+   "Achird": 60,
+   "null": 88
+  },
+  "model": [
+   "gemini-3.8-flash-tts"
+  ],
+  "missing_text": 0,
+  "assembled_pages": 1754
+ },
+ "voice_g1_word_775": "35차 조율의 「SAPI 낱말 소리 775」는 voice-g1/word 775 파일이다 — 이 파일들은 Gemini 장부 clips 의 sha256 와 775/775 같다(목소리 Sulafat). SAPI 가 아니라 Gemini 로 셈한다.",
+ "sapi": {
+  "files": 1014,
+  "replaced_by_gemini_in_app": 88,
+  "by_folder": {
+   "books": 5,
+   "chants": 66,
+   "curriculum": 109,
+   "expansion": 316,
+   "letter-island": 454,
+   "letters": 52,
+   "sun-moon": 12
+  },
+  "by_kind": {
+   "narration": 5,
+   "chant": 66,
+   "sentence": 317,
+   "word": 603,
+   "guide": 23
+  },
+  "missing_text": 30,
+  "rights": "모름(PLAY_RIGHTS_CHECK_R34.json sapi)"
+ },
+ "gemini_assembled_pages": {
+  "files": 2320,
+  "note": "문장 clip 을 이은 쪽 소리(ledger pages · aside_pages) — 문장을 다시 만들면 assemble.mjs 로 다시 잇는다"
+ },
+ "gemini_unledgered": {
+  "files": 283,
+  "by_folder": {
+   "narr": 103,
+   "voice-g1": 180
+  },
+  "note": "narr·voice-g1·phonics-island 폴더에 있으나 장부 clips·pages 에 없는 파일(장부 밖 · 출처 확인 필요) — 글이 없으면 다시 만들 수 없다"
+ },
+ "videos": {
+  "files": [
+   "a-horse-and-a-mouse-2d-v1.mp4",
+   "a-hot-cup-2d-v1.mp4",
+   "i-run-and-i-sit-2d-v2.mp4",
+   "my-hat-and-my-shoe-2d-v1.mp4",
+   "rain-or-sun-2d-v1.mp4",
+   "we-are-a-family-2d-v1.mp4"
+  ],
+  "narration": "이미 있던 Gemini 낭독(Sulafat clear)을 얹음 · 새 소리 0 · 15권(board-44)의 낭독 줄은 rows 의 video_narration=true",
+  "books_15": [
+   {
+    "book_id": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+    "title": "A Horse and a Mouse"
+   },
+   {
+    "book_id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+    "title": "A Hot Cup"
+   },
+   {
+    "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
+    "title": "Here Is My Box"
+   },
+   {
+    "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+    "title": "Here Is My Bread"
+   },
+   {
+    "book_id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+    "title": "I Run and I Sit"
+   },
+   {
+    "book_id": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+    "title": "Is It a Bird?"
+   },
+   {
+    "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+    "title": "My Hat and My Shoe"
+   },
+   {
+    "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+    "title": "My Leg and Me"
+   },
+   {
+    "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+    "title": "One, Two, Three"
+   },
+   {
+    "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+    "title": "Pip Is Pink"
+   },
+   {
+    "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+    "title": "Rain or Sun, I Am Happy"
+   },
+   {
+    "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+    "title": "The Sun, the Moon, and My Egg"
+   },
+   {
+    "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+    "title": "This Is My Arm"
+   },
+   {
+    "book_id": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+    "title": "This Is My Head"
+   },
+   {
+    "book_id": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+    "title": "We Are a Family"
+   }
+  ]
+ },
+ "styles": {
+  "S01": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+  "S02": "Counting objects with a child in one steady breath: even rhythm, same pitch and length for every number, a short pause after each comma.",
+  "S03": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear. Answering happily in its own voice.",
+  "S04": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+  "S05": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear. Answering happily in its own voice.",
+  "S06": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+  "S07": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear. Answering happily in its own voice.",
+  "S08": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear. A happy little exclamation, bright but gentle.",
+  "S09": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+  "S10": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+  "S11": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear. A happy little exclamation, bright but gentle.",
+  "S12": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+  "S13": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear. A happy little exclamation, bright but gentle.",
+  "S14": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. A happy little exclamation, bright but gentle.",
+  "S15": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+  "S16": "Picture book about nature for a 7-year-old: interested and gently amazed, every word clear.",
+  "S17": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Answering happily in its own voice.",
+  "S18": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+  "S19": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+  "S20": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+  "S21": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+  "S22": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear. Asking a real yes-or-no question to a child; let the voice rise at the end.",
+  "S23": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear. A happy little exclamation, bright but gentle.",
+  "S24": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear. Asking a real yes-or-no question to a child; let the voice rise at the end.",
+  "S25": "Clear model sentence for a child to repeat. General American English, a little slower than normal, every word fully pronounced.",
+  "S26": "Friendly game-show host asking a child to find a word. General American English, clear and kind, said once.",
+  "S27": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real yes-or-no question to a child; let the voice rise at the end.",
+  "S28": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear. Asking a real yes-or-no question to a child; let the voice rise at the end.",
+  "S29": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear. Asking a real yes-or-no question to a child; let the voice rise at the end."
+ },
+ "remake": "다른 길로 다시 만들 때: rows 에서 engine=gemini · status=live(필요하면 aside 포함)의 text · lang · say_as · style(위 styles) · out 그대로. 문장 쪽 이음(pages)은 assemble.mjs 가 clips 로 다시 만든다. SAPI 는 manifest 의 text 그대로."
+}

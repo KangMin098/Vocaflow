@@ -165,3 +165,7 @@
 .play-guide-home:has(+ .pc-root) .shelf-retry[aria-disabled='true'] svg:last-child { color: #7a6a58; }
 .play-guide-home:has(+ .pc-root) .shelf-retry:focus-visible { outline: 4px solid #2370ce; outline-offset: 4px; }
 .play-guide-home:has(+ .pc-root ~ :is(.pc-overlay, .pc-sheet)) { visibility: hidden; }
+
+/* D2 §95 라: 종이 홈 위의 「Today's book」 띠를 걷는다 — 입구 단추는 홈의 책이 누르므로 DOM 에 남기고 보이지만 않게. 열린 흐름(.pt-flow)은 fixed 라 그대로 보인다. */
+.kids-today-book-first[data-paper-home] { padding: 0 !important; height: 0; min-height: 0; background: none !important; }
+.kids-today-book-first[data-paper-home] > .pt-entry { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); visibility: hidden; } /* 탭 순서에서도 빠진다 · click() 은 그대로 */

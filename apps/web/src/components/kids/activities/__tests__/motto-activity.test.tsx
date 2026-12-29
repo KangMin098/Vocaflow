@@ -22,7 +22,7 @@ describe('motto activity views', () => {
   const click = (label: string) => act(() => button(label)!.click())
   const render = (activity: KidsActivity, play = vi.fn(), onComplete = vi.fn()) => { act(() => root.render(<KidsActivityView activity={activity} play={play} onComplete={onComplete} />)); return { play, onComplete } }
   const remount = () => { act(() => root.unmount()); root = createRoot(host) }
-  const finish = async (label = '다음 활동') => { await act(async () => button(label)!.click()) }
+  const finish = async (label = 'Next activity') => { await act(async () => button(label)!.click()) }
 
   it('detects every motto kind', () => {
     expect(MOTTO_PILOT_COURSE.activities.filter(isMottoActivity).map(item => item.kind)).toEqual(['listen-story', 'read-alone', 'say-picture', 'say-frame', 'write-picture', 'write-frame'])
@@ -32,9 +32,9 @@ describe('motto activity views', () => {
     const activity = of('listen-story')
     const { play, onComplete } = render(activity)
     expect(host.querySelectorAll('img')).toHaveLength(0)
-    click('이야기 듣기'); expect(play).toHaveBeenCalledWith(activity.audio)
-    click('질문으로 가기')
-    click(`1번 그림: ${activity.choices[0].imageAlt}`)
+    click('Hear the story'); expect(play).toHaveBeenCalledWith(activity.audio)
+    click('To the question')
+    click(`Picture 1: ${activity.choices[0].imageAlt}`)
     await finish()
     expect(onComplete).toHaveBeenCalledWith({ activityId: activity.id, kind: 'listen-story', firstCorrect: true, assisted: false, firstResponse: [activity.answer], independent: true })
   })
@@ -42,9 +42,9 @@ describe('motto activity views', () => {
   it('listen-story: replaying the story marks the attempt not independent', async () => {
     const activity = of('listen-story')
     const { onComplete } = render(activity)
-    click('이야기 듣기'); click('이야기 다시 듣기(도움)'); click('질문으로 가기')
-    click(`2번 그림: ${activity.choices[1].imageAlt}`)
-    click(`1번 그림: ${activity.choices[0].imageAlt}`)
+    click('Hear the story'); click('Hear the story again'); click('To the question')
+    click(`Picture 2: ${activity.choices[1].imageAlt}`)
+    click(`Picture 1: ${activity.choices[0].imageAlt}`)
     await finish()
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ firstCorrect: false, firstResponse: [activity.choices[1].image], independent: false }))
   })
@@ -53,10 +53,10 @@ describe('motto activity views', () => {
     const activity = of('read-alone')
     const { play, onComplete } = render(activity)
     expect(host.querySelector('.kids-read-text')?.textContent).toBe(activity.pages[0].text)
-    click('다음 쪽 (1/2)')
+    click('Next page')
     expect(play).not.toHaveBeenCalled()
-    click('질문으로 가기')
-    click(`1번 그림: ${activity.choices[0].imageAlt}`)
+    click('To the question')
+    click(`Picture 1: ${activity.choices[0].imageAlt}`)
     await finish()
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ kind: 'read-alone', firstCorrect: true, firstResponse: [activity.answer], independent: true }))
     remount()
@@ -64,8 +64,8 @@ describe('motto activity views', () => {
     act(() => host.querySelector<HTMLButtonElement>('.kids-read-aloud')!.click())
     expect(host.querySelector('.kids-read-aloud')?.getAttribute('aria-pressed')).toBe('true')
     expect(second.play).toHaveBeenCalledWith(activity.pages[0].audio)
-    click('다음 쪽 (1/2)'); expect(second.play).toHaveBeenCalledWith(activity.pages[1].audio)
-    click('질문으로 가기'); click(`1번 그림: ${activity.choices[0].imageAlt}`)
+    click('Next page'); expect(second.play).toHaveBeenCalledWith(activity.pages[1].audio)
+    click('To the question'); click(`Picture 1: ${activity.choices[0].imageAlt}`)
     await finish()
     expect(second.onComplete).toHaveBeenCalledWith(expect.objectContaining({ independent: false, assisted: true }))
   })
@@ -73,10 +73,10 @@ describe('motto activity views', () => {
   it('say-picture: no model audio before speaking; without a recognizer it is practice only', async () => {
     const activity = of('say-picture')
     const { play, onComplete } = render(activity)
-    expect(button('모루 소리 듣기')).toBeUndefined()
-    click('소리 내어 말했어요')
+    expect(button('Hear Moru')).toBeUndefined()
+    click('I said it')
     expect(play).not.toHaveBeenCalled()
-    click('모루 소리 듣기'); expect(play).toHaveBeenCalledWith(activity.target.audio)
+    click('Hear Moru'); expect(play).toHaveBeenCalledWith(activity.target.audio)
     await finish()
     expect(onComplete).toHaveBeenCalledWith({ activityId: activity.id, kind: 'say-picture', firstCorrect: null, assisted: false, independent: false })
   })
@@ -96,9 +96,9 @@ describe('motto activity views', () => {
     const activity = of('say-frame')
     const { onComplete } = render(activity)
     expect(host.querySelector('.kids-build-line')?.textContent).toBe('I like ___.')
-    click('케이크 그림 고르기')
+    click('Pick cake')
     expect(host.querySelector('.kids-build-line')?.textContent).toBe('I like cake.')
-    click('소리 내어 말했어요')
+    click('I said it')
     await finish()
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ kind: 'say-frame', firstCorrect: null }))
   })
@@ -106,8 +106,8 @@ describe('motto activity views', () => {
   it('say-frame retell: three scenes, one sentence each', async () => {
     const activity: KidsActivity = { ...of('say-frame'), retell: [1, 2, 3].map(n => ({ image: `/kids/media/books/the-race-b0cfe86a/page-0${n}.webp`, imageAlt: `장면 ${n}`, keywords: ['race'] })) }
     const { onComplete } = render(activity)
-    for (let scene = 0; scene < 2; scene++) { click('소리 내어 말했어요'); await finish('다음 장면') }
-    click('소리 내어 말했어요'); await finish()
+    for (let scene = 0; scene < 2; scene++) { click('I said it'); await finish('Next picture') }
+    click('I said it'); await finish()
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ kind: 'say-frame', firstCorrect: null, independent: false }))
   })
 
@@ -125,7 +125,7 @@ describe('motto activity views', () => {
     for (const order of [['cake', 'and', 'milk'], ['milk', 'and', 'cake']]) {
       remount()
       const { onComplete } = render(activity)
-      for (const piece of order) click(`조각 ${piece}`)
+      for (const piece of order) click(`Word ${piece}`)
       await finish()
       expect(onComplete).toHaveBeenCalledWith({ activityId: activity.id, kind: 'write-frame', firstCorrect: true, assisted: false, firstResponse: order, independent: true })
     }
@@ -134,9 +134,9 @@ describe('motto activity views', () => {
   it('write-frame: a sentence outside the list is a wrong first response', async () => {
     const activity = of('write-frame')
     const { onComplete } = render(activity)
-    for (const piece of ['and', 'cake', 'milk']) click(`조각 ${piece}`)
+    for (const piece of ['and', 'cake', 'milk']) click(`Word ${piece}`)
     expect(host.querySelector('.kids-write-frame')?.getAttribute('data-state')).toBe('retry')
-    for (const piece of ['cake', 'and', 'milk']) click(`조각 ${piece}`)
+    for (const piece of ['cake', 'and', 'milk']) click(`Word ${piece}`)
     await finish()
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ firstCorrect: false, firstResponse: ['and', 'cake', 'milk'] }))
   })

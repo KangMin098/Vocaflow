@@ -56,8 +56,14 @@ export function kidsBookIdentity(course: KidsCourse): { bookId: string; pages: n
  * 그대로 세어, 이미 받은 별·남은 별이 줄지 않게 한다. 이 날부터 끝낸 읽기는 그 책의 앞선 완독(이 날 전 포함)이 없을 때만 별.
  */
 export const FIRST_READ_STARS_FROM = '2026-12-26'
-export function bookStars(books: readonly KidsBookReceipt[], from: string = FIRST_READ_STARS_FROM): number {
-  const done = books.filter((row): row is KidsBookReceipt & { completed_at: string } => row.completed_at !== null)
+/**
+ * R64 — 읽은 양은 보상하지 않는다. 이 시각부터 끝낸 읽기는 별 0(기록은 보호자 리포트용으로 남는다).
+ * 이 시각 전 완독은 위 규칙 그대로 세어 이미 받은 별은 줄지 않는다. DB play_book_stars 의 TIMESTAMPTZ 리터럴과 같다.
+ */
+export const BOOK_STARS_FROZEN_AT = '2026-12-29T00:00:00+09:00'
+export function bookStars(books: readonly KidsBookReceipt[], from: string = FIRST_READ_STARS_FROM, frozenAt: string = BOOK_STARS_FROZEN_AT): number {
+  const frozen = instant(frozenAt)
+  const done = books.filter((row): row is KidsBookReceipt & { completed_at: string } => row.completed_at !== null && instant(row.completed_at) < frozen)
     .map(row => ({ row, at: instant(row.completed_at) })).sort((a, b) => a.at - b.at)
   const finishedBefore = new Set<string>(), legacyDays = new Set<string>()
   let stars = 0

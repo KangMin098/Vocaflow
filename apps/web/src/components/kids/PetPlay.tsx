@@ -475,7 +475,6 @@ export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childI
   const stopTalking = () => { recognizer.current?.abort(); setVoice(null) }
   const talk = () => {
     if (voice?.state === 'listening') { recognizer.current?.stop(); return }
-    try { window.speechSynthesis?.cancel() } catch { /* 음성 출력 없음 */ }
     const rec = recognizer.current ?? (recognizer.current = createRecognizer(VOICE_COMMAND_LANG, { processLocally: true }))
     const n = (voice?.n ?? 0) + 1
     let handled = false
@@ -586,7 +585,7 @@ export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childI
   </section>
 }
 
-/** 낱말 소리 한 번 — 검토된 낱말 녹음(KidsWord.audio)이 있으면 그것을, 없거나 못 틀면 기기 영어 음성으로 */
+/** 낱말 소리 한 번 — 검토된 낱말 녹음(KidsWord.audio)이 있으면 그것을, 없거나 못 틀면 공용 검수 클립(speakEnglish · 없으면 소리 없음) */
 function playWordClip(src: string | undefined, fallback: string) {
   if (!src || typeof Audio === 'undefined') { speakEnglish(fallback); return }
   try {

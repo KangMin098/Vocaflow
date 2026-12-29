@@ -4,6 +4,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { guardianClient, ownedChild } from './profiles'
 import { readPlayWordEvidence, sceneDueBooks, SCENE_CHOICE } from './word-memory-server'
+import { seededReview } from './start-finder-server'
+import { loadPlacementSeed } from './start-finder-server'
 import { loadMetScenes } from './guide-server'
 import { metReviewDue, REVIEW_DAILY_MAX, reviewChoiceCount, reviewWords } from './word-memory'
 import { guideMomentsStore } from './guide-moments-store'
@@ -37,7 +39,10 @@ export async function submitPlayReview(childId: string, word: string, choice: st
   const memory = reviewWords(evidence, now).find(item => item.word === word)
   // 미리 만난 낱말(3권 이상, S5)의 첫 다시 만나기 — 아직 기억 증거가 없어 reviewWords 에 없다. 화면과 같은 조건(metReviewDue)으로 받는다.
   const metFirst = !memory && metReviewDue(guideMetReview(await guideMomentsStore(db, guardianId).list(childId).catch(() => [])), evidence, new Set(words.keys()), now, REVIEW_DAILY_MAX).includes(word)
-  if ((!memory && !metFirst) || !words.has(choice)) throw new Error('지금 다시 만날 낱말이 아닙니다.')
+  // 시작 정하기로 건너뛴 섬 낱말(M7 17) — 화면과 같은 계산(seededReview)으로 첫 다시 만나기를 받는다. 보기는 건너뛴 섬 그림에서도 온다.
+  const placement = await loadPlacementSeed(db, guardianId, childId)
+  const seedFirst = !memory && !metFirst && seededReview(placement, evidence, words, now, REVIEW_DAILY_MAX).some(item => item.word === word)
+  if ((!memory && !metFirst && !seedFirst) || !(words.has(choice) || placement.words.has(choice.toLowerCase()))) throw new Error('지금 다시 만날 낱말이 아닙니다.')
   return recordReview(db, guardianId, childId, word, choice, choice === word, memory ? reviewChoiceCount(memory) : 2, now)
 }
 

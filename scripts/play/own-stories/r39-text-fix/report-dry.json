@@ -1,0 +1,18 @@
+{
+ "commit": false,
+ "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+ "rows": [
+  {
+   "table": "library_books",
+   "id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "columns": [],
+   "hits": []
+  },
+  {
+   "table": "play_book_bundles",
+   "id": "b7d6e632-e82b-40bb-a6a6-648284e9c494",
+   "revision": 1,
+   "hits": []
+  }
+ ]
+}

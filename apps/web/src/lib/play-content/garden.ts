@@ -300,9 +300,10 @@ export const CHEAPEST_SEED = Math.min(...SEEDS.map(seed => seed.price))
 
 /** 빈 밭에 적는 심기 조건 — 고른 씨앗이 있으면 바로, 아니면 살 수 있는지(금화)로 안내한다. */
 export function emptyPlotHint(balance: number, picked: SeedId | null): { ready: boolean; text: string } {
-  if (picked && balance >= seedOf(picked).price) return { ready: true, text: '눌러서 심기' }
-  if (balance >= CHEAPEST_SEED) return { ready: false, text: '씨앗을 고르면 심어요' }
-  return { ready: false, text: `금화 ${CHEAPEST_SEED - Math.max(0, balance)}개 더 모으면 심어요` }
+  // 아이 화면 문구: 짧은 영어 · 모자란 금화 수는 말하지 않는다(리뷰 07 · 08)
+  if (picked && balance >= seedOf(picked).price) return { ready: true, text: 'Tap to plant' }
+  if (balance >= CHEAPEST_SEED) return { ready: false, text: 'Pick a seed' }
+  return { ready: false, text: 'Play to get coins' }
 }
 
 /** 다음 단계까지 남은 논 날 수(다 자랐으면 0) — 그 기능 놀이를 하면 하루에 두 칸이라 이보다 빨리 자랄 수 있다 */

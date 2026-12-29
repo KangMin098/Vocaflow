@@ -1,0 +1,528 @@
+{
+ "made": "2026-12-28 37차 · 안(proposal) — 발행 코스 물음은 바꾸지 않음",
+ "model": "claude-opus-5-5",
+ "items": [
+  {
+   "story_id": "unit-fit-sky-things",
+   "title": "The Sun, the Moon, and My Egg",
+   "old": {
+    "prompt_ko": "빨간 컵은 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     6
+    ],
+    "answer_page": 5,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'cup'이라는 말이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     5,
+     6,
+     8
+    ],
+    "answer_page": 5,
+    "quote": "red cup"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "why_ok": "6쪽도 빨간 책이라 '빨강'으로는 못 고르고 cup을 알아야 한다. 컵은 5쪽에만 있다.",
+   "note": "보기 쪽 글: 5) Here is my red cup. / 6) Here is my book. / 8) It is my egg! · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-colors",
+   "title": "Pip Is Pink",
+   "old": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices_pages": [
+     4,
+     5,
+     6
+    ],
+    "answer_page": 5,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'egg'라는 말이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     3,
+     4,
+     6
+    ],
+    "answer_page": 6,
+    "quote": "My egg is white."
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why_ok": "3쪽에도 하얀 동그라미가 있어 '하양'만으로는 못 고른다. 알은 6쪽에만 있다. 원래 물음(green hat)은 핍이 1~3·7쪽에서 초록 모자를 써서 보기를 넓히면 정답이 여럿이 되므로 대상을 바꿈.",
+   "note": "보기 쪽 글: 3) I see brown, black, and white. / 4) The sun is yellow. / 6) My egg is white. · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-numbers",
+   "title": "One, Two, Three",
+   "old": {
+    "prompt_ko": "컵 세 개는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 3,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'three'라는 말이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     2,
+     3,
+     4
+    ],
+    "answer_page": 3,
+    "quote": "three cups"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "why_ok": "보기 셋 모두 같은 물건 여러 개(별 둘·컵 셋·모자 둘)라 three를 알고 세어야 한다.",
+   "note": "보기 쪽 글: 2) I see two stars. / 3) I see three cups. / 4) Here are two green hats. · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-animals",
+   "title": "Is It a Bird?",
+   "old": {
+    "prompt_ko": "노란 새는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     3,
+     5
+    ],
+    "answer_page": 3,
+    "verdict": "ambiguous"
+   },
+   "new": {
+    "prompt_ko": "'yellow bird'가 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 3,
+    "quote": "a yellow bird"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why_ok": "날개 달린 물고기가 있는 5쪽을 뺐다. 주황 고양이·갈색 개 사이에서 bird를 알아야 한다. 새는 3쪽에만 있다.",
+   "note": "보기 쪽 글: 1) I see an orange cat. / 2) I see a brown dog. / 3) I see a yellow bird. · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-my-room",
+   "title": "Here Is My Box",
+   "old": {
+    "prompt_ko": "고양이는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "answer_missing"
+   },
+   "new": {
+    "prompt_ko": "'my box and a cat'이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     4,
+     5,
+     6
+    ],
+    "answer_page": 5,
+    "quote": "my box and a cat"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "why_ok": "4쪽은 상자만, 6쪽은 고양이만 있어 둘을 함께 말한 글을 알아야 한다. 이번에 열어 보니 5쪽 그림에는 고양이가 있다(36차 answer_missing 판정과 다름).",
+   "note": "보기 쪽 글: 4) Here is my box. / 5) I see my box and a cat! / 6) It is my orange cat! · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-body-friends",
+   "title": "This Is My Head",
+   "old": {
+    "prompt_ko": "발은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     6
+    ],
+    "answer_page": 6,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'hand'와 'foot'이 함께 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     5,
+     6,
+     7
+    ],
+    "answer_page": 7,
+    "quote": "my hand and my foot"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why_ok": "5쪽 손만·6쪽 발만·7쪽 손과 발. 두 낱말을 모두 알아야 하나로 좁혀진다.",
+   "note": "보기 쪽 글: 5) This is my hand. / 6) This is my foot. / 7) I see my hand and my foot! · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-breakfast",
+   "title": "Here Is My Bread",
+   "old": {
+    "prompt_ko": "빵은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     3,
+     5
+    ],
+    "answer_page": 1,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'milk'가 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 3,
+    "quote": "my milk"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why_ok": "3쪽 우유 컵과 5쪽 물 컵이 같은 모양이라 milk/water를 글로 가려야 한다.",
+   "note": "보기 쪽 글: 3) Here is my milk. / 4) Here is my egg. / 5) Here is my water. · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-everyday-review",
+   "title": "The Sun and the Moon",
+   "old": {
+    "prompt_ko": "말은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 4,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'small'이라는 말이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     3,
+     4,
+     6
+    ],
+    "answer_page": 6,
+    "quote": "a small mouse"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "why_ok": "3·4쪽은 big, 6쪽만 small. 크기 낱말을 알아야 고른다.",
+   "note": "보기 쪽 글: 3) I see a big tree. / 4) I see a big horse. / 6) I see a small mouse. · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-dress-up",
+   "title": "My Hat and My Shoe",
+   "old": {
+    "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 3,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'two yellow shoes'가 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     3,
+     4,
+     6
+    ],
+    "answer_page": 4,
+    "quote": "two yellow shoes"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "why_ok": "세 쪽 모두 노란 신발이 있고 4쪽만 두 짝이라 two를 알아야 한다.",
+   "note": "보기 쪽 글: 3) This is my yellow shoe. / 4) I see two yellow shoes. / 6) Here are my hat and my shoe! · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-garden-trip",
+   "title": "My Yellow Shoe",
+   "old": {
+    "prompt_ko": "신발은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     4,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'shoe'라는 말이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 5,
+    "quote": "My shoe is yellow!"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "why_ok": "세 쪽 모두 노란 것(새·해·신발)이라 '노랑'으로는 못 고르고 shoe를 알아야 한다. 신발이 함께 보이는 6쪽은 보기에서 뺐다.",
+   "note": "보기 쪽 글: 3) The bird is yellow. / 4) The sun is yellow. / 5) My shoe is yellow! · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-outside-review",
+   "title": "Sun, Rain, and Me",
+   "old": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices_pages": [
+     2,
+     3,
+     4
+    ],
+    "answer_page": 2,
+    "verdict": "ambiguous"
+   },
+   "new": {
+    "prompt_ko": "'I am cold.'라고 말한 그림은 어느 것인가요?",
+    "choices_pages": [
+     4,
+     5,
+     6
+    ],
+    "answer_page": 6,
+    "quote": "I am cold."
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "why_ok": "세 쪽 모두 비 장면. 5쪽(sad)과 6쪽(cold)을 글로 가려야 한다. 핍이 늘 쓰는 초록 모자는 물음에서 뺐다.",
+   "note": "보기 쪽 글: 4) I see rain. / 5) Here is the rain, and I am sad. / 6) I am cold. · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-feet-go",
+   "title": "My Leg and Me",
+   "old": {
+    "prompt_ko": "말은 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     4,
+     5
+    ],
+    "answer_page": 5,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'run'이라는 말이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     1,
+     4,
+     6
+    ],
+    "answer_page": 4,
+    "quote": "I can run!"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "why_ok": "세 쪽 모두 핍의 다리 동작(들기·달리기·앉기)이라 run을 알아야 한다. 말이 있는 5쪽은 뺐다.",
+   "note": "보기 쪽 글: 1) This is my leg. / 4) Here is my leg, and I can run! / 6) I sit down. · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-look-listen",
+   "title": "Is This My Leg?",
+   "old": {
+    "prompt_ko": "귀는 어느 그림에 있었나요?",
+    "choices_pages": [
+     1,
+     2,
+     3
+    ],
+    "answer_page": 2,
+    "verdict": "answer_missing"
+   },
+   "new": {
+    "prompt_ko": "'arm'이라는 말이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     3,
+     4,
+     7
+    ],
+    "answer_page": 4,
+    "quote": "This is my arm."
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why_ok": "3·7쪽은 다리, 4쪽만 팔을 뻗음. arm/leg를 가려야 한다. 귀 그림이 흐린 2쪽은 쓰지 않는다(지금 2쪽은 손가락으로 귀를 가리켜 알아볼 만은 함).",
+   "note": "보기 쪽 글: 3) This is my leg. / 4) This is my arm. / 7) Here are my leg and my foot! · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-snack-party",
+   "title": "Bread and Milk",
+   "old": {
+    "prompt_ko": "컵에 우유를 따르는 그림은 어느 쪽이었나요?",
+    "choices_pages": [
+     1,
+     2,
+     5
+    ],
+    "answer_page": 2,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'I eat bread!'라고 말한 그림은 어느 것인가요?",
+    "choices_pages": [
+     1,
+     3,
+     5
+    ],
+    "answer_page": 5,
+    "quote": "I eat bread!"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "why_ok": "세 쪽 모두 빵. 1쪽 빵만, 3쪽 They eat(여럿), 5쪽 I eat(혼자). I/They를 글로 가려야 한다.",
+   "note": "보기 쪽 글: 1) Here is the bread. / 3) They eat bread with their hands. / 5) I eat bread! · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  },
+  {
+   "story_id": "unit-fit-opposite-play",
+   "title": "Big and Small",
+   "old": {
+    "prompt_ko": "뜨거운 컵은 어느 그림에 있었나요?",
+    "choices_pages": [
+     3,
+     4,
+     5
+    ],
+    "answer_page": 4,
+    "verdict": "gives_away"
+   },
+   "new": {
+    "prompt_ko": "'small'이라는 말이 나온 그림은 어느 것인가요?",
+    "choices_pages": [
+     1,
+     2,
+     4
+    ],
+    "answer_page": 2,
+    "quote": "a small box"
+   },
+   "pages_opened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why_ok": "1쪽 큰 상자·2쪽 작은 상자 — big/small을 알아야 한다. 4쪽은 컵.",
+   "note": "보기 쪽 글: 1) I see a big box. / 2) I see a small box. / 4) My red cup is hot. · 물음에 영어 낱말을 넣어 글을 읽어야 고르게 함(그림 한 물건만으로 고르기 방지). 쪽 글·그림은 그대로."
+  }
+ ]
+}

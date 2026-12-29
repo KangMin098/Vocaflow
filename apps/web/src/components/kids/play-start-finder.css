@@ -1,0 +1,15 @@
+/* apps/web/src/components/kids/play-start-finder.css — 처음 시작 정하기(M7 17) */
+.play-start-route { display: grid; place-items: center; align-content: center; gap: 24px; padding: 32px 16px; }
+.play-start-finder, .play-start-finish { display: grid; justify-items: center; gap: 22px; }
+.play-start-word { margin: 0; padding: 14px 30px; border-radius: 22px; background: #fffdf1; color: #183e60; font: 700 clamp(44px, 7vw, 72px)/1.1 var(--font-play, inherit); letter-spacing: .02em; box-shadow: 0 5px 0 #c8c8b5; }
+.play-start-finish-line { margin: 0; color: #183e60; font: 700 clamp(32px, 5vw, 48px)/1.2 var(--font-play, inherit); }
+.play-start-guardian { width: min(100%, 640px); display: grid; gap: 14px; padding: 24px; border-radius: 20px; background: #fffdf8; color: #24302c; box-shadow: 0 6px 18px rgb(24 62 96 / .12); }
+.play-start-guardian h2 { margin: 0; font-size: 24px; }
+.play-start-guardian p { margin: 0; line-height: 1.6; }
+.play-start-guardian-choices { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.play-start-guardian-choices button { display: grid; gap: 6px; min-height: 96px; padding: 16px; border: 2px solid #c9d6cf; border-radius: 16px; background: #fff; color: inherit; text-align: left; cursor: pointer; }
+.play-start-guardian-choices button:hover { border-color: #227f88; }
+.play-start-guardian-choices button:focus-visible { outline: 3px solid #227f88; outline-offset: 3px; }
+.play-start-guardian-choices strong { font-size: 19px; }
+.play-start-lower { display: flex; flex-wrap: wrap; gap: 8px; }
+.play-start-lower button { min-height: 44px; min-width: 44px; }

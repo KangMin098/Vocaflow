@@ -1,0 +1,3184 @@
+{
+ "made": "2026-12-28T03:22:48.330Z",
+ "summary": {
+  "realtime/cedar": {
+   "n": 20,
+   "ok": 18,
+   "err": 0,
+   "miss": [
+    "n4: no i hope we can skate on the lake a blue coat i want to take the coat",
+    "w1: "
+   ]
+  },
+  "realtime/marin": {
+   "n": 20,
+   "ok": 17,
+   "err": 0,
+   "miss": [
+    "q2: which words are different",
+    "w3: ",
+    "w4: "
+   ]
+  },
+  "speech/cedar": {
+   "n": 20,
+   "ok": 17,
+   "err": 0,
+   "miss": [
+    "n5: here is a tree can a wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me",
+    "w3: ",
+    "w4: "
+   ]
+  },
+  "speech/coral": {
+   "n": 20,
+   "ok": 18,
+   "err": 0,
+   "miss": [
+    "w1: ",
+    "w5: "
+   ]
+  },
+  "speech/marin": {
+   "n": 20,
+   "ok": 17,
+   "err": 0,
+   "miss": [
+    "n5: here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow",
+    "w3: ",
+    "w4: "
+   ]
+  },
+  "speech/sage": {
+   "n": 20,
+   "ok": 17,
+   "err": 0,
+   "miss": [
+    "n1: i see red blue and yellow i see green orange and pink the sun is yellow my hat is green",
+    "w3: ",
+    "w4: "
+   ]
+  }
+ },
+ "results": [
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "n1",
+   "kind": "narration",
+   "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "text_sha": "a415c4ece89744a01935d4bc06de0cb757ff58f7a1ba970d8938bb84c2b34239",
+   "rt_said": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 412,
+    "input_tokens": 127,
+    "output_tokens": 285,
+    "input_token_details": {
+     "text_tokens": 127,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 77,
+     "audio_tokens": 208,
+     "reasoning_tokens": 24
+    }
+   },
+   "seconds": 10.4,
+   "file": "realtime-2.1-mini-cedar/n1.mp3",
+   "bytes": 499244,
+   "heard": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow, my hat is green, and Pip is pink.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink",
+    "got": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "n2",
+   "kind": "narration",
+   "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "text_sha": "40598650cda7fbd712fd68aac839b2561853ad1b835f98a354b250cd2241174a",
+   "rt_said": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 319,
+    "input_tokens": 118,
+    "output_tokens": 201,
+    "input_token_details": {
+     "text_tokens": 118,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 68,
+     "audio_tokens": 133,
+     "reasoning_tokens": 26
+    }
+   },
+   "seconds": 6.65,
+   "file": "realtime-2.1-mini-cedar/n2.mp3",
+   "bytes": 319244,
+   "heard": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see a yellow bird i see a black and white cow is it a bird it is a fish",
+    "got": "i see a yellow bird i see a black and white cow is it a bird it is a fish"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "n3",
+   "kind": "narration",
+   "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "text_sha": "d60bc743907fb8322bb878fb58bb0315a94fff825a69c60d7419610d2e3def1c",
+   "rt_said": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 402,
+    "input_tokens": 127,
+    "output_tokens": 275,
+    "input_token_details": {
+     "text_tokens": 127,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 184,
+     "reasoning_tokens": 38
+    }
+   },
+   "seconds": 9.2,
+   "file": "realtime-2.1-mini-cedar/n3.mp3",
+   "bytes": 441644,
+   "heard": "Wait, cat, can you paint a blue sky and a yellow sun? Is it a fine day? The sun and the cat? I like this day.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day",
+    "got": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "n4",
+   "kind": "narration",
+   "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "text_sha": "deb45a4913b32102965d54b8da5fbe2fb994a2d0aab015cf8a2046841f1bd46a",
+   "rt_said": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 351,
+    "input_tokens": 116,
+    "output_tokens": 235,
+    "input_token_details": {
+     "text_tokens": 116,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 71,
+     "audio_tokens": 164,
+     "reasoning_tokens": 31
+    }
+   },
+   "seconds": 8.2,
+   "file": "realtime-2.1-mini-cedar/n4.mp3",
+   "bytes": 393644,
+   "heard": "No, I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 0.056,
+    "want": "snow i hope we can skate on the lake a blue coat i want to take the coat",
+    "got": "no i hope we can skate on the lake a blue coat i want to take the coat"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "n5",
+   "kind": "narration",
+   "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "text_sha": "05180e0e6fbae46b0085664f08f7eb854544365bdb2e973558dc5a9759207bcf",
+   "rt_said": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 436,
+    "input_tokens": 133,
+    "output_tokens": 303,
+    "input_token_details": {
+     "text_tokens": 133,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 92,
+     "audio_tokens": 211,
+     "reasoning_tokens": 33
+    }
+   },
+   "seconds": 10.55,
+   "file": "realtime-2.1-mini-cedar/n5.mp3",
+   "bytes": 506444,
+   "heard": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy. After the rain, here is a rainbow. Who can lift a rainbow? Not me.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me",
+    "got": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "q1",
+   "kind": "question",
+   "text": "Where is a bird?",
+   "text_sha": "87bb519567d625d60ad3db144ec51b649c8d3cc758a03be697f0b49425aa1bb8",
+   "rt_said": "Where is a bird?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 236,
+    "input_tokens": 93,
+    "output_tokens": 143,
+    "input_token_details": {
+     "text_tokens": 93,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 107,
+     "audio_tokens": 36,
+     "reasoning_tokens": 92
+    }
+   },
+   "seconds": 1.8,
+   "file": "realtime-2.1-mini-cedar/q1.mp3",
+   "bytes": 86444,
+   "heard": "Where is a bird?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "where is a bird",
+    "got": "where is a bird"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "q2",
+   "kind": "question",
+   "text": "Which birds are different?",
+   "text_sha": "4d51613963b42f73800fba804d0313c1176625d7151d77212019d71f1890589c",
+   "rt_said": "Which birds are different?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 138,
+    "input_tokens": 93,
+    "output_tokens": 45,
+    "input_token_details": {
+     "text_tokens": 93,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 15,
+     "audio_tokens": 30
+    }
+   },
+   "seconds": 1.5,
+   "file": "realtime-2.1-mini-cedar/q2.mp3",
+   "bytes": 72044,
+   "heard": "Which birds are different?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which birds are different",
+    "got": "which birds are different"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "q3",
+   "kind": "question",
+   "text": "Which picture shows the dog finding the child?",
+   "text_sha": "30c698067805a601c6f102dcb5e3d4dd2066913ec3081d3cdcfc28398b0e5416",
+   "rt_said": "Which picture shows the dog finding the child?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 235,
+    "input_tokens": 97,
+    "output_tokens": 138,
+    "input_token_details": {
+     "text_tokens": 97,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 70,
+     "audio_tokens": 68,
+     "reasoning_tokens": 47
+    }
+   },
+   "seconds": 3.4,
+   "file": "realtime-2.1-mini-cedar/q3.mp3",
+   "bytes": 163244,
+   "heard": "Which picture shows the dog finding the child?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which picture shows the dog finding the child",
+    "got": "which picture shows the dog finding the child"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "q4",
+   "kind": "question",
+   "text": "Who makes a pair of pants?",
+   "text_sha": "2c5372cd17848a30b42c2ce61c2b2d22e0d309c4237a0b43faff0564db2698fa",
+   "rt_said": "Who makes a pair of pants?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 223,
+    "input_tokens": 95,
+    "output_tokens": 128,
+    "input_token_details": {
+     "text_tokens": 95,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 78,
+     "audio_tokens": 50,
+     "reasoning_tokens": 59
+    }
+   },
+   "seconds": 2.5,
+   "file": "realtime-2.1-mini-cedar/q4.mp3",
+   "bytes": 120044,
+   "heard": "Who makes a pair of pants?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "who makes a pair of pants",
+    "got": "who makes a pair of pants"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "q5",
+   "kind": "question",
+   "text": "Can the wind lift a tree?",
+   "text_sha": "ae62a823a8762b2e7d64e1d100738c558119fd63798b969c1601afe281c0e4a1",
+   "rt_said": "Can the wind lift a tree?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 265,
+    "input_tokens": 95,
+    "output_tokens": 170,
+    "input_token_details": {
+     "text_tokens": 95,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 115,
+     "audio_tokens": 55,
+     "reasoning_tokens": 96
+    }
+   },
+   "seconds": 2.75,
+   "file": "realtime-2.1-mini-cedar/q5.mp3",
+   "bytes": 132044,
+   "heard": "Can the wind lift a tree?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "can the wind lift a tree",
+    "got": "can the wind lift a tree"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "s1",
+   "kind": "sentence",
+   "text": "Here is my red cup.",
+   "text_sha": "48353ec9d031cd106718c2271af1c5d75712986cfe9c7fd0450b37b1e8c48ff6",
+   "rt_said": "Here is my red cup.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 181,
+    "input_tokens": 91,
+    "output_tokens": 90,
+    "input_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 55,
+     "audio_tokens": 35,
+     "reasoning_tokens": 39
+    }
+   },
+   "seconds": 1.75,
+   "file": "realtime-2.1-mini-cedar/s1.mp3",
+   "bytes": 84044,
+   "heard": "Here is my red cup.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is my red cup",
+    "got": "here is my red cup"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "s2",
+   "kind": "sentence",
+   "text": "It is my orange cat!",
+   "text_sha": "31ba1ff1ce7ed6933e56c42cbceb9cf2322eb6d5cf68c61475da61c50cbbbd8b",
+   "rt_said": "It is my orange cat!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 187,
+    "input_tokens": 91,
+    "output_tokens": 96,
+    "input_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 54,
+     "audio_tokens": 42,
+     "reasoning_tokens": 36
+    }
+   },
+   "seconds": 2.1,
+   "file": "realtime-2.1-mini-cedar/s2.mp3",
+   "bytes": 100844,
+   "heard": "It is my orange cat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "it is my orange cat",
+    "got": "it is my orange cat"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "s3",
+   "kind": "sentence",
+   "text": "I need my blue jacket.",
+   "text_sha": "ee4b52c823fbd24dd0fa9d50d006c074b2747cb2235ae9d63c98176e58740cea",
+   "rt_said": "I need my blue jacket.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 195,
+    "input_tokens": 91,
+    "output_tokens": 104,
+    "input_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 41,
+     "audio_tokens": 63,
+     "reasoning_tokens": 21
+    }
+   },
+   "seconds": 3.15,
+   "file": "realtime-2.1-mini-cedar/s3.mp3",
+   "bytes": 151244,
+   "heard": "I need my blue jacket.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i need my blue jacket",
+    "got": "i need my blue jacket"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "s4",
+   "kind": "sentence",
+   "text": "A puppy and a ball! I am glad.",
+   "text_sha": "60def337699edcf18bb28362ed854d9f1254e1a3485c64be9ad1fb60736e5e12",
+   "rt_said": "A puppy and a ball! I am glad.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 224,
+    "input_tokens": 95,
+    "output_tokens": 129,
+    "input_token_details": {
+     "text_tokens": 95,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 57,
+     "audio_tokens": 72,
+     "reasoning_tokens": 33
+    }
+   },
+   "seconds": 3.6,
+   "file": "realtime-2.1-mini-cedar/s4.mp3",
+   "bytes": 172844,
+   "heard": "A puppy and a ball. I am glad.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "a puppy and a ball i am glad",
+    "got": "a puppy and a ball i am glad"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "s5",
+   "kind": "sentence",
+   "text": "Here is a green leaf.",
+   "text_sha": "aa0e26f87e6fb32ecc66c6b68a25bd848eda343f2f8ed8ca16530ba7c66b4edf",
+   "rt_said": "Here is a green leaf.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 180,
+    "input_tokens": 91,
+    "output_tokens": 89,
+    "input_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 35,
+     "audio_tokens": 54,
+     "reasoning_tokens": 17
+    }
+   },
+   "seconds": 2.7,
+   "file": "realtime-2.1-mini-cedar/s5.mp3",
+   "bytes": 129644,
+   "heard": "Here is a green leaf.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a green leaf",
+    "got": "here is a green leaf"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "w1",
+   "kind": "word",
+   "text": "cup",
+   "text_sha": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+   "rt_said": "cup",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 137,
+    "input_tokens": 96,
+    "output_tokens": 41,
+    "input_token_details": {
+     "text_tokens": 96,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 31,
+     "audio_tokens": 10,
+     "reasoning_tokens": 22
+    }
+   },
+   "seconds": 0.5,
+   "file": "realtime-2.1-mini-cedar/w1.mp3",
+   "bytes": 24044,
+   "heard": "杯",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "cup",
+    "got": ""
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "w2",
+   "kind": "word",
+   "text": "egg",
+   "text_sha": "34707c3f40dfa20c3902b807b627d420d6d474d9d98066ba637953d1cfd6b914",
+   "rt_said": "egg",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 227,
+    "input_tokens": 96,
+    "output_tokens": 131,
+    "input_token_details": {
+     "text_tokens": 96,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 107,
+     "audio_tokens": 24,
+     "reasoning_tokens": 96
+    }
+   },
+   "seconds": 1.2,
+   "file": "realtime-2.1-mini-cedar/w2.mp3",
+   "bytes": 57644,
+   "heard": "Egg",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "egg",
+    "got": "egg"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "w3",
+   "kind": "word",
+   "text": "jacket",
+   "text_sha": "554f4d3dafc80844871aa1654e0a7af8c15ff07f5b6a53b5a7de79324747c6dc",
+   "rt_said": "jacket",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 162,
+    "input_tokens": 97,
+    "output_tokens": 65,
+    "input_token_details": {
+     "text_tokens": 97,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 43,
+     "audio_tokens": 22,
+     "reasoning_tokens": 31
+    }
+   },
+   "seconds": 1.1,
+   "file": "realtime-2.1-mini-cedar/w3.mp3",
+   "bytes": 52844,
+   "heard": "Jacket",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "jacket",
+    "got": "jacket"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "w4",
+   "kind": "word",
+   "text": "skate",
+   "text_sha": "0b22fca0ad0a2ff8b00fe24a312b9d8b84d6219e5514a35023e2e86e15e287df",
+   "rt_said": "skate",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 242,
+    "input_tokens": 97,
+    "output_tokens": 145,
+    "input_token_details": {
+     "text_tokens": 97,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 126,
+     "audio_tokens": 19,
+     "reasoning_tokens": 114
+    }
+   },
+   "seconds": 0.95,
+   "file": "realtime-2.1-mini-cedar/w4.mp3",
+   "bytes": 45644,
+   "heard": "Skate",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "skate",
+    "got": "skate"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "cedar",
+   "id": "w5",
+   "kind": "word",
+   "text": "rainbow",
+   "text_sha": "8fced00b6ce281456d69daef5f2b33eaf1a4a29b5923ebe5f1f2c54f5886c7a3",
+   "rt_said": "rainbow",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 156,
+    "input_tokens": 97,
+    "output_tokens": 59,
+    "input_token_details": {
+     "text_tokens": 97,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 36,
+     "audio_tokens": 23,
+     "reasoning_tokens": 24
+    }
+   },
+   "seconds": 1.15,
+   "file": "realtime-2.1-mini-cedar/w5.mp3",
+   "bytes": 55244,
+   "heard": "Rainbow",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "rainbow",
+    "got": "rainbow"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "n1",
+   "kind": "narration",
+   "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "text_sha": "a415c4ece89744a01935d4bc06de0cb757ff58f7a1ba970d8938bb84c2b34239",
+   "rt_said": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 449,
+    "input_tokens": 127,
+    "output_tokens": 322,
+    "input_token_details": {
+     "text_tokens": 127,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 82,
+     "audio_tokens": 240,
+     "reasoning_tokens": 27
+    }
+   },
+   "seconds": 12,
+   "file": "realtime-2.1-mini-marin/n1.mp3",
+   "bytes": 576044,
+   "heard": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green, and Pip is pink.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink",
+    "got": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "n2",
+   "kind": "narration",
+   "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "text_sha": "40598650cda7fbd712fd68aac839b2561853ad1b835f98a354b250cd2241174a",
+   "rt_said": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 351,
+    "input_tokens": 118,
+    "output_tokens": 233,
+    "input_token_details": {
+     "text_tokens": 118,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 73,
+     "audio_tokens": 160,
+     "reasoning_tokens": 31
+    }
+   },
+   "seconds": 8,
+   "file": "realtime-2.1-mini-marin/n2.mp3",
+   "bytes": 384044,
+   "heard": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see a yellow bird i see a black and white cow is it a bird it is a fish",
+    "got": "i see a yellow bird i see a black and white cow is it a bird it is a fish"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "n3",
+   "kind": "narration",
+   "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "text_sha": "d60bc743907fb8322bb878fb58bb0315a94fff825a69c60d7419610d2e3def1c",
+   "rt_said": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 450,
+    "input_tokens": 127,
+    "output_tokens": 323,
+    "input_token_details": {
+     "text_tokens": 127,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 96,
+     "audio_tokens": 227,
+     "reasoning_tokens": 41
+    }
+   },
+   "seconds": 11.35,
+   "file": "realtime-2.1-mini-marin/n3.mp3",
+   "bytes": 544844,
+   "heard": "Wait, cat, can you paint? A blue sky and a yellow sun. Is it a fine day? The sun and the cat. I like this day.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day",
+    "got": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "n4",
+   "kind": "narration",
+   "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "text_sha": "deb45a4913b32102965d54b8da5fbe2fb994a2d0aab015cf8a2046841f1bd46a",
+   "rt_said": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 310,
+    "input_tokens": 116,
+    "output_tokens": 194,
+    "input_token_details": {
+     "text_tokens": 116,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 70,
+     "audio_tokens": 124,
+     "reasoning_tokens": 32
+    }
+   },
+   "seconds": 6.2,
+   "file": "realtime-2.1-mini-marin/n4.mp3",
+   "bytes": 297644,
+   "heard": "Snow, I hope we can skate on the lake. A blue coat. I want to take the coat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "snow i hope we can skate on the lake a blue coat i want to take the coat",
+    "got": "snow i hope we can skate on the lake a blue coat i want to take the coat"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "n5",
+   "kind": "narration",
+   "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "text_sha": "05180e0e6fbae46b0085664f08f7eb854544365bdb2e973558dc5a9759207bcf",
+   "rt_said": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 457,
+    "input_tokens": 133,
+    "output_tokens": 324,
+    "input_token_details": {
+     "text_tokens": 133,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 89,
+     "audio_tokens": 235,
+     "reasoning_tokens": 28
+    }
+   },
+   "seconds": 11.75,
+   "file": "realtime-2.1-mini-marin/n5.mp3",
+   "bytes": 564044,
+   "heard": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy. After the rain, here is a rainbow. Who can lift a rainbow? Not me.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me",
+    "got": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "q1",
+   "kind": "question",
+   "text": "Where is a bird?",
+   "text_sha": "87bb519567d625d60ad3db144ec51b649c8d3cc758a03be697f0b49425aa1bb8",
+   "rt_said": "Where is a bird?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 280,
+    "input_tokens": 93,
+    "output_tokens": 187,
+    "input_token_details": {
+     "text_tokens": 93,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 160,
+     "audio_tokens": 27,
+     "reasoning_tokens": 145
+    }
+   },
+   "seconds": 1.35,
+   "file": "realtime-2.1-mini-marin/q1.mp3",
+   "bytes": 64844,
+   "heard": "Where is a bird?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "where is a bird",
+    "got": "where is a bird"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "q2",
+   "kind": "question",
+   "text": "Which birds are different?",
+   "text_sha": "4d51613963b42f73800fba804d0313c1176625d7151d77212019d71f1890589c",
+   "rt_said": "Which birds are different?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 228,
+    "input_tokens": 93,
+    "output_tokens": 135,
+    "input_token_details": {
+     "text_tokens": 93,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 95,
+     "audio_tokens": 40,
+     "reasoning_tokens": 80
+    }
+   },
+   "seconds": 2,
+   "file": "realtime-2.1-mini-marin/q2.mp3",
+   "bytes": 96044,
+   "heard": "Which words are different?",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 0.25,
+    "want": "which birds are different",
+    "got": "which words are different"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "q3",
+   "kind": "question",
+   "text": "Which picture shows the dog finding the child?",
+   "text_sha": "30c698067805a601c6f102dcb5e3d4dd2066913ec3081d3cdcfc28398b0e5416",
+   "rt_said": "Which picture shows the dog finding the child?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 270,
+    "input_tokens": 97,
+    "output_tokens": 173,
+    "input_token_details": {
+     "text_tokens": 97,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 127,
+     "audio_tokens": 46,
+     "reasoning_tokens": 106
+    }
+   },
+   "seconds": 2.3,
+   "file": "realtime-2.1-mini-marin/q3.mp3",
+   "bytes": 110444,
+   "heard": "Which picture shows the dog finding the child?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which picture shows the dog finding the child",
+    "got": "which picture shows the dog finding the child"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "q4",
+   "kind": "question",
+   "text": "Who makes a pair of pants?",
+   "text_sha": "2c5372cd17848a30b42c2ce61c2b2d22e0d309c4237a0b43faff0564db2698fa",
+   "rt_said": "Who makes a pair of pants?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 228,
+    "input_tokens": 95,
+    "output_tokens": 133,
+    "input_token_details": {
+     "text_tokens": 95,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 86,
+     "audio_tokens": 47,
+     "reasoning_tokens": 67
+    }
+   },
+   "seconds": 2.35,
+   "file": "realtime-2.1-mini-marin/q4.mp3",
+   "bytes": 112844,
+   "heard": "Who makes a pair of pants?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "who makes a pair of pants",
+    "got": "who makes a pair of pants"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "q5",
+   "kind": "question",
+   "text": "Can the wind lift a tree?",
+   "text_sha": "ae62a823a8762b2e7d64e1d100738c558119fd63798b969c1601afe281c0e4a1",
+   "rt_said": "Can the wind lift a tree?",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 286,
+    "input_tokens": 95,
+    "output_tokens": 191,
+    "input_token_details": {
+     "text_tokens": 95,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 148,
+     "audio_tokens": 43,
+     "reasoning_tokens": 129
+    }
+   },
+   "seconds": 2.15,
+   "file": "realtime-2.1-mini-marin/q5.mp3",
+   "bytes": 103244,
+   "heard": "Can the wind lift a tree?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "can the wind lift a tree",
+    "got": "can the wind lift a tree"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "s1",
+   "kind": "sentence",
+   "text": "Here is my red cup.",
+   "text_sha": "48353ec9d031cd106718c2271af1c5d75712986cfe9c7fd0450b37b1e8c48ff6",
+   "rt_said": "Here is my red cup.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 169,
+    "input_tokens": 91,
+    "output_tokens": 78,
+    "input_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 39,
+     "audio_tokens": 39,
+     "reasoning_tokens": 21
+    }
+   },
+   "seconds": 1.95,
+   "file": "realtime-2.1-mini-marin/s1.mp3",
+   "bytes": 93644,
+   "heard": "Here is my red cup.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is my red cup",
+    "got": "here is my red cup"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "s2",
+   "kind": "sentence",
+   "text": "It is my orange cat!",
+   "text_sha": "31ba1ff1ce7ed6933e56c42cbceb9cf2322eb6d5cf68c61475da61c50cbbbd8b",
+   "rt_said": "It is my orange cat!",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 182,
+    "input_tokens": 91,
+    "output_tokens": 91,
+    "input_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 51,
+     "audio_tokens": 40,
+     "reasoning_tokens": 33
+    }
+   },
+   "seconds": 2,
+   "file": "realtime-2.1-mini-marin/s2.mp3",
+   "bytes": 96044,
+   "heard": "It is my orange cat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "it is my orange cat",
+    "got": "it is my orange cat"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "s3",
+   "kind": "sentence",
+   "text": "I need my blue jacket.",
+   "text_sha": "ee4b52c823fbd24dd0fa9d50d006c074b2747cb2235ae9d63c98176e58740cea",
+   "rt_said": "I need my blue jacket.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 185,
+    "input_tokens": 91,
+    "output_tokens": 94,
+    "input_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 36,
+     "audio_tokens": 58,
+     "reasoning_tokens": 16
+    }
+   },
+   "seconds": 2.9,
+   "file": "realtime-2.1-mini-marin/s3.mp3",
+   "bytes": 139244,
+   "heard": "I need my blue jacket.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i need my blue jacket",
+    "got": "i need my blue jacket"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "s4",
+   "kind": "sentence",
+   "text": "A puppy and a ball! I am glad.",
+   "text_sha": "60def337699edcf18bb28362ed854d9f1254e1a3485c64be9ad1fb60736e5e12",
+   "rt_said": "A puppy and a ball! I am glad.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 210,
+    "input_tokens": 95,
+    "output_tokens": 115,
+    "input_token_details": {
+     "text_tokens": 95,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 64,
+     "cached_tokens_details": {
+      "text_tokens": 64,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 42,
+     "audio_tokens": 73,
+     "reasoning_tokens": 18
+    }
+   },
+   "seconds": 3.65,
+   "file": "realtime-2.1-mini-marin/s4.mp3",
+   "bytes": 175244,
+   "heard": "A puppy and a ball! I am glad.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "a puppy and a ball i am glad",
+    "got": "a puppy and a ball i am glad"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "s5",
+   "kind": "sentence",
+   "text": "Here is a green leaf.",
+   "text_sha": "aa0e26f87e6fb32ecc66c6b68a25bd848eda343f2f8ed8ca16530ba7c66b4edf",
+   "rt_said": "Here is a green leaf.",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 216,
+    "input_tokens": 91,
+    "output_tokens": 125,
+    "input_token_details": {
+     "text_tokens": 91,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 66,
+     "audio_tokens": 59,
+     "reasoning_tokens": 48
+    }
+   },
+   "seconds": 2.95,
+   "file": "realtime-2.1-mini-marin/s5.mp3",
+   "bytes": 141644,
+   "heard": "Here is a green leaf.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a green leaf",
+    "got": "here is a green leaf"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "w1",
+   "kind": "word",
+   "text": "cup",
+   "text_sha": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+   "rt_said": "cup",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 154,
+    "input_tokens": 96,
+    "output_tokens": 58,
+    "input_token_details": {
+     "text_tokens": 96,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 41,
+     "audio_tokens": 17,
+     "reasoning_tokens": 30
+    }
+   },
+   "seconds": 0.85,
+   "file": "realtime-2.1-mini-marin/w1.mp3",
+   "bytes": 40844,
+   "heard": "cup",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "cup",
+    "got": "cup"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "w2",
+   "kind": "word",
+   "text": "egg",
+   "text_sha": "34707c3f40dfa20c3902b807b627d420d6d474d9d98066ba637953d1cfd6b914",
+   "rt_said": "egg",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 147,
+    "input_tokens": 96,
+    "output_tokens": 51,
+    "input_token_details": {
+     "text_tokens": 96,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 35,
+     "audio_tokens": 16,
+     "reasoning_tokens": 24
+    }
+   },
+   "seconds": 0.8,
+   "file": "realtime-2.1-mini-marin/w2.mp3",
+   "bytes": 38444,
+   "heard": "Egg",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "egg",
+    "got": "egg"
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "w3",
+   "kind": "word",
+   "text": "jacket",
+   "text_sha": "554f4d3dafc80844871aa1654e0a7af8c15ff07f5b6a53b5a7de79324747c6dc",
+   "rt_said": "jacket",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 165,
+    "input_tokens": 97,
+    "output_tokens": 68,
+    "input_token_details": {
+     "text_tokens": 97,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 52,
+     "audio_tokens": 16,
+     "reasoning_tokens": 40
+    }
+   },
+   "seconds": 0.8,
+   "file": "realtime-2.1-mini-marin/w3.mp3",
+   "bytes": 38444,
+   "heard": "ジャケット",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "jacket",
+    "got": ""
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "w4",
+   "kind": "word",
+   "text": "skate",
+   "text_sha": "0b22fca0ad0a2ff8b00fe24a312b9d8b84d6219e5514a35023e2e86e15e287df",
+   "rt_said": "skate",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 200,
+    "input_tokens": 97,
+    "output_tokens": 103,
+    "input_token_details": {
+     "text_tokens": 97,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 84,
+     "audio_tokens": 19,
+     "reasoning_tokens": 72
+    }
+   },
+   "seconds": 0.95,
+   "file": "realtime-2.1-mini-marin/w4.mp3",
+   "bytes": 45644,
+   "heard": "スケート",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "skate",
+    "got": ""
+   }
+  },
+  {
+   "path": "realtime",
+   "voice": "marin",
+   "id": "w5",
+   "kind": "word",
+   "text": "rainbow",
+   "text_sha": "8fced00b6ce281456d69daef5f2b33eaf1a4a29b5923ebe5f1f2c54f5886c7a3",
+   "rt_said": "rainbow",
+   "rt_status": "completed",
+   "rt_usage": {
+    "total_tokens": 197,
+    "input_tokens": 97,
+    "output_tokens": 100,
+    "input_token_details": {
+     "text_tokens": 97,
+     "audio_tokens": 0,
+     "image_tokens": 0,
+     "cached_tokens": 0,
+     "cached_tokens_details": {
+      "text_tokens": 0,
+      "audio_tokens": 0,
+      "image_tokens": 0
+     }
+    },
+    "output_token_details": {
+     "text_tokens": 71,
+     "audio_tokens": 29,
+     "reasoning_tokens": 59
+    }
+   },
+   "seconds": 1.45,
+   "file": "realtime-2.1-mini-marin/w5.mp3",
+   "bytes": 69644,
+   "heard": "Rainbow",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "rainbow",
+    "got": "rainbow"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "n1",
+   "kind": "narration",
+   "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "text_sha": "a415c4ece89744a01935d4bc06de0cb757ff58f7a1ba970d8938bb84c2b34239",
+   "file": "gpt-4o-mini-tts-cedar/n1.mp3",
+   "bytes": 176256,
+   "heard": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow, my hat is green, and Pip is pink.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink",
+    "got": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "n2",
+   "kind": "narration",
+   "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "text_sha": "40598650cda7fbd712fd68aac839b2561853ad1b835f98a354b250cd2241174a",
+   "file": "gpt-4o-mini-tts-cedar/n2.mp3",
+   "bytes": 96000,
+   "heard": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see a yellow bird i see a black and white cow is it a bird it is a fish",
+    "got": "i see a yellow bird i see a black and white cow is it a bird it is a fish"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "n3",
+   "kind": "narration",
+   "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "text_sha": "d60bc743907fb8322bb878fb58bb0315a94fff825a69c60d7419610d2e3def1c",
+   "file": "gpt-4o-mini-tts-cedar/n3.mp3",
+   "bytes": 158592,
+   "heard": "Wait, cat, can you paint? A blue sky and a yellow sun. Is it a fine day? The sun and the cat. I like this day.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day",
+    "got": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "n4",
+   "kind": "narration",
+   "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "text_sha": "deb45a4913b32102965d54b8da5fbe2fb994a2d0aab015cf8a2046841f1bd46a",
+   "file": "gpt-4o-mini-tts-cedar/n4.mp3",
+   "bytes": 94464,
+   "heard": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "snow i hope we can skate on the lake a blue coat i want to take the coat",
+    "got": "snow i hope we can skate on the lake a blue coat i want to take the coat"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "n5",
+   "kind": "narration",
+   "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "text_sha": "05180e0e6fbae46b0085664f08f7eb854544365bdb2e973558dc5a9759207bcf",
+   "file": "gpt-4o-mini-tts-cedar/n5.mp3",
+   "bytes": 186624,
+   "heard": "Here is a tree. Can a wind lift a tree? No, I think it is too heavy. After the rain, here is a rainbow. Who can lift a rainbow? Not me.",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 0.032,
+    "want": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me",
+    "got": "here is a tree can a wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "q1",
+   "kind": "question",
+   "text": "Where is a bird?",
+   "text_sha": "87bb519567d625d60ad3db144ec51b649c8d3cc758a03be697f0b49425aa1bb8",
+   "file": "gpt-4o-mini-tts-cedar/q1.mp3",
+   "bytes": 27264,
+   "heard": "Where is a bird?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "where is a bird",
+    "got": "where is a bird"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "q2",
+   "kind": "question",
+   "text": "Which birds are different?",
+   "text_sha": "4d51613963b42f73800fba804d0313c1176625d7151d77212019d71f1890589c",
+   "file": "gpt-4o-mini-tts-cedar/q2.mp3",
+   "bytes": 45696,
+   "heard": "Which birds are different?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which birds are different",
+    "got": "which birds are different"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "q3",
+   "kind": "question",
+   "text": "Which picture shows the dog finding the child?",
+   "text_sha": "30c698067805a601c6f102dcb5e3d4dd2066913ec3081d3cdcfc28398b0e5416",
+   "file": "gpt-4o-mini-tts-cedar/q3.mp3",
+   "bytes": 46464,
+   "heard": "Which picture shows the dog finding the child?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which picture shows the dog finding the child",
+    "got": "which picture shows the dog finding the child"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "q4",
+   "kind": "question",
+   "text": "Who makes a pair of pants?",
+   "text_sha": "2c5372cd17848a30b42c2ce61c2b2d22e0d309c4237a0b43faff0564db2698fa",
+   "file": "gpt-4o-mini-tts-cedar/q4.mp3",
+   "bytes": 40320,
+   "heard": "Who makes a pair of pants?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "who makes a pair of pants",
+    "got": "who makes a pair of pants"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "q5",
+   "kind": "question",
+   "text": "Can the wind lift a tree?",
+   "text_sha": "ae62a823a8762b2e7d64e1d100738c558119fd63798b969c1601afe281c0e4a1",
+   "file": "gpt-4o-mini-tts-cedar/q5.mp3",
+   "bytes": 42624,
+   "heard": "Can the wind lift a tree?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "can the wind lift a tree",
+    "got": "can the wind lift a tree"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "s1",
+   "kind": "sentence",
+   "text": "Here is my red cup.",
+   "text_sha": "48353ec9d031cd106718c2271af1c5d75712986cfe9c7fd0450b37b1e8c48ff6",
+   "file": "gpt-4o-mini-tts-cedar/s1.mp3",
+   "bytes": 40320,
+   "heard": "Here is my red cup.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is my red cup",
+    "got": "here is my red cup"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "s2",
+   "kind": "sentence",
+   "text": "It is my orange cat!",
+   "text_sha": "31ba1ff1ce7ed6933e56c42cbceb9cf2322eb6d5cf68c61475da61c50cbbbd8b",
+   "file": "gpt-4o-mini-tts-cedar/s2.mp3",
+   "bytes": 26496,
+   "heard": "It is my orange cat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "it is my orange cat",
+    "got": "it is my orange cat"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "s3",
+   "kind": "sentence",
+   "text": "I need my blue jacket.",
+   "text_sha": "ee4b52c823fbd24dd0fa9d50d006c074b2747cb2235ae9d63c98176e58740cea",
+   "file": "gpt-4o-mini-tts-cedar/s3.mp3",
+   "bytes": 29568,
+   "heard": "I need my blue jacket.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i need my blue jacket",
+    "got": "i need my blue jacket"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "s4",
+   "kind": "sentence",
+   "text": "A puppy and a ball! I am glad.",
+   "text_sha": "60def337699edcf18bb28362ed854d9f1254e1a3485c64be9ad1fb60736e5e12",
+   "file": "gpt-4o-mini-tts-cedar/s4.mp3",
+   "bytes": 59520,
+   "heard": "A puppy and a ball, I am glad.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "a puppy and a ball i am glad",
+    "got": "a puppy and a ball i am glad"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "s5",
+   "kind": "sentence",
+   "text": "Here is a green leaf.",
+   "text_sha": "aa0e26f87e6fb32ecc66c6b68a25bd848eda343f2f8ed8ca16530ba7c66b4edf",
+   "file": "gpt-4o-mini-tts-cedar/s5.mp3",
+   "bytes": 40320,
+   "heard": "Here is a green leaf.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a green leaf",
+    "got": "here is a green leaf"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "w1",
+   "kind": "word",
+   "text": "cup",
+   "text_sha": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+   "file": "gpt-4o-mini-tts-cedar/w1.mp3",
+   "bytes": 16128,
+   "heard": "cup",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "cup",
+    "got": "cup"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "w2",
+   "kind": "word",
+   "text": "egg",
+   "text_sha": "34707c3f40dfa20c3902b807b627d420d6d474d9d98066ba637953d1cfd6b914",
+   "file": "gpt-4o-mini-tts-cedar/w2.mp3",
+   "bytes": 15360,
+   "heard": "Egg",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "egg",
+    "got": "egg"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "w3",
+   "kind": "word",
+   "text": "jacket",
+   "text_sha": "554f4d3dafc80844871aa1654e0a7af8c15ff07f5b6a53b5a7de79324747c6dc",
+   "file": "gpt-4o-mini-tts-cedar/w3.mp3",
+   "bytes": 29568,
+   "heard": "ジャケット",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "jacket",
+    "got": ""
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "w4",
+   "kind": "word",
+   "text": "skate",
+   "text_sha": "0b22fca0ad0a2ff8b00fe24a312b9d8b84d6219e5514a35023e2e86e15e287df",
+   "file": "gpt-4o-mini-tts-cedar/w4.mp3",
+   "bytes": 21120,
+   "heard": "スケート",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "skate",
+    "got": ""
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "cedar",
+   "id": "w5",
+   "kind": "word",
+   "text": "rainbow",
+   "text_sha": "8fced00b6ce281456d69daef5f2b33eaf1a4a29b5923ebe5f1f2c54f5886c7a3",
+   "file": "gpt-4o-mini-tts-cedar/w5.mp3",
+   "bytes": 17664,
+   "heard": "Rainbow",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "rainbow",
+    "got": "rainbow"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "n1",
+   "kind": "narration",
+   "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "text_sha": "a415c4ece89744a01935d4bc06de0cb757ff58f7a1ba970d8938bb84c2b34239",
+   "file": "gpt-4o-mini-tts-coral/n1.mp3",
+   "bytes": 160128,
+   "heard": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink",
+    "got": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "n2",
+   "kind": "narration",
+   "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "text_sha": "40598650cda7fbd712fd68aac839b2561853ad1b835f98a354b250cd2241174a",
+   "file": "gpt-4o-mini-tts-coral/n2.mp3",
+   "bytes": 138624,
+   "heard": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see a yellow bird i see a black and white cow is it a bird it is a fish",
+    "got": "i see a yellow bird i see a black and white cow is it a bird it is a fish"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "n3",
+   "kind": "narration",
+   "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "text_sha": "d60bc743907fb8322bb878fb58bb0315a94fff825a69c60d7419610d2e3def1c",
+   "file": "gpt-4o-mini-tts-coral/n3.mp3",
+   "bytes": 185856,
+   "heard": "Wait, cat, can you paint? A blue sky and a yellow sun? Is it a fine day? The sun and the cat. I like this day.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day",
+    "got": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "n4",
+   "kind": "narration",
+   "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "text_sha": "deb45a4913b32102965d54b8da5fbe2fb994a2d0aab015cf8a2046841f1bd46a",
+   "file": "gpt-4o-mini-tts-coral/n4.mp3",
+   "bytes": 109824,
+   "heard": "Snow. I hope we can skate on the lake. A blue coat. I want to take the coat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "snow i hope we can skate on the lake a blue coat i want to take the coat",
+    "got": "snow i hope we can skate on the lake a blue coat i want to take the coat"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "n5",
+   "kind": "narration",
+   "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "text_sha": "05180e0e6fbae46b0085664f08f7eb854544365bdb2e973558dc5a9759207bcf",
+   "file": "gpt-4o-mini-tts-coral/n5.mp3",
+   "bytes": 192768,
+   "heard": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy. After the rain, here is a rainbow. Who can lift a rainbow? Not me.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me",
+    "got": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "q1",
+   "kind": "question",
+   "text": "Where is a bird?",
+   "text_sha": "87bb519567d625d60ad3db144ec51b649c8d3cc758a03be697f0b49425aa1bb8",
+   "file": "gpt-4o-mini-tts-coral/q1.mp3",
+   "bytes": 41856,
+   "heard": "Where is a bird?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "where is a bird",
+    "got": "where is a bird"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "q2",
+   "kind": "question",
+   "text": "Which birds are different?",
+   "text_sha": "4d51613963b42f73800fba804d0313c1176625d7151d77212019d71f1890589c",
+   "file": "gpt-4o-mini-tts-coral/q2.mp3",
+   "bytes": 50688,
+   "heard": "Which birds are different?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which birds are different",
+    "got": "which birds are different"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "q3",
+   "kind": "question",
+   "text": "Which picture shows the dog finding the child?",
+   "text_sha": "30c698067805a601c6f102dcb5e3d4dd2066913ec3081d3cdcfc28398b0e5416",
+   "file": "gpt-4o-mini-tts-coral/q3.mp3",
+   "bytes": 88320,
+   "heard": "Which picture shows the dog finding the child?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which picture shows the dog finding the child",
+    "got": "which picture shows the dog finding the child"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "q4",
+   "kind": "question",
+   "text": "Who makes a pair of pants?",
+   "text_sha": "2c5372cd17848a30b42c2ce61c2b2d22e0d309c4237a0b43faff0564db2698fa",
+   "file": "gpt-4o-mini-tts-coral/q4.mp3",
+   "bytes": 41856,
+   "heard": "Who makes a pair of pants?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "who makes a pair of pants",
+    "got": "who makes a pair of pants"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "q5",
+   "kind": "question",
+   "text": "Can the wind lift a tree?",
+   "text_sha": "ae62a823a8762b2e7d64e1d100738c558119fd63798b969c1601afe281c0e4a1",
+   "file": "gpt-4o-mini-tts-coral/q5.mp3",
+   "bytes": 52224,
+   "heard": "Can the wind lift a tree?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "can the wind lift a tree",
+    "got": "can the wind lift a tree"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "s1",
+   "kind": "sentence",
+   "text": "Here is my red cup.",
+   "text_sha": "48353ec9d031cd106718c2271af1c5d75712986cfe9c7fd0450b37b1e8c48ff6",
+   "file": "gpt-4o-mini-tts-coral/s1.mp3",
+   "bytes": 42624,
+   "heard": "Here is my red cup.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is my red cup",
+    "got": "here is my red cup"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "s2",
+   "kind": "sentence",
+   "text": "It is my orange cat!",
+   "text_sha": "31ba1ff1ce7ed6933e56c42cbceb9cf2322eb6d5cf68c61475da61c50cbbbd8b",
+   "file": "gpt-4o-mini-tts-coral/s2.mp3",
+   "bytes": 51456,
+   "heard": "It is my orange cat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "it is my orange cat",
+    "got": "it is my orange cat"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "s3",
+   "kind": "sentence",
+   "text": "I need my blue jacket.",
+   "text_sha": "ee4b52c823fbd24dd0fa9d50d006c074b2747cb2235ae9d63c98176e58740cea",
+   "file": "gpt-4o-mini-tts-coral/s3.mp3",
+   "bytes": 47232,
+   "heard": "I need my blue jacket.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i need my blue jacket",
+    "got": "i need my blue jacket"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "s4",
+   "kind": "sentence",
+   "text": "A puppy and a ball! I am glad.",
+   "text_sha": "60def337699edcf18bb28362ed854d9f1254e1a3485c64be9ad1fb60736e5e12",
+   "file": "gpt-4o-mini-tts-coral/s4.mp3",
+   "bytes": 73728,
+   "heard": "A puppy and a ball, I am glad.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "a puppy and a ball i am glad",
+    "got": "a puppy and a ball i am glad"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "s5",
+   "kind": "sentence",
+   "text": "Here is a green leaf.",
+   "text_sha": "aa0e26f87e6fb32ecc66c6b68a25bd848eda343f2f8ed8ca16530ba7c66b4edf",
+   "file": "gpt-4o-mini-tts-coral/s5.mp3",
+   "bytes": 44160,
+   "heard": "Here is a green leaf.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a green leaf",
+    "got": "here is a green leaf"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "w1",
+   "kind": "word",
+   "text": "cup",
+   "text_sha": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+   "file": "gpt-4o-mini-tts-coral/w1.mp3",
+   "bytes": 21888,
+   "heard": "カップ",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "cup",
+    "got": ""
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "w2",
+   "kind": "word",
+   "text": "egg",
+   "text_sha": "34707c3f40dfa20c3902b807b627d420d6d474d9d98066ba637953d1cfd6b914",
+   "file": "gpt-4o-mini-tts-coral/w2.mp3",
+   "bytes": 21888,
+   "heard": "egg",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "egg",
+    "got": "egg"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "w3",
+   "kind": "word",
+   "text": "jacket",
+   "text_sha": "554f4d3dafc80844871aa1654e0a7af8c15ff07f5b6a53b5a7de79324747c6dc",
+   "file": "gpt-4o-mini-tts-coral/w3.mp3",
+   "bytes": 21888,
+   "heard": "Jacket",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "jacket",
+    "got": "jacket"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "w4",
+   "kind": "word",
+   "text": "skate",
+   "text_sha": "0b22fca0ad0a2ff8b00fe24a312b9d8b84d6219e5514a35023e2e86e15e287df",
+   "file": "gpt-4o-mini-tts-coral/w4.mp3",
+   "bytes": 21120,
+   "heard": "Skate",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "skate",
+    "got": "skate"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "coral",
+   "id": "w5",
+   "kind": "word",
+   "text": "rainbow",
+   "text_sha": "8fced00b6ce281456d69daef5f2b33eaf1a4a29b5923ebe5f1f2c54f5886c7a3",
+   "file": "gpt-4o-mini-tts-coral/w5.mp3",
+   "bytes": 24192,
+   "heard": "彩虹",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "rainbow",
+    "got": ""
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "n1",
+   "kind": "narration",
+   "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "text_sha": "a415c4ece89744a01935d4bc06de0cb757ff58f7a1ba970d8938bb84c2b34239",
+   "file": "gpt-4o-mini-tts-marin/n1.mp3",
+   "bytes": 144768,
+   "heard": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow, my hat is green, and Pip is pink.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink",
+    "got": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "n2",
+   "kind": "narration",
+   "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "text_sha": "40598650cda7fbd712fd68aac839b2561853ad1b835f98a354b250cd2241174a",
+   "file": "gpt-4o-mini-tts-marin/n2.mp3",
+   "bytes": 111360,
+   "heard": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see a yellow bird i see a black and white cow is it a bird it is a fish",
+    "got": "i see a yellow bird i see a black and white cow is it a bird it is a fish"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "n3",
+   "kind": "narration",
+   "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "text_sha": "d60bc743907fb8322bb878fb58bb0315a94fff825a69c60d7419610d2e3def1c",
+   "file": "gpt-4o-mini-tts-marin/n3.mp3",
+   "bytes": 140928,
+   "heard": "Wait, cat, can you paint? A blue sky and a yellow sun. Is it a fine day? The sun and the cat. I like this day.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day",
+    "got": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "n4",
+   "kind": "narration",
+   "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "text_sha": "deb45a4913b32102965d54b8da5fbe2fb994a2d0aab015cf8a2046841f1bd46a",
+   "file": "gpt-4o-mini-tts-marin/n4.mp3",
+   "bytes": 115200,
+   "heard": "Snow! I hope we can skate on the lake! A blue coat! I want to take the coat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "snow i hope we can skate on the lake a blue coat i want to take the coat",
+    "got": "snow i hope we can skate on the lake a blue coat i want to take the coat"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "n5",
+   "kind": "narration",
+   "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "text_sha": "05180e0e6fbae46b0085664f08f7eb854544365bdb2e973558dc5a9759207bcf",
+   "file": "gpt-4o-mini-tts-marin/n5.mp3",
+   "bytes": 217728,
+   "heard": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy. After the rain, here is a rainbow. Who can lift a rainbow?",
+   "match": {
+    "ok": false,
+    "dist": 2,
+    "wer": 0.065,
+    "want": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me",
+    "got": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "q1",
+   "kind": "question",
+   "text": "Where is a bird?",
+   "text_sha": "87bb519567d625d60ad3db144ec51b649c8d3cc758a03be697f0b49425aa1bb8",
+   "file": "gpt-4o-mini-tts-marin/q1.mp3",
+   "bytes": 35328,
+   "heard": "Where is a bird?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "where is a bird",
+    "got": "where is a bird"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "q2",
+   "kind": "question",
+   "text": "Which birds are different?",
+   "text_sha": "4d51613963b42f73800fba804d0313c1176625d7151d77212019d71f1890589c",
+   "file": "gpt-4o-mini-tts-marin/q2.mp3",
+   "bytes": 36096,
+   "heard": "Which birds are different?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which birds are different",
+    "got": "which birds are different"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "q3",
+   "kind": "question",
+   "text": "Which picture shows the dog finding the child?",
+   "text_sha": "30c698067805a601c6f102dcb5e3d4dd2066913ec3081d3cdcfc28398b0e5416",
+   "file": "gpt-4o-mini-tts-marin/q3.mp3",
+   "bytes": 56064,
+   "heard": "Which picture shows the dog finding the child?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which picture shows the dog finding the child",
+    "got": "which picture shows the dog finding the child"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "q4",
+   "kind": "question",
+   "text": "Who makes a pair of pants?",
+   "text_sha": "2c5372cd17848a30b42c2ce61c2b2d22e0d309c4237a0b43faff0564db2698fa",
+   "file": "gpt-4o-mini-tts-marin/q4.mp3",
+   "bytes": 36864,
+   "heard": "Who makes a pair of pants?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "who makes a pair of pants",
+    "got": "who makes a pair of pants"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "q5",
+   "kind": "question",
+   "text": "Can the wind lift a tree?",
+   "text_sha": "ae62a823a8762b2e7d64e1d100738c558119fd63798b969c1601afe281c0e4a1",
+   "file": "gpt-4o-mini-tts-marin/q5.mp3",
+   "bytes": 35328,
+   "heard": "Can the wind lift a tree?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "can the wind lift a tree",
+    "got": "can the wind lift a tree"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "s1",
+   "kind": "sentence",
+   "text": "Here is my red cup.",
+   "text_sha": "48353ec9d031cd106718c2271af1c5d75712986cfe9c7fd0450b37b1e8c48ff6",
+   "file": "gpt-4o-mini-tts-marin/s1.mp3",
+   "bytes": 34560,
+   "heard": "Here is my red cup.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is my red cup",
+    "got": "here is my red cup"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "s2",
+   "kind": "sentence",
+   "text": "It is my orange cat!",
+   "text_sha": "31ba1ff1ce7ed6933e56c42cbceb9cf2322eb6d5cf68c61475da61c50cbbbd8b",
+   "file": "gpt-4o-mini-tts-marin/s2.mp3",
+   "bytes": 44160,
+   "heard": "It is my orange cat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "it is my orange cat",
+    "got": "it is my orange cat"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "s3",
+   "kind": "sentence",
+   "text": "I need my blue jacket.",
+   "text_sha": "ee4b52c823fbd24dd0fa9d50d006c074b2747cb2235ae9d63c98176e58740cea",
+   "file": "gpt-4o-mini-tts-marin/s3.mp3",
+   "bytes": 38400,
+   "heard": "I need my blue jacket.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i need my blue jacket",
+    "got": "i need my blue jacket"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "s4",
+   "kind": "sentence",
+   "text": "A puppy and a ball! I am glad.",
+   "text_sha": "60def337699edcf18bb28362ed854d9f1254e1a3485c64be9ad1fb60736e5e12",
+   "file": "gpt-4o-mini-tts-marin/s4.mp3",
+   "bytes": 56064,
+   "heard": "A puppy and a ball, I am glad.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "a puppy and a ball i am glad",
+    "got": "a puppy and a ball i am glad"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "s5",
+   "kind": "sentence",
+   "text": "Here is a green leaf.",
+   "text_sha": "aa0e26f87e6fb32ecc66c6b68a25bd848eda343f2f8ed8ca16530ba7c66b4edf",
+   "file": "gpt-4o-mini-tts-marin/s5.mp3",
+   "bytes": 33024,
+   "heard": "Here is a green leaf.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a green leaf",
+    "got": "here is a green leaf"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "w1",
+   "kind": "word",
+   "text": "cup",
+   "text_sha": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+   "file": "gpt-4o-mini-tts-marin/w1.mp3",
+   "bytes": 10368,
+   "heard": "cup",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "cup",
+    "got": "cup"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "w2",
+   "kind": "word",
+   "text": "egg",
+   "text_sha": "34707c3f40dfa20c3902b807b627d420d6d474d9d98066ba637953d1cfd6b914",
+   "file": "gpt-4o-mini-tts-marin/w2.mp3",
+   "bytes": 13824,
+   "heard": "Egg",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "egg",
+    "got": "egg"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "w3",
+   "kind": "word",
+   "text": "jacket",
+   "text_sha": "554f4d3dafc80844871aa1654e0a7af8c15ff07f5b6a53b5a7de79324747c6dc",
+   "file": "gpt-4o-mini-tts-marin/w3.mp3",
+   "bytes": 23424,
+   "heard": "ジャケット",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "jacket",
+    "got": ""
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "w4",
+   "kind": "word",
+   "text": "skate",
+   "text_sha": "0b22fca0ad0a2ff8b00fe24a312b9d8b84d6219e5514a35023e2e86e15e287df",
+   "file": "gpt-4o-mini-tts-marin/w4.mp3",
+   "bytes": 16128,
+   "heard": "スケート",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "skate",
+    "got": ""
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "marin",
+   "id": "w5",
+   "kind": "word",
+   "text": "rainbow",
+   "text_sha": "8fced00b6ce281456d69daef5f2b33eaf1a4a29b5923ebe5f1f2c54f5886c7a3",
+   "file": "gpt-4o-mini-tts-marin/w5.mp3",
+   "bytes": 19200,
+   "heard": "Rainbow",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "rainbow",
+    "got": "rainbow"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "n1",
+   "kind": "narration",
+   "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+   "text_sha": "a415c4ece89744a01935d4bc06de0cb757ff58f7a1ba970d8938bb84c2b34239",
+   "file": "gpt-4o-mini-tts-sage/n1.mp3",
+   "bytes": 165120,
+   "heard": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green.",
+   "match": {
+    "ok": false,
+    "dist": 4,
+    "wer": 0.167,
+    "want": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green and pip is pink",
+    "got": "i see red blue and yellow i see green orange and pink the sun is yellow my hat is green"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "n2",
+   "kind": "narration",
+   "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+   "text_sha": "40598650cda7fbd712fd68aac839b2561853ad1b835f98a354b250cd2241174a",
+   "file": "gpt-4o-mini-tts-sage/n2.mp3",
+   "bytes": 124800,
+   "heard": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i see a yellow bird i see a black and white cow is it a bird it is a fish",
+    "got": "i see a yellow bird i see a black and white cow is it a bird it is a fish"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "n3",
+   "kind": "narration",
+   "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+   "text_sha": "d60bc743907fb8322bb878fb58bb0315a94fff825a69c60d7419610d2e3def1c",
+   "file": "gpt-4o-mini-tts-sage/n3.mp3",
+   "bytes": 189696,
+   "heard": "Wait, cat, can you paint? A blue sky and a yellow sun. Is it a fine day? The sun and the cat. I like this day.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day",
+    "got": "wait cat can you paint a blue sky and a yellow sun is it a fine day the sun and the cat i like this day"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "n4",
+   "kind": "narration",
+   "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+   "text_sha": "deb45a4913b32102965d54b8da5fbe2fb994a2d0aab015cf8a2046841f1bd46a",
+   "file": "gpt-4o-mini-tts-sage/n4.mp3",
+   "bytes": 115968,
+   "heard": "Snow. I hope we can skate on the lake. A blue coat. I want to take the coat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "snow i hope we can skate on the lake a blue coat i want to take the coat",
+    "got": "snow i hope we can skate on the lake a blue coat i want to take the coat"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "n5",
+   "kind": "narration",
+   "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+   "text_sha": "05180e0e6fbae46b0085664f08f7eb854544365bdb2e973558dc5a9759207bcf",
+   "file": "gpt-4o-mini-tts-sage/n5.mp3",
+   "bytes": 209664,
+   "heard": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy. After the rain, here is a rainbow. Who can lift a rainbow? Not me.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me",
+    "got": "here is a tree can the wind lift a tree no i think it is too heavy after the rain here is a rainbow who can lift a rainbow not me"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "q1",
+   "kind": "question",
+   "text": "Where is a bird?",
+   "text_sha": "87bb519567d625d60ad3db144ec51b649c8d3cc758a03be697f0b49425aa1bb8",
+   "file": "gpt-4o-mini-tts-sage/q1.mp3",
+   "bytes": 44928,
+   "heard": "Where is a bird?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "where is a bird",
+    "got": "where is a bird"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "q2",
+   "kind": "question",
+   "text": "Which birds are different?",
+   "text_sha": "4d51613963b42f73800fba804d0313c1176625d7151d77212019d71f1890589c",
+   "file": "gpt-4o-mini-tts-sage/q2.mp3",
+   "bytes": 48000,
+   "heard": "Which birds are different?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which birds are different",
+    "got": "which birds are different"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "q3",
+   "kind": "question",
+   "text": "Which picture shows the dog finding the child?",
+   "text_sha": "30c698067805a601c6f102dcb5e3d4dd2066913ec3081d3cdcfc28398b0e5416",
+   "file": "gpt-4o-mini-tts-sage/q3.mp3",
+   "bytes": 62592,
+   "heard": "Which picture shows the dog finding the child?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "which picture shows the dog finding the child",
+    "got": "which picture shows the dog finding the child"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "q4",
+   "kind": "question",
+   "text": "Who makes a pair of pants?",
+   "text_sha": "2c5372cd17848a30b42c2ce61c2b2d22e0d309c4237a0b43faff0564db2698fa",
+   "file": "gpt-4o-mini-tts-sage/q4.mp3",
+   "bytes": 43392,
+   "heard": "Who makes a pair of pants?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "who makes a pair of pants",
+    "got": "who makes a pair of pants"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "q5",
+   "kind": "question",
+   "text": "Can the wind lift a tree?",
+   "text_sha": "ae62a823a8762b2e7d64e1d100738c558119fd63798b969c1601afe281c0e4a1",
+   "file": "gpt-4o-mini-tts-sage/q5.mp3",
+   "bytes": 55296,
+   "heard": "Can the wind lift a tree?",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "can the wind lift a tree",
+    "got": "can the wind lift a tree"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "s1",
+   "kind": "sentence",
+   "text": "Here is my red cup.",
+   "text_sha": "48353ec9d031cd106718c2271af1c5d75712986cfe9c7fd0450b37b1e8c48ff6",
+   "file": "gpt-4o-mini-tts-sage/s1.mp3",
+   "bytes": 52224,
+   "heard": "Here is my red cup.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is my red cup",
+    "got": "here is my red cup"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "s2",
+   "kind": "sentence",
+   "text": "It is my orange cat!",
+   "text_sha": "31ba1ff1ce7ed6933e56c42cbceb9cf2322eb6d5cf68c61475da61c50cbbbd8b",
+   "file": "gpt-4o-mini-tts-sage/s2.mp3",
+   "bytes": 46464,
+   "heard": "It is my orange cat.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "it is my orange cat",
+    "got": "it is my orange cat"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "s3",
+   "kind": "sentence",
+   "text": "I need my blue jacket.",
+   "text_sha": "ee4b52c823fbd24dd0fa9d50d006c074b2747cb2235ae9d63c98176e58740cea",
+   "file": "gpt-4o-mini-tts-sage/s3.mp3",
+   "bytes": 45696,
+   "heard": "I need my blue jacket.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "i need my blue jacket",
+    "got": "i need my blue jacket"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "s4",
+   "kind": "sentence",
+   "text": "A puppy and a ball! I am glad.",
+   "text_sha": "60def337699edcf18bb28362ed854d9f1254e1a3485c64be9ad1fb60736e5e12",
+   "file": "gpt-4o-mini-tts-sage/s4.mp3",
+   "bytes": 63360,
+   "heard": "A puppy and a ball, I am glad.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "a puppy and a ball i am glad",
+    "got": "a puppy and a ball i am glad"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "s5",
+   "kind": "sentence",
+   "text": "Here is a green leaf.",
+   "text_sha": "aa0e26f87e6fb32ecc66c6b68a25bd848eda343f2f8ed8ca16530ba7c66b4edf",
+   "file": "gpt-4o-mini-tts-sage/s5.mp3",
+   "bytes": 48768,
+   "heard": "Here is a green leaf.",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "here is a green leaf",
+    "got": "here is a green leaf"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "w1",
+   "kind": "word",
+   "text": "cup",
+   "text_sha": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+   "file": "gpt-4o-mini-tts-sage/w1.mp3",
+   "bytes": 31488,
+   "heard": "cup",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "cup",
+    "got": "cup"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "w2",
+   "kind": "word",
+   "text": "egg",
+   "text_sha": "34707c3f40dfa20c3902b807b627d420d6d474d9d98066ba637953d1cfd6b914",
+   "file": "gpt-4o-mini-tts-sage/w2.mp3",
+   "bytes": 37632,
+   "heard": "Egg",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "egg",
+    "got": "egg"
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "w3",
+   "kind": "word",
+   "text": "jacket",
+   "text_sha": "554f4d3dafc80844871aa1654e0a7af8c15ff07f5b6a53b5a7de79324747c6dc",
+   "file": "gpt-4o-mini-tts-sage/w3.mp3",
+   "bytes": 16128,
+   "heard": "ジャケット",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "jacket",
+    "got": ""
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "w4",
+   "kind": "word",
+   "text": "skate",
+   "text_sha": "0b22fca0ad0a2ff8b00fe24a312b9d8b84d6219e5514a35023e2e86e15e287df",
+   "file": "gpt-4o-mini-tts-sage/w4.mp3",
+   "bytes": 19968,
+   "heard": "スケート",
+   "match": {
+    "ok": false,
+    "dist": 1,
+    "wer": 1,
+    "want": "skate",
+    "got": ""
+   }
+  },
+  {
+   "path": "speech",
+   "voice": "sage",
+   "id": "w5",
+   "kind": "word",
+   "text": "rainbow",
+   "text_sha": "8fced00b6ce281456d69daef5f2b33eaf1a4a29b5923ebe5f1f2c54f5886c7a3",
+   "file": "gpt-4o-mini-tts-sage/w5.mp3",
+   "bytes": 33024,
+   "heard": "rainbow",
+   "match": {
+    "ok": true,
+    "dist": 0,
+    "wer": 0,
+    "want": "rainbow",
+    "got": "rainbow"
+   }
+  }
+ ]
+}

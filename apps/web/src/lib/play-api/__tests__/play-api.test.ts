@@ -122,7 +122,7 @@ describe('play api v1 — gate', () => {
   it('snapshots run inside the pad request context', async () => {
     const request = new Request('http://play.test/api/play/v1/home', { headers: { Authorization: `Bearer ${TOKEN}`, 'X-Play-Child': CHILD } })
     const response = await handleSnapshot(request, deps, async () => ({ seen: playRequest() }))
-    expect(await response.json()).toEqual({ data: { seen: { token: TOKEN, childId: CHILD } } })
+    expect(await response.json()).toEqual({ data: { seen: { token: TOKEN, childId: CHILD, guardianGrant: null } } })
   })
 })
 

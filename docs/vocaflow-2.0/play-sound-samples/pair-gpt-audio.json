@@ -1,0 +1,50 @@
+[
+ {
+  "a": "speech/marin",
+  "b": "realtime/marin",
+  "id": "n3",
+  "answer": "{\"error\":\"I can’t help with that.\"}"
+ },
+ {
+  "a": "speech/marin",
+  "b": "realtime/marin",
+  "id": "s4",
+  "answer": "I'm sorry, but I can't help with identifying whether two audio clips are from the same speaker. Is there something else I can do for you?"
+ },
+ {
+  "a": "speech/cedar",
+  "b": "realtime/cedar",
+  "id": "n3",
+  "answer": "{\"same_speaker\":false,\"confidence\":5,\"differences\":\"I cannot determine voice identity from audio samples.\"}"
+ },
+ {
+  "a": "speech/cedar",
+  "b": "realtime/cedar",
+  "id": "s4",
+  "answer": "{\"same_speaker\":false,\"confidence\":5,\"differences\":\"I'm sorry, but I can't determine if the two clips are from the same speaker.\"}"
+ },
+ {
+  "a": "speech/marin",
+  "b": "speech/coral",
+  "id": "n3",
+  "answer": "{\"error\":\"I can't help with identifying speakers from voice samples.\"}"
+ },
+ {
+  "a": "speech/marin",
+  "b": "speech/coral",
+  "id": "s4",
+  "answer": "I'm sorry, but I can't help with that."
+ },
+ {
+  "a": "speech/cedar",
+  "b": "speech/sage",
+  "id": "n3",
+  "answer": "{\"same_speaker\":false,\"confidence\":3,\"differences\":\"The pitch and accent sound distinct between the two clips. The timbre is notably different, suggesting different individuals.\"}"
+ },
+ {
+  "a": "speech/cedar",
+  "b": "speech/sage",
+  "id": "s4",
+  "answer": "{\"same_speaker\":false,\"confidence\":5,\"differences\":\"The pitch and timbre differ significantly; the first voice sounds higher and more upbeat, while the second is lower and more measured.\"}"
+ }
+]

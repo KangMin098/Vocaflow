@@ -1,0 +1,1153 @@
+{
+ "provider": "google_cloud_tts",
+ "verdict_r35": "예(Neural2 · WaveNet) / 모름(Chirp 3 HD · Gemini-TTS)",
+ "api": "POST https://texttospeech.googleapis.com/v1/text:synthesize",
+ "sent": false,
+ "voices": [
+  "en-US-Neural2-F",
+  "en-US-Neural2-D",
+  "en-US-Wavenet-H"
+ ],
+ "requests": [
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/w1",
+   "line": "w1",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "cup"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/w2",
+   "line": "w2",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "egg"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/w3",
+   "line": "w3",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "jacket"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/w4",
+   "line": "w4",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "skate"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/w5",
+   "line": "w5",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "rainbow"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/s1",
+   "line": "s1",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Here is my red cup."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/s2",
+   "line": "s2",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "It is my orange cat!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/s3",
+   "line": "s3",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "I need my blue jacket."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/s4",
+   "line": "s4",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "A puppy and a ball! I am glad."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/s5",
+   "line": "s5",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Here is a green leaf."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/n1",
+   "line": "n1",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/n2",
+   "line": "n2",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/n3",
+   "line": "n3",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/n4",
+   "line": "n4",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/n5",
+   "line": "n5",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/q1",
+   "line": "q1",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Where is a bird?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/q2",
+   "line": "q2",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Which birds are different?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/q3",
+   "line": "q3",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Which picture shows the dog finding the child?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/q4",
+   "line": "q4",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Who makes a pair of pants?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-F/q5",
+   "line": "q5",
+   "voice": "en-US-Neural2-F",
+   "body": {
+    "input": {
+     "text": "Can the wind lift a tree?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-F"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/w1",
+   "line": "w1",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "cup"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/w2",
+   "line": "w2",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "egg"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/w3",
+   "line": "w3",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "jacket"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/w4",
+   "line": "w4",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "skate"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/w5",
+   "line": "w5",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "rainbow"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/s1",
+   "line": "s1",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Here is my red cup."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/s2",
+   "line": "s2",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "It is my orange cat!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/s3",
+   "line": "s3",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "I need my blue jacket."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/s4",
+   "line": "s4",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "A puppy and a ball! I am glad."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/s5",
+   "line": "s5",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Here is a green leaf."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/n1",
+   "line": "n1",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/n2",
+   "line": "n2",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/n3",
+   "line": "n3",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/n4",
+   "line": "n4",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/n5",
+   "line": "n5",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/q1",
+   "line": "q1",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Where is a bird?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/q2",
+   "line": "q2",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Which birds are different?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/q3",
+   "line": "q3",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Which picture shows the dog finding the child?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/q4",
+   "line": "q4",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Who makes a pair of pants?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Neural2-D/q5",
+   "line": "q5",
+   "voice": "en-US-Neural2-D",
+   "body": {
+    "input": {
+     "text": "Can the wind lift a tree?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Neural2-D"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/w1",
+   "line": "w1",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "cup"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/w2",
+   "line": "w2",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "egg"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/w3",
+   "line": "w3",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "jacket"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/w4",
+   "line": "w4",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "skate"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/w5",
+   "line": "w5",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "rainbow"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.85,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/s1",
+   "line": "s1",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Here is my red cup."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/s2",
+   "line": "s2",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "It is my orange cat!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/s3",
+   "line": "s3",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "I need my blue jacket."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/s4",
+   "line": "s4",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "A puppy and a ball! I am glad."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/s5",
+   "line": "s5",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Here is a green leaf."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/n1",
+   "line": "n1",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/n2",
+   "line": "n2",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/n3",
+   "line": "n3",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/n4",
+   "line": "n4",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat."
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/n5",
+   "line": "n5",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/q1",
+   "line": "q1",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Where is a bird?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/q2",
+   "line": "q2",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Which birds are different?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/q3",
+   "line": "q3",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Which picture shows the dog finding the child?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/q4",
+   "line": "q4",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Who makes a pair of pants?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  },
+  {
+   "id": "google_cloud_tts/en-US-Wavenet-H/q5",
+   "line": "q5",
+   "voice": "en-US-Wavenet-H",
+   "body": {
+    "input": {
+     "text": "Can the wind lift a tree?"
+    },
+    "voice": {
+     "languageCode": "en-US",
+     "name": "en-US-Wavenet-H"
+    },
+    "audioConfig": {
+     "audioEncoding": "MP3",
+     "speakingRate": 0.9,
+     "sampleRateHertz": 24000
+    }
+   }
+  }
+ ]
+}

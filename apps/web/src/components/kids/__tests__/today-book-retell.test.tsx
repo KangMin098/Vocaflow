@@ -99,17 +99,17 @@ async function walkAllSteps() {
   // ① 차례 놓기 — 보이는 순서는 섞여 있다(2·0·1). 이야기 순서대로 놓는다.
   expect(retellScene()?.getAttribute('data-retell-step')).toBe('order'); checks()
   for (const alt of baseBook.retell!.map(scene => scene.imageAlt)) await press(byLabel(`장면 놓기: ${alt}`), alt)
-  await press(byLabel('다음 활동'), 'order next')
+  await press(byLabel('Next activity'), 'order next')
   // ② 다시 말하기 — 장면마다 「소리 내어 말했어요」 → 다음
   expect(retellScene()?.getAttribute('data-retell-step')).toBe('say'); checks()
   for (let scene = 0; scene < 3; scene++) {
-    await press(byLabel('소리 내어 말했어요'), `spoke ${scene}`)
-    await press(byLabel(scene < 2 ? '다음 장면' : '다음 활동'), `say next ${scene}`)
+    await press(byLabel('I said it'), `spoke ${scene}`)
+    await press(byLabel(scene < 2 ? 'Next picture' : 'Next activity'), `say next ${scene}`)
   }
   // ③ 다시 쓰기 — 낱말 타일로 한 문장
   expect(retellScene()?.getAttribute('data-retell-step')).toBe('write'); checks()
-  for (const piece of ['The', 'fox', 'is', 'in', 'a', 'box.']) await press(byLabel(`조각 ${piece}`), piece)
-  await press(byLabel('다음 활동'), 'write next')
+  for (const piece of ['The', 'fox', 'is', 'in', 'a', 'box.']) await press(byLabel(`Word ${piece}`), piece)
+  await press(byLabel('Next activity'), 'write next')
 }
 
 describe.each(['papercut', 'classic'] as const)('오늘의 책 다시 말하기 (%s)', art => {
@@ -184,7 +184,7 @@ describe.each(['papercut', 'classic'] as const)('오늘의 책 다시 말하기 
     await openAndRead()
     await press(byLabel('Tell the story'))
     for (const alt of baseBook.retell!.map(scene => scene.imageAlt)) await press(byLabel(`장면 놓기: ${alt}`), alt)
-    await press(byLabel('다음 활동'))
+    await press(byLabel('Next activity'))
     expect(retellScene()?.getAttribute('data-retell-step')).toBe('say')
     await press(byLabel('오늘의 책 닫기'), 'close mid-way')
     expect(onRecord).toHaveBeenCalledTimes(1)
@@ -203,7 +203,7 @@ describe.each(['papercut', 'classic'] as const)('오늘의 책 다시 말하기 
     await press(byLabel('Tell the story'))
     expect(retellScene()?.getAttribute('data-retell-step')).toBe('order')
     for (const alt of baseBook.retell!.map(scene => scene.imageAlt)) await press(byLabel(`장면 놓기: ${alt}`), alt)
-    await press(byLabel('다음 활동'))
+    await press(byLabel('Next activity'))
     expect(retellScene()).toBeNull()
     expect(readRetellDone('kid-1')).toEqual([{ bookId: 'fox-book', steps: 1, skipped: false, at: expect.any(String) }])
   })
@@ -250,8 +250,8 @@ describe('SayRetell 회귀 · 선택 prop', () => {
     await render(<SayRetell activity={activity} play={vi.fn()} onComplete={onComplete} />)
     expect(host.querySelector('.kids-retell-opener, .kids-retell-skip')).toBeNull()
     for (let scene = 0; scene < 3; scene++) {
-      await act(async () => hostLabel('소리 내어 말했어요')!.click())
-      await act(async () => hostLabel(scene < 2 ? '다음 장면' : '다음 활동')!.click())
+      await act(async () => hostLabel('I said it')!.click())
+      await act(async () => hostLabel(scene < 2 ? 'Next picture' : 'Next activity')!.click())
     }
     expect(onComplete).toHaveBeenCalledWith({ activityId: 'r', kind: 'say-frame', firstCorrect: null, assisted: false, independent: false })
   })
@@ -264,14 +264,14 @@ describe('SayRetell 회귀 · 선택 prop', () => {
     expect(opener.textContent).toBe('First…')
     await act(async () => opener.click())
     expect(play).toHaveBeenCalledWith('/kids/media/frames/first.mp3')
-    await act(async () => hostLabel('소리 내어 말했어요')!.click())
-    await act(async () => hostLabel('다음 장면')!.click())
+    await act(async () => hostLabel('I said it')!.click())
+    await act(async () => hostLabel('Next picture')!.click())
     // 「Then」 소리가 없으니 둘째 장면부터 단추가 없다
     expect(host.querySelector('.kids-retell-opener')).toBeNull()
     expect(play).toHaveBeenCalledTimes(1)
     for (let scene = 1; scene < 3; scene++) {
-      await act(async () => hostLabel('소리 내어 말했어요')!.click())
-      await act(async () => hostLabel(scene < 2 ? '다음 장면' : '다음 활동')!.click())
+      await act(async () => hostLabel('I said it')!.click())
+      await act(async () => hostLabel(scene < 2 ? 'Next picture' : 'Next activity')!.click())
     }
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ assisted: true, independent: false }))
     await act(async () => hostLabel('Skip')!.click())

@@ -27,6 +27,6 @@ describe('레벨별 나무 종', () => {
     const spoken = species.cloneNode(true) as Element
     species.querySelectorAll('.kids-sr').forEach(node => node.remove()); spoken.querySelectorAll('[aria-hidden="true"]').forEach(node => node.remove())
     expect(species.textContent).toBe('Level 2 Cherry treeNext: Maple tree') // 아이 눈에는 영어
-    expect(spoken.textContent).toBe('레벨 2 벚나무다음 레벨: 단풍나무') // 화면 읽기는 한국어
+    expect(spoken.textContent).toBe('Level 2 Cherry treeNext: Maple tree') // 화면 읽기도 영어(검수 08)
   })
 })

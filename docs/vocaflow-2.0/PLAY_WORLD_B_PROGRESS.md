@@ -1,5 +1,17 @@
 # 움직임 공장 B 진행 기록
 
+> **구현께 (2026-12-28 D3, 10:40 조율 묶음)** — 게시판은 다른 가지라 여기에 적는다.
+> - 섬 1 쪽 그림 208쪽 교체 준비됨: `art-src/game/story-isl1b/<story>/p<n>.webp` + `manifest.json`(맞춤 보기 7쪽까지 고쳐 반영) — 앱 연결·발행 코스는 구현 몫.
+> - 섬 3 뒤 절반 1쪽 8편 + 어긋난 3쪽: `art-src/game/story-isl3b/unit-fit3-i3-<id>/p<n>.png`.
+> - 섬 6 269쪽(20쪽 새 Ren 참조로 다시): `art-src/game/story-isl6/unit-fit6-<id>/p<n>.webp` + `manifest.json`.
+> - 새 책 단계 4 열두 권: `art-src/game/story-own-s4/<own4-id>/p<n>.webp` + `manifest.json`(진행은 아래 묶음).
+> - **D: 드라이브 가득 참(오전 한때 4KB)**: 내 PNG 약 2GB 는 C:/Users/kille/art-archive-world-b/ 로 옮김(삭제 아님) · 저장소에는 webp+sha 만.
+
+> **구현께 · D2께 (2026-12-29 09:20 묶음)** — ① 쪽 그림 섬 4·5·6 595쪽(Ren 183쪽 포함) 완료: `apps/web/public/kids/papercut/story-anime/<source_id>/p<n>.webp`(D1 과 같은 폴더 꼴, 이 가지에만 있으니 병합 때 함께 옴). 앞서 `art-src/game/story-anime-b/pages/` 에 둔 412쪽은 여기로 옮김. ② 선실 3단계 `anime-world/flat/flat-cabin{1,2,3}.webp`(선반 세 단과 벽, 비어 있음) · 항구 가게 `flat-harbor-shop` · 실내 `flat-room-door`(침대+문) · 뒤 배경 `flat-back-{kitchen,market,machine}` · 활동 사이 `flat-between-{cloth,meadow}`. ③ §112 종이로 남은 소품 투명 webp `items/`: prop-mapisl1~6 · paperboat · waves · flag · bridge · tree · chair · balloon · raincloud · umbrella · sailboat-a/b/c · tower-brick/roof/window. ④ 선실 꾸밈 18 `items/deco-*`: shelf×4 · rug×4 · lamp×4 · plant · clock · curtain · porthole · frame · globe.
+> **구현께 · D2께 (2026-12-29 06:50 묶음)** — ① 배경 48장 전부(섬 1~6·홈 배·항구·등대)를 bgcove·bgstudy 참조 + 같은 결(선 · 음영 3단 · 채도 · 빛줄기 · 구름)로 다시 그림, 다른 모델 2차 판정 「한 세계」 예 · 「정교해짐」 예(이탈 섬 2 하나). 같은 경로 `anime-world/bg/` 덮어씀. ② §110 한 장짜리 22장 `anime-world/flat/flat-*.webp`(2048×1280 · 450KB 안): home1·2·3·3-night · isl1~6-in · meaning-field·road·room·kitchen·shop·water · machine-yard · harbor-night · lighthouse-off·on · sea-sky(불투명)·sea-water(투명, 물 선 48%). 비워 둘 곳은 §110 표 그대로 지시함. 아직 없는 것: 홈 첫 단계의 섬 1 잿빛 판 없음(isl1-gray 겹이 있음). ③ 쪽 그림 다시: 섬 4·5·6(Ren 쪽 제외) 412쪽 `art-src/game/story-anime-b/pages/<source_id>/p<n>.webp` 1536×1024(친구 낱장 참조 + 옛 쪽 구도). Ren 쪽 184는 고친 참조 뒤. ④ webp method 6→4: 2048×1280 알파 한 장 70초→7초(부하 중), 크기 +3%.
+> **구현께 · D2께 (2026-12-29 애니풍 묶음)** — 배경·아이템·화면 부품: `art-src/game/anime-world/` (`manifest.json` = 경로·sha256·크기). ① 배경 `bg/<곳>-{back,mid,front}.webp` 2048×1280 — 곳: isl1~isl6(섬 바깥) · isl1-gray(섬 1 잿빛 판 · 같은 겹에서 색만 뺌) · ship1~3(홈 배 단계) · harbor · lh1~lh6(등대). 겹 쌓는 차례 back→mid→front, mid·front 는 투명(알파). 캐릭터가 설 빈자리 = 가로 30~70% · 세로 62~100%(mid 의 바닥이 평평하게 비어 있고 front 는 그 가운데를 비움). 쌓은 모습 미리보기 `preview/<곳>.jpg`. 원본 해상도는 1586×992 를 2048×1280 으로 늘림(도구가 낼 수 있는 16:10 크기). ② 아이템 `items/*.webp`(투명, 긴 변 ≤1024): item-conch·blocktower·xylophone·windmill·station·papercastle + prop-book·bag·map·net·lantern·compass. ③ 화면 부품 `ui/*.webp` + 아홉 조각 `ui/slices/` + `ui/nine-slice.json`(inset_px · css border-image-slice 값): button-primary·secondary·pressed · panel-parchment·night · ribbon · bubble. D2 의 배경 목록이 오면 같은 `gen.py`/`mkjobs.py` 에 항목만 더해 그린다.
+> **구현께 (2026-12-28 21:20 묶음)** — ① 새 판 섬 1 빠진 31쪽을 다시 그려 22쪽이 판정 통과: 통과 목록 `story-isl1b/r4-result.json`(pass/fail) — 통과 쪽만 그림 칸에 더하고 탈락 9쪽은 옛 그림. ② 홈 표지 새 19장: `art-src/game/covers-56/new/<키>.webp` + `covers.json`(항목의 `new_cover:true`·`cover` 경로·`sha256`) — 열린 바다 12권(own4-*) · 주인공 없던 섬 6 여섯 권(i6-l27-u1,u3 · l28-u1,u2 · l29-u2 · l30-u4) · 섬 5 i5-l25-u4. 나머지 표지는 첫 장면 1쪽을 가리키는 대응표 그대로. ③ 섬 6 끝 쪽 27쪽 · 단계 4 책 20쪽 교체 반영(webp 경로 그대로).
+
 ## 2026-12-27 · 놀이 10, 11 읽기 전용 개발판
 
 - feat/play-world-b, 기준 922441f6103d21e7f525372c951828a9192663c2. A 게시판 §22~23.1과 마지막 협업 공지 대조. B에 배정된 새 요청 번호 없음. A의 성문 다리(1·3), 크레인(2), 도장(4), 소리 잇기(5), 기계 켜기(6), 배달(7), 방(8), 저울(9)은 기존 결과 유지. A의 미커밋 폴더와 앱 접점은 건드리지 않았다. 37차 그림이나 새 원화는 쓰지 않았다.
@@ -282,3 +294,50 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 - 섬 3 레벨 14~15 이야기 쪽 그림(`art-src/game/story-isl3b`) 10편 75쪽(2쪽~끝쪽, 1쪽은 D1 기준) · 자동 75/75 · 다른 모델 판정 통과 70쪽 안팎 · 두 번 탈락 5쪽(l15-u1 4·5, l15-u4 4·7·8)은 PLAY_LATER.
 - 섬 1 옛 쪽 그림 다시(`story-isl1b`) 31편 208쪽 · 지금의 핍 · 자동 208/208 · 한 번 판정 147/208 → 두 번 겹친 24쪽 고침 19쪽 통과 · 두 번 탈락 5쪽 PLAY_LATER. webp+sha 커밋, 앱 연결·옛 파일 교체 안 함.
 - 4번(둘째 무리 조각 그림)은 D2 기준 시트 게시 전이라 시작하지 않았다.
+
+## D3 섬 6 쪽 그림 + 섬 1 2차 고침 — 2026-12-28 (06:15 조율)
+- 섬 6 이야기 쪽 그림 30편 269쪽(주인공 Ren) 완료 — `art-src/game/story-isl6/unit-fit6-<id>/p<n>.webp`(1536×1024) · manifest.json(png/webp sha256) · 커밋 3(열 편씩).
+- 방식: 모든 편의 1쪽에 같은 Ren 참조 다섯 장(cast·turn·poses·faces·parts) · 2쪽부터 1쪽+앞 쪽(+Ren 쪽은 참조 셋) · 단계 3 질감(천 무늬·옷 겹·빛 두 겹) · 사람 낱말은 얼굴 없는 펠트 인형 뒷모습.
+- 검사: 자동 269/269 통과 · 다른 모델 판정 첫 번 211/269 → 한 번 고친 뒤 탈락 19쪽(PLAY_LATER 기재) · 자동 색 차이 표시 8쪽은 판정 통과.
+- 섬 1 쪽 그림 208쪽: 교체 준비됨 — `art-src/game/story-isl1b/<story>/p<n>.webp` + manifest.json. 첫 판정 탈락 37쪽 한 번 더 고침(30쪽 통과·7쪽 PLAY_LATER). 앱 연결·게시판 한 줄은 구현 몫(게시판 파일은 다른 가지라 쓰지 않음).
+- 앱 연결 없음 · 발행 코스 활동·정답·순서 변경 없음.
+
+## 2026-12-28 D3 — 단계 4 새 책 12권 (own4-a-1~d-3)
+1. 221쪽 전부 그림(0바이트 없음) · webp q92 + manifest.json 만 저장소, PNG 는 C:/Users/kille/art-archive-world-b/live/ (D: 가득 참 사고).
+2. 자동 검사 통과 · 다른 모델 판정 1차 59쪽 탈락 → 한 번 고침 → 26쪽 남음(PLAY_LATER).
+3. 위치: art-src/game/story-own-s4/<id>/p<n>.webp · 커밋 3묶음(fa5b3d067a · 32f69172d8 · e248229c81).
+4. 섬 6 두 번 탈락 19쪽(새 Ren 참조) · 섬 1 R36 7쪽 · 섬 3 1쪽 8편+3쪽은 이미 커밋(5d76668226 · 3e941ec773 · 3f812bc340).
+5. 홈 표지: covers-56/covers.json 42건 전부 파일 있음(그림 대응표, 새로 그리지 않음).
+6. 푸시·병합 안 함. 게시판은 다른 가지라 맨 위 「구현께」 줄 유지.
+
+## 2026-12-28 21:20 D3 — 다섯 묶음
+1. 새 판 섬 1 빠진 31쪽(그림 177/208 목록 = story-isl1b manifest − 업로드 목록으로 직접 구함): 판정 고침 문장으로 한 번 → 22 통과 · 9 탈락(r4-result.json).
+2. 단계 4 책 두 번 탈락 26쪽 중 「글과 다름」 20쪽 한 번 더 → 10 통과. 취향·역할 동물만 문제인 쪽과 검사표에 안 보인 2쪽은 둠. 남은 10쪽 PLAY_LATER.
+3. 섬 6 30편 첫 쪽·끝 쪽 Ren 비교(drift.mjs, 다른 모델 한 번) → 27편 달라짐 → 끝 쪽 27쪽 다시 그림 → 재판정 22편 여전히 달라짐(판정기 흔들림 큼) → 한 번만 고치고 둠.
+4. 열린 바다 단계 4 책 표지 12장(글자 없음) 새로 그림 — covers-56/new.
+5. 홈 표지 42건 중 첫 쪽에 주인공이 없는 7권(섬 6 여섯 · 섬 5 한 권)도 새 표지. 커밋은 묶음마다(표지 · 섬 1 · 단계 4 · 섬 6). 푸시·병합 없음.
+
+## 2026-12-29 D3 — 일본 애니풍 배경 · 아이템 · 화면 부품
+1. 화풍 견본(play-codex-out/anime/background.jpg · cast-anime/lineup.jpg)을 참조로 Codex 로 그림. 원본 PNG 는 C:/Users/kille/art-archive-world-b/live/anime-world/raw/, 저장소엔 webp 만.
+2. 배경 16곳 × 3겹(뒤 불투명 · 가운데·앞 투명) = 48장: 섬 1~6 바깥 · 홈 배 3단계 · 항구 · 등대 6. 섬이 오를수록 세부 단계를 올림(섬 1 단순 → 섬 6 가장 정교). 섬 1 잿빛 판은 같은 겹에서 색을 빼 만듦(3장 더).
+3. 시간대·색: 섬 1 노을 · 2 아침 · 3 한낮 · 4 오후 · 5 저녁 · 6 별밤. 모든 겹에 글자·캐릭터 없음.
+4. 아이템 12(섬 상징물 6 · 소품 6) 투명 webp. 화면 부품 7 은 가장자리·가운데를 나눈 아홉 조각 + nine-slice.json.
+5. 다른 모델 한 번(judge-out.txt): 「한 세계」 아니오 · 「정교해짐」 아니오. 까닭: 섬마다 소재·시간대가 다르고(블록 탑 · 건반 다리 · 기차역 · 종이 성) 견본의 노을 해변과 달라 보임. 이는 섬마다 다른 주제·시간대로 정한 설계 의도와 부딪혀 한 번 더 고치지 않고 PLAY_LATER 에 적음.
+6. 지적된 쪽: isl2 isl3 isl6 lh5 lh6 — 견본의 따뜻한 노을 결로 맞추자는 의견. 사용자·D2 가 노을 한 가지로 통일할지 정하면 같은 도구로 다시 굽는다.
+7. 후처리가 느림: 2048×1280 알파 webp 변환(method 6)이 장당 10초 이상 · 전체 약 20분.
+8. 푸시·병합 없음. 커밋 5묶음(아이템 · 화면 부품 · 섬 · 배/항구 · 등대).
+
+## 2026-12-29 06:50 묶음 D3
+1. 한 세계 맞추기: 배경 48장을 bgcove·bgstudy 참조 + 공통 결로 전부 다시(지적 다섯 먼저). 원본 v1 은 C: raw-v1.
+2. 다른 모델 2차: one_world 예 · escalating_detail 예 · 이탈 섬 2(가볍게). judge-out2.txt
+3. §110 한 장짜리 22장 flat/ (2048×1280, ≤450KB).
+4. 쪽 그림 섬 4·5 + 섬 6 비Ren 412쪽 pages/ (Bix 위주). 실패 12회는 재실행으로 채움.
+5. webp method 4: 장당 수십 초→수 초 · 크기 +2~3%.
+6. 푸시·병합 없음.
+
+## 2026-12-29 09:20 묶음 D3
+1. 쪽 그림 섬 4·5·6 595쪽(Ren 포함) 완료, papercut/story-anime 꼴로 정리.
+2. 선실 3단계 · 항구 가게 · 실내(침대·문) · 뒤 배경 3 · 활동 사이 2 = 한 장짜리 10장.
+3. §112 소품 21(지도 섬 6 · 종이배 · 물결 · 깃발 · 다리 · 나무 · 의자 · 풍선 · 비구름 · 우산 · 돛배 3 · 탑 재료 3) + 꾸밈 18 = 투명 39장.
+4. 아직 안 한 것: 옷걸이의 지닌 것 · 지은 말의 새 그림(D1·D3 이 정한 뒤) · 부엌·시장·기계방 뒤는 한 장짜리 뒤 배경으로 대신함.
+5. 푸시·병합 없음.

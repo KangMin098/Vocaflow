@@ -1,0 +1,535 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-fit-judge-r37",
+  "at": "2026-12-28T09:35:36.444Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "id": "own-cast-pip",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [],
+      "question": {
+        "verdict": "ambiguous",
+        "why": "핍은 모든 쪽에서 나침반을 목에 걸고 있어 보기 2·7·9 쪽 그림 모두에 나침반이 보인다 — 그림만으로 하나를 고를 수 없다.",
+        "fixed": {
+          "prompt_ko": "핍이 새와 함께 노래한 그림은 어느 것인가요?",
+          "choices": [
+            1,
+            3,
+            5
+          ],
+          "answer": 1,
+          "evidence": {
+            "basis": "text",
+            "illustration": 3,
+            "quote": "Pip sings with it."
+          }
+        }
+      },
+      "after_read": {
+        "themes": [
+          "friendship",
+          "finding the way"
+        ],
+        "picture_q": {
+          "page": 7,
+          "en": "Where does the compass show the way?",
+          "ko": "나침반은 어느 쪽을 가리키나요?",
+          "look_for_ko": "핍이 들여다보는 나침반"
+        },
+        "retell": {
+          "frame_en": "Pip sees a ___ and goes to the ___.",
+          "frame_ko": "핍은 ___ 를 보고 ___ 로 가요.",
+          "hint_words": [
+            "bird",
+            "tree",
+            "forest",
+            "compass",
+            "south"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-tug",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [],
+      "question": {
+        "verdict": "ok",
+        "why": "나무에 걸린 깃털과 바람은 7쪽에만 그려져 있다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "courage",
+          "friendship"
+        ],
+        "picture_q": {
+          "page": 8,
+          "en": "Where is the feather?",
+          "ko": "깃털은 어디에 있나요?",
+          "look_for_ko": "높은 나무에 걸린 빨간 깃털"
+        },
+        "retell": {
+          "frame_en": "The wind takes Tug's ___. Tug climbs the ___.",
+          "frame_ko": "바람이 터그의 ___ 을 가져가요. 터그는 ___ 에 올라가요.",
+          "hint_words": [
+            "feather",
+            "tree",
+            "hill",
+            "rocks",
+            "wind"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-fen",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [],
+      "question": {
+        "verdict": "ok",
+        "why": "컵에 물을 담는 장면은 6쪽에만 있다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "care",
+          "patience"
+        ],
+        "picture_q": {
+          "page": 6,
+          "en": "What does Fen fill with water?",
+          "ko": "펜은 무엇에 물을 담나요?",
+          "look_for_ko": "호숫가에서 물을 담는 컵"
+        },
+        "retell": {
+          "frame_en": "Fen fills a ___ with water and waters the ___.",
+          "frame_ko": "펜은 ___ 에 물을 담아 ___ 에 물을 줘요.",
+          "hint_words": [
+            "cup",
+            "water",
+            "flowers",
+            "lake",
+            "sprout"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-zig",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [
+        {
+          "page": 7,
+          "kind": "missing",
+          "text_says": "Zig dances on the sand. The pinwheel turns!",
+          "picture_shows": "지그가 춤추는 바닥이 무늬 없는 맨바닥이고, 모래밭·호숫가 단서가 없다.",
+          "fix_for_d1": "호숫가 모래밭 위에서 춤추는 지그로 다시 그린다(물가와 종이배가 보이게)."
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "바람개비가 도는 선이 그려진 것은 7쪽뿐이다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "play",
+          "wind"
+        ],
+        "picture_q": {
+          "page": 8,
+          "en": "Where is the boat going?",
+          "ko": "배는 어디로 가나요?",
+          "look_for_ko": "바람에 밀려 가는 종이배"
+        },
+        "retell": {
+          "frame_en": "Zig and Fen make a paper ___. Zig dances, and the ___ pushes it.",
+          "frame_ko": "지그와 펜은 종이 ___ 를 만들어요. 지그가 춤추면 ___ 이 밀어 줘요.",
+          "hint_words": [
+            "boat",
+            "wind",
+            "pinwheel",
+            "lake",
+            "sand"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-bix",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [],
+      "question": {
+        "verdict": "ok",
+        "why": "물 밑 하얀 돌은 7쪽 그림에만 있다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "curiosity",
+          "friendship"
+        ],
+        "picture_q": {
+          "page": 7,
+          "en": "What is at the bottom of the lake?",
+          "ko": "호수 바닥에는 무엇이 있나요?",
+          "look_for_ko": "물고기 줄 아래 하얀 돌"
+        },
+        "retell": {
+          "frame_en": "Bix swims down and finds a white ___. There is a small ___ on it.",
+          "frame_ko": "빅스는 헤엄쳐 내려가 하얀 ___ 을 찾아요. 그 위에 작은 ___ 이 있어요.",
+          "hint_words": [
+            "stone",
+            "star",
+            "fish",
+            "goggles",
+            "lake"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-rok",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [
+        {
+          "page": 10,
+          "kind": "missing",
+          "text_says": "Rok eats a warm dinner. His helmet is on the chair, and Rok sleeps.",
+          "picture_shows": "록이 침대에서 자는 모습과 의자 위 헬멧만 있고, 따뜻한 저녁을 먹는 장면이 없다.",
+          "fix_for_d1": "식탁에 김이 나는 저녁 그릇을 더하거나, 저녁 먹는 록을 작게 함께 그린다."
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "손으로 밧줄을 잡은 모습은 5쪽뿐이고, 1·8쪽은 가슴에 감긴 밧줄만 보인다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "courage",
+          "teamwork"
+        ],
+        "picture_q": {
+          "page": 9,
+          "en": "What is on Rok's helmet?",
+          "ko": "록의 헬멧에는 무엇이 있나요?",
+          "look_for_ko": "어두운 길을 비추는 헬멧 램프"
+        },
+        "retell": {
+          "frame_en": "Rok climbs the ___ first and holds the ___.",
+          "frame_ko": "록은 먼저 ___ 을 오르고 ___ 을 잡아요.",
+          "hint_words": [
+            "wall",
+            "rope",
+            "helmet",
+            "lamp",
+            "hill"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-kol",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [
+        {
+          "page": 6,
+          "kind": "wrong",
+          "text_says": "He opens his notebook and looks at his map.",
+          "picture_shows": "공책 속 지도가 나무와 길만 그려진 다른 지도이고, 4쪽에서 그린 강과 빨간 바위가 없다.",
+          "fix_for_d1": "4·7쪽과 같은 지도(나무·강·빨간 바위)가 공책에 보이게 고친다."
+        },
+        {
+          "page": 10,
+          "kind": "missing",
+          "text_says": "Kol writes in his notebook. \"A good day in the forest with Bix.\" Kol sleeps.",
+          "picture_shows": "콜이 책상에서 공책에 쓰는 장면만 있고 잠든 모습이 없다.",
+          "fix_for_d1": "책상 옆 침대에서 잠든 콜(공책은 책상 위)로 바꾸거나 한 장면에 함께 그린다."
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "공책에 지도를 그리는 장면은 4쪽뿐이다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "planning",
+          "friendship"
+        ],
+        "picture_q": {
+          "page": 4,
+          "en": "What does Kol see?",
+          "ko": "콜은 무엇을 보나요?",
+          "look_for_ko": "나무·강·빨간 바위"
+        },
+        "retell": {
+          "frame_en": "Kol draws a ___ in his ___. They find ___.",
+          "frame_ko": "콜은 ___ 에 ___ 를 그려요. 둘은 ___ 을 찾아요.",
+          "hint_words": [
+            "map",
+            "notebook",
+            "river",
+            "rock",
+            "home"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-jot",
+      "pages": 10,
+      "pages_seen": 10,
+      "page_issues": [
+        {
+          "page": 10,
+          "kind": "wrong",
+          "text_says": "Jot sleeps with a big smile.",
+          "picture_shows": "조트가 침대 위 공중으로 뛰어오르고 있어 잠든 모습이 아니다.",
+          "fix_for_d1": "침대에서 웃으며 잠든 조트로 바꾼다(연은 침대 옆)."
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "연이 구름까지 오른 그림은 9쪽뿐이다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "play",
+          "trying again"
+        ],
+        "picture_q": {
+          "page": 4,
+          "en": "Where does the kite fall?",
+          "ko": "연은 어디로 떨어지나요?",
+          "look_for_ko": "풀밭에 떨어진 연"
+        },
+        "retell": {
+          "frame_en": "The wind is quiet, so Jot runs up the ___ with the ___.",
+          "frame_ko": "바람이 없어서 조트는 ___ 를 들고 ___ 을 달려 올라가요.",
+          "hint_words": [
+            "kite",
+            "hill",
+            "wind",
+            "grass",
+            "clouds"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-ren",
+      "pages": 14,
+      "pages_seen": 14,
+      "page_issues": [
+        {
+          "page": 8,
+          "kind": "wrong",
+          "text_says": "Pip, Tug, Fen and Zig are there. Bix, Rok, Kol and Jot are there. Lum, Vox and Wim are there too.",
+          "picture_shows": "모닥불 둘레에 조트(연 든 하늘다람쥐)와 복스(용)가 없고, 대신 파란 새와 목도리 쥐가 있다. 카멜레온에 콜의 볏·망토가 없다.",
+          "fix_for_d1": "열한 친구를 캐릭터 시트대로 모두 그린다 — 조트·복스를 넣고 새·쥐는 뺀다, 콜에 볏·술망토."
+        },
+        {
+          "page": 9,
+          "kind": "wrong",
+          "text_says": "Ren stands up, but the friends talk and laugh.",
+          "picture_shows": "8쪽과 같은 등장인물 오류(조트·복스 없음, 등장하지 않는 새·쥐).",
+          "fix_for_d1": "8쪽과 같은 열한 친구 구성으로 다시 그린다."
+        },
+        {
+          "page": 13,
+          "kind": "wrong",
+          "text_says": "the friends clap and laugh. “Again, Ren, again!” says Wim.",
+          "picture_shows": "박수 치는 친구가 윔과 낯선 갈색 다람쥐·고슴도치다 — 출연진이 아니다.",
+          "fix_for_d1": "박수 치는 친구를 출연진(모닥불의 친구들)으로 바꾼다."
+        }
+      ],
+      "question": {
+        "verdict": "ok",
+        "why": "바위에 앉아 물고기·새·배를 보는 장면은 5쪽뿐이다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "patience",
+          "storytelling"
+        ],
+        "picture_q": {
+          "page": 5,
+          "en": "What does Ren watch from the rock?",
+          "ko": "렌은 바위에서 무엇을 보나요?",
+          "look_for_ko": "뛰는 물고기·하얀 새·작은 배"
+        },
+        "retell": {
+          "frame_en": "Ren watches a ___, a ___ and a ___, and writes a new ___.",
+          "frame_ko": "렌은 ___·___·___ 를 보고 새 ___ 를 써요.",
+          "hint_words": [
+            "fish",
+            "bird",
+            "boat",
+            "story",
+            "fire"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-lum",
+      "pages": 14,
+      "pages_seen": 14,
+      "page_issues": [],
+      "question": {
+        "verdict": "ok",
+        "why": "생쥐는 8쪽 그림에 처음 나오고, 3쪽은 개구리·13쪽은 모닥불이다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "curiosity",
+          "helping"
+        ],
+        "picture_q": {
+          "page": 7,
+          "en": "What does Lum hold up in the cave?",
+          "ko": "룸은 동굴에서 무엇을 들어 올리나요?",
+          "look_for_ko": "빛나는 작은 등불"
+        },
+        "retell": {
+          "frame_en": "Lum finds a little ___ in the ___. The ___ shows the way home.",
+          "frame_ko": "룸은 ___ 속에서 작은 ___ 를 만나요. ___ 이 집 가는 길을 비춰요.",
+          "hint_words": [
+            "mouse",
+            "cave",
+            "lantern",
+            "frog",
+            "stones"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-vox",
+      "pages": 14,
+      "pages_seen": 14,
+      "page_issues": [],
+      "question": {
+        "verdict": "ok",
+        "why": "첫 돌로 뛰어오르는 장면은 7쪽이고, 4쪽은 숲·12쪽은 소풍이다.",
+        "fixed": null
+      },
+      "after_read": {
+        "themes": [
+          "courage",
+          "leading friends"
+        ],
+        "picture_q": {
+          "page": 7,
+          "en": "What is in the river?",
+          "ko": "강에는 무엇이 있나요?",
+          "look_for_ko": "한 줄로 놓인 큰 돌"
+        },
+        "retell": {
+          "frame_en": "There is no ___. Vox jumps on the big ___ and blows the ___.",
+          "frame_ko": "___ 가 없어요. 복스는 큰 ___ 위로 뛰고 ___ 을 불어요.",
+          "hint_words": [
+            "bridge",
+            "stones",
+            "horn",
+            "river",
+            "basket"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    },
+    {
+      "id": "own-cast-wim",
+      "pages": 14,
+      "pages_seen": 14,
+      "page_issues": [
+        {
+          "page": 7,
+          "kind": "wrong",
+          "text_says": "Wim looks at the sun and the moon. Wim smiles a big smile.",
+          "picture_shows": "윔이 앞 쪽의 풀밭이 아니라 침실에 서 있고, 해와 달은 등에 꽂혀 있어 바라보는 모습이 아니다.",
+          "fix_for_d1": "풀밭에 앉아 손에 든 해·달을 바라보며 웃는 윔으로 다시 그린다."
+        }
+      ],
+      "question": {
+        "verdict": "ambiguous",
+        "why": "꽃 왕관은 9쪽부터 13쪽까지 계속 그려져 있어 보기 13쪽(인덱스 12) 그림에도 왕관이 있다.",
+        "fixed": {
+          "prompt_ko": "윔이 작은 달을 높이 들고 조용히 말한 그림은 어느 것인가요?",
+          "choices": [
+            1,
+            11,
+            13
+          ],
+          "answer": 1,
+          "evidence": {
+            "basis": "text",
+            "illustration": 11,
+            "quote": "Wim holds up the little moon and speaks in a quiet voice."
+          }
+        }
+      },
+      "after_read": {
+        "themes": [
+          "imagination",
+          "doing it yourself"
+        ],
+        "picture_q": {
+          "page": 9,
+          "en": "What does Wim put on?",
+          "ko": "윔은 무엇을 쓰나요?",
+          "look_for_ko": "꽃으로 만든 왕관"
+        },
+        "retell": {
+          "frame_en": "Wim plays the ___, the ___, the ___ and the ___.",
+          "frame_ko": "윔은 ___·___·___·___ 를 모두 연기해요.",
+          "hint_words": [
+            "king",
+            "dragon",
+            "sun",
+            "moon",
+            "crown"
+          ]
+        },
+        "verdict": "ok",
+        "why": ""
+      }
+    }
+  ]
+}

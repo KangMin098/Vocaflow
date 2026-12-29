@@ -256,3 +256,89 @@
 - 쓰기 ①: play_book_bundles 새 revision(draft) 29행(앞 revision·sha 같을 때만). ② 그 29권 개발 발행(release-r6 --only r32/solo-release-ids-b.txt). 삭제 0. 복구: `dev-unrelease.mts --bundle <id>` · 백업 `r32/solo-b/backup.json`.
 - 개발 발행 계획 `read-aloud-release-r6.mts --only r32/solo-release-ids-b.txt` sha `b2ec94451b370c01b2ca515e28afdea4e6e08003d258c3649dac93ae317fa41a` · 29/29 통과.
 - **적용 결과(12-28 02:xx)**: 새 revision 29 · 개발 발행 29(삭제 0). 혼자 읽기 개발 열림 합계 **272**(DB 확인 · 단계 1 73 · 2 97 · 3 71 · 4 31).
+
+### 12-28 35차 ④ 물음 근거가 빈 열린 바다 4권 — 혼자 읽기 물음 고침(07:55 조율 4)
+- 까닭: 구현 §79 — When Will Amma Be Back? · The Box · My Big Sister Can See Dragons · A Book for Puchku 는 `solo_read.questions[0].evidence.quote` 가 비어 화면에서 빠진다.
+- 물음 `reviews/r35/solo-q-fix-4.json`(콘텐츠 세션 Claude 가 정답·보기 쪽 그림 12장을 열어 보고 씀 · quote 는 정답 쪽 글 그대로 · 160자 이하). The Box 는 정답 쪽(6·8·10)에 글이 없어 물음을 새로(2쪽 과일·채소 상자) · Dragons 는 10쪽 글에 맞춰 물음 말을 고침 · Amma · Puchku 는 quote 만 채움.
+- 계획 `solo-q-fix-r35.mts --in reviews/r35/solo-q-fix-4.json --out reviews/r35/solo-q-fix-plan.json` · **계획 sha `ccf96c416752928649249634523830e0706444a70b606f3533c95f99b9148703`** · 4/4 통과(관문 solo_read ok).
+- 쓰기: `play_book_bundles` 4행 — 최신 revision elements 그대로 + `solo_read.questions` 와 `question_judges`(새 물음 sha 에 묶은 ai_review 하나)만 바꿈 · `savePlayBundle`(play_book_bundle_save · 앞 revision·sha 같을 때만 · revision+1 · draft) · release dev · dev_gates 그대로. 삭제 0.
+- 복구: 백업 `reviews/r35/solo-q-fix-backup.json` 의 앞 elements 를 같은 길(savePlayBundle)로 다시 저장.
+- **적용 결과(12-28 08:3x)**: 4행 저장(written 4 · 계획 sha 같음) — revision The Box 5→6 · 나머지 셋 4→5 · draft · release dev 그대로. DB 확인: 네 권 모두 quote 가 정답 쪽 글(illustrations[n].alt) 안에 있음. 백업 `reviews/r35/solo-q-fix-backup.json`. 삭제 0.
+
+### 12-28 36차 ① 섬 4·5 물음 12 고침 — 답이 둘 6 · 그림이 답을 줌 6(08:30 조율 1)
+- 까닭: 35차 맞춤 판정(`docs/vocaflow-2.0/PLAY_FIT_CHECK_ISL4-5_R35.json`)의 ambiguous 6 · gives_away 6. 쪽 글·낱말·문형은 그대로, 보기(choices)나 물음 말만 바꿈.
+- 물음 `reviews/r36/solo-q-fix-12.json`(sha256 `4c51c62bfa276f11e4693da09c7a11962e10856da20fbfa64e3a23783ae577fd` · Claude 가 이야기마다 모든 쪽 그림을 열어 보고 씀) · 따로 다시 판정 `reviews/r36/q12-rejudge.json`(다른 Claude 한 번 · 보기 그림 36장 · **ok 12/12**).
+- 계획 `solo-q-fix-r35.mts --gate-same --in reviews/r36/solo-q-fix-12.json --out reviews/r36/solo-q-fix-plan.json` · **계획 sha `785ef57207c6e55411cbd39a999505a04d8934e238e2f07881cef150372aee78`** · 12/12 통과 — quote 가 정답 쪽 글 안 · 160자 이하. 관문: 섬 이야기 책은 고치기 전에도 `solo_read:usage` 로 같은 사유라 `--gate-same`(고친 뒤 사유가 늘지 않음)으로 봄.
+- 쓰기: `play_book_bundles` 12행 — 최신 revision elements 그대로 + `solo_read.questions` 와 `question_judges`(새 물음 sha 의 ai_review 하나)만 · `savePlayBundle`(앞 revision·sha 같을 때만 · revision+1 · draft) · release dev · dev_gates 그대로. 삭제 0.
+- 복구: 백업 `reviews/r36/solo-q-fix-backup.json` 의 앞 elements 를 같은 길(savePlayBundle)로 다시 저장.
+- **적용 결과(12-28 09:xx)**: 12행 저장(written 12 · 계획 sha 같음) · draft · release dev 그대로. DB 확인: 12권 모두 새 물음(actor claude-content-r36) · quote 가 정답 쪽 글 안 12/12. 백업 `reviews/r36/solo-q-fix-backup.json`. 삭제 0.
+
+### 12-28 36차 ② 섬 6 물음 2 고침 — D3 판정 통과 5편 맞춤 판정의 gives_away 1 · ambiguous 1(08:30 조율 2)
+- 까닭: `docs/vocaflow-2.0/PLAY_FIT_CHECK_ISL1-3-6_R36.json` — l28-u2 무지개(p8 전체) · l28-u4 완성된 기차(p5 에도 거의 다 된 기차). 쪽 글 그대로.
+- 물음 `reviews/r36/solo-q-fix-i6.json`(sha256 `b468ebe3c38a45b67d94b4300836ef1bba800dd1c07503dd1673be2dd2702a4d`) — l28-u4 → 풀 통(p4) · 따로 다시 판정 `reviews/r36/q5-rejudge.json` ok. l28-u2 → 나무 안이 다시 판정에서 gives_away 라 콘텐츠 세션이 8쪽 그림을 한 장으로 보고 「초록 잎」(p3 · 보기 p3·p7·p8 주인공 장면)으로 바꿈.
+- 계획 `solo-q-fix-r35.mts --gate-same --in reviews/r36/solo-q-fix-i6.json --out reviews/r36/solo-q-fix-i6-plan.json` · **계획 sha `e01740985b684a1ac27b732d3685e3ae4025de16c551ffb48b08762b2b5b4502`** · 2/2 통과.
+- 쓰기: play_book_bundles 2행(solo_read.questions·question_judges 만 · savePlayBundle · revision+1 · draft · release dev 그대로). read_aloud 층 물음은 그대로(두 AI 일치가 필요한 층). 삭제 0. 복구: 백업 `reviews/r36/solo-q-fix-i6-backup.json` 의 앞 elements 를 같은 길로.
+- 섬 3 물음 3(`reviews/r36/read-aloud-q-fix-i3.json` · 다시 판정 ok 3)은 읽어 주기 층이라 서로 다른 AI 둘의 판정(aiAgreed)이 있어야 해 **쓰지 않음** — GPT 쪽 판정을 받은 뒤 같은 길로.
+- **적용 결과(12-28 09:xx)**: 2행 저장(written 2 · 계획 sha 같음 · revision 2→3 · draft · release dev). 백업 `reviews/r36/solo-q-fix-i6-backup.json`. 삭제 0.
+
+## 36차 ⑥ 새 책 1권 개발에 열기(그림 온 8권 중 쪽 문제 0) — 2026-12-28 · 콘텐츠 세션
+
+- 대상: own-cast-zig 「Zig and the Paper Boat」(10쪽) 한 권. 나머지 7권(pip·tug·fen·bix·kol·jot·ren)은 쪽 문제·빈 그림(bix p2 · jot p3 0바이트)으로 열지 않음 → D1 게시.
+- 쓰기(삭제 없음 · 덮지 않음): ① Storage `book-reader-assets/own-books/own-cast-zig/<sha>.webp` 10개 올림(upsert false) ② `library_books` 1행 넣기(source manual · source_id own-book-own-cast-zig · license Vocaflow original · age_band kids · status ready) ③ `play_book_bundles` 새 묶음(revision 0→1 · draft · solo_read bands open · 물음은 판정 고침 「바람이 종이배를 밀어 준 그림」[2,7,9]/1).
+- 개발 공개 안 함: 열린 바다 관문 usage 가 두 AI 합의를 요구 — Claude 하나로는 못 연다(실제 차단).
+- 스크립트 `scripts/play/own-books/own-books-open-r36.mts` · 계획 `scripts/play/own-books/r36/open-plan.json` · plan_sha `91a6dd0d3ad240d1f1956836b430fe6192cf9181c29e08ff661fe2c07d2eaba4` · 판정 `r36/art8-judge.json`(claude-own-art8-r36).
+- 복구: 행·객체는 그대로 두고(삭제는 승인 밖) 묶음을 개발 공개하지 않으면 아이 화면에 안 나온다. 잘못이면 묶음을 새 revision 으로 고치거나 library_books.status 를 archived 로 바꾼다.
+- 결과 1차(09:3x): Storage 10개 올림 · library_books 1행 넣음(3653603d-26e9-404b-bb5e-12c5097d5fcf) · 묶음은 꾸러미 검사 거절(일곱 요소 빠짐) → 저장 안 됨.
+- 2차 계획: 일곱 요소(여는 낱말 morning · 낱말 6 · 둘째 물음 「sand」 · 틀 문장 해 보기·우리 집에서·대화 카드)를 넣고 계획 단계에서 검사 통과 확인. 새 plan_sha `2ae4de0f662056e9c145db81340128dbd5f90cf3dccd4d3fb408091634f58ca8`(올림·행은 있으면 건너뜀).
+- 결과 2차: 묶음 revision 1 · draft · solo_read bands open · 그림 10 · 개발 공개 없음(DB 확인). 올림 0(이미 있음).
+
+## 37차 ③④ OpenAI 소리 — 개발 Storage 올리기 · 2026-12-28 · 콘텐츠 세션 (사용자 결정 10:47 · PLAY_RUN_ORDER §9)
+
+- 쓰기(삭제 없음 · 덮지 않음): 개발 Storage `play-book-audio/openai/cedar/<clip>.wav` 객체 올림(upsert false). 표(DB 행)는 쓰지 않는다 — 출처는 장부 파일 `scripts/play/sound/r37/ledger.jsonl`(클립마다 openai · gpt-4o-mini-tts · cedar · 만든 날 · 글 sha · 파일 sha).
+- 대상 목록 `scripts/play/sound/r37/inventory.json` sha256 `8a595cfacf76f4b9af22dfd15af8378e29ad9482e6151352a9955e474fd3e78c` — 클립 8,653(글 207,014자) · 묶음 차례 c3 → c4 → c5 → c6 → n4 → n5 → n6 → g12 → nb. 받아 적기 통과 클립만 올린다.
+- 스크립트 `scripts/play/sound/openai-run-r37.mjs`(+ openai-tts-lib.mjs) · 어림 한도 15달러(넘기 전에 멈춤).
+- Gemini·SAPI 음원·앱 경로는 그대로(지우지 않음 · 바꾸지 않음). 연결은 구현 몫. voice-g1.json 은 건드리지 않음. 운영 반영 없음.
+- 복구: 객체는 앱이 가리키기 전에는 쓰이지 않는다. 잘못 만든 클립은 같은 이름을 덮지 않고 새 목소리·새 이름으로 다시 만든다(삭제는 승인 밖).
+- 목록 고침(12:xx): 지금 앱 Gemini 줄 가운데 섬 3~6 코스 할 일과 같은 글 502줄을 그 섬 코스 묶음으로 옮김(섬 3 클립 +173 · 클립 이름 그대로) → inventory sha256 `2cd128d80e198252404b0e199d7d1d1cc07b54791e36938ad57835a78a318931`.
+- 지출 한도 고침(사용자 · 12-28): 합계 15달러 → **하루 100달러**(오늘 만든 클립 어림값으로 셈 · openai-run-r37.mjs --budget 기본 100).
+
+## 37차 18:15 ① — D2 소리 건넴 로컬 폴더(다 쓰면 지울 후보 · 삭제는 승인 대상)
+- 자리: `D:/workspace/projects/vocaflow/play-sound-handoff-d2/`(worktrees 밖 · 저장소 밖) · 658 wav + `list.json` · 49,209,752 바이트(약 49.2MB).
+- 내용: 이야기 영상 15편(섬 1~3 9 · 섬 4~6 6)의 낭독 108문장 + 뜻 장면 낱말 550 — 모두 개발 Storage `play-book-audio/openai/cedar/` 의 사본(sha256 대조).
+- 새 Storage 올림: 섬 4~6 영상 문장 48클립(상시 승인 범위 · 장부 group d2film). 같은 소리 판정 6 더 통과(eye · eye. moon. · 영국 철자 4).
+- **지울 후보:** D2 가 영상에 얹고 「다 썼다」를 게시판에 적으면 이 폴더 통째(되돌리기 = 같은 스크립트 `openai-handoff-d2-r37.mjs` 를 다시 돌리면 Storage 에서 다시 받는다). 지우기는 사용자 승인 뒤에만.
+- 37차 18:15 ② — 다시 만든 173클립 `openai/cedar/` 올림 · 남은 탈락 24클립의 처음 소리를 듣기용 `openai/cedar-review/` 에 올림(앱이 쓰는 자리 아님 · 상시 승인 범위 · 지우기 없음). 장부 `retry2_r37`.
+
+## 37차 18:15 ④ — 섬 5 「We Can Act!」 꾸러미 미리 만남 낱말 채움(상시 승인 · 삭제 없음)
+- 대상: play_book_bundles book_id 732d9172-6e5c-432e-a075-9c859bb464f3(i5-l23-u4) 판 3 → 4. `premeet.words` 에 let(1쪽) · us(1쪽) 더함 — 이야기 파일 premeet 와 같게. 다른 칸 그대로.
+- 까닭: 구현 58차 게시판 §92 — 96편 가운데 글 쪽으로 막는 낱말은 이 책의 let 하나.
+- 스크립트 `scripts/play/own-stories/premeet-fill-r37.mts`(계획 → --commit). 되돌리기 = 판 3 elements 로 다시 저장.
+
+## 37차 18:15 ③ — 캐릭터 책 둘(lum · vox) 들이기(상시 승인 · 삭제 없음)
+- 계획 sha `9eab1069820a36afe1226066867fe0411df7be859be3e50d54d96985a3b570fc` · 스크립트 `scripts/play/own-books/own-books-open-r37.mts` · 계획 `r37/open-plan.json`.
+- 쓰기: Storage `book-reader-assets/own-books/<id>/<sha>.webp` 28개(D1 이 낸 webp 그대로 · upsert false) · library_books INSERT 2(manual · own-book-own-cast-lum/vox · play_usage.ai_agreement 두 Claude 판정) · play_book_bundles 새 꾸러미 2(draft · 낭독 narration_v2 cedar · narration_sets clear) · 그다음 setDevRelease 시도(관문이 막으면 쓰지 않음).
+- 되돌리기: 꾸러미 release 칸 빼기 · 책 행 status archived(지우기 없음).
+- **결과(③):** 계획 sha `e72b3e84d0ab…`(꾸러미 검사로 lum·vox 여는 낱말·대화 카드 고친 뒤). Storage webp 28 올림 · library_books 2(lum `1b8e569a-1795-4400-93e8-f5fbac0b5724` · vox `73aabd9e-db8c-4a27-97dc-c22baeeb0f53`) · 꾸러미 판 1 둘 · **개발 공개 dev**(관문 devGateFor 통과 · sha 754a2d681641 · 970a53b38645). 앞 두 번은 꾸러미 검사가 거절해 꾸러미를 쓰지 않았다(책 행·그림만 먼저 들어감).
+
+## 37차 20:00 ⑤ — 배역 견본 소리 올리기(상시 승인 · 삭제 없음)
+- 계획 sha `b315124a38871a8afdfe63b4e6b91a880c955898a83ceb925a7846bd28745237` · 스크립트 `scripts/play/sound/cast/cast-samples.mjs` + `cast.mjs`.
+- 쓰기: Storage `play-book-audio/openai/cast-sample/<배역>/<id>.wav`(선생님 10 · 이야기꾼 9×5 · 책 셋 문장 · 책 통째 3) · 견줄 Gemini 앱 소리 복사 `openai/cast-sample/gemini/` · upsert false. DB 쓰기 없음.
+- 되돌리기: 쓰는 곳 없음(듣기 견본만) — 두면 된다.
+- **결과(20:00 ⑤):** Storage `openai/cast-sample/` 에 견본 131 클립, 책 통째 3, Gemini 복사본을 올림(upsert false · 삭제 없음 · DB 쓰기 없음). 듣기 쪽 https://claude.ai/artifact/PNdYjf5oqSmkKH6587EERp (판정은 db verdicts). 약 0.10달러.
+
+## 37차 21:20 ①② — 배역 소리: 선생님(marin) 섬 1~6 · 섬 1~3 이야기꾼(coral)(상시 승인 · 삭제 없음)
+- 계획 sha `698f26553345c0704c0d9b765f99b3a5eec8b601d27b9424bbd64cf750a321fa` · `scripts/play/sound/cast/cast-run.mjs` · 목록 `cast/scope-teacher-tier1.json`(줄 5,090 · 클립 4,242 · 어림 2.65달러).
+- 쓰기: Storage `play-book-audio/openai/cast/<voice>/<clip>.wav` 만(upsert false). cedar 클립은 그대로 둔다. DB 쓰기 없음.
+- 되돌리기: 지도가 이 클립을 가리키지 않게 하면 된다(앱은 지도로만 꽂는다).
+- **결과(21:20 ①②③):** Storage `openai/cast/marin|coral|ballad/` 에 클립 약 4,800 개(upsert false · 삭제 없음 · DB 쓰기 없음). 지도 map-teacher-tier1(5,075) · map-tier3(577). 약 4.3달러.
+
+## 39차 · 2026-12-29 01:40 · 「The Sea and the Snow」 my son → my friend (dev DB, 지우지 않음)
+- 계획: library_books 746b9ae3 의 illustrations alt 2곳 · play_book_bundles b7d6e632 의 page_words · narration_v2 문자열 8곳만 바꾼다. 다른 칸 · 다른 책 없음. 「I Am a Bee」는 Mub 그림이 꿀벌로 정해져 고치지 않는다.
+- 스크립트 scripts/play/own-stories/word-friends-text-fix-r39.mjs (sha256 앞 16자 b871b426f2484372) · 마른 실행 10곳 확인.
+- 되돌리기: r39-text-fix/backup.json 의 앞 값(책 한 줄 · 묶음 elements)을 그대로 다시 쓴다.
+- 결과: 적용 10곳(책 2 · 묶음 8) · 다시 마른 실행 0곳 — 남은 my son 없음.
+
+## 40차 ② 친구 한마디 · 등대지기 대사 소리(섬 1~3 · 임시 coral) — 2026-12-29
+- 계획: scope-friends.json 76줄(친구 75 · Wen 1) → cast-run --roles tier1 --map friends-tier1. Storage play-book-audio/openai/cast/coral/ 에 새 클립 upsert false(덮어쓰기·삭제 없음). 어림 0.04달러.
+- 되돌리기: 지도 map-friends-tier1.json 을 쓰지 않으면 앱에 닿지 않는다. 클립은 남겨 둔다(삭제 없음).
+- 결과: 76/76 만듦 · 탈락 0 · 약 0.05달러 · 지도 map-friends-tier1.json ready 76. 섬 4~6 85줄(친구 75 · Lok 2 · Zin 3 · Pem 5)은 판정 뒤.

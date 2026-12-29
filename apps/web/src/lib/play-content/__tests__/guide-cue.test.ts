@@ -39,8 +39,9 @@ describe('replayCueSrc — 귀 단추', () => {
   it('영어 한마디 녹음이 있으면 그것', () => {
     expect(replayCueSrc(listen, () => '/en.wav')).toBe('/en.wav')
   })
-  it('없으면 기존 한국어 안내 녹음을 도움으로 남긴다', () => {
-    expect(replayCueSrc(listen, none)).toBe(KO)
+  it('59차: 없으면 한국어 안내 녹음으로 돌아가지 않고 조용하다(영어 한마디가 오면 그것)', () => {
+    expect(replayCueSrc(listen, none)).toBeNull()
+    expect(replayCueSrc(listen, none)).not.toBe(KO)
   })
 })
 

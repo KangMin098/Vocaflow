@@ -1,7 +1,7 @@
 // apps/web/src/app/kids/_data/today-book-server.ts
 // 오늘의 책 고르기(서버) — 아이가 끝낸 코스의 낱말을 known 으로 TextFit 적합도를 잰다(PROGRESS R4 어댑터).
 import 'server-only'
-import { activityWords } from '@/components/kids/contracts'
+import { activityReadWords } from '@/components/kids/contracts'
 import { pickTodayBook, todayBookSlot, withoutAnswers, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { todayBookShelf, withDevOpenRows, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
 import { loadDevOpenBooks } from '@/lib/play-factory/band-stock-server'
@@ -18,7 +18,8 @@ import { STAGE_INFO, bookPickIsland } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
-import { productionAudioReadable } from '@/lib/play-factory/audio-provenance'
+import { isProductionNodeEnv, productionAudioReadable } from '@/lib/play-factory/audio-provenance'
+import { withOpenaiNarration } from '@/lib/play-content/voice-openai'
 import { pictureWalkOffer, pictureWalkShelf, walksFirst, type PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { devGuideBranchOpen } from './guide-server'
@@ -27,6 +28,9 @@ import { BOOK_SHOWN_COOKIE, bookShownMeetings } from '@/lib/play-device/book-sho
 import { DECODE_PASS_COOKIE, decodePassedIn } from '@/lib/play-content/decode-check'
 import type { BookMeeting } from '@/lib/play-content/book-reads'
 import { playMotionEnabled, playStoryVideoBase } from './motion-server'
+import { loadDevPlayEdition } from './edition-server'
+import { editionElements, editionIllustrations } from '@/lib/play-content/play-edition'
+import { animeIllustrations } from '@/lib/play-content/story-anime'
 
 /**
  * 개발 확인용 그림 산책 앞세우기(10차 — 실제 화면 확인): 개발 가지가 열린 자녀(devGuideBranchOpen)에게만 PLAY_DEV_WALK_FIRST 의 책 id 를 앞에 세운다.
@@ -94,7 +98,8 @@ export async function loadBookReads(childId: string) {
 
 export async function learnedWordsOf(completedCourseIds: readonly string[], childId?: string): Promise<string[]> {
   const courses = await Promise.all([...new Set(completedCourseIds)].map(id => loadKidsCourse(id, undefined, childId).then(result => result.course).catch(() => null)))
-  return [...new Set(courses.flatMap(course => course ? course.activities.flatMap(activityWords).map(word => word.word.toLowerCase()) : []))]
+  // 58차: 사이트 낱말(sight-pop 정답)도 배운 낱말 — 책 맞춤 셈 전용(activityReadWords).
+  return [...new Set(courses.flatMap(course => course ? course.activities.flatMap(activityReadWords) : []))]
 }
 
 /**
@@ -116,7 +121,10 @@ export async function devReleaseRows(db: SupabaseClient, devIds: readonly string
 export async function shelfBooksOf(db: SupabaseClient, ids: readonly string[]): Promise<ShelfBook[]> {
   const parts = await Promise.all(chunks(ids).map(part => db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', part)))
   if (parts.some(part => part.error || !Array.isArray(part.data))) throw new Error('books unavailable')
-  return parts.flatMap(part => part.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] }))
+  // 63차: PLAY_FRIENDS === '1' 이면 섬 1~3 쪽을 애니 결 그림으로(표에 있고 쪽 글이 맞는 쪽만 · 없으면 옛 쪽).
+  // 섬 1·2 새 판(isl12-e2 · 개발 채널 전용): 판의 쪽 그림을 입힌다 — 순번 · 쪽 글이 맞는 쪽만. 운영 · 판 없음이면 그대로.
+  const edition = await loadDevPlayEdition(db)
+  return parts.flatMap(part => part.data as ShelfBook[]).map(book => ({ ...book, illustrations: animeIllustrations(book.id, editionIllustrations(book.id, Array.isArray(book.illustrations) ? book.illustrations : [], edition).illustrations, process.env.PLAY_FRIENDS === '1') }))
 }
 
 export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty', nowMs: number = Date.now()): Promise<ReturnType<typeof todayBookShelf>> {
@@ -139,6 +147,11 @@ export async function loadBookShelves(failure: 'empty' | 'retry' = 'empty', nowM
     const devIds = [...devOpen]
     if (devIds.length) rows = withDevOpenRows(rows, readableBundleRows(await devReleaseRows(db, devIds), env).filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
     if (!rows.length) return { today: [], walks: [] }
+    // 58차: 개발에서만 섬 4~6 책 낭독을 OpenAI cedar 문장 클립으로 다시 잇는다(옛 Gemini 쪽 파일은 쓰지 않는다). 운영 꾸러미는 그대로.
+    if (!isProductionNodeEnv(env)) rows = rows.map(row => (row.elements && typeof row.elements === 'object' ? { ...row, elements: withOpenaiNarration(row.elements as Record<string, unknown>, row.book_id) } : row))
+    // 섬 1·2 새 판: 섬 1 물음 15 새 안(읽어 주기 첫 물음). 판이 본 옛 물음과 같을 때만 바꾼다.
+    const edition = await loadDevPlayEdition(db)
+    if (edition) rows = rows.map(row => (row.elements && typeof row.elements === 'object' ? { ...row, elements: editionElements(row.book_id, row.elements as Record<string, unknown>, edition) } : row))
     const shelfBooks = await shelfBooksOf(db, [...new Set(rows.map(row => row.book_id))])
     return { today: todayBookShelf(rows, shelfBooks, { devOpen }), walks: pictureWalkShelf(rows, shelfBooks, word => wordClipSrc(`word/${word}`), { devOpen }) }
   } catch {

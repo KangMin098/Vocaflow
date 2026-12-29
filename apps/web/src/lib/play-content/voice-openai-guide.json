@@ -1,0 +1,196 @@
+{
+  "revision": "g59",
+  "audio_source": "openai_tts",
+  "provider": "openai",
+  "model": "gpt-4o-mini-tts",
+  "voice": "cedar",
+  "base": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/",
+  "swap": {},
+  "seconds": {},
+  "lines": {
+    "/kids/media/sun-moon/listen.wav": {
+      "kind": "listen",
+      "en": "Listen and tap."
+    },
+    "/kids/media/sun-moon/trace.wav": {
+      "kind": "trace",
+      "en": "Trace it."
+    },
+    "/kids/media/sun-moon/initial.wav": {
+      "kind": "initial",
+      "en": "First sound?"
+    },
+    "/kids/media/sun-moon/repeat.wav": {
+      "kind": "repeat",
+      "en": "Say it with me."
+    },
+    "/kids/media/sun-moon/book.wav": {
+      "kind": "book",
+      "en": "Let's read."
+    },
+    "/kids/media/curriculum/listen.wav": {
+      "kind": "listen",
+      "en": "Listen and tap."
+    },
+    "/kids/media/curriculum/trace.wav": {
+      "kind": "trace",
+      "en": "Trace it."
+    },
+    "/kids/media/curriculum/initial.wav": {
+      "kind": "initial",
+      "en": "First sound?"
+    },
+    "/kids/media/curriculum/repeat.wav": {
+      "kind": "repeat",
+      "en": "Say it with me."
+    },
+    "/kids/media/curriculum/guide-book.wav": {
+      "kind": "book",
+      "en": "Let's read."
+    },
+    "/kids/media/expansion/guide-picture-card.wav": {
+      "kind": "picture-card",
+      "en": "Tap and listen."
+    },
+    "/kids/media/expansion/guide-listen.wav": {
+      "kind": "listen",
+      "en": "Listen and tap."
+    },
+    "/kids/media/expansion/guide-listen-find.wav": {
+      "kind": "listen-find",
+      "en": "Listen and tap."
+    },
+    "/kids/media/expansion/guide-repeat.wav": {
+      "kind": "repeat",
+      "en": "Say it with me."
+    },
+    "/kids/media/expansion/guide-chant.wav": {
+      "kind": "chant",
+      "en": "Say it with me."
+    },
+    "/kids/media/expansion/guide-book.wav": {
+      "kind": "book",
+      "en": "Let's read."
+    },
+    "/kids/media/expansion/guide-sound-compare.wav": {
+      "kind": "sound-compare",
+      "en": "Same or different?"
+    },
+    "/kids/media/expansion/guide-listen-move.wav": {
+      "kind": "listen-move",
+      "en": "Listen and move it."
+    },
+    "/kids/media/expansion/guide-listen-order.wav": {
+      "kind": "listen-order",
+      "en": "Listen. Tap in order."
+    },
+    "/kids/media/expansion/guide-picture-match.wav": {
+      "kind": "picture-match",
+      "en": "Listen and tap."
+    },
+    "/kids/media/expansion/guide-word-find.wav": {
+      "kind": "word-find",
+      "en": "Listen and tap."
+    },
+    "/kids/media/expansion/guide-word-bingo.wav": {
+      "kind": "word-bingo",
+      "en": "Listen and tap."
+    },
+    "/kids/media/expansion/guide-color-red.wav": {
+      "kind": "listen-color",
+      "en": "Color it."
+    },
+    "/kids/media/letter-island/guide-case-match.wav": {
+      "kind": "case-match",
+      "en": "Find the small letter."
+    },
+    "/kids/media/letter-island/guide-final.wav": {
+      "kind": "final",
+      "en": "Last sound?"
+    },
+    "/kids/media/letter-island/guide-missing-letter.wav": {
+      "kind": "missing-letter",
+      "en": "Make the word."
+    },
+    "/kids/media/letter-island/guide-letter-tiles.wav": {
+      "kind": "letter-tiles",
+      "en": "Make the word."
+    },
+    "/kids/media/letter-island/guide-read-pick.wav": {
+      "kind": "read-pick",
+      "en": "Read and tap."
+    },
+    "/kids/media/letter-island/guide-rhyme-match.wav": {
+      "kind": "rhyme-match",
+      "en": "Find the rhyme."
+    },
+    "/kids/media/letter-island/guide-read-match.wav": {
+      "kind": "read-match",
+      "en": "Read and tap."
+    },
+    "/kids/media/letter-island/guide-odd-one-out-initial.wav": {
+      "kind": "odd-one-out",
+      "en": "Which one is different?"
+    },
+    "/kids/media/letter-island/guide-odd-one-out-rime.wav": {
+      "kind": "odd-one-out",
+      "en": "Which one is different?"
+    },
+    "/kids/media/phonics-island/guide-word-change.wav": {
+      "kind": "word-change",
+      "en": "Make the word."
+    },
+    "/kids/media/phonics-island/guide-spell-pick.wav": {
+      "kind": "spell-pick",
+      "en": "Make the word."
+    },
+    "/kids/media/phonics-island/guide-sentence-picture.wav": {
+      "kind": "sentence-picture",
+      "en": "Read and tap."
+    },
+    "/kids/media/phonics-island/guide-word-sort.wav": {
+      "kind": "word-sort",
+      "en": "Sort them."
+    },
+    "/kids/media/phonics-island/guide-sentence-blank.wav": {
+      "kind": "sentence-blank",
+      "en": "Read and tap."
+    },
+    "/kids/media/word-island/guide-sight-pop.wav": {
+      "kind": "sight-pop",
+      "en": "Pop the word."
+    },
+    "/kids/media/word-island/guide-word-sort.wav": {
+      "kind": "word-sort",
+      "en": "Sort them."
+    },
+    "/kids/media/word-island/guide-sentence-build.wav": {
+      "kind": "sentence-build",
+      "en": "Make the sentence."
+    },
+    "/kids/media/sentence-island/guide-sentence-build.wav": {
+      "kind": "sentence-build",
+      "en": "Make the sentence."
+    },
+    "/kids/media/sentence-island/guide-word-sort.wav": {
+      "kind": "word-sort",
+      "en": "Sort them."
+    },
+    "/kids/media/sentence-island/guide-scene-order.wav": {
+      "kind": "scene-order",
+      "en": "Put them in order."
+    },
+    "/kids/media/sentence-island/guide-sight-pop.wav": {
+      "kind": "sight-pop",
+      "en": "Pop the word."
+    },
+    "/kids/media/story-island/guide-retell.wav": {
+      "kind": "say-frame",
+      "en": "Your turn. Say it."
+    },
+    "/kids/media/story-island/guide-rewrite.wav": {
+      "kind": "write-frame",
+      "en": "Make the sentence."
+    }
+  }
+}

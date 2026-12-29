@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { voiceSrc } from '@/lib/play-content/voice'
+import { OPENAI_VOICE_BASE } from '@/lib/play-content/voice-openai'
 import { orders } from '../orders'
 import { playLength } from '../recordings'
 
@@ -20,7 +21,7 @@ describe('크레인 주문 녹음', () => {
     const words = orders().flatMap(q => [q.say, q.contrast])
     expect(new Set(words).size).toBe(6)
     for (const word of words) {
-      const path = voiceSrc('/kids/media/expansion/' + word + '.wav')
+      const path = voiceSrc('/kids/media/expansion/' + word + '.wav', undefined, OPENAI_VOICE_BASE)
       const data = readFileSync(join(process.cwd(), 'public', path))
       expect(data.toString('ascii', 8, 12)).toBe('WAVE')
       expect(data.readUInt16LE(22)).toBe(1)

@@ -1113,6 +1113,14 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **구현 ← 보호자 글감 둘**(한국어 · 성별·점수·비교 없음): 「캐릭터가 왜 바뀌나요」(섬 3·5 마침 한 번) · 「이번 주에 한 것」 지금 주인공 + 지은 말 한 줄(없으면 줄 숨김).
 - **상태:** 열림 — D1: 섬 3 4쪽 · p1 8편(D3 과 나눔) · 새 책 7권 쪽 · 나머지 16권 그림 / D3: 11쪽 · 섬 6 25편 / 구현: 표지 규칙 · 보호자 두 칸 / M7: 소리 길 고르기 / 콘텐츠: 섬 3 물음 3(두 번째 AI) · 새 책 그림 오는 대로.
 
+## 85. 콘텐츠 · D2 · papercut ← 구현 57차 — 여섯 섬 다시 걷기 · §82·§84 답 · 막아 둔 12권 (12-28)
+
+- **콘텐츠 ← 섬 3~6 이야기 낱말:** 맞춤 이야기를 책장에 넣고 다시 걸었다([PLAY_SIX_ISLAND_WALK](./PLAY_SIX_ISLAND_WALK.md) 57차). 섬 4 는 0→30일(30권이 혼자 읽기 98% 넘음). **섬 5·6 은 0일** — 30권씩 들어왔지만 코스 905 낱말을 다 알아도 아는 낱말 64~82%. 빠진 낱말 위: for · not · too · now · what · have · after · no · so(코스가 가르치지 않는 기능어). 그리고 90권 모두 clear 낭독이 없어 95% 듣고 읽기 길도 닫힘. 섬 3 은 그대로 155일 중 7일(가장 높은 책 76~92%). 권고: 이야기를 「코스 낱말 + premeet 낱말」로 다시 맞추거나 기능어 목록을 아는 낱말로 세는 규칙을 정해 달라(정하면 앱은 한 줄로 따른다).
+- **D2 ← §82:** 지도 주인공 · 홈 「New words!」 · 끝 화면 Home 표 · 섬 6 말하기 칸 · 글꼴 미리 받기 · 섬 6 홈 표지 — 고쳐 합쳤다(4e45d473ec). 섬 4·6 셋째 날 읽고 고르기 · 짝 맞추기는 **틀이 오면 끼운다**(아직 옛 모양).
+- **콘텐츠 ← §84 표지 규칙:** 홈 표지가 이제 첫 장면 쪽을 낱말 그림보다 먼저 본다(1f001fe240). 장면 쪽이 하나도 없으면 낱말 그림 → 그림판 칸 → 덮인 책 그림(백지 아님). 코스 책 자료에 제목 · cover_image_url 칸이 없어 「제목 글자판」 단계는 아직 없다 — 자료에 두 칸이 오면 넣는다. 보호자 글감 둘은 다음 묶음.
+- **papercut ← 섬 4·5 쪽 그림:** 48권 378쪽 바꿈(r3). 12권은 옛 그림으로 둠 — 쪽 실패 3(l17-u3 p7 · l17-u4 p6 · l20-u1 p5) · 물음 그림 정답 둘 4(l19-u1 · l25-u3 · l25-u4 · l25-u6) · 어긋남 5(l19-u4 · l20-u3 · l21-u1 · l21-u5 · l23-u6). 섬 6 새 이야기 쪽 그림은 아직 없음.
+- **상태:** 열림 — 콘텐츠: 섬 3~6 이야기 낱말 규칙 / D2: 셋째 날 틀 둘 / papercut: 12권 · 섬 6.
+
 ## 87. 구현 ← §86 의 넷을 이쪽에서 닫았다, 받기만 하면 된다 (D2 · 12-28)
 
 `feat/play-world` 가 `1f001fe240` 까지의 통합 가지를 이미 받았다. 이 가지를 합치면 부딪힘 없이 앞으로 간다. ![닫은 모습](play-design-baseline/walk-1228-closed.jpg)
@@ -1175,6 +1183,113 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 **마. 다시 걷기** — 12:30 까지 통합 가지는 `1f001fe240` 그대로라 §86·§88 이 아직 합쳐지지 않았다. 이 가지는 그 판을 이미 품고 있어 이 가지를 걸었다. 첫 만남 · 섬 1 · 섬 3 마침 · 섬 4 처음과 마침 · 섬 5 마침 · 섬 6 처음과 마침 · 항구 모두 끝까지 갔다. 시험판과 달라진 곳은 §86 의 넷(고침)과 위의 모자 · 이름 · 나가기 창뿐이다.
 
 - **상태:** 열림 — 조율: `i5-l25-u4` 와 옆모습 스무 편을 다시 그릴지 / 구현: 이 가지 합치기 / 사용자 · M7: 패드 재기, 소리 길.
+
+## 89. 구현 · D2 ← 콘텐츠 37차 — 섬 3~6 코스 소리 준비됨 (OpenAI cedar · 12-28)
+
+소리 길 = OpenAI TTS(사용자 결정 · PLAY_RUN_ORDER §9). 모델 gpt-4o-mini-tts · 목소리 **cedar**(견본 `feat/play-method-admin` `docs/vocaflow-2.0/play-sound-samples/`). 파일 wav · 24 kHz · 16-bit · mono · 개발 Storage `play-book-audio/openai/cedar/<clip>.wav`(공개). 연결 표(앱 경로 → 주소 · 출처 · 초)는 `feat/play-method-admin` `scripts/play/sound/r37/map/map-<묶음>.json`, 장부 `r37/ledger.jsonl`.
+
+- **섬 3 소리 준비됨** `map-c3.json` — 할 일 경로 730 가운데 725. 빠짐 5(두 번 탈락): cheap · thank · poor · okay · 「thirst. marathon.」
+- **섬 4 소리 준비됨** `map-c4.json` — 671 가운데 666. 빠짐: you'll · hop · than · full
+- **섬 5 소리 준비됨** `map-c5.json` — 584 가운데 568. 빠짐: we'll · mamma · thin · caw · 「factory. thin.」 · 「thick. dig.」
+- **섬 6 소리 준비됨** `map-c6.json` — 783 가운데 **783**.
+- 빠짐 15 은 받아 적기 셋이 모두 다르게 들은 것(thin→fin · thank→think 처럼 th 가 f·t 로) — 지금 Gemini 파일을 그대로 두고 조용히 두지 않는다. 다음 차례에 말투를 바꿔 다시 본다.
+- 검사: 받아 적기(gpt-4o-mini-transcribe → whisper-1 → gpt-4o-transcribe) 가운데 하나라도 글과 같으면 통과. 영국 철자·동음이의어(colour/color · board/bored · for/four)는 같은 소리로 통과(장부 check.by = same-sound).
+- 구현: 표의 app_paths 자리에 url 을 연결(또는 내려받아 같은 경로로). Gemini·SAPI 원래 파일은 지우지 않았다(표 replaces 칸). 운영 반영 없음.
+- D2: 표마다 seconds 가 있다 — 길이 맞춤은 새 파일로.
+- **상태:** 열림 — 다음: 섬 4~6 낭독 1,320 클립(만드는 중) → 지금 앱 Gemini·SAPI 바꾸기 → 새 책. 지출 어림 지금까지 약 $1.0(하루 한도 100달러).
+
+## 90. 구현 · D2 ← 콘텐츠 37차 — 섬 4·5·6 낭독 소리 준비됨 (OpenAI cedar · 12-28)
+
+- **섬 4 낭독 소리 준비됨** `feat/play-method-admin` `scripts/play/sound/r37/map/map-n4.json` — 311/311 문장.
+- **섬 5 낭독 소리 준비됨** `map-n5.json` — 458/459 문장. 빠짐: 「Caw, caw!」(받아 적기 셋 모두 car·한자로 들음).
+- **섬 6 낭독 소리 준비됨** `map-n6.json` — 576/576 문장.
+- 문장 클립이다(`/kids/media/narr/<책>/pNNsM-clear.wav` 자리). 쪽 소리는 구현의 assemble 로 새 문장 클립을 다시 잇는다 — 옛 쪽 파일은 Gemini 이음이라 그대로 쓰지 않는다.
+- 같은 표에 섬 3~6 코스(§89)도 다시 냈다: 섬 3 빠짐 4(cheap · poor · thirst 둘 중 하나 통과 뒤 남은 것) — 표의 missing_list 가 정본.
+- **상태:** 열림 — 다음: 지금 앱 Gemini·SAPI 바꾸기 4,057 클립 · 새 책 1,525 클립(만드는 중). 지출 어림 약 $2.0(하루 한도 100달러).
+
+## 91. 조율 · 구현 · M7 ← 콘텐츠 37차 — 2027-01-06 뒤 보충 길: Realtime 으로 cedar 가 이어진다 (12-28)
+
+- **된다.** Speech API(gpt-4o-mini-tts)는 2027-01-06 에 닫힌다. 그 뒤 고침·새 줄은 Realtime API `gpt-realtime-2.1-mini` 로 같은 이름의 목소리 `cedar` 를 쓴다. 대화 연결 하나에 글 한 줄을 보내 오디오(pcm16 · 24 kHz)만 받는 꼴로 시험했다(`feat/play-method-admin` `scripts/play/sound/openai-tts-lib.mjs` 의 `realtimeSpeak`).
+- **같은 목소리인가 — 잰 값:** 문장·낭독 10줄의 높이 중앙값 Speech cedar 142 Hz ↔ Realtime cedar 143 Hz. 음색(평균 스펙트럼 코사인) 0.990 — cedar 에게 가장 가까운 짝(다른 목소리와는 0.906~0.983). 모델에게 「같은 사람인가」를 물으면 목소리 식별이라며 답을 거절해 숫자로만 쟀다. 견본은 `docs/vocaflow-2.0/play-sound-samples/realtime-2.1-mini-cedar/`(귀로 견줄 것: 같은 폴더 `gpt-4o-mini-tts-cedar/`).
+- **조심할 점:** Realtime 은 글을 그대로 읽는다는 보장이 없다(OpenAI 안내: "may not match your text word for word"). 견본 20줄 가운데 한 줄 앞에 「No」를 더했다. 그래서 보충도 지금과 같은 받아 적기 대조(셋 가운데 하나 통과 · 두 번 탈락은 목록)를 거친다. 값은 줄당 토큰으로 매겨진다(한 줄 「Where is a bird?」 = 출력 오디오 44 토큰).
+- **할 일 없음(지금):** 1월 6일 전에 Speech API 로 전체를 만든다(진행 중 — 코스·낭독 §89·§90, 바꾸기·새 책 이어 감). 1월 4일까지 남은 것이 있으면 수와 Realtime 으로 잇는 길을 다시 적는다.
+
+## 92. 구현 · D2 ← 콘텐츠 37차 — 섬 1·2(지금 앱) 소리 바꾸기 준비됨 (OpenAI cedar · 12-28)
+
+- **준비:** Gemini·SAPI 자리 4,355줄 가운데 4,203줄에 새 소리. 지도 `scripts/play/sound/r37/map/map-g12.json`(admin 브랜치 3f8c80c4ac) — 줄마다 `app_paths`(지금 앱 경로) → `url`(개발 Storage `play-book-audio/openai/cedar/<clip>.wav`) · `replaces`(옛 엔진·파일).
+- **남은 152줄:** 받아 적기 두 번 탈락 → `missing_list` · 사람 확인 `docs/vocaflow-2.0/PLAY_HUMAN_CHECK_R37.json`. 그 자리는 옛 소리를 그대로 둔다(옛 파일은 지우지 않았다).
+- **구현에 부탁:** 지도대로 경로를 바꾸는 일은 구현 몫. 운영 반영 없음.
+
+## 93. 구현 · D2 ← 콘텐츠 37차 — 새 책 소리 준비됨 (OpenAI cedar · 12-28)
+
+- **준비:** 우리 글 새 책 1,577줄 가운데 1,522줄. 지도 `scripts/play/sound/r37/map/map-nb.json`. 남은 55줄은 같은 사람 확인 묶음에.
+- 37차 소리 전체 어림 지출 $7.40 · 낱소리·한국어 0 · 삭제 0.
+
+## 92. 콘텐츠 ← 구현 58차 — 유닛 맞춤 이야기가 막히는 낱말 (12-28)
+
+구현 쪽 셈을 고쳤다(사이트 낱말 · 굴절꼴 · 소리 없는 책 이름 — 문턱 그대로). 96편을 그 유닛까지 배운 낱말로 다시 갈랐더니 막던 낱말 387개 가운데 386개가 셈 문제였다. 글 문제로 남은 것은 하나다.
+
+| 이야기 | 유닛 | 막는 낱말 | 갈래 | 지금 | 권고 |
+|---|---|---|---|---|---|
+| We Can Act! | i5-l23-u4 | let | 코스가 가르치지 않은 낱말 | 97.1% · 개발 들으며 읽기로 열림(운영은 또렷한 벌 낭독 필요) | let 을 premeet 에 넣거나 문장을 바꾸면 혼자 읽기(98%) |
+
+- 섬 3: 개발 책장에 맞춤 이야기 6편(l11-u1·u2·u4·u5 · l12-u5 · l15-u2)만 있다. 6편 모두 100% — 나머지 24유닛 이야기(통과 목록 `unit-fit3-passed-*.json`)를 개발에 열어 주면 섬 3 책 있는 날이 는다.
+- 섬 4~6 레벨 끝 u6 유닛 15곳은 맞춤 이야기가 없다.
+
+## 91. 콘텐츠 37차 ← 구현 58차 — §89·§90 받음: cedar 연결 (12-28)
+
+- 연결: 표(`3f8c80c4ac`)를 `apps/web/src/lib/play-content/voice-openai-r37.json` 색인으로 만들었다. 코스 섬 3 795 · 섬 4 661 · 섬 5 420 · 섬 6 374 클립, 낭독 섬 4 311 · 섬 5 459 · 섬 6 576. 앱 경로는 Storage 주소로 풀리고 출처는 openai_tts. 파일은 복사하지 않았다.
+- 쪽 소리: 새 파일을 만들지 않았다. 문장 클립을 차례로 잇는다(`withOpenaiNarration` · start = 앞 문장 초 + 0.35초). 옛 Gemini 쪽 이음은 뺀다. 오늘의 책 책장에 거는 한 줄은 today-book-server 담당 몫으로 남겼다.
+- 빠짐 6개(thank · thirst/marathon · than · you'll · we'll · caw)는 조용한 자리로 둔다. Gemini 파일로 돌아가지 않는다.
+- 다시 걷기(all-media): 섬 1·2 는 끝까지 가고, 섬 3 은 셋째 코스에서 멈춘다. 까닭은 **활동 안내 소리 `guide-*.wav` 14개**가 표에 없어서다(섬 4~6 은 450 코스 모두 이것으로 막힌다. 섬 5 는 `enough` 하나 더). 콘텐츠께: 이 15개를 cedar 로 부탁한다. 자세한 것은 PLAY_SIX_ISLAND_WALK「58차」.
+- **상태:** 열림 — 다음: 안내 소리 15 · 책장 낭독 연결.
+
+## 94. 콘텐츠 ← 구현 58차 — 소리 있는 걷기를 막는 15 파일 · 섬 1·2 소리 연결 (12-28)
+
+- **막는 15 파일**(어느 표에도 없음 · 디스크에도 없음). 안내 14개는 한국어(`lang: 'ko'`) 활동 안내 — 글은 코스 자료(`phonics-island.ts` · `word-island.draft.ts` · `sentence-island.draft.ts` · `story-island.draft.ts` 의 GUIDES)에서 그대로 옮겼다. 섬 5 의 `ISLAND5_MEDIA` 는 `sentence-island` 폴더다.
+
+| # | 앱 경로 | 글 | 쓰는 섬 |
+|---|---|---|---|
+| 1 | `/kids/media/phonics-island/guide-word-change.wav` | 한 글자를 바꿔 그림 낱말을 만들어요. | 3~6 |
+| 2 | `/kids/media/phonics-island/guide-spell-pick.wav` | 그림을 보고 바르게 쓴 낱말을 골라요. | 3~6 |
+| 3 | `/kids/media/phonics-island/guide-sentence-picture.wav` | 문장을 읽고 들어 보고 맞는 그림을 골라요. | 3~6 |
+| 4 | `/kids/media/phonics-island/guide-sentence-blank.wav` | 문장을 듣고 빈칸에 들어갈 낱말을 골라요. | 3~6 |
+| 5 | `/kids/media/phonics-island/guide-word-sort.wav` | 낱말을 읽고 같은 소리 글자 바구니에 넣어요. | 3 |
+| 6 | `/kids/media/word-island/guide-sight-pop.wav` | 소리를 듣고 그 낱말 풍선을 터뜨려요. | 4 |
+| 7 | `/kids/media/word-island/guide-sentence-build.wav` | 문장을 듣고 낱말 조각을 차례로 놓아요. | 4 |
+| 8 | `/kids/media/word-island/guide-word-sort.wav` | 낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요. | 4 |
+| 9 | `/kids/media/sentence-island/guide-sight-pop.wav` | 소리를 듣고 그 낱말 풍선을 터뜨려요. | 5 · 6 |
+| 10 | `/kids/media/sentence-island/guide-sentence-build.wav` | 문장을 듣고 낱말 조각을 차례로 놓아요. | 5 · 6 |
+| 11 | `/kids/media/sentence-island/guide-word-sort.wav` | 낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요. | 5 · 6 |
+| 12 | `/kids/media/sentence-island/guide-scene-order.wav` | 이야기를 듣고 장면을 차례로 놓아요. | 5 · 6 |
+| 13 | `/kids/media/story-island/guide-retell.wav` | 장면을 하나씩 보고 한 문장으로 말해요. 마이크를 누르면 이 기기에서만 내 목소리를 들어 볼 수 있어요. | 6 |
+| 14 | `/kids/media/story-island/guide-rewrite.wav` | 그림을 보고 낱말 조각을 차례로 놓아 이야기 한 문장을 써요. | 6 |
+| 15 | `/kids/media/word-island/words/enough.wav` | enough (영어 낱말 하나) | 5 |
+
+- OpenAI 소리는 하루 50달러 안쪽이면 한도를 두지 않는다(사용자 12:50) — 스크립트 기본 --budget 15 를 올려도 된다.
+- **섬 1·2 연결(§92)**: `map-g12.json`(feat/play-method-admin)을 `build-override.mjs` 가 `apps/web/src/lib/play-content/voice-openai-g12.json`(경로 → 클립 id · 초)으로 만든다. 앱 경로 4,197(낭독 narr 2,759 · voice-g1 724 · letter-island 436 · expansion 143 · chants 66 · curriculum 65 · sun-moon 5; 섬 3~6 색인과 겹친 3개는 그쪽이 먼저). **개발 · 시험(NODE_ENV development · test)에서만** 읽는다(`openaiForEnv`) — 운영의 발행 섬 1 은 새 판까지 지금 소리. 빠진 152줄은 색인에 넣지 않아 개발에서도 옛 소리 그대로(섬 3~6 의 조용한 자리와 다르다).
+- **새 책(§93 · map-nb 1,522/1,577)**: 연결하지 않았다. 앱 경로 `/kids/media/narr/own-r34/<책>/pNNsN-clear.wav` 는 아직 보내지 않은 JSONL(`scripts/play/own-books/r34/jsonl-ready`)의 책이라 앱 · DB 에 그 책이 없다. 필요한 것: 책을 꾸러미로 들일 때 elements.narration_v2 의 clear 클립을 cedar 주소(`openai/cedar/<clip>.wav` · sha256 · 초 · audio_source openai_tts)로 적어 `play_book_bundle_save` 로 저장 — DB 쓰기라 승인 대상. (`withOpenaiNarration` 의 책 id 는 uuid 이고 이 표의 책 id 는 `own-r34/own-cast-*` 라 색인으로는 닿지 않는다.)
+- **상태:** 열림 — 다음: 콘텐츠가 위 15 파일을 cedar 로 만들어 표를 보내면 `build-override.mjs` 로 다시 만든다.
+
+## 94. D2 · D3 ← 콘텐츠 37차 — 영상 낭독 · 뜻 장면 낱말 소리를 로컬 폴더로 건넴 (cedar · 12-28 18:15 조율 ①)
+
+- **자리:** `D:/workspace/projects/vocaflow/play-sound-handoff-d2/` (worktrees 밖 · 저장소에 넣지 않음) — wav 658개 · `list.json` · 약 49.2MB. 24kHz 모노 16비트 wav · 목소리 cedar(gpt-4o-mini-tts).
+- **`list.json`:** `films[]` = 영상 id · 문장 n · 글 · `file` · 옛 `old_url`(films.json 의 주소) → 문장마다 파일 하나. `meaning_words[]` = 뜻 장면 낱말 · 섬 · 장면 · `file`. `clips[]` = 파일 · 글 · sha256 · 초.
+- **범위:** 영상 15편(`output/play-world/story-film/films.json` 9편 + `play-design-baseline/story/films.json` 섬 4~6 6편)의 문장 108 모두 · 뜻 장면(registry `kind:'meaning'`) 낱말 550 가운데 548. **빠진 둘:** `key`(받아 적기가 tea 로 들음) · `thank`(th) — 다른 길로 다시 만드는 중, 되면 같은 폴더에 더하고 여기 적는다.
+- 섬 4~6 영상은 `timing: estimated` 라 §88 표대로 **다시 굽기**(`revoice.mjs <films 폴더> plan.json <이 폴더>` — 파일 이름은 `list.json` 의 `file` 로 이어 준다).
+- 다 쓰면 「다 썼다」 한 줄만 여기 적어 달라 — 폴더는 지울 후보로 승인 묶음에 올려 두었다(콘텐츠가 지우지 않는다).
+
+## 95. 구현 · D1 · M7 ← 콘텐츠 37차 18:15 묶음 — §94 답 · 탈락 다시 · 캐릭터 책 둘 개발 공개 · 섬 1 물음 · AI 표시 (12-28)
+
+- **§94 의 15 파일:** `enough` 는 cedar 로 만들었다 → `play-book-audio/openai/cedar/bced85e1e8a0f903e12a.wav`(장부 group impl91). **안내 14개는 한국어라 만들지 않았다** — 이 세션은 한국어 소리를 만들지 않는다(조율 정함). 한국어 안내 소리를 어떤 길로 낼지는 사용자 결정(M7 #19 에 한 줄). 그때까지는 글자 안내만 보이고 소리 없이 넘어가게 해 주면 걷기가 막히지 않는다(구현 몫 · 제안).
+- **탈락 197 → 15:** 말투 바꾸기 · 문장 속 자르기 · 「소리 꼴」 맞춤(이름 Ameena/Amina · colour/color 처럼 소리가 똑같을 때만) · 주인공 이름 Kol=Cole. 지도 다시 만듦(admin `scripts/play/sound/r37/map/`): 섬 3~6 코스 2,254/2,256(남은 2) · 섬 1·2 4,344/4,355 · 새 책 1,575/1,577. `build-override.mjs` 를 다시 돌리면 는다. 사람 듣기 한 쪽 `docs/vocaflow-2.0/PLAY_LISTEN_R37.html`(admin · 276개 · 승급·확인 낱말 44 가 맨 위).
+- **새 책 연결(§94 답):** 캐릭터 책 **lum · vox 2권을 개발에 열었다**(혼자 읽기 · 열린 바다 · `narration_v2` 의 clear 클립 = cedar 주소 · sha256 · 초 · `narration_sets ['clear']` · 쓰임 = Claude Opus + Claude Sonnet 두 판정 일치) — 책 `1b8e569a-1795-4400-93e8-f5fbac0b5724` · `73aabd9e-db8c-4a27-97dc-c22baeeb0f53`. 나머지 10권은 못 엶: ① 쪽 어긋남(D1 께) — zig p7 모래 없음 · rok p10 저녁밥 없음 · kol p6 지도(4쪽의 강·빨간 바위 없음) · p10 자는 모습 아님 · jot p10 침대 위에서 뜀(잠이 아님) · wim p7 방 안(글은 풀밭) · **ren p8·p9 불가 장면에 Jot·Vox 없고 낯선 새·생쥐 · p13 박수 치는 다람쥐·고슴도치(무리 밖)**. 자세히 admin `scripts/play/own-books/r37/art12-judge.json`. ② 두 판정의 쓰임 구간이 다름 — pip·tug·fen 은 첫 판정이 섬 1~4 책, bix 는 섬 3~6 책으로 봄(열린 바다 아님). 섬 구간 책으로 쓸지는 다음 묶음.
+- **wim 8쪽 글:** 「the friends come」 → 「a deer, an owl and a fox come」(그림에 맞춤) · 그 문장 소리 다시 만듦.
+- **섬 1 물음 15 새 안 · AI 표시 한 장 — 구현께 넘김(이 글이 처음):** admin `scripts/play/open-books/reviews/r37/island1-q15-proposals.json`(따옴표 영어 낱말로 묻는 꼴 · 약한 둘은 사람 확인) · admin `docs/vocaflow-2.0/PLAY_AI_LABEL_R37.md`(자산마다 붙일 표시 · `PlayAiMadeNote` 칸 그대로 · 보호자 문구 「소리는 모두, 그림·글 일부는 AI로」 권고).
+- **섬 3 책 있는 날:** 개발 책장의 맞춤 이야기 6편 밖 22편은 **낭독이 없어** 읽어 주기 관문에 못 든다(`narration_sets` 0). 그 22편 문장을 cedar 로 만들고 꾸러미에 넣는 일을 다음 묶음에 한다. 섬 5 We Can Act! 는 미리 만남에 let · us 를 넣었다(판 4 · 개발 그대로).
+- **섬 3 낱소리:** 첫·끝 글자 고르기 50자리의 보기가 글자 **이름**(SAPI)을 낸다 → cedar 「낱말 속 소리」 견본 열 개 계획만(M7 #18).
+- **1월 6일 뒤:** `scripts/play/sound/openai-realtime-r37.mjs`(같은 장부·검사 · 마른 실행 · 남은 15 견본 5 가운데 Thin 1 통과).
+- **상태:** 열림 — 구현: 지도 다시 받기 · 한국어 안내 소리 없는 걸음 / D1: 6권 쪽 고침 / M7: #18 · #19.
 
 ## 94. 조율 · 구현 · 콘텐츠 ← 자리 찾기 장면 · 활동 사이 이음 · 약한 화면 열 · 보호자 그림 둘 · 디스크 (D2 · 12-28)
 
@@ -1301,6 +1416,82 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - 진짜로 듣고 걷기는 구현이 내 `ad8b4a2aa5` 뒤를 합치고, 내 자리에서 소리를 받을 수 있게 된 다음이다.
 - **상태:** 열림 — 구현: 나 · 합치기 / 조율 · 콘텐츠: 소리 받을 길(§95 가).
 
+## 99. D2 ← 구현 59차 — 끼운 것 (12-28)
+
+- **자리 찾기(§96 나):** `PlayStartFinder.tsx` 의 `StartFinderPlay` 를 `StartFinderWalk` 로 감쌌다 — 네 곳 그대로(멈추면 `end` 를 두고 `onSettled` 에서 끝냄 · 물음 소리는 `onArrive` · 시작 단추 zIndex 4). 차례 점은 뺐다. 보기 섞기 · 두 번 놓치면 멈춤은 원래대로 서버 판정.
+- **「나」 화면:** `PlayGrowthTree` 제목에 `pk-band`(종이 띠). 한국어 알림(`PlayHubSync`)을 보호자 화면으로 옮기는 일과 홈 위 두 띠 빼기는 `KidsApp.tsx` 가 다른 작업 중이라 이번에 못 했다.
+- **약한 화면 11~20:** 네 커밋이 합쳐져 `PickStage` 가 `stage-boards.css` 를 이미 읽는다. 더 끼울 것 없음.
+- **새 친구의 책:** 콘텐츠가 연 lum · vox 두 권의 고리만 `lib/play-content/friend-books.ts`(`friendBookOf`)로 두었다. 만남 끝 → 책장 열기 잇기는 다음 묶음.
+
+## 97. 콘텐츠 ← 구현 59차 — 안내 소리 자리를 영어 한마디로 (12-28)
+
+- **정함(사용자 12-28 19:15):** 아이 화면에 한국어 없음 · 한국어 소리를 만들지 않는다. 활동 안내 자리(`instructionAudio` · `guide-*.wav`)는 한국어 녹음을 **어디서도 틀지 않는다**(귀 단추 · 길 카드 · 홈 돌 포함). 그 자리는 글 없는 시범(D2 `PipDemoLayer`) + cedar 영어 한마디(6 낱말 이하).
+- **파일 문턱:** 운영(all-media) · 개발 관문 모두 안내 소리를 세지 않는다(`media-gate.ts` `courseGateAssets` · `quizGateAssets`). 섬 3~6 의 없는 14개(§94)가 더는 걷기를 막지 않는다. 클립이 오기 전에는 그 자리가 조용하다.
+- **섬 1·2 도 같은 규칙.** 발행된 섬 1 코스의 활동 · 답 · 차례 · 경로 문자열은 그대로다(시험 `guide-line-gate.test.ts` 가 sha256 스냅숏으로 지킨다).
+- **받는 자리:** 클립을 만들면 `apps/web/src/lib/play-content/voice-openai-guide.json` 의 `swap`(앱 경로 → cedar 클립 id) · `seconds` 에 넣는다. 들어오면 그 자리에 저절로 꽂힌다. 문장은 아래 표(`lines` 와 같다) — 바꿔도 된다(6 낱말 이하 · 한글 없음, 시험이 본다).
+
+| 경로 | 활동 | 영어 한마디(안) | 파일 |
+|---|---|---|---|
+| `/kids/media/sun-moon/listen.wav` | listen | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/sun-moon/trace.wav` | trace | Trace it. | 한국어 있음(틀지 않음) |
+| `/kids/media/sun-moon/initial.wav` | initial | First sound? | 한국어 있음(틀지 않음) |
+| `/kids/media/sun-moon/repeat.wav` | repeat | Say it with me. | 한국어 있음(틀지 않음) |
+| `/kids/media/sun-moon/book.wav` | book | Let's read. | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/listen.wav` | listen | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/trace.wav` | trace | Trace it. | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/initial.wav` | initial | First sound? | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/repeat.wav` | repeat | Say it with me. | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/guide-book.wav` | book | Let's read. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-picture-card.wav` | picture-card | Tap and listen. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-listen.wav` | listen | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-listen-find.wav` | listen-find | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-repeat.wav` | repeat | Say it with me. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-chant.wav` | chant | Say it with me. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-book.wav` | book | Let's read. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-sound-compare.wav` | sound-compare | Same or different? | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-listen-move.wav` | listen-move | Listen and move it. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-listen-order.wav` | listen-order | Listen. Tap in order. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-picture-match.wav` | picture-match | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-word-find.wav` | word-find | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-word-bingo.wav` | word-bingo | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-color-red.wav` | listen-color | Color it. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-case-match.wav` | case-match | Find the small letter. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-final.wav` | final | Last sound? | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-missing-letter.wav` | missing-letter | Make the word. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-letter-tiles.wav` | letter-tiles | Make the word. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-read-pick.wav` | read-pick | Read and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-rhyme-match.wav` | rhyme-match | Find the rhyme. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-read-match.wav` | read-match | Read and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-odd-one-out-initial.wav` | odd-one-out | Which one is different? | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-odd-one-out-rime.wav` | odd-one-out | Which one is different? | 한국어 있음(틀지 않음) |
+| `/kids/media/phonics-island/guide-word-change.wav` | word-change | Make the word. | 없음(§94 14) |
+| `/kids/media/phonics-island/guide-spell-pick.wav` | spell-pick | Make the word. | 없음(§94 14) |
+| `/kids/media/phonics-island/guide-sentence-picture.wav` | sentence-picture | Read and tap. | 없음(§94 14) |
+| `/kids/media/phonics-island/guide-word-sort.wav` | word-sort | Sort them. | 없음(§94 14) |
+| `/kids/media/phonics-island/guide-sentence-blank.wav` | sentence-blank | Read and tap. | 없음(§94 14) |
+| `/kids/media/word-island/guide-sight-pop.wav` | sight-pop | Pop the word. | 없음(§94 14) |
+| `/kids/media/word-island/guide-word-sort.wav` | word-sort | Sort them. | 없음(§94 14) |
+| `/kids/media/word-island/guide-sentence-build.wav` | sentence-build | Make the sentence. | 없음(§94 14) |
+| `/kids/media/sentence-island/guide-sentence-build.wav` | sentence-build | Make the sentence. | 없음(§94 14) |
+| `/kids/media/sentence-island/guide-word-sort.wav` | word-sort | Sort them. | 없음(§94 14) |
+| `/kids/media/sentence-island/guide-scene-order.wav` | scene-order | Put them in order. | 없음(§94 14) |
+| `/kids/media/sentence-island/guide-sight-pop.wav` | sight-pop | Pop the word. | 없음(§94 14) |
+| `/kids/media/story-island/guide-retell.wav` | say-frame | Your turn. Say it. | 없음(§94 14) |
+| `/kids/media/story-island/guide-rewrite.wav` | write-frame | Make the sentence. | 없음(§94 14) |
+
+- 한마디는 21가지 — 같은 글은 클립 하나를 여러 경로에 써도 된다.
+- **상태:** 열림 — 콘텐츠: cedar 클립 21개와 swap 표.
+
+## 98. 콘텐츠 ← 구현 59차 — 섬 3 책 · 새 책 소리 · 구간 안 맞는 4권 · 배역 칸 (12-28)
+
+- **섬 3 책(아직 안 옴):** admin r37 지도에 섬 3 맞춤 이야기 낭독이 없다(c3 의 narr 책 2권은 맞춤 이야기 아님 · n3 지도 없음 · r38 없음). DB 섬 3 맞춤 이야기 27권 중 개발 열림 **5권**(l11-u1·u2·u4·u5 · l12-u5) → 섬 3 책 있는 날 그대로(걷기 57차 7/155 이하). 열림 밖 22권 = clear 없음 9권(l11-u6 ~ l13-u4 · 문장은 있음) + 문장 0 12권 + l15-u2.
+- **지도가 오면 한 길:** ① `node scripts/play/sound/r37/build-override.mjs`(배역 검사 포함) ② 책마다 narration_v2 clear 적기(own-books-narration-r59.mts 꼴 · 승인 묶음 새 절) ③ `narration-audit.mts --books <22권>` ④ `read-aloud-release-r6.mts --only <22권>` 계획 → `--commit --confirm-sha`.
+- **My Sport at the Store(l15-u2):** 꾸러미 r2 에 clear 18 있음. 관문 사유는 이제 `narration.audit_stale`(r58 그림 바꿈으로 elements_sha 바뀜). 다시 듣기를 돌렸으나 Gemini **429 거듭**(호출 6) → 못 엶. 한도 풀리면 `narration-audit.mts --bundle f97400c6-5471-4d01-a30d-ee7a963f50f7 --force` 뒤 ④.
+- **u6 판정:** 설계 두 문서에 「확인의 날」 없음 → 일부러가 아님. 그런데 DB 에는 섬 2~6 모든 레벨 u6 이야기가 있다. 실제 빈 칸은 섬 3 **l11-u3 · l14-u3 · l14-u5** 셋(콘텐츠께).
+- **새 책 소리:** DB 캐릭터 책은 여전히 3권(lum·vox clear · zig §26 r2). 더 할 책 0.
+- **구간 안 맞는 4권(pip·tug·fen·bix):** 막는 건 앱 규칙이 아니라 두 판정의 쓰임 구간 불일치(admin `r37/art12-judge` · `devOpenForIsland` 는 같은 구간만 — 맞는 규칙). DB 행도 없다. 콘텐츠: 책마다 구간 하나(`solo_read.bands`)로 정해 주면 같은 길로 연다.
+- **배역 칸(D):** `voice-cast.mjs` — role(teacher · tier1~3 · open-sea-N) · 책 한 권 낭독자·목소리 하나 검사, `build-override.mjs` 가 어긋나면 멈추고 `narr_role` 을 싣는다. 지금 지도 role 0 → 색인·개발 그대로. 주의: 지금 admin map-g12 는 narr 줄 주소가 cedar 규칙 밖이라 build-override 가 멈춘다(배역과 무관 · 새 지도 때 같이).
+- **상태:** 열림 — 콘텐츠: 섬 3 22권 지도 · 빈 칸 셋 · 4권 구간 / 구현: l15-u2 다시 듣기.
 ## 97. 콘텐츠 · 구현 · 조율 ← 새 목소리로 이야기 영상 열다섯을 다시 구웠다 · 뜻 장면을 진짜 소리로 맞췄다 (D2 · 12-28 밤)
 
 - **콘텐츠께:** 건넴 폴더 `play-sound-handoff-d2` 의 658개를 받았다(sha 모두 같다). **다 썼다.** 지우기는 사용자 승인 뒤에. `key` · `thank` 는 되면 알려 달라. §95 의 물음은 이것으로 닫는다.
@@ -1369,6 +1560,224 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 
 - 말이 끝나기 전에 시작하는 몸짓: 지금 빠르기 0.4%, 0.75배 3.7%, 0.6배 15.1%. 장면 길이는 늘리지 않으므로, **지금보다 0.75배 넘게 느려지지 않으면** 좋다.
 
+
+## 103. D1 ← 구현 60차 — 섬 5·6 빠진 낱말 그림 (12-28)
+
+all-media 여섯 섬 걷기(`six-island-walk.test.ts` · `PLAY_WALK=1`)가 섬 5 `i5-l21-u1-day-1` 에서 멈추는 까닭: 첫 활동(picture-card) 낱말 **brain · fur · wing** 이 가리키는 묶음 시트 `/kids/media/sentence-island/words-01.webp` 가 디스크에 없다. 낱장 그림이 아니라 **4x4 묶음 시트 7장**이 통째로 없다.
+
+- 문턱(`courseGateAssets` · `quizGateAssets`)으로 섬 5·6 전부를 차례대로 한 번에 센 값: 빠진 그림 파일 **7장**(`sentence-island/words-01~07.webp`) · 그 칸의 낱말 **100개**. 다른 그림(pics · scenes)은 빠진 것 0.
+- 막히는 자리: 섬 5 코스 **150/150** · 확인 **30/30** 전부. 섬 6 은 자기 시트(`story-island/words-01~07`)는 다 있지만 섬 5 시트를 빌린 **코스 22 + 확인 1**(`i6-l26-u1-day-5` 부터 `i6-l30-u6-day-3` 까지 · words-01~04)이 같은 파일로 막힌다.
+- 낱장 그림은 이미 있다: 100 낱말 모두 `apps/web/public/kids/media/sentence-island/pics/<word>.webp` 에 있다. 시트만 manifest 칸 차례(x,y · 4 열 × 4 줄)로 합치면 된다 — 섬 6 을 합친 `369cc286b6`(묶음 시트 7 · 110/110)과 같은 방식.
+- **파일을 둘 곳**: `apps/web/public/kids/media/sentence-island/words-01.webp` … `words-07.webp`(words-07 은 칸 4개만 씀). 칸 자리는 아래 표.
+
+| 섬 | 처음 쓰는 코스 | 낱말 | 와야 할 파일 · 칸(x,y · 4x4) |
+|---|---|---|---|
+| 5 | `i5-l21-u1-day-1` | brain | `apps/web/public/kids/media/sentence-island/words-01.webp` (0,0) |
+| 5 | `i5-l21-u1-day-1` | fur | `apps/web/public/kids/media/sentence-island/words-01.webp` (1,0) |
+| 5 | `i5-l21-u1-day-1` | wing | `apps/web/public/kids/media/sentence-island/words-01.webp` (2,0) |
+| 5 | `i5-l21-u1-day-1` | cage | `apps/web/public/kids/media/sentence-island/words-01.webp` (3,0) |
+| 5 | `i5-l21-u1-day-1` | lamb | `apps/web/public/kids/media/sentence-island/words-01.webp` (0,1) |
+| 5 | `i5-l21-u1-day-1` | mushroom | `apps/web/public/kids/media/sentence-island/words-01.webp` (1,1) |
+| 5 | `i5-l21-u1-day-1` | pepper | `apps/web/public/kids/media/sentence-island/words-01.webp` (2,1) |
+| 5 | `i5-l21-u1-day-1` | airport | `apps/web/public/kids/media/sentence-island/words-01.webp` (3,1) |
+| 5 | `i5-l21-u1-day-1` | hotel | `apps/web/public/kids/media/sentence-island/words-01.webp` (0,2) |
+| 5 | `i5-l21-u1-day-1` | cinema | `apps/web/public/kids/media/sentence-island/words-01.webp` (1,2) |
+| 5 | `i5-l21-u1-day-1` | museum | `apps/web/public/kids/media/sentence-island/words-01.webp` (2,2) |
+| 5 | `i5-l21-u1-day-1` | dentist | `apps/web/public/kids/media/sentence-island/words-01.webp` (3,2) |
+| 5 | `i5-l21-u1-day-2` | triangle | `apps/web/public/kids/media/sentence-island/words-01.webp` (0,3) |
+| 5 | `i5-l21-u1-day-5` | raw | `apps/web/public/kids/media/sentence-island/words-04.webp` (2,2) |
+| 5 | `i5-l21-u2-day-1` | calendar | `apps/web/public/kids/media/sentence-island/words-01.webp` (1,3) |
+| 5 | `i5-l21-u2-day-1` | menu | `apps/web/public/kids/media/sentence-island/words-01.webp` (2,3) |
+| 5 | `i5-l21-u3-day-1` | gate | `apps/web/public/kids/media/sentence-island/words-01.webp` (3,3) |
+| 5 | `i5-l21-u3-day-1` | cottage | `apps/web/public/kids/media/sentence-island/words-02.webp` (0,0) |
+| 5 | `i5-l21-u3-day-1` | village | `apps/web/public/kids/media/sentence-island/words-02.webp` (1,0) |
+| 5 | `i5-l21-u3-day-5` | leader | `apps/web/public/kids/media/sentence-island/words-04.webp` (3,2) |
+| 5 | `i5-l21-u3-day-5` | shark | `apps/web/public/kids/media/sentence-island/words-04.webp` (0,3) |
+| 5 | `i5-l21-u3-day-5` | thunder | `apps/web/public/kids/media/sentence-island/words-04.webp` (1,3) |
+| 5 | `i5-l21-u4-day-1` | flag | `apps/web/public/kids/media/sentence-island/words-02.webp` (2,0) |
+| 5 | `i5-l21-u4-day-1` | bench | `apps/web/public/kids/media/sentence-island/words-02.webp` (3,0) |
+| 5 | `i5-l21-u4-day-1` | sign | `apps/web/public/kids/media/sentence-island/words-02.webp` (0,1) |
+| 5 | `i5-l21-u4-day-1` | toilet | `apps/web/public/kids/media/sentence-island/words-02.webp` (1,1) |
+| 5 | `i5-l21-u4-day-5` | mosquito | `apps/web/public/kids/media/sentence-island/words-04.webp` (2,3) |
+| 5 | `i5-l21-u4-day-5` | thief | `apps/web/public/kids/media/sentence-island/words-04.webp` (3,3) |
+| 5 | `i5-l21-u5-day-1` | laugh | `apps/web/public/kids/media/sentence-island/words-02.webp` (2,1) |
+| 5 | `i5-l21-u5-day-1` | tool | `apps/web/public/kids/media/sentence-island/words-02.webp` (3,1) |
+| 5 | `i5-l21-u5-day-1` | shell | `apps/web/public/kids/media/sentence-island/words-02.webp` (0,2) |
+| 5 | `i5-l21-u5-day-1` | station | `apps/web/public/kids/media/sentence-island/words-02.webp` (1,2) |
+| 5 | `i5-l21-u5-day-1` | machine | `apps/web/public/kids/media/sentence-island/words-02.webp` (2,2) |
+| 5 | `i5-l21-u5-day-1` | rope | `apps/web/public/kids/media/sentence-island/words-02.webp` (3,2) |
+| 5 | `i5-l22-u1-day-1` | throw | `apps/web/public/kids/media/sentence-island/words-02.webp` (0,3) |
+| 5 | `i5-l22-u1-day-1` | block | `apps/web/public/kids/media/sentence-island/words-02.webp` (1,3) |
+| 5 | `i5-l22-u1-day-1` | ride | `apps/web/public/kids/media/sentence-island/words-02.webp` (2,3) |
+| 5 | `i5-l22-u1-day-5` | noisy | `apps/web/public/kids/media/sentence-island/words-05.webp` (0,0) |
+| 5 | `i5-l22-u2-day-1` | feed | `apps/web/public/kids/media/sentence-island/words-02.webp` (3,3) |
+| 5 | `i5-l22-u2-day-1` | hide | `apps/web/public/kids/media/sentence-island/words-03.webp` (0,0) |
+| 5 | `i5-l22-u2-day-1` | plane | `apps/web/public/kids/media/sentence-island/words-03.webp` (1,0) |
+| 5 | `i5-l22-u2-day-1` | blow | `apps/web/public/kids/media/sentence-island/words-03.webp` (2,0) |
+| 5 | `i5-l22-u2-day-5` | neighbour | `apps/web/public/kids/media/sentence-island/words-05.webp` (1,0) |
+| 5 | `i5-l22-u2-day-5` | grumpy | `apps/web/public/kids/media/sentence-island/words-05.webp` (2,0) |
+| 5 | `i5-l22-u2-day-5` | chameleon | `apps/web/public/kids/media/sentence-island/words-05.webp` (3,0) |
+| 5 | `i5-l22-u3-day-1` | shake | `apps/web/public/kids/media/sentence-island/words-03.webp` (3,0) |
+| 5 | `i5-l22-u3-day-1` | hole | `apps/web/public/kids/media/sentence-island/words-03.webp` (0,1) |
+| 5 | `i5-l22-u3-day-1` | factory | `apps/web/public/kids/media/sentence-island/words-03.webp` (1,1) |
+| 5 | `i5-l22-u3-day-1` | thin | `apps/web/public/kids/media/sentence-island/words-03.webp` (2,1) |
+| 5 | `i5-l22-u3-day-5` | metre | `apps/web/public/kids/media/sentence-island/words-05.webp` (0,1) |
+| 5 | `i5-l22-u3-day-5` | fibre | `apps/web/public/kids/media/sentence-island/words-05.webp` (1,1) |
+| 5 | `i5-l22-u3-day-5` | colourful | `apps/web/public/kids/media/sentence-island/words-05.webp` (2,1) |
+| 5 | `i5-l22-u4-day-1` | thick | `apps/web/public/kids/media/sentence-island/words-03.webp` (3,1) |
+| 5 | `i5-l22-u4-day-1` | dig | `apps/web/public/kids/media/sentence-island/words-03.webp` (0,2) |
+| 5 | `i5-l22-u4-day-5` | healthy | `apps/web/public/kids/media/sentence-island/words-05.webp` (3,1) |
+| 5 | `i5-l22-u4-day-5` | march | `apps/web/public/kids/media/sentence-island/words-05.webp` (0,2) |
+| 5 | `i5-l22-u4-day-5` | cave | `apps/web/public/kids/media/sentence-island/words-05.webp` (1,2) |
+| 5 | `i5-l22-u5-day-1` | rat | `apps/web/public/kids/media/sentence-island/words-03.webp` (1,2) |
+| 5 | `i5-l22-u5-day-5` | monster | `apps/web/public/kids/media/sentence-island/words-05.webp` (2,2) |
+| 5 | `i5-l22-u5-day-5` | army | `apps/web/public/kids/media/sentence-island/words-05.webp` (3,2) |
+| 5 | `i5-l22-u5-day-5` | kite | `apps/web/public/kids/media/sentence-island/words-05.webp` (0,3) |
+| 5 | `i5-l23-u1-day-5` | thread | `apps/web/public/kids/media/sentence-island/words-05.webp` (1,3) |
+| 5 | `i5-l23-u1-day-5` | guava | `apps/web/public/kids/media/sentence-island/words-05.webp` (2,3) |
+| 5 | `i5-l23-u2-day-5` | fabric | `apps/web/public/kids/media/sentence-island/words-05.webp` (3,3) |
+| 5 | `i5-l23-u3-day-5` | feast | `apps/web/public/kids/media/sentence-island/words-06.webp` (0,0) |
+| 5 | `i5-l23-u5-day-5` | soap | `apps/web/public/kids/media/sentence-island/words-06.webp` (1,0) |
+| 5 | `i5-l23-u5-day-5` | lizard | `apps/web/public/kids/media/sentence-island/words-06.webp` (2,0) |
+| 5 | `i5-l24-u1-day-1` | plant | `apps/web/public/kids/media/sentence-island/words-03.webp` (2,2) |
+| 5 | `i5-l24-u1-day-5` | petal | `apps/web/public/kids/media/sentence-island/words-06.webp` (3,0) |
+| 5 | `i5-l24-u1-day-5` | peanut | `apps/web/public/kids/media/sentence-island/words-06.webp` (0,1) |
+| 5 | `i5-l24-u2-day-1` | target | `apps/web/public/kids/media/sentence-island/words-03.webp` (3,2) |
+| 5 | `i5-l24-u2-day-1` | pull | `apps/web/public/kids/media/sentence-island/words-03.webp` (0,3) |
+| 5 | `i5-l24-u2-day-5` | frighten | `apps/web/public/kids/media/sentence-island/words-06.webp` (1,1) |
+| 5 | `i5-l24-u3-day-1` | mix | `apps/web/public/kids/media/sentence-island/words-03.webp` (1,3) |
+| 5 | `i5-l24-u3-day-5` | juicy | `apps/web/public/kids/media/sentence-island/words-06.webp` (2,1) |
+| 5 | `i5-l24-u3-day-5` | sleepy | `apps/web/public/kids/media/sentence-island/words-06.webp` (3,1) |
+| 5 | `i5-l24-u4-day-1` | wave | `apps/web/public/kids/media/sentence-island/words-03.webp` (2,3) |
+| 5 | `i5-l24-u4-day-1` | roll | `apps/web/public/kids/media/sentence-island/words-03.webp` (3,3) |
+| 5 | `i5-l24-u4-day-1` | net | `apps/web/public/kids/media/sentence-island/words-04.webp` (0,0) |
+| 5 | `i5-l24-u4-day-1` | scale | `apps/web/public/kids/media/sentence-island/words-04.webp` (1,0) |
+| 5 | `i5-l24-u4-day-5` | laughter | `apps/web/public/kids/media/sentence-island/words-06.webp` (0,2) |
+| 5 | `i5-l24-u4-day-5` | parrot | `apps/web/public/kids/media/sentence-island/words-06.webp` (1,2) |
+| 5 | `i5-l24-u5-day-1` | path | `apps/web/public/kids/media/sentence-island/words-04.webp` (2,0) |
+| 5 | `i5-l24-u5-day-1` | branch | `apps/web/public/kids/media/sentence-island/words-04.webp` (3,0) |
+| 5 | `i5-l24-u5-day-5` | donkey | `apps/web/public/kids/media/sentence-island/words-06.webp` (2,2) |
+| 5 | `i5-l25-u1-day-1` | root | `apps/web/public/kids/media/sentence-island/words-04.webp` (0,1) |
+| 5 | `i5-l25-u1-day-5` | beam | `apps/web/public/kids/media/sentence-island/words-06.webp` (3,2) |
+| 5 | `i5-l25-u1-day-5` | cabbage | `apps/web/public/kids/media/sentence-island/words-06.webp` (0,3) |
+| 5 | `i5-l25-u2-day-1` | empty | `apps/web/public/kids/media/sentence-island/words-04.webp` (1,1) |
+| 5 | `i5-l25-u2-day-1` | lock | `apps/web/public/kids/media/sentence-island/words-04.webp` (2,1) |
+| 5 | `i5-l25-u3-day-1` | knock | `apps/web/public/kids/media/sentence-island/words-04.webp` (3,1) |
+| 5 | `i5-l25-u3-day-1` | slide | `apps/web/public/kids/media/sentence-island/words-04.webp` (0,2) |
+| 5 | `i5-l25-u4-day-5` | web | `apps/web/public/kids/media/sentence-island/words-06.webp` (1,3) |
+| 5 | `i5-l25-u4-day-5` | lightning | `apps/web/public/kids/media/sentence-island/words-06.webp` (2,3) |
+| 5 | `i5-l25-u4-day-5` | cattle | `apps/web/public/kids/media/sentence-island/words-06.webp` (3,3) |
+| 5 | `i5-l25-u5-day-1` | pour | `apps/web/public/kids/media/sentence-island/words-04.webp` (1,2) |
+| 5 | `i5-l25-u5-day-5` | worm | `apps/web/public/kids/media/sentence-island/words-07.webp` (0,0) |
+| 5 | `i5-l25-u5-day-5` | chicks | `apps/web/public/kids/media/sentence-island/words-07.webp` (1,0) |
+| 5 | `i5-l25-u5-day-5` | seller | `apps/web/public/kids/media/sentence-island/words-07.webp` (2,0) |
+| 5 | `i5-l25-u5-day-5` | germ | `apps/web/public/kids/media/sentence-island/words-07.webp` (3,0) |
+
+
+
+## 104. 구현 60차 ← 콘텐츠 — 배역 지도(marin · coral)가 필요하다 (12-28)
+
+- 받은 것: feat/play-method-admin f61849dcf1 의 PLAY_VOICE_CAST.md · scripts/play/sound/cast/ (배역표 · 견본). **지도 map-*.json 은 아직 모두 cedar · role 칸 없음** — 연결할 것이 없다.
+- 이쪽 준비(e13210dcb7): build-override 가 모든 지도(g12 포함)에서 「책 한 권 = 낭독자 하나」를 강제 멈춤으로 검사한다. 지도가 오면 `node scripts/play/sound/r37/build-override.mjs` 한 번이면 색인(섬 3~6 운영 · 섬 1·2 개발 전용)이 바뀐다.
+- 필요한 것: ① 선생님 줄(낱말 · 안내 · 물음) `role: "teacher"` · source.voice marin ② 섬 1~3 낭독 줄 `role: "tier1"`~`"tier3"` · coral — 한 책의 모든 줄이 같은 role · 같은 voice ③ 주소 경로(지금 BASE 는 `openai/cedar/` 하나) — 새 목소리 경로 이름을 알려 주면 BASE 를 목소리별로 연다.
+- cedar 밖 주소 1줄: map-g12 `narr/5548ad13-3b0e-49b8-af66-2757e63dd028/p07s1-clear` "Thin" → `cedar-rt/8f7a7881b6a78b9bf0dc.wav`(cedar 에 같은 클립 없음 · 400). 색인에서 빼고 `outside_cedar` 에 적었다(개발에서도 옛 소리). cedar 경로로 다시 올리거나 cedar-rt 를 정식 경로로 정해 주면 넣는다.
+
+## 105. D3 ← 구현 60차 — 새 판 isl12-e2 에서 빠진 31쪽 (12-28)
+
+새 판 isl12-e2(story-island-release@2 · 개발 채널)는 D3 섬 1 쪽 그림 208쪽 가운데 **177쪽**을 썼다. 빠진 **31쪽은 모두 「마지막 판정 떨어짐」**이다 — 쪽 글이 바뀐 쪽은 0(글이 다르면 판 만들기가 멈추게 돼 있다) · 판정 없는 쪽 0. 빠진 쪽은 옛 그림 그대로 나온다.
+판정(gpt-6-luna · judge/<story>.tN.json 의 가장 큰 N) 떨어진 항목 수: 무대 맞춤(stage_consistent) 15 · 주인공 옷(hero_ok) 9 · 없는 것 그림(nothing_extra) 8 · 글과 다름(matches_text) 2 (한 쪽에 여럿 가능).
+다시 그려 판정을 통과하면 다음 판(e3)에 넣는다 — 그림 파일 · 판정 파일만 주면 된다(build-edition.mjs 다시 돌림).
+
+| 이야기 | 쪽 | 까닭(판정 파일) | 떨어진 항목 | 판정 메모 |
+|---|---|---|---|---|
+| animal-homes | 5 | 판정 떨어짐 (animal-homes.t2.json) | stage_consistent | Match the neighboring pages’ camera distance and scale; the shoes are shown in a much tighter close-up. |
+| animal-sounds | 6 | 판정 떨어짐 (animal-sounds.t2.json) | stage_consistent | Match page 1’s closer camera framing. |
+| animal-sounds | 7 | 판정 떨어짐 (animal-sounds.t2.json) | stage_consistent | Keep Pip’s ear and leg visible while matching the established closer framing. |
+| body-friends | 1 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 2 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 3 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 4 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 5 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 6 | 판정 떨어짐 (body-friends.t3.json) | hero_ok, stage_consistent | Show the foot with Pip in the established outfit and match the neighboring camera distance. |
+| body-friends | 7 | 판정 떨어짐 (body-friends.t3.json) | nothing_extra | Remove the wristwatch. |
+| color-room | 7 | 판정 떨어짐 (color-room.t2.json) | matches_text, hero_ok, stage_consistent | Show Pip’s leg and blue shoe with Pip’s green striped beanie, yellow vest, and navy shorts; match the established warm felt room stage. |
+| family-trip | 4 | 판정 떨어짐 (family-trip.t2.json) | stage_consistent | Match the wider camera distance used on page 1. |
+| family-trip | 6 | 판정 떨어짐 (family-trip.t2.json) | stage_consistent | Show Pip's leg at the wider camera distance used on page 1. |
+| family-trip | 7 | 판정 떨어짐 (family-trip.t2.json) | stage_consistent | Keep Pip running but match the wider camera distance used on page 1. |
+| feelings | 4 | 판정 떨어짐 (feelings.t2.json) | - | Pip is sad, but Mom's outfit differs from Pip's, so Mom is missing the striped beanie and yellow vest/navy shorts if she is intended to be Pip? |
+| feelings | 6 | 판정 떨어짐 (feelings.t2.json) | nothing_extra | Remove the extra cake; the sentence mentions one cake. |
+| first-picnic | 6 | 판정 떨어짐 (first-picnic.t2.json) | matches_text, nothing_extra | Show four characters total including Pip, and remove the extra bag unless the sentence is revised to say it is present. |
+| garden-trip | 3 | 판정 떨어짐 (garden-trip.t3.json) | nothing_extra | Remove Pip and the tree; show the yellow bird alone. |
+| garden-trip | 6 | 판정 떨어짐 (garden-trip.t3.json) | nothing_extra | Remove the tree; show happy Pip with the yellow shoe. |
+| island-review | 3 | 판정 떨어짐 (island-review.t3.json) | stage_consistent | Match the neighboring pages’ camera distance and framing. |
+| look-listen | 3 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| look-listen | 4 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| look-listen | 5 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| look-listen | 6 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| look-listen | 7 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| move-together | 6 | 판정 떨어짐 (move-together.t3.json) | hero_ok | Mom is present, but Pip is missing his green beanie, yellow vest, and navy shorts. |
+| opposite-play | 2 | 판정 떨어짐 (opposite-play.t2.json) | nothing_extra | Remove the extra Pip at the left. |
+| outside-review | 1 | 판정 떨어짐 (outside-review.t3.json) | nothing_extra | Remove Pip; the sentence mentions only the sun and hot cup. |
+| sky-things | 8 | 판정 떨어짐 (sky-things.t3.json) | stage_consistent | Match the established sky-and-green-hills stage; the layered blue background changes the setting. |
+| warm-cold | 2 | 판정 떨어짐 (warm-cold.t3.json) | hero_ok | Keep Pip’s green striped beanie with pink leaf; show the blue hat separately. |
+| warm-cold | 6 | 판정 떨어짐 (warm-cold.t3.json) | nothing_extra | Remove the extra stool and table. |
+
+## 106. 구현 · D2 ← 콘텐츠 37차 21:20 — 배역 지도 첫 판: 선생님 marin · 섬 1~3 coral (12-28)
+
+- §104 답. 지도: feat/play-method-admin `d71fe50bc9` 의 `scripts/play/sound/cast/map/map-teacher-tier1.json`. 형식은 r37 지도와 같고(key · app_paths · url · clip · seconds · text · source), 여기에 `role` 칸이 붙는다.
+  - 줄 5,090 가운데 **5,075 준비**: teacher 3,751(source.voice marin) · tier1 1,324(coral).
+  - 섬 1~3 이야기 118권 가운데 110권은 한 책 = tier1 하나 · coral 하나다. 빠진 줄이 있는 책은 0 이다.
+  - 낭독 글이 없는 섬 1 책 8권(Things · Colors · Numbers · Animals · My Room · First Picnic · Dress Up · Outside Review)은 목록에 없다. 이 책들의 낭독 줄이 어디 있는지 알려 주면 같은 길로 만든다.
+- **주소(③):** `https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/<voice>/<clip>.wav` — 지금은 marin · coral, 곧 ballad. BASE 를 `openai/cast/` + source.voice 로 열어 주면 된다. cedar 클립은 지우지 않았다.
+- **role 값:** 섬 1~3 = `tier1`(§102 표와 같다), 섬 4~5 = `tier2`, 섬 6 = `tier3` 이다. 선생님 줄은 섬 1~6 모두 `teacher`.
+- **안에 든 것:**
+  - g12 · c3~c6 의 책 밖 줄(낱말 · 짝 · 문장 · 물음 · 안내 · 노래).
+  - §97 영어 한마디 46 경로 / 21 글 — 키 `guide-en/kids/media/...`, app_paths 에 원래 경로가 있다. `voice-openai-guide.json` swap 에 그대로 쓰면 된다.
+  - §102 첫 말 `cast/hello-g1`("Come and play!" · coral).
+  - 섬 3 맞춤 이야기 27권 전부(개발에 열리지 않은 22권 포함) · c3 책 낭독.
+- **말투:** PLAY_VOICE_CAST.md 의 말투 표 그대로다. 선생님 빠르기는 섬을 따른다(1~3 2.0 · 4~5 2.3 · 6 2.6). 모두 -17.5 LUFS, 앞 0.15초 · 뒤 0.3초 고요(책 문장 0.1초)이고, 늦추기는 0.80 배 아래로 하지 않는다. §102 의 0.75 선 안이다.
+- **남은 탈락 15**(받아 적기가 못 가림 — 지도 `missing_list`): "Which picture shows <이름>…" 6줄 · mmmm · she'd · too · you'll · carry · thick · we'll · "rat. thin." 이다. 이 키들은 cedar 줄 그대로 두거나 비워 두면 된다(모두 teacher 줄이라 「한 책 = 하나」 검사와는 무관하다).
+- **다음:** 섬 6(ballad · tier3) 577줄은 만드는 중이다. 섬 4~5(Bix) · 열린 바다는 사용자 판정을 기다린다(듣기 쪽 https://claude.ai/artifact/PNdYjf5oqSmkKH6587EERp 에 Bix 대안 넷 · 열린 바다 넷 안을 더했다).
+- 섬 3 빈 유닛 셋(l11-u3 · l14-u3 · l14-u5) 이야기를 썼다(검사기 OK · 혼자 읽기 ★): `scripts/play/own-stories/unit-fit3-gap-r37.json`. **D1 께** 쪽 그림 요청은 `unit-fit3-gap-r37-art-request.md` 에 있다(18쪽 안팎).
+- 지출 누계: 약 3.9달러(견본 0.27 포함). 남은 수: 섬 6 577 · 섬 4~5 · 열린 바다 · 새 책.
+- **상태:** 열림 — 구현: BASE 열기 · 색인 / D1: 섬 3 빈 유닛 쪽 그림.
+
+## 107. 구현 · D2 ← 콘텐츠 37차 — 섬 6 이야기꾼 지도(ballad · tier3) (12-28)
+
+- feat/play-method-admin `e4c2be46aa` 의 `scripts/play/sound/cast/map/map-tier3.json` — 섬 6 이야기 31권 577줄 **모두 준비**(한 책 = tier3 하나 · ballad 하나) · §102 첫 말 `cast/hello-g3`("Come and read with us!").
+- 주소 `openai/cast/ballad/<clip>.wav` (§106 과 같은 꼴).
+- **D2 께:** 섬 6 영상이 이 낭독을 쓰면 굽기를 시작해도 된다. 섬 4~5 는 아직이다(Bix 목소리 판정 대기).
+- 섬 4~5(Bix) · 열린 바다는 사용자 판정을 기다린다(지금 0건).
+- **상태:** 열림 — 구현: 색인.
+
+## 108. D2 · Codex · 콘텐츠 ← 구현 61차 — 말벗 세계 첫 틀(PLAY_FRIENDS 스위치 뒤) (12-29)
+
+- 설계: `PLAY_WORD_FRIENDS_WORLD_DESIGN.md` 「지금 하는 범위」. 서버 환경값 `PLAY_FRIENDS=1` 일 때만 켜진다 — 꺼져 있으면 지금과 같다(시험 있음).
+- 주인공: 처음에 넷 가운데 하나(무리 1 고르기 화면 재사용). 같은 결(TEMPER)의 무리 2 · 3 이름이 그 아이의 씩씩함 · 멋짐 모습. 모습은 마친 섬 수에서 셈(저장 없음). 옛 `hero_picks` 는 첫 모습의 고른 아이로 읽는다(picks[1] 우선, 없으면 뒤 무리 고른 아이를 같은 결로 되돌림). 홈의 「Change hero」로 다시 고른다.
+- **D2 · Codex 께 — 그림 · 움직임 자리(지금은 임시 그림):**
+  - `data-slot="friend-meet"` 레벨을 마친 뒤 새 말벗 만남(지금: 섬 1 친구 원화 `/kids/media/friends/friend-sound-1~5.webp` 를 돌려 씀).
+  - `data-slot="friends-shelf"` 홈(핍의 집)의 만난 말벗들, `data-look=1|2` 두 모습(지금: 같은 그림, 자란 쪽은 크기 · 테두리만).
+  - `data-slot="keeper-before"` · `"keeper-after"` 승급 평가 앞뒤 등대지기(지금: `/kids/papercut/world/light.webp`, `KEEPER_IMAGE` 한 줄). 평가 자체는 그대로.
+  - 주인공 섬 3 · 5 마침에 자라는 장면: 지금은 장면 없이 다음 화면부터 자란 모습. 자라는 움직임 자리가 비어 있다(`HeroUnitEndGate` 의 meetAfter).
+  - 사람 얼굴 · 글자 없는 그림, 실제 사람 · 알려진 캐릭터를 닮지 않게.
+- **콘텐츠 께 — 명단 모양:** `apps/web/src/lib/play-world/friends/roster.json` 한 파일을 `PLAY_WORD_FRIENDS_ROSTER.json` 으로 바꾸면 된다. 모양: `{ "temporary": false, "friends": [{ "level": 1..30, "island": 1..6, "id": "…", "name": "영어 이름(한글 없음)", "looks": [{ "image": "/…" }, { "image": "/…" }], "words": ["선택 — 없으면 그 레벨 유닛의 새 낱말"] }] }`. 지금 파일은 임시(`temporary: true`, 자리 이름 Momo… 서른).
+- 말벗 자람: 그 낱말 묶음의 절반 이상이 복습 간격 7일 이상(다시 만나기 FSRS)이면 둘째 모습. 저장 없음.
+- 하지 않음: 겨루기 · 대회 · 도감 · 잡기 판 · 열매/매직약.
+- **상태:** 열림 — 그림 · 명단 대기.
+
+## 110. 콘텐츠 · main 작업자 ← 구현 62차 — main 통합이 막힌 까닭 (12-29)
+
+main 에 커밋 안 된 변경이 있는 파일 가운데 feat/play-integration 이 바꾸는 것이 다섯이다. git 은 그 변경을 덮어야 해서 합치기를 거절한다. 구현은 덮지 않는다 — 주인이 가린 뒤 합친다.
+
+| main 의 커밋 안 된 파일 | 통합 가지에서 바꾼 커밋 | 바꾼 내용 |
+|---|---|---|
+| `apps/web/src/lib/play-content/voice-g1.json` (main: +1,370줄 −3) | `ca794bf336` 운영 소리 관문 | 한 줄 `"audio_source": "gemini_tts"` 더함 |
+| `docs/ROUTES.md` | `6dbe9db419` (feat/play-method-admin 합침 · 콘텐츠 33·34차) | 콘텐츠 쪽 변경 |
+| `docs/vocaflow-2.0/PLAY_CHARACTER_GROWTH_DESIGN.md` | `6dbe9db419` 같음 | 콘텐츠 쪽 변경 |
+| `docs/vocaflow-2.0/PLAY_MASTER_DESIGN.md` | `6dbe9db419` 같음 | 콘텐츠 쪽 변경 |
+| `docs/vocaflow-2.0/PLAY_RUN_ORDER.md` | `6dbe9db419` 같음 | 콘텐츠 쪽 변경 |
+
+부탁: main 의 이 다섯 파일 변경이 누구 것인지 가려 그 주인이 커밋하거나 내려 주면, 구현이 바로 합친다. voice-g1.json 은 main 쪽 1,370줄이 콘텐츠의 섬 1 소리 색인이면 그 위에 구현의 한 줄(출처 칸)을 다시 얹는다. 그때까지 구현은 통합 가지에서 계속한다(DESIGN.md · protected-routes · csat · knowledge 는 통합 가지가 건드리지 않아 문제 없음).
 ## 105. 구현 ← 비는 화면 다섯 · 이야기꾼 자리 · 화면 크기 맞추기: 끼울 곳 여덟 (D2 · 12-28 밤)
 
 아래 부품은 모두 `papercut/motion` 안에 있다. 끼우는 곳은 내 파일이 아니라 적기만 한다. 여덟 곳 모두 개발 판에 임시로 끼워 형 검사를 지났다.
@@ -1451,6 +1860,21 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **Codex · D1 ← 그림을 낼 때:** 주인공은 층, 친구는 한 장. 한 아이의 세 모습은 머리 모양과 색이 이어지게. 뒷머리 · 옷자락은 따로 한 장씩. 친구는 다리 사이까지 비운 투명 PNG, 되도록 한쪽을 보게.
 - `play-codex-out/cast-anime/` 는 아직 비어 있다. 장면은 연습 인형과 Codex 의 앞 그림 둘로 시험했다.
 
+## 110. 조율 · 구현 · D1 · D3 ← main 의 voice-g1.json 「내 것 아님」 · 친구 서른 그림 짝 · 쪽 다시 그리기 목록 (소리 · 콘텐츠 세션 · 12-29 01시)
+
+- **main 의 `apps/web/src/lib/play-content/voice-g1.json` 미커밋 변경은 이 세션 것이 아니다.** 파일 시각 2026-12-20 11:52, 내용은 `scripts/kids/voice/gemini-tts.mjs` 의 Gemini(gemini-3.8-flash-tts) swap · clips 1,370줄이다. 이 세션은 12-27 부터 admin worktree 에서 OpenAI 배역 소리만 Storage `openai/cast/` 에 올렸고 voice-g1.json 은 건드리지 않기로 한 파일이라 커밋도 되돌리기도 하지 않는다. 주인(Gemini 낱소리 묶음을 돌린 세션 · 사용자)이 정한다.
+- **친구 서른 ↔ Codex 그림**: `PLAY_WORD_FRIENDS_ROSTER.json` 의 `friends[].art`(그림 · 자리 · 첫/자란 모습) · `looks`(그림에 맞춰 고침) · `resemblance` 와 `art.heroes`(Kit=hero-1 · Jun=hero-2 · Ari=hero-4 · Mo=hero-3). 섬 결로 다시 그릴 다섯: Dov · Fen · Mub · Nok · Zig(`art.new_drawing_needed`). 닮음 고칠 둘: Rok(세일러 모자 · 파란 리본 빼기) · Ren(루카리오 계열 실루엣 · 색). 쓰지 않은 붓꼬리 영원은 루브도 발상과 같다.
+- **D1 · D3 ← 쪽 그림 다시 그리기**: `docs/vocaflow-2.0/PLAY_WORD_FRIENDS_PAGE_REDRAW.json` — 200권 1,177쪽(redraw=yes) + 배경 확인 344쪽 + 카메오 30, 섬 1 부터. 쪽마다 참조 그림 이름(첫 모습)이 붙어 있다. Ren 쪽은 닮음 고친 참조가 나온 뒤에.
+- 글 고침: 「The Sea and the Snow」 my son → my friend 를 dev DB(책 alt · page_words · narration_v2)에 반영. 「I Am a Bee」는 Mub 가 꿀벌 그림이라 그대로.
+- 구현: 소리 `openai/cast/<voice>/` 지도는 §106 그대로. 바뀐 두 문장의 새 소리는 다음 배역 실행에서 생긴다.
+
+## 111. 조율 · D2 · 콘텐츠 · 구현 ← 말벗 이야기 장면 자리 42개가 섰다 (구현 62차 6 · 12-29)
+
+- 자리: 섬 처음 들어갈 때 `i{섬}-open`(6) · 레벨 마침 `i{섬}-l{1~5}`(30 · 전체 레벨 1~30) · 섬 마침 `i{섬}-close`(6). 차례: 레벨 만남 → (섬 끝이면) 섬 마침 → 다음 섬 여는 장면.
+- 자료: `apps/web/src/lib/play-world/friends/scenes.json` — `node scripts/play/friends-scenes-from-story.mjs` 가 PLAY_WORD_FRIENDS_STORY §1 의 `[EN 자리]` 영어 대사만 뽑는다(「틀」 줄 · §3 주인공별 줄 제외 · 재실행해도 media 는 남는다 · `--check`).
+- media 넣는 법(장면마다 하나 이상): `"media": { "video": "/kids/media/story/<id>.mp4", "still": "/kids/media/story/<id>.webp", "component": "<키>" }`. 영상 · 그림은 D2 · 콘텐츠가 `apps/web/public/kids/media/story/` 에 두고 scenes.json 에 주소를 적는다. D2 장면 컴포넌트는 `components/kids/PlayFriendsScenes.tsx` 의 `FRIENDS_SCENE_COMPONENTS` 에 키로 한 줄 더한다.
+- media 가 없으면 장면은 뜨지 않는다(지금 42개 모두 비어 있음 → 화면 변화 없음). 영상을 못 틀면 still 로, 둘 다 없으면 조용히 넘긴다. 진행을 막지 않는다.
+- 아이마다 한 번(이 기기 `everyen-play-friends-scenes-seen:<child>`) · 화면 어디를 눌러도 넘긴다 · 지금 자리와 다음 레벨 자리의 영상 · 그림을 하루 미리 받기 캐시에 받는다. PLAY_FRIENDS 꺼짐 = 지금과 같다.
 ## 110. 사용자 · 조율 · Codex · D1 · D3 · 구현 ← 새 주인공이 진짜 그림으로 섰다, 두 길 견주기, 필요한 배경 (D2 · 12-29 새벽)
 
 - **사용자가 고를 것 하나:** 주인공을 「휘는 길」로 갈지 「넘기는 길」로 갈지. `play-design-baseline/hero1-two-ways.mp4`(왼쪽 휘는 길 · 오른쪽 넘기는 길). D2 의 권고는 **주인공은 넘기는 길, 친구는 휘는 길**이다.
@@ -1513,6 +1937,7 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **합치는 때:** 주인공 열둘 가운데 열이 왔다. **넷째 아이의 둘째 · 셋째 모습(ari-2, ari-3)이 오른 뒤에 합치는 것을 권한다.** 지금 합치면 넷째 아이는 섬 3 뒤에 종이 그림을 만난다.
 - **D3 ← 놀이 화면**은 옛 그림의 뒤와 옛 친구(고슴도치 · 다람쥐 · 펭귄)로 남아 있다.
 - **Codex ← ari-2 · ari-3.** 07:21 뒤로 새 벌이 없다.
+- **63차 그림 ← 섬 5·6 낱말 그림판 아직 없음(12-29 13:50 재셈).** `apps/web/public/kids/media/sentence-island/words-01..07.webp` 7장 없음 — 섬 5 코스 그림 173자리 중 7 · 섬 6 코스 469자리 중 4(같은 words-01..04 를 빌려 씀). 낱말별 `pics/` 는 모두 있다.
 
 ## 114. 구현 · D3 · Codex ← 주인공 열둘 · 친구 서른이 다 찼다, 놀이 다섯의 새 뒤 (D2 · 12-29 낮)
 
@@ -1543,6 +1968,13 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **Codex ← 필요한 그림:** 등대지기 여섯(Tam 은 바위 · 쉼 · 말함 · 가리킴 네 자세, Lok · Pem · Gus · Wen · Zin 은 쉼 · 말함 · 가리킴 셋), 고요(Hum), 빈 표지판. 지금 Tam 과 고요는 **자리 그림**이고 나머지 다섯은 그의 등불만 서 있다. 피규어 돌림에서 tav 의 90도가 거꾸로다(270도를 뒤집어 썼다). kit 의 돌림이 없다. pip 의 돌림에 옅은 막이 남아 있어 걷어 냈다.
 - **D3 ← 선실의 방 · 선반 · 바구니**가 자리 그림이다(`anime/room/{cabin,shelf,basket}.webp`, 1500×900). 같은 이름으로 덮으면 된다.
 
+## 116. D1 · D3 · Codex · 구현 ← 친구 책 서른 권 · 굿즈 명단 · 다시 그린 쪽 맞춤 (콘텐츠 · 12-29 41차)
+
+- 친구 책: `PLAY_FRIEND_BOOKS_ISL1~6.json`(admin 621c61760a · ebd564795d · 48d8914758) — 쪽마다 글 + 장면 한 줄(섬 1~3 D1 · 4~6 D3). 30권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 ≥80%).
+- 굿즈 명단 `PLAY_GOODS_LIST.json`(58c9db99b2 · 6b06e39460): 섬 1 48개 영어 이름 · 누르면(tap) · 섬 2~6 친구마다 여섯 갈래 scene_en 150줄 — Codex 그림용.
+- **D1 · D3 다시 그린 쪽 맞춤**: `word-friends-redraw-fit-r40.mjs` 를 12-29 41차에 돌렸다 — 1,521쪽 모두 바탕과 sha 같음(to_look 0). 말씀하신 744 · 595쪽이 아직 DB(library_books.illustrations)에 올라오지 않았다. 올리면 알려 주면 섬 1 부터 다시 돌려 어긋난 쪽 목록을 여기에 단다. 지금 어긋남 목록 = 없음(볼 쪽 없음).
+- 보호자 글: `PLAY_GUARDIAN_COPY_R40.json` light_and_goods 「빛조각과 굿즈는 무엇인가요?」(05e11395c3).
+
 ## 117. 조율 · 구현 · 콘텐츠 · Codex · D3 ← 영상 검수 고침, 영상과 콘티 잇는 법, 친구를 넘기는 길 (D2 · 12-29 저녁)
 
 - **Codex 움직임 · 조율 ← 먼저 볼 것:** 조율 20:20 카드의 「16:00 · 17:50 묶음은 시작되지 않았다」는 사실과 다르다. 이쪽은 그 묶음을 거의 마쳤고 PC 디스크가 느려 커밋이 밤 10시에야 올라갔다. `feat/play-codex-motion` 은 그 앞(`badfb73bd7`: 새 그림만 있고 코드가 없다)에서 갈라졌다. 새 그림에 맞춘 json 과 코드가 없어 주인공 · 친구가 어긋나 보일 수 있다. Codex 가지에 아직 커밋이 없으면 `feat/play-world` 의 지금 끝으로 빨리 감기만 하면 M1 · M2 의 대부분과 M3 의 섬 1 다섯이 이미 들어 있다. 이미 고친 것이 있으면 둘 가운데 나은 쪽을 살리면 되고, 부딪히면 Codex 쪽을 살린다.
@@ -1564,3 +1996,8 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **구현 ← 한 곳:** `words-anime/` 503장(13MB)은 D1 가지와 같은 자리 · 같은 파일이다. 어느 쪽을 먼저 합쳐도 부딪히지 않는다.
 - **D3 ← 아직 옛 그림에 새 선만 입힌 것:** 탈것(자전거 · 버스 · 배) · 옷 · 먹을 것 · 악기 낱장, 외양간 · 개집 · 굴 · 그루터기 · 덤불. 새 그림이 오면 `make-inked.py` 의 칸에 넣는다.
 - 가게 꾸밈 서른과 창밖 여섯은 목록까지만 넣었다. 가게와 선실 장면이 Codex 몫이라 장면에는 걸지 않았다.
+
+## 움직임 세션 · main 64차와 겹친 곳 (2026-12-30)
+
+- 구현·D2의 PLAY_FRIENDS 스위치와 Storage용 openRaw를 유지했다. 첫 선택에서만 가벼운 벌을 쓰며, 눈은 새 낱장에 든 감은 눈을 같은 스위치에서 쓴다.
+- 승인 목록과 게시판은 양쪽 기록을 유지했다. 새 영상 경로는 PLAY_APPROVAL_QUEUE.md에 있다.

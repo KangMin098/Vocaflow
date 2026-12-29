@@ -51,9 +51,16 @@ export function checkArt(art: LayeredArt): string[] {
 export type SkinArt = LayeredArt | PoseArt
 /** 한 아이의 세 모습이 앉는 자리(grow/cast.ts 의 TEMPER 와 같은 세로줄. 거기서 들여오면 서로 물린다) */
 export const HERO_SEAT: Readonly<Record<string, readonly [Who, Who, Who]>> = { pip: ['pip', 'bix', 'lum'], tug: ['tug', 'rok', 'vox'], fen: ['fen', 'kol', 'ren'], zig: ['zig', 'jot', 'wim'] }
-const drawn = new Map<Who, SkinArt>([...Object.entries(HERO_KITS).flatMap(([kit, first]) => ([1, 2, 3] as const).flatMap(n => { const a = openKit(kit, n); return a ? [[HERO_SEAT[first][n - 1], a] as [Who, SkinArt]] : [] })), ...(Object.entries(shipped as unknown as Record<string, SkinArt>) as [Who, SkinArt][])])
+/** 새 주인공 벌(D2 · heroes.json). PLAY_FRIENDS 가 켜졌을 때만 보인다 — 꺼지면 D2 전과 같다(종이 조각 · 무리마다 고른 아이) */
+const kits = new Map<Who, SkinArt>(Object.entries(HERO_KITS).flatMap(([kit, first]) => ([1, 2, 3] as const).flatMap(n => { const a = openKit(kit, n); return a ? [[HERO_SEAT[first][n - 1], a] as [Who, SkinArt]] : [] })))
+const drawn = new Map<Who, SkinArt>([...kits, ...(Object.entries(shipped as unknown as Record<string, SkinArt>) as [Who, SkinArt][])])
+/** 64차: 서버는 환경값을 바로 읽고, 브라우저는 서버가 넘긴 friends 로 setNewHeroes 가 켠다(PlayHeroes.setHeroFriends) */
+let kitsOn = typeof window === 'undefined' && typeof process !== 'undefined' && process.env?.PLAY_FRIENDS === '1'
+/** 새 주인공 벌을 켜고 끈다. 바뀌었으면 true */
+export function setNewHeroes(on: boolean): boolean { if (kitsOn === on) return false; kitsOn = on; return true }
+export const newHeroesOn = (): boolean => kitsOn
 /** 이 「누구」의 층 그림. 없으면 null — 지금의 관절 조각으로 선다 */
-export const layeredOf = (w: Who): SkinArt | null => (picking && light.get(w)) || (drawn.get(w) ?? null)
+export const layeredOf = (w: Who): SkinArt | null => { const a = (kitsOn && picking && light.get(w)) || drawn.get(w); return a && (kitsOn || a !== kits.get(w)) ? a : null }
 let picking = false; const light = new Map<Who, SkinArt>(Object.entries(HERO_KITS).flatMap(([kit, first]) => { const a = openPick(kit); return a ? [[first as Who, a] as [Who, SkinArt]] : [] }))
 /** 첫 고르기를 세우는 동안만: 네 아이가 가벼운 벌을 입는다. f 가 끝나면 도로 온 벌이다(기다리는 일을 안에 두지 않는다) */
 export function withPick<T>(f: () => T): T { picking = true; try { return f() } finally { picking = false } }

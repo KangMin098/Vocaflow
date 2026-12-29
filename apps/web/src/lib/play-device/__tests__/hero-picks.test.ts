@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-device/__tests__/hero-picks.test.ts
 // 고른 주인공(게시판 §78): 기기에만 · 틀린 값은 첫째 · 만남은 한 번 · 나이대는 차례만 바꾼다.
 import { describe, expect, it } from 'vitest'
+import { setNewHeroes } from '@/components/kids/papercut/motion/rig/layered-art'
 import { castOf, firstOf } from '@/components/kids/papercut/motion/grow/cast'
 import { CURRICULUM_UNITS } from '@/lib/play-content/curriculum-plan'
 import { growthOf } from '@/components/kids/papercut/motion/grow/progress'
@@ -59,7 +60,10 @@ describe('meet moments (show once)', () => {
   })
   it('a child past island 5 with an empty group-3 pick sees group 3 once (group 1 and 2 count as the first)', () => {
     expect(meetOnOpen(5, cleanHeroes({ picks: { 2: 'kol' } }))).toBe(3)
+    // 64차: PLAY_FRIENDS 꺼짐 = D2 전과 같다(무리마다 고른 아이). 켜짐 = tug 의 세 모습에 새 그림이 있어 한 아이가 자란다 → 무리 2 는 rok
+    setNewHeroes(false)
     expect(meetBefore(3, cleanHeroes({ picks: { 1: 'tug', 2: 'kol' } }))).toEqual(['tug', 'kol'])
+    try { setNewHeroes(true); expect(meetBefore(3, cleanHeroes({ picks: { 1: 'tug', 2: 'kol' } }))).toEqual(['tug', 'rok']) } finally { setNewHeroes(false) }
     expect(meetBefore(3, EMPTY_HEROES)).toEqual(['pip', 'bix'])
   })
   it('right after the leave passage: island 3 → group 2, island 5 → group 3, other islands nothing', () => {

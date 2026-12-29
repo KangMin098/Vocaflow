@@ -21,8 +21,8 @@ describe('growth coaching UI', () => {
     await act(async () => root.render(<GrowthCelebration childId="c1" growth={g(5)} />))
     expect(host.querySelector('.play-growth-party')).toBeNull()
     await act(async () => root.render(<GrowthCelebration childId="c1" growth={g(12, 11)} />))
-    expect(host.querySelector('.play-growth-party')!.textContent).toContain('듣기 가지가 2단계 「새싹」로 자랐어요!')
-    expect(host.textContent).toContain('영어 낱말 10개를 넘었어요!')
+    expect(host.querySelector('.play-growth-party')!.textContent).toContain('Listen grew: Sprout!')
+    expect(host.textContent).toContain('10 words! A golden fruit!')
   })
   it('suggests the smallest branch and shows the weekly goal', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={g(8, 0, 3)} />))

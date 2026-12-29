@@ -1,0 +1,140 @@
+{
+ "model": "gpt-audio-1.5",
+ "clips": [
+  "w2",
+  "w4",
+  "s3",
+  "n3",
+  "n5",
+  "q1",
+  "q3"
+ ],
+ "out": {
+  "realtime/cedar": {
+   "raw": "{\"clear_for_child\":5,\"word_articulation\":5,\"same_person_words_and_story\":true,\"exaggerated\":false,\"question_rises\":true,\"pace_ok_for_child\":5,\"problems\":[],\"one_line\":\"Clear, consistent, well-paced voice suitable for children.\"}",
+   "usage": {
+    "prompt_tokens": 623,
+    "completion_tokens": 60,
+    "total_tokens": 683,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "audio_tokens": 301,
+     "text_tokens": 322,
+     "image_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": 60
+    }
+   }
+  },
+  "realtime/marin": {
+   "raw": "{\"clear_for_child\":5,\"word_articulation\":5,\"same_person_words_and_story\":true,\"exaggerated\":false,\"question_rises\":true,\"pace_ok_for_child\":5,\"problems\":[],\"one_line\":\"Clear and well-paced voice suitable for children, with proper intonation on questions.\"}",
+   "usage": {
+    "prompt_tokens": 634,
+    "completion_tokens": 65,
+    "total_tokens": 699,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "audio_tokens": 312,
+     "text_tokens": 322,
+     "image_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": 65
+    }
+   }
+  },
+  "speech/cedar": {
+   "raw": "{\"clear_for_child\":5,\"word_articulation\":5,\"same_person_words_and_story\":true,\"exaggerated\":false,\"question_rises\":true,\"pace_ok_for_child\":5,\"problems\":[],\"one_line\":\"Clear, consistent, and well-paced speech suitable for children.\"}",
+   "usage": {
+    "prompt_tokens": 623,
+    "completion_tokens": 61,
+    "total_tokens": 684,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "audio_tokens": 301,
+     "text_tokens": 322,
+     "image_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": 61
+    }
+   }
+  },
+  "speech/coral": {
+   "raw": "{\"clear_for_child\":5,\"word_articulation\":5,\"same_person_words_and_story\":true,\"exaggerated\":false,\"question_rises\":true,\"pace_ok_for_child\":5,\"problems\":[],\"one_line\":\"Clear, well-paced narration and questions with proper intonation for children.\"}",
+   "usage": {
+    "prompt_tokens": 694,
+    "completion_tokens": 63,
+    "total_tokens": 757,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "audio_tokens": 372,
+     "text_tokens": 322,
+     "image_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": 63
+    }
+   }
+  },
+  "speech/marin": {
+   "raw": "{\"clear_for_child\":5,\"word_articulation\":5,\"same_person_words_and_story\":true,\"exaggerated\":false,\"question_rises\":true,\"pace_ok_for_child\":5,\"problems\":[],\"one_line\":\"The voice is clear, well-paced, and consistent, with natural question intonation.\"}",
+   "usage": {
+    "prompt_tokens": 645,
+    "completion_tokens": 66,
+    "total_tokens": 711,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "audio_tokens": 323,
+     "text_tokens": 322,
+     "image_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": 66
+    }
+   }
+  },
+  "speech/sage": {
+   "raw": "{\"clear_for_child\":5,\"word_articulation\":5,\"same_person_words_and_story\":true,\"exaggerated\":false,\"question_rises\":true,\"pace_ok_for_child\":5,\"problems\":[],\"one_line\":\"Clear, well-paced, consistent voice with good articulation and natural question intonation.\"}",
+   "usage": {
+    "prompt_tokens": 701,
+    "completion_tokens": 65,
+    "total_tokens": 766,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "audio_tokens": 379,
+     "text_tokens": 322,
+     "image_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0,
+     "text_tokens": 65
+    }
+   }
+  }
+ }
+}
