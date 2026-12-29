@@ -9,6 +9,8 @@ import { sfx } from '@/lib/play-content/sfx'
 import { PlayCrowd, PlayTier, usePlayTier } from '../play/PlayTier'
 import { toggleScene, type ShadowLesson } from './round'
 import '../../fonts/play-fonts.css'
+import { newBack } from '../world/anime'
+import { picUrl } from '../world/ground'
 import styles from './shadow.module.css'
 
 type Props = { lesson: ShadowLesson; onExit?: () => void }
@@ -36,7 +38,7 @@ export function ShadowPlay({ lesson, onExit }: Props) {
   const touch = (i: number) => { if (show) halt(); setEnded(false); sfx(hung.includes(i) ? 'lift' : 'drop'); setHung(h => toggleScene(h, i)) }
   const full = hung.length === lesson.scenes.length, on = show?.how === 'show' ? hung[show.step] : null, told = show?.how === 'listen' ? show.step : null
   return <main className={styles.game} lang="en" aria-label="Shadow theatre">
-    <div className={styles.stage} data-dark={on !== null || undefined} data-tier={tier}>
+    <div className={styles.stage} data-dark={on !== null || undefined} data-tier={tier} style={newBack('theatre')}>
       <PlayTier place="theatre" />{tier === 3 && <span className={styles.beams} aria-hidden="true" />}
       <button type="button" className={styles.listen} aria-label="Listen to the story" data-busy={told !== null || undefined} onClick={() => tell('listen', lesson.scenes.map((_, i) => i))}><Volume2 aria-hidden="true" /></button>
       <div className={styles.screen} aria-hidden="true">{[0, 1, 2].map(i => <i key={i} data-next={(!show && hung.length === i) || undefined} />)}</div>
@@ -44,7 +46,7 @@ export function ShadowPlay({ lesson, onExit }: Props) {
         const spot = hung.indexOf(i)
         return <button key={i} type="button" className={styles.card} data-spot={spot < 0 ? undefined : spot} data-tray={tray} data-told={told === i || undefined} data-lit={on === i || undefined} data-off={(on !== null && on !== i) || undefined} aria-label={spot < 0 ? `Picture ${tray + 1}` : `Picture ${tray + 1}, place ${spot + 1}`} aria-pressed={spot >= 0} onClick={() => touch(i)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={lesson.scenes[i].image} alt="" draggable={false} />
+          <img src={picUrl(lesson.scenes[i].image)} alt="" draggable={false} />
         </button>
       })}
       <PlayCrowd className={styles.crowd} />

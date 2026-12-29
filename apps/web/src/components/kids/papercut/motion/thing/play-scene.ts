@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/thing/play-scene.ts
 // 소리 나는 것: 핍이 저마다의 방법으로 연주하고, 칠 때마다 물건이 떨리며 종이 음표가 나온다(진짜 악기 소리는 없어서 내지 않는다). 입고 쓰는 것: 옷걸이의 물건이 핍에게 날아와 입혀지고, 핍이 뽐낸다.
+import { inked } from '../world/ground'
 import type { Sprite } from 'pixi.js'
 import { EASE } from '../castle/tweens'
 import { stageAct } from '../home/act'
@@ -16,7 +17,7 @@ const INKS = [0xe85d75, 0x3f8fd6, 0xf2a93b, 0x4faf6d, 0x8a6bd1]
 
 export type TuneAssets = { pip: string; tune: string; room: string }
 export function buildTuneScene(ctx: SceneContext, io: ShellIO, input: { assets: TuneAssets; word: TuneWord }): Promise<ShellHandle> {
-  const A = input.assets, w = input.word, how = TUNES[w].how, PIXI = ctx.PIXI, GROUND = 676, H = how === 'hold' ? 500 : how === 'drum' ? 470 : 420
+  const A = inked(input.assets), w = input.word, how = TUNES[w].how, PIXI = ctx.PIXI, GROUND = 676, H = how === 'hold' ? 500 : how === 'drum' ? 470 : 420
   return stageAct(ctx, io, { back: { kind: 'room', url: A.room }, pip: A.pip, sheet: A.tune, height: H, plays: THING_SEQUENCES }, (d, sheet) => {
     const cut = cutTune(PIXI, sheet), P = d.pip, thing = cut(w, how === 'push' ? 0.64 : 0.5, how === 'push' ? 0.06 : how === 'hold' ? 0.5 : 1), post = new PIXI.Graphics(), notes = new PIXI.Container(), waves = new PIXI.Graphics(), own = shade(ctx, 80), under = shade(ctx, 150), bow = w === 'violin' ? cut('bow') : null
     const px = { drum: 640, push: 545, keys: 520, listen: 430, hold: 640 }[how], tx = { drum: 640, push: 825, keys: 800, listen: 820, hold: 640 }[how], ty = how === 'drum' ? GROUND + 44 : how === 'push' ? 262 : GROUND
@@ -54,7 +55,7 @@ export function buildTuneScene(ctx: SceneContext, io: ShellIO, input: { assets: 
 
 export type WearAssets = { pip: string; wear: string; room: string }
 export function buildWearScene(ctx: SceneContext, io: ShellIO, input: { assets: WearAssets } & ({ word: WearWord; picture?: undefined; spec?: undefined } | { word: string; picture: PictureRef; spec: WearSpec })): Promise<ShellHandle> {
-  const A = input.assets, w = input.word, spec = input.picture ? input.spec : WEARS[input.word], PIXI = ctx.PIXI, GROUND = 690, X = 360, BX = 900, H = 500, kk = H / 1608
+  const A = inked(input.assets), w = input.word, spec = input.picture ? input.spec : WEARS[input.word], PIXI = ctx.PIXI, GROUND = 690, X = 360, BX = 900, H = 500, kk = H / 1608
   return stageAct(ctx, io, { back: { kind: 'room', url: A.room }, pip: A.pip, sheet: input.picture?.src ?? A.wear, height: H, plays: THING_SEQUENCES }, (d, sheet) => {
     const cut = input.picture ? pictureCut(PIXI, sheet, input.picture) : cutWear(PIXI, sheet), P = d.pip, key = (w === 'helmet' && !input.picture ? 'helmetOn' : w) as WearWord, big = cut(w as WearWord), fly = cut(key), worn = cut(key), own = shade(ctx, 92), rail = new PIXI.Graphics(), size = Math.min(300 / big.texture.height, 330 / big.texture.width), at = spec.w / worn.texture.width, j = BODY_RIG.parts[spec.on].joint
     // 벽의 나무 옷걸이 대: 큰 것은 여기 그대로 걸려 있다

@@ -88,8 +88,8 @@ function subject(word: string): string {
   return `${word}${code >= 0 && code <= 11171 && code % 28 ? '이' : '가'}`
 }
 
-/** 보이는 글은 영어, 화면 읽기는 한국어 — 섬 1~3 아이 화면 언어 규칙(가로 패드) */
-const EnKo = ({ en, ko }: { en: React.ReactNode; ko: React.ReactNode }) => <><span lang="en" aria-hidden="true">{en}</span><span className="kids-sr">{ko}</span></>
+/** 보이는 글도 화면 읽기도 영어(검수 08) — ko 는 자료로만 남고 읽히지 않는다 */
+const EnKo = ({ en }: { en: React.ReactNode; ko?: React.ReactNode }) => <span lang="en">{en}</span>
 
 /** 오늘의 부탁 카드 — 먼저 듣고(영어 글자 숨김), 고른 뒤에 글자를 본다 */
 export function PetWishCard({ state, petName, petArt, color }: { state: PetWishState; petName: string; petArt: string; color: string }) {

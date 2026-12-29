@@ -4,6 +4,7 @@
 // 기기에서 바꾸기: 주소에 ?play_art=papercut|classic → 이 기기에 기억(localStorage). ?play_art=default 는 기억을 지운다.
 'use client'
 import { useEffect, useState } from 'react'
+import { experimentalOverridesAllowed } from './experimental-overrides'
 
 export type PlayArt = 'papercut' | 'classic'
 export const PLAY_ART_KEY = 'everyen-play-art'
@@ -19,8 +20,9 @@ export function defaultArt(env: { NODE_ENV?: string; NEXT_PUBLIC_PLAY_ART?: stri
   return parseArt(env.NEXT_PUBLIC_PLAY_ART) ?? (env.NODE_ENV === 'development' ? 'papercut' : 'classic')
 }
 
-/** 주소 → 기억 → 기본값 순. 주소 값은 기억한다. */
-export function resolveArt(search: string, storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null, fallback: PlayArt): PlayArt {
+/** 주소 → 기억 → 기본값 순. 주소 값은 기억한다. 운영(allow=false)에서는 주소·기억을 무시한다(R64 검수 10). */
+export function resolveArt(search: string, storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null, fallback: PlayArt, allow: boolean = experimentalOverridesAllowed()): PlayArt {
+  if (!allow) return fallback
   const asked = new URLSearchParams(search).get(PARAM)
   if (asked === 'default') { try { storage?.removeItem(PLAY_ART_KEY) } catch { /* 저장 거부 — 기본값으로 */ } return fallback }
   const fromUrl = parseArt(asked)

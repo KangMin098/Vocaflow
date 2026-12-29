@@ -67,7 +67,7 @@ export function step(P: PipRig, cell: number, fast = false): Off {
     // 한 걸음: 엉덩이 → 무릎 → 발, 팔은 반대로, 머리는 반 박자 늦게. 앞을 보고 선 조각이라 두 다리를 가운데로 모아 옆걸음처럼 보이게 한다
     const a = (i / 8) * 2 * Math.PI, big = (fast ? 0.86 : 0.6) * (TEMPER[P.who()] === 'brave' ? 1.15 : TEMPER[P.who()] === 'calm' ? 0.82 : 1)
     both((s, d) => { const f = a + (d > 0 ? 0 : Math.PI), swing = Math.sin(f); J(`leg-upper-${s}`).x += d * (g === 1 ? 74 : 58); J(`leg-upper-${s}`).rotation = -big * swing; J(`leg-lower-${s}`).rotation = big * (0.25 + 0.95 * Math.max(0, Math.cos(f))) * (swing < 0.5 ? 1 : 0.6); J(`arm-upper-${s}`).rotation = big * 0.95 * swing; J(`arm-lower-${s}`).rotation = -(fast ? 0.9 : 0.35) * (0.6 + 0.4 * Math.abs(swing)) })
-    const rise = Math.abs(Math.cos(a)); off.y = -(fast ? 44 : 26) * rise + 10; J('body').rotation = 0.05 + (fast ? 0.1 : 0); J('head').rotation = -0.04 + 0.035 * Math.sin(2 * a - 0.8); J('head').y += 8 * (1 - rise); J('tail').rotation = 0.16 * Math.sin(2 * a - 1.2)
+    const rise = Math.abs(Math.cos(a)); off.y = P.treads?.() ? 0 /* 그린 자세는 발이 땅에 붙는다(rig/pose-body 의 걸음) */ : -(fast ? 44 : 26) * rise + 10; J('body').rotation = 0.05 + (fast ? 0.1 : 0); J('head').rotation = -0.04 + 0.035 * Math.sin(2 * a - 0.8); J('head').y += 8 * (1 - rise); J('tail').rotation = 0.16 * Math.sin(2 * a - 1.2)
     return off
   }
   const crouch = (k: number) => { both((s, d) => { J(`leg-upper-${s}`).rotation = d * 0.7 * k; J(`leg-lower-${s}`).rotation = -d * 0.9 * k; J(`arm-upper-${s}`).rotation = d * 0.3 * k }); off.y = 120 * k * (P.seat() / 290); J('head').y += 14 * k }

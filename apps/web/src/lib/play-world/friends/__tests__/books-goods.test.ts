@@ -2,7 +2,7 @@
 // 63차 친구 책 · 빛조각 · 굿즈 뼈대 + 걷기 셈(섬 6까지 가면 빛조각 · 굿즈 얼마)
 import { beforeEach, describe, expect, it } from 'vitest'
 import { BOOK_PAGES, bookFinished, canTurn, joinedLevels, makeBook, passPage, pickOnPage, questionPages, readBooks } from '../books'
-import { BAG_SLOTS, buy, cabinShelves, earnedShards, goodsCatalog, heldShards, place, readGoods, shopShelf, SHOP_SIZE, toggleBag, walkTo } from '../goods'
+import { BAG_SLOTS, buy, cabinShelves, earnedShards, goodsCatalog, heldShards, place, readGoods, shopShelf, SHOP_SIZE, toggleBag, walkTo, DEFAULT_WALK } from '../goods'
 import { ROSTER } from '../roster'
 
 class Mem { m = new Map<string, string>(); getItem(k: string) { return this.m.get(k) ?? null } setItem(k: string, v: string) { this.m.set(k, v) } }
@@ -47,7 +47,7 @@ describe('friend book', () => {
 
 describe('light shards and goods', () => {
   it('shards only from achievements (§3 values)', () => {
-    expect(earnedShards({ unitsDone: 1, reviewDays: 1, booksDone: 1, promotionsPassed: 1 })).toBe(3 + 2 + 10 + 15)
+    expect(earnedShards({ unitsDone: 1, reviewDays: 1, booksDone: 1, promotionsPassed: 1 })).toBe(2 + 1 + 5 + 10)
     expect(earnedShards({ unitsDone: -4, reviewDays: NaN, booksDone: 0, promotionsPassed: 0 })).toBe(0)
   })
   it('catalog: island 1 first batch is 48; all six islands', () => {
@@ -83,19 +83,31 @@ describe('light shards and goods', () => {
   })
 })
 
-describe('walk: going to island 6', () => {
-  it('island 6 entry (25 levels done): shard and goods totals', () => {
-    const r = walkTo(25, ROSTER)
-    // 유닛 150 × 3 + 복습 749일 × 2 + 책 25 × 10 + 승급 25 × 15
-    expect(r.earned).toBe(450 + 1498 + 250 + 375)
-    console.info('walk island 6', JSON.stringify(r))
-    expect(r.owned).toBeGreaterThan(0)
+describe('walk: finishing island 6 (64차 빛조각 값 · 읽은 양 · 시간 · 들어온 날은 셈에 없다)', () => {
+  const show = (name: string, r: ReturnType<typeof walkTo>) => console.info(`walk island 6 end · ${name}`, JSON.stringify({ earned: r.earned, spent: r.spent, held: r.held, owned: r.owned, unlocked: r.unlocked, share: Math.round(r.ownedShare * 1000) / 10, byKind: r.byKind }))
+  it('daily review recall: owns 60–70% of the goods unlocked by then', () => {
+    const r = walkTo(30, ROSTER)
+    show('daily review', r)
+    // 유닛 180 × 2 + 복습 899일 × 1 + 책 30 × 5 + 승급 29 × 10
+    expect(r.earned).toBe(360 + 899 + 150 + 290)
+    expect(r.ownedShare).toBeGreaterThanOrEqual(0.6)
+    expect(r.ownedShare).toBeLessThanOrEqual(0.7)
     expect(r.held).toBeGreaterThanOrEqual(0)
     expect(r.byKind['big-figure'] ?? 0).toBeGreaterThan(0)
   })
-  it('without daily review recall, island 6 entry', () => {
-    const r = walkTo(25, ROSTER, { unitsPerLevel: 6, daysPerUnit: 5, reviewShare: 0 })
-    console.info('walk island 6 no review', JSON.stringify(r))
-    expect(r.earned).toBe(450 + 250 + 375)
+  it('review every other day: in between', () => {
+    const daily = walkTo(30, ROSTER), none = walkTo(30, ROSTER, { ...DEFAULT_WALK, reviewShare: 0 }), r = walkTo(30, ROSTER, { ...DEFAULT_WALK, reviewShare: 0.5 })
+    show('every other day', r)
+    expect(r.ownedShare).toBeGreaterThan(none.ownedShare)
+    expect(r.ownedShare).toBeLessThan(daily.ownedShare)
+    expect(r.ownedShare).toBeGreaterThanOrEqual(0.4)
+    expect(r.ownedShare).toBeLessThanOrEqual(0.55)
+  })
+  it('no review recall: about 30%', () => {
+    const r = walkTo(30, ROSTER, { ...DEFAULT_WALK, reviewShare: 0 })
+    show('no review', r)
+    expect(r.earned).toBe(360 + 150 + 290)
+    expect(r.ownedShare).toBeGreaterThanOrEqual(0.25)
+    expect(r.ownedShare).toBeLessThanOrEqual(0.35)
   })
 })

@@ -307,8 +307,10 @@ export interface MarketGood {
   price: number
   /** 연 뒤에 듣고 읽는 영어 */
   english: string
-  /** 뜻(누르면 보인다) */
+  /** 뜻(보호자 자료 · 아이 화면에는 보이지 않는다) */
   korean: string
+  /** 아이 화면에 보이는 상품 이름 */
+  en: string
 }
 
 /** 그림책 「부엉이의 작은 장터」 — 한 쪽에 한 문장. 값은 뒤로 갈수록 오른다(보통 학습자로 한 쪽에 며칠~한 달) */
@@ -337,10 +339,10 @@ const LESSONS: readonly (readonly [number, string, string, string])[] = [
 ]
 
 export const STORY_PAGES: readonly MarketGood[] = STORY.map(([price, english, korean], index) => ({
-  id: `story-${index + 1}`, kind: 'page' as const, step: index + 1, name: `그림책 ${index + 1}쪽`, price, english, korean,
+  id: `story-${index + 1}`, kind: 'page' as const, step: index + 1, name: `그림책 ${index + 1}쪽`, en: `Story page ${index + 1}`, price, english, korean,
 }))
 export const TRICK_LESSONS: readonly MarketGood[] = LESSONS.map(([price, title, english, korean], index) => ({
-  id: `lesson-${index + 1}`, kind: 'lesson' as const, step: index + 1, name: `문장 수업: ${title}`, price, english, korean,
+  id: `lesson-${index + 1}`, kind: 'lesson' as const, step: index + 1, name: `문장 수업: ${title}`, en: `Lesson: ${english}`, price, english, korean,
 }))
 export const MARKET_GOODS: readonly MarketGood[] = [...STORY_PAGES, ...TRICK_LESSONS]
 export const GOOD_KINDS: readonly GoodKind[] = ['page', 'lesson']
@@ -885,7 +887,8 @@ export function cleanMarket(saved: unknown): MarketState {
 
 /** 장부 한 줄: scope 가 week 면 이번 주 값, total 이면 시점 기록이 없어 「지금까지」 값 */
 export type LedgerScope = 'week' | 'total'
-export interface LedgerLine { key: string; label: string; amount: number; scope: LedgerScope }
+/** label: 한국어(보호자) · en: 아이 화면 */
+export interface LedgerLine { key: string; label: string; en: string; amount: number; scope: LedgerScope }
 export interface CoinLedger { income: LedgerLine[]; spend: LedgerLine[] }
 
 export interface LedgerInput {
@@ -942,25 +945,25 @@ export function coinLedger(input: LedgerInput, rules: { play: number; word: numb
   const playsWeek = Math.min(nonNeg(input.playsWeek), playsTotal)
   const daysWeek = Math.min(nonNeg(input.daysWeek), daysTotal)
   const income: LedgerLine[] = [
-    { key: 'plays', label: '놀이', amount: playsWeek * rules.play, scope: 'week' },
-    { key: 'days', label: '논 날', amount: daysWeek * rules.day, scope: 'week' },
-    { key: 'before', label: '지난주까지 놀이·논 날', amount: (playsTotal - playsWeek) * rules.play + (daysTotal - daysWeek) * rules.day, scope: 'total' },
-    { key: 'words', label: '기억한 낱말', amount: nonNeg(input.wordsTotal) * rules.word, scope: 'total' },
-    { key: 'market', label: '장터 판매', amount: nonNeg(input.marketTotal), scope: 'total' },
-    { key: 'orders', label: '부엉이 주문서', amount: nonNeg(input.orderTotal ?? 0), scope: 'total' },
-    { key: 'events', label: '이벤트 보상', amount: nonNeg(input.eventTotal), scope: 'total' },
-    { key: 'harvest', label: '정원 수확', amount: nonNeg(input.gardenEarned ?? 0), scope: 'total' },
+    { key: 'plays', label: '놀이', en: 'Play', amount: playsWeek * rules.play, scope: 'week' },
+    { key: 'days', label: '논 날', en: 'Play days', amount: daysWeek * rules.day, scope: 'week' },
+    { key: 'before', label: '지난주까지 놀이·논 날', en: 'Play and days before', amount: (playsTotal - playsWeek) * rules.play + (daysTotal - daysWeek) * rules.day, scope: 'total' },
+    { key: 'words', label: '기억한 낱말', en: 'Words you know', amount: nonNeg(input.wordsTotal) * rules.word, scope: 'total' },
+    { key: 'market', label: '장터 판매', en: 'Market sales', amount: nonNeg(input.marketTotal), scope: 'total' },
+    { key: 'orders', label: '부엉이 주문서', en: 'Owl orders', amount: nonNeg(input.orderTotal ?? 0), scope: 'total' },
+    { key: 'events', label: '이벤트 보상', en: 'Event gifts', amount: nonNeg(input.eventTotal), scope: 'total' },
+    { key: 'harvest', label: '정원 수확', en: 'Garden harvest', amount: nonNeg(input.gardenEarned ?? 0), scope: 'total' },
   ]
   const spend: LedgerLine[] = [
-    { key: 'care', label: '돌봄', amount: careWeek, scope: 'week' },
-    { key: 'care-before', label: '지난주까지 돌봄', amount: careAll - careWeek, scope: 'total' },
-    { key: 'decor', label: '꾸미기', amount: nonNeg(input.decorTotal), scope: 'total' },
-    { key: 'home', label: '집', amount: nonNeg(input.homeTotal), scope: 'total' },
-    { key: 'garden', label: '정원', amount: nonNeg(input.gardenTotal), scope: 'total' },
-    { key: 'goods', label: '배움 가게', amount: nonNeg(input.goodsTotal ?? 0), scope: 'total' },
+    { key: 'care', label: '돌봄', en: 'Buddy care', amount: careWeek, scope: 'week' },
+    { key: 'care-before', label: '지난주까지 돌봄', en: 'Buddy care before', amount: careAll - careWeek, scope: 'total' },
+    { key: 'decor', label: '꾸미기', en: 'Decorations', amount: nonNeg(input.decorTotal), scope: 'total' },
+    { key: 'home', label: '집', en: 'Home', amount: nonNeg(input.homeTotal), scope: 'total' },
+    { key: 'garden', label: '정원', en: 'Garden', amount: nonNeg(input.gardenTotal), scope: 'total' },
+    { key: 'goods', label: '배움 가게', en: 'Learning shop', amount: nonNeg(input.goodsTotal ?? 0), scope: 'total' },
   ]
   const short = spend.reduce((sum, line) => sum + line.amount, 0) - income.reduce((sum, line) => sum + line.amount, 0)
-  if (short > 0) income.push({ key: 'floor', label: '0에서 멈춘 금화', amount: short, scope: 'total' })
+  if (short > 0) income.push({ key: 'floor', label: '0에서 멈춘 금화', en: 'Coins kept at zero', amount: short, scope: 'total' })
   return { income, spend }
 }
 
@@ -1058,10 +1061,10 @@ export function ledgerByScope(ledger: CoinLedger, scope: LedgerScope): ScaledLin
 /** 부엉이 인사 — 시각(0~23)은 주입 */
 export function owlGreeting(hour: number): string {
   const h = ((Math.floor(hour) % 24) + 24) % 24
-  if (h >= 5 && h < 11) return '좋은 아침이에요! 아침 이슬 맺힌 꽃이 제일 예뻐요.'
-  if (h >= 11 && h < 17) return '어서 와요! 오늘 장터는 햇살이 가득해요.'
-  if (h >= 17 && h < 21) return '저녁 장터에 온 걸 환영해요. 노을빛 물건을 골라 봐요.'
-  return '밤 부엉이 장터예요. 조용히 둘러봐요, 호-호.'
+  if (h >= 5 && h < 11) return 'Good morning! Flowers with morning dew are the prettiest.'
+  if (h >= 11 && h < 17) return 'Welcome! The market is full of sunshine today.'
+  if (h >= 17 && h < 21) return 'Welcome to the evening market. Pick something sunset-colored!'
+  return 'This is the night owl market. Look around quietly. Hoo-hoo!'
 }
 
 /**

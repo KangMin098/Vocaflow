@@ -21,7 +21,7 @@ describe('museum', () => {
     expect(m.donated).toBe(10)
     expect(m.fading).toBe(0)
     expect(m.halls[0].complete).toBe(true)
-    expect(m.halls[0].plaque).toContain('동물관')
+    expect(m.halls[0].plaque).toContain('Animals Hall')
     expect(m.halls[1].filled).toBe(2)
     // bear·bird… 를 순서대로 「기증」 표시하지 않는다(안다는 증거가 없다) — 빈 칸도 실루엣 낱말 없이
     expect(m.halls.flatMap(h => h.slots).every(s => s.word === '')).toBe(true)

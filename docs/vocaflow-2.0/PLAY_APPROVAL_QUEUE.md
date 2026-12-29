@@ -578,6 +578,38 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
 - 결과(같은 날): 적용은 두 파일 가운데 아직 없는 행만(파일의 `where not exists` 와 같은 결과) — b120 뒤 코스 완료 120행 · 단원 확인 +6, b155 뒤 155행 · 단원 확인 +7. 브라우저로 푼 것: 레벨 4 승급 5/5 · 레벨 5 승급 1차 2/5(걷기 도구 잘못) · 2차 5/5. 끔 걷기에서 검사62-섬1 이 브라우저로 단원 확인과 레벨 1 승급(5/5)을 남겼다. 지우기 0.
 
+## 32. 64차 — 책 완독 별 얼리기(검수 03 · 2026-12-29 · 상시 승인 · 함수 바꾸기만 · 지우기 0 · DROP 0)
+
+- 대상: 개발 프로젝트 함수 3 — 새 helper `public.play_book_stars(uuid,uuid)`(완독 시각 < 2026-12-29T00:00:00+09:00 만 센다 · 그 전 규칙 그대로) · `kids_rewards_write`(md5 ed6cc7bf…) · `play_rewards_write`(md5 a9eb675b…)의 구매 분기 옛 책 별 집계식 한 줄을 helper 호출로(동적 replace · 한 번만 맞을 때만 · 아니면 예외로 전체 되돌림).
+- 영향: 그 시각부터의 완독은 별 0. 기록 행은 그대로(보고용). 적용 전 확인: 그 시각 뒤 완독 2행 = 검사 아이 b6d30f39-… 한 아이 · 산 물건 0 → 잔액이 쓴 별보다 작아지는 아이 0.
+- 파일: `scripts/db/r64-book-stars-freeze/up.sql` sha256 `ad3dba88f1def03edd96d6874b8e907f25a650cada50d584aee532ebf6734aca` · 되돌리기 `down.sql` sha256 `ba9981c134f29edc71ae759c0d414bb21c74d6366b1757c0b6c53b5f53bd211e`(helper 호출 → 옛 집계식 · helper 는 남김).
+- 결과(같은 날): apply_migration `r64_book_stars_freeze`(up.sql 본문 · BEGIN/COMMIT 빼고) 성공. 뒤 md5(prosrc): kids_rewards_write `1829f1e8188619e70e0c1af4fd1103fe` · play_rewards_write `75b9981695ddbbf85e209677524f822d` · play_book_stars `0527593cb93b1bd62bf9544c27b169e4`. 두 함수 모두 helper 호출 1 · 옛 집계식 0. 지우기 0.
+
+## 64차 4A — 섬 여는 영상 · 효과 · 주인공 둘째 자세 판 · 큰 피규어 돌려 보기를 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
+
+- 버킷 `play-story-anim`(공개 · mp4 · 10 MB) 앞머리 `island-open/v1/` — 섬 여는 영상 6(`isl1~6.mp4`, 8초 · 주인공 없음).
+- 버킷 `book-reader-assets`(공개 · webp/jpeg · 5 MB) 앞머리 `play-motion/v1/` — `island-open/isl1~6.jpg`(영상 첫 정지 그림 6) · `fx/<이름>.webp`(효과 판 12) · `anime/hero2/<벌>.webp`(둘째 자세 판 12) · `goods/pip-scene-spin.webp` · `goods/tug-scene-spin.webp`(큰 피규어 여덟 장 이은 판 2 — 앞의 48 굿즈 그림은 D2 가 이미 public 에 넣어 다시 올리지 않음).
+- 개수 38 · 크기 37,429,292 바이트(약 35.7 MB) · 목록 `apps/web/src/lib/play-world/motion/media-r64.json` sha256 `b9ac0ebe7dadfdc8854197e5474340c6685fab0490989820819e0d61929ef6e2` · 실행 `scripts/play/r64-media.mjs plan|upload`.
+- 앱은 PLAY_FRIENDS === '1' 일 때만 읽는다. 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 38 / 38 올림 · 실패 0 · 37,429,292 바이트. 지우기 0.
+
+## 64차 4B — 선실 · 항구 가게 배경과 소품, Ren 말벗 판을 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
+
+- 버킷 `book-reader-assets`(공개 · webp · 5 MB) 앞머리 `play-motion/v1/` — `goods-room/flat-cabin1~3.webp` · `goods-room/flat-harbor-shop.webp`(배경 4) · `goods-room/items/<이름>.webp`(소품 51 — deco 18 · item 6 · prop 27, 원본 `art-src/game/anime-world/items` 이 public 에 없어 올린다) · `anime/friend/ren-a.webp` · `ren-b.webp`(63차 30 에서 빠진 Ren 판 2 — public 의 것 그대로).
+- 개수 57 · 크기 11,335,432 바이트(약 10.8 MB) · 목록 `apps/web/src/lib/play-world/friends/goods-art.json` sha256 `a18ddb8ddcfb23132c2a8b00aeaee1be9706aa1f7ad27b26e7dfd95a3d8f631b` · `motion-bundle.json`(Ren 두 줄 더함) sha256 `81d5a6742554209eeb0a968e6a182d2f5b2d79ae2504bc6bba79bdf6c2f2a151` · 실행 `scripts/play/r64-goods-art.mjs plan|upload`.
+- 낱말 그림 503 · 친구 눈 감은 60 · 섬 4~6 이야기 쪽 595 는 D1 · D3 가 이미 public 에 넣어 올리지 않는다(그 자리 그대로 읽음).
+- 앱은 PLAY_FRIENDS === '1' 일 때만 읽는다. 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 57 / 57 올림 · 실패 0 · 11,335,432 바이트. 지우기 0.
+
+## 64차 5 브라우저 걷기 — 새 검사 아이 검사64-섬1 을 섬 1 마지막 코스 앞까지 당기기 (2026-12-29 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 보호자 검사 계정의 새 아이 `검사64-섬1`(36b833d3-14f9-46b6-a503-857c9d6bf34a, 걷기 화면의 「프로필 만들기」로 만든 1행) 한 아이만. 다른 아이 · 다른 표는 건드리지 않는다.
+- 파일: `docs/vocaflow-2.0/play-approval/r64-walk/advance-154-promo.sql` sha256 `435306984e7a40937823a173ba140c96439b8146ebd90c2681b0291639a193d9` — 62차 `advance-154.sql`(대장 29)의 아이 id 만 바꾼 것 ① 오늘(KST) 마친 코스 행 completed_at 을 2026-01-01+ordinal 일로 옮김 ② 섬 1 코스 ordinal 0..153 가운데 없는 행 ③ 없는 단원 확인 통과 행(5/5) + ④ 레벨 1~4 승급 통과 행(`play_assessment_receipts` · 5/5 · 검사62-섬1b 가 브라우저로 낸 답과 같음) 가운데 없는 것. 레벨 5 승급 · 섬 마침 · 섬 2 첫 코스는 브라우저로 걷는다.
+- 왜: 개발 서버가 다른 작업의 HMR 로 한 화면 컴파일에 수 분씩 걸려 154 코스 · 승급 4 를 브라우저로 걷기 어렵다.
+- 되돌리기: 이 아이의 행만 지우면 된다(`child_id = '36b833d3-…'` 의 kids_curriculum_progress · kids_curriculum_quiz_receipts · play_assessment_receipts). 지우기라 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): `scripts/db/apply-approved-sql.mjs`(sha 대조 · 관리 API)로 적용. 뒤 이 아이 코스 완료 154행 · 단원 확인 30행 · 승급 통과 4행(레벨 1~4). 지우기 0. 섬 1 첫 코스(ordinal 0)는 그 전에 브라우저로 열었으나 개발 서버가 코스 화면을 6분 넘게 띄우지 못해 걷지 못했다.
+- 덧붙임(같은 날 · 같은 아이 · 고치기만): 브라우저로 마지막 코스(ordinal 154)를 마친 뒤 하루 한 번 제약으로 단원 확인 · 레벨 5 승급을 이어 걷지 못해, 오늘 마친 행의 날짜만 옮긴다 — `play-approval/r64-walk/shift-today.sql` sha256 `0c6014442914a00703145829cb2f2444c87fd4abf2c324efa10997061a77f868`(위 파일의 ① 과 같은 한 문장). 되돌리기: 그 행의 completed_at 을 오늘로 되돌리면 된다(지우기 없음).
+- 결과(같은 날): shift-today 적용 · 1행 날짜 옮김 · 지우기 0.
 
 ## 말벗 움직임 그림 — 2026-12-29 · 했다
 
@@ -589,3 +621,193 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - book-reader-assets의 play-motion/v1/island-close/isl{1…6}.jpg와 play-motion/v1/island-sail/sail{1…5}.jpg는 첫 정지 그림 11장, 4,373,945바이트다.
 - 공개 주소에서 22개를 읽어 원본과 SHA-256 및 형식을 대조했다. 작업 폴더 _sail29/islands.json 목록 SHA-256은 087237c49789e4d02f9877f515dcaecd8aae203c47bac64ffa1eab28e874164e다.
 - 앱은 말벗 장면에서만 읽는다. 복구할 때는 장면 연결을 되돌린다. SQL 쓰기, 버킷 변경, 덮어쓰기, 삭제는 없었다.
+
+### Codex 움직임 · 개발 Storage 5개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `video/play-motion/codex-motion/f80002971b9ee7c1/anime-first-pick.mp4`
+- `video/play-motion/codex-motion/f99c597bafb35862/anime-friend.mp4`
+- `video/play-motion/codex-motion/f61d42f28ce562ac/anime-grow.mp4`
+- `video/play-motion/codex-motion/b228d28fbd4fdeaa/grow-friend.mp4`
+- `video/play-motion/codex-motion/3a25b71fe30c9547/hero1-grow.mp4`
+
+### Codex 움직임 · 개발 Storage 1개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `video/play-motion/codex-motion/cebebb054355ddbd/story-isl1-close.mp4`
+
+### Codex 움직임 · 개발 Storage 59개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `book-reader-assets/play-motion/codex-motion/795dd797afee9951/bim-a.webp`
+- `book-reader-assets/play-motion/codex-motion/05e51bc833ff703b/bim-b.webp`
+- `book-reader-assets/play-motion/codex-motion/80210a0356aa1f73/bix-a.webp`
+- `book-reader-assets/play-motion/codex-motion/07e39899932f6ffa/bix-b.webp`
+- `book-reader-assets/play-motion/codex-motion/993d9768782463d1/dov-a.webp`
+- `book-reader-assets/play-motion/codex-motion/b133208138a6c40e/dov-b.webp`
+- `book-reader-assets/play-motion/codex-motion/164d58243d6f1208/fen-a.webp`
+- `book-reader-assets/play-motion/codex-motion/d0f899337e7bcce4/fen-b.webp`
+- `book-reader-assets/play-motion/codex-motion/da1b7155a7160467/fub-a.webp`
+- `book-reader-assets/play-motion/codex-motion/7832f2f9a2b61e68/fub-b.webp`
+- `book-reader-assets/play-motion/codex-motion/7819930b7fb14f45/gav-a.webp`
+- `book-reader-assets/play-motion/codex-motion/f099f14b3a9dc8ad/gub-a.webp`
+- `book-reader-assets/play-motion/codex-motion/6241ef3a4c1f6e11/gub-b.webp`
+- `book-reader-assets/play-motion/codex-motion/5c0bbfc677c5ea10/gus-keeper.webp`
+- `book-reader-assets/play-motion/codex-motion/b6b3dfb0f581423d/hev-a.webp`
+- `book-reader-assets/play-motion/codex-motion/0db8fcef3731bfbf/hev-b.webp`
+- `book-reader-assets/play-motion/codex-motion/2a822b90c43f1c26/hum-keeper.webp`
+- `book-reader-assets/play-motion/codex-motion/18f6c23be5ceccf2/jot-a.webp`
+- `book-reader-assets/play-motion/codex-motion/7a2ab33698b27c48/jot-b.webp`
+- `book-reader-assets/play-motion/codex-motion/ed6119227fa8f0ae/kol-a.webp`
+- `book-reader-assets/play-motion/codex-motion/c42be80ff763085e/kol-b.webp`
+- `book-reader-assets/play-motion/codex-motion/f902316bdde5aaee/lod-a.webp`
+- `book-reader-assets/play-motion/codex-motion/2d13aaed54928a5d/lod-b.webp`
+- `book-reader-assets/play-motion/codex-motion/60becdc4c79d0d0c/lok-keeper.webp`
+- `book-reader-assets/play-motion/codex-motion/026b7350d86eedbb/lum-a.webp`
+- `book-reader-assets/play-motion/codex-motion/2b6e01c546a80eb1/mip-a.webp`
+- `book-reader-assets/play-motion/codex-motion/8db5f51a3afc86fb/mip-b.webp`
+- `book-reader-assets/play-motion/codex-motion/d8422609db97fdc2/mox-a.webp`
+- `book-reader-assets/play-motion/codex-motion/2738dbfb500bddc7/mox-b.webp`
+- `book-reader-assets/play-motion/codex-motion/d1ce01a722a6af8d/mub-a.webp`
+- `book-reader-assets/play-motion/codex-motion/28f7ac8a12e6fe30/mub-b.webp`
+- `book-reader-assets/play-motion/codex-motion/f25564501950a9f7/nok-a.webp`
+- `book-reader-assets/play-motion/codex-motion/b1f7606fb90f1c21/nok-b.webp`
+- `book-reader-assets/play-motion/codex-motion/7d3697c598fd7d34/pem-keeper.webp`
+- `book-reader-assets/play-motion/codex-motion/246ea22bd0401fb1/pip-a.webp`
+- `book-reader-assets/play-motion/codex-motion/df1b7de7c52b8b73/pip-b.webp`
+- `book-reader-assets/play-motion/codex-motion/54f4f245d627c212/ren-a.webp`
+- `book-reader-assets/play-motion/codex-motion/9d0deb9bea892593/rok-a.webp`
+- `book-reader-assets/play-motion/codex-motion/47c96e415c2e6831/rok-b.webp`
+- `book-reader-assets/play-motion/codex-motion/7f6734183526ac3c/rup-a.webp`
+- `book-reader-assets/play-motion/codex-motion/a4127cc4f5c9378d/rup-b.webp`
+- `book-reader-assets/play-motion/codex-motion/4e6327749223ecd1/tam-keeper.webp`
+- `book-reader-assets/play-motion/codex-motion/317de573a589b891/tav-a.webp`
+- `book-reader-assets/play-motion/codex-motion/2e32cfb2e471492a/tav-b.webp`
+- `book-reader-assets/play-motion/codex-motion/ca0142df25d5e68d/teb-a.webp`
+- `book-reader-assets/play-motion/codex-motion/31442e8eac107256/teb-b.webp`
+- `book-reader-assets/play-motion/codex-motion/18499068156df409/tob-a.webp`
+- `book-reader-assets/play-motion/codex-motion/2f3ebdade59d0c6f/tug-a.webp`
+- `book-reader-assets/play-motion/codex-motion/f283f308279f2d9c/tug-b.webp`
+- `book-reader-assets/play-motion/codex-motion/afa7e3bb8041a940/vox-a.webp`
+- `book-reader-assets/play-motion/codex-motion/0986c9fe5d5a6778/vun-a.webp`
+- `book-reader-assets/play-motion/codex-motion/1bf799145c090cc9/vun-b.webp`
+- `book-reader-assets/play-motion/codex-motion/d212d46616631e06/wem-a.webp`
+- `book-reader-assets/play-motion/codex-motion/dccedbaca1135327/wen-keeper.webp`
+- `book-reader-assets/play-motion/codex-motion/177bd888a9210fd7/wim-a.webp`
+- `book-reader-assets/play-motion/codex-motion/982773310819e060/zig-a.webp`
+- `book-reader-assets/play-motion/codex-motion/acad1cd0da027687/zig-b.webp`
+- `book-reader-assets/play-motion/codex-motion/a7c7ae66d065ed5e/zin-keeper.webp`
+- `book-reader-assets/play-motion/codex-motion/884963c918ecbd54/zun-a.webp`
+
+### Codex 움직임 · 개발 Storage 1개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `video/play-motion/codex-motion/4045e346fdb0b712/anime-words.mp4`
+
+### Codex 움직임 · 개발 Storage 1개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `video/play-motion/codex-motion/d5f73e83b1fd67e7/hero-moves.mp4`
+
+### Codex 움직임 · 개발 Storage 2개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `video/play-motion/codex-motion/bcd4333af5b9b378/friend-two-ways.mp4`
+- `video/play-motion/codex-motion/82f70e5ee485d3eb/friends-isl1.mp4`
+
+### Codex 움직임 · 개발 Storage 1개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `book-reader-assets/play-motion/codex-motion/50b70fa3110cb885/zun-b.webp`
+
+### Codex 움직임 · 개발 Storage 54개 업로드 완료
+
+새 경로에 썼고 다시 받아 SHA-256을 확인했다. DB 행 변경은 없다.
+
+- `video/play-motion/codex-motion/e44cec04a66a6931/story/isl1-l1.mp4`
+- `video/play-motion/codex-motion/fab3e4f19b82e0c4/story/isl1-l3.mp4`
+- `video/play-motion/codex-motion/0674b17fe9bf8628/story/isl1-l4.mp4`
+- `video/play-motion/codex-motion/ee5721e5893edcf3/story/isl1-close.mp4`
+- `video/play-motion/codex-motion/57062309641b0cdc/story/isl2-l1.mp4`
+- `video/play-motion/codex-motion/9f57195892171e12/story/isl2-l2.mp4`
+- `video/play-motion/codex-motion/89b807a9f082c07c/story/isl2-l3.mp4`
+- `video/play-motion/codex-motion/2f2b150b0141b924/story/isl2-l4.mp4`
+- `video/play-motion/codex-motion/1d621883052b1e2e/story/isl2-l5.mp4`
+- `video/play-motion/codex-motion/f722ef8ca28379e9/story/isl3-l1.mp4`
+- `video/play-motion/codex-motion/78e7021f6b3f64b2/story/isl3-l3.mp4`
+- `video/play-motion/codex-motion/a69fd5a60201d3a9/story/isl3-l4.mp4`
+- `video/play-motion/codex-motion/9bf7078f9a36d903/story/isl3-l5.mp4`
+- `video/play-motion/codex-motion/829df6998b119e83/story/isl4-l1.mp4`
+- `video/play-motion/codex-motion/e1364c6120170b3b/story/isl4-l2.mp4`
+- `video/play-motion/codex-motion/9629f2df265f0b80/story/isl4-l4.mp4`
+- `video/play-motion/codex-motion/d420cbd3d96b7587/story/isl4-l5.mp4`
+- `book-reader-assets/play-motion/codex-motion/af1e9a44a57c62d5/tob-b.webp`
+- `video/play-motion/codex-motion/f4033eabab11e916/story/isl5-l1.mp4`
+- `video/play-motion/codex-motion/e8fb4bafe85a81e9/story/isl5-l2.mp4`
+- `video/play-motion/codex-motion/eefffa141a5936f1/story/isl5-l3.mp4`
+- `video/play-motion/codex-motion/def5d27f8a212e12/story/isl5-l4.mp4`
+- `video/play-motion/codex-motion/acc853d24b5b6969/story/isl6-l5.mp4`
+- `book-reader-assets/play-motion/codex-motion/30c20fd96ded1f7c/wem-b.webp`
+- `video/play-motion/codex-motion/8a18c08ae66c3af8/story/isl1-open.mp4`
+- `video/play-motion/codex-motion/73e222552cb9ce42/story/isl1-open-ari3.mp4`
+- `video/play-motion/codex-motion/7302e852e4dead0a/story/isl1-l2.mp4`
+- `video/play-motion/codex-motion/6fe49a76b371a131/story/isl1-l5.mp4`
+- `video/play-motion/codex-motion/9ab8b2c3617f42c4/story/isl2-open.mp4`
+- `video/play-motion/codex-motion/a24a65afe86056f1/story/isl2-open-ari3.mp4`
+- `video/play-motion/codex-motion/cb71e10e3a45a8a4/story/isl2-close.mp4`
+- `video/play-motion/codex-motion/2c186a2e9eb60e77/story/isl3-open.mp4`
+- `video/play-motion/codex-motion/505346e7f94039cd/story/isl3-open-ari3.mp4`
+- `video/play-motion/codex-motion/5a27d23977529086/story/isl3-l2.mp4`
+- `video/play-motion/codex-motion/2e4ddde10095d10c/story/isl3-close.mp4`
+- `video/play-motion/codex-motion/93cb946e763d0f4f/story/isl4-open.mp4`
+- `video/play-motion/codex-motion/796684254ca81aab/story/isl4-open-ari3.mp4`
+- `video/play-motion/codex-motion/d1945a3b3ddce4e4/story/isl4-l3.mp4`
+- `video/play-motion/codex-motion/1afdd464cb1f519d/story/isl4-close.mp4`
+- `video/play-motion/codex-motion/7e4af3e4a85a56cc/story/isl5-l5.mp4`
+- `video/play-motion/codex-motion/dc04569fbc0c0baf/story/isl5-open.mp4`
+- `video/play-motion/codex-motion/e1300898bb190551/story/isl5-open-ari3.mp4`
+- `video/play-motion/codex-motion/621a88f96ac7c62d/story/isl5-close.mp4`
+- `video/play-motion/codex-motion/ce6c632b9c958c82/story/isl6-l1.mp4`
+- `video/play-motion/codex-motion/f6d7aaee22f97ab1/story/isl6-l2.mp4`
+- `video/play-motion/codex-motion/183503466a009dd9/story/isl6-l3.mp4`
+- `video/play-motion/codex-motion/af973a0c3e4ff689/story/isl6-l4.mp4`
+- `video/play-motion/codex-motion/29bb97b12e3011ba/story/isl6-l5.mp4`
+- `video/play-motion/codex-motion/e5fdb8c2d5ec27a0/home-life-isl1.mp4`
+- `video/play-motion/codex-motion/031dda6e3796a4e0/goods-moves.mp4`
+- `video/play-motion/codex-motion/d80bcf5e07028638/story/isl6-open.mp4`
+- `video/play-motion/codex-motion/03af628054fda006/story/isl6-open-ari3.mp4`
+- `video/play-motion/codex-motion/601779b19e24c72e/story/isl6-close.mp4`
+- `video/play-motion/codex-motion/e1cc52fbcca8c59a/book-open-done.mp4`
+
+최종 검수 대상은 영상 61편과 WebP 62개다. 섬 6 다섯째 만남은 `29bb97b12e3011ba/story/isl6-l5.mp4`를 쓴다. 앞서 올린 `acc853d24b5b6969/story/isl6-l5.mp4`는 비교용 이전 판이다. 검수 영상은 무음이다.
+
+### Codex 그림 · 등대지기/Hum 및 섬 2·3 굿즈 개발 Storage 납품
+
+했다: 등대지기 6명×5자세 및 Hum 4단계(새 그림 33장+기존 잠 원본 복사 1장), 섬 2·3 굿즈 각 30품목과 피규어 각 40방향을 제작·직접 검수하고 개발 Storage에 올렸다. 결과는 저장소 밖 play-codex-out/keepers-motion·goods-isl2·goods-isl3에 보존했다.
+
+개발 book-reader-assets의 최종 선택 이미지 300개(48+126+126)를 공개 GET으로 다시 받아 SHA-256·바이트 일치를 확인했다. 아래 경로는 덮어쓰기 없는 내용 해시 경로다.
+
+- 7개: book-reader-assets/play-motion/keepers-motion/tam/4b40abf1f6e1c9c22b2a065b45366d0e62dd156700f9359a9b70cf39e89fc945/
+- 7개: book-reader-assets/play-motion/keepers-motion/gus/31e533a94b1211309f8a333366a826760e62528f1b944d1fe99c3a7247e88773/
+- 7개: book-reader-assets/play-motion/keepers-motion/wen/b2f7eac6d79eef3bfe8d9af00686a19f06af45c8bee01b1af529219ab5bbd3b9/
+- 7개: book-reader-assets/play-motion/keepers-motion/lok/a5fe2838012934e057b00fd1a240f94658b5aefcd3a1f87c3185f3cab55b2972/
+- 7개: book-reader-assets/play-motion/keepers-motion/zin/e7f581b70b15a034dbfabb9110c6511835cabc46618363f5c7c77adcaa610ed6/
+- 7개: book-reader-assets/play-motion/keepers-motion/pem/05edb207dbb4f97ac12339e9b88dcb4a2fb0fbe6c9e067a1b1531244995c9c25/
+- 6개: book-reader-assets/play-motion/keepers-motion/hum/e44c217a0328fb2a27a6d5f03dab0e092b413a7e7fe3b2eda2973684d7c9cfa8/
+- 섬 2 126개: book-reader-assets/play-motion/goods-isl2/6177bd8cc2a6193e519c7fafcf094a0ac7dd62ad3a25046a9da3c4935a2b100a/
+- 섬 3 126개: book-reader-assets/play-motion/goods-isl3/d89a42d2551d236afa3cd197140ec457c4e8f88d1fbca53f08d8e6a5a26f7624/
+
+각 README와 generation/size/validation/storage-uploads.json에 생성 원본·측정·잔여 차이·업로드 증거를 기록했다. atlas는 낱장 RGBA와 대조했다. 굿즈 manifest 12개는 버킷의 application/json 거부로 로컬에만 보존했다. Hum 보정 전 6객체도 삭제하지 않고 보존하며 최종 사용 목록에서 제외했다. 새로 쓴 객체는 누적 306개이고 최종 선택은 300개다.
+
+품질 전체 통과가 아니다: 머리 ±3% 전량 확증, 무늬/장식 수·위치, 상품 회전의 물리적 일관성에 남은 차이가 있어 qualityApproved=false를 유지했다. 운영 스위치·발행 코스·DB 행은 바꾸지 않았다. b2와 추가 책 자세는 다른 실행의 제작을 보존했으며 이 세션의 산출물에 포함하지 않는다.
+
+검증: 이미지 크기·alpha·파일 해시 및 검수판 직접 확인. 문서만 main에 기록하므로 앱 시험·tsc는 실행하지 않았다. 원격 push·PR·Actions는 최신 LOCAL_FAST 지시에 따라 하지 않았다.
+
+묶음 끝 · 2026-12-29 20:20

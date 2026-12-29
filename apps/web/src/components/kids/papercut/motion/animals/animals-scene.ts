@@ -13,10 +13,13 @@ import type { SceneContext } from '../PixiStage'
 import sequences from './animals-sequences.json'
 import { makeAnimalsKit, type AnimalsArt } from './parts'
 import { animalArt, animalRig } from '../rig/animal-rig'
-import { grounded, groundPair, oneSheet } from '../world/ground'
+import { grounded, groundPair, oneSheet, wordUrl } from '../world/ground'
+import { pictureTexture } from '../picture'
 
 export const ANIMALS = ['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 'bear'] as const
 export type AnimalName = (typeof ANIMALS)[number]
+/** 나는 새는 날개를 편 그림, 앉는 가지는 앉은 새 그림에서 떼어 낸 가지(make-games.py) */
+const BIRD_FLY = '/kids/papercut/anime/item/prop-door-bird.webp', BIRD_BRANCH = '/kids/papercut/anime/game/branch.webp', BIRD_BRANCH_OF = 338
 /** 하늘과 들판은 날씨 무대의 그림을 같이 쓴다 */
 export type AnimalsAssets = { atlas: string; sky: string; field: string; pipSheet: string; pipSit: string; pipCheer: string }
 export const ANIMALS_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
@@ -32,7 +35,7 @@ export const hops = (k: number, n: number) => Math.abs(Math.sin(Math.PI * n * Ma
 
 export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: { assets: AnimalsAssets; animal: AnimalName; picture: string }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = grounded(input.assets), who = input.animal, urls = [A.atlas, A.sky, A.field, A.pipSheet, A.pipSit, A.pipCheer, input.picture, animalArt(input.animal)]
+  /* 새 그림의 동물은 한 장으로 그린 것이 온몸으로 움직인다(발끝이 원점) */ const drawn = wordUrl(input.animal), wings = drawn && input.animal === 'bird' ? BIRD_FLY : null, A = grounded(input.assets), who = input.animal, urls = [A.atlas, A.sky, A.field, A.pipSheet, A.pipSit, A.pipCheer, input.picture, ...(drawn ? [drawn] : [animalArt(input.animal)]), ...(wings ? [wings, BIRD_BRANCH] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(71), kit = makeAnimalsKit(PIXI, tex(A.atlas))
   const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field))
@@ -47,7 +50,8 @@ export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: {
 
   // ── 주인공 ──
   const H = who === 'mouse' ? 214 : who === 'bird' ? 250 : who === 'horse' || who === 'cow' ? 330 : 290
-  const actor = animalRig(PIXI, who, tex(animalArt(who)), H)
+  const whole = () => { const t = pictureTexture(PIXI, tex(drawn!), { src: drawn! }), view = new PIXI.Container(), s = new PIXI.Sprite(t), k = H / Math.max(t.width, t.height); s.anchor.set(0.5, 1); s.scale.set(k); view.addChild(s); return { view, height: t.height * k } }
+  const actor = drawn ? whole() : animalRig(PIXI, who, tex(animalArt(who)), H)
   const hero = new PIXI.Container(), body = actor.view, under = shadowAt(mid, 0, GROUND + 26, H * 0.32)
   hero.addChild(body); mid.addChild(hero); hero.visible = under.visible = false
   /** 땅에서 lift 만큼 떠 있는 모습. s = 멀고 가까움, r = 기울기, sq = 눌림(1 = 그대로) */
@@ -85,9 +89,12 @@ export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: {
       prop(back, 'tree', 640, GROUND + 6, 96)
       const seat = { x: 640 + 16 + H * 0.36, y: GROUND - 150 }
       // The new bird has separate feet/wings and no baked-in branch. Use the existing tree.
-      const fly = (x: number, y: number, k: number, r: number) => { hero.visible = true; under.visible = false; const f = Math.sin(k * 60); hero.position.set(x, y); hero.scale.set(1 + 0.05 * f, 1 - 0.09 * f); hero.rotation = r }
+      let flying: Sprite | null = null
+      if (wings) { flying = new PIXI.Sprite(tex(wings)); flying.anchor.set(0.5, 1); flying.scale.set((H * 1.05) / flying.texture.height); hero.addChild(flying); body.visible = false; const twig = new PIXI.Sprite(tex(BIRD_BRANCH)), k = H / BIRD_BRANCH_OF; twig.anchor.set(0.5, 1); twig.scale.set(k); put(back, twig, seat.x, seat.y) }
+      const perch = (on: boolean) => { if (flying) { flying.visible = !on; body.visible = on } }
+      const fly = (x: number, y: number, k: number, r: number) => { perch(false); if (flying && Math.abs(x - hero.x) > 0.5) flying.scale.x = Math.abs(flying.scale.x) * (x < hero.x ? -1 : 1); hero.visible = true; under.visible = false; const f = Math.sin(k * 60); hero.position.set(x, y); hero.scale.set(1 + 0.05 * f, 1 - 0.09 * f); hero.rotation = r }
       return { come: k => fly(lerp(-140, 1040, k), 330 - 130 * Math.sin(k * 1.7 * Math.PI) - 20 * Math.sin(k * 26), k, -0.16 * Math.cos(k * 1.7 * Math.PI)),
-        act: k => { const j = Math.min(1, k / 0.7), a = -0.35 * Math.PI + 1.5 * Math.PI * j; if (j < 1) { fly(lerp(1040 + 110 * (Math.cos(a) - Math.cos(-0.35 * Math.PI)), seat.x, j * j), lerp(330 - 130 * Math.sin(1.7 * Math.PI) - 110 * arc(j), seat.y, j * j), k, 0.1 * (1 - j)); return } const s = Math.sin(((k - 0.7) / 0.3) * Math.PI); hero.position.set(seat.x, seat.y); hero.rotation = 0; hero.scale.set(1 + 0.08 * s, 1 - 0.1 * s) } }
+        act: k => { const j = Math.min(1, k / 0.7), a = -0.35 * Math.PI + 1.5 * Math.PI * j; if (j < 1) { fly(lerp(1040 + 110 * (Math.cos(a) - Math.cos(-0.35 * Math.PI)), seat.x, j * j), lerp(330 - 130 * Math.sin(1.7 * Math.PI) - 110 * arc(j), seat.y, j * j), k, 0.1 * (1 - j)); return } const s = Math.sin(((k - 0.7) / 0.3) * Math.PI); perch(true); hero.position.set(seat.x, seat.y); hero.rotation = 0; hero.scale.set(1 + 0.08 * s, 1 - 0.1 * s) } }
     },
     fish: () => { // 연못에서 뛰어오른다. 왼쪽을 보는 그림이라 왼쪽으로 뛴다
       put(back, kit.sprite('pondBack'), 780, WATER); put(front, kit.sprite('pondFront'), 780, WATER); body.y = actor.height / 2

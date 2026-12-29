@@ -18,25 +18,25 @@
 // 채운 칸 수는 실제 기억 기록을 넘지 않는다(숙달을 지어내지 않는다). 성장에 산입하지 않는다. 시계·난수를 쓰지 않는다.
 import { WORD_GROUPS } from './word-groups'
 import { WORD_MILESTONES, type PlayGrowth, learnedCount } from './growth'
-import { SPECIMEN_COLORS, SPECIMEN_NUMBERS, SPECIMEN_TOPICS, topicName, topicWords, type SpecimenTopicId } from './museum-specimen'
+import { SPECIMEN_COLORS, SPECIMEN_NUMBERS, SPECIMEN_TOPICS, topicName, topicNameEn, topicWords, type SpecimenTopicId } from './museum-specimen'
 
 const GROUP = Object.fromEntries(WORD_GROUPS.map(group => [group.id, group.words])) as Record<string, readonly string[]>
 
-type ThemedHallDef = { id: string; name: string; words: readonly string[]; unlockAt: number }
+type ThemedHallDef = { id: string; en: string; name: string; words: readonly string[]; unlockAt: number }
 
 /** 주제 전시실. unlockAt: 이 수만큼 기증하면 열린다(첫 전시실은 처음부터). */
 export const MUSEUM_HALLS = [
-  { id: 'animal', name: '동물관', words: GROUP.animal, unlockAt: 0 },
-  { id: 'food', name: '음식관', words: [...GROUP.food, 'egg'], unlockAt: 3 },
-  { id: 'color', name: '색깔관', words: GROUP.color, unlockAt: 6 },
-  { id: 'action', name: '움직임관', words: [...GROUP.action, 'up', 'down'], unlockAt: 10 },
+  { id: 'animal', en: 'Animals Hall', name: '동물관', words: GROUP.animal, unlockAt: 0 },
+  { id: 'food', en: 'Food Hall', name: '음식관', words: [...GROUP.food, 'egg'], unlockAt: 3 },
+  { id: 'color', en: 'Colors Hall', name: '색깔관', words: GROUP.color, unlockAt: 6 },
+  { id: 'action', en: 'Actions Hall', name: '움직임관', words: [...GROUP.action, 'up', 'down'], unlockAt: 10 },
   // 마음관: 낱말 자료(words.ts EXPANSION_DEFINITIONS)에 뜻이 있는 마음·느낌 낱말만 쓴다.
-  { id: 'feeling', name: '마음관', words: ['happy', 'sad', 'hot', 'cold', 'big', 'small'], unlockAt: 14 },
-  { id: 'family', name: '가족관', words: [...GROUP.family, 'family'], unlockAt: 18 },
-  { id: 'body', name: '몸관', words: GROUP.body, unlockAt: 22 },
-  { id: 'number', name: '숫자관', words: GROUP.number, unlockAt: 28 },
-  { id: 'sky', name: '하늘·자연관', words: [...GROUP.sky, 'tree'], unlockAt: 34 },
-  { id: 'thing', name: '물건관', words: GROUP.thing, unlockAt: 40 },
+  { id: 'feeling', en: 'Feelings Hall', name: '마음관', words: ['happy', 'sad', 'hot', 'cold', 'big', 'small'], unlockAt: 14 },
+  { id: 'family', en: 'Family Hall', name: '가족관', words: [...GROUP.family, 'family'], unlockAt: 18 },
+  { id: 'body', en: 'Body Hall', name: '몸관', words: GROUP.body, unlockAt: 22 },
+  { id: 'number', en: 'Numbers Hall', name: '숫자관', words: GROUP.number, unlockAt: 28 },
+  { id: 'sky', en: 'Sky & Nature Hall', name: '하늘·자연관', words: [...GROUP.sky, 'tree'], unlockAt: 34 },
+  { id: 'thing', en: 'Things Hall', name: '물건관', words: GROUP.thing, unlockAt: 40 },
 ] as const satisfies readonly ThemedHallDef[]
 
 export type ThemedHallId = (typeof MUSEUM_HALLS)[number]['id']
@@ -59,10 +59,12 @@ const WORD_SHAPE = /^[a-z][a-z' -]*$/
 /** 표본실 이름: 대분류 이름 + 표본실(「때」는 뜻이 갈려 「날·시간」으로 부른다) */
 const WING_NAME_OVERRIDE: Partial<Record<SpecimenTopicId, string>> = { time: '날·시간 표본실' }
 export const MISC_WING_NAME = '여러 낱말관'
+/** 아이 화면에 쓰는 영어 이름(name 은 보호자·기록용 한국어) */
+export const MISC_WING_EN = 'Word Room'
 
 /** 분류 표본실: 분류표 차례대로, 주제 전시실 밖 낱말만(칸 수는 자료에서 센다). 낱말이 없는 분류는 표본실을 만들지 않는다. */
-export const TOPIC_WINGS: readonly { id: WingHallId; topic: SpecimenTopicId; name: string; words: readonly string[] }[] = SPECIMEN_TOPICS
-  .map(topic => ({ id: `wing-${topic.id}` as WingHallId, topic: topic.id, name: WING_NAME_OVERRIDE[topic.id] ?? `${topicName(topic.id)} 표본실`, words: topicWords(topic.id).filter(word => !THEMED_WORDS.has(word)) }))
+export const TOPIC_WINGS: readonly { id: WingHallId; topic: SpecimenTopicId; name: string; en: string; words: readonly string[] }[] = SPECIMEN_TOPICS
+  .map(topic => ({ id: `wing-${topic.id}` as WingHallId, topic: topic.id, name: WING_NAME_OVERRIDE[topic.id] ?? `${topicName(topic.id)} 표본실`, en: topic.id === 'time' ? 'Days & Time Room' : `${topicNameEn(topic.id)} Room`, words: topicWords(topic.id).filter(word => !THEMED_WORDS.has(word)) }))
   .filter(wing => wing.words.length > 0)
 const TOPIC_WING_OF = new Map<string, WingHallId>(TOPIC_WINGS.flatMap(wing => wing.words.map(word => [word, wing.id] as const)))
 export const TOPIC_WING_TOTAL = TOPIC_WINGS.reduce((sum, wing) => sum + wing.words.length, 0)
@@ -87,14 +89,14 @@ export function hallOfWord(raw: string): MuseumHallId | null {
  * 수 방식의 모든 칸은 word 가 '' 다. dim: 한 번 기억했지만 지금 기억 목록에 없는 전시물(빛이 바랜 전시물) — 칸은 채워진 채다.
  */
 export interface MuseumSlot { id: string; filled: boolean; word: string; dim?: boolean }
-export interface MuseumHall { id: MuseumHallId; name: string; kind: 'theme' | 'wing'; unlockAt: number; slots: MuseumSlot[]; filled: number; complete: boolean; plaque: string | null }
+export interface MuseumHall { id: MuseumHallId; name: string; en: string; kind: 'theme' | 'wing'; unlockAt: number; slots: MuseumSlot[]; filled: number; complete: boolean; plaque: string | null }
 /** fading: 빛이 바랜 전시물 수(낱말 방식 · 지금 기억 목록이 있을 때만 센다) */
 export interface Museum { halls: MuseumHall[]; donated: number; total: number; mode: 'words' | 'count'; fading: number }
 
-function finishHall(id: MuseumHallId, name: string, kind: MuseumHall['kind'], unlockAt: number, slots: MuseumSlot[]): MuseumHall {
+function finishHall(id: MuseumHallId, name: string, en: string, kind: MuseumHall['kind'], unlockAt: number, slots: MuseumSlot[]): MuseumHall {
   const filled = slots.filter(slot => slot.filled).length
   const complete = filled === slots.length
-  return { id, name, kind, unlockAt, slots, filled, complete, plaque: complete ? `${name} 완성 — 낱말 ${slots.length}개를 모두 기증했어요` : null }
+  return { id, name, en, kind, unlockAt, slots, filled, complete, plaque: complete ? `${en} complete! You gave all ${slots.length} words.` : null }
 }
 
 /** 박물관이 읽는 성장 값: 수(words) + 서버 기록에서 온 낱말 목록(있을 때만) */
@@ -123,16 +125,16 @@ export function buildMuseum(growth: MuseumGrowth, knownWords?: readonly string[]
       return { id, filled: offset + index < known, word: '' }
     })
     offset += hall.words.length
-    return finishHall(hall.id, hall.name, 'theme', hall.unlockAt, slots)
+    return finishHall(hall.id, hall.name, hall.en, 'theme', hall.unlockAt, slots)
   })
   // 표본실: 낱말 방식은 주제 밖 기억 낱말을 분류 표본실(분류표 차례) · 여러 낱말관(가나다순)에 채운 칸부터 놓고,
   // 문턱 방식은 주제 칸을 넘는 기억 수를 표본실 차례대로 켠다(어떤 낱말인지 모르므로 낱말은 비워 둔다).
   const extras = set ? [...set].filter(word => !THEMED_WORDS.has(word)) : []
   const misc = extras.filter(word => !TOPIC_WING_OF.has(word)).sort()
   const defs = [
-    ...TOPIC_WINGS.map(wing => ({ id: wing.id, name: wing.name, size: wing.words.length, words: wing.words.filter(word => set?.has(word)) })),
+    ...TOPIC_WINGS.map(wing => ({ id: wing.id, name: wing.name, en: wing.en, size: wing.words.length, words: wing.words.filter(word => set?.has(word)) })),
     // 여러 낱말관은 기억 낱말이 기본 칸보다 많으면 줄 단위로 늘어난다(기억한 낱말을 버리지 않는다)
-    { id: 'wing-misc' as WingHallId, name: MISC_WING_NAME, size: Math.max(MISC_BASE, Math.ceil(misc.length / WING_ROW) * WING_ROW), words: misc },
+    { id: 'wing-misc' as WingHallId, name: MISC_WING_NAME, en: MISC_WING_EN, size: Math.max(MISC_BASE, Math.ceil(misc.length / WING_ROW) * WING_ROW), words: misc },
   ]
   let overflow = Math.max(0, known - THEMED_TOTAL)
   let unlockAt = THEMED_TOTAL - WING_ROW
@@ -147,7 +149,7 @@ export function buildMuseum(growth: MuseumGrowth, knownWords?: readonly string[]
     })
     overflow = Math.max(0, overflow - def.size)
     // 앞 표본실이 거의 찰 때(한 줄 앞에서) 다음 표본실이 보인다
-    const hall = finishHall(def.id, def.name, 'wing', Math.max(0, unlockAt), slots)
+    const hall = finishHall(def.id, def.name, def.en, 'wing', Math.max(0, unlockAt), slots)
     unlockAt += def.size
     return hall
   })
@@ -590,7 +592,7 @@ export function stripEdges(scrollLeft: number, clientWidth: number, scrollWidth:
 }
 
 /** 동선: 열린 전시실 중 지금 전시실의 앞·뒤 */
-export function hallNeighbors(open: readonly Pick<MuseumHall, 'id' | 'name'>[], id: MuseumHallId): { prev: Pick<MuseumHall, 'id' | 'name'> | null; next: Pick<MuseumHall, 'id' | 'name'> | null } {
+export function hallNeighbors(open: readonly Pick<MuseumHall, 'id' | 'name' | 'en'>[], id: MuseumHallId): { prev: Pick<MuseumHall, 'id' | 'name' | 'en'> | null; next: Pick<MuseumHall, 'id' | 'name' | 'en'> | null } {
   const at = open.findIndex(hall => hall.id === id)
   if (at < 0) return { prev: null, next: null }
   return { prev: open[at - 1] ?? null, next: open[at + 1] ?? null }
@@ -653,9 +655,9 @@ export function museumGoal(museum: Museum, currentId: MuseumHallId, waiting: rea
  * 가까운 목표 한 줄. 수 방식은 어떤 낱말인지 모르므로 「완성」을 말하지 않고 빈 받침대 수로만 알린다(hallClaimable 과 같은 원칙).
  */
 export function goalLine(goal: MuseumGoal, counted: boolean): string {
-  if (goal.kind === 'locked') return `${goal.hall.name} 문 열기까지 낱말 ${goal.need}개`
-  if (goal.kind === 'donate') return `기증 카드 ${goal.cards}장을 놓으면 ${goal.hall.name} 완성!`
-  return counted ? `${goal.hall.name} 빈 받침대 ${goal.left}칸` : `${goal.hall.name} 완성까지 ${goal.left}칸`
+  if (goal.kind === 'locked') return `${goal.need} more ${goal.need === 1 ? 'word' : 'words'} to open ${goal.hall.en}`
+  if (goal.kind === 'donate') return `Place ${goal.cards} ${goal.cards === 1 ? 'card' : 'cards'} to finish ${goal.hall.en}!`
+  return counted ? `${goal.hall.en}: ${goal.left} empty ${goal.left === 1 ? 'stand' : 'stands'}` : `${goal.hall.en}: ${goal.left} more to finish`
 }
 
 /** 걷는 관람 끌기 문턱(px): 이보다 짧게 끌면 제자리로 돌아온다 */

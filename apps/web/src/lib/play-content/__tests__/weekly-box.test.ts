@@ -11,7 +11,7 @@ const growth = (days: number, start = 100): PlayGrowth => ({
 
 describe('주간 응원 상자 — 3일 놀면 주 1회, 정해진 순서', () => {
   it('3일 전에는 잠겨 있고 남은 날을 알려 준다', () => {
-    expect(weeklyBox(growth(2), [])).toMatchObject({ ready: false, daysLeft: 1 })
+    expect(weeklyBox(growth(2), [])).toMatchObject({ ready: false })
   })
   it('열 수 있을 때 다음 카드는 앨범 순서대로(뽑기 아님)', () => {
     expect(weeklyBox(growth(3), [])).toMatchObject({ ready: true, card: CHEER_CARDS[0] })

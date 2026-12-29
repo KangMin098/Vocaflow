@@ -2,6 +2,7 @@
 // 인형극 — 낱말 그림 한 장이 종이 인형이 되어 그 낱말의 짓을 세 번 한다. 그림을 그물로 나눠 발은 땅에 붙인 채 몸만 휘고 늘인다.
 // 몸짓은 낱말이 아니라 「짓의 갈래」로 만든다(ACTS). 새 낱말은 등록표 한 줄: template puppet · spec { act, h, flip? }.
 // 모든 짓은 같은 문법을 따른다: 반대로 잠깐 당겼다가(예비) → 하고 → 조금 넘쳤다가 제자리(여운). 위쪽일수록 늦게 따라온다.
+import { inked } from '../world/ground'
 import type { Container, Sprite, Texture } from 'pixi.js'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
@@ -80,7 +81,7 @@ function soften(PIXI: SceneContext['PIXI'], t: Texture, side?: 'left' | 'top'): 
 }
 
 export function buildPuppetScene(ctx: SceneContext, io: ShellIO, input: { assets: PlaceAssets; word: string; picture: PictureRef; spec: PuppetSpec }): Promise<ShellHandle> {
-  const A = input.assets, PIXI = ctx.PIXI, FLOOR = 646, X = 880, spec = input.spec, act: Act = ACTS[spec.act], H = spec.h ?? 380
+  const A = inked(input.assets), PIXI = ctx.PIXI, FLOOR = 646, X = 880, spec = input.spec, act: Act = ACTS[spec.act], H = spec.h ?? 380
   return stageAct(ctx, io, { back: { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: A.home, height: 232, plays: THING_SEQUENCES, more: [input.picture.src] }, (d, sheet, tex) => {
     const tree = cutHome(PIXI, sheet), bits = makeBodyKit(PIXI, tex(A.pip)).sprite, t0 = soften(PIXI, pictureTexture(PIXI, tex(input.picture.src), input.picture), spec.fade), W = (t0.width / t0.height) * H, fit = Math.min(1, 540 / W), TW = W * fit, TH = H * fit
     const grove = (x: number, y: number, crown: 'crownA' | 'crownB' | 'pine', s: number): Container => { const box = new PIXI.Container(), stem = tree('trunk', 0.5, 1), top = tree(crown, 0.5, 1), k = crown === 'pine' ? 0.5 : 0.9; stem.scale.y *= k; top.y = crown === 'pine' ? -84 : -300 * k + 116; box.addChild(stem, top); box.position.set(x, y); box.scale.set(s); return box }

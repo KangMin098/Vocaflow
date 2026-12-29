@@ -4,6 +4,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { EXPORT_SECTIONS, readPlayRecordExport } from '../record-export'
 const auth = vi.hoisted(() => ({ guardianClient: vi.fn(), ownedChild: vi.fn() }))
 vi.mock('../profiles', () => ({ ...auth, UUID: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i }))
+// 보호자 재확인 권한(R64) — 여기서는 통과시킨다. 거절 경로는 guardian-grant-r64.test.ts
+vi.mock('../guardian-grant', () => ({ hasGuardianGrant: async () => true }))
 import { GET } from '@/app/everyen/play/records/route'
 const child = '11111111-1111-1111-1111-111111111111', guardian = 'parent'
 const now = '2026-12-08T03:00:00Z'

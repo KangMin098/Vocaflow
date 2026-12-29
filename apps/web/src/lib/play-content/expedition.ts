@@ -1212,15 +1212,13 @@ export function tripRemaining(trip: Trip, growth: PlayGrowth, today: number | nu
 /** 여행 안내 한 장 — 안내 띠의 문장·지도 말풍선의 남은 걸음·걸은 걸음을 한 번에 계산해 숫자가 서로 어긋나지 않게 한다. */
 export interface TripReturnNote { steps: number; walked: number; wait: number; label: string }
 
-/** 돌아오는 때를 아이 말로 — 「내일 돌아와요」 · 「놀이 2번 더 하면 돌아와요」 · 「놀이 2번 더 하고, 내일 돌아와요」 */
+/** 돌아오는 때를 아이 말(영어)로 — 남은 놀이 수 · 남은 날은 말하지 않는다(리뷰 07): 「On the way!」 · 「Sleeping over. Back soon!」 · 「Back home!」 */
 export function tripReturnNote(trip: Trip, growth: PlayGrowth, today: number | null): TripReturnNote {
   const { steps, wait } = tripRemaining(trip, growth, today)
   const left = Math.max(0, steps)
-  const when = wait <= 0 ? '' : wait === 1 ? '내일' : `${wait}일 뒤에`
-  const label = left <= 0 && !when ? '돌아왔어요'
-    : left <= 0 ? `${when} 돌아와요`
-    : !when ? `놀이 ${left}번 더 하면 돌아와요`
-    : `놀이 ${left}번 더 하고, ${when} 돌아와요`
+  const label = left <= 0 && wait <= 0 ? 'Back home!'
+    : left <= 0 ? 'Sleeping over. Back soon!'
+    : 'On the way!'
   return { steps: left, walked: TRIP_LENGTH - left, wait, label }
 }
 

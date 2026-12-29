@@ -3,6 +3,7 @@
 // 글자의 자리와 몸짓은 여기서 셈하고, 그리는 것은 화면(SVG 글자)이 한다.
 // 낱소리 녹음이 없어도 「글자마다 소리가 하나 · 이으면 낱말」이 보이게 한다: 글자 밑에 소리 단추가 하나씩 놓이고(짧게 터지는 소리는 점, 길게 나는 소리는 띠, 모음은 고리),
 // 주인공의 입이 그 모양을 따라 하고, 붙으면 단추가 한 줄로 이어지고, 낱말이 들리는 동안(voice-window) 구슬이 그 줄을 왼쪽에서 오른쪽으로 훑는다.
+import { gameUrl } from '../world/ground'
 import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
 import { fitStage } from '../castle/gate-scene'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
@@ -52,7 +53,7 @@ const srcOf = (p: string | PictureRef) => (typeof p === 'string' ? p : p.src)
 
 export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: LettersInput): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, urls = [A.atlas, A.bg, BODY_SHEET, ...(artSheet(leadNow()) ? [artSheet(leadNow())!] : []), srcOf(input.picture), ...(input.from ? [srcOf(input.from.picture)] : []), ...(A.friend ? [A.friend.atlas] : [])]
+  const A = { ...input.assets, bg: gameUrl(input.assets.bg) }, urls = [A.atlas, A.bg, BODY_SHEET, ...(artSheet(leadNow()) ? [artSheet(leadNow())!] : []), srcOf(input.picture), ...(input.from ? [srcOf(input.from.picture)] : []), ...(A.friend ? [A.friend.atlas] : [])]
   await PIXI.Assets.load(urls)
   const widths = await input.measure()
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(29), kit = makeLettersKit(PIXI, tex(A.atlas))

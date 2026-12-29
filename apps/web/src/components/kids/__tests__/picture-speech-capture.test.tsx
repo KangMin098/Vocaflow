@@ -22,20 +22,20 @@ beforeEach(() => { Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 afterEach(() => { act(() => root.unmount()); host.remove() })
 
 it('keeps picture speaking open while microphone access, recording, and finalization are in progress', () => {
-  render(); click('그림 보고 말하기 연습'); click('그림 보고 말하기 연습 1'); click('소리 내어 말했어요')
-  expect(button('다음 활동').disabled).toBe(false)
+  render(); click('그림 보고 말하기 연습'); click('그림 보고 말하기 연습 1'); click('I said it')
+  expect(button('Next activity').disabled).toBe(false)
   for (const status of ['requesting', 'recording', 'finalizing']) {
     voice.status = status; render()
     expect(button('홈으로').disabled).toBe(true)
     expect(button('고르기로 돌아가기').disabled).toBe(true)
-    expect(host.querySelector('button[aria-label="다음 활동"]')).toBeNull()
-    expect(button('모루 소리 듣기').disabled).toBe(true)
+    expect(host.querySelector('button[aria-label="Next activity"]')).toBeNull()
+    expect(button('Hear Moru').disabled).toBe(true)
     click('홈으로'); expect(close).not.toHaveBeenCalled()
-    if (status !== 'recording') { click('녹음 취소'); expect(voice.cancel).toHaveBeenCalled() }
+    if (status !== 'recording') { click('Cancel'); expect(voice.cancel).toHaveBeenCalled() }
   }
   voice.status = 'idle'; render()
   expect(button('홈으로').disabled).toBe(false)
-  expect(button('다음 활동').disabled).toBe(false)
+  expect(button('Next activity').disabled).toBe(false)
   click('고르기로 돌아가기')
   expect(button('그림 보고 말하기 연습 1')).toBeTruthy()
 })
@@ -43,15 +43,15 @@ it('keeps picture speaking open while microphone access, recording, and finaliza
 it.each([true, false])('waits for local voice saving to settle (%s) before allowing navigation', async saved => {
   let finish!: (value: boolean) => void
   local.saveRecording.mockReturnValueOnce(new Promise<boolean>(resolve => { finish = resolve }))
-  render(); click('그림 보고 말하기 연습'); click('그림 보고 말하기 연습 1'); click('소리 내어 말했어요')
+  render(); click('그림 보고 말하기 연습'); click('그림 보고 말하기 연습 1'); click('I said it')
   voice.status = 'ready'; voice.recording = 'blob:https://localhost/voice'; render()
   expect(local.saveRecording).toHaveBeenCalledOnce()
   expect(button('홈으로').disabled).toBe(true)
-  expect(host.querySelector('button[aria-label="다음 활동"]')).toBeNull()
-  expect(host.textContent).toContain('이 기기에 목소리를 저장하고 있어요.')
+  expect(host.querySelector('button[aria-label="Next activity"]')).toBeNull()
+  expect(host.textContent).toContain('Saving your voice.')
   await act(async () => { finish(saved) })
   expect(button('홈으로').disabled).toBe(false)
-  expect(button('다음 활동').disabled).toBe(false)
-  expect(Boolean(host.querySelector('button[aria-label="내 목소리를 이 기기에 남겼어요"]'))).toBe(saved)
+  expect(button('Next activity').disabled).toBe(false)
+  expect(Boolean(host.querySelector('button[aria-label="Voice saved"]'))).toBe(saved)
   expect(local.saveRecording).toHaveBeenCalledOnce()
 })

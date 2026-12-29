@@ -18,6 +18,8 @@ export const AGE_LABEL: Record<CompanionAge, string> = { little: '꼬마 동료'
 
 export interface Companion {
   id: CompanionId
+  /** 아이 화면에 보이는 영어 이름(name 은 보호자 화면용 한국어) */
+  en: string
   name: string
   /** 한 줄 소개 — 무엇을 하면 자라는지 */
   intro: string
@@ -43,17 +45,17 @@ export interface Companion {
 export const COMPANION_STAGE_AT = [1, 10, 30, 60, 100] as const
 
 export const COMPANIONS: readonly Companion[] = [
-  { id: 'dragon', name: '영어 드래곤', intro: '말하기로 신뢰를 쌓고 낱말로 훈련해요', skill: 'speak', training: '말하기 훈련', stageNames: DRAGON_STAGES.map(stage => stage.name), color: '#5ed6aa', art: 'dragon', hasArt: true, voice: 'chirp', age: 'little' },
-  { id: 'lumi', name: '루미', intro: '듣기 놀이를 할수록 귀가 밝아져요', skill: 'listen', training: '듣기 훈련', stageNames: ['달빛 알', '아기 루미', '꼬마 루미', '음표 루미', '별빛 루미'], color: '#b8a4ff', art: 'lumi', hasArt: true, voice: 'chime', age: 'little' },
-  { id: 'momo', name: '모모', intro: '책을 읽을수록 지혜가 자라요', skill: 'read', training: '읽기 훈련', stageNames: ['책갈피 알', '아기 모모', '꼬마 모모', '책벌레 모모', '현자 모모'], color: '#ffb347', art: 'momo', hasArt: true, voice: 'page', age: 'little' },
-  { id: 'kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: true, voice: 'swish', age: 'little' },
-  { id: 'nova', name: '노바', intro: '낱말을 기억할수록 별빛이 모여요', skill: 'listen', measure: 'words', training: '낱말 기억', stageNames: ['별똥 알', '아기 노바', '꼬마 노바', '별자리 노바', '은하 노바'], color: '#5ec8ff', art: 'nova', hasArt: true, voice: 'star', age: 'little' },
-  { id: 'sera', name: '세라', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '레인저', '낱말 마스터'], color: '#2ec4b6', art: 'sera', hasArt: true, voice: 'voice-sera', age: 'older' },
-  { id: 'mina', name: '미나', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '스티커 수집가', '꼬마 탐험가', '꼬마 마법사', '무지개 낱말 별'], color: '#ff8fc8', art: 'mina', hasArt: true, voice: 'voice-mina', age: 'junior' },
-  { id: 'doha', name: '도하', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '공룡 수집가', '꼬마 탐험가', '꼬마 기사', '번개 낱말 별'], color: '#4fb3ff', art: 'doha', hasArt: true, voice: 'voice-doha', age: 'junior' },
-  { id: 'jun', name: '준', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '기사', '낱말 마스터'], color: '#ff7a45', art: 'jun', hasArt: true, voice: 'voice-jun', age: 'older' },
-  { id: 'ara', name: '아라', intro: '네 가지 놀이를 모두 할수록 이야기 기록이 쌓여요', skill: 'read', measure: 'all', training: '모험', stageNames: ['꼬마 기자', '취재 기자', '이야기 탐험가', '이야기꾼', '낱말 수호자'], color: '#e0a526', art: 'ara', hasArt: true, voice: 'voice-ara', age: 'older' },
-  { id: 'rio', name: '리오', intro: '네 가지 놀이를 모두 할수록 발명 설계도가 완성돼요', skill: 'write', measure: 'all', training: '모험', stageNames: ['꼬마 발명가', '로봇 기술자', '하늘 비행사', '별 관측가', '별 기술자'], color: '#5b8def', art: 'rio', hasArt: true, voice: 'voice-rio', age: 'older' },
+  { id: 'dragon', en: 'English Dragon', name: '영어 드래곤', intro: '말하기로 신뢰를 쌓고 낱말로 훈련해요', skill: 'speak', training: '말하기 훈련', stageNames: DRAGON_STAGES.map(stage => stage.name), color: '#5ed6aa', art: 'dragon', hasArt: true, voice: 'chirp', age: 'little' },
+  { id: 'lumi', en: 'Lumi', name: '루미', intro: '듣기 놀이를 할수록 귀가 밝아져요', skill: 'listen', training: '듣기 훈련', stageNames: ['달빛 알', '아기 루미', '꼬마 루미', '음표 루미', '별빛 루미'], color: '#b8a4ff', art: 'lumi', hasArt: true, voice: 'chime', age: 'little' },
+  { id: 'momo', en: 'Momo', name: '모모', intro: '책을 읽을수록 지혜가 자라요', skill: 'read', training: '읽기 훈련', stageNames: ['책갈피 알', '아기 모모', '꼬마 모모', '책벌레 모모', '현자 모모'], color: '#ffb347', art: 'momo', hasArt: true, voice: 'page', age: 'little' },
+  { id: 'kiko', en: 'Kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: true, voice: 'swish', age: 'little' },
+  { id: 'nova', en: 'Nova', name: '노바', intro: '낱말을 기억할수록 별빛이 모여요', skill: 'listen', measure: 'words', training: '낱말 기억', stageNames: ['별똥 알', '아기 노바', '꼬마 노바', '별자리 노바', '은하 노바'], color: '#5ec8ff', art: 'nova', hasArt: true, voice: 'star', age: 'little' },
+  { id: 'sera', en: 'Sera', name: '세라', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '레인저', '낱말 마스터'], color: '#2ec4b6', art: 'sera', hasArt: true, voice: 'voice-sera', age: 'older' },
+  { id: 'mina', en: 'Mina', name: '미나', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '스티커 수집가', '꼬마 탐험가', '꼬마 마법사', '무지개 낱말 별'], color: '#ff8fc8', art: 'mina', hasArt: true, voice: 'voice-mina', age: 'junior' },
+  { id: 'doha', en: 'Doha', name: '도하', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '공룡 수집가', '꼬마 탐험가', '꼬마 기사', '번개 낱말 별'], color: '#4fb3ff', art: 'doha', hasArt: true, voice: 'voice-doha', age: 'junior' },
+  { id: 'jun', en: 'Jun', name: '준', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '기사', '낱말 마스터'], color: '#ff7a45', art: 'jun', hasArt: true, voice: 'voice-jun', age: 'older' },
+  { id: 'ara', en: 'Ara', name: '아라', intro: '네 가지 놀이를 모두 할수록 이야기 기록이 쌓여요', skill: 'read', measure: 'all', training: '모험', stageNames: ['꼬마 기자', '취재 기자', '이야기 탐험가', '이야기꾼', '낱말 수호자'], color: '#e0a526', art: 'ara', hasArt: true, voice: 'voice-ara', age: 'older' },
+  { id: 'rio', en: 'Rio', name: '리오', intro: '네 가지 놀이를 모두 할수록 발명 설계도가 완성돼요', skill: 'write', measure: 'all', training: '모험', stageNames: ['꼬마 발명가', '로봇 기술자', '하늘 비행사', '별 관측가', '별 기술자'], color: '#5b8def', art: 'rio', hasArt: true, voice: 'voice-rio', age: 'older' },
 ]
 
 /** 또래 파트너(세라·준)의 단계 문턱: 네 기능 누적 놀이 합(모험 랭크) */

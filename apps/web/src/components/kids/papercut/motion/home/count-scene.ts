@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/home/count-scene.ts
 // 큰 수 — six ~ ten. 달걀판은 다섯 칸 두 줄이다. 윗줄 다섯이 차고, 잠깐 쉬고, 아랫줄이 빛깔이 다른 달걀로 이어진다. 그래서 「다섯과 몇」이 한눈에 보인다. 셈을 묻지 않는다.
+import { inked } from '../world/ground'
 import { EASE } from '../castle/tweens'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
@@ -12,7 +13,7 @@ const TOP = 624, X = 800, LEFT = X - 280, ROWS = [TOP - 172, TOP - 60] as const
 export const eggCell = (i: number) => ({ row: Math.floor(i / 5) as 0 | 1, x: LEFT + (i % 5) * 140, y: ROWS[Math.floor(i / 5)] })
 
 export function buildCountScene(ctx: SceneContext, io: ShellIO, input: { assets: FoodAssets; word: NumberWord }): Promise<ShellHandle> {
-  const A = input.assets, PIXI = ctx.PIXI, total = EGG_COUNTS[input.word]
+  const A = inked(input.assets), PIXI = ctx.PIXI, total = EGG_COUNTS[input.word]
   return stageAct(ctx, io, { back: { kind: 'kitchen', url: A.kitchen }, pip: A.pip, sheet: A.food, height: 340, plays: HOME_SEQUENCES }, (d, sheet) => {
     const cut = cutFood(PIXI, sheet), tray = cut('tray', 0.5, 1), lips = ROWS.map(y => { const s = cut('lip', 0.5, 0); s.position.set(X, y - 14); return s }), rows = ROWS.map(() => new PIXI.Container())
     tray.position.set(X, TOP + 14); d.pip.view.position.set(236, TOP)

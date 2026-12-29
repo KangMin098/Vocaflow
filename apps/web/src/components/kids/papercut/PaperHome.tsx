@@ -497,8 +497,8 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
   }
 
   const pip = <span className={`ph-art ph-pip${hop ? ' ph-hop' : ''}`} data-pip-pose={pipState} onAnimationEnd={() => setHop(false)} style={{ ['--h' as string]: '45vmin' }}><PipFigure state={pipState} base={currentStone < 0} /></span>
-  const startLabel = cursor > 0 ? '오늘 코스 이어하기' : '오늘 코스 시작'
-  const blockedLabel = finished ? '오늘 코스를 마쳤어요. 그림책 다시 읽기' : course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'
+  const startLabel = cursor > 0 ? 'Keep going' : 'Start'
+  const blockedLabel = finished ? 'All done! Read again' : course ? 'Ask a grown-up' : 'Getting ready. Ask a grown-up'
   const go = (children: ReactNode, className: string, label: string) => startHref
     ? <Link href={startHref} className={`ph-btn pc-touch ${className}`} aria-label={label} data-destination="start" onPointerDown={() => { hopThen(); if (!reducedMotion()) setDive(currentStone >= 0 ? spots[currentStone] : bookAt) }} onClick={() => sfxStep('paper-swish', 2)}>{children}</Link>
     : <button type="button" className={`ph-btn pc-touch ${className}`} aria-label={blockedLabel} data-destination="start" onClick={() => hopThen(onBlocked)}>{children}</button>
@@ -532,7 +532,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
   return (
     <div className="ph-scene" onClick={sceneTap} data-home-background={layers.far} data-home-terrain={layers.mid} data-complete={finished || undefined} data-diving={dive ? true : undefined} style={dive ? { transformOrigin: `${dive.x}% ${100 - dive.y}%` } : undefined} {...artSceneAttrs('home', artOn)}>
       {world && livingHome}
-      <h1 className="pc-sr">{islandId === 'phonics-island' ? "Phonics island — today's path" : islandId === 'letter-island' ? "Letter island — today's path" : '소리 섬 — 오늘의 길'}</h1>
+      <h1 className="pc-sr">{islandId === 'phonics-island' ? "Phonics island — today's path" : islandId === 'letter-island' ? "Letter island — today's path" : "Sound island — today's path"}</h1>
 
       {/* ── 먼 층: 하늘·해·구름·오늘 별·바다·먼 섬·보호자 문 ── */}
       <div className="pc-layer pc-layer-far">
@@ -547,13 +547,13 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
           {!world && <span className="ph-at ph-art" data-react="sun" style={at(91, 76, '14vmin')}><PaperSun /></span>}
           {!world && <SkyCloud x={31} y={80} w="17vmin" seed={seedOf('cloud-a')} />}
           {!world && <SkyCloud x={64} y={84} w="12vmin" seed={seedOf('cloud-b')} />}
-          <span className="ph-stars" role="img" aria-label={`오늘 별 ${Math.max(0, Math.min(3, stars))}개`}>
+          <span className="ph-stars" role="img" aria-label={`Stars today: ${Math.max(0, Math.min(3, stars))}`}>
             {[0, 1, 2].map(i => <span key={i} className="ph-art ph-star" data-react="star" data-earned={i < stars || undefined} style={{ ['--h' as string]: '6.4vmin', ['--i' as string]: i }}>{i < stars ? <PaperStar /> : <EmptyStar />}</span>)}
           </span>
           {!farArt && !world && <span className="ph-at ph-art" data-react="hill" style={at(41, 58.5, '9vmin')}><FarHill /></span>}
           {!farArt && !world && <span className="ph-at ph-art ph-next-island" data-react="island" style={at(90, 58.5, '9vmin')}><NextIsland /></span>}
           <span className="ph-at ph-door" style={at(11, 82, '11vmin')}>
-            <button type="button" className="ph-btn pc-touch" aria-label="보호자 문" data-destination="adult" onClick={event => place(event, onAdult)}>
+            <button type="button" className="ph-btn pc-touch" aria-label="Grown-ups" data-destination="adult" onClick={event => place(event, onAdult)}>
               <span className="ph-art" style={{ ['--h' as string]: '11vmin' }}><CloudDoor /></span>
             </button>
           </span>
@@ -573,28 +573,28 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
                 <Sheet d={FRONT} fill="var(--ph-ground-front)" className="ph-ground" react="ground" />
               </div>}
           <span className="ph-at ph-place" style={at(43, 45, '28vmin')}>
-            <button type="button" className="ph-btn pc-touch" aria-label="나무 위 책 집" data-destination="books" onClick={event => place(event, onBooks, 'tree')}>
+            <button type="button" className="ph-btn pc-touch" aria-label="Tree book house" data-destination="books" onClick={event => place(event, onBooks, 'tree')}>
               <span className="ph-art"><TreeBookHouse /></span>
               <Tag text="Books" show={labels} />
             </button>
           </span>
           {onPlay
             ? <span className="ph-at ph-place" style={at(57, 47, '12vmin')}>
-                <button type="button" className="ph-btn pc-touch" aria-label="연못 놀이터" data-destination="play" onClick={event => place(event, onPlay, 'pond')}>
+                <button type="button" className="ph-btn pc-touch" aria-label="Pond playground" data-destination="play" onClick={event => place(event, onPlay, 'pond')}>
                   <span className="ph-art"><PondPlayground /><PondRipples /></span>
                   <Tag text="Play" show={labels} />
                 </button>
               </span>
             : <span className="ph-at ph-place" data-react="pond" style={at(57, 47, '12vmin')}><span className="ph-btn ph-still"><span className="ph-art"><PondPlayground /><PondRipples /></span><Tag text="Play" show={labels} /></span></span>}
           <span className="ph-at ph-place" style={at(70, 52, '20vmin')}>
-            <button type="button" className="ph-btn pc-touch" aria-label={`${heroName}의 집`} data-destination="me" onClick={event => place(event, onMe, 'house')}>
+            <button type="button" className="ph-btn pc-touch" aria-label={`${heroName}'s house`} data-destination="me" onClick={event => place(event, onMe, 'house')}>
               <span className="ph-art"><PipHouse /><HouseDoor /></span>
               <Tag text="Me" show={labels} />
             </button>
           </span>
           {onMap
             ? <span className="ph-at ph-place ph-boat" style={at(artOn ? 90 : 94, 56, '12vmin')}>
-                <button type="button" className="ph-btn pc-touch" aria-label="배 타고 지도 보기" data-destination="map" onClick={event => place(event, onMap, 'boat')}>
+                <button type="button" className="ph-btn pc-touch" aria-label="Boat map" data-destination="map" onClick={event => place(event, onMap, 'boat')}>
                   <span className="ph-art"><Boat /></span>
                   <Tag text="Map" show={labels} />
                 </button>
@@ -621,7 +621,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
           {/* 낱말 놀잇감(r6 §3): 풀밭의 고양이·강아지 — 영어 꼬리표가 달려 있고 누르면 그 낱말을 들려준다(앱 목소리 · 핍이 귀 기울인다) */}
           {homeToys && <WordToys toys={homeToys} onSay={play} />}
 
-          <ol className="ph-stones" aria-label="오늘의 길">
+          <ol className="ph-stones" aria-label="Today's path">
             {stones.map((entry, i) => {
               const p = spots[i]
               const done = entry.index < cursor || finished
@@ -659,7 +659,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
             {bookIsCurrent && startHref
               ? <Link ref={bookLink} href={startHref} className="ph-btn pc-touch ph-book-btn" aria-label={startLabel} data-destination="start" onClick={openCurrentBook}><span className="ph-book ph-book-glint" data-open={opening || undefined}>{bookArt}</span></Link>
               : bookIsCurrent ? go(<span className="ph-book ph-book-glint">{bookArt}</span>, 'ph-book-btn', startLabel)
-              : <button type="button" className="ph-btn pc-touch ph-book-btn" aria-label="오늘의 책" data-destination="today-book-scene" onClick={openToday}><span className="ph-book ph-book-glint" data-open={opening || undefined}>{bookArt}</span></button>}
+              : <button type="button" className="ph-btn pc-touch ph-book-btn" aria-label="Today's book" data-destination="today-book-scene" onClick={openToday}><span className="ph-book ph-book-glint" data-open={opening || undefined}>{bookArt}</span></button>}
           </span>
           {currentStone < 0 && pip && (
             <span className="ph-at ph-pip-spot" style={at(bookAt.x - 19, bookAt.y - 8, '45vmin')}>
@@ -672,7 +672,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
           {onNewWords && <span className="ph-at ph-place ph-newwords" style={currentStone >= 0 ? at(24, 7, '10vmin') : at(27, 50, '10vmin')}><NewWordsSign onOpen={() => { hopThen(); onNewWords() }} /></span>}
           {shopOpen && onShop && (
             <span className="ph-at ph-place ph-shop" style={at(64, 1, '15vmin')}>
-              <button type="button" className="ph-btn pc-touch" aria-label="금화 쓰는 곳" data-destination="shop" onClick={event => place(event, onShop)}>
+              <button type="button" className="ph-btn pc-touch" aria-label="Shop" data-destination="shop" onClick={event => place(event, onShop)}>
                 <span className="ph-art ph-stall">
                   <CutPaper kind="strip" seed={seedOf('shop-awning')} fill="var(--pc-accent)" aspect={3} lift={2} className="ph-awning" />
                   <Stump />
