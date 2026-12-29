@@ -2,6 +2,8 @@
 // 「성문 다리」 장면 — PixiStage 가 부른다. 장면은 어느 쪽이 맞는지 모른다(AskView 에 없음). 고른 뒤에야 결과를 받는다.
 // 좌표는 1280×800 한 장. 화면 비율이 달라도 이 네모가 통째로 들어가고, 바깥은 하늘·물·둑이 이어진다.
 import type { Container, Sprite, Texture, TilingSprite } from 'pixi.js'
+import { animeNow, islandOfLevel } from '../world/anime'
+import { growthNow } from '../grow/growth'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import sequences from './castle-sequences.json'
@@ -71,6 +73,9 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
       frames.boxLid = lid
     }
   } catch { /* The base scene is already loaded. */ }
+  // 새 주인공이면 뒤도 새 그림(지금 섬의 바다와 하늘). 다리 · 문 · 상자의 자리는 그대로다
+  const sky = animeNow() ? `/kids/papercut/anime/bg/stage${islandOfLevel(growthNow().levelsDone + 1)}-sky.webp` : null
+  if (sky) try { landscape = await PIXI.Assets.load<Texture>(sky); urls.push(sky) } catch { /* 옛 뒤로 둔다 */ }
   const kit = makeKit(PIXI, frames, tw)
   const rnd = seeded(11)
 

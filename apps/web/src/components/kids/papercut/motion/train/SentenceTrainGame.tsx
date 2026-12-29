@@ -9,6 +9,7 @@ import { sfx } from '@/lib/play-content/sfx'
 import { HeroFace, PlayTier } from '../play/PlayTier'
 import { TrainRound, type TrainAttempt, type TrainLesson } from './round'
 import '../../fonts/play-fonts.css'
+import { newBack } from '../world/anime'
 import styles from './train.module.css'
 
 type Phase = 'start' | 'listen' | 'choose' | 'retry' | 'go' | 'done'
@@ -46,7 +47,7 @@ export function SentenceTrainGame({ lesson, onExit, onAttempt }: Props) {
   }
   const pc = (v: number, of: number) => `${(v / of) * 100}%`
   return <main className={styles.game} lang="en" aria-label="Sentence train">
-    <div className={styles.stage} data-phase={phase}>
+    <div className={styles.stage} data-phase={phase} style={newBack('valley')}>
       <PlayTier place="valley" />
       {phase === 'start' && <span className={styles.sign}>Train</span>}
       <div className={styles.train} data-go={phase === 'go' || undefined}>
