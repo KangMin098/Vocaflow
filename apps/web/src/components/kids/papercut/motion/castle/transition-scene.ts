@@ -4,6 +4,7 @@
 //  doors : 레벨 사이 — 다리 판자로 짠 두 문짝이 닫혔다 열린다
 import type { Container, Sprite, Texture } from 'pixi.js'
 import type { SceneContext, SceneHandle } from '../PixiStage'
+import { gameUrl } from '../world/ground'
 import atlas from './castle-atlas.json'
 import { cutFrames, makeKit, type FrameName } from './parts'
 import { EASE, Tweens } from './tweens'
@@ -23,9 +24,9 @@ export function blockGrid(w: number, h: number, unit: number): { x: number; y: n
 
 export async function buildTransitionScene(ctx: SceneContext, input: { atlas: string }): Promise<TransitionHandle> {
   const { PIXI, root, size, reduced } = ctx
-  await PIXI.Assets.load([input.atlas])
+  const sheet = gameUrl(input.atlas); await PIXI.Assets.load([sheet])
   const tw = new Tweens(false), used = new Set<FrameName>()
-  const kit = makeKit(PIXI, cutFrames(PIXI, PIXI.Assets.get<Texture>(input.atlas)), tw)
+  const kit = makeKit(PIXI, cutFrames(PIXI, PIXI.Assets.get<Texture>(sheet)), tw)
   const sprite = (n: FrameName, ax?: number, ay?: number): Sprite => { used.add(n); return kit.sprite(n, ax, ay) }
   const U = 1 / atlas.scale
   const TINTS = [0xffffff, 0xf4fff9, 0xe9f7f0]
@@ -63,7 +64,7 @@ export async function buildTransitionScene(ctx: SceneContext, input: { atlas: st
     await tw.run(TRANSITION_S.open, k => { l(1 - k); r(1 - k) }, EASE.in)
   }
   return {
-    urls: [input.atlas], used: () => [...used], tick: dt => tw.advance(dt), destroy: () => { tw.clear(); clear() },
+    urls: [sheet], used: () => [...used], tick: dt => tw.advance(dt), destroy: () => { tw.clear(); clear() },
     async run(kind, onCovered) {
       tw.clear() // 앞 전환이 중간에 멈췄으면(아래 장면이 캔버스를 가져감) 남은 움직임이 새 층을 부수지 않게
       clear(); layer = new PIXI.Container(); root.addChild(layer)

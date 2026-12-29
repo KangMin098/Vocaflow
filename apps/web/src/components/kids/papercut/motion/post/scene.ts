@@ -4,6 +4,7 @@ import type { SceneContext, SceneHandle } from '../PixiStage'
 import { EASE, Tweens } from '../castle/tweens'
 import { metFriends } from '../world/anime-home'
 import { animeNow, playBack } from '../world/anime'
+import { gameUrl } from '../world/ground'
 import { growthNow } from '../grow/growth'
 import { sheetArt, sheetBuddy, type SheetArt } from '../rig/sheet-buddy'
 import { FRIENDS, friendArt, friendRig, type Friend } from '../rig/friend-rig'
@@ -36,7 +37,7 @@ export function postCast(levels: number): SheetArt[] {
 }
 export async function buildPost({ PIXI, root, size, reduced }: SceneContext): Promise<PostScene> {
   const cast = animeNow() ? postCast(growthNow().levelsDone) : null
-  const urls = [playBack('post', '/kids/papercut/post/postoffice.webp'), '/kids/papercut/post/mailparts.webp',
+  const urls = [playBack('post', '/kids/papercut/post/postoffice.webp'), gameUrl('/kids/papercut/post/mailparts.webp'),
     ...(cast ? cast.map(a => a.sheet) : [friendArt('squirrel'), friendArt('hedgehog'), friendArt('penguin')])]
   await PIXI.Assets.load(urls)
   const [background, parts, squirrel, hedgehog, penguin] = urls.map(url => PIXI.Assets.get<Texture>(url))

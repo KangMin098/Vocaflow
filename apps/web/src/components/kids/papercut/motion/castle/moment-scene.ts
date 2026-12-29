@@ -3,6 +3,7 @@
 import type { Container, Sprite, Texture, TilingSprite } from 'pixi.js'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { SceneContext, SceneHandle } from '../PixiStage'
+import { gameUrl } from '../world/ground'
 import atlas from './castle-atlas.json'
 import { builtPieces, type Bit } from './build'
 import { fitStage, type Fit, type GateAssets, type HitBox } from './gate-scene'
@@ -35,7 +36,7 @@ const GUEST = { x: 452, top: 330 }
 
 export async function buildMomentScene(ctx: SceneContext, input: { assets: GateAssets; name: MomentName; unitsDone: number; guestArt?: string; listening: () => boolean; onFit: (fit: Fit) => void }): Promise<MomentHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets
+  const A = { ...input.assets, atlas: gameUrl(input.assets.atlas) }
   const urls = [A.atlas, A.bg, ...A.waves, A.pipSheet, A.pipSit, A.pipCheer, ...(input.guestArt ? [input.guestArt] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u)

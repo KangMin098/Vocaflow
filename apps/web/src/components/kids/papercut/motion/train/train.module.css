@@ -35,3 +35,9 @@
 @keyframes shake { 25% { transform: translate(-56%, -100%) rotate(-3deg); } 50% { transform: translate(-44%, -100%) rotate(3deg); } 75% { transform: translate(-53%, -100%); } }
 @keyframes pulse { to { transform: scale(1.18); } }
 @media (prefers-reduced-motion: reduce) { .car, .train { transition: none; } .car[data-wrong], .listen[data-busy] svg { animation: none; } .train[data-go], .car[data-go] { animation: none; } .train[data-go] .steam i { animation: none; opacity: .9; } }
+/* 새 그림(기관차 · 칸): 운전 창과 낱말판의 자리가 다르다 */
+.stage[data-new] .driver { left: 13.2%; top: 51.5%; width: 14.6%; height: 14.4%; border-radius: 40% 40% 6% 6%; background: #bfe3f2; }
+.stage[data-new] .train { top: 28.2%; }
+.stage[data-new][data-phase='start'] .train { top: 8%; }
+.stage[data-new] .steam { left: 74%; top: 14%; }
+.stage[data-new] .car span { left: 15%; right: 15%; top: 36.5%; height: 31%; }

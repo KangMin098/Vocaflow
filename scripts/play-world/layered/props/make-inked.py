@@ -6,38 +6,27 @@ import numpy as np
 from PIL import Image,ImageFilter,ImageEnhance
 from scipy import ndimage as nd
 import cv2
-PC,MO,D3,OUT=sys.argv[1:5]; os.makedirs(OUT,exist_ok=True); INK=np.array([74,40,44.]); 
-def ink(im,s,line=True):
-    a=np.asarray(im.convert('RGBA')).astype(np.float32); al=a[...,3]
-    if al.max()<30: return im
-    rgb=a[...,:3].astype(np.uint8); f=rgb.copy()
-    # 투명한 곳에 가장 가까운 색을 채워 가장자리가 물들지 않게
-    ix=nd.distance_transform_edt(al<128,return_distances=False,return_indices=True); f=rgb[ix[0],ix[1]]
-    for _ in range(3): f=cv2.bilateralFilter(f,9,34,7)
-    h,w=al.shape; hsv=cv2.cvtColor(f,cv2.COLOR_RGB2HSV).astype(np.float32); hsv[...,1]=np.clip(hsv[...,1]*1.14,0,255); f=cv2.cvtColor(hsv.astype(np.uint8),cv2.COLOR_HSV2RGB).astype(np.float32)
-    solid=al>200; d=nd.distance_transform_edt(solid)
-    yy=np.linspace(1.06,.93,h)[:,None,None]; f=np.clip(f*yy,0,255)
-    r=max(3.,min(14.,s*7)); gy=np.gradient(nd.gaussian_filter(np.pad(solid,4).astype(float),r*.9))[0][4:-4,4:-4]; gy=np.clip(gy*r*2.4,-1,1)
-    rim=np.clip(1-d/(r*1.6),0,1)*np.clip(gy,0,1); f=f+(255-f)*(rim[...,None]*.42)
-    low=np.clip(1-d/(r*2),0,1)*np.clip(-gy,0,1); f=f*(1-low[...,None]*np.array([.16,.22,.12]))
-    if line:
-        g=cv2.cvtColor(np.clip(f,0,255).astype(np.uint8),cv2.COLOR_RGB2LAB).astype(np.float32); g=cv2.GaussianBlur(g,(0,0),1.6); e=np.sqrt(sum(cv2.Sobel(g[...,c],cv2.CV_32F,1,0,ksize=3)**2+cv2.Sobel(g[...,c],cv2.CV_32F,0,1,ksize=3)**2 for c in range(3))); inner=np.clip((e-46)/70,0,1)*(d>s*3.4)*.5
-        t=s*2.6; edge=np.clip(t+1-d,0,1)*solid; m=np.maximum(edge,inner)[...,None]; f=f*(1-m)+INK*m
-    o=np.dstack([np.clip(f,0,255),np.where(al>200,255,al*(al>90))]).astype(np.uint8); return Image.fromarray(o)
-def fit(im,w,h,ax=.5,ay=1.,stretch=None):
-    b=im.split()[3].point(lambda v:255 if v>40 else 0).getbbox(); im=im.crop(b); z=min(w/im.width,h/im.height) if not stretch else None; im=im.resize((w,h) if stretch else (max(1,round(im.width*z)),max(1,round(im.height*z))),Image.LANCZOS); c=Image.new('RGBA',(w,h)); c.paste(im,(round((w-im.width)*ax),round((h-im.height)*ay))); return c
+from inkkit import ink,fit,hue
+PC,MO,D3,OUT=sys.argv[1:5]; os.makedirs(OUT,exist_ok=True); 
 d3=lambda n: Image.open(f'{D3}/{n}.webp').convert('RGBA')
-def hue(im,shift,sat=1.,val=1.,only=None):
-    a=np.asarray(im).copy(); q=cv2.cvtColor(a[...,:3],cv2.COLOR_RGB2HSV).astype(np.float32); m=np.ones(q.shape[:2],bool) if only is None else only(q); q[m,0]=(q[m,0]+shift)%180; q[m,1]=np.clip(q[m,1]*sat,0,255); q[m,2]=np.clip(q[m,2]*val,0,255); a[...,:3]=cv2.cvtColor(q.astype(np.uint8),cv2.COLOR_HSV2RGB); return Image.fromarray(a)
 def new_cells():
     t=d3('prop-tree'); W,H=t.size; cut=int(H*.62); crown=t.copy(); a=np.asarray(crown).copy()
     q=cv2.cvtColor(a[...,:3],cv2.COLOR_RGB2HSV); wood=(q[...,0]<22)&(q[...,2]<215)&(np.arange(H)[:,None]>H*.52); yy=np.arange(H)[:,None]; a[...,3]=np.where(yy>H*(.655+.16*np.abs((np.arange(W)[None]-W*.5)/(W*.5))**1.6+.012*np.sin(np.arange(W)[None]/W*70)+.008*np.sin(np.arange(W)[None]/W*31)),0,a[...,3]); lab,n=nd.label(a[...,3]>60); big=np.argmax(nd.sum(a[...,3]>60,lab,range(1,n+1)))+1; a[...,3]=np.where(lab==big,a[...,3],0); crown=Image.fromarray(a)
     trunk=t.crop((int(W*.2),int(H*.6),int(W*.86),H)); b=np.asarray(trunk).copy(); q=cv2.cvtColor(b[...,:3],cv2.COLOR_RGB2HSV); green=(q[...,0]>28)&(q[...,0]<95)&(q[...,1]>70)&(np.arange(b.shape[0])[:,None]<b.shape[0]*.62); b[...,3]=np.where(nd.binary_dilation(green,iterations=2),0,b[...,3]); lab,n=nd.label(b[...,3]>60); big=np.argmax(nd.sum(b[...,3]>60,lab,range(1,n+1)))+1; b[...,3]=np.where(lab==big,b[...,3],0); trunk=Image.fromarray(b)
+    # 뾰족나무: 같은 나무의 잎 결로 층층이 뾰족한 나무를 짠다
+    leaf=hue(crown,14,1.05,.82,lambda q:(q[...,0]>26)&(q[...,0]<95)); lb=leaf.getchannel('A').point(lambda v:255 if v>200 else 0).getbbox(); cx,cy=(lb[0]+lb[2])//2,(lb[1]+lb[3])//2; tile=leaf.crop((cx-150,cy-110,cx+150,cy+90)).convert('RGB').resize((210,140)); pw,ph=560,820; from PIL import ImageDraw; tex=Image.new('RGB',(pw,ph))
+    for ty in range(0,ph,140):
+        for tx in range(-(ty//140%2)*105,pw,210): tex.paste(tile,(tx,ty))
+    ta=np.asarray(tex).astype(np.float32); pine=np.zeros((ph,pw,4),np.uint8)
+    for k_ in range(4,-1,-1):
+        y0_,y1_=k_*138,k_*138+268; w_=(118+k_*98)/2*1.12; m_=Image.new('L',(pw,ph)); dd=ImageDraw.Draw(m_); n_=7+k_*2; base=[(pw/2+w_*(2*i/n_-1),y1_-(26 if i%2 else 0)-34*abs(2*i/n_-1)**2+14) for i in range(n_+1)]; dd.polygon([(pw/2,y0_)]+[(pw/2+w_*.42,y0_+128)]+base[::-1]+[(pw/2-w_*.42,y0_+128)],fill=255); mm=np.asarray(m_.filter(ImageFilter.GaussianBlur(3)).point(lambda v:255 if v>127 else 0))>0
+        sh_=np.clip((np.arange(ph)[:,None]-y0_)/268,0,1); lit=1.18-.5*sh_**1.5-.12*np.abs(np.arange(pw)[None]-pw*.42)/pw; d_=nd.distance_transform_edt(np.pad(mm,1))[1:-1,1:-1]; f_=ta*lit[...,None]; e_=np.clip(5.5-d_,0,1)[...,None]; f_=f_*(1-e_)+np.array([74,40,44.])*e_; pine[mm,:3]=f_[mm].clip(0,255); pine[mm,3]=255
+    pine=Image.fromarray(pine)
     pink=hue(crown,-52,.62,1.18,lambda q:(q[...,0]>26)&(q[...,0]<95)); u=d3('prop-umbrella').rotate(-32,resample=Image.BICUBIC,expand=True)
     c=d3('prop-raincloud'); a=np.asarray(c).copy(); lab,n=nd.label(a[...,3]>40); big=np.argmax(nd.sum(a[...,3]>40,lab,range(1,n+1)))+1; a[...,3]=np.where(lab==big,a[...,3],0); c=Image.fromarray(a); white=hue(c,0,.28,1.34)
-    return {'home':{'crownA':(crown,1),'crownB':(pink,1),'trunk':(trunk,1)},'weather':{'umbrella':(u,0),'cloudGrey':(c,1),'cloudWhite':(white,1)}}
-NEW=new_cells(); plain={'glow','gust','flake','puff'}
-for name,src,js in [('home','home/home-atlas','home/home-atlas'),('food','home/food-atlas','home/food-atlas'),('life','life/life-atlas','life/life-atlas'),('weather','weather/weather-atlas','weather/weather-atlas')]+[(k,f'thing/{k}-atlas',f'thing/{k}-atlas') for k in ['beast','door','meal','ride','snack','tune','wear']]+[('color','color/color-atlas','color/color-atlas'),('machine','machine/machine-atlas','machine/machine-atlas')]:
+    return {'home':{'crownA':(crown,1),'crownB':(pink,1),'pine':(pine,1),'trunk':(trunk,1)},'weather':{'umbrella':(u,0),'cloudGrey':(c,1),'cloudWhite':(white,1)}}
+NEW=new_cells(); NEW['animals']={'tree':(d3('prop-tree'),1)}; plain={'glow','gust','flake','puff'}
+for name,src,js in [('home','home/home-atlas','home/home-atlas'),('food','home/food-atlas','home/food-atlas'),('life','life/life-atlas','life/life-atlas'),('weather','weather/weather-atlas','weather/weather-atlas')]+[(k,f'thing/{k}-atlas',f'thing/{k}-atlas') for k in ['beast','door','meal','ride','snack','tune','wear']]+[('color','color/color-atlas','color/color-atlas'),('machine','machine/machine-atlas','machine/machine-atlas'),('animals','animals/animals-atlas','animals/animals-atlas')]:
     if not os.path.exists(f'{PC}/{src}.webp') or not os.path.exists(f'{MO}/{js}.json'): print('없음',name); continue
     J=json.load(open(f'{MO}/{js}.json')); im=Image.open(f'{PC}/{src}.webp').convert('RGBA'); S=J.get('scale',1.7); out=Image.new('RGBA',im.size)
     for k,f in J['frames'].items():
@@ -46,3 +35,11 @@ for name,src,js in [('home','home/home-atlas','home/home-atlas'),('food','home/f
         elif k not in plain: c=ink(c,S)
         out.paste(c,(x,y))
     out.save(f'{OUT}/{name}.webp',quality=90,method=5); print(name,out.size,os.path.getsize(f'{OUT}/{name}.webp')//1024)
+# 섬의 상징물 여섯: 조각의 자리는 symbols.json
+for i,q in json.load(open(f'{MO}/symbol/symbols.json')).items():
+    im=Image.open(f"{PC}/symbol/{q['name']}-atlas.webp").convert('RGBA'); out=im.copy(); seen=set()
+    for v in q['pieces']:
+        k=(v['x'],v['y'],v['w'],v['h'])
+        if k in seen: continue
+        seen.add(k); out.paste(ink(im.crop((k[0],k[1],k[0]+k[2],k[1]+k[3])),1.1),(k[0],k[1]))
+    out.save(f"{OUT}/symbol-{q['name']}.webp",quality=90,method=5); print('symbol',q['name'],len(seen))

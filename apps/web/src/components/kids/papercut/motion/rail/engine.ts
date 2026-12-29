@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/rail/engine.ts
-import { playBack } from '../world/anime'
+import { animeNow, playBack } from '../world/anime'
+import { gameUrl } from '../world/ground'
 import type { Texture } from 'pixi.js'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { EASE, Tweens } from '../castle/tweens'
@@ -17,7 +18,7 @@ export const controlY = 842
 export const buttonX = (slot: number, v: Verb) => slots[slot] - (v === 'push' ? 74 : 0)
 
 export async function buildEngine({ PIXI, root, size, reduced }: SceneContext): Promise<Engine> {
-  const urls = [playBack('valley', '/kids/papercut/rail/valley.webp'), '/kids/papercut/rail/engine.webp']
+  const urls = [playBack('valley', '/kids/papercut/rail/valley.webp'), gameUrl('/kids/papercut/rail/engine.webp')], fresh = animeNow()
   await PIXI.Assets.load(urls)
   const [valley, parts] = urls.map(url => PIXI.Assets.get<Texture>(url))
   const scene = new PIXI.Container()
@@ -41,31 +42,32 @@ export async function buildEngine({ PIXI, root, size, reduced }: SceneContext): 
   for (let i = 0; i < 9; i++) {
     contact.ellipse(2, track + 4, 260 - 10 * i, 15 - i).fill({ color: 0x35160d, alpha: .07 })
   }
-  const cabin = sprite(0, 1)
-  cabin.y = 330
+  const cabin = fresh ? sprite(0, 1.06, 256, 506) : sprite(0, 1)
+  cabin.y = fresh ? track + 1 : 330
   const chassis = new PIXI.Graphics()
     .roundRect(-174, 477, 360, 72, 27).fill(0x122736)
     .roundRect(-170, 485, 352, 52, 21).fill(0x244854)
     .roundRect(-149, 510, 310, 12, 6).fill(0xbd772c)
-  train.addChild(contact, chassis, cabin)
-  const wheels = [-126, 13, 140].map((x, i) => {
-    const radius = i ? 58 : 71
+  if (fresh) train.addChild(contact, cabin); else train.addChild(contact, chassis, cabin)
+  // 새 기관차는 세 바퀴의 크기가 같고, 그림의 바퀴 바로 위에서 돈다(자리는 make-games.py 가 잰 값)
+  const wheels = (fresh ? [-145, -20, 98.6] : [-126, 13, 140]).map((x, i) => {
+    const radius = fresh ? 63 : i ? 58 : 71
     const wheel = sprite(1, radius / 220, 255, 258)
     wheel.position.set(x, track - radius)
     train.addChild(wheel)
     return { wheel, radius }
   })
   // 앞 두 바퀴의 반지름과 회전각이 같아 두 편심 핀이 나란히 돈다.
-  const rod = new PIXI.Graphics().roundRect(-11, -9, 149, 21, 10).fill(0x713016)
-    .roundRect(-11, -11, 149, 19, 9).fill(0xffc051)
-  for (const x of [0, 127]) rod.circle(x, -1, 6).fill(0x863c1a)
+  const reach = fresh ? 118.6 : 127, rod = new PIXI.Graphics().roundRect(-11, -9, reach + 22, 21, 10).fill(0x713016)
+    .roundRect(-11, -11, reach + 22, 19, 9).fill(0xffc051)
+  for (const x of [0, reach]) rod.circle(x, -1, 6).fill(0x863c1a)
   train.addChild(rod)
   const fan = sprite(2, .47, 252, 267)
   const shade = sprite(2, .47, 252, 267)
   shade.tint = 0x431e16
   shade.alpha = .28
-  fan.position.set(56, 376)
-  shade.position.set(62, 385)
+  fan.position.set(fresh ? 14 : 56, fresh ? 402 : 376)
+  shade.position.set(fan.x + 6, fan.y + 9)
   const brake = sprite(4, .172, 255, 250)
   brake.position.copyFrom(fan.position)
   train.addChild(shade, fan, brake)
