@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/voice-cast.test.ts
 import { describe, expect, it } from 'vitest'
-import { assertCast, bookRoles, castProblems, isCastRole, narrBookOf, splitByBase } from '../voice-cast.mjs'
+import { assertCast, bookRoles, castProblems, isCastRole, isStoryLineKey, narrBookOf, splitByBase } from '../voice-cast.mjs'
+import cast from '../voice-openai-cast.json'
 import g12 from '../voice-openai-g12.json'
 
 const n = (book: string, s: string, role?: string, voice = 'cedar') => ({ key: `narr/${book}/${s}-clear`, role, source: { voice } })
@@ -31,6 +32,25 @@ describe('voice cast', () => {
   it('flags unknown roles, teacher narration and narrators on lesson lines', () => {
     const p = castProblems([n('a', 'p01s1', 'teacher'), { key: 'word/cat', role: 'tier1' }, { key: 'word/dog', role: 'host' }])
     expect(p).toEqual(expect.arrayContaining(['narr_teacher:narr/a/p01s1-clear', 'lesson_narrator:word/cat:tier1', 'role_unknown:word/dog:host']))
+  })
+
+  it('lets the island storyteller speak story lines (hello · friend · keeper) but not lessons', () => {
+    expect(isStoryLineKey('cast/hello-g1')).toBe(true)
+    expect(isStoryLineKey('friend/pip/1')).toBe(true)
+    expect(isStoryLineKey('keeper/tam/i1-a/3')).toBe(true)
+    expect(isStoryLineKey('word/cat')).toBe(false)
+    expect(castProblems([{ key: 'friend/pip/1', role: 'tier1' }, { key: 'keeper/tam/i1-a/1', role: 'tier1' }, { key: 'cast/hello-g1', role: 'tier1' }])).toEqual([])
+    expect(castProblems([{ key: 'word/cat', role: 'tier1' }])).toEqual(['lesson_narrator:word/cat:tier1'])
+  })
+
+  it('cast index: teacher = marin, islands 1-3 storyteller = coral', () => {
+    expect(cast.voices).toEqual({ teacher: 'marin', tier1: 'coral' })
+    for (const [, v] of Object.entries(cast.lines as Record<string, { role: string; clip: string; island: number }>)) {
+      expect(v.role).toBe('tier1')
+      expect(v.island).toBeLessThanOrEqual(3)
+    }
+    expect(Object.keys(cast.lines).length).toBeGreaterThan(0)
+    expect(Object.keys(cast.swap).length).toBeGreaterThan(0)
   })
 
   it('maps each book to its narrator role', () => {

@@ -12,6 +12,11 @@ export function isCastRole(role) {
   return typeof role === 'string' && (CAST_ROLES.includes(role) || OPEN_SEA.test(role))
 }
 
+/** 이야기 줄인가 — 섬 인사(cast/hello-*) · 말벗 한마디(friend/*) · 등대지기 대사(keeper/*). 섬 이야기꾼(낭독자 배역)이 말하는 자리라 lesson_narrator 검사 밖이다(63차). */
+export function isStoryLineKey(key) {
+  return typeof key === 'string' && /^(cast\/hello-[^/]+|friend\/[^/]+\/\d+|keeper\/[^/]+\/.+)$/.test(key)
+}
+
 /** 낭독자 배역인가(teacher 가 아닌 것). */
 export function isNarratorRole(role) {
   return isCastRole(role) && role !== 'teacher'
@@ -48,7 +53,7 @@ export function castProblems(entries) {
       else { b.withRole++; b.roles.add(role); if (role === 'teacher') problems.push(`narr_teacher:${e.key}`) }
       if (e.source?.voice) b.voices.add(e.source.voice)
       books.set(book, b)
-    } else if (isNarratorRole(role)) problems.push(`lesson_narrator:${e.key}:${role}`)
+    } else if (isNarratorRole(role) && !isStoryLineKey(e.key)) problems.push(`lesson_narrator:${e.key}:${role}`)
   }
   for (const [book, b] of books) {
     if (b.withRole && b.without) problems.push(`book_role_partial:${book}`)
