@@ -61,3 +61,16 @@ voyage.json의 여섯 등대는 keeper-lights, 두 번의 성장은 grow-isl3과
 ## 저속 CPU와 줄임 모드
 
 OUT에 별도 출력 폴더를 지정하고 PERF=normal 또는 PERF=reduced로 bake.mjs를 실행한다. 첫 설정은 1024×640, CPU 6배 감속에서 홈·수업·이야기·선실을 각각 새 문맥으로 열고 4초 이상 측정한다. 둘째 설정은 줄임 모드의 정지 화면을 저장한다. CASES에 쉼표로 구분한 이름을 주면 해당 장면만 확인한다. 결과는 results.json과 장면별 JPEG이다. 메모리는 무대의 텍스처 소스를 중복 없이 세어 RGBA 4바이트로 환산한 추정치다.
+
+## 걸리는 시간 (D2 · 12-30, 그림 장치 없는 리눅스 컨테이너에서 잰 값)
+
+| 영상 | 초 | 영상 | 초 |
+|---|---:|---|---:|
+| anime-first-pick | 71 | friend-two-ways | 119 |
+| anime-friend | 95 | anime-places | 147 |
+| anime-grow | 60 | new-art-words | 80 |
+| hero1-grow | 61 | story-isl1-open | 256 |
+| hero1-friend | 91 | story-isl1-meet | 247 |
+| grow-friend | 108 | story-isl1-close | 289 |
+
+`demos/words.tsx` 는 등록된 낱말의 뜻 장면을 앱과 같은 길로 세운다. 섬마다의 정지 그림을 이것으로 찍었다.

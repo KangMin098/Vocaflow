@@ -14,7 +14,7 @@ def fit(a,m): a=a.copy();a.thumbnail((m,m),Image.LANCZOS);return a
 ids=[];spins=[]
 for f in sorted(glob.glob(src+'/*/*.webp')):
     n=os.path.basename(f)[:-5];w=os.path.basename(os.path.dirname(f))
-    if n.endswith('-s'): continue
+    if n.endswith('-s') or n.startswith('figure-'): continue
     i=f'hat-{w}' if n=='hat' else f'scarf-{w}' if n=='scarf' else f'{w}-{KIND[n]}';a=trim(Image.open(f).convert('RGBA'));fit(a,300).save(f'{D}/{i}.webp',quality=88);fit(a,820).save(f'{D}/{i}-big.webp',quality=86);ids.append(i)
     if n=='scarf': # 목에 두른 때: 고리의 빈 곳을 안쪽 그늘로 메운다(옷이 비치지 않게)
         import cv2;v=np.asarray(fit(a,300)).copy();m=(v[...,3]>60).astype('uint8');h=np.pad(m,1);cv2.floodFill(h,None,(0,0),1);hole=cv2.GaussianBlur(cv2.dilate((h[1:-1,1:-1]==0).astype('uint8'),np.ones((5,5),'uint8')).astype(float),(5,5),0);c=v[...,:3][m>0].mean(0)*.5;o=v[...,3:]/255.;rgb=v[...,:3]*o+c*(1-o);al=np.maximum(v[...,3],hole*255);v[...,:3]=np.where(hole[...,None]>0,rgb,v[...,:3]);v[...,3]=al;Image.fromarray(v.astype('uint8')).save(f'{D}/{i}.webp',quality=88)
@@ -25,4 +25,4 @@ for f in sorted(glob.glob(src+'/*/*.webp')):
         B=[p.getchannel('A').point(lambda v:255 if v>10 else 0).getbbox() for p in P];x=min(b[0] for b in B);y=min(b[1] for b in B);X=max(b[2] for b in B);Y=max(b[3] for b in B);cw=round((X-x)*480/(Y-y));S=Image.new('RGBA',(cw*8,480))
         for k,p in enumerate(P): S.paste(p.crop((x,y,X,Y)).resize((cw,480),Image.LANCZOS),(k*cw,0))
         S.save(f'{D}/{i}-spin.webp',quality=84);spins.append(i)
-json.dump({'have':ids,'spins':spins},open(out,'w'),separators=(',',':'));print(len(ids),len(spins),sum(os.path.getsize(f) for f in glob.glob(D+'/*'))//1024,'KB',Image.open(D+'/pip-figure-spin.webp').size,Image.open(D+'/dov-figure-spin.webp').size)
+json.dump({'have':ids,'spins':spins},open(out,'w'),separators=(',',':'));print(len(ids),len(spins),sum(os.path.getsize(f) for f in glob.glob(D+'/*'))//1024,'KB')
