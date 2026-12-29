@@ -32,7 +32,7 @@ const rel = (file: string) => path.relative(KIDS, file).split(path.sep).join('/'
 /** 보호자 화면(한국어 허용): 파일 전체 또는 파일#최상위 함수 */
 const GUARDIAN = new Set([
   'KidsGuardian.tsx', 'PlayAccessibilitySettings.tsx', 'PlayCurriculumPreview.tsx', 'PlayDeviceSetup.tsx',
-  'PlayAiMadeNote.tsx', 'PlayGuardianAccount.tsx', 'PlayGuardianDecodeCheck.tsx', 'PlayGuardianExpansion.tsx', 'PlayGuardianExport.tsx', 'PlayGuardianHeroNotes.tsx', 'PlayGuardianNotifications.tsx',
+  'PlayAiMadeNote.tsx', 'PlayGuardianAccount.tsx', 'PlayGuardianDecodeCheck.tsx', 'PlayGuardianExpansion.tsx', 'PlayGuardianExport.tsx', 'PlayGuardianHeroNotes.tsx', 'PlayGuardianNotifications.tsx', 'PlayGuardianReauth.tsx',
   'PlayGuardianScope.tsx', 'PlayGuardianWorksheets.tsx', 'PlayLearningPlan.tsx', 'PlayListenOnlySetting.tsx', 'PlayWeeklyReport.tsx',
   'app/ParentalGate.tsx', 'guide/AdultBand.tsx', 'guide/GuardianExploreCard.tsx', 'guide/GuardianGuideToday.tsx', 'guide/GuideWeekReport.tsx',
   'KidsApp.tsx#AdultDialog', 'KidsJourney.tsx#KidsParentGate', 'PlayOffline.tsx#PlayOfflinePreparationPanel', 'PlayOffline.tsx#OfflineUnlock', 'PlayOffline.tsx#OfflineGuardianTools', 'PlayLocalRecordings.tsx#PlayLocalRecordingPanel', 'PlayLocalRecordings.tsx#PlayHeardButton', 'PlayPraiseVoice.tsx#PlayPraiseRecorder',

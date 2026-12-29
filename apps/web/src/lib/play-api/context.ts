@@ -4,7 +4,8 @@
 import 'server-only'
 import { AsyncLocalStorage } from 'node:async_hooks'
 
-export interface PlayRequestContext { token: string; childId: string | null }
+/** guardianGrant — 보호자 재확인 권한(X-Play-Guardian-Grant). 없으면 보호자 전용 동작은 거절된다(R64). */
+export interface PlayRequestContext { token: string; childId: string | null; guardianGrant?: string | null }
 
 const store = new AsyncLocalStorage<PlayRequestContext>()
 

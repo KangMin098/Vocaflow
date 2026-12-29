@@ -3,6 +3,7 @@
 // 값은 pad-cuts.json 한 곳에 있다. 비어 있으면 아무것도 끄지 않는다. /dev/play-speed 에 재기 결과를 붙여 넣으면 그 파일에 넣을 값이 나온다.
 // 시험: ?play_cuts=weather,glow (이 창만) · ?play_cuts=none
 import pad from './pad-cuts.json'
+import { experimentalOverridesAllowed } from '@/lib/play-device/experimental-overrides'
 
 export type Cut = 'weather' | 'glow' | 'sway' | 'sharp' | 'sharper'
 /** 초당 장 수가 from 이상이면 cut 만 끈다. 위에서부터 처음 맞는 줄.
@@ -23,7 +24,8 @@ let tried: PadCuts | null | undefined, here = ''
 const trial = (): PadCuts | null => {
   if (tried !== undefined) return tried
   tried = null
-  try { const q = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('play_cuts'); if (q !== null) tried = { all: q.split(',').filter((c): c is Cut => KNOWN.has(c)) } } catch { /* 주소 없음 */ }
+  // 운영에서는 주소의 play_cuts 를 무시한다(R64 검수 10).
+  try { const q = typeof window === 'undefined' || !experimentalOverridesAllowed() ? null : new URLSearchParams(window.location.search).get('play_cuts'); if (q !== null) tried = { all: q.split(',').filter((c): c is Cut => KNOWN.has(c)) } } catch { /* 주소 없음 */ }
   return tried
 }
 /** null 이면 주소의 play_cuts 로 돌아간다 */

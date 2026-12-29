@@ -3,6 +3,7 @@ import { guardianClient, ownedChild, UUID } from '@/app/kids/_data/profiles'
 import { withPlayBearer } from '@/lib/play-api/bearer'
 import { preflight } from '@/lib/play-api/handler'
 import { readPlayRecordExport } from '@/app/kids/_data/record-export'
+import { hasGuardianGrant } from '@/app/kids/_data/guardian-grant'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 const headers = {
@@ -22,6 +23,8 @@ async function handleGet(request: Request): Promise<Response> {
   let account: Awaited<ReturnType<typeof guardianClient>>
   try { account = await guardianClient() } catch { return failure(401) }
   try { await ownedChild(account.db, account.guardianId, ids[0]) } catch { return failure(403) }
+  // 학습 기록 내려받기는 보호자 재확인 권한이 있을 때만(R64 검수 01).
+  if (!(await hasGuardianGrant(account.guardianId))) return Response.json({ error: 'guardian_grant_required' }, { status: 403, headers })
   try {
     const document = await readPlayRecordExport(account.db, account.guardianId, ids[0], new Date().toISOString(), request.signal)
     return Response.json(document, { headers: { ...headers, 'Content-Disposition': 'attachment; filename="everyen-play-records.json"' } })
