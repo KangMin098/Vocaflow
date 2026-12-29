@@ -169,19 +169,19 @@
  },
  "bg/isl2-back": {
   "webp": "bg/isl2-back.webp",
-  "sha256": "adb5833a0f190e55e5d5c031889bcd373afa4ae2b97d97493e62b986299c49b5",
+  "sha256": "eb3a3878214ca38791a61d048c6abf49b95229ce6ab95387ace1eba866c9b98e",
   "w": 2048,
   "h": 1280
  },
  "bg/isl2-mid": {
   "webp": "bg/isl2-mid.webp",
-  "sha256": "abb273f1fa1ef598da38b9888788f13df71b8cf3980a6ec9c2df98f07ad5fb25",
+  "sha256": "f7412566e53f6ed5ba9f3f36b05ac50eb3c460352413bb5effcbb38ec4b06a4a",
   "w": 2048,
   "h": 1280
  },
  "bg/isl2-front": {
   "webp": "bg/isl2-front.webp",
-  "sha256": "ac4d4bcb85f2b42bb10a248abad3b92671545f847ce7c6f551f7e2fa703d2fa1",
+  "sha256": "e591c40c80d696b9a8e3a8042f08811337e5d2afcd253ef5b750b9b29b91b107",
   "w": 2048,
   "h": 1280
  },
@@ -908,5 +908,425 @@
   "sha256": "dcae5951d46f355eb0427fe07667fad2760a3956eaf28a0eb5c2e41c40150f04",
   "w": 1024,
   "h": 650
+ },
+ "flat/flat-kitchen": {
+  "webp": "flat/flat-kitchen.webp",
+  "sha256": "3fab2241fe670a69421c1326cc3ace0d327b990ea4c11bc8b2aefeae2902a9f0",
+  "w": 2048,
+  "h": 1280,
+  "q": 90,
+  "bytes": 237148
+ },
+ "flat/flat-machine-room": {
+  "webp": "flat/flat-machine-room.webp",
+  "sha256": "c6f48eaa437dafa46a251ca4efb458a9b8915568e106986fcffff692ac05a25f",
+  "w": 2048,
+  "h": 1280,
+  "q": 90,
+  "bytes": 316428
+ },
+ "flat/flat-market": {
+  "webp": "flat/flat-market.webp",
+  "sha256": "0ac72ea37ca707390267306332110ad560c6d534f5776559b41bc57fb60f782d",
+  "w": 2048,
+  "h": 1280,
+  "q": 90,
+  "bytes": 435964
+ },
+ "flat/flat-window-isl1": {
+  "webp": "flat/flat-window-isl1.webp",
+  "sha256": "5cf2c453cf72d45e5dd0eca52255faf52380351c2ce41e173567e5f23dc98be4",
+  "w": 2048,
+  "h": 1280,
+  "q": 90,
+  "bytes": 401628
+ },
+ "flat/flat-window-isl2": {
+  "webp": "flat/flat-window-isl2.webp",
+  "sha256": "d7ec830d1386d77195be403f549998475bb65122a757f270f8b0e81d385cd725",
+  "w": 2048,
+  "h": 1280,
+  "q": 86,
+  "bytes": 391986
+ },
+ "flat/flat-window-isl3": {
+  "webp": "flat/flat-window-isl3.webp",
+  "sha256": "5080d2c586c92014a3a3d4d8bc512e4c8393d23eb23d1d9ed7f57f16a38b482e",
+  "w": 2048,
+  "h": 1280,
+  "q": 90,
+  "bytes": 456304
+ },
+ "flat/flat-window-isl4": {
+  "webp": "flat/flat-window-isl4.webp",
+  "sha256": "0d64176dbfe16fa1171a870bed4f3959e7828b94f121fc816aebb4f7cccebcdc",
+  "w": 2048,
+  "h": 1280,
+  "q": 86,
+  "bytes": 434988
+ },
+ "flat/flat-window-isl5": {
+  "webp": "flat/flat-window-isl5.webp",
+  "sha256": "77d324d51f80413ec89b85aa9d59cfbd4dda299b2bca3165eae6bcfca7fefa7f",
+  "w": 2048,
+  "h": 1280,
+  "q": 86,
+  "bytes": 423356
+ },
+ "flat/flat-window-isl6": {
+  "webp": "flat/flat-window-isl6.webp",
+  "sha256": "0996496e883905f37ffff4b714b2e1b3a7a8dbf8eba3d44e29eb9a4f1a3747ad",
+  "w": 2048,
+  "h": 1280,
+  "q": 86,
+  "bytes": 458554
+ },
+ "items/carry-01-hat": {
+  "webp": "items/carry-01-hat.webp",
+  "sha256": "9d6ce3b639d3ef92b147254d22fb1337cdda9b8e976a815a3072ebe718142de4",
+  "w": 1024,
+  "h": 1022
+ },
+ "items/carry-02-scarf": {
+  "webp": "items/carry-02-scarf.webp",
+  "sha256": "71ff80fd7931ba162b8d4f35f8af0b316c26b53d534f5d9c91c44fc845410965",
+  "w": 995,
+  "h": 1024
+ },
+ "items/carry-03-bag": {
+  "webp": "items/carry-03-bag.webp",
+  "sha256": "a59ac15e46a96ff8e316876ae50d276dad32c5b88fe853941b3047b306db8f05",
+  "w": 1024,
+  "h": 1021
+ },
+ "items/carry-04-pencil": {
+  "webp": "items/carry-04-pencil.webp",
+  "sha256": "260881f318088e72304c332022a53bb46d90038f8ba77bcb1f423a4aa8b42b11",
+  "w": 1024,
+  "h": 986
+ },
+ "items/carry-05-umbrella": {
+  "webp": "items/carry-05-umbrella.webp",
+  "sha256": "99f6b1aed21d0befb0405c2ff1a0a94ed1311e964622ce2cabd4591cd0d2399b",
+  "w": 1014,
+  "h": 1024
+ },
+ "items/carry-06-lantern": {
+  "webp": "items/carry-06-lantern.webp",
+  "sha256": "e179c8fdcb3d1ba5f4a1bc7a25a0b50126e8a71a01ebef64850407f3375ea674",
+  "w": 1024,
+  "h": 1007
+ },
+ "items/carry-07-cover": {
+  "webp": "items/carry-07-cover.webp",
+  "sha256": "66abe76429f4e0bdc6a038b8fa562ab5eac42af6ed5d0d8217258ec19d31fe05",
+  "w": 1022,
+  "h": 1024
+ },
+ "items/carry-08-flower": {
+  "webp": "items/carry-08-flower.webp",
+  "sha256": "9b9a97377918d9db0f55686c0db6a853b08578dfaf3972aecd66deb7dbe11515",
+  "w": 1024,
+  "h": 1007
+ },
+ "items/carry-09-balloons": {
+  "webp": "items/carry-09-balloons.webp",
+  "sha256": "7f029b921dad076854ea2234b0c2a45520f1685376157a42367ab33d4f01f30b",
+  "w": 1017,
+  "h": 1024
+ },
+ "items/carry-10-key": {
+  "webp": "items/carry-10-key.webp",
+  "sha256": "529f4935adc8d58e92747f0653c5f6ffd7a81f4c9cfbaa73caf797ebe41f56f2",
+  "w": 988,
+  "h": 1024
+ },
+ "items/carry-11-wand": {
+  "webp": "items/carry-11-wand.webp",
+  "sha256": "f41fa96a845677e24e137eaedd33937b4b20508931663e8865e38d863390a4dd",
+  "w": 1024,
+  "h": 1024
+ },
+ "items/carry-12-telescope": {
+  "webp": "items/carry-12-telescope.webp",
+  "sha256": "4771281d90262e7df0440c4be9edec340df1919397016d997129f8b00d83701a",
+  "w": 1024,
+  "h": 1016
+ },
+ "items/carry-13-flute": {
+  "webp": "items/carry-13-flute.webp",
+  "sha256": "c9e41ce16884f39223a323f9cfcfc16a5c4db227a016f2816f9b7338efff11dc",
+  "w": 1024,
+  "h": 1001
+ },
+ "items/carry-14-writing": {
+  "webp": "items/carry-14-writing.webp",
+  "sha256": "afdb1a6ba80a4b4d69a8b7271ba2f5d0f1663a47cee0dd0235e02bc2914c69a3",
+  "w": 1023,
+  "h": 1024
+ },
+ "items/carry-15-ribbon": {
+  "webp": "items/carry-15-ribbon.webp",
+  "sha256": "67490caa4efbae5afc923924c9413764427fe6006ff00b78c8101f4a4259f7bd",
+  "w": 1024,
+  "h": 1024
+ },
+ "items/carry-16-glasses": {
+  "webp": "items/carry-16-glasses.webp",
+  "sha256": "837be9d4da15d9392ad4583c0720a45ed7f78c2af381fdec02ee37d01e11a959",
+  "w": 1024,
+  "h": 981
+ },
+ "items/prop-castle-bridge": {
+  "webp": "items/prop-castle-bridge.webp",
+  "sha256": "b1bdfe7f112b2d88bf95b9ce5603a20a663b8d3fe478be98f12d3579ffe9e608",
+  "w": 1024,
+  "h": 690
+ },
+ "items/prop-castle-moat": {
+  "webp": "items/prop-castle-moat.webp",
+  "sha256": "a53827a1b5d9ee40e950564f0cf650d94725e2ae6855502aa881250b807c1ef3",
+  "w": 1024,
+  "h": 677
+ },
+ "items/prop-castle": {
+  "webp": "items/prop-castle.webp",
+  "sha256": "440efe9e017ce8ca24e9ed64c826a2e3b888de297d88e64feedab059e8392210",
+  "w": 1024,
+  "h": 690
+ },
+ "items/prop-door-bird": {
+  "webp": "items/prop-door-bird.webp",
+  "sha256": "db61140bad45e667039b9d6002195a88c143b294823f1673c22ffc5441e2b5d8",
+  "w": 1022,
+  "h": 1024
+ },
+ "items/prop-door-butterfly": {
+  "webp": "items/prop-door-butterfly.webp",
+  "sha256": "fe1199d33cdb53c317113b93a34008b5a7261afb7faa93796f085a87058a14d2",
+  "w": 1024,
+  "h": 1024
+ },
+ "items/prop-letter": {
+  "webp": "items/prop-letter.webp",
+  "sha256": "5e69250d01e65ad18d6db74665d285f676fda73af5582f3c0a17ca5e8056be63",
+  "w": 1024,
+  "h": 1017
+ },
+ "items/prop-letterbox": {
+  "webp": "items/prop-letterbox.webp",
+  "sha256": "ca7d3e3f5e1c4fbc832407f85c61089438bef9033f039ef69b706a2cdbc5b56a",
+  "w": 1022,
+  "h": 1024
+ },
+ "items/prop-steamtrain": {
+  "webp": "items/prop-steamtrain.webp",
+  "sha256": "a8d9bdcf4156283173fdd32df1ca31f97708b5f5d4f85b949c3eff9add048922",
+  "w": 1024,
+  "h": 687
+ },
+ "items/prop-traincar": {
+  "webp": "items/prop-traincar.webp",
+  "sha256": "fa86ee6689bf1e34f3e4d835a5ae37e3069ab85e277f62185ede131d1877a3cf",
+  "w": 1024,
+  "h": 683
+ },
+ "items/prop-wallslot-1": {
+  "webp": "items/prop-wallslot-1.webp",
+  "sha256": "945e655a7bafde8454ee4eed95e58f65757fea5bf5a202badb187b21c3a4f6a6",
+  "w": 1024,
+  "h": 691
+ },
+ "items/prop-wallslot-2": {
+  "webp": "items/prop-wallslot-2.webp",
+  "sha256": "6d32d821f782ad248422a18eaf4a0da9a86d7a4c944d9f6e74cfc1beed934c23",
+  "w": 1024,
+  "h": 605
+ },
+ "items/prop-wallslot-3": {
+  "webp": "items/prop-wallslot-3.webp",
+  "sha256": "323579acb045b42f23901b27d94a6cd933daedbc353030d923e0d09c32444187",
+  "w": 1024,
+  "h": 671
+ },
+ "items/shopdeco-i2-1": {
+  "webp": "items/shopdeco-i2-1.webp",
+  "sha256": "24915a04c60f440ff12396dbf5eb26304d049d7a3f1604f6badc1382d901be64",
+  "w": 1020,
+  "h": 1024
+ },
+ "items/shopdeco-i2-2": {
+  "webp": "items/shopdeco-i2-2.webp",
+  "sha256": "36d86b055e9bffb9ad70bf81b5e764e7028a0bb22b5aac32011f5896b6215df8",
+  "w": 1021,
+  "h": 1024
+ },
+ "items/shopdeco-i2-3": {
+  "webp": "items/shopdeco-i2-3.webp",
+  "sha256": "ad68ce33a1d270f43149ffc4c15bcd03f501f83cfca2b473511668295f98a37b",
+  "w": 1012,
+  "h": 1024
+ },
+ "items/shopdeco-i2-4": {
+  "webp": "items/shopdeco-i2-4.webp",
+  "sha256": "03e37178e7bb7e3f8af2005c7cb72363ee2a24993cd206cbc098bab8fdf82586",
+  "w": 957,
+  "h": 1024
+ },
+ "items/shopdeco-i2-5": {
+  "webp": "items/shopdeco-i2-5.webp",
+  "sha256": "046bd497a0682412c0303b795dfd755b2e32c83c31124ea0fce0136514426c88",
+  "w": 1024,
+  "h": 1011
+ },
+ "items/shopdeco-i2-6": {
+  "webp": "items/shopdeco-i2-6.webp",
+  "sha256": "bfb1190a2e4edc517435b24ada140d9630773ef66079d6b665d8bb54defbf5c7",
+  "w": 1024,
+  "h": 1019
+ },
+ "items/shopdeco-i3-1": {
+  "webp": "items/shopdeco-i3-1.webp",
+  "sha256": "3b8744876cd0a1bb779a706d9ef480c559d1aeb0d6b04342684b38c374e55ed8",
+  "w": 1024,
+  "h": 1024
+ },
+ "items/shopdeco-i3-2": {
+  "webp": "items/shopdeco-i3-2.webp",
+  "sha256": "f1957ab050c4fd95c96a74ea2dd5724573de46dd7fba188c33e8e85ed1e0f7c8",
+  "w": 1022,
+  "h": 1024
+ },
+ "items/shopdeco-i3-3": {
+  "webp": "items/shopdeco-i3-3.webp",
+  "sha256": "1d4b6eb72acf2904ad0db6abe73f48d3c637482a678b38d2dc8021a8f9e143aa",
+  "w": 1000,
+  "h": 1024
+ },
+ "items/shopdeco-i3-4": {
+  "webp": "items/shopdeco-i3-4.webp",
+  "sha256": "ff04ead9f297f4f7bec0ac04b2d7ca4f67f4457e63b5d8d026ffeef6c3be303c",
+  "w": 1017,
+  "h": 1024
+ },
+ "items/shopdeco-i3-5": {
+  "webp": "items/shopdeco-i3-5.webp",
+  "sha256": "a03ffb0823721440c01277018bb0f31839f3faa9c812637799d1109163fdeae5",
+  "w": 1023,
+  "h": 1024
+ },
+ "items/shopdeco-i3-6": {
+  "webp": "items/shopdeco-i3-6.webp",
+  "sha256": "ce0514e272f5b84a5a432db84feb7ff34113e6a0c193f610e41c7cb38b3a13be",
+  "w": 1024,
+  "h": 1024
+ },
+ "items/shopdeco-i4-1": {
+  "webp": "items/shopdeco-i4-1.webp",
+  "sha256": "b4a454d1ec07141937e3478e726e7c4e3d75c0ab0fbe0d15f4c3640e74c7aa1d",
+  "w": 1024,
+  "h": 1023
+ },
+ "items/shopdeco-i4-2": {
+  "webp": "items/shopdeco-i4-2.webp",
+  "sha256": "e0113bb2d2b35e2a0906e4894a1d66341529f21ee0c2f2f461a6c99008c46fec",
+  "w": 1010,
+  "h": 1024
+ },
+ "items/shopdeco-i4-3": {
+  "webp": "items/shopdeco-i4-3.webp",
+  "sha256": "190d81e1381c7ab0937726d69d1013c63256774c37bf2e94e0133be6fb8ac74f",
+  "w": 1024,
+  "h": 1020
+ },
+ "items/shopdeco-i4-4": {
+  "webp": "items/shopdeco-i4-4.webp",
+  "sha256": "9076e719f7bb041b8feb25daa76bd33fbb6331bfd3bbcfa13724dbe34369c93b",
+  "w": 1010,
+  "h": 1024
+ },
+ "items/shopdeco-i4-5": {
+  "webp": "items/shopdeco-i4-5.webp",
+  "sha256": "44bbbe0db5f7bf748a7e8236bb9fb83ae89b7a7d7fe5126c120d62b024417bb5",
+  "w": 1022,
+  "h": 1024
+ },
+ "items/shopdeco-i4-6": {
+  "webp": "items/shopdeco-i4-6.webp",
+  "sha256": "18c65ea280047eef44a5bd077fa9c583b2de788d74d1500af5da277bb1e79f30",
+  "w": 1021,
+  "h": 1024
+ },
+ "items/shopdeco-i5-1": {
+  "webp": "items/shopdeco-i5-1.webp",
+  "sha256": "16425eba04d4e07a944f50877cd62ce5df8b38e70bf5542673051773f37a9dca",
+  "w": 1019,
+  "h": 1024
+ },
+ "items/shopdeco-i5-2": {
+  "webp": "items/shopdeco-i5-2.webp",
+  "sha256": "6f26042c38fd2c008ad38c785afba2792de1c5d0658879c409de619fd66a0240",
+  "w": 1024,
+  "h": 996
+ },
+ "items/shopdeco-i5-3": {
+  "webp": "items/shopdeco-i5-3.webp",
+  "sha256": "bf35b0cdef37e5b239f11820fbd658551a93bfe7a32b0a4884e259eb5ea93c2b",
+  "w": 1018,
+  "h": 1024
+ },
+ "items/shopdeco-i5-4": {
+  "webp": "items/shopdeco-i5-4.webp",
+  "sha256": "5ce8c534a663afe65fd1acd3858a97143c91c3686b156d5f3f16b2ae9c5d91f2",
+  "w": 1024,
+  "h": 1018
+ },
+ "items/shopdeco-i5-5": {
+  "webp": "items/shopdeco-i5-5.webp",
+  "sha256": "d9a9b0596efea8f47affdf7fea28986621ac8255c0079a22da92bb2136d57728",
+  "w": 1013,
+  "h": 1024
+ },
+ "items/shopdeco-i5-6": {
+  "webp": "items/shopdeco-i5-6.webp",
+  "sha256": "62620a06241fce3a2862f95dd763ad148becd36cd2a458e8e37a9eebe71eee72",
+  "w": 1024,
+  "h": 1008
+ },
+ "items/shopdeco-i6-1": {
+  "webp": "items/shopdeco-i6-1.webp",
+  "sha256": "044c8cc57f80a7f99cec5f1d63ff4b2dbd921d70a3e87f67a33e791f38a4c28d",
+  "w": 1022,
+  "h": 1024
+ },
+ "items/shopdeco-i6-2": {
+  "webp": "items/shopdeco-i6-2.webp",
+  "sha256": "a2629fc22786cdad0b93e4bcc5955cc44e8af4a9d12558cb137c05b5349d21ce",
+  "w": 1016,
+  "h": 1024
+ },
+ "items/shopdeco-i6-3": {
+  "webp": "items/shopdeco-i6-3.webp",
+  "sha256": "c670c95e4d397e419adc3aa11abfefd4db1f0138f96c445635ebe8539b016d99",
+  "w": 1000,
+  "h": 1024
+ },
+ "items/shopdeco-i6-4": {
+  "webp": "items/shopdeco-i6-4.webp",
+  "sha256": "c23012180cda438b6e83eed34c3d82d9f842e99db21ef80221a0d6316c22b526",
+  "w": 1024,
+  "h": 1024
+ },
+ "items/shopdeco-i6-5": {
+  "webp": "items/shopdeco-i6-5.webp",
+  "sha256": "7029cacb5948468e9a76f87b8ecb4e40dd01ce86c8048c7f6540a1add401a541",
+  "w": 1024,
+  "h": 1024
+ },
+ "items/shopdeco-i6-6": {
+  "webp": "items/shopdeco-i6-6.webp",
+  "sha256": "2a2915d686f69de0a2b1adc7f5d2f36b3d7706af03fa8ab7015cdf41b5c6b779",
+  "w": 1024,
+  "h": 1024
  }
 }
