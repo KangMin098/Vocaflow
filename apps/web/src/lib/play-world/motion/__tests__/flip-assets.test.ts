@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import bundle from '../motion-bundle.json'
 import { flipStorageOn, friendSheetUrls, heroBundleUrls, islandMotionUrls, KIT_OF, MOTION_BASE, motionUrl, setFlipStorage, urlsBytes } from '../flip-assets'
-import { layeredOf } from '@/components/kids/papercut/motion/rig/layered-art'
+import { layeredOf, newHeroesOn, setNewHeroes } from '@/components/kids/papercut/motion/rig/layered-art'
 import { heroPoseUrl } from '@/components/kids/papercut/motion/cast/hero-pose'
 import { withPictures } from '@/lib/play-device/day-prefetch'
 import { ROSTER } from '@/lib/play-world/friends/roster'
@@ -20,6 +20,8 @@ describe('63차 3 움직임 그림 묶음', () => {
   })
 
   it('꺼지면 지금 그대로 · 켜면 Storage 판 · ari-2 · ari-3 은 켰을 때만 · 끄면 되돌린다', () => {
+    const heroesWere = newHeroesOn()
+    setNewHeroes(true) // 857b6e2bb7: 새 주인공 그림은 이 스위치가 켜져야 보인다
     const [ari2] = [...KIT_OF].find(([, k]) => k === 'ari-2')!, [kit1] = [...KIT_OF].find(([, k]) => k === 'kit-1')!
     const before2 = layeredOf(ari2), local = layeredOf(kit1)!.sheet
     expect(local.startsWith('/kids/')).toBe(true)
@@ -33,6 +35,7 @@ describe('63차 3 움직임 그림 묶음', () => {
     setFlipStorage(false)
     expect(layeredOf(kit1)!.sheet).toBe(local)
     expect(layeredOf(ari2)?.sheet ?? null).toBe(before2?.sheet ?? null)
+    setNewHeroes(heroesWere)
   })
 
   it('한 벌 = 판 하나 + 멈춘 자세 열여섯 · 말벗은 두 모습', () => {
