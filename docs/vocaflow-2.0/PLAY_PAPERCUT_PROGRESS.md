@@ -121,3 +121,10 @@
 - Ren 낱장이 생겨 이야기 쪽 Ren 이 필요한 쪽은 전부 섬 6(183쪽)이라 D3 몫 — 이쪽은 손대지 않음.
 - 낱말 그림 견본 20장(섬 1: cat cake bird book car cup bag bed bread cow dog egg fish hat horse moon shoe star sun tree): 옛 종이 결 그림을 뜻 참고로 투명 바탕 애니 결로 다시(`words-anime/gen.py`), 384² webp → `papercut/words-anime/<낱말>.webp`(옛 `papercut/words` 는 그대로). Opus 20/20 통과(글자 · 연상 없음). 견본 비교판 `C:/vf-raw/words-anime/_cmp.jpg`(저장소 밖). 전체 76장을 바꿀지는 견본을 보고 결정.
 - 원본 png 는 저장소 밖 `C:/vf-raw/`(friend-ref · friend-sheet · words-anime; 고치기 전 판 `*.r1.png` · `*.r2.png`).
+
+## 2026-12-29 (조율 09:20 묶음 1) — 등대지기 여섯 낱장 · 약한 쪽 3장
+- 등대지기(Tam 바다거북 · Gus 깃털 부엉이 · Wen 조개빛 해마 · Lok 이끼 바위 거인 · Zin 두 갈래 빛실 꼬리 여우 · Pem 책장 지느러미 하늘고래): 콘텐츠 대본(`PLAY_WORD_FRIENDS_STORY.md`)의 한 줄대로 설계 참조 한 장씩(`keepers/design.py`) → 몸짓 넷(rest · greet · talk · joy) 투명 시트(`sheet.py`) → 오려 640² webp(`cut.py`, 같은 배율 · 발 y=590). 전달 `apps/web/public/kids/papercut/keeper/<이름>/{rest|greet|talk|joy}.webp` 24장(경로는 이쪽 제안). 모두 사람이 아닌 존재, 깃털 · 몸의 무늬는 글자 없는 추상 표시.
+- 다른 모델(Opus): 6명 가운데 wen 탈락(네 몸짓 실루엣이 거의 같음) → 기울기 · 꼬리 · S자 몸으로 다르게 한 번 고침, 눈 확인 통과. zin 은 처음 꼬리 두 갈래가 사라져 한 번 다시(통과). 알려진 캐릭터 연상: 없음(gus 는 오렌지 올빼미 결, zin 은 빛 꼬리가 여우 계열을 아주 약하게 — 허용).
+- 약한 쪽: l11-u6 p1 · p6 아빠를 잎귀 · 콧수염 · 청록 셔츠로 7쪽 참조와 맞춰 다시(통과), outside-review p6 「I am cold」 를 눈 내리는 파란 풍경 · 떠는 핍으로 다시 — PLAY_LATER 에서 해당 줄 뺌.
+- 원본 `C:/vf-raw/keeper/`(ref · sheet; 고치기 전 `*.r0.png`).
+- 진행 중(다음 묶음 기록): 낱말 그림 484장 애니 결 · 친구 눈 감은 모습 60장. 친구 책 쪽 그림은 `PLAY_FRIEND_BOOKS_ISL1.json` 이 아직 안 올라와 대기.
