@@ -50,7 +50,7 @@ export function placeholderBuddy(image: string, size = 256): BuddyArt {
 export function FriendMeet({ friend, hero, onEnd }: { friend: FriendView; /** 지금 모습의 주인공. 없으면 장면이 읽는 지금의 앞장(leadNow) */ hero?: Who; onEnd: () => void }) {
   const [reduced] = useState(() => reducedMotion()), [who] = useState(() => hero ?? leadNow())
   return <div role="dialog" aria-modal="true" aria-label={`New friend ${friend.name}`} data-friend-meet={friend.level} data-look={friend.look} data-slot="friend-meet" style={{ position: 'fixed', inset: 0, zIndex: 70, background: '#a9d9f5' }}>
-    <FriendMoment hero={who} friend={placeholderBuddy(friendImage(friend))} reduced={reduced} onEnd={onEnd} />
+    <FriendMoment hero={who} friend={placeholderBuddy(friend.image) /* 63차 걷기: Storage 판은 여러 칸이라 8×8 틀에 넣으면 한 귀퉁이만 보인다 — 틀이 올 때까지 명단의 한 장 */} reduced={reduced} onEnd={onEnd} />
   </div>
 }
 
