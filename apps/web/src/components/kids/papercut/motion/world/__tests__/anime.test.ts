@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { ARRIVAL_S, arrivalPlace, beats } from '../arrival'
 import { homePlace, islandOfLevel, PLACE_H, PLACE_W, PLACES, placeUrls, tokenUrl, type PlaceName } from '../anime'
 import { metFriends, stroll } from '../anime-home'
@@ -11,7 +11,11 @@ import { choosePose } from '../../rig/pose-body'
 import { newPoseUrl, HERO_POSES } from '../../cast/hero-pose'
 import { islandSet, nextFiles } from '../warm'
 import { HOW_S, howBeats, howOf } from '../../cast/how-scene'
-import { HERO_SEAT } from '../../rig/layered-art'
+import { HERO_SEAT, setNewHeroes } from '../../rig/layered-art'
+
+// 64차: 새 주인공 벌은 PLAY_FRIENDS 아래 — 이 파일은 켠 상태의 약속을 본다
+beforeAll(() => { setNewHeroes(true) })
+afterAll(() => { setNewHeroes(false) })
 
 const pub = (u: string) => join(process.cwd(), 'public', u)
 describe('새 배경 세 겹', () => {
