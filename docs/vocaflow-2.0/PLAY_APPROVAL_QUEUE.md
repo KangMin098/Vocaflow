@@ -578,6 +578,11 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
 - 결과(같은 날): 적용은 두 파일 가운데 아직 없는 행만(파일의 `where not exists` 와 같은 결과) — b120 뒤 코스 완료 120행 · 단원 확인 +6, b155 뒤 155행 · 단원 확인 +7. 브라우저로 푼 것: 레벨 4 승급 5/5 · 레벨 5 승급 1차 2/5(걷기 도구 잘못) · 2차 5/5. 끔 걷기에서 검사62-섬1 이 브라우저로 단원 확인과 레벨 1 승급(5/5)을 남겼다. 지우기 0.
 
+
+## 말벗 움직임 그림 — 2026-12-29 · 했다
+
+사용자 대화 「DB,스토리지, PUSH ,, main 통합」과 후속 「잠금해제」 범위. 그림 660개를 `book-reader-assets/play-motion/friends-motion/20261229-v1/`, 검수 MP4 60개를 `play-story-anim/play-motion/friends-motion/20261229-v1/`에 새로 올렸다. 총 720개·185,104,894바이트, 공개 GET SHA-256 720/720 일치. 기존 객체 덮어쓰기·삭제·버킷 정책 변경 없음. 별도 DB 표/행 변경 불필요: 코드 자산 목록으로 연결하며 Storage 객체 메타데이터만 Storage API가 기록했다. 상세 `PLAY_FRIENDS_MOTION_ASSETS.md`, 파일별 경로/해시/좌표/잔여 차이는 `apps/web/src/lib/play-world/motion/friends-motion-bundle.json`. 그림 품질 미승인 상태를 보존하고 기존 운영 그림·스위치는 바꾸지 않았다.
+
 ## 섬 마침·항해 영상과 대표 그림을 개발 Storage에 올림 (2026-12-29)
 
 - 새 파일만 올렸다. 공개 버킷 play-story-anim의 island-close/v1/isl{1…6}.mp4 6편과 island-sail/v1/sail{1…5}.mp4 5편은 74,204,017바이트다.
