@@ -1,0 +1,65 @@
+// apps/web/src/components/kids/papercut/motion/rig/moves/extras.ts
+import bim from './habit-bim.webp'
+import bix from './habit-bix.webp'
+import dov from './habit-dov.webp'
+import fen from './habit-fen.webp'
+import fub from './habit-fub.webp'
+import gav from './habit-gav.webp'
+import gub from './habit-gub.webp'
+import hev from './habit-hev.webp'
+import jot from './habit-jot.webp'
+import kol from './habit-kol.webp'
+import lod from './habit-lod.webp'
+import lum from './habit-lum.webp'
+import mip from './habit-mip.webp'
+import mox from './habit-mox.webp'
+import mub from './habit-mub.webp'
+import nok from './habit-nok.webp'
+import pip from './habit-pip.webp'
+import ren from './habit-ren.webp'
+import rok from './habit-rok.webp'
+import rup from './habit-rup.webp'
+import tav from './habit-tav.webp'
+import teb from './habit-teb.webp'
+import tob from './habit-tob.webp'
+import tug from './habit-tug.webp'
+import vox from './habit-vox.webp'
+import vun from './habit-vun.webp'
+import wem from './habit-wem.webp'
+import wim from './habit-wim.webp'
+import zig from './habit-zig.webp'
+import zun from './habit-zun.webp'
+import headstand from './habit-tug-sleep.webp'
+export const extras: Record<string, string> = {
+  'cake-skate': bim.src ?? String(bim),
+  'ear-rock': bix.src ?? String(bix),
+  'shell-mimic': dov.src ?? String(dov),
+  'pencil-cup': fen.src ?? String(fen),
+  'milk-swim': fub.src ?? String(fub),
+  'nose-fish': gav.src ?? String(gav),
+  'desk-dance': gub.src ?? String(gub),
+  'towel-blanket': hev.src ?? String(hev),
+  'kite-tree': jot.src ?? String(jot),
+  'mushroom-red': kol.src ?? String(kol),
+  'mask-dream': lod.src ?? String(lod),
+  'moon-flight': lum.src ?? String(lum),
+  'fur-bed': mip.src ?? String(mip),
+  'tennis-ball': mox.src ?? String(mox),
+  'round-bag': mub.src ?? String(mub),
+  'ten-socks': nok.src ?? String(nok),
+  'cup-hat': pip.src ?? String(pip),
+  'whale-bath': ren.src ?? String(ren),
+  'frog-glove': rok.src ?? String(rok),
+  'violin-jam': rup.src ?? String(rup),
+  'tangled-limbs': tav.src ?? String(tav),
+  'shell-wait-sleep': teb.src ?? String(teb),
+  'count-rain': tob.src ?? String(tob),
+  'mouse-tree': tug.src ?? String(tug),
+  'nose-train': vox.src ?? String(vox),
+  'shirt-drum': vun.src ?? String(vun),
+  'door-cow': wem.src ?? String(wem),
+  'shadow-twin': wim.src ?? String(wim),
+  'shoe-chair': zig.src ?? String(zig),
+  'fish-hat': zun.src ?? String(zun),
+  'headstand-sleep': headstand.src ?? String(headstand),
+}

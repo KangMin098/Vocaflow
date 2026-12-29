@@ -10,6 +10,7 @@ import fenB from './fen-b.webp'
 import fubA from './fub-a.webp'
 import fubB from './fub-b.webp'
 import gavA from './gav-a.webp'
+import gavB from './gav-b.webp'
 import gubA from './gub-a.webp'
 import gubB from './gub-b.webp'
 import hevA from './hev-a.webp'
@@ -21,6 +22,7 @@ import kolB from './kol-b.webp'
 import lodA from './lod-a.webp'
 import lodB from './lod-b.webp'
 import lumA from './lum-a.webp'
+import lumB from './lum-b.webp'
 import mipA from './mip-a.webp'
 import mipB from './mip-b.webp'
 import moxA from './mox-a.webp'
@@ -32,6 +34,7 @@ import nokB from './nok-b.webp'
 import pipA from './pip-a.webp'
 import pipB from './pip-b.webp'
 import renA from './ren-a.webp'
+import renB from './ren-b.webp'
 import rokA from './rok-a.webp'
 import rokB from './rok-b.webp'
 import rupA from './rup-a.webp'
@@ -45,11 +48,13 @@ import tobB from './tob-b.webp'
 import tugA from './tug-a.webp'
 import tugB from './tug-b.webp'
 import voxA from './vox-a.webp'
+import voxB from './vox-b.webp'
 import vunA from './vun-a.webp'
 import vunB from './vun-b.webp'
 import wemA from './wem-a.webp'
 import wemB from './wem-b.webp'
 import wimA from './wim-a.webp'
+import wimB from './wim-b.webp'
 import zigA from './zig-a.webp'
 import zigB from './zig-b.webp'
 import zunA from './zun-a.webp'
@@ -66,6 +71,7 @@ export const sheets: Record<string, string> = {
   'fub-a': fubA.src ?? String(fubA),
   'fub-b': fubB.src ?? String(fubB),
   'gav-a': gavA.src ?? String(gavA),
+  'gav-b': gavB.src ?? String(gavB),
   'gub-a': gubA.src ?? String(gubA),
   'gub-b': gubB.src ?? String(gubB),
   'hev-a': hevA.src ?? String(hevA),
@@ -77,6 +83,7 @@ export const sheets: Record<string, string> = {
   'lod-a': lodA.src ?? String(lodA),
   'lod-b': lodB.src ?? String(lodB),
   'lum-a': lumA.src ?? String(lumA),
+  'lum-b': lumB.src ?? String(lumB),
   'mip-a': mipA.src ?? String(mipA),
   'mip-b': mipB.src ?? String(mipB),
   'mox-a': moxA.src ?? String(moxA),
@@ -88,6 +95,7 @@ export const sheets: Record<string, string> = {
   'pip-a': pipA.src ?? String(pipA),
   'pip-b': pipB.src ?? String(pipB),
   'ren-a': renA.src ?? String(renA),
+  'ren-b': renB.src ?? String(renB),
   'rok-a': rokA.src ?? String(rokA),
   'rok-b': rokB.src ?? String(rokB),
   'rup-a': rupA.src ?? String(rupA),
@@ -101,11 +109,13 @@ export const sheets: Record<string, string> = {
   'tug-a': tugA.src ?? String(tugA),
   'tug-b': tugB.src ?? String(tugB),
   'vox-a': voxA.src ?? String(voxA),
+  'vox-b': voxB.src ?? String(voxB),
   'vun-a': vunA.src ?? String(vunA),
   'vun-b': vunB.src ?? String(vunB),
   'wem-a': wemA.src ?? String(wemA),
   'wem-b': wemB.src ?? String(wemB),
   'wim-a': wimA.src ?? String(wimA),
+  'wim-b': wimB.src ?? String(wimB),
   'zig-a': zigA.src ?? String(zigA),
   'zig-b': zigB.src ?? String(zigB),
   'zun-a': zunA.src ?? String(zunA),

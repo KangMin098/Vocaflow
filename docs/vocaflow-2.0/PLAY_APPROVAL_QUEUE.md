@@ -829,3 +829,59 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - video/play-motion/codex-motion/673da27f4e5204f0/how-six.mp4
 - video/play-motion/codex-motion/4d7f36075428209a/answers.mp4
 - video/play-motion/codex-motion/6f02ec82781600df/word-scenes-isl1.mp4
+
+## 움직임 M9ART · 개발 Storage
+
+38개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- book-reader-assets/play-motion/codex-motion/49431cc1deca810c/mip-b.webp
+- book-reader-assets/play-motion/codex-motion/18568c90bdd9cea5/pip-b.webp
+- book-reader-assets/play-motion/codex-motion/59942553c0e283a3/gav-b.webp
+- book-reader-assets/play-motion/codex-motion/de07f8b8763ccd12/habit-bim.webp
+- book-reader-assets/play-motion/codex-motion/abf6d5ad70532943/habit-bix.webp
+- book-reader-assets/play-motion/codex-motion/c8e65b345af10a15/habit-dov.webp
+- book-reader-assets/play-motion/codex-motion/f89ce66074249886/habit-fen.webp
+- book-reader-assets/play-motion/codex-motion/e5516495bb771a53/habit-fub.webp
+- book-reader-assets/play-motion/codex-motion/3dc03064e25da425/habit-gav.webp
+- book-reader-assets/play-motion/codex-motion/1909a8484eaa9b98/habit-gub.webp
+- book-reader-assets/play-motion/codex-motion/adce10b5045f793d/habit-hev.webp
+- book-reader-assets/play-motion/codex-motion/8ccf90a8542b8a6a/habit-jot.webp
+- book-reader-assets/play-motion/codex-motion/87e1442d4816a0e4/habit-kol.webp
+- book-reader-assets/play-motion/codex-motion/5b8eb975147ce9ea/habit-lod.webp
+- book-reader-assets/play-motion/codex-motion/07662dee3dbd685d/habit-lum.webp
+- book-reader-assets/play-motion/codex-motion/6757e00d90c1ca06/habit-mip.webp
+- book-reader-assets/play-motion/codex-motion/2309b483d51a9615/habit-mox.webp
+- book-reader-assets/play-motion/codex-motion/1b76f2aaa1849f01/habit-mub.webp
+- book-reader-assets/play-motion/codex-motion/6ab2ed375a9d655c/habit-nok.webp
+- book-reader-assets/play-motion/codex-motion/32fb518d256ad0e7/habit-pip.webp
+- book-reader-assets/play-motion/codex-motion/fe7761aa5d220d69/habit-ren.webp
+- book-reader-assets/play-motion/codex-motion/bd842f49a8b753ea/habit-rok.webp
+- book-reader-assets/play-motion/codex-motion/421064ff6117ebbe/habit-rup.webp
+- book-reader-assets/play-motion/codex-motion/1942bad4ecb9bf07/habit-tav.webp
+- book-reader-assets/play-motion/codex-motion/3da2efd344e023fc/habit-teb.webp
+- book-reader-assets/play-motion/codex-motion/1432415849d6d7ec/habit-tob.webp
+- book-reader-assets/play-motion/codex-motion/0297083b154025a4/habit-tug-sleep.webp
+- book-reader-assets/play-motion/codex-motion/8790edf03a3041ae/habit-tug.webp
+- book-reader-assets/play-motion/codex-motion/2b3a8dd542acacca/habit-vox.webp
+- book-reader-assets/play-motion/codex-motion/1ad816a3e96fb5dd/habit-vun.webp
+- book-reader-assets/play-motion/codex-motion/72d329262e2480ea/habit-wem.webp
+- book-reader-assets/play-motion/codex-motion/9ccd74d9ec13df29/habit-wim.webp
+- book-reader-assets/play-motion/codex-motion/510eb586d70ffe1c/habit-zig.webp
+- book-reader-assets/play-motion/codex-motion/ff4952a8f321d9fe/habit-zun.webp
+- book-reader-assets/play-motion/codex-motion/fb851d80039894aa/lum-b.webp
+- book-reader-assets/play-motion/codex-motion/d647e685f6c22645/ren-b.webp
+- book-reader-assets/play-motion/codex-motion/3a210b4261d21f71/vox-b.webp
+- book-reader-assets/play-motion/codex-motion/f1b9a96003c1b769/wim-b.webp
+
+## 움직임 M9 · 개발 Storage
+
+8개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- video/play-motion/codex-motion/d7ac9e4a476dde83/book-open-done.mp4
+- video/play-motion/codex-motion/fce590026a60f5de/book2-open.mp4
+- video/play-motion/codex-motion/5b910ac015c0278e/habits-isl1.mp4
+- video/play-motion/codex-motion/99db57678d81e086/habits-isl2.mp4
+- video/play-motion/codex-motion/1ca1eb67c818c573/habits-isl3.mp4
+- video/play-motion/codex-motion/69e4392d4dd15af9/habits-isl4.mp4
+- video/play-motion/codex-motion/997574c3484d6db3/habits-isl5.mp4
+- video/play-motion/codex-motion/5b9c48fe69ed5c34/habits-isl6.mp4

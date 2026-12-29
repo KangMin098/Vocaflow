@@ -1,4 +1,11 @@
 {
+  "habits-isl1": {"demo":"place","viewport":[768,480],"cuts":[["s=home&p=friends&lv=1",[7,"touch(330,324)",122]],["s=home&p=friends&lv=2",[7,"touch(330,324)",122]],["s=home&p=friends&lv=3",[7,"touch(330,324)",122]],["s=home&p=friends&lv=4",[7,"touch(330,324)",122]],["s=home&p=friends&lv=5",[7,"touch(330,324)",122]]]},
+  "habits-isl2": {"demo":"place","viewport":[768,480],"cuts":[["s=home&p=friends&lv=6",[7,"touch(330,324)",122]],["s=home&p=friends&lv=7",[7,"touch(330,324)",122]],["s=home&p=friends&lv=8",[7,"touch(330,324)",122]],["s=home&p=friends&lv=9",[7,"touch(330,324)",122]],["s=home&p=friends&lv=10",[7,"touch(330,324)",122]]]},
+  "habits-isl3": {"demo":"place","viewport":[768,480],"cuts":[["s=home&p=friends&lv=11",[7,"touch(330,324)",122]],["s=home&p=friends&lv=12",[7,"touch(330,324)",122]],["s=home&p=friends&lv=13",[7,"touch(330,324)",122]],["s=home&p=friends&lv=14",[7,"touch(330,324)",122]],["s=home&p=friends&lv=15",[7,"touch(330,324)",122]]]},
+  "habits-isl4": {"demo":"place","viewport":[768,480],"cuts":[["s=home&p=friends&lv=16",[7,"touch(330,324)",122]],["s=home&p=friends&lv=17",[7,"touch(330,324)",122]],["s=home&p=friends&lv=18",[7,"touch(330,324)",122]],["s=home&p=friends&lv=19",[7,"touch(330,324)",122]],["s=home&p=friends&lv=20",[7,"touch(330,324)",122]]]},
+  "habits-isl5": {"demo":"place","viewport":[768,480],"cuts":[["s=home&p=friends&lv=21",[7,"touch(330,324)",122]],["s=home&p=friends&lv=22",[7,"touch(330,324)",122]],["s=home&p=friends&lv=23",[7,"touch(330,324)",122]],["s=home&p=friends&lv=24",[7,"touch(330,324)",122]],["s=home&p=friends&lv=25",[7,"touch(330,324)",122]]]},
+  "habits-isl6": {"demo":"place","viewport":[768,480],"cuts":[["s=home&p=friends&lv=26",[7,"touch(330,324)",122]],["s=home&p=friends&lv=27",[7,"touch(330,324)",122]],["s=home&p=friends&lv=28",[7,"touch(330,324)",122]],["s=home&p=friends&lv=29",[7,"touch(330,324)",122]],["s=home&p=friends&lv=30",[7,"touch(330,324)",122]]]},
+  "book2-open": {"demo":"book","cuts":[["m=open&f=pip&grown=1",142]]},
   "answers": {"demo":"lesson","cuts":[["answers=1",450]]},
   "learn-day-isl1": {"demo":"lesson","cuts":[["",1800]]},
   "how-six": {"demo":"place","cuts":[["s=how&w=tap",45],["s=how&w=drag",45],["s=how&w=say",45],["s=how&w=trace",45],["s=how&w=turn",45],["s=how&w=pair",45]]},
