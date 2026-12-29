@@ -65,7 +65,11 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
         if (!reduced) { a.P.joint('head').rotation += 0.035 * said * Math.sin(now * 5.2); if (a.hi < 0) { a.P.openHand('r', true); a.P.joint('arm-upper-r').rotation = -(a.P.stage() === 1 ? 0.95 : 1.1) * said } }
       }
       if (ended > 0 && (pick || a === old[old.length - 1])) { const s = pick ? 'l' : 'r', d = pick ? 1 : -1; a.P.front(`arm-upper-${s}`, true); a.P.openHand(s, true); a.P.joint(`arm-upper-${s}`).rotation = d * (a.P.stage() === 1 ? 1.75 : 2) * Math.min(1, ended * 2); a.P.face('happy') } // 손을 맞잡는다
-      const e = EASE.out(a.out), z = 1 + 0.12 * e, x = a.at; a.P.view.position.set(o.x * k, o.y * k); a.P.view.scale.set(k * o.sx, k * o.sy); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e - (reduced ? 0 : 26 * Math.sin(Math.PI * e)) /* 미끄러지지 않고 폴짝 */); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, -o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
+      const e = a.out * a.out * (3 - 2 * a.out), z = 1 + 0.12 * e, x = a.at
+      // 그림자는 갑판을 따라가고 몸만 떠오른다. 출발과 돌아올 때 한쪽 무릎을 든다.
+      const hop = reduced ? 0 : Math.sin(Math.PI * e)
+      if (hop > 0.16 && !going) a.P.act('walk-a')
+      a.P.view.position.set(o.x * k, o.y * k - 70 * hop); a.P.view.scale.set(k * o.sx, k * o.sy); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, hop - o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
       a.P.view.alpha = 1
     }
   }
@@ -80,13 +84,13 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
     async enter(sound) {
       sound('swish')
       const lead = old.map((a, i) => walk(a, a.x, 0.62, 0.08 * (old.length - 1 - i)).then(() => greet(a, 0.8)))
-      const come = four.map((a, i) => { const late = 0.18 * (next.length - 1 - i); return walk(a, a.x, 0.95, late).then(() => { sound('tap'); return greet(a, 0.72) }) })
-      await Promise.all([...lead, ...come]); entered = true; void tw.run(0.3, k => { four[0].out = k }, EASE.linear)
+      const come = four.map((a, i) => { const late = 0.36 * (next.length - 1 - i); return walk(a, a.x, 0.95, late).then(() => { sound('tap'); return greet(a, 0.36) }) })
+      await Promise.all([...lead, ...come]); entered = true; void tw.run(0.46, k => { four[0].out = k }, EASE.linear)
     },
-    choose(w, sound) { if (ended || w === chosen) { const a = four.find(f => f.who === w); if (a && a.hi < 0 && !ended) { sound('tap'); void greet(a) } return } const was = four.find(f => f.who === chosen)!, a = four.find(f => f.who === w)!; chosen = w; sound('lift'); void tw.run(0.26, k => { was.out = Math.min(was.out, 1 - k); a.out = Math.max(a.out, k) }, EASE.linear); void greet(a) },
+    choose(w, sound) { if (ended || w === chosen) { const a = four.find(f => f.who === w); if (a && a.hi < 0 && !ended) { sound('tap'); void greet(a) } return } const was = four.find(f => f.who === chosen)!, a = four.find(f => f.who === w)!; chosen = w; sound('lift'); void tw.run(0.46, k => { was.out = Math.min(was.out, 1 - k); a.out = Math.max(a.out, k) }, EASE.linear); void greet(a) },
     async done(sound) {
       const own = artSheet(chosen); if (own && typeof Image !== 'undefined') new Image().src = own // 고른 아이의 온 벌을 받아 두기 시작한다
-      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1], to = lead ? lead.at + 214 : 640; entered = true; sound('finish'); if (Math.abs(a.at - to) > 6) await walk(a, to, reduced ? 0 : 0.3 + Math.abs(a.at - to) / 1500); a.walk = 1 // 처음 만날 때는 앞선 아이가 없다: 가운데로 나와 아이에게 손을 흔든다
+      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1], to = lead ? lead.at + 214 : 640; entered = true; sound('finish'); if (Math.abs(a.at - to) > 6) await walk(a, to, reduced ? 0 : 0.4 + Math.abs(a.at - to) / 980); a.walk = 1 // 처음 만날 때는 앞선 아이가 없다: 가운데로 나와 아이에게 손을 흔든다
       for (const f of four) if (f !== a) void greet(f, 0.9); await tw.run(0.9, k => { ended = Math.max(0.001, k) }, EASE.linear)
     },
     skip() { tw.finish() },

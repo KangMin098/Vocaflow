@@ -68,7 +68,7 @@ function sitAct(ctx: SceneContext, d: Desk, cut: Cut): Act {
     draw() {
       const t = d.clock(), P = d.pip, J = (n: string) => P.joint(n), fly = Math.max(0, (walk - 0.22) / 0.78), x = lerp(from.x, to.x, fly), y = lerp(from.y, to.y, fly), treads = !!P.treads?.(); d.breathe(0)
       // 뛰기 전에 땅에서 먼저 웅크린다. 내려올 때는 낮게 뛰어 낱말 판에 얼굴이 가리지 않는다
-      P.act(walk > 0.01 && walk < 0.22 ? 'prepare' : fold > 0.45 && fly > 0.9 ? 'sit' : null); const tall = to === SEAT ? 96 : from.y < GROUND ? 26 : 54
+      P.act(walk > 0 && walk < 0.22 ? 'prepare' : fly > 0 && fly < 0.98 ? 'air' : fold > 0.45 ? 'sit' : walk < 1 ? 'land' : null); const tall = to === SEAT ? 96 : from.y < GROUND ? 26 : 54
       // 앉은 만큼: 허벅지가 앞으로 나와 짧아 보이고, 걸상에서는 종아리가 늘어지고 바닥에서는 두 발이 앞으로 벌어진다
       const low = treads ? (to === FLOOR ? -16 : from === SEAT ? 0 : 20) * fold : (to === FLOOR ? deep() - 26 : deep() - 14) * fold; if (treads) P.view.label = 'seated' /* 앉은 그림의 바닥을 그대로 쓴다 */; P.view.position.set(x, y + low - tall * arc(fly)); own.position.set(x, GROUND + 2); own.alpha = to === SEAT && fly > 0.5 ? 0 : 1; own.scale.set(1 + 0.3 * fold)
       for (const [s, dd] of [['l', 1], ['r', -1]] as const) {

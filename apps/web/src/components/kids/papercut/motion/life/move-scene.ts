@@ -52,7 +52,7 @@ const MOVES: Readonly<Record<MoveWord, (K: Kit) => Move>> = {
     return {
       draw: q => { const dip = q.n ? clamp(q.k / 0.16) * (1 - clamp((q.k - 0.16) / 0.08)) + 0.7 * arc(clamp((q.k - 0.78) / 0.22)) : 0, up = q.n ? arc(clamp((q.k - 0.2) / 0.6)) : 0; P.view.position.set(930, GROUND - (90 + 34 * q.n) * up); P.view.scale.set(U * (1 + 0.07 * dip), U * (1 - 0.13 * dip)); own.position.set(930, GROUND + 2); own.scale.set(1 - 0.45 * up); own.alpha = 1 - 0.4 * up
         for (const [s, m] of [['l', 1], ['r', -1]] as const) { P.front(`arm-upper-${s}`, true); P.joint(`arm-upper-${s}`).rotation = m * (1.9 * up - 0.25 * dip); P.joint(`leg-upper-${s}`).rotation = m * 0.5 * up; P.joint(`leg-lower-${s}`).rotation = -m * 0.75 * up }
-        P.act(q.n && q.k < 0.2 ? 'prepare' : null); if (up > 0.2) P.mouth('mouthOpen') },
+        P.act(!q.n ? null : q.k < 0.2 ? 'prepare' : q.k < 0.8 ? 'air' : q.k < 0.9 ? 'land' : q.k < 0.98 ? 'prepare' : 'front'); if (up > 0.2) P.mouth('mouthOpen') },
       beat: n => { puff(K, 930, 4 + n) },
     }
   },

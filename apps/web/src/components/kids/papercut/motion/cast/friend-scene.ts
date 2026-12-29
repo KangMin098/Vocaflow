@@ -35,10 +35,18 @@ export async function buildFriendScene(ctx: SceneContext, input: { hero: Who; fr
   if (bigger && input.grown) F.become(input.grown, tex(input.grown.sheet), GREW)
   const draw = (dt: number) => {
     const M = meeting(m), going = m > 0 && m < 1, h = hi >= 0 && hi < 1 ? hello(hero, hi, clock) : { ...rest(hero, clock, reduced), sx: 1, sy: 1 }
-    if (hi < 0) { const near = M.out > 0 || m >= 1; hero.turn(0.55 * (going ? M.notice : 1)); hero.joint('head').rotation += 0.05 * M.notice; if (going && M.notice > 0.3 && !near) { hero.act('surprise'); hero.face('oh'); hero.eyes(true, 12, 2) } else if (telling || act.a === 'joy' || act.a === 'grow') hero.face(act.a === 'grow' && act.k < 0.6 ? 'oh' : 'happy') } else hero.turn(0.4)
+    if (hi < 0) { const near = M.out > 0 || m >= 1; hero.turn(0.55 * (going ? M.notice : 1)); hero.joint('head').rotation += 0.05 * M.notice; if (going && M.notice > 0.3 && !near) { hero.act('surprise'); hero.face('oh'); hero.eyes(true, 12, 2) } else if (telling || act.a === 'joy' || act.a === 'grow') hero.face(act.a === 'grow' && act.k < 0.6 ? 'oh' : 'happy') } else {
+      hero.turn(0.4)
+      if (anime && !reduced && hi < 0.65) {
+        hero.act(hi < 0.14 ? 'front' : hi < 0.32 ? 'greet' : 'wave')
+        h.y = 0; h.sx = h.sy = 1
+      }
+    }
     hero.view.position.set(HERO_X + h.x * k, FLOOR + h.y * k); hero.view.scale.set(k * h.sx, k * h.sy)
     // 친구: 숨어 있다가(귀와 눈만) → 던진 공의 길로 나온다
-    const L = leap(0.12 + 0.76 * M.out, 0.24, 0.8), x = FROM + (TO - FROM) * ease(M.out), H = HERO_H * tall, hide = H * (0.12 + 0.7 * (1 - M.peek)); F.view.position.set(x, FLOOR + (M.out > 0 ? H * 0.12 * (1 - ease(M.out / 0.3)) : hide) - 130 * L.air); F.view.scale.set(L.sx, L.sy); F.view.zIndex = M.out > 0.3 ? 6 : 4; const under = mode === 'meet' && !reduced && M.out < 0.35; F.view.mask = under ? floor : null; floor.visible = under; F.view.visible = m > 0 || reduced || mode === 'grow'; F.look(M.out >= 1 ? -5 : -8, 0)
+    const L = leap(0.12 + 0.76 * M.out, 0.24, 0.8), x = FROM + (TO - FROM) * ease(M.out), H = HERO_H * tall, hide = H * (0.12 + 0.7 * (1 - M.peek)); F.view.position.set(x, FLOOR + (M.out > 0 ? H * 0.12 * (1 - ease(M.out / 0.3)) : hide) - 130 * L.air); const reveal = act.a === 'grow' && !reduced ? Math.min(1, Math.abs(act.k - 0.5) / 0.19) : 1
+    F.view.alpha = ease(reveal); const size = 0.82 + 0.18 * ease(reveal)
+    F.view.scale.set(L.sx * size, L.sy * size); F.view.zIndex = M.out > 0.3 ? 6 : 4; const under = mode === 'meet' && !reduced && M.out < 0.35; F.view.mask = under ? floor : null; floor.visible = under; F.view.visible = m > 0 || reduced || mode === 'grow'; F.look(M.out >= 1 ? -5 : -8, 0)
     fs.position.set(x, FLOOR); fs.alpha = M.out > 0.2 ? 1 - 0.5 * L.air : 0; bushes.forEach((b, i) => { b.rotation = (input.backdrop || anime ? 0.35 : 1) * (0.05 * Math.sin(clock * 1.7 + i) + 0.12 * Math.sin(clock * 22) * (going ? Math.max(0, Math.sin(Math.PI * Math.min(1, m / 0.12))) : 0) + 0.3 * (i === 1 ? 1 : -1) * Math.sin(Math.PI * Math.min(1, M.out * 1.6))) })
     const sec = mode === 'grow' && act.a === 'grow' ? act.k * BUDDY_S.grow : -1, met = going && mode === 'meet' ? (m * FRIEND_MS) / 1000 : -1; up.show(sec - BUDDY_S.grow / 2 + 0.62); star.show(sec - BUDDY_S.grow / 2 + 0.42)
     ring.view.position.set(x, FLOOR - H * 0.5 - 130 * L.air); ring.view.zIndex = M.out > 0.3 ? 5.5 : 3.5; ring.show(met - (FRIEND_MS / 1000) * 0.26); dust.show(met - (FRIEND_MS / 1000) * 0.5)

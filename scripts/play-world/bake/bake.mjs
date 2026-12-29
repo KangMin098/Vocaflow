@@ -34,7 +34,15 @@ let built = { js: '', css: '' }, last = ''
 async function bundle(demo) {
   if (demo === last) return
   const empty = { name: 'server-only', setup(b) { b.onResolve({ filter: /^server-only$/ }, () => ({ path: 'server-only', namespace: 'empty' })); b.onLoad({ filter: /.*/, namespace: 'empty' }, () => ({ contents: '' })) } }
-  const r = await esbuild.build({ stdin: { contents: fs.readFileSync(path.join(HERE, 'demos', `${demo}.tsx`), 'utf8'), resolveDir: path.join(WEB, 'src'), sourcefile: `${demo}.tsx`, loader: 'tsx' }, bundle: true, write: false, outfile: '/demo.js', format: 'esm', jsx: 'automatic', alias: { '@': path.join(WEB, 'src') }, define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' }, external: ['/kids/*'], loader: { '.woff2': 'dataurl' }, plugins: [empty], logLevel: 'error' })
+  const assets = { name: 'motion-webp', setup(b) {
+    const base = path.join(WEB, 'src/components/kids/papercut/motion')
+    b.onLoad({ filter: /\.webp$/ }, ({ path: file }) => {
+      if (!file.startsWith(base + path.sep)) return
+      const src = '/_motion/' + path.relative(base, file).split(path.sep).join('/')
+      return { contents: 'export default ' + JSON.stringify({ src }) }
+    })
+  } }
+  const r = await esbuild.build({ stdin: { contents: fs.readFileSync(path.join(HERE, 'demos', `${demo}.tsx`), 'utf8'), resolveDir: path.join(WEB, 'src'), sourcefile: `${demo}.tsx`, loader: 'tsx' }, bundle: true, write: false, outfile: '/demo.js', format: 'esm', jsx: 'automatic', alias: { '@': path.join(WEB, 'src') }, define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' }, external: ['/kids/*'], loader: { '.woff2': 'dataurl' }, plugins: [empty, assets], logLevel: 'error' })
   built = { js: '', css: '' }; for (const f of r.outputFiles) built[f.path.endsWith('.css') ? 'css' : 'js'] = f.text
   last = demo
 }
@@ -42,11 +50,15 @@ const TYPE = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
 const server = http.createServer((q, s) => {
   const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), send = (t, b) => { s.writeHead(200, { 'content-type': t, 'cache-control': 'no-store' }); s.end(b) }
   if (p === '/') return send('text/html', PAGE); if (p === '/demo.js') return send('text/javascript', built.js); if (p === '/demo.css') return send('text/css', built.css)
+  if (/^\/_motion\/[a-z0-9_/-]+\.webp$/.test(p)) {
+    const src = path.join(WEB, 'src/components/kids/papercut/motion', p.slice(9))
+    if (fs.existsSync(src)) return send('image/webp', fs.readFileSync(src))
+  }
   const f = path.join(WEB, 'public', p); if (!f.startsWith(path.join(WEB, 'public') + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { s.writeHead(404); return s.end() }
   send(TYPE[path.extname(f)] ?? 'application/octet-stream', fs.readFileSync(f))
 })
 await new Promise(r => server.listen(0, '127.0.0.1', r)); const BASE = `http://127.0.0.1:${server.address().port}/`
-const browser = await chromium.launch({ ...(E.CHROME ? { executablePath: E.CHROME } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const browser = await chromium.launch({ ...(E.CHROME ? { executablePath: E.CHROME } : {}), args: ['--use-angle=' + (E.ANGLE || 'swiftshader'), '--enable-gpu', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 
 /** 할 일 목록을 한 장짜리로 푼다: 숫자 = 그만큼 굴림 · 글 = 부르는 코드 · drag [x,y,x2,y2,장] · tap [x,y] */
 function steps(plan) {
@@ -60,26 +72,26 @@ function steps(plan) {
 /** 보기와 보기 사이는 0.25초 크림빛으로 잇는다 */
 const cream = (i, n, first, end) => Math.max(first ? 0 : 1 - i / TINT, end ? 0 : 1 - (n - 1 - i) / TINT, 0)
 
-for (const [name, { demo, cuts, head }] of Object.entries(jobs)) {
-  await bundle(demo); fs.mkdirSync(OUT, { recursive: true })
-  const to = path.join(OUT, `${name}.mp4`), tmp = path.join(OUT, `${name}.tmp.mp4`), enc = spawn(FFMPEG, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '30', '-i', '-', '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', ...X264, ...TAIL, tmp], { stdio: ['pipe', 'inherit', 'inherit'] })
+for (const [name, { demo, cuts, head, tail }] of Object.entries(jobs)) {
+  await bundle(demo); fs.mkdirSync(path.dirname(path.join(OUT, name)), { recursive: true })
+  console.log('start', name); const to = path.join(OUT, `${name}.mp4`), tmp = path.join(OUT, `${name}.tmp.mp4`), enc = spawn(FFMPEG, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '30', '-i', '-', '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', ...X264, ...TAIL, tmp], { stdio: ['pipe', 'inherit', 'inherit'] })
   const ended = new Promise(r => enc.on('close', r)), write = b => new Promise(r => (enc.stdin.write(b) ? r() : enc.stdin.once('drain', r)))
   if (head) { // 앞에 붙일 영상의 끝을 1.25배 느리게
     const src = path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), head.file); if (!fs.existsSync(src)) die(`${src} 가 없다. CODEX_OUT=<play-codex-out 의 자리>`)
     const n = Math.round(head.sec * 30), r = spawnSync(FFMPEG, ['-v', 'error', '-sseof', String(-head.sec * 0.8), '-i', src, '-vf', `setpts=1.25*(PTS-STARTPTS),fps=30,scale=${W}:${H}${head.seamless ? '' : `,fade=t=out:st=${head.sec - TINT / 30}:d=${TINT / 30}:color=0xffecd6`}`, '-frames:v', String(n), '-f', 'image2pipe', '-c:v', 'mjpeg', '-q:v', '2', '-'], { maxBuffer: 1 << 29 }); await write(r.stdout)
   }
   for (const [c, [query, plan]] of cuts.entries()) {
-    const page = await browser.newPage({ viewport: { width: W, height: H } }), first = c === 0 && (!head || head.seamless), end = c === cuts.length - 1; page.on('pageerror', e => console.error(name, query, e.message))
+    const page = await browser.newPage({ viewport: { width: W, height: H } }), first = c === 0 && (!head || head.seamless), end = c === cuts.length - 1 && !tail; page.on('pageerror', e => console.error(name, query, e.message))
     if (demo === 'stage') { // 화면째 찍는 길(글 카드도 함께): 시계를 붙들고 1/30초씩 민다
-      await page.clock.install({ time: 0 }); await page.goto(`${BASE}?${query}`); await page.clock.pauseAt(4000)
+      await page.clock.install({ time: 0 }); await page.clock.pauseAt(4000); await page.goto(`${BASE}?${query}`)
       const n = plan; let i = 0
       for (let tries = 0; i < n && tries < n + 600; tries++) {
-        await page.clock.runFor(33); let shot = await page.screenshot({ type: 'jpeg', quality: 92 })
+        await page.clock.runFor(Math.round((tries + 1) * 1000 / 30) - Math.round(tries * 1000 / 30)); let shot = await page.screenshot({ type: 'jpeg', quality: 92 })
         if (i === 0 && shot.length < 90000) { await new Promise(r => setTimeout(r, 40)); continue } // 그림이 아직 오는 중
         const k = cream(i, n, first, end); if (k > 0) { await page.evaluate(v => { let d = document.getElementById('zz-cream'); if (!d) { d = document.createElement('div'); d.id = 'zz-cream'; d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#ffecd6;pointer-events:none'; document.body.append(d) } d.style.opacity = String(v) }, k); shot = await page.screenshot({ type: 'jpeg', quality: 92 }); await page.evaluate(() => { document.getElementById('zz-cream').style.opacity = '0' }) }
         await write(shot); i++
       }
-      if (!i) console.error(name, query, '아무것도 그려지지 않았다')
+      if (i !== n) die(name + ' ' + query + ': ' + i + '/' + n)
     } else {
       await page.goto(`${BASE}?${query}`); await page.waitForFunction('window.ready||window.err', null, { timeout: 120_000 }); const err = await page.evaluate('window.err'); if (err) die(`${name} ${query}\n${err}`)
       const list = steps(plan), n = list.filter(s => s === null).length; let i = 0
@@ -90,6 +102,14 @@ for (const [name, { demo, cuts, head }] of Object.entries(jobs)) {
       }
     }
     await page.close()
+  }
+  for (const file of tail ?? []) {
+    const src = path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), file)
+    if (!fs.existsSync(src)) die(src + ' 가 없다')
+    const film = spawn(FFMPEG, ['-v','error','-i',src,'-an','-vf', 'fps=30,scale=' + W + ':' + H + ',fade=t=in:d=0.24:color=0xffecd6', '-f','image2pipe','-c:v','mjpeg','-q:v','2','-'], {stdio:['ignore','pipe','inherit']})
+    const done = new Promise(resolve => film.once('close',resolve))
+    for await (const chunk of film.stdout) await write(chunk)
+    if (await done) die(file + ' 연결 실패')
   }
   enc.stdin.end(); if (await ended) die(`${name} 굽기 실패`)
   fs.renameSync(tmp, to)

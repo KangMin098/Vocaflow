@@ -1,0 +1,14 @@
+{
+  "extends": "../../../apps/web/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false
+  },
+  "include": [
+    "../../../apps/web/node_modules/next/types/global.d.ts",
+    "../../../apps/web/node_modules/next/image-types/global.d.ts",
+    "../../../apps/web/src/**/*.d.ts",
+    "../../../apps/web/src/components/kids/papercut/motion/**/*.ts",
+    "../../../apps/web/src/components/kids/papercut/motion/**/*.tsx"
+  ]
+}
