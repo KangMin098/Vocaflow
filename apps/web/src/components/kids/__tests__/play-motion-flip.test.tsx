@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flipSteps, FriendWarp, gestureOf, HeroFlip, WARP_GESTURES } from '../PlayMotionFlip'
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-afterEach(() => vi.useRealTimers())
+afterEach(() => { vi.useRealTimers() })
 function render(node: React.ReactElement) { const container = document.createElement('div'); document.body.appendChild(container); act(() => { createRoot(container).render(node) }); return { container } }
 
 describe('63차 3 HeroFlip · FriendWarp', () => {
