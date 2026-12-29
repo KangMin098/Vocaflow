@@ -1,5 +1,6 @@
 # 움직임 공장 B 진행 기록
 
+> **구현께 · D2께 (2026-12-29 17:50 묶음)** — ① 친구 책 섬 5·6 열 권 150쪽: `apps/web/public/kids/papercut/friend-book/i<섬>/<이름>/p<n>.webp`(1536×1024 q82). 권마다 판정 → 탈락 15쪽 한 번 고침 → 4쪽 남음(i5 jot p14 글자, i6 vox p2·4·16 주인공 얼굴 의심)은 PLAY_LATER. ② 남은 세 쪽(섬 6 l26-u3 p5 · l30-u1 p10 · l30-u6 p5) 고쳐 다시 판정 → 595쪽 모두 통과. ③ isl2 다시 그린 뒤 3차 판정: 한 세계 예 · 정교해짐 예 · 이탈 없음. ④ 다시 그린 595쪽 표: `apps/web/public/kids/papercut/story-anime/index.json`(source_id · 쪽 · 파일 · sha256 · 바이트). DB 는 쓰지 않음. ⑤ 모음 책 쪽 바탕 30 `art-src/game/anime-world/flat/flat-fpage-<친구>.webp` + 가게 진열대 여섯 칸 `flat/flat-shop-shelf.webp`. ⑥ 알림: 20시경 누군가 `C:/vf-raw` 와 `~/.codex/generated_images` 를 통째로 지움(친구 참조 · 원본 PNG 소실) — 참조는 crops.py 로 다시 만들었고 Ren 참조는 refix 로 다시(예전 것과 약간 다를 수 있음). 그림은 앱의 public webp 로 가므로 Storage 올리기는 하지 않음.
 > **구현께 (2026-12-28 D3, 10:40 조율 묶음)** — 게시판은 다른 가지라 여기에 적는다.
 > - 섬 1 쪽 그림 208쪽 교체 준비됨: `art-src/game/story-isl1b/<story>/p<n>.webp` + `manifest.json`(맞춤 보기 7쪽까지 고쳐 반영) — 앱 연결·발행 코스는 구현 몫.
 > - 섬 3 뒤 절반 1쪽 8편 + 어긋난 3쪽: `art-src/game/story-isl3b/unit-fit3-i3-<id>/p<n>.png`.
@@ -350,3 +351,15 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 4. 옛 그림 새로 9(성 · 다리 · 물 · 증기차 · 기차 칸 · 편지 · 우체통 · 새 · 나비) + 부엌 · 시장 · 기계방 뒤 3(전용 장면).
 5. 섬 2~6 가게 꾸밈 30 · 벽 그림 자리 3 · 창밖 풍경 6 · 옷걸이 지닌 것 16 = 투명 58 + 한 장짜리 9.
 6. 푸시 · 병합 없음. 원본 PNG 는 C: 밖.
+
+## 2026-12-29 17:50 묶음 D3
+1. 친구 책 섬 5·6 열 권 150쪽(친구 첫 모습 + 1쪽 참조, 주인공은 뒷모습·손).
+2. 권마다 판정: 1차 탈락 15쪽(5권) → 한 번 고침 → 4쪽 남음(PLAY_LATER).
+3. 섬 6 쪽 세 쪽 한 번 더 고침 → 모두 통과, 595쪽 깨끗.
+4. isl2 다시 그린 뒤 3차 판정: 이탈 없음.
+5. 595쪽 표 index.json(sha256 포함) — DB 는 쓰지 않음.
+6. 쪽 바탕 30 + 진열대 1(여섯 칸).
+7. C:/vf-raw 가 중간에 지워져 참조 다시 만들고 136쪽 다시 그림.
+8. 권마다 그린 즉시 webp 로 내도록 run.sh 로 바꿈.
+9. 원본 PNG 는 저장소 밖.
+10. push 는 자기 가지, main 통합은 아래 기록.

@@ -31,3 +31,4 @@
 - (2026-12-28 D3 21:20) 새 판 섬 1 판정 탈락 9쪽(옛 그림 유지): animal-homes p5 · animal-sounds p6,p7 · body-friends p7 · color-room p7 · garden-trip p3 · move-together p6 · warm-cold p2,p6.
 
 - (2026-12-29 D3) 애니풍 배경 판정(다른 모델 한 번)이 「한 세계 아님 · 정교해짐 고르지 않음」. 지적 isl2 isl3 isl6 lh5 lh6 — 견본 노을 결로 맞출지(시간대 통일) 사용자·D2 결정 대기. 안 고침.
+- 2026-12-29 D3: 친구 책 섬 5·6 150쪽 중 4쪽이 한 번 고친 뒤에도 판정에 걸림 — i5 jot p14(글자 의심), i6 vox p2·p4·p16(사람 얼굴 의심, 판정이 모호할 수 있음). 눈으로 보고 필요하면 fixes 로 한 번 더.
