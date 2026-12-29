@@ -41,12 +41,14 @@ import tavB from './tav-b.webp'
 import tebA from './teb-a.webp'
 import tebB from './teb-b.webp'
 import tobA from './tob-a.webp'
+import tobB from './tob-b.webp'
 import tugA from './tug-a.webp'
 import tugB from './tug-b.webp'
 import voxA from './vox-a.webp'
 import vunA from './vun-a.webp'
 import vunB from './vun-b.webp'
 import wemA from './wem-a.webp'
+import wemB from './wem-b.webp'
 import wimA from './wim-a.webp'
 import zigA from './zig-a.webp'
 import zigB from './zig-b.webp'
@@ -95,12 +97,14 @@ export const sheets: Record<string, string> = {
   'teb-a': tebA.src ?? String(tebA),
   'teb-b': tebB.src ?? String(tebB),
   'tob-a': tobA.src ?? String(tobA),
+  'tob-b': tobB.src ?? String(tobB),
   'tug-a': tugA.src ?? String(tugA),
   'tug-b': tugB.src ?? String(tugB),
   'vox-a': voxA.src ?? String(voxA),
   'vun-a': vunA.src ?? String(vunA),
   'vun-b': vunB.src ?? String(vunB),
   'wem-a': wemA.src ?? String(wemA),
+  'wem-b': wemB.src ?? String(wemB),
   'wim-a': wimA.src ?? String(wimA),
   'zig-a': zigA.src ?? String(zigA),
   'zig-b': zigB.src ?? String(zigB),
