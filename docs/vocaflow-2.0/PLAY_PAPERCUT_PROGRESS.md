@@ -160,6 +160,7 @@
 - 섬 1~4 친구 책 20권 · 노 쪽 모두 `friend-book/` 에 있다(합 190쪽). 섬 5 · 6 은 D3. 20:22 쯤 저장소 밖 `C:/vf-raw` 의 원본이 다른 곳에서 정리돼 고치기 전 판은 남지 않음(webp 는 저장소에 있음).
 
 ## 2026-12-30 (조율 23:20 묶음 1) — 친구 책 검수 고침 (Codex 섬 1·2 보고서)
+- [다시 그림] 첫 판은 친구 참조 그림(C:/vf-raw 가 지워져 없었음) 없이 그려 캐릭터가 흔들려, 저장소의 친구 낱장(friend/<이름>/a-rest.webp)을 참조로 되살려 33쪽을 전부 다시 그림(고친 쪽 흔들림은 Opus 가 옛 쪽과 견줘 확인; Pip p6 · Mip p3 · Fen p5·6 은 한 번 더 고침).
 - 보고서의 그림 쪽 항목 37쪽을 다시 그림: 섬 1 Dov p1·3·5·6·7 · Tav p1·2·3·6·7 · Pip p6·8 · Tug p3·5·7 · Mip p1·2·3·4·6·7(추위/기쁨과 더위/슬픔을 쪽으로 가름 · 빨간 신발 단서 · 무지개는 7쪽에서 돌아옴) / 섬 2 Rup p5 · Mub p3·4·5 · Nok p3·5 · Gub p1·4·5·8 · Fen p5·6. 같은 `friend-books/gen.py`(`FIXES=fixes2.json ONLY=1`) · 고친 쪽만 `deliver-fix.py` 로 webp 교체(대조판 옛|새).
 - 다른 모델(Opus) 한 번: 탈락 tav p1 · p2(촉수가 일곱으로 보임) → 한 번 고침. p1 통과, p2 는 다시 탈락(아래 촉수 겹침) → 더 고치지 않고 PLAY_LATER. 눈으로 확인: gub p4 책상 다리 넷 · dov p7 1·2·3·4·5 낱말 수 맞음. 나머지 통과.
 - 원본은 이제 `D:/workspace/projects/vocaflow/play-raw/d1/`. 보고서의 나머지 약한 항목 중 글을 고쳐야 하는 것(Tav p8 귀 하나 · Gub ① key 문항 등)은 콘텐츠 몫.
@@ -169,3 +170,7 @@
 - own4-a-1·a-2·a-3(19쪽씩) · own4-b-1·b-2·b-3(18쪽씩) → `papercut/story-anime/<책>/p<n>.webp`(옛 종이 결 쪽은 구도만 참조, 글 · 숫자 없음, 사람은 책마다 정해진 동물). `story-anime/gen-own4.py` · `deliver-own4.py` · `deliver-own4-fix.py`. `story-anime/index.json` 에 더함(source_id · page · file · sha256).
 - 다른 모델(Opus) 한 번: 27쪽 탈락(옷 바뀜 · 안개 없음 · 리본 글자 · 숫자 · 시간대) → 한 번씩 고침. 다시 본 결과 a-2 p14 만 탈락(등불 열 개를 든 사람이 줄지어 섬 · 글이 사람이 든다고 하므로 사람 모양은 맞고, 수가 열인지 불분명) → PLAY_LATER. b-1 p15 는 눈으로 그릇 · 컵 · 숟가락 여섯씩 확인.
 - c · d 묶음(6권)은 D3. 원본 png 는 `play-raw/d1/story-anime/`.
+
+## 2026-12-30 (조율 23:20 묶음 3) — 둘째 책 「자란 뒤 이야기」 섬 1 · 주인공 항해 일기 24장
+- 둘째 책 섬 1 다섯 권(Pip · Tug · Mip · Tav · Dov, 네 쪽씩 20쪽) → `papercut/friend-book2/i1/<이름>/p<n>.webp`. 친구는 자란 모습(b 낱장) 참조, 주인공은 뒷모습·손만. `friend-books/gen2.py` · `deliver2.py`. Opus 한 번: Pip p2~4 가 분홍이 아니라 크림(첫 쪽 분홍과 다름) · Mip p3 가 비 없는 엉뚱한 장면 → 한 번 고쳐 눈 확인 통과. 섬 2~4 는 콘텐츠 파일이 오면.
+- 주인공 항해 일기: 섬 6 × 주인공 넷(kit · jun · ari · mo) = 24장 → `papercut/hero-diary/i<섬>/<주인공>.webp` + `hero-diary/index.json`. 섬 1~3 첫 모습 · 4~5 둘째 · 6 셋째(play-codex-out/heroes 참조), 이 그림에서만 주인공 얼굴이 나옴. `friend-books/gen-diary.py` · `deliver-diary.py`. Opus 한 번: i3 ari · mo(친구 구성이 다름) · i4 kit(우산 색 · 담요) → 한 번 고쳐 눈 확인 통과. 가벼운 차이(i3 jun 의 갈매기 빛깔)는 그대로.
