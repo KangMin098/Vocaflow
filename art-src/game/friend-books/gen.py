@@ -1,18 +1,20 @@
 # art-src/game/friend-books/gen.py <섬> <친구>... — 친구 책 쪽 그림. PLAY_FRIEND_BOOKS_ISL<섬>.json(method-admin) 의 scene 한 줄 + 친구 첫 모습 참조(C:/vf-raw/friend-ref/<이름>-a.png) [+ 주인공 쪽은 Kit 첫 모습 참조 · 뒷모습/손만] → C:/vf-raw/friend-books/i<섬>/<이름>/p<n>.png (저장소 밖). 2쪽부터는 1쪽을 같은 책의 세계 참조로 덧붙인다. fixes.json: 키 <이름>/<n> → 한 번 고침 문구.
 import json,os,subprocess,sys,shutil,glob,re
+RAW=os.environ.get('RAW','D:/workspace/projects/vocaflow/play-raw/d1'); ONLY=os.environ.get('ONLY')=='1'
 HERE=os.path.dirname(os.path.abspath(__file__)); isl=sys.argv[1]; names=[x.lower() for x in sys.argv[2:]]
 J=json.load(open(f'D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin/docs/vocaflow-2.0/PLAY_FRIEND_BOOKS_ISL{isl}.json',encoding='utf8'))
 KIT='D:/workspace/projects/vocaflow/play-codex-out/heroes/kit-1/poses/air.png'
 cx=os.environ.get('CODEX_HOME') or os.path.expanduser('~/.codex'); os.makedirs(f'{HERE}/logs',exist_ok=True)
-fx=json.load(open(f'{HERE}/fixes.json',encoding='utf8')) if os.path.exists(f'{HERE}/fixes.json') else {}
+fx=json.load(open(f'{HERE}/'+os.environ.get('FIXES','fixes.json'),encoding='utf8')) if os.path.exists(f'{HERE}/'+os.environ.get('FIXES','fixes.json')) else {}
 for b in J['books']:
     nm=b['friend'].lower()
     if nm not in names: continue
-    OUT=f'C:/vf-raw/friend-books/i{isl}/{nm}'; os.makedirs(OUT,exist_ok=True)
+    OUT=f'{RAW}/friend-books/i{isl}/{nm}'; os.makedirs(OUT,exist_ok=True)
     for p in b['pages']:
+        if ONLY and f"{nm}/{p['n']}" not in fx: continue
         n=p['n']; dst=f'{OUT}/p{n}.png'; key=f'{nm}/{n}'
         if os.path.exists(dst) and os.path.getsize(dst)>0 and not fx.get(key): continue
-        refs=[f'C:/vf-raw/friend-ref/{nm}-a.png']; hero=bool(re.search(r'\bhero\b',p['scene'],re.I)); i=1
+        refs=[f'{RAW}/friend-ref/{nm}-a.png']; hero=bool(re.search(r'\bhero\b',p['scene'],re.I)); i=1
         txt=f"CHARACTER: {b['friend']} = reference image 1 (draw it exactly like the reference: same face, colours, props and proportions; a bright anime-style fantasy creature, NOT human).\n"
         if nm=='rok': txt+='Rok wears NO cap and NO ribbon on its head (ignore any cap or ribbon in the reference).'+chr(92)+'n'
         if hero:
