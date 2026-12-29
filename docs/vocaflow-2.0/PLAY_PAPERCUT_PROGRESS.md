@@ -181,3 +181,5 @@
 - 이야기 쪽(섬 1~3, 다시 그리지 않은 245쪽 · 77권): 그림은 159장(같은 그림을 여러 쪽이 씀). 옛 찰흙·종이 결이 눈에 띄는 88장을 다시 그림(152쪽) → `papercut/story-anime/<책>/p<n>.webp` + index.json(845쪽 · 119권). 나머지 71장은 이미 매끈한 그림이라 그대로. Opus 대조 통과.
 - 등대지기 엽서 6장(Tam · Gus · Wen · Lok · Zin · Pem, 주인공 뒷모습) → `papercut/keeper-card/<이름>.webp`. Opus: Zin(여우 아님) · Wen(종이 손에 있음) 탈락 → 한 번씩 고쳐 통과.
 - 원본 png 는 `play-raw/d1/`(app-face · keeper-card · story-rest · friend-books).
+- 둘째 책 섬 2·3·4 열다섯 권 60쪽(친구 자란 모습) → `papercut/friend-book2/i<섬>/<이름>/p1~p4.webp`. Opus 한 번: Teb p4 만 탈락(코끝 노란 물감 없음) → 한 번 고쳐 눈으로 확인. 섬 5·6 은 이번 묶음 밖(내용 파일은 있음).
+- 묶음 끝 · 2026-12-30 06:30 지시분 완료 · 합친 SHA 는 아래 통합 줄.
