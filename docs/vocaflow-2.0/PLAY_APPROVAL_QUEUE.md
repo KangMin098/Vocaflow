@@ -577,3 +577,11 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - 파일(29에서 sha256 기록 · 바뀜 없음): `play-approval/r62-walk/advance-b120.sql` `7b75a5df52c5fa815f847096a2117706c21a3d4f5f7a0baa1422b5919b1d4636` → 레벨 4 승급은 브라우저로 → `advance-b155.sql` `d296bff022511b04aa05eff2f907ff8dbb2b8e6b6ea00dc2601e46f78a7854e8` → 섬 마침은 브라우저로.
 - 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
 - 결과(같은 날): 적용은 두 파일 가운데 아직 없는 행만(파일의 `where not exists` 와 같은 결과) — b120 뒤 코스 완료 120행 · 단원 확인 +6, b155 뒤 155행 · 단원 확인 +7. 브라우저로 푼 것: 레벨 4 승급 5/5 · 레벨 5 승급 1차 2/5(걷기 도구 잘못) · 2차 5/5. 끔 걷기에서 검사62-섬1 이 브라우저로 단원 확인과 레벨 1 승급(5/5)을 남겼다. 지우기 0.
+
+## 64차 4B — 선실 · 항구 가게 배경과 소품, Ren 말벗 판을 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
+
+- 버킷 `book-reader-assets`(공개 · webp · 5 MB) 앞머리 `play-motion/v1/` — `goods-room/flat-cabin1~3.webp` · `goods-room/flat-harbor-shop.webp`(배경 4) · `goods-room/items/<이름>.webp`(소품 51 — deco 18 · item 6 · prop 27, 원본 `art-src/game/anime-world/items` 이 public 에 없어 올린다) · `anime/friend/ren-a.webp` · `ren-b.webp`(63차 30 에서 빠진 Ren 판 2 — public 의 것 그대로).
+- 개수 57 · 크기 11,335,432 바이트(약 10.8 MB) · 목록 `apps/web/src/lib/play-world/friends/goods-art.json` sha256 `a18ddb8ddcfb23132c2a8b00aeaee1be9706aa1f7ad27b26e7dfd95a3d8f631b` · `motion-bundle.json`(Ren 두 줄 더함) sha256 `81d5a6742554209eeb0a968e6a182d2f5b2d79ae2504bc6bba79bdf6c2f2a151` · 실행 `scripts/play/r64-goods-art.mjs plan|upload`.
+- 낱말 그림 503 · 친구 눈 감은 60 · 섬 4~6 이야기 쪽 595 는 D1 · D3 가 이미 public 에 넣어 올리지 않는다(그 자리 그대로 읽음).
+- 앱은 PLAY_FRIENDS === '1' 일 때만 읽는다. 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 57 / 57 올림 · 실패 0 · 11,335,432 바이트. 지우기 0.
