@@ -1,0 +1,698 @@
+{
+ "schema": "vocaflow/play-friend-books@1",
+ "made": "2026-12-29 41차",
+ "island": 1,
+ "design": "main/docs/vocaflow-2.0/PLAY_FRIEND_BOOKS_AND_GOODS_DESIGN.md §2",
+ "for": "D1 쪽 그림(scene 한 줄) · 구현(책 · 문항)",
+ "rules": [
+  "주인공은 이름 없이 you · 그림은 뒷모습(얼굴 없음).",
+  "글은 그 레벨을 마친 자리의 아는 낱말 + 읽어 주기 기능어 + 친구 이름만.",
+  "문항: 듣고 그림 고르기(say 를 듣고 options 그림 셋 중 answer) 넷 · 따라 말하기 둘. 틀려도 도움을 받아 지나간다.",
+  "무섭지 않게 — 무서운 것 쪽은 포근하게 그린다.",
+  "장면의 친구 생김새는 ROSTER art(첫 모습)."
+ ],
+ "books": [
+  {
+   "friend": "Pip",
+   "title": "Pip and the Cup",
+   "funny": "컵을 모자로 쓴다(4쪽)",
+   "twist": "끝에 컵 모자 안에 별이 들어 있고, Pip 이 분홍빛을 되찾는다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Pip. I am in the rain.",
+     "scene": "Pip wakes up in a small rain puddle on a gray beach, rain drops on its sprout ears."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I see the sun. I see the moon. I see a star.",
+     "scene": "Pip lies on its back and points up at a soft sun, a pale moon and one small star in a gray sky."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "It is black, black, black. Moon? Star?",
+     "scene": "Night with no moon and no stars. Pip hides under a big hat, only its eyes peeking out (cosy, not scary)."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "My hat is a cup. A pink cup!",
+     "scene": "Funny: Pip proudly wears a pink cup upside down on its head as a hat. The handle sticks out like a tiny ear."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "Red? Blue? Yellow? Green? It is white, white, white.",
+     "scene": "The day the quiet passed: every color drains from the flowers and boats, everything turns pale gray-white. Pip looks around, puzzled."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "I see you. You see me.",
+     "scene": "The hero (back view, no face) kneels by the puddle. Pip peeks out from the cup hat. Their eyes meet."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "You see red. You see blue. The sun is yellow!",
+     "scene": "Color spreads from the hero's little lantern: red flowers, blue sea, a yellow sun. Pip jumps with joy."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And my cup? It is green... with a star in it! And I am pink!",
+     "scene": "Surprise: Pip lifts the cup hat, now green, and a tiny star sits inside it. Pip itself has turned rosy pink."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "sun",
+     "answer": "sun",
+     "options": [
+      "sun",
+      "cup",
+      "hat"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "cup",
+     "answer": "cup",
+     "options": [
+      "cup",
+      "star",
+      "moon"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "rain",
+     "answer": "rain",
+     "options": [
+      "rain",
+      "sun",
+      "hat"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "star",
+     "answer": "star",
+     "options": [
+      "star",
+      "moon",
+      "cup"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "hat"
+    },
+    {
+     "kind": "repeat_word",
+     "say": "pink"
+    }
+   ],
+   "level_id": "l01",
+   "level_title": "첫 소리 산책",
+   "ref": "friends-isl1.jpg 윗줄 1째",
+   "words": [
+    "sun",
+    "moon",
+    "rain",
+    "star",
+    "red",
+    "blue",
+    "pink",
+    "yellow",
+    "green",
+    "white",
+    "cup",
+    "hat"
+   ],
+   "check": {
+    "friend": "Pip",
+    "unit": "first-picnic",
+    "level": 1,
+    "unknown": [],
+    "ing": [],
+    "quiz_unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Tug",
+   "title": "Tug and the Small Mouse",
+   "funny": "큰 Tug 가 작은 생쥐를 보고 나무 위로 달아난다(3쪽) · 머리로 서서 잔다(4쪽)",
+   "twist": "무서워하던 작은 생쥐가 끝에 Tug 의 머리 위에서 함께 잔다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Tug. I see a big tree. It is my tree.",
+     "scene": "A fluffy yak with paint-dripping horns stands under one big tree on a gray hill."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I eat bread. I eat cake. I run and run!",
+     "scene": "Tug happily munches bread and cake, then runs in circles with paint drops flying from its horns."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "A small mouse! A small, small mouse... Up, up, up!",
+     "scene": "Funny: big Tug sees a tiny mouse and scrambles up the tree, hooves hugging the branch."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "I sleep... on my head!",
+     "scene": "Funny: Tug sleeps upside down, balancing on its head with its legs in the air, snoring."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "I run. My foot is up. My foot is down. I sit.",
+     "scene": "The day the quiet passed: Tug runs but its hooves make no sound; everyone else stands still. Tug sits down, puzzled."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "You see me. You run! I run!",
+     "scene": "The hero (back view) runs up the hill. Tug runs after the hero, a little paint trail behind."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "Up the tree! Down the tree! Hand in hand.",
+     "scene": "The hero and Tug climb up and slide down the tree together, holding hand and hoof."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And the small mouse? It is on my head. Sleep, mouse, sleep.",
+     "scene": "Surprise: the tiny mouse is curled up asleep between Tug's horns. Tug keeps very still and smiles."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "tree",
+     "answer": "tree",
+     "options": [
+      "tree",
+      "hand",
+      "head"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "run",
+     "answer": "run",
+     "options": [
+      "run",
+      "sit",
+      "sleep"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "small",
+     "answer": "small",
+     "options": [
+      "small",
+      "big",
+      "up"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "head",
+     "answer": "head",
+     "options": [
+      "head",
+      "foot",
+      "hand"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "eat"
+    },
+    {
+     "kind": "repeat_word",
+     "say": "down"
+    }
+   ],
+   "level_id": "l02",
+   "level_title": "우리의 하루",
+   "ref": "friends-isl1.jpg 윗줄 2째",
+   "words": [
+    "run",
+    "sit",
+    "eat",
+    "sleep",
+    "up",
+    "down",
+    "big",
+    "small",
+    "hand",
+    "foot",
+    "head",
+    "tree"
+   ],
+   "check": {
+    "friend": "Tug",
+    "unit": "everyday-review",
+    "level": 2,
+    "unknown": [],
+    "ing": [],
+    "quiz_unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Mip",
+   "title": "Mip Is Hot, Mip Is Cold",
+   "funny": "털이 침대라 제 털 위에 앉는다(4쪽)",
+   "twist": "잃어버린 신발이 끝에 Mip 의 구름 털 속에서 나온다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Mip. I am in the water. It is cold.",
+     "scene": "A cloud-furred seal floats in cold blue-gray water near an ice rock, looking content."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "Cold, cold rain. I am happy.",
+     "scene": "Mip lifts its face to a cold drizzle; a little rainbow glows under its belly (happy)."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "The sun is hot. Hot, hot, hot! I am sad.",
+     "scene": "A strong sun; Mip's cloud fur puffs and droops. Mip hides in the shade of a cup-shaped rock."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "I sit on my hair. My hair is my bed!",
+     "scene": "Funny: Mip fluffs its cloud fur into a cushion and sits on itself like a bed, very pleased."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "Happy? Sad? Hot? Cold? I am white, white.",
+     "scene": "The day the quiet passed: Mip's rainbow disappears; its fur shows no color at all. Friends cannot tell how Mip feels."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "I see you. You see me. Happy?",
+     "scene": "The hero (back view) crouches at the water's edge and holds out a hand. Mip peeks shyly."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "You are happy. I am happy! Red, yellow, green, blue!",
+     "scene": "Mip's belly rainbow bursts back in bright colors as it smiles at the hero."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And my shoe? Here it is... in my hair!",
+     "scene": "Surprise: Mip shakes its cloud fur and a small lost shoe tumbles out. Mip looks embarrassed and giggles."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "cold",
+     "answer": "cold",
+     "options": [
+      "cold",
+      "hot",
+      "happy"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "shoe",
+     "answer": "shoe",
+     "options": [
+      "shoe",
+      "hair",
+      "cup"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "sad",
+     "answer": "sad",
+     "options": [
+      "sad",
+      "happy",
+      "hot"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "hair",
+     "answer": "hair",
+     "options": [
+      "hair",
+      "shoe",
+      "hat"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "happy"
+    },
+    {
+     "kind": "repeat_word",
+     "say": "hot"
+    }
+   ],
+   "level_id": "l03",
+   "level_title": "바깥 세상",
+   "ref": "friends-isl1-extra.jpg 윗줄 3째",
+   "words": [
+    "shoe",
+    "hair",
+    "hot",
+    "cold",
+    "happy",
+    "sad"
+   ],
+   "check": {
+    "friend": "Mip",
+    "unit": "outside-review",
+    "level": 3,
+    "unknown": [],
+    "ing": [],
+    "quiz_unknown": [],
+    "bundle": 6,
+    "met": 6,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Tav",
+   "title": "Tav and Six Arms",
+   "funny": "팔 · 다리 · 손 · 발 이름을 뒤섞는다(4쪽)",
+   "twist": "큰 귀 같은 지느러미가 끝에 모자가 된다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Tav. I am in the water. I see a fish.",
+     "scene": "A purple ink octopus with big ear-like fins waves at a small fish among sea rocks."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "Six arms. Six cakes. I eat and eat!",
+     "scene": "Tav holds a little cake in each of six arms and happily takes bites, cheeks full."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "A big bird! My eye is down. My arm is up.",
+     "scene": "A big seabird flies over. Tav squeezes its eyes shut and covers itself with its arms (cosy, not scary)."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "This is my leg? This is my hand? This is my foot?",
+     "scene": "Funny: Tav points at its own arms one by one, mixing them up and getting tangled in a knot."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "I am in a box. Arm? Leg? Up? Down?",
+     "scene": "The day the quiet passed: Tav is stuck in a wooden box on the beach, arms poking out the holes, not sure which to use."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "You see me. You see my arm. You see my leg.",
+     "scene": "The hero (back view) points gently at Tav's arms one at a time, as if naming them."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "Up, up! I am up! Hand in hand.",
+     "scene": "Tav pops out of the box and holds the hero's hand with one arm, waving the other five."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And my ear? My ear is my hat!",
+     "scene": "Surprise: Tav folds its big ear-fins up on top of its head like a sun hat and poses proudly."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "arm",
+     "answer": "arm",
+     "options": [
+      "arm",
+      "ear",
+      "eye"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "eye",
+     "answer": "eye",
+     "options": [
+      "eye",
+      "ear",
+      "foot"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "leg",
+     "answer": "leg",
+     "options": [
+      "leg",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "ear",
+     "answer": "ear",
+     "options": [
+      "ear",
+      "eye",
+      "leg"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "hand"
+    },
+    {
+     "kind": "repeat_word",
+     "say": "foot"
+    }
+   ],
+   "level_id": "l04",
+   "level_title": "함께 해요",
+   "ref": "friends-isl1.jpg 윗줄 5째",
+   "words": [
+    "arm",
+    "leg",
+    "hand",
+    "foot",
+    "eye",
+    "ear"
+   ],
+   "check": {
+    "friend": "Tav",
+    "unit": "together-review",
+    "level": 4,
+    "unknown": [],
+    "ing": [],
+    "quiz_unknown": [],
+    "bundle": 6,
+    "met": 6,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Dov",
+   "title": "Dov Is a Cat, a Dog, a Cow",
+   "funny": "동물 흉내를 내며 소라를 뒤집어쓴다(4쪽)",
+   "twist": "무서운 곰인 줄 알았던 것이 끝에 곰 흉내를 낸 Dov 자신이다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Dov. My bed is pink. It is on me.",
+     "scene": "A small hermit crab carries a pink conch shell home on its back, peeking out with a grin."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I see a cat. I see a dog. I see a cow.",
+     "scene": "Dov watches a cat, a dog and a cow on the meadow by the beach, eyes shining."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "A bear! One bear? Two bears? I am in my bed.",
+     "scene": "Two big bear shadows by the trees. Dov ducks deep inside its pink shell (cosy, not scary)."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "I am a cat! I am a bird! I am a fish!",
+     "scene": "Funny: Dov copies each animal: whiskers, flapping claws, fish lips, wobbling its shell."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "The cat is sad. The dog is sad. The cow is sad.",
+     "scene": "The day the quiet passed: the animals open their mouths but no sound comes out. Dov holds the shell tight."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "You see me. Cat! You see the cat. Dog! You see the dog.",
+     "scene": "The hero (back view) points at the animals; Dov copies each one as it is named."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "One cat, two dogs, three cows! Four birds, five fish!",
+     "scene": "A joyful line of animals: one cat, two dogs, three cows, four birds, five fish, all making happy sounds."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And the bear? The bear is... me!",
+     "scene": "Surprise: the \"bear\" stands up and it is Dov wearing a leaf costume with round ears, shell on its back, laughing."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "cat",
+     "answer": "cat",
+     "options": [
+      "cat",
+      "dog",
+      "cow"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "bear",
+     "answer": "bear",
+     "options": [
+      "bear",
+      "bird",
+      "fish"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "three",
+     "answer": "three",
+     "options": [
+      "three",
+      "one",
+      "five"
+     ]
+    },
+    {
+     "kind": "listen_pick_picture",
+     "say": "bird",
+     "answer": "bird",
+     "options": [
+      "bird",
+      "fish",
+      "cow"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "fish"
+    },
+    {
+     "kind": "repeat_word",
+     "say": "four"
+    }
+   ],
+   "level_id": "l05",
+   "level_title": "소리 섬 한 바퀴",
+   "ref": "friends-isl3.jpg 윗줄 4째",
+   "words": [
+    "cat",
+    "dog",
+    "cow",
+    "bird",
+    "fish",
+    "bear",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five"
+   ],
+   "check": {
+    "friend": "Dov",
+    "unit": "island-review",
+    "level": 5,
+    "unknown": [],
+    "ing": [],
+    "quiz_unknown": [],
+    "bundle": 11,
+    "met": 11,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  }
+ ],
+ "judge": {
+  "by": "Claude 한 번 · 2026-12-29 41차",
+  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100%) · 다섯 마디 · 우스운 일 · 뜻밖의 끝이 권마다 있음 · 무서운 장면 없음",
+  "notes": [
+   "섬 1 아는 낱말에 like · afraid · sky 가 없어, 좋아함/무서움은 happy · sad · 색 · 그림으로 보였다(Mip 은 L3 부터 happy/sad 를 쓴다 · Pip · Tug 는 그림이 말한다).",
+   "Dov 1쪽 「My bed is pink. It is on me.」는 소라 집을 bed 로 부른 것 — 그림이 분명히 보여 주어야 뜻이 산다.",
+   "Tug 5쪽은 소리가 없는 장면이라 글만으로는 약하다 — 발소리 없는 그림(정지한 친구들)이 받쳐야 한다.",
+   "-ing 를 섬 1 에서 가르치지 않으므로 쓰지 않았다(Tug 8쪽 sleeping → Sleep, mouse, sleep)."
+  ]
+ }
+}
