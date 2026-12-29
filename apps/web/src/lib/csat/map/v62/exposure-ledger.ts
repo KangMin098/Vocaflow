@@ -14,6 +14,12 @@ import { canonicalJson } from './canonical-json'
 import type { ExposureEvent, ExposureLedger, ExposureSource, FqReader } from './assessment-exposure'
 
 const LIMIT = 2000
+/**
+ * 교재 뷰어(task_key 'textbook:…')의 행은 읽지 않는다 — 교재 문장(item_ref 'tb:…')은 기출 문항이 아니라서 후보도, 같은 지문도 될 수 없다.
+ * 한 단원에 수십 행씩 쌓이므로 함께 읽으면 한 번 읽기 상한에 걸려 원장 전체가 error 가 되고 연습 문항이 모두 예약으로 막힌다.
+ * task_key 가 NULL 인 옛 행은 남긴다(NOT LIKE 는 NULL 을 떨어뜨리므로 따로 적는다).
+ */
+const NOT_TEXTBOOK = 'task_key.is.null,task_key.not.like.textbook:%'
 
 type Row = Record<string, unknown>
 
@@ -36,8 +42,8 @@ export function normalizedPassageKey(passage: unknown): string | null {
 
 export async function loadExposureLedger(db: SupabaseClient, userId: string, candidates: readonly string[], historical?: { sessionId: string; takenAt: string }): Promise<ExposureLedger> {
   const [att, sess, trap, paper, queue, dx, dxs, p6] = await Promise.all([
-    db.from('learning_task_attempts').select('item_ref, task_key, activity, phase, help_level, session_id, content_hash' + (historical ? ', answered_at' : ''), { count: 'exact' }).eq('user_id', userId).not('item_ref', 'is', null).limit(LIMIT),
-    db.from('learning_sessions').select('id, item_ref, activity, phase, task_key, deleted_at' + (historical ? ', started_at, created_at' : ''), { count: 'exact' }).eq('user_id', userId).not('item_ref', 'is', null).limit(LIMIT),
+    db.from('learning_task_attempts').select('item_ref, task_key, activity, phase, help_level, session_id, content_hash' + (historical ? ', answered_at' : ''), { count: 'exact' }).eq('user_id', userId).not('item_ref', 'is', null).or(NOT_TEXTBOOK).limit(LIMIT),
+    db.from('learning_sessions').select('id, item_ref, activity, phase, task_key, deleted_at' + (historical ? ', started_at, created_at' : ''), { count: 'exact' }).eq('user_id', userId).not('item_ref', 'is', null).or(NOT_TEXTBOOK).limit(LIMIT),
     db.from('csat_trap_attempts').select('item_id' + (historical ? ', answered_at' : ''), { count: 'exact' }).eq('user_id', userId).limit(LIMIT),
     db.from('csat_session_attempts').select('item_id' + (historical ? ', answered_at' : ''), { count: 'exact' }).eq('user_id', userId).limit(LIMIT),
     db.from('csat_review_queue').select('item_id', { count: 'exact' }).eq('user_id', userId).limit(LIMIT),

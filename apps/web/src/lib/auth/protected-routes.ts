@@ -52,6 +52,9 @@ export const PROTECTED_PREFIXES = [
   // 공개해도 저작권 문제는 없지만 `csat_type_reports` 의 RLS 가 authenticated 만 열어 두었으므로
   // 지금 공개하면 **빈 화면이 공개 표면이 된다.** 공개로 돌리려면 RLS 정책부터 고칠 것.
   '/csat',
+  // 움직이는 교재 — 시도 · 도움 · 다시 만날 날이 계정에 남는다(`/study/[book]/[unit]`).
+  // 공개 카탈로그(`/library`) 아래에 두면 공개 접두사가 이겨 보호되지 않으므로 따로 둔 주소다.
+  '/study',
   // 사용자 텍스트 (개인 콘텐츠)
   '/text',
 ] as const
