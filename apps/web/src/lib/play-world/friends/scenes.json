@@ -1,10 +1,12 @@
 {
-  "source": "docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORY.md §1",
+  "source": "docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORYBOARD.json",
   "scenes": [
     {
       "id": "i1-open",
       "kind": "island-open",
       "island": 1,
+      "seconds": 40,
+      "cuts": 5,
       "lines": []
     },
     {
@@ -12,6 +14,8 @@
       "kind": "level-finish",
       "island": 1,
       "level": 1,
+      "seconds": 18,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -19,6 +23,8 @@
       "kind": "level-finish",
       "island": 1,
       "level": 2,
+      "seconds": 19,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -26,6 +32,8 @@
       "kind": "level-finish",
       "island": 1,
       "level": 3,
+      "seconds": 18,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -33,6 +41,8 @@
       "kind": "level-finish",
       "island": 1,
       "level": 4,
+      "seconds": 19,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -40,18 +50,24 @@
       "kind": "level-finish",
       "island": 1,
       "level": 5,
+      "seconds": 20,
+      "cuts": 4,
       "lines": []
     },
     {
       "id": "i1-close",
       "kind": "island-finish",
       "island": 1,
+      "seconds": 40,
+      "cuts": 4,
       "lines": []
     },
     {
       "id": "i2-open",
       "kind": "island-open",
       "island": 2,
+      "seconds": 35,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -59,6 +75,8 @@
       "kind": "level-finish",
       "island": 2,
       "level": 6,
+      "seconds": 18,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -66,6 +84,8 @@
       "kind": "level-finish",
       "island": 2,
       "level": 7,
+      "seconds": 19,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -73,6 +93,8 @@
       "kind": "level-finish",
       "island": 2,
       "level": 8,
+      "seconds": 20,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -80,6 +102,8 @@
       "kind": "level-finish",
       "island": 2,
       "level": 9,
+      "seconds": 18,
+      "cuts": 4,
       "lines": []
     },
     {
@@ -87,18 +111,24 @@
       "kind": "level-finish",
       "island": 2,
       "level": 10,
+      "seconds": 19,
+      "cuts": 4,
       "lines": []
     },
     {
       "id": "i2-close",
       "kind": "island-finish",
       "island": 2,
+      "seconds": 40,
+      "cuts": 4,
       "lines": []
     },
     {
       "id": "i3-open",
       "kind": "island-open",
       "island": 3,
+      "seconds": 40,
+      "cuts": 5,
       "lines": [
         {
           "speaker": "{hero}",
@@ -115,6 +145,8 @@
       "kind": "level-finish",
       "island": 3,
       "level": 11,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Zig",
@@ -127,6 +159,8 @@
       "kind": "level-finish",
       "island": 3,
       "level": 12,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Fub",
@@ -143,6 +177,8 @@
       "kind": "level-finish",
       "island": 3,
       "level": 13,
+      "seconds": 20,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Bim",
@@ -155,6 +191,8 @@
       "kind": "level-finish",
       "island": 3,
       "level": 14,
+      "seconds": 18,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Teb",
@@ -167,6 +205,8 @@
       "kind": "level-finish",
       "island": 3,
       "level": 15,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Vun",
@@ -178,6 +218,8 @@
       "id": "i3-close",
       "kind": "island-finish",
       "island": 3,
+      "seconds": 45,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Pip",
@@ -197,6 +239,8 @@
       "id": "i4-open",
       "kind": "island-open",
       "island": 4,
+      "seconds": 40,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Pip",
@@ -213,6 +257,8 @@
       "kind": "level-finish",
       "island": 4,
       "level": 16,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "{hero}",
@@ -229,6 +275,8 @@
       "kind": "level-finish",
       "island": 4,
       "level": 17,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Rok",
@@ -241,6 +289,8 @@
       "kind": "level-finish",
       "island": 4,
       "level": 18,
+      "seconds": 20,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Bix",
@@ -253,6 +303,8 @@
       "kind": "level-finish",
       "island": 4,
       "level": 19,
+      "seconds": 20,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Lod",
@@ -265,6 +317,8 @@
       "kind": "level-finish",
       "island": 4,
       "level": 20,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Mox",
@@ -276,6 +330,8 @@
       "id": "i4-close",
       "kind": "island-finish",
       "island": 4,
+      "seconds": 45,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Lok",
@@ -295,6 +351,8 @@
       "id": "i5-open",
       "kind": "island-open",
       "island": 5,
+      "seconds": 40,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Zin",
@@ -311,6 +369,8 @@
       "kind": "level-finish",
       "island": 5,
       "level": 21,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "{hero}",
@@ -327,6 +387,8 @@
       "kind": "level-finish",
       "island": 5,
       "level": 22,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Jot",
@@ -339,6 +401,8 @@
       "kind": "level-finish",
       "island": 5,
       "level": 23,
+      "seconds": 20,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Zun",
@@ -355,6 +419,8 @@
       "kind": "level-finish",
       "island": 5,
       "level": 24,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Tob",
@@ -371,6 +437,8 @@
       "kind": "level-finish",
       "island": 5,
       "level": 25,
+      "seconds": 20,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Wem",
@@ -386,6 +454,8 @@
       "id": "i5-close",
       "kind": "island-finish",
       "island": 5,
+      "seconds": 45,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Pip",
@@ -405,6 +475,8 @@
       "id": "i6-open",
       "kind": "island-open",
       "island": 6,
+      "seconds": 45,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Pem",
@@ -421,6 +493,8 @@
       "kind": "level-finish",
       "island": 6,
       "level": 26,
+      "seconds": 20,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Ren",
@@ -437,6 +511,8 @@
       "kind": "level-finish",
       "island": 6,
       "level": 27,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Lum",
@@ -449,6 +525,8 @@
       "kind": "level-finish",
       "island": 6,
       "level": 28,
+      "seconds": 20,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Pem",
@@ -461,6 +539,8 @@
       "kind": "level-finish",
       "island": 6,
       "level": 29,
+      "seconds": 20,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Pem",
@@ -477,6 +557,8 @@
       "kind": "level-finish",
       "island": 6,
       "level": 30,
+      "seconds": 19,
+      "cuts": 4,
       "lines": [
         {
           "speaker": "Gav",
@@ -488,6 +570,8 @@
       "id": "i6-close",
       "kind": "island-finish",
       "island": 6,
+      "seconds": 60,
+      "cuts": 7,
       "lines": [
         {
           "speaker": "{hero}",

@@ -41,6 +41,7 @@ function cheerOne(P: PipRig, off: Off): void {
 export function stance(P: PipRig, n: Stance): Off {
   const J = P.joint, L = LEAN[TEMPER[P.who()]], up = (s: 'l' | 'r') => P.front(`arm-upper-${s}`, true), off: Off = { x: 0, y: 0, r: 0 }
   P.reset(); J('head').rotation = L.head; J('body').rotation = L.body; both((s, d) => { J(`arm-upper-${s}`).rotation = d * L.arm * 0.5; J(`arm-lower-${s}`).rotation = d * L.arm * -0.5; J(`leg-upper-${s}`).rotation = -L.body })
+  const act = ({ point: 'point', wave: 'wave', think: 'curious', listen: 'listen', read: 'read' } as Partial<Record<Stance, string>>)[n]; if (act) P.act(act)
   switch (n) {
     case 'point': up('r'); P.hand('r', 'point'); weigh(P, 0, 1, false); J('arm-upper-r').rotation = -1.3; J('arm-lower-r').rotation = -0.16; P.turn(0.7); P.face('oh'); break
     case 'wave': up('l'); J('arm-upper-l').rotation = P.stage() === 1 ? 1.62 : 1.95; J('arm-lower-l').rotation = 0.36; P.openHand('l', true); P.face('happy'); break
@@ -112,7 +113,7 @@ export function hello(P: PipRig, k: number, t: number): Off & { sx: number; sy: 
   // 하기 전에 반대로 눌리고, 하고 나서 한 번 가라앉는다. 셋째 무리는 무게를 뒤로 싣는다
   const press = (g === 3 ? 0.055 : 0.07) * B.ready + 0.03 * B.settle; o.sy = 1 - press; o.sx = 1 / Math.sqrt(o.sy); J('head').rotation += 0.06 * B.ready - 0.05 * B.settle; J('head').y += 10 * B.ready + 10 * B.settle; if (g === 3) { o.x -= 22 * B.ready; J('body').rotation -= 0.07 * B.ready }
   if (T === 'curious') { // 다가와 손을 흔든다: 팔이 먼저, 손목이 반 박자 늦게, 몸이 같이 까딱
-    const w = clamp((k - 0.3) / 0.08) * (1 - ease((k - 0.74) / 0.12)), s = Math.sin(t * 12.5); up('l'); P.openHand('l', on > 0.5); J('arm-upper-l').rotation = -0.22 * B.ready + ((g === 1 ? 1.6 : 1.95) + 0.1 * w * s) * on; J('arm-lower-l').rotation = on * (0.3 + 0.36 * w * Math.sin(t * 12.5 - 0.7)); J('body').rotation += 0.07 * on + 0.02 * w * s; J('head').rotation += 0.1 * on - 0.035 * w * Math.sin(t * 12.5 - 1.1); o.x += 26 * on; P.face('happy')
+    const w = clamp((k - 0.3) / 0.08) * (1 - ease((k - 0.74) / 0.12)), s = Math.sin(t * 12.5); up('l'); if (on > 0.3) P.act('wave'); P.openHand('l', on > 0.5); J('arm-upper-l').rotation = -0.22 * B.ready + ((g === 1 ? 1.6 : 1.95) + 0.1 * w * s) * on; J('arm-lower-l').rotation = on * (0.3 + 0.36 * w * Math.sin(t * 12.5 - 0.7)); J('body').rotation += 0.07 * on + 0.02 * w * s; J('head').rotation += 0.1 * on - 0.035 * w * Math.sin(t * 12.5 - 1.1); o.x += 26 * on; P.face('happy')
   } else if (T === 'brave') { // 크게 뛰어오른다
     const L = leap(k, 0.24, 0.6), lift = arrive((k - 0.2) / 0.16) * (1 - ease((k - 0.78) / 0.2)); o.y -= 230 * L.air; o.y += 34 * L.bend; o.sy = L.sy; o.sx = L.sx
     both((s, d) => { up(s); J(`arm-upper-${s}`).rotation = d * ((g === 1 ? 1.75 : 2.1) * lift * (1 - 0.35 * L.bend) - 0.4 * (k < 0.24 ? L.bend : 0)); J(`arm-lower-${s}`).rotation = d * 0.35 * lift; J(`leg-upper-${s}`).rotation = d * (0.4 * L.tuck + 0.35 * L.bend); J(`leg-lower-${s}`).rotation = -d * (0.8 * L.tuck + 0.5 * L.bend) }); J('head').y += 16 * L.bend; P.face('laugh')

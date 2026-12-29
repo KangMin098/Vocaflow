@@ -30,6 +30,7 @@ import type { BookMeeting } from '@/lib/play-content/book-reads'
 import { playMotionEnabled, playStoryVideoBase } from './motion-server'
 import { loadDevPlayEdition } from './edition-server'
 import { editionElements, editionIllustrations } from '@/lib/play-content/play-edition'
+import { animeIllustrations } from '@/lib/play-content/story-anime'
 
 /**
  * 개발 확인용 그림 산책 앞세우기(10차 — 실제 화면 확인): 개발 가지가 열린 자녀(devGuideBranchOpen)에게만 PLAY_DEV_WALK_FIRST 의 책 id 를 앞에 세운다.
@@ -120,9 +121,10 @@ export async function devReleaseRows(db: SupabaseClient, devIds: readonly string
 export async function shelfBooksOf(db: SupabaseClient, ids: readonly string[]): Promise<ShelfBook[]> {
   const parts = await Promise.all(chunks(ids).map(part => db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', part)))
   if (parts.some(part => part.error || !Array.isArray(part.data))) throw new Error('books unavailable')
+  // 63차: PLAY_FRIENDS === '1' 이면 섬 1~3 쪽을 애니 결 그림으로(표에 있고 쪽 글이 맞는 쪽만 · 없으면 옛 쪽).
   // 섬 1·2 새 판(isl12-e2 · 개발 채널 전용): 판의 쪽 그림을 입힌다 — 순번 · 쪽 글이 맞는 쪽만. 운영 · 판 없음이면 그대로.
   const edition = await loadDevPlayEdition(db)
-  return parts.flatMap(part => part.data as ShelfBook[]).map(book => ({ ...book, illustrations: editionIllustrations(book.id, Array.isArray(book.illustrations) ? book.illustrations : [], edition).illustrations }))
+  return parts.flatMap(part => part.data as ShelfBook[]).map(book => ({ ...book, illustrations: animeIllustrations(book.id, editionIllustrations(book.id, Array.isArray(book.illustrations) ? book.illustrations : [], edition).illustrations, process.env.PLAY_FRIENDS === '1') }))
 }
 
 export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty', nowMs: number = Date.now()): Promise<ReturnType<typeof todayBookShelf>> {

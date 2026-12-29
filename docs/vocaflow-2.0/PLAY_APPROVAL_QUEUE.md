@@ -554,3 +554,26 @@ grant insert on public.play_output_confirmations to authenticated;
 grant references, trigger on public.kids_child_profiles, public.kids_course_progress, public.kids_play_hub_state,
   public.play_book_reads, public.play_guide_moments, public.play_output_confirmations, public.play_unit_checks to authenticated;
 ```
+
+## 29. 62차 브라우저 걷기 — 새 검사 아이 검사62-섬1 을 섬 1 레벨 끝 앞까지 당기기 (62차 5 · 2026-12-29 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 개발 프로젝트 · 보호자 검사 계정의 새 아이 `검사62-섬1`(b6d30f39-977e-40b2-a179-cd67a69ceb94, 걷기 화면의 「프로필 만들기」로 만든 1행) 한 아이만. 다른 아이 · 다른 표는 건드리지 않는다.
+- 파일: `docs/vocaflow-2.0/play-approval/r62-walk/advance-<T>.sql` — 섬 1 코스 ordinal T 앞까지(레벨 마지막 코스 하나는 브라우저로 걷는다). 각 파일은 ① 오늘(KST) 마친 코스 행의 completed_at 을 2026-01-01+ordinal 일로 옮기고(하루 한 번 완료 제약) ② 없는 코스 완료 행 ③ 없는 단원 확인 통과 행(발행 꾸러미 정답 5/5)을 넣는다. 승급 평가 기록은 넣지 않는다(브라우저로 푼다).
+- sha256: advance-29 `33bcdac83014c590068f33aef4c04ffdc389f724a2fd3cd906db2a851e1bb06f` · advance-59 `de94759bb2cb4089ad11d91fc450b56ce508d2ec1e9f62dbbef3e79c1d7e014b` · advance-89 `84e2cad529e87ded10c23d99e3ccd3b429a801c3eb3e04203c4a84a04276c89a` · advance-119 `fe823777facca6c150e92586f139815357afd1137cd73ad1466076de3d55f5f6` · advance-149 `44c751def2bf5f2864455542dc52e4f98311a365e62277bfdf1b1051e7887ca9` · advance-154 `5091dee2e4c960006378ec341989f837b42315596e4a29fc53d110f38bdb66b6`
+- 되돌리기: 이 아이의 행만 지우면 된다(`child_id = 'b6d30f39-…'` 의 kids_curriculum_progress · kids_curriculum_quiz_receipts · play_assessment_receipts). 지우기라 따로 명시 승인 전에는 하지 않는다 — 검사 전용 새 아이라 남겨 두어도 다른 아이에 영향이 없다.
+- 덧붙임(같은 날): 첫 아이의 단원 확인 화면에서 걷기 도구가 정답을 못 맞혀(시도 11회 · 도움 기록) 그 아이는 레벨 1 단원 확인에서 멈췄다. 승급 · 레벨 마침 · 섬 마침을 보려고 두 번째 새 아이 `검사62-섬1b`(d37ac2b3-4ced-43de-8a26-19b4d716c05a)를 같은 방법으로 만들고, 레벨 끝(코스 30 · 60 · 90 · 120 · 155 와 그 유닛 단원 확인 통과)까지 넣는다. 승급 평가는 브라우저로 푼다. 파일 `advance-b30/b60/b90/b120/b155.sql` · sha256 `ab08fd6f94ebc9fe5df077ea540db3836ac8e3385b2b0c9570d53641ad981474` · `77d766866b0941fc73d1ad24f2b516d8791f39e347ee232497f7d633bd96e462` · `9cdc25cd89dee00ca29ee8fa778f800b6cf8dbacd7a3afa3b6be6f190957aa42` · `7b75a5df52c5fa815f847096a2117706c21a3d4f5f7a0baa1422b5919b1d4636` · `d296bff022511b04aa05eff2f907ff8dbb2b8e6b6ea00dc2601e46f78a7854e8`. 되돌리기는 위와 같다(이 아이 행만 · 지우기라 별도 승인).
+
+## 30. 63차 3 — 주인공 · 말벗 움직임 그림 묶음을 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0)
+
+- 버킷: `book-reader-assets`(공개 · 이미 있음 · webp 허용 · 한 파일 5 MB 한도 — play-story-anim 은 mp4 만 받아 바꿈) · 앞머리 `play-motion/v1/` · 대상 3 갈래 `anime/hero/`(주인공 자세 판 12 — 열 벌 + 새 ari-2 · ari-3) · `anime/still/`(멈춘 자세 192 — 12 벌 × 16) · `anime/friend/`(말벗 판 58 — 29 × 두 모습).
+- 개수 262 · 크기 31,620,908 바이트(약 30.2 MB) · 목록 `apps/web/src/lib/play-world/motion/motion-bundle.json` sha256 `2ed9161ca2eb303b08d7eef5e71d5372d4bf0f8e136ba096ae746cefabf47374`.
+- 앱은 PLAY_FRIENDS === '1' 일 때만 이 주소로 읽는다(꺼지면 지금 그대로 public 그림). 새 ari-2 · ari-3 판은 저장소에 넣지 않는다(Storage 만).
+- 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 262 / 262 올림 · 실패 0 · 31,620,908 바이트. 첫 시도(play-story-anim)는 mime 거부로 0 건이 올라 남은 것이 없다.
+
+## 31. 63차 8 브라우저 걷기 — 29의 검사62-섬1b 를 레벨 4 끝 · 섬 1 끝까지 당기기 (2026-12-29 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 29와 같은 검사 아이 `검사62-섬1b`(d37ac2b3-4ced-43de-8a26-19b4d716c05a) 한 아이만. 적용 전 상태: 코스 완료 90행 · 승급 L1(1차 1/5 · 2차 5/5) · L2 · L3 통과.
+- 파일(29에서 sha256 기록 · 바뀜 없음): `play-approval/r62-walk/advance-b120.sql` `7b75a5df52c5fa815f847096a2117706c21a3d4f5f7a0baa1422b5919b1d4636` → 레벨 4 승급은 브라우저로 → `advance-b155.sql` `d296bff022511b04aa05eff2f907ff8dbb2b8e6b6ea00dc2601e46f78a7854e8` → 섬 마침은 브라우저로.
+- 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
+- 결과(같은 날): 적용은 두 파일 가운데 아직 없는 행만(파일의 `where not exists` 와 같은 결과) — b120 뒤 코스 완료 120행 · 단원 확인 +6, b155 뒤 155행 · 단원 확인 +7. 브라우저로 푼 것: 레벨 4 승급 5/5 · 레벨 5 승급 1차 2/5(걷기 도구 잘못) · 2차 5/5. 끔 걷기에서 검사62-섬1 이 브라우저로 단원 확인과 레벨 1 승급(5/5)을 남겼다. 지우기 0.

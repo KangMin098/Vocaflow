@@ -59,7 +59,8 @@ describe('meet moments (show once)', () => {
   })
   it('a child past island 5 with an empty group-3 pick sees group 3 once (group 1 and 2 count as the first)', () => {
     expect(meetOnOpen(5, cleanHeroes({ picks: { 2: 'kol' } }))).toBe(3)
-    expect(meetBefore(3, cleanHeroes({ picks: { 1: 'tug', 2: 'kol' } }))).toEqual(['tug', 'kol'])
+    // 새 주인공(63차): tug 의 세 모습에 새 그림이 다 있어 한 아이가 자란다 — 무리 2 는 고른 kol 이 아니라 tug 의 자란 모습 rok
+    expect(meetBefore(3, cleanHeroes({ picks: { 1: 'tug', 2: 'kol' } }))).toEqual(['tug', 'rok'])
     expect(meetBefore(3, EMPTY_HEROES)).toEqual(['pip', 'bix'])
   })
   it('right after the leave passage: island 3 → group 2, island 5 → group 3, other islands nothing', () => {

@@ -9,7 +9,7 @@ import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
-import { BODY_SHEET, castSheet } from '../grow/cast'
+import { artSheet, BODY_SHEET } from '../grow/cast'
 import { leadNow } from '../grow/growth'
 import { clamp, glad, moveReach, rest } from '../grow/stances'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
@@ -52,7 +52,7 @@ const srcOf = (p: string | PictureRef) => (typeof p === 'string' ? p : p.src)
 
 export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: LettersInput): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, urls = [A.atlas, A.bg, BODY_SHEET, ...(leadNow() === 'pip' ? [] : [castSheet(leadNow() as Exclude<ReturnType<typeof leadNow>, 'pip'>)]), srcOf(input.picture), ...(input.from ? [srcOf(input.from.picture)] : []), ...(A.friend ? [A.friend.atlas] : [])]
+  const A = input.assets, urls = [A.atlas, A.bg, BODY_SHEET, ...(artSheet(leadNow()) ? [artSheet(leadNow())!] : []), srcOf(input.picture), ...(input.from ? [srcOf(input.from.picture)] : []), ...(A.friend ? [A.friend.atlas] : [])]
   await PIXI.Assets.load(urls)
   const widths = await input.measure()
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(29), kit = makeLettersKit(PIXI, tex(A.atlas))

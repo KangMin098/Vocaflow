@@ -10,7 +10,7 @@
 //   g12 의 cedar 밖 주소(예: cedar-rt Realtime 보충)는 cedar 에 같은 클립이 없으므로 색인에서 빼고 outside_cedar 에 적는다(개발에서도 옛 소리 그대로).
 // 재실행 안전: 같은 표면 같은 결과. 실행: node scripts/play/sound/r37/build-override.mjs [--ref feat/play-method-admin]
 import { execFileSync } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { assertCast, bookRoles, splitByBase } from '../../../../apps/web/src/lib/play-content/voice-cast.mjs'
 
@@ -92,4 +92,31 @@ console.log(JSON.stringify({ file, counts, swap: Object.keys(swap).length, books
   const f = resolve(process.cwd(), 'apps/web/src/lib/play-content/voice-openai-g12.json')
   writeFileSync(f, JSON.stringify(g12) + '\n')
   console.log(JSON.stringify({ file: f, counts: g12.counts }, null, 1))
+}
+
+// ── 63차 배역 지도(scripts/play/sound/cast/map · 이 작업 폴더) → voice-openai-cast.json. teacher = marin · 섬 1~3 이야기꾼(tier1) = coral.
+// map-teacher-tier1(앱 경로 swap) + map-friends-tier1(말벗 한마디 · 등대지기 대사 — 키로 찾는 lines). assertCast 와 목소리 검사가 어긋나면 멈춘다.
+// 앱은 아직 이 색인을 읽지 않는다(PLAY_FRIENDS 뒤 연결 전 · 운영 동작 변화 없음).
+{
+  const VOICE = { teacher: 'marin', tier1: 'coral' }
+  const CAST_BASE = 'https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/'
+  const swapC = {}, lines = {}, secondsC = {}, countsC = {}
+  const scope = JSON.parse(readFileSync(resolve(process.cwd(), 'scripts/play/sound/cast/scope-friends.json'), 'utf8'))
+  const islandOf = Object.fromEntries(scope.rows.map(r => [r.key, r.island]))
+  for (const name of ['teacher-tier1', 'friends-tier1']) {
+    const map = JSON.parse(readFileSync(resolve(process.cwd(), `scripts/play/sound/cast/map/map-${name}.json`), 'utf8'))
+    assertCast(name, map.entries)
+    for (const e of map.entries) {
+      if (VOICE[e.role] !== e.source?.voice) throw new Error(`${name} ${e.key}: ${e.role} 목소리가 ${VOICE[e.role]} 가 아니다(${e.source?.voice})`)
+      if (e.url !== `${CAST_BASE}${e.source.voice}/${e.clip}.wav`) throw new Error(`${name} ${e.key}: 주소가 cast 경로가 아니다`)
+      secondsC[e.clip] = e.seconds
+      if (/^(friend|keeper)\//.test(e.key)) lines[e.key] = { clip: e.clip, voice: e.source.voice, role: e.role, island: islandOf[e.key] ?? null, seconds: e.seconds }
+      for (const p of e.app_paths ?? []) swapC[p] = `${e.source.voice}/${e.clip}`
+    }
+    countsC[name] = { clips: map.entries.length, missing: map.missing ?? (map.missing_list ?? []).length }
+  }
+  const castIdx = { revision: 'r63-cast', audio_source: 'openai_tts', scope: 'dev', base: CAST_BASE, voices: VOICE, counts: countsC, swap: swapC, lines, seconds: secondsC }
+  const f = resolve(process.cwd(), 'apps/web/src/lib/play-content/voice-openai-cast.json')
+  writeFileSync(f, JSON.stringify(castIdx) + '\n')
+  console.log(JSON.stringify({ file: f, counts: countsC, swap: Object.keys(swapC).length, lines: Object.keys(lines).length }, null, 1))
 }

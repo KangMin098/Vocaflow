@@ -331,3 +331,14 @@
 - 쓰기: Storage `play-book-audio/openai/cast/<voice>/<clip>.wav` 만(upsert false). cedar 클립은 그대로 둔다. DB 쓰기 없음.
 - 되돌리기: 지도가 이 클립을 가리키지 않게 하면 된다(앱은 지도로만 꽂는다).
 - **결과(21:20 ①②③):** Storage `openai/cast/marin|coral|ballad/` 에 클립 약 4,800 개(upsert false · 삭제 없음 · DB 쓰기 없음). 지도 map-teacher-tier1(5,075) · map-tier3(577). 약 4.3달러.
+
+## 39차 · 2026-12-29 01:40 · 「The Sea and the Snow」 my son → my friend (dev DB, 지우지 않음)
+- 계획: library_books 746b9ae3 의 illustrations alt 2곳 · play_book_bundles b7d6e632 의 page_words · narration_v2 문자열 8곳만 바꾼다. 다른 칸 · 다른 책 없음. 「I Am a Bee」는 Mub 그림이 꿀벌로 정해져 고치지 않는다.
+- 스크립트 scripts/play/own-stories/word-friends-text-fix-r39.mjs (sha256 앞 16자 b871b426f2484372) · 마른 실행 10곳 확인.
+- 되돌리기: r39-text-fix/backup.json 의 앞 값(책 한 줄 · 묶음 elements)을 그대로 다시 쓴다.
+- 결과: 적용 10곳(책 2 · 묶음 8) · 다시 마른 실행 0곳 — 남은 my son 없음.
+
+## 40차 ② 친구 한마디 · 등대지기 대사 소리(섬 1~3 · 임시 coral) — 2026-12-29
+- 계획: scope-friends.json 76줄(친구 75 · Wen 1) → cast-run --roles tier1 --map friends-tier1. Storage play-book-audio/openai/cast/coral/ 에 새 클립 upsert false(덮어쓰기·삭제 없음). 어림 0.04달러.
+- 되돌리기: 지도 map-friends-tier1.json 을 쓰지 않으면 앱에 닿지 않는다. 클립은 남겨 둔다(삭제 없음).
+- 결과: 76/76 만듦 · 탈락 0 · 약 0.05달러 · 지도 map-friends-tier1.json ready 76. 섬 4~6 85줄(친구 75 · Lok 2 · Zin 3 · Pem 5)은 판정 뒤.

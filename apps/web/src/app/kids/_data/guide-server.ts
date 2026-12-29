@@ -5,6 +5,7 @@
 // 표시가 붙은 꾸러미가 아직 없어(2026-12-15 DB 0권) 그 사이에는 「AI 검수까지 끝난 draft」(isDevReviewedDraft)도 같은 조건으로 읽는다 — 표시가 생기면 없앨 것.
 import 'server-only'
 import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
+import { animeIllustrations } from '@/lib/play-content/story-anime'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
 import { toGuideView, type GuideView } from '@/lib/play-content/guide-view'
@@ -163,7 +164,7 @@ export async function readGuideRows(db: SupabaseClient, statuses: string[], fail
     ? await db.from('library_books').select('id,title,cover_image_url,illustrations,stem:curation_metadata->play_stem_unit').in('id', ids)
     : await db.from('library_books').select('id,title,cover_image_url,illustrations').in('id', ids)
   if (books.error || !Array.isArray(books.data)) return unavailable()
-  return { bundles: [...latest.values()], books: new Map((books.data as BookRow[]).map(book => [book.id, book])) }
+  return { bundles: [...latest.values()], books: new Map((books.data as BookRow[]).map(book => [book.id, { ...book, illustrations: book.illustrations ? animeIllustrations(book.id, book.illustrations, process.env.PLAY_FRIENDS === '1') : book.illustrations }])) }
 }
 
 /** 서버 전용: 정답이 든 원본 꾸러미(판정·한 줄용). 아이 화면으로 내보내지 않는다. */

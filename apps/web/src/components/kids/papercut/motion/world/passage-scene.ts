@@ -15,7 +15,7 @@ import { isCut } from '../cuts'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { GEAR_ATLAS, KEEPSAKE_SIZE, looseKeepsake } from '../grow/gear'
-import { castSheet } from '../grow/cast'
+import { artSheet } from '../grow/cast'
 import { groupAt, growthNow, KEEPSAKES, leadOf, wornKeepsakes, type Keepsake } from '../grow/growth'
 import { seatOf } from '../grow/stages'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
@@ -69,7 +69,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const { PIXI, root, size, reduced } = ctx, A0 = input.assets, tier = worldTier(), more = seaArt(A0.bg, tier), A = { ...A0, bg: more.bg ?? A0.bg, waves: more.waves ?? A0.waves }, air = airNow(), kind = input.kind, urls = [...more.extra, A.bg, ...A.waves, ...A.clouds, A.boat, A.pip, A.flag, input.to, ...(kind === 'leave' && input.from ? [input.from] : []), ...(kind === 'sea' ? [A.mound] : []), ...(input.gift ? ['still' in input.gift.giver ? input.gift.giver.still : input.gift.giver.atlas] : [])]
   // 이 섬을 떠나는 것은 이 섬을 함께 걸은 주인공이다(진도는 이미 다음으로 넘어가 있다). 셋째 · 다섯째 섬이면 짧게 떠나고, 다음 무리를 만나는 장면(cast/meet-scene)이 잇는다
   const who = leadOf({ ...growthNow(), ...(input.gift ? { islandsDone: input.gift.island - 1 } : {}) }), meets = !!input.gift && groupAt(input.gift.island) !== groupAt(input.gift.island - 1)
-  await PIXI.Assets.load([...urls, ...(input.gift ? [GEAR_ATLAS] : []), ...(who === 'pip' ? [] : [castSheet(who)])])
+  await PIXI.Assets.load([...urls, ...(input.gift ? [GEAR_ATLAS] : []), ...(artSheet(who) ? [artSheet(who)!] : [])])
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(23), art = lightArt(PIXI)
   // ── 층: 하늘바다 · 먼 물 · 섬 · 구름 · 물결 · 배 · 앞 물결. 카메라는 층마다 다르게 민다(깊이) ──
   const bg = new PIXI.Sprite(tex(A.bg)); bg.anchor.set(0.5, 400 / 900)

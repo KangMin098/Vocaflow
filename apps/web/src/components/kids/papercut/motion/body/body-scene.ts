@@ -14,6 +14,7 @@ import type { SceneContext } from '../PixiStage'
 import { PIP_AT, pipRig } from '../rig/pip-rig'
 import sequences from './body-sequences.json'
 import { BODY_RIG, makeBodyKit } from './parts'
+import { animeNow } from '../world/anime'
 import { grounded, groundPair, oneSheet } from '../world/ground'
 
 export const BODY_WORDS = ['head', 'hand', 'eye', 'mouth', 'ear', 'foot', 'arm', 'leg'] as const
@@ -41,7 +42,7 @@ export async function buildBodyScene(ctx: SceneContext, io: ShellIO, input: { as
   const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field))
   const world = new PIXI.Container(), stage = new PIXI.Container(), fx = new PIXI.Container()
   root.addChild(sky, field, world); const flat = oneSheet(ctx, [sky, field]); world.addChild(stage, fx)
-  const px = word === 'ear' ? 262 : 404
+  const px = word === 'ear' ? 262 : 404, posed = animeNow()
 
   /** 배우 한 벌을 to 안에 세운다. 무대에 하나, 돋보기 안에 하나 */
   const cast = (to: Container): Actor => {
@@ -97,7 +98,7 @@ export async function buildBodyScene(ctx: SceneContext, io: ShellIO, input: { as
         }, look: () => to.toLocal({ x: 0.235 * t.width, y: (0.215 - foot) * t.height }, who) }
       },
       foot: () => ({ // 발을 들었다 쿵쿵 세 번 구른다
-        act: (k, now) => { base(now); const n = clamp(k / 0.78), up = Math.max(0, Math.sin(n * 3 * 2 * Math.PI - Math.PI / 2) * 0.5 + 0.5) * (n < 1 ? 1 : 0), end = EASE.inOut(clamp((k - 0.8) / 0.12)), l = Math.max(up, end * 0.8); pip.joint('leg-upper-l').rotation = 0.42 * l; pip.joint('leg-upper-l').y -= 60 * l; pip.joint('leg-lower-l').rotation = 0.12 * l + 0.22 * end * wave(clamp((k - 0.86) / 0.14), 1); pip.joint('body').rotation = 0.03 * l; pip.reach('l', lerp(714, 640, l), lerp(1346, 1270, l)); pip.reach('r', lerp(1214, 1300, l), lerp(1344, 1260, l)); if (k > 0.1) pip.mouth('mouthOpen') },
+        act: (k, now) => { base(now); if (posed) { const m = clamp(k / 0.78), u = Math.max(0, -Math.cos(m * 3 * 2 * Math.PI) * 0.5 + 0.5) * (m < 1 ? 1 : 0); pip.view.y = GROUND - 30 * u; if (k > 0.1) pip.mouth('mouthOpen'); return } /* 자세 그림은 발만 들 수 없다: 온몸으로 쿵쿵 구른다 */ const n = clamp(k / 0.78), up = Math.max(0, Math.sin(n * 3 * 2 * Math.PI - Math.PI / 2) * 0.5 + 0.5) * (n < 1 ? 1 : 0), end = EASE.inOut(clamp((k - 0.8) / 0.12)), l = Math.max(up, end * 0.8); pip.joint('leg-upper-l').rotation = 0.42 * l; pip.joint('leg-upper-l').y -= 60 * l; pip.joint('leg-lower-l').rotation = 0.12 * l + 0.22 * end * wave(clamp((k - 0.86) / 0.14), 1); pip.joint('body').rotation = 0.03 * l; pip.reach('l', lerp(714, 640, l), lerp(1346, 1270, l)); pip.reach('r', lerp(1214, 1300, l), lerp(1344, 1260, l)); if (k > 0.1) pip.mouth('mouthOpen') },
         look: see('leg-lower-l', PIP_AT.foot.l[0] - 22, PIP_AT.foot.l[1] - 2),
       }),
       arm: () => ({ // 두 팔을 날개처럼 벌려 올렸다 내렸다 한다
@@ -105,7 +106,7 @@ export async function buildBodyScene(ctx: SceneContext, io: ShellIO, input: { as
         look: see('arm-upper-l', 728, 1215),
       }),
       leg: () => ({ // 다리를 번갈아 옆으로 뻗는다
-        act: (k, now) => { base(now); const l = Math.max(hill(k, 0.0, 0.14, 0.2, 0.32), hill(k, 0.62, 0.78, 2, 3)), r = hill(k, 0.32, 0.46, 0.5, 0.62); pip.joint('leg-upper-l').rotation = 0.95 * l; pip.joint('leg-lower-l').rotation = 0.12 * l + (k > 0.8 && k < 1 ? 0.35 * wave((k - 0.8) / 0.2, 1) : 0); pip.joint('leg-upper-r').rotation = -0.95 * r; pip.joint('leg-lower-r').rotation = -0.12 * r; pip.reach('l', lerp(714, 560, l), lerp(1346, 1150, l)); pip.reach('r', lerp(1214, 1370, r || l * 0.7), lerp(1344, 1150, r || l * 0.7)); if (l || r) pip.mouth('mouthOpen') },
+        act: (k, now) => { base(now); if (posed) { const a = k > 0.04 && k < 0.92 ? Math.floor(k * 6) % 2 : -1; pip.act(a === 0 ? 'walk-a' : a === 1 ? 'walk-b' : null); if (a >= 0) pip.mouth('mouthOpen'); return } const l = Math.max(hill(k, 0.0, 0.14, 0.2, 0.32), hill(k, 0.62, 0.78, 2, 3)), r = hill(k, 0.32, 0.46, 0.5, 0.62); pip.joint('leg-upper-l').rotation = 0.95 * l; pip.joint('leg-lower-l').rotation = 0.12 * l + (k > 0.8 && k < 1 ? 0.35 * wave((k - 0.8) / 0.2, 1) : 0); pip.joint('leg-upper-r').rotation = -0.95 * r; pip.joint('leg-lower-r').rotation = -0.12 * r; pip.reach('l', lerp(714, 560, l), lerp(1346, 1150, l)); pip.reach('r', lerp(1214, 1370, r || l * 0.7), lerp(1344, 1150, r || l * 0.7)); if (l || r) pip.mouth('mouthOpen') },
         look: see('leg-lower-l', 830, 1620),
       }),
     }

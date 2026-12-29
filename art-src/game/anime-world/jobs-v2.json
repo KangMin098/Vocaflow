@@ -1,0 +1,420 @@
+[
+ {
+  "id": "bg-isl2-back",
+  "kind": "bg",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl2\". Time and light: bright clear morning, peach and sky-blue gradient, light cumulus clouds, aquamarine sea. Detail level: simple with a bit more detail: small props, some texture on stone and wood; amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. BACK layer, opaque, nothing else: the sky and the sea (or far land) only, with brilliant light rays through the sky; far away: a couple of far islets with wisps of mist. No main landmark, no foreground objects, no characters. Keep the lower middle open and calm."
+ },
+ {
+  "id": "bg-isl2-mid",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl2\". Time and light: bright clear morning, peach and sky-blue gradient, light cumulus clouds, aquamarine sea. Detail level: simple with a bit more detail: small props, some texture on stone and wood; amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. MIDDLE layer on a transparent background (no sky, no sea): a sunny island shore with a tower of colorful plain toy blocks (blank faces, absolutely no letters) as the landmark, blank wooden signposts, floating plain stone tablets, flower beds, a smooth sandy plaza. The landmark sits in the upper right two thirds; the ground reaches the bottom edge, and the center-bottom area (x 30%-70%, y 62%-100%) must be a broad, flat, uncluttered open space for a character to stand later. Rim light and cast light consistent with the palette."
+ },
+ {
+  "id": "bg-isl2-front",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl2\". Time and light: bright clear morning, peach and sky-blue gradient, light cumulus clouds, aquamarine sea. Detail level: simple with a bit more detail: small props, some texture on stone and wood; amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. FRONT layer on a transparent background: only close-up foreground framing elements, softly out of focus: toy-block pieces and grass tufts at the bottom corners only. Must NOT cover the center: the middle 50% of the width and the lower 40% of the height stay fully transparent. Everything else transparent."
+ },
+ {
+  "id": "bg-isl3-back",
+  "kind": "bg",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl3\". Time and light: breezy bright midday, pale blue sky with feathery clouds drifting in curls, sparkling teal sea, light musical sparkles in the air. Detail level: moderate detail: layered rooftops, fences, hanging decorations, textured plants; amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. BACK layer, opaque, nothing else: the sky and the sea (or far land) only, with brilliant light rays through the sky; far away: distant hills and small islets under curling wind-clouds. No main landmark, no foreground objects, no characters. Keep the lower middle open and calm."
+ },
+ {
+  "id": "bg-isl3-mid",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl3\". Time and light: breezy bright midday, pale blue sky with feathery clouds drifting in curls, sparkling teal sea, light musical sparkles in the air. Detail level: moderate detail: layered rooftops, fences, hanging decorations, textured plants; amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. MIDDLE layer on a transparent background (no sky, no sea): an island with two green hills joined by a rainbow-colored xylophone-bar bridge (wooden bars of graded colors), wind chimes, bells hanging from trees, a smooth clearing at the foot. The landmark sits in the upper right two thirds; the ground reaches the bottom edge, and the center-bottom area (x 30%-70%, y 62%-100%) must be a broad, flat, uncluttered open space for a character to stand later. Rim light and cast light consistent with the palette."
+ },
+ {
+  "id": "bg-isl3-front",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl3\". Time and light: breezy bright midday, pale blue sky with feathery clouds drifting in curls, sparkling teal sea, light musical sparkles in the air. Detail level: moderate detail: layered rooftops, fences, hanging decorations, textured plants; amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. FRONT layer on a transparent background: only close-up foreground framing elements, softly out of focus: wind chimes and reeds at the bottom corners only. Must NOT cover the center: the middle 50% of the width and the lower 40% of the height stay fully transparent. Everything else transparent."
+ },
+ {
+  "id": "bg-isl6-back",
+  "kind": "bg",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl6\". Time and light: magic-hour twilight, deep violet and rose sky filled with soft stars and aurora ribbons, glowing midnight-blue sea. Detail level: the most intricate and grand: ornate towers and arches, delicate filigree, glowing magical particles, layered terraces, dense luminous detail everywhere; amount of detail: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. BACK layer, opaque, nothing else: the sky and the sea (or far land) only, with brilliant light rays through the sky; far away: faint floating islets with tiny lights and shooting stars. No main landmark, no foreground objects, no characters. Keep the lower middle open and calm."
+ },
+ {
+  "id": "bg-isl6-mid",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl6\". Time and light: magic-hour twilight, deep violet and rose sky filled with soft stars and aurora ribbons, glowing midnight-blue sea. Detail level: the most intricate and grand: ornate towers and arches, delicate filigree, glowing magical particles, layered terraces, dense luminous detail everywhere; amount of detail: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. MIDDLE layer on a transparent background (no sky, no sea): a grand fairy-tale castle whose towers and roofs look like folded paper and open storybooks, glowing windows, banners with no writing, a bridge of stacked books, terraced gardens, an open smooth courtyard at the front. The landmark sits in the upper right two thirds; the ground reaches the bottom edge, and the center-bottom area (x 30%-70%, y 62%-100%) must be a broad, flat, uncluttered open space for a character to stand later. Rim light and cast light consistent with the palette."
+ },
+ {
+  "id": "bg-isl6-front",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"isl6\". Time and light: magic-hour twilight, deep violet and rose sky filled with soft stars and aurora ribbons, glowing midnight-blue sea. Detail level: the most intricate and grand: ornate towers and arches, delicate filigree, glowing magical particles, layered terraces, dense luminous detail everywhere; amount of detail: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. FRONT layer on a transparent background: only close-up foreground framing elements, softly out of focus: glowing flowers, floating petals and ornate balustrade corners at the bottom corners only. Must NOT cover the center: the middle 50% of the width and the lower 40% of the height stay fully transparent. Everything else transparent."
+ },
+ {
+  "id": "bg-lh5-back",
+  "kind": "bg",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"lh5\". Time and light: teal dusk with first stars, matching the island 5 mood. Detail level: very rich detail: intricate architecture, glowing lamps, windows with warm light, dense plants, ornaments; amount of detail: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. BACK layer, opaque, nothing else: the sky and the sea (or far land) only, with brilliant light rays through the sky; far away: a far horizon and sea with light rays. No main landmark, no foreground objects, no characters. Keep the lower middle open and calm."
+ },
+ {
+  "id": "bg-lh5-mid",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"lh5\". Time and light: teal dusk with first stars, matching the island 5 mood. Detail level: very rich detail: intricate architecture, glowing lamps, windows with warm light, dense plants, ornaments; amount of detail: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. MIDDLE layer on a transparent background (no sky, no sea): a tall lighthouse with a clock (no numerals) and a railway-signal lantern, track rails along the cliff, a bright beam of light, standing on a rocky cliff island with grass, stone steps leading to the door, the beam of light visible. The landmark sits in the upper right two thirds; the ground reaches the bottom edge, and the center-bottom area (x 30%-70%, y 62%-100%) must be a broad, flat, uncluttered open space for a character to stand later. Rim light and cast light consistent with the palette."
+ },
+ {
+  "id": "bg-lh5-front",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"lh5\". Time and light: teal dusk with first stars, matching the island 5 mood. Detail level: very rich detail: intricate architecture, glowing lamps, windows with warm light, dense plants, ornaments; amount of detail: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. FRONT layer on a transparent background: only close-up foreground framing elements, softly out of focus: distant rocks and sea grass at the bottom corners only. Must NOT cover the center: the middle 50% of the width and the lower 40% of the height stay fully transparent. Everything else transparent."
+ },
+ {
+  "id": "bg-lh6-back",
+  "kind": "bg",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"lh6\". Time and light: deep violet starry twilight, matching the island 6 mood. Detail level: the most intricate and grand: ornate towers and arches, delicate filigree, glowing magical particles, layered terraces, dense luminous detail everywhere; amount of detail: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. BACK layer, opaque, nothing else: the sky and the sea (or far land) only, with brilliant light rays through the sky; far away: a far horizon and sea with light rays. No main landmark, no foreground objects, no characters. Keep the lower middle open and calm."
+ },
+ {
+  "id": "bg-lh6-mid",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"lh6\". Time and light: deep violet starry twilight, matching the island 6 mood. Detail level: the most intricate and grand: ornate towers and arches, delicate filigree, glowing magical particles, layered terraces, dense luminous detail everywhere; amount of detail: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. MIDDLE layer on a transparent background (no sky, no sea): the tallest, most ornate lighthouse like a crystal star tower with spiral stairs and an opening-storybook lantern room, a brilliant beam of light fanning through the sky, standing on a rocky cliff island with grass, stone steps leading to the door, the beam of light visible. The landmark sits in the upper right two thirds; the ground reaches the bottom edge, and the center-bottom area (x 30%-70%, y 62%-100%) must be a broad, flat, uncluttered open space for a character to stand later. Rim light and cast light consistent with the palette."
+ },
+ {
+  "id": "bg-lh6-front",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Parallax background layer set for the place \"lh6\". Time and light: deep violet starry twilight, matching the island 6 mood. Detail level: the most intricate and grand: ornate towers and arches, delicate filigree, glowing magical particles, layered terraces, dense luminous detail everywhere; amount of detail: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. FRONT layer on a transparent background: only close-up foreground framing elements, softly out of focus: distant rocks and sea grass at the bottom corners only. Must NOT cover the center: the middle 50% of the width and the lower 40% of the height stay fully transparent. Everything else transparent."
+ },
+ {
+  "id": "flat-home1",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-home1\", no characters. Time and light: soft golden morning. Amount of detail: THREE depth planes, about 4 small props, ONE light layer (sun glow only). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. The HOME, first stage: an empty seaside clearing with a wide smooth pale sand and grass area, a turquoise sea on the left, a tiny wooden jetty post, a few flowers and shells, a far green hill behind, nothing built yet. The flat standing ground line is at about y 84% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 12%-70%, y 45%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-home2",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-home2\", no characters. Time and light: bright warm late morning. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. The HOME, second stage: EXACTLY the same place and the same hill and sea horizon lines as the first stage, now with a small cozy cottage with a round door on the right and a stone path leading to it, a little garden fence, flower beds. The flat standing ground line is at about y 84% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 12%-70%, y 45%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-home3",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-home3\", no characters. Time and light: golden afternoon. Amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. The HOME, third stage: EXACTLY the same place and the same hill and sea horizon lines as the first stage, now a small village: several cozy cottages on the slope, a cobbled path, hanging lanterns on strings, a little market stall, flower boxes, a lighthouse far away. The flat standing ground line is at about y 84% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 12%-70%, y 45%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-home3-night",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-home3-night\", no characters. Time and light: starry night with a big soft moon, deep violet-blue sky, warm glowing windows and lanterns. Amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. The HOME, third stage at NIGHT: EXACTLY the same village, hill and sea lines as the day picture, windows and string lanterns glowing, fireflies, moonlight on the water. The flat standing ground line is at about y 84% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 12%-70%, y 45%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-isl1-in",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-isl1-in\", no characters. Time and light: warm magical glow. Amount of detail: THREE depth planes, about 4 small props, ONE light layer (sun glow only). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. INSIDE view of island 1: a paint-grotto: a cave interior whose walls are streaked with glowing rainbow pigment, pools of colored paint, crystals, soft light from a hole in the ceiling, a smooth cave floor. The flat standing ground line is at about y 86% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 15%-85%, y 40%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-isl2-in",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-isl2-in\", no characters. Time and light: bright daylight through windows. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. INSIDE view of island 2: a cozy study room with big wooden desks, shelves of books with blank spines, a round window, floating blank paper sheets, a smooth wooden floor; absolutely no readable letters. The flat standing ground line is at about y 86% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 15%-85%, y 40%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-isl3-in",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-isl3-in\", no characters. Time and light: resonant blue-violet glow. Amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. INSIDE view of island 3: an echo valley inside a huge stone canyon bowl with resonant bell-shaped stones, hanging chimes, glowing sound-ripple rings, a smooth stone floor. The flat standing ground line is at about y 86% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 15%-85%, y 40%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-isl4-in",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-isl4-in\", no characters. Time and light: warm afternoon lantern light. Amount of detail: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. INSIDE view of island 4: a market street with striped awnings, blank wooden name boards, crates of fruit and fabric, hanging lanterns, cobblestones, houses on both sides. The flat standing ground line is at about y 86% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 15%-85%, y 40%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-isl5-in",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-isl5-in\", no characters. Time and light: warm lamp and wood light. Amount of detail: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. INSIDE view of island 5: a bridge workshop with wooden beams, ropes, planks and pulleys, blueprints drawn only as plain shapes, half-built arch bridges, a smooth workshop floor. The flat standing ground line is at about y 86% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 15%-85%, y 40%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-isl6-in",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-isl6-in\", no characters. Time and light: deep violet starlight with golden lamps. Amount of detail: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. INSIDE view of island 6: a starlight library with soaring bookshelves, a glass dome showing stars, floating glowing books, spiral stairs, warm reading lamps, a smooth rug floor. The flat standing ground line is at about y 86% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 15%-85%, y 40%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-meaning-field",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-meaning-field\", no characters. Time and light: bright daytime. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A wide sunny meadow with soft rolling hills, a few trees and flower patches at the sides, a clear sky with big clouds. The middle must be an open flat meadow. The flat standing ground line is at about y 78% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 8%-92%, y 38%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-meaning-road",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-meaning-road\", no characters. Time and light: bright daytime. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A country road running left to right across the picture, gentle hills and fields on both sides, the scene continues seamlessly to the left and right edges so vehicles can pass horizontally; fence and trees only far in the distance. The flat standing ground line is at about y 80% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 0%-100%, y 58%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-meaning-room",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-meaning-room\", no characters. Time and light: warm indoor daylight from a window. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A bright simple room: mostly plain pastel walls with a window and a rug, a small shelf, a bed corner at the far left; the walls are nearly empty. The flat standing ground line is at about y 80% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 8%-92%, y 30%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-meaning-kitchen",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-meaning-kitchen\", no characters. Time and light: warm morning light through a window. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A kitchen seen from the front with a big counter whose upper surface line is at y 72%; cupboards, hanging pots and a window behind it. The counter is clear for food to be placed on it. The flat standing ground line is at about y 72% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 10%-90%, y 25%-72%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-meaning-shop",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-meaning-shop\", no characters. Time and light: bright lively daylight. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A shop seen from the front with a counter whose upper surface line is at y 72%; shelves and a striped awning behind it, blank price boards (no writing). The counter is clear. The flat standing ground line is at about y 72% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 10%-90%, y 25%-72%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-meaning-water",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-meaning-water\", no characters. Time and light: bright sunny day. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A sunny waterside: a lake or sea with the water line at y 58%, a sandy bank and reeds at the near edge, a gentle far shore. Open water so swimming and boats can be shown. The flat standing ground line is at about y 58% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 5%-95%, y 50%-95%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-machine-yard",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-machine-yard\", no characters. Time and light: bright industrial morning. Amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A whimsical machine yard (a toy-like factory): conveyor belts, gears, pipes and chutes at the top where items drop from above, a clear flat yard floor, big colorful machine boxes at the sides. The flat standing ground line is at about y 82% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 30%-80%, y 20%-82%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-harbor-night",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-harbor-night\", no characters. Time and light: starry night, a soft moon, warm lantern glow, calm dark-teal water. Amount of detail: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A lively harbor quay at NIGHT seen from the front: a wooden pier and stone quay with small buildings, ten little boat slots on the water, lanterns glowing, crates. The flat standing ground line is at about y 86% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 25%-95%, y 30%-72%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-lighthouse-off",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-lighthouse-off\", no characters. Time and light: dusk, deep blue-violet, first stars. Amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A tall lighthouse on a rocky cliff at the right (x 70%-88%) with its lamp room DARK and unlit, calm sea on the left, a grassy clifftop clearing. The flat standing ground line is at about y 84% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 10%-55%, y 45%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-lighthouse-on",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-lighthouse-on\", no characters. Time and light: dusk, deep blue-violet, first stars. Amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. The same lighthouse at the right (x 70%-88%) on the same cliff, now with its lamp room brilliantly LIT and a wide golden beam fanning across the sky and sea, sparkling water. The flat standing ground line is at about y 84% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 10%-55%, y 45%-92%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-sea-sky",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "BACK layer, opaque: only the sky and the distant sea horizon (horizon line exactly at y 48%), glorious clouds and god rays, tiny far islets. Time and light: bright afternoon. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "flat-sea-water",
+  "kind": "flat",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "FRONT layer on a transparent background: only the water, from the horizon line at y 48% down to the bottom edge, with turquoise waves, foam, sparkles; the area above y 48% is fully transparent. An open calm water band at y 40%-90% for boats. Time and light: bright afternoon. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ }
+]

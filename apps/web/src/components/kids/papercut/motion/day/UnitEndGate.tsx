@@ -11,6 +11,7 @@ import { reducedMotion } from '../../PapercutRoot'
 import { releaseHold } from '../../game-art/hold'
 import type { FlagInput } from '../world/island-scene'
 import { PIECES, SYMBOLS, hasSymbol, pieceNumber, type SymbolIsland } from '../symbol/plan'
+import { growInto } from '../grow/growth'
 import { trickAtEnd } from '../grow/progress'
 import { TRICK_ATLAS } from '../grow/trick-actor'
 import type { TrickWord } from '../grow/tricks'
@@ -108,6 +109,8 @@ export function UnitEndGate({ course, enabled, short = false, verbAudio, meetAft
   }, [finish, waiting])
   if (state === 'done') return <>{children}</>
   /** 떠나는 장면이 끝나면: 만날 무리가 있으면 그 장면, 없으면 마침 */
+  /** 한 아이가 자라는 주인공이면 고르지 않고 자라는 장면을 연다 */
+  const grow = meeting ? meeting.grow ?? growInto(meeting.group) : null
   const left = () => { const m = state !== 'ask' ? meets.current?.(state.flag.islandNo) ?? null : null; if (m) setMeeting(m); else finish() }
   const passage = state !== 'ask' && islandDone(state.symbol)
   const line = state === 'ask' ? undefined : state.line
@@ -124,7 +127,7 @@ export function UnitEndGate({ course, enabled, short = false, verbAudio, meetAft
     <div ref={frame} data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
       {/* 섬을 다 마친 날: 다 지은 상징물이 옅어지며 바다가 드러난다. 떠나는 장면은 그 뒤에 미리 서 있다 */}
       {passage && behind && <PassageRun steps={passagesAfter(state.flag.islandNo)} go={sailing} length={short ? 'short' : 'full'} reduced={state.reduced} onReady={() => { afloat.current = true }} onEnd={left} />}
-      {meeting && state !== 'ask' && <div data-meet={meeting.group} style={{ position: 'absolute', inset: 0, zIndex: 20 }}>{meeting.grow ? <GrowMoment from={meeting.grow.from} to={meeting.grow.to} reduced={state.reduced} onEnd={() => { meeting.onEnd(); finish() }} /> : <MeetMoment group={meeting.group} before={meeting.before} order={meeting.order} reduced={state.reduced} onPick={meeting.onPick} onEnd={() => { meeting.onEnd(); finish() }} />}</div>}
+      {meeting && state !== 'ask' && <div data-meet={meeting.group} style={{ position: 'absolute', inset: 0, zIndex: 20 }}>{grow ? <GrowMoment from={grow.from} to={grow.to} reduced={state.reduced} onEnd={() => { meeting.onEnd(); finish() }} /> : <MeetMoment group={meeting.group} before={meeting.before} order={meeting.order} reduced={state.reduced} onPick={meeting.onPick} onEnd={() => { meeting.onEnd(); finish() }} />}</div>}
       <div aria-hidden={sailing || undefined} style={{ position: 'absolute', inset: 0, zIndex: 9, opacity: sailing ? 0 : 1, transition: state !== 'ask' && state.reduced ? 'none' : `opacity ${MELT_MS}ms ease`, pointerEvents: sailing ? 'none' : 'auto' }}>
       {state !== 'ask' && !sunk && (state.symbol
         ? <SymbolGrow assets={symbolAssets(state.symbol.island)} island={state.symbol.island} n={state.symbol.n} picture={state.flag.picture} trick={state.trick ?? undefined} length={state.length} reduced={state.reduced} {...show} />

@@ -1,0 +1,121 @@
+{
+ "ui-bubble": {
+  "w": 1348,
+  "h": 975,
+  "inset_px": 234,
+  "css_border_image_slice": "234 234 234 234 fill",
+  "slices": [
+   "slices/ui-bubble-tl.webp",
+   "slices/ui-bubble-tc.webp",
+   "slices/ui-bubble-tr.webp",
+   "slices/ui-bubble-ml.webp",
+   "slices/ui-bubble-mc.webp",
+   "slices/ui-bubble-mr.webp",
+   "slices/ui-bubble-bl.webp",
+   "slices/ui-bubble-bc.webp",
+   "slices/ui-bubble-br.webp"
+  ]
+ },
+ "ui-button-pressed": {
+  "w": 1512,
+  "h": 885,
+  "inset_px": 266,
+  "css_border_image_slice": "266 266 266 266 fill",
+  "slices": [
+   "slices/ui-button-pressed-tl.webp",
+   "slices/ui-button-pressed-tc.webp",
+   "slices/ui-button-pressed-tr.webp",
+   "slices/ui-button-pressed-ml.webp",
+   "slices/ui-button-pressed-mc.webp",
+   "slices/ui-button-pressed-mr.webp",
+   "slices/ui-button-pressed-bl.webp",
+   "slices/ui-button-pressed-bc.webp",
+   "slices/ui-button-pressed-br.webp"
+  ]
+ },
+ "ui-button-primary": {
+  "w": 1535,
+  "h": 981,
+  "inset_px": 294,
+  "css_border_image_slice": "294 294 294 294 fill",
+  "slices": [
+   "slices/ui-button-primary-tl.webp",
+   "slices/ui-button-primary-tc.webp",
+   "slices/ui-button-primary-tr.webp",
+   "slices/ui-button-primary-ml.webp",
+   "slices/ui-button-primary-mc.webp",
+   "slices/ui-button-primary-mr.webp",
+   "slices/ui-button-primary-bl.webp",
+   "slices/ui-button-primary-bc.webp",
+   "slices/ui-button-primary-br.webp"
+  ]
+ },
+ "ui-button-secondary": {
+  "w": 1490,
+  "h": 773,
+  "inset_px": 232,
+  "css_border_image_slice": "232 232 232 232 fill",
+  "slices": [
+   "slices/ui-button-secondary-tl.webp",
+   "slices/ui-button-secondary-tc.webp",
+   "slices/ui-button-secondary-tr.webp",
+   "slices/ui-button-secondary-ml.webp",
+   "slices/ui-button-secondary-mc.webp",
+   "slices/ui-button-secondary-mr.webp",
+   "slices/ui-button-secondary-bl.webp",
+   "slices/ui-button-secondary-bc.webp",
+   "slices/ui-button-secondary-br.webp"
+  ]
+ },
+ "ui-panel-night": {
+  "w": 1484,
+  "h": 1000,
+  "inset_px": 240,
+  "css_border_image_slice": "240 240 240 240 fill",
+  "slices": [
+   "slices/ui-panel-night-tl.webp",
+   "slices/ui-panel-night-tc.webp",
+   "slices/ui-panel-night-tr.webp",
+   "slices/ui-panel-night-ml.webp",
+   "slices/ui-panel-night-mc.webp",
+   "slices/ui-panel-night-mr.webp",
+   "slices/ui-panel-night-bl.webp",
+   "slices/ui-panel-night-bc.webp",
+   "slices/ui-panel-night-br.webp"
+  ]
+ },
+ "ui-panel-parchment": {
+  "w": 1444,
+  "h": 994,
+  "inset_px": 239,
+  "css_border_image_slice": "239 239 239 239 fill",
+  "slices": [
+   "slices/ui-panel-parchment-tl.webp",
+   "slices/ui-panel-parchment-tc.webp",
+   "slices/ui-panel-parchment-tr.webp",
+   "slices/ui-panel-parchment-ml.webp",
+   "slices/ui-panel-parchment-mc.webp",
+   "slices/ui-panel-parchment-mr.webp",
+   "slices/ui-panel-parchment-bl.webp",
+   "slices/ui-panel-parchment-bc.webp",
+   "slices/ui-panel-parchment-br.webp"
+  ]
+ },
+ "ui-ribbon": {
+  "w": 1458,
+  "h": 953,
+  "inset_px": 286,
+  "css_border_image_slice": "286 286 286 286 fill",
+  "slices": [
+   "slices/ui-ribbon-tl.webp",
+   "slices/ui-ribbon-tc.webp",
+   "slices/ui-ribbon-tr.webp",
+   "slices/ui-ribbon-ml.webp",
+   "slices/ui-ribbon-mc.webp",
+   "slices/ui-ribbon-mr.webp",
+   "slices/ui-ribbon-bl.webp",
+   "slices/ui-ribbon-bc.webp",
+   "slices/ui-ribbon-br.webp"
+  ]
+ }
+}

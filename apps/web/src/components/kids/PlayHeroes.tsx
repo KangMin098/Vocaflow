@@ -24,6 +24,9 @@ import { UnitEndGate, type UnitEndMeet } from './papercut/motion/day/UnitEndGate
 import { endsUnit } from './papercut/motion/day/unit-end'
 import { layeredOf } from './papercut/motion/rig/layered-art'
 import { grownPicks, pickOnOpen, setHeroNames } from '@/lib/play-world/friends/hero-looks'
+import { islandMotionUrls, setFlipStorage } from '@/lib/play-world/motion/flip-assets'
+import { ROSTER } from '@/lib/play-world/friends/roster'
+import { prefetchDay, withPictures } from '@/lib/play-device/day-prefetch'
 
 const MeetMoment = dynamic(() => import('./papercut/motion/cast/MeetMoment').then(m => m.MeetMoment), { ssr: false })
 const PipTricks = dynamic(() => import('./papercut/motion/grow/PipTricks').then(m => m.PipTricks), { ssr: false })
@@ -37,7 +40,13 @@ export const heroPictureOf = (word: string): string | null => WORD_ART[word.toLo
 let session: { child: string; done: readonly string[]; band: AgeBand | null } | null = null
 /** 61차 PLAY_FRIENDS: 켜지면 한 아이가 세 모습으로 자란다(첫 모습의 고른 아이 → 같은 결의 무리 2 · 3). 꺼져 있으면 무리마다 고른 아이(지금 그대로) */
 let friendsMode = false
-export function setHeroFriends(on: boolean): void { friendsMode = on; setHeroNames(on) }
+/** 63차 3: 켜지면 주인공 판을 Storage 그림으로(고르기 · 홈 · 만남 · 자람 · 등대가 같은 그림) */
+export function setHeroFriends(on: boolean): void { friendsMode = on; setHeroNames(on); setFlipStorage(on) }
+/** 63차 3: 지금 섬에 쓸 움직임 그림만 미리 받는다(그 섬의 모습 · 섬 3 · 5 는 자란 모습 · 그 섬 말벗) */
+export function prefetchIslandMotion(store: HeroStore, growth: Growth): void {
+  const urls = islandMotionUrls(Math.min(6, growth.islandsDone + 1), store.picks, ROSTER)
+  if (urls.length) void prefetchDay(withPictures({ audio: [], pictures: [] }, urls)).catch(() => {})
+}
 /** 62차 PLAY_FRIENDS: 섬 3 · 5 를 떠난 뒤 자라는 장면의 두 모습 — 앞 무리의 모습 → 같은 아이의 그 무리 모습.
  *  두 모습의 층 그림(rig/layered.json · layeredOf)이 다 등록됐을 때만 연다(게시판 §109 · 지금 그림이면 다른 동물로 바뀌어 보인다). 아니면 null — 모습은 홈에서 조용히 바뀐다 */
 export function growAt(store: HeroStore, group: Group): { from: Who; to: Who } | null {
@@ -105,7 +114,7 @@ export function useHomeHeroes(child: string | null, done: readonly string[] | un
       storeHeroes(deviceMemory(), child, r.use)
       if (r.push) push(child, r.push)
     }
-    const opened = heroesAtOpen(child, done ?? null, band, currentUnitId); setStore(opened.store); setLocal(growthNow()); setMeet(child && done ? (friends ? pickOnOpen(opened.store.picks, opened.store.met) : meetOnOpen(opened.growth.islandsDone, opened.store)) : null)
+    const opened = heroesAtOpen(child, done ?? null, band, currentUnitId); if (friends && child) prefetchIslandMotion(opened.store, opened.growth); setStore(opened.store); setLocal(growthNow()); setMeet(child && done ? (friends ? pickOnOpen(opened.store.picks, opened.store.met) : meetOnOpen(opened.growth.islandsDone, opened.store)) : null)
   }, [child, key, band, friends]) // eslint-disable-line react-hooks/exhaustive-deps -- done 은 key 로 본다 · 서버 값은 열 때 한 번
   useEffect(() => watchGrowth(() => setLocal(growthNow())), [])
   const save = useCallback((change: Partial<HeroStore>) => {

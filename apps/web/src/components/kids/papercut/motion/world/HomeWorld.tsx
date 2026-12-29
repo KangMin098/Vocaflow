@@ -7,6 +7,8 @@ import { PixiStage, type SceneContext } from '../PixiStage'
 import { groupAt, type Growth } from '../grow/growth'
 import { warmWaits } from '../wait/WaitStage'
 import { setAir } from './air'
+import { animeNow } from './anime'
+import { warmNext } from './warm'
 import { marksOf, timeAt, type HomeTime, type HomeWeather } from './home-plan'
 import { buildHomeScene, type HomeHandle } from './home-scene'
 
@@ -33,6 +35,7 @@ export function HomeWorld({ growth, time, weather = 'clear', people = false, kno
   useEffect(() => { setAir({ time, weather }) }, [time, weather])
   const scene = useRef<HomeHandle | null>(null), [said, setSaid] = useState<{ word: string; x: number; y: number; n: number } | null>(null), set = useMemo(() => new Set(known), [known])
   useEffect(() => { warmWaits() }, [])
+  useEffect(() => { if (!animeNow()) return; const id = window.setTimeout(() => warmNext(growth), 2500); return () => window.clearTimeout(id) }, [growth])
   useEffect(() => { if (!said) return; const id = window.setTimeout(() => setSaid(null), 1500); return () => window.clearTimeout(id) }, [said])
   const build = useCallback(async (ctx: SceneContext) => (scene.current = await buildHomeScene(ctx, { tier, marks, time: when, weather, people, listening })), [tier, marks, when, weather, people]) // eslint-disable-line react-hooks/exhaustive-deps -- listening 은 장면이 부를 때 읽는다
   if (tier === 1 && !people) return null

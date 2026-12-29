@@ -79,3 +79,45 @@
 - look-listen: 이미 1쪽부터 핍(0702cb294a, Opus 7/7). 섬 3 p1 없는 편은 앞 절반(11~13)에 없음 — 8편 모두 뒤 절반(l14 l15)이라 그릴 것 없음.
 - believe(두 수달이 손 잡고 다리 건너기) · money(동전 더미 + 지갑) 한 번씩 다시 그려 앱(papercut/phonics-island · reviewed-r34/money) 교체, Opus 통과. thunder 통과 · beam 탈락(통나무처럼 보임 → PLAY_LATER).
 - 자리: 커밋은 webp 만. 이쪽 untracked raw png 2,917장 ≈5.26GB — story/_wip 840장 2,097MB · cutout/_wip 738장 351MB · story-own/own-cast-* 합 ≈520MB · phonics-finish-r36/_wip 76MB · W2/_wip 45MB. 지우지 않음(⓪ 묶음 승인 몫).
+
+## 2026-12-29 (조율 21:20 묶음 5 — 01:15 방향 바뀜으로 여기서 멈춤)
+- 방향: 일본 애니풍으로 바뀌어(사용자 결정) 종이 오림 결의 Pip · Bix · Ren 그림은 더 그리지 않는다. 열두 캐릭터 「새 친구의 책」 표지 · ren 13 · 섬 3 빈 유닛은 종이 결로 그리다 멈췄다(전달 안 함 · 원본은 `C:/vf-raw/cover-friend/` 에 둠).
+- beam: 「긴 들보가 두 기둥 위에 놓인 집의 뼈대」로 다시(`words-isl5c` F07) → `media/sentence-island/pics/beam.webp`, 눈으로 확인(다른 모델 판정은 안 함).
+- Bix 옷 훑기: 섬 4·5 60편의 첫 쪽·끝 쪽을 나란히(Opus 5명) — 옷 · 고글 · 조끼 색이 달라진 편 없음(l24-u2 끝 쪽 파란 외투는 글 「coat」 대로). Bix 가 한쪽에 없어 비교 못 한 편: l21-u4 p1 · l22-u3 · l22-u5 · l22-u6 p1 · l23-u5(두 쪽 다) — 콘텐츠 몫 판단.
+- 새 원본 png 는 저장소 밖 `C:/vf-raw/` (cover-friend · friend-ref · friend-sheet). 기존 5.26GB 는 그대로.
+
+## 2026-12-29 (조율 01:15 묶음 1) — 애니풍 친구 낱장 · 섬 1 다섯
+- 기준: `play-codex-out/cast-anime/friends-isl1.jpg`(친구 다섯, 위=처음 · 아래=자란 뒤). 콘텐츠의 친구-그림 짝이 게시판에 아직 없어 이 다섯으로 먼저 시작(id 는 임시 `isl1-1`~`isl1-5` = 시트 왼쪽부터).
+- 방법: 시트에서 친구·모습별 참조를 오려(`friend-sheets/crops.py`) Codex 로 몸짓 다섯(쉬기 · 인사 · 기쁨 · 말하기 · 놀람) 3x2 투명 시트(`gen.py`) → 오려 640² webp, 모습마다 같은 배율 · 발 y=590(`cut.py`). 전달: `apps/web/public/kids/papercut/friend/isl1-N/{a|b}-{rest|greet|joy|talk|surprise}.webp` 50장(a=처음 · b=자란 뒤 · 경로는 이쪽 제안).
+- 다른 모델(Opus): 다섯 모두 같은 아이 · 크기 · 발 높이 통과. 알려진 캐릭터 연상 — isl1-4 붓 꼬리가 포켓몬 스메아글을 떠올림 → 붓 대신 물감 물방울 꼬리 끝으로 한 번 고침(처음=파랑 · 자란 뒤=무지개). 약한 연상: isl1-2(양털 얼굴) · isl1-3(해바라기 머리)은 시안 자체의 모양이라 그대로(설계 쪽 판단).
+- 같이 고침: isl1-5 자란 뒤의 먹물이 「?」로 읽혀 열린 물방울 · 곡선으로, isl1-3 처음의 기쁨 발 들림을 발 붙임으로.
+- 원본 시트 · 참조는 저장소 밖 `C:/vf-raw/friend-sheet` · `C:/vf-raw/friend-ref`(고치기 전 판은 `*.r0.png`). 다음: 콘텐츠 짝 → 섬 2~6 서른 · 이야기 쪽 요청 목록 → 섬 1 이야기부터.
+
+## 2026-12-29 (조율 01:15 묶음 2) — 친구 낱장 29명(친구 서른 가운데 Ren 빼고)
+- 짝: 방법-관리 가지 `PLAY_WORD_FRIENDS_ROSTER.json` 의 `friends[].art`(시트 · 자리 · 첫/자란 모습)를 `friend-sheets/roster-art.json` 으로 옮겨 이름(소문자) 기준으로 그렸다. 전달 `apps/web/public/kids/papercut/friend/<이름>/{a|b}-{rest|greet|joy|talk|surprise}.webp` 29×10=290장(640² 투명 · 모습마다 같은 배율 · 발 y=590). a=처음 · b=자란 뒤.
+- 섬 결 줄이기(`redraw_for_island`)는 프롬프트로: dov fen mub nok zig 단순하게 · rok 세일러 모자와 파란 리본 뺌. 첫 묶음의 `isl1-1/2/5` 는 `pip/tug/tav` 로 이름만 바꿈(git mv), `isl1-3`(해바라기 병아리) · `isl1-4`(붓꼬리 영원)은 명단에 없어 안 쓰는 채로 둠.
+- 다른 모델(Opus 4): 29명 가운데 23명 통과. 탈락 → 한 번 고침: fen · wim(기쁨 · 놀람에서 뛰거나 일어섬 → 발 붙임) · lum(다섯 몸짓이 비슷함 → 손 · 날개로 구별) · tob(자란 뒤가 작음) · vox(처음 기쁨이 작음) · lod(증기가 「?」→ 풀어짐). 시트가 붙거나 빈 칸이었던 mip b · nok b · wem b · wim a 는 한 번 다시.
+- 알려진 캐릭터 연상: 센 것 없음. 약한 것 — teb(조개: 포켓몬 셸더 · 클램퍼), mub a(포켓몬 꿀벌 계열), fub(포켓몬 데덴네 계열), mip(시나모롤 결), hev(우산 카피바라 · 토토로 우산) — 시안 자체의 모양이라 그림은 그대로, 설계 쪽 판단.
+- 남음: Ren(닮음 고친 참조가 나온 뒤). vox b 기쁨은 몸이 조금 기운 채(허용). 원본 시트 · 참조 `C:/vf-raw/friend-sheet` · `friend-ref`. 다음: 쪽 그림 다시 그리기 목록(섬 1 이야기부터).
+
+## 2026-12-29 (조율 01:15 묶음 3 · 06:50 2번) — 섬 1 이야기 쪽 애니 결 다시: 52권 268쪽
+- 목록: 콘텐츠 `PLAY_WORD_FRIENDS_PAGE_REDRAW.json` 섬 1 의 `redraw=yes` 268쪽(52권). 친구 낱장의 참조(`friend-ref/<이름>-a.png`) + 옛 종이 쪽(구도만 참고)으로 `story-anime/gen.py`(밝은 애니 결 · 또렷한 선 · 단계 음영 · 글자 없음 · 사람은 동물로).
+- 전달: `apps/web/public/kids/papercut/story-anime/<source_id>/p<N>.webp`(1536×1024 q82, 24MB). 옛 종이 결 쪽은 그대로(새 그림은 다른 폴더 · 경로는 이쪽 제안). 원본 png 는 저장소 밖 `C:/vf-raw/story-anime/`(고치기 전 판 `*.r0.png`).
+- 다른 모델(Opus 4): 52권 가운데 46권 통과. 탈락 7쪽 한 번씩 고침 — 가족 역할 쪽(my-family p3·p4, unitfit my-family p1·p2, together-review p2, warm-cold p6, family-trip p3)에서 엄마·아빠·형·누나가 핍과 똑같은 차림이라 구별이 안 됨/종이 토끼로 바뀜 → 같은 종류에 옷·장식(보라 원피스 · 콧수염 조끼 · 분홍 리본)으로 구별. 고친 뒤 눈으로 확인 통과.
+- 보류: colors p7 「Pip is pink」 는 문장대로 분홍(허용). outside-review p6 「I am cold」 가 맑은 햇빛(약함 · 낱장 문장 쪽 문제라 그대로).
+- 알려진 캐릭터 연상: 센 것 없음(핍은 일반 마스코트 결 · mip 는 약한 부드러움). 글자 · 누를 곳 · 사람 얼굴 없음.
+- 다음: 섬 2 · 3 이야기 쪽 · Rok/Ren 닮음 고침 · 섬 1 낱말 그림 견본 20장.
+
+## 2026-12-29 (조율 06:50 2번) — 섬 2 · 3 이야기 쪽 애니 결 다시: 52권 314쪽
+- 목록: 콘텐츠 `PLAY_WORD_FRIENDS_PAGE_REDRAW.json` 섬 2(26권 152쪽) · 섬 3(26권 162쪽) `redraw=yes`. 방법 · 폴더 · 원본 위치는 섬 1과 같음(`papercut/story-anime/<source_id>/pN.webp`). 섬 1 의 빠졌던 curriculum-animals 6쪽도 함께 전달(총 섬 1~3 = 744쪽).
+- 다른 모델(Opus 4): 52권 가운데 35권 통과. 탈락 23쪽 한 번씩 고침(`fixes.json`): 가족·역할 인물이 쪽마다 다른 동물이 됨(엄마 · 아빠 · 이모 · 아저씨 · 아줌마 → 같은 쪽 한 장을 참조로 줘(`REFPAGE=n;` 지원 추가) 같은 모습으로), 글자가 그림 안에 쓰임 2쪽, 장면 어긋남(바위가 양말 · 달걀 · 케이크 · 소녀), 로봇 · 두 소년 구별, Nok 빠짐.
+- 고친 뒤 눈으로 23쪽 확인 — 대부분 통과. 남은 약함: l11-u6 p1·p6 의 아빠가 잎귀 없는 크림색(→ PLAY_LATER).
+- 알려진 캐릭터 연상 · 글자 · 누를 곳 · 사람 얼굴: 없음.
+- 다음: 섬 4~6 은 D3 · 닮음 고침(Rok · Ren · 약한 다섯) · 섬 1 낱말 그림 견본 20장.
+
+## 2026-12-29 (조율 06:50 1번 · 3번) — 닮음 고침 6명 + Rok · 섬 1 낱말 그림 애니 견본 20장
+- 닮음 고침: 콘텐츠 닮음 칸의 방향대로 참조를 다시 그려(`friend-sheets/refix.py`) 낱장을 다시 그림 — mip(무지개를 배 → 꼬리 끝) · teb(얼굴을 조개 밖 위로) · mub(뾰족한 꼬리 · 잎 모양 날개) · fub(방울을 귀 → 꼬리 · 목, 귀는 둥근 맨귀) · ren(눈표범 점무늬 · 은회색 · 둥근 귀 · 머리 깃 없음) · hev. Rok 은 앞서 모자 · 리본을 뺀 낱장 그대로 두고 다른 모델로 확인. 전달 폴더 `papercut/friend/<이름>/`(ren 새로, 나머지는 덮어씀 · 29→30명).
+- 다른 모델(Opus): 6명 + Rok 7명 가운데 hev 만 탈락 — 잎 우산이 토토로 장면을 떠올림 → 우산을 아예 빼고 노란 비 모자 · 파란 물뿌리개로 한 번 고침 → 통과(연상 없음). mip · teb · mub · fub · ren · rok 모두 통과(연상 없음; mip 는 구름 날개새 결이 아주 약하게).
+- Ren 낱장이 생겨 이야기 쪽 Ren 이 필요한 쪽은 전부 섬 6(183쪽)이라 D3 몫 — 이쪽은 손대지 않음.
+- 낱말 그림 견본 20장(섬 1: cat cake bird book car cup bag bed bread cow dog egg fish hat horse moon shoe star sun tree): 옛 종이 결 그림을 뜻 참고로 투명 바탕 애니 결로 다시(`words-anime/gen.py`), 384² webp → `papercut/words-anime/<낱말>.webp`(옛 `papercut/words` 는 그대로). Opus 20/20 통과(글자 · 연상 없음). 견본 비교판 `C:/vf-raw/words-anime/_cmp.jpg`(저장소 밖). 전체 76장을 바꿀지는 견본을 보고 결정.
+- 원본 png 는 저장소 밖 `C:/vf-raw/`(friend-ref · friend-sheet · words-anime; 고치기 전 판 `*.r1.png` · `*.r2.png`).

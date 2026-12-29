@@ -13,6 +13,7 @@ import { boardTo, frameData, onPart, PARTS_DRAWN, seatOf, stageScale, type Body,
 import { buildJoints, type RigData } from './joints'
 import { frameOf, layeredOf } from './layered-art'
 import { meshBody, type MeshBody } from './mesh-body'
+import { isPosed, poseBody } from './pose-body'
 
 export type { RigData } from './joints'
 export type Side = 'l' | 'r'
@@ -75,6 +76,8 @@ export type PipRig = {
   board: (x: number, y: number) => P
   /** 땅에 앉을 때 내려가는 만큼 */
   seat: () => number
+  /** 지금 하려는 자세의 이름(listen · read · curious …). 자세 그림을 넘기는 주인공만 듣는다. reset 이 지운다 */
+  act: (name: string | null) => /** 그 자세 그림이 있다 */ boolean
   /** 그물 살을 입고 있으면 그 살(층 그림을 받은 주인공). 아니면 null */
   skin: () => MeshBody | null
 }
@@ -116,7 +119,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     const joint = (n: string): readonly number[] => S?.joint[n] ?? data.parts[n].joint
     if (S) { for (const n of [...PARTS_DRAWN, 'head', 'tail']) { const d = data.parts[n], up = d.parent ? S.joint[d.parent] : [PIP_AT.middle, 1800], me = S.joint[n]; rest[n] = { ...rest[n], x: me[0] - up[0], y: me[1] - up[1], z: /lower/.test(n) ? -1 : rest[n].z } } rest.head.s = S.head }
     // 층 그림을 받은 주인공: 조각은 모두 감추고 같은 관절에 그물 살을 입힌다
-    if (art && sheet) { for (const n of ['l', 'r']) { rest[`leg-upper-${n}`].z = -4; rest[`arm-lower-${n}`].z = rest[`leg-lower-${n}`].z = 0.5 } rest.head.z = 9; skin = meshBody(PIXI, art, sheet, { root: made.root, view, joint: n => joints[n], base: n => data.parts[n].joint, body, still }) }
+    if (art && sheet) { for (const n of ['l', 'r']) { rest[`leg-upper-${n}`].z = -4; rest[`arm-lower-${n}`].z = rest[`leg-lower-${n}`].z = 0.5 } rest.head.z = 9; skin = isPosed(art) ? poseBody(PIXI, art, sheet, { root: made.root, view, joint: n => joints[n], body, still, seat: () => (seatOf(body) * sized) / made.root.scale.x, rest: n => rest[n] }) : meshBody(PIXI, art, sheet, { root: made.root, view, joint: n => joints[n], base: n => data.parts[n].joint, body, still }) }
     if (C && sheet) {
       const cut = (n: string) => { const f = C.frames[n]; return new PIXI.Texture({ source: sheet.source, frame: new PIXI.Rectangle(f.x, f.y, f.w, f.h) }) }
       const paint = (n: string, at: readonly number[]) => { const f = C.frames[n], s = new PIXI.Sprite(cut(n)); s.anchor.set(0.5); s.scale.set(1 / data.scale); s.position.set(f.cx - at[0], f.cy - at[1]); s.label = 'own'; return s }
@@ -136,7 +139,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     rig.worn.refit(); rig.craft?.refit(); hats(); cloaks()
   }
   const become = async (to: Who) => {
-    const my = ++asked; if (to === now) return; if (to === 'pip' && !layeredOf(to)) { dress('pip'); return }
+    const my = ++asked; if (to === now && (skin || !layeredOf(to))) return; /* 핍도 새 그림을 받을 수 있다: 그림이 늦게 오면 그때 입는다 */ if (to === 'pip' && !layeredOf(to)) { dress('pip'); return }
     const url = artSheet(to)!, t = PIXI.Assets.get<Texture>(url) ?? (await PIXI.Assets.load<Texture>(url)); if (!gone && !view.destroyed && my === asked) dress(to, t)
   }
   // ── 얼굴: 눈 넷 · 입 셋 · 눈썹 둘. 장면이 부르는 eyes · mouth 만으로도 눈썹이 따라온다 ──
@@ -179,8 +182,8 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     view, joint: n => joints[n], worn, craft: wearCraft(PIXI, { view, joint: n => joints[n], stage: () => group, body: () => body, who: () => now, hat, worn, skin: () => skin, data }, k => { sized = k; made.root.scale.set(stageScale(body) * k) }, dressed), stage: () => group, who: () => now, become,
     spot(x, y) { const k = view.scale.y; if (!frameData(body)) return { x: (x - PIP_AT.middle) * k, y: (y - 1760) * k }; const b = rig.board(x, y); return { x: b.x * k, y: b.y * k } },
     board(x, y) { const [bx, by] = boardTo(body, x, y), k = made.root.scale.x; return { x: (bx - PIP_AT.middle) * k, y: (by - 1800) * k } },
-    seat: () => seatOf(body) * sized, skin: () => skin,
-    reset() { lag(); rig.worn.sway(); rig.craft.sway(); carry(); made.reset(); Object.assign(mood, { open: true, dx: 0, dy: 0, size: 1, mouth: 'mouthSmile', flip: false, lift: null, tilt: 0, eyes: null, turn: 0, look: null, skew: 0 }); show(); if (extra.size || skin) cloaks(); rig.openHand('l', false); rig.openHand('r', false); rig.tuck(1) },
+    act: n => skin?.act?.(n) ?? false, seat: () => seatOf(body) * sized, skin: () => skin,
+    reset() { lag(); rig.worn.sway(); rig.craft.sway(); carry(); made.reset(); Object.assign(mood, { open: true, dx: 0, dy: 0, size: 1, mouth: 'mouthSmile', flip: false, lift: null, tilt: 0, eyes: null, turn: 0, look: null, skew: 0 }); show(); if (extra.size || skin) cloaks(); rig.openHand('l', false); rig.openHand('r', false); rig.tuck(1); rig.act(null) },
     // 커질 때는 두 눈 사이를 축으로
     eyes(open, dx = 0, dy = 0, size = 1) { mood.open = open; mood.dx = dx; mood.dy = dy; mood.size = size; mood.eyes = null; mood.look = null; show() },
     mouth(m) { mood.mouth = m; mood.flip = false; show() },
@@ -216,7 +219,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     bare(on) { if (skin) { skin.wear(on || hatted, caped()); return } if (now === 'pip') joints.beanie.visible = !on; else { const k = extra.get('crest'); if (k) k.pin.visible = !on && !hatted } },
     tuck(v) { skin?.tuck(v); for (const n of ['cloak', 'wing-low-l', 'wing-low-r', 'coat-l', 'coat-r']) { const e = extra.get(n); if (e) e.pin.scale.y = v } },
     front(n, on) { joints[n].zIndex = on ? 50 : rest[n].z },
-    at(to, n, x, y) { const p = onPart(body, n, x, y); return to.toLocal({ x: p[0], y: p[1] }, joints[n]) },
+    at(to, n, x, y) { const own = n.startsWith('arm-lower-') ? skin?.handAt?.(n.endsWith('l') ? 'l' : 'r') : null; if (own) return to.toLocal(own, made.root); const p = onPart(body, n, x, y); return to.toLocal({ x: p[0], y: p[1] }, joints[n]) },
   }
   const url0 = artSheet(who)
   if (url0) { const have = PIXI.Assets.get<Texture>(url0); if (have) dress(who, have); else { made.root.visible = false; void become(who).catch(() => undefined).then(() => { if (!gone && !view.destroyed) made.root.visible = true }) } }

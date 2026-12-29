@@ -23,6 +23,8 @@ export type MeshBody = {
   /** 말로 지은 색을 윗옷에 물들인다. null 이면 벗는다 */ cloth: (color: number | null) => void
   /** 지금 자세로 살을 맞춘다(그리기 직전에 저절로 불린다) */ fit: () => void
   /** 그물의 점 수(측정) */ points: number
+  /** 자세 그림을 넘기는 길에서만: 장면이 뜻하는 자세(책 읽기처럼 관절만으로 알 수 없는 것) */ act?: (name: string | null) => boolean
+  /** 자세 그림을 넘기는 길에서만: 그 손이 그림에서 있는 자리(root 의 좌표). 손에 든 것 · 돋보기가 따라간다 */ handAt?: (s: Side) => { x: number; y: number } | null
   destroy: () => void
 }
 type Rig = { root: Container; view: Container; joint: (n: string) => Container; /** 단계 1 의 판에서 그 관절의 자리 */ base: (n: string) => readonly number[]; body: Body; still: boolean }
@@ -38,7 +40,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 export function meshBody(PIXI: SceneContext['PIXI'], art: LayeredArt, sheet: Texture, rig: Rig): MeshBody {
   const pin = (n: string): P2 => art.pins[n], S = frameData(rig.body), spotOf = (n: string): readonly number[] => S?.joint[n] ?? rig.base(n)
   let points = 0, awake = false, first = true, clock = 0, openFor = 0, shut = 0, bow = 0, bowV = 0, wasB = 0, hatted = false, caped = false, tucked = 1, chew = 1, dirty = true
-  const now: SkinMood = { open: true, happy: false, half: false, dx: 0, dy: 0, size: 1, mouth: 'smile', lift: 0, tilt: 0, skew: 0, turn: 0 }, eye = { x: 0, y: 0 }, was = { x: 0, y: 0, on: false }, shapes: Record<Side, string> = { l: 'hand-l', r: 'hand-r' }
+  const now: SkinMood = { open: true, happy: false, half: false, dx: 0, dy: 0, size: 1, mouth: 'smile', lift: 0, tilt: 0, skew: 0, turn: 0 }, eye = { x: 0, y: 0 }, lock = { x: 0, y: 0, vx: 0, vy: 0, a: 0 }, was = { x: 0, y: 0, on: false }, shapes: Record<Side, string> = { l: 'hand-l', r: 'hand-r' }
   let mouthWas = '', seen = ''
   type Skin = { name: string; mesh: Mesh; pos: Float32Array; /** 판 위의 처음 자리 */ rest: Float32Array; go: () => void }
   const skins: Skin[] = [], dyed: { mesh: Mesh; tex: Texture }[] = []
@@ -85,7 +87,9 @@ export function meshBody(PIXI: SceneContext['PIXI'], art: LayeredArt, sheet: Tex
   const K = art.skull, tall = ((K.bottom - K.top) / 2) * kh, midY = (K.top + K.bottom) / 2, [cx, cy] = headAt(K.mid, midY), half = (y: number) => { const f = clamp((y - K.top) / Math.max(1, K.bottom - K.top), 0, 1) * (K.half.length - 1), i = Math.min(K.half.length - 2, f | 0); return (K.half[i] + (K.half[i + 1] - K.half[i]) * (f - i)) * kh }, broad = Math.max(...K.half) * kh
   const yaw = () => 0.42 * now.turn, pitch = () => clamp(eye.y / 60, -0.24, 0.24), er = Math.hypot(pin('eye-edge')[0] - pin('eye-r')[0], pin('eye-edge')[1] - pin('eye-r')[1]) * kh, eyeAt = SIDES.map(s => headAt(...pin(`eye-${s}`)))
   // 머리 그림에 무늬(주둥이 · 볼)가 함께 그려져 있어도 눈 · 코 · 입과 같이 돈다. 테두리와 털끝은 그대로다
-  const skull = sew('head', J('head'), 0); if (skull) { const at = new Float32Array(skull.rest.length), hw = new Float32Array(skull.rest.length / 2); each(skull, (x, y, k) => { const p = headAt(x, y); at[k] = p[0]; at[k + 1] = p[1]; hw[k / 2] = half(y) }); skull.go = () => { const w = yaw(), q = pitch(); for (let k = 0; k < at.length; k += 2) { const p = turnFace(at[k] - cx, at[k + 1] - cy, hw[k / 2], tall, 0, w, q); skull.pos[k] = p[0] + cx + w * broad * 0.05; skull.pos[k + 1] = p[1] + cy + q * broad * 0.05 } } }
+  const skull = sew('head', J('head'), 0); if (skull) { const at = new Float32Array(skull.rest.length), hw = new Float32Array(skull.rest.length / 2); each(skull, (x, y, k) => { const p = headAt(x, y); at[k] = p[0]; at[k + 1] = p[1]; hw[k / 2] = half(y) }); const G = art.swing, sw = G ? new Float32Array(at.length / 2) : null
+    if (G && sw) each(skull, (x, y, k) => { const d = Math.hypot((x - G[0]) / G[2], (y - G[1]) / G[3]), v = clamp((d - 1) / 0.75, 0, 1), top = clamp((y - (G[1] - G[3] * 0.95)) / (G[3] * 0.5), 0, 1); sw[k / 2] = v * v * (3 - 2 * v) * top })
+    skull.go = () => { const w = yaw(), q = pitch(); for (let k = 0; k < at.length; k += 2) { const p = turnFace(at[k] - cx, at[k + 1] - cy, hw[k / 2], tall, 0, w, q); skull.pos[k] = p[0] + cx + w * broad * 0.05; skull.pos[k + 1] = p[1] + cy + q * broad * 0.05; if (sw) { const v = sw[k / 2]; skull.pos[k] += lock.x * v; skull.pos[k + 1] += lock.y * v + 0.12 * lock.x * v * Math.sign(at[k] - cx) } } } }
   const Z: Record<string, number> = { mask: 0.1, bangs: 1.65, 'mouth-smile': 1.4, 'mouth-open': 1.4, 'mouth-small': 1.4, 'mouth-sad': 1.4, nose: 1.6, 'eyes-open': 1.5, 'eyes-closed': 1.5, 'eyes-happy': 1.5, 'brow-l': 1.7, 'brow-r': 1.7, brim: 5 }
   for (const [name, flat] of Object.entries(FACE_DEPTH)) {
     const up = art.depth?.[name] ?? flat
@@ -117,6 +121,8 @@ export function meshBody(PIXI: SceneContext['PIXI'], art: LayeredArt, sheet: Tex
   const flutter = (go: boolean) => {
     const mb = local(J('body')), mh = times(mb, local(J('head'))), mv = local(rig.view), mr = local(rig.root), out = back(times([mv[0], mv[1], mv[2], mv[3], 0, 0], [mr[0], mr[1], mr[2], mr[3], 0, 0])), mx = was.on ? clamp(rig.view.x - was.x, -60, 60) : 0, my = was.on ? clamp(rig.view.y - was.y, -60, 60) : 0, moved = put(out, mx, my)
     if (go) { was.x = rig.view.x; was.y = rig.view.y; was.on = true }
+    // 머리털 끝: 고개가 돌고 몸이 옮은 만큼 늦게 온다
+    if (go && art.swing) { const a = Math.atan2(mh[1], mh[0]), da = first ? 0 : clamp(a - lock.a, -0.2, 0.2), h = Math.hypot(mh[0], mh[1]) || 1; lock.a = a; if (first || rig.still) { lock.x = lock.y = lock.vx = lock.vy = 0 } else { lock.vx += (-lock.x * 120 - lock.vx * 9) * DT - (moved.x / h) * 9 + da * 2600; lock.vy += (-lock.y * 150 - lock.vy * 10) * DT - (moved.y / h) * 9; lock.x = clamp(lock.x + lock.vx * DT, -46, 46); lock.y = clamp(lock.y + lock.vy * DT, -40, 40) } }
     for (const t of strands) {
       const m = t.d.on === 'head' ? mh : mb, k = Math.hypot(m[0], m[1]), inHead = t.d.on === 'head', w = inHead ? yaw() : 0, x = inHead ? cx + (t.r.x - cx) * (1 - 0.16 * Math.abs(now.turn)) + (t.d.z < 0 ? -1 : 0.4) * Math.sin(w) * broad * 0.26 : t.r.x + bow * 0.3, root = put(m, x, t.r.y), extra = t.d.with ? J(t.d.with).rotation : 0, a = t.r.a + extra, held = Math.atan2(m[1] * Math.cos(a) + m[3] * Math.sin(a), m[0] * Math.cos(a) + m[2] * Math.sin(a)), dir = t.d.hang ? held + wrap(t.r.a - Math.atan2(mv[1], mv[0]) - held) * t.d.hang : held, long = t.d.cape || t.d.soft > 0.8 ? k * tucked : k
       if (first || rig.still) t.sim.settle(root.x, root.y, dir, long); else if (go) { t.sim.carry(moved.x, moved.y); t.sim.step(root.x, root.y, dir + (rig.still ? 0 : 0.03 * Math.sin(clock * 1.7 + t.r.x)), DT, long) }
@@ -136,7 +142,7 @@ export function meshBody(PIXI: SceneContext['PIXI'], art: LayeredArt, sheet: Tex
     const snap = first || rig.still; openFor = now.open && !now.happy ? openFor + (go ? DT : 0) : 0; const own = !rig.still && openFor > 5.2 ? Math.min(1, (openFor - 5.2) / 0.08) * (openFor < 5.34 ? 1 : 0) : 0; if (openFor > 5.42) openFor = 0
     const wantShut = !now.open || now.happy ? 1 : own; shut = snap ? wantShut : shut + clamp(wantShut - shut, -0.26, 0.3); const ex = now.dx * 1.1 + 6 * now.turn, ey = now.dy * 1.1; eye.x = snap ? ex : eye.x + (ex - eye.x) * 0.34; eye.y = snap ? ey : eye.y + (ey - eye.y) * 0.34
     // 얼굴은 무언가 바뀐 때만 다시 셈한다
-    const mark = `${(eye.x * 4) | 0},${(eye.y * 4) | 0},${(shut * 20) | 0},${now.turn.toFixed(3)},${now.size},${now.lift},${now.tilt},${now.skew},${now.half},${now.mouth},${(chew * 30) | 0}`, moved = mark !== seen; seen = mark
+    const mark = `${(eye.x * 4) | 0},${(eye.y * 4) | 0},${(shut * 20) | 0},${now.turn.toFixed(3)},${now.size},${now.lift},${now.tilt},${now.skew},${now.half},${now.mouth},${(chew * 30) | 0},${(lock.x * 3) | 0},${(lock.y * 3) | 0}`, moved = mark !== seen; seen = mark
     const closed = shut > 0.8, eyesUse = closed ? layerFor(art, now.happy ? 'eyes-happy' : 'eyes-closed') : 'eyes-open', mouthUse = now.mouth && layerFor(art, `mouth-${now.mouth}`); if (mouthUse !== mouthWas) { mouthWas = mouthUse ?? ''; chew = snap ? 1 : 0.55 } chew = snap ? 1 : chew + (1 - chew) * 0.34
     for (const s of skins) { if (s.name.startsWith('eyes-')) s.mesh.visible = s.name === eyesUse; if (s.name.startsWith('mouth-')) s.mesh.visible = s.name === mouthUse }
     for (const s of SIDES) { const n = layerFor(art, shapes[s]); for (const h of hands[s]) h.mesh.visible = h.name === n }

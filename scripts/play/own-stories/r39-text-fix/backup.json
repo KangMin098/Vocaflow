@@ -1,0 +1,1082 @@
+{
+ "book": {
+  "id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+  "source": "manual",
+  "source_id": "own-unitfit2-i2-l06-u1",
+  "source_url": null,
+  "source_fetched_at": null,
+  "title": "The Sea and the Snow",
+  "author": "Vocaflow",
+  "author_birth_year": null,
+  "author_death_year": null,
+  "language": "en",
+  "original_publish_year": null,
+  "license": "Vocaflow original (own work)",
+  "copyright_safe_in_kr": false,
+  "cefr_level": null,
+  "cefr_confidence": null,
+  "word_count": 75,
+  "chapter_count": null,
+  "reading_minutes": null,
+  "cover_from": null,
+  "cover_to": null,
+  "category_tags": [],
+  "recommended_order": 100,
+  "search_vector": "'sea':2A 'snow':5A 'vocaflow':6B",
+  "status": "ready",
+  "status_message": null,
+  "llm_cost_usd": 0,
+  "published_at": null,
+  "created_at": "2026-12-23T20:07:28.797538+00:00",
+  "updated_at": "2026-12-23T23:25:10.752499+00:00",
+  "book_vrl_score": null,
+  "book_v_level": null,
+  "lexile_measure": null,
+  "lexile_source": null,
+  "vrl_components": {},
+  "vrl_calculated_at": null,
+  "cefrj_level": null,
+  "cefrj_confidence": null,
+  "v_level_centroid_precise": null,
+  "cefr_band": null,
+  "flesch_kincaid_grade": null,
+  "flesch_reading_ease": null,
+  "readability_computed_at": null,
+  "curation_metadata": {
+   "own_story": {
+    "kind": "unit_fit",
+    "unit": "i2-l06-u1",
+    "round": "play-open-books-r11",
+    "review": {
+     "kind": "ai_review",
+     "round": 3,
+     "models": [
+      "claude-opus-5-5",
+      "GPT-6"
+     ],
+     "writer": "claude-opus-5-5"
+    },
+    "premeet": [],
+    "unit_no": 1,
+    "question": {
+     "answer": 1,
+     "choices": [
+      3,
+      6,
+      4
+     ],
+     "evidence": {
+      "basis": "text",
+      "quote": "Here is the snow. It is cold!",
+      "illustration": 6
+     },
+     "prompt_ko": "눈은 어느 그림에 있었나요?"
+    },
+    "story_id": "unit-fit2-i2-l06-u1",
+    "title_ko": "바다와 눈",
+    "first_course": 156,
+    "passed_file_sha256": "44b8857a948bc9b9d6593d583e13bcc36915294a3ef320beb0f7309ec2569fa9"
+   },
+   "play_usage": {
+    "aloud": {
+     "bands": [
+      "1-2"
+     ],
+     "reason": "열리는 책 11차 두 AI 일치(ai_review) — 운영 확정 아님",
+     "status": "draft"
+    },
+    "drafted_at": "2026-12-24T12:00:00.000Z",
+    "ai_agreement": {
+     "at": "2026-12-24T12:00:00.000Z",
+     "kind": "ai_review",
+     "judges": [
+      {
+       "at": "2026-12-23T15:00:00.000Z",
+       "model": "claude-opus-5-5"
+      },
+      {
+       "at": "2026-12-23T19:48:12.557Z",
+       "model": "GPT-6"
+      }
+     ],
+     "entries": {
+      "aloud": {
+       "bands": [
+        "1-2"
+       ]
+      }
+     },
+     "drafted_at": "2026-12-24T12:00:00.000Z"
+    }
+   }
+  },
+  "curation_meta_status": "pending",
+  "lexical_coverage": null,
+  "librivox_audio": null,
+  "cover_image_url": null,
+  "illustrations": [
+   {
+    "alt": "This is my son. He is happy!",
+    "idx": 0,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/1b67ceb838e80dbfd51d579ebfef495f38e53c760761efd90b62851e4900d6f2.webp",
+    "words": [
+     "son"
+    ],
+    "sha256": "1b67ceb838e80dbfd51d579ebfef495f38e53c760761efd90b62851e4900d6f2"
+   },
+   {
+    "alt": "I see the sky. The sky is blue.",
+    "idx": 1,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/fae906d81e320da17fb50a9a413c3d558694d0629b9cd5c43158d5620ea0ed7e.webp",
+    "words": [
+     "sky"
+    ],
+    "sha256": "fae906d81e320da17fb50a9a413c3d558694d0629b9cd5c43158d5620ea0ed7e"
+   },
+   {
+    "alt": "I see the sea. It is big and blue.",
+    "idx": 2,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/8ad5823fc40083f1929c7cd2aaabd71aded43b1f1755ea659a2d6c5d501c5786.webp",
+    "words": [
+     "sea"
+    ],
+    "sha256": "8ad5823fc40083f1929c7cd2aaabd71aded43b1f1755ea659a2d6c5d501c5786"
+   },
+   {
+    "alt": "Here is the sand. It is yellow.",
+    "idx": 3,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/4d644afc200efc776b05c8d0276dec2158d152d5076891bd444a288155116c31.webp",
+    "words": [
+     "sand"
+    ],
+    "sha256": "4d644afc200efc776b05c8d0276dec2158d152d5076891bd444a288155116c31"
+   },
+   {
+    "alt": "I see a salad and a spoon.",
+    "idx": 4,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/6e7b7b1832d31149571e4d59dff61f1e0f5c2c800fe893a310d28d3b44ceda4a.webp",
+    "words": [
+     "salad",
+     "spoon"
+    ],
+    "sha256": "6e7b7b1832d31149571e4d59dff61f1e0f5c2c800fe893a310d28d3b44ceda4a"
+   },
+   {
+    "alt": "The salad is green and red. It is a big salad!",
+    "idx": 5,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/fac44994d0f475412d6e9569e6adc949bd2c943d33f7b905bf80b44ea5f025c7.webp",
+    "words": [
+     "salad"
+    ],
+    "sha256": "fac44994d0f475412d6e9569e6adc949bd2c943d33f7b905bf80b44ea5f025c7"
+   },
+   {
+    "alt": "Here is the snow. It is cold!",
+    "idx": 6,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/1f227ee0406ad3755fd17b19ae3642fdeeb1f18f60d707f89f7561de523e5c03.webp",
+    "words": [
+     "snow"
+    ],
+    "sha256": "1f227ee0406ad3755fd17b19ae3642fdeeb1f18f60d707f89f7561de523e5c03"
+   },
+   {
+    "alt": "Here are two skis. They are red and yellow.",
+    "idx": 7,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/eb2c398f6ea67911fb4b9b880d6d71ffc3992d3c2ea2b941581cc94c65676b93.webp",
+    "words": [
+     "ski"
+    ],
+    "sha256": "eb2c398f6ea67911fb4b9b880d6d71ffc3992d3c2ea2b941581cc94c65676b93"
+   },
+   {
+    "alt": "I see my son and the snow. He is happy!",
+    "idx": 8,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l06-u1/615e8c2f99c77034af6299afbf6f6d33d5ea52aa971e3c0399d56e892b2904af.webp",
+    "words": [
+     "son",
+     "snow"
+    ],
+    "sha256": "615e8c2f99c77034af6299afbf6f6d33d5ea52aa971e3c0399d56e892b2904af"
+   }
+  ],
+  "audio_url": null,
+  "is_picture_book": true,
+  "syntax_score": null,
+  "readable_from_v": null,
+  "comfortable_from_v": null,
+  "age_band": "kids",
+  "read_along_from_v": null,
+  "new_words_at_read_along": null
+ },
+ "bundles": [
+  {
+   "id": "b7d6e632-e82b-40bb-a6a6-648284e9c494",
+   "revision": 1,
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "카드에서 파란 것(하늘·바다)을 찾아 짚으며 blue 하고 말해요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "son",
+     "sky",
+     "sea",
+     "sand",
+     "snow",
+     "salad"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-2-units",
+     "kind": "theme",
+     "name": "Letter Island unit stories",
+     "order": 1,
+     "judged": []
+    },
+    "opening": {
+     "word": "sea",
+     "illustration": 2
+    },
+    "premeet": {
+     "met": [
+      "cold",
+      "happy",
+      "he",
+      "salad",
+      "sand",
+      "sea",
+      "skis",
+      "sky",
+      "snow",
+      "son",
+      "spoon",
+      "they",
+      "this"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/page-01-6e6e6e17a2b1.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "6e6e6e17a2b1f79d40ba482830de0db0569c63b0ca7979b439ca4a364b1ded83",
+      "seconds": 4.94,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       },
+       {
+        "start": 3.088,
+        "sentence": "p01s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/page-02-7e462ca58847.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "7e462ca58847a6a42616e4c54c387ed54e8b9a1129babc003530e3f92c1bbdc4",
+      "seconds": 4.86,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       },
+       {
+        "start": 2.635,
+        "sentence": "p02s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/page-03-695321da16cb.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "695321da16cb85b1a5e8c2ab10a5747e0cfcb0cb1c5bfd00d008f06601337097",
+      "seconds": 6.23,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       },
+       {
+        "start": 3.047,
+        "sentence": "p03s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/page-04-9c1551f2cccc.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "9c1551f2cccc2dad6bd6d9cd925611934c050048840f002ba4311cd3e1736628",
+      "seconds": 4.18,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       },
+       {
+        "start": 2.485,
+        "sentence": "p04s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/page-05-4263feda9ef1.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "4263feda9ef1cf650f5dfddee96645e2d92944fae3129124d095a18b913e54c1",
+      "seconds": 3.77,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/page-06-b31c29b97a6f.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "b31c29b97a6fc62c94809078c276cba27797cd09bb190f9c1ac39a72f99b695e",
+      "seconds": 5.95,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       },
+       {
+        "start": 3.323,
+        "sentence": "p06s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 7,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/page-07-4b96fb1a9a3d.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "4b96fb1a9a3d0d8951d3283359eda3007de1405f06f29a34311f4970d7e27c54",
+      "seconds": 4.37,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p07s1"
+       },
+       {
+        "start": 2.271,
+        "sentence": "p07s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 8,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/page-08-71c6f35a2ed0.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "71c6f35a2ed0f6cb7b7d8f0f532abf985ee956c8002a30f217e861899b7308e8",
+      "seconds": 5.9,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p08s1"
+       },
+       {
+        "start": 3.283,
+        "sentence": "p08s2"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       3,
+       2
+      ],
+      "prompt_ko": "차가운 눈은 어느 그림에 있나요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       7
+      ],
+      "prompt_ko": "샐러드와 숟가락은 어느 그림에 있나요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       5,
+       7,
+       1
+      ],
+      "prompt_ko": "스키 두 개는 어느 그림에 있나요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "The sea is big and blue.",
+     "question_ko": "바다는 어때요?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "This is my son. He is happy!",
+      "words": [
+       "this",
+       "is",
+       "my",
+       "son",
+       "he",
+       "happy"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I see the sky. The sky is blue.",
+      "words": [
+       "i",
+       "see",
+       "the",
+       "sky",
+       "is",
+       "blue"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "I see the sea. It is big and blue.",
+      "words": [
+       "i",
+       "see",
+       "the",
+       "sea",
+       "it",
+       "is",
+       "big",
+       "and",
+       "blue"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Here is the sand. It is yellow.",
+      "words": [
+       "here",
+       "is",
+       "the",
+       "sand",
+       "it",
+       "yellow"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "I see a salad and a spoon.",
+      "words": [
+       "i",
+       "see",
+       "a",
+       "salad",
+       "and",
+       "spoon"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "The salad is green and red. It is a big salad!",
+      "words": [
+       "the",
+       "salad",
+       "is",
+       "green",
+       "and",
+       "red",
+       "it",
+       "a",
+       "big"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "Here is the snow. It is cold!",
+      "words": [
+       "here",
+       "is",
+       "the",
+       "snow",
+       "it",
+       "cold"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "Here are two skis. They are red and yellow.",
+      "words": [
+       "here",
+       "are",
+       "two",
+       "skis",
+       "they",
+       "red",
+       "and",
+       "yellow"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "I see my son and the snow. He is happy!",
+      "words": [
+       "i",
+       "see",
+       "my",
+       "son",
+       "and",
+       "the",
+       "snow",
+       "he",
+       "is",
+       "happy"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        6,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is the snow. It is cold!",
+        "illustration": 6
+       },
+       "prompt_ko": "눈은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T15:00:00.000Z",
+       "sha": "86e5579f86cd1b641881ca528f4b238d7917fba91937b6ecb22a92f616a2fe4e",
+       "kind": "ai_review",
+       "note": "열리는 책 11차 3회차 질문 판정(question_ok)",
+       "actor": "claude-r11-unitfit-r3",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T19:48:12.557Z",
+       "sha": "86e5579f86cd1b641881ca528f4b238d7917fba91937b6ecb22a92f616a2fe4e",
+       "kind": "ai_review",
+       "note": "열리는 책 11차 3회차 질문 판정(question_ok)",
+       "actor": "codex-r11-unitfit-r3",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T15:00:00.000Z",
+       "sha": "e5ec564995d412262add543e0c757b20b27ec0531e820ec7ac4298ff35809326",
+       "kind": "ai_review",
+       "actor": "claude-r11-unitfit-r3",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T19:48:12.557Z",
+       "sha": "e5ec564995d412262add543e0c757b20b27ec0531e820ec7ac4298ff35809326",
+       "kind": "ai_review",
+       "actor": "codex-r11-unitfit-r3",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 75,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "The Sea and the Snow",
+      "flavor": "feelings",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+      "narrator": "warm",
+      "refrains": [
+       "p01s2"
+      ],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "This is my son.",
+        "speaker": "narrator",
+        "say_text": "This is my son."
+       },
+       {
+        "id": "p01s2",
+        "kind": "exclaim",
+        "page": 1,
+        "text": "He is happy!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "He is happy!"
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I see the sky.",
+        "speaker": "narrator",
+        "say_text": "I see the sky."
+       },
+       {
+        "id": "p02s2",
+        "kind": "statement",
+        "page": 2,
+        "text": "The sky is blue.",
+        "speaker": "narrator",
+        "say_text": "The sky is blue."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "I see the sea.",
+        "speaker": "narrator",
+        "say_text": "I see the sea."
+       },
+       {
+        "id": "p03s2",
+        "kind": "statement",
+        "page": 3,
+        "text": "It is big and blue.",
+        "speaker": "narrator",
+        "say_text": "It is big and blue."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "Here is the sand.",
+        "speaker": "narrator",
+        "say_text": "Here is the sand."
+       },
+       {
+        "id": "p04s2",
+        "kind": "statement",
+        "page": 4,
+        "text": "It is yellow.",
+        "speaker": "narrator",
+        "say_text": "It is yellow."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "I see a salad and a spoon.",
+        "speaker": "narrator",
+        "say_text": "I see a salad and a spoon."
+       },
+       {
+        "id": "p06s1",
+        "kind": "statement",
+        "page": 6,
+        "text": "The salad is green and red.",
+        "speaker": "narrator",
+        "say_text": "The salad is green and red."
+       },
+       {
+        "id": "p06s2",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "It is a big salad!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "It is a big salad!"
+       },
+       {
+        "id": "p07s1",
+        "kind": "statement",
+        "page": 7,
+        "text": "Here is the snow.",
+        "speaker": "narrator",
+        "say_text": "Here is the snow."
+       },
+       {
+        "id": "p07s2",
+        "kind": "exclaim",
+        "page": 7,
+        "text": "It is cold!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "It is cold!"
+       },
+       {
+        "id": "p08s1",
+        "kind": "statement",
+        "page": 8,
+        "text": "Here are two skis.",
+        "speaker": "narrator",
+        "say_text": "Here are two skis."
+       },
+       {
+        "id": "p08s2",
+        "kind": "statement",
+        "page": 8,
+        "text": "They are red and yellow.",
+        "speaker": "narrator",
+        "say_text": "They are red and yellow."
+       },
+       {
+        "id": "p09s1",
+        "kind": "statement",
+        "page": 9,
+        "text": "I see my son and the snow.",
+        "speaker": "narrator",
+        "say_text": "I see my son and the snow."
+       },
+       {
+        "id": "p09s2",
+        "kind": "exclaim",
+        "page": 9,
+        "text": "He is happy!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "He is happy!",
+        "refrain_of": "p01s2"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "This is my son.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/928b26347baa2a0586d479381ce444d7d574e9a065ab3d4ae923cfb7a550d7fb.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "928b26347baa2a0586d479381ce444d7d574e9a065ab3d4ae923cfb7a550d7fb",
+        "made_at": "2026-12-24",
+        "seconds": 2.74
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p01s2",
+       "page": 1,
+       "text": "He is happy!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/6c878ba51a17d95a68b2e7f5aac845a84adce6b4b6ef8f788da5913261b2e627.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "6c878ba51a17d95a68b2e7f5aac845a84adce6b4b6ef8f788da5913261b2e627",
+        "made_at": "2026-12-24",
+        "seconds": 1.86
+       },
+       "start": 3.088,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I see the sky.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/b13631f4c62f4fea737dc6105f15a7d461b7f03cd924c5d70b8b09761e55091b.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b13631f4c62f4fea737dc6105f15a7d461b7f03cd924c5d70b8b09761e55091b",
+        "made_at": "2026-12-24",
+        "seconds": 2.29
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s2",
+       "page": 2,
+       "text": "The sky is blue.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/b445d6a515e4d43666c941d1a8c73f10335fcbbf90e9cefb036558848fee06c0.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b445d6a515e4d43666c941d1a8c73f10335fcbbf90e9cefb036558848fee06c0",
+        "made_at": "2026-12-24",
+        "seconds": 2.23
+       },
+       "start": 2.635,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "I see the sea.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/820749a610d85a6c6c27cffcd5b0b01861a37b459db02cc8d40b1ab495cee210.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "820749a610d85a6c6c27cffcd5b0b01861a37b459db02cc8d40b1ab495cee210",
+        "made_at": "2026-12-24",
+        "seconds": 2.7
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s2",
+       "page": 3,
+       "text": "It is big and blue.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/917adbe313dbb07fdcbcdd991b439c2ea49a6bb1a2bb2e649dc8b297b95adeb3.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "917adbe313dbb07fdcbcdd991b439c2ea49a6bb1a2bb2e649dc8b297b95adeb3",
+        "made_at": "2026-12-24",
+        "seconds": 3.18
+       },
+       "start": 3.047,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Here is the sand.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/e6f016c79ac2d3532d84358c524023af1d4b4466c6d811f797bac7f5ca783f6c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "e6f016c79ac2d3532d84358c524023af1d4b4466c6d811f797bac7f5ca783f6c",
+        "made_at": "2026-12-24",
+        "seconds": 2.14
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s2",
+       "page": 4,
+       "text": "It is yellow.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/9903d8ab5029512d28049e05f2030b831c9e6ad634f80586abfb17ffa51ba00c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "9903d8ab5029512d28049e05f2030b831c9e6ad634f80586abfb17ffa51ba00c",
+        "made_at": "2026-12-24",
+        "seconds": 1.7
+       },
+       "start": 2.485,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "I see a salad and a spoon.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/4263feda9ef1cf650f5dfddee96645e2d92944fae3129124d095a18b913e54c1.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "4263feda9ef1cf650f5dfddee96645e2d92944fae3129124d095a18b913e54c1",
+        "made_at": "2026-12-24",
+        "seconds": 3.77
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "The salad is green and red.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/27efb4177802002c4e0d6fd274d18162b593190bffaa192cfea122c812b6d75d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "27efb4177802002c4e0d6fd274d18162b593190bffaa192cfea122c812b6d75d",
+        "made_at": "2026-12-24",
+        "seconds": 2.97
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s2",
+       "page": 6,
+       "text": "It is a big salad!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/de0f2c433ca954669c7a1125e8daa8a22acfae3b3f2dec31590566005331f536.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "de0f2c433ca954669c7a1125e8daa8a22acfae3b3f2dec31590566005331f536",
+        "made_at": "2026-12-24",
+        "seconds": 2.63
+       },
+       "start": 3.323,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "Here is the snow.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/7208fc936893b928c5d38405fedbb18567a7c9557ee1232c2de38deb889fc320.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "7208fc936893b928c5d38405fedbb18567a7c9557ee1232c2de38deb889fc320",
+        "made_at": "2026-12-24",
+        "seconds": 1.92
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s2",
+       "page": 7,
+       "text": "It is cold!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/207a5fed1ca1bbe17e7dba3c31235e707b9a9ef4c3aadca85ad9dd2e40b044cb.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "207a5fed1ca1bbe17e7dba3c31235e707b9a9ef4c3aadca85ad9dd2e40b044cb",
+        "made_at": "2026-12-24",
+        "seconds": 2.11
+       },
+       "start": 2.271,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s1",
+       "page": 8,
+       "text": "Here are two skis.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/2d52998ff4816d1983eef54dc49c6726a5d1e3ee4a293a40035935adeef99468.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "2d52998ff4816d1983eef54dc49c6726a5d1e3ee4a293a40035935adeef99468",
+        "made_at": "2026-12-24",
+        "seconds": 2.93
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s2",
+       "page": 8,
+       "text": "They are red and yellow.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/bb7af5e54b64b0a70a46f80d89011cf91d46f11d52cd332ff4988387659f670d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "bb7af5e54b64b0a70a46f80d89011cf91d46f11d52cd332ff4988387659f670d",
+        "made_at": "2026-12-24",
+        "seconds": 2.61
+       },
+       "start": 3.283,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s1",
+       "page": 9,
+       "text": "I see my son and the snow.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/f67ba283697b5d0ddd7113a7724b1f6de44a053206532ea4d45551aa49982907.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "f67ba283697b5d0ddd7113a7724b1f6de44a053206532ea4d45551aa49982907",
+        "made_at": "2026-12-24",
+        "seconds": 3.35
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s2",
+       "page": 9,
+       "text": "He is happy!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/746b9ae3-60fe-467c-9dc8-160f12c363c7/clear/6c878ba51a17d95a68b2e7f5aac845a84adce6b4b6ef8f788da5913261b2e627.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "6c878ba51a17d95a68b2e7f5aac845a84adce6b4b6ef8f788da5913261b2e627",
+        "made_at": "2026-12-24",
+        "seconds": 1.86
+       },
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "창밖 하늘을 보고 무슨 색인지 영어로 말해 보기",
+    "word_count_basis": {
+     "pages": 9,
+     "counts": [
+      75,
+      75
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-24T12:00:00.000Z"
+    }
+   }
+  }
+ ]
+}

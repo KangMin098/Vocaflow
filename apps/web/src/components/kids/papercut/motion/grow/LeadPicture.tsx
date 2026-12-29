@@ -5,6 +5,7 @@
 import { leadName } from '@/lib/play-world/friends/hero-looks'
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { craftNow, watchCraft } from '../craft/craft-state'
+import { HERO_POSES, newPoseUrl, type HeroPose } from '../cast/hero-pose'
 import { type Who } from './cast'
 import { growthNow, leadNow, watchGrowth, wornKeepsakes } from './growth'
 import { LEAD_H, LEAD_W, leadPicture } from './lead-picture'
@@ -14,16 +15,16 @@ import type { Stance } from './stances'
 const craftKey = () => JSON.stringify(craftNow().look), growthKey = () => JSON.stringify(growthNow())
 export function LeadPicture({ pose = 'idle', who, alt, className, style }: { pose?: Stance; /** 곁 친구처럼 정해진 아이. 없으면 「나」 */ who?: Who; /** 없으면 이름 */ alt?: string; className?: string; style?: CSSProperties }) {
   const craft = useSyncExternalStore(watchCraft, craftKey, () => '{"things":[]}'), growth = useSyncExternalStore(watchGrowth, growthKey, () => ''), lead = growth ? leadNow() : 'pip', me = who ?? lead, dressed = me === lead
-  const plain = me === 'pip' && (!dressed || craft === '{"things":[]}') && pose !== 'sit', [url, setUrl] = useState<string | null | undefined>(undefined)
+  const fresh = newPoseUrl(me, (HERO_POSES as readonly string[]).includes(pose) || pose === 'sit' ? (pose as HeroPose) : 'idle'), plain = me === 'pip' && (!dressed || craft === '{"things":[]}') && pose !== 'sit', [url, setUrl] = useState<string | null | undefined>(undefined)
   useEffect(() => {
-    if (plain) return
+    if (plain || fresh) return
     let live = true; void leadPicture(me, pose, dressed, `${craft}|${dressed ? wornKeepsakes(growthNow().islandsDone).join() : ''}`).then(u => { if (live) setUrl(u) }); return () => { live = false }
-  }, [craft, dressed, growth, me, plain, pose])
-  const still = `/kids/papercut/pip-pose-${pose === 'sit' ? 'idle' : pose}.webp`, src = plain || url === null ? still : url, name = alt ?? leadName(me)
+  }, [craft, dressed, fresh, growth, me, plain, pose])
+  const still = `/kids/papercut/pip-pose-${pose === 'sit' ? 'idle' : pose}.webp`, src = fresh ? fresh : plain || url === null ? still : url, name = alt ?? leadName(me)
   return <span className={className} data-lead={me} style={{ position: 'relative', display: 'inline-block', ...style }}>
-    {plain && dressed && <PipGear pose={pose} layer="back" />}
+    {plain && !fresh && dressed && <PipGear pose={pose} layer="back" />}
     {/* eslint-disable-next-line @next/next/no-img-element -- 이 기기에서 구운 그림(data 주소)이라 다시 줄일 것이 없다 */}
     {src ? <img src={src} alt={name} draggable={false} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%' }} /> : <span aria-label={name} role="img" style={{ display: 'block', width: '100%', aspectRatio: `${LEAD_W} / ${LEAD_H}` }} />}
-    {plain && dressed && <PipGear pose={pose} layer="front" />}
+    {plain && !fresh && dressed && <PipGear pose={pose} layer="front" />}
   </span>
 }

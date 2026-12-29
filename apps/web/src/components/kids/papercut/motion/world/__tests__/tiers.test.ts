@@ -6,6 +6,9 @@ import { airNow, gradeOf, ISLE6_LIGHTS, setAir, soften, worldTier } from '../air
 import { grounded, groundMark, groundUrl, islandNow } from '../ground'
 import { TIMES, WEATHERS } from '../home-plan'
 import { seaArt } from '../sea-art'
+import { paperOnly } from '../../rig/__tests__/paper'
+
+paperOnly()
 
 const PUB = join(process.cwd(), 'public'), P = '/kids/papercut', SKY = `${P}/weather/sky-bg.webp`, FIELD = `${P}/weather/field.webp`, ROOM = `${P}/color/color-bg.webp`
 afterEach(() => { setGrowth({ islandsDone: 0, levelsDone: 0 }); setAir({}) })

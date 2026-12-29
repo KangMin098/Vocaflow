@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T14:49:27.370Z",
+ "made": "2026-12-28T16:38:30.740Z",
  "name": "teacher-tier1",
  "roles": [
   "teacher",
@@ -7,8 +7,8 @@
  ],
  "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
  "rows": 5090,
- "ready": 5075,
- "missing": 15,
+ "ready": 5079,
+ "missing": 11,
  "entries": [
   {
    "key": "count/1-18",
@@ -49451,6 +49451,25 @@
    }
   },
   {
+   "key": "word-island-words-too",
+   "app_paths": [
+    "/kids/media/word-island/words/too.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/marin/cd4f4b2ff56cb8dd1a70.wav",
+   "clip": "cd4f4b2ff56cb8dd1a70",
+   "role": "teacher",
+   "seconds": 0.93,
+   "text": "too",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "made": "2026-12-28",
+    "text_sha256": "94c05f1c45a1d1a913e041748ad9444083e9e398fc5719e02a4fc4874169a038",
+    "file_sha256": "3aca1b287e0744b7c60c9804b1ca251d422493fd937be8bf011425ce9668a624"
+   }
+  },
+  {
    "key": "word-island-words-towel",
    "app_paths": [
     "/kids/media/word-island/words/towel.wav",
@@ -49933,6 +49952,25 @@
    }
   },
   {
+   "key": "word-island-words-you_ll",
+   "app_paths": [
+    "/kids/media/word-island/words/you_ll.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/marin/a66cb9366e61ba95d395.wav",
+   "clip": "a66cb9366e61ba95d395",
+   "role": "teacher",
+   "seconds": 0.99,
+   "text": "you'll",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "made": "2026-12-28",
+    "text_sha256": "ac4edf18ae2fdd7ce6dceb0c4b6c692c1023675829adca056ddfa3fdcfa6e861",
+    "file_sha256": "c22dd7c61b4f19c7cd0e9d94dff68b59c6ac3bb669bbc9ef41f1dcc096058e91"
+   }
+  },
+  {
    "key": "word-island-words-zebra",
    "app_paths": [
     "/kids/media/word-island/words/zebra.wav",
@@ -50150,6 +50188,26 @@
     "made": "2026-12-28",
     "text_sha256": "d65620743e765b499b98679dd86129147db886b57c01ce533faba291a414ef51",
     "file_sha256": "1e01bb19c2ec4df1c6bfa4d68856db5a8ef5bd0b8af561de785a31a58b8b66e8"
+   }
+  },
+  {
+   "key": "word/carry",
+   "app_paths": [
+    "/kids/media/voice-g1/word/carry.wav",
+    "/kids/media/word-island/words/carry.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/marin/b0145268fb5e32f77e82.wav",
+   "clip": "b0145268fb5e32f77e82",
+   "role": "teacher",
+   "seconds": 1.04,
+   "text": "carry",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "made": "2026-12-28",
+    "text_sha256": "6ef49cacb4c39f8fe29c3573df5bf9b82e8bc61270396824a830717c038583ec",
+    "file_sha256": "b816e0966a315ea69e7c9424de0112472f952bba7acd5d01109b411c51b40c96"
    }
   },
   {
@@ -62444,6 +62502,25 @@
     "made": "2026-12-28",
     "text_sha256": "bcde0a3fb8cb458509bd2878b630e8189ace1008bf684a3d776a90ce703ae07a",
     "file_sha256": "e7d80e851735a46fc7ff0ffd29aa7a2234d856d2b7a7a903fee8b2324957e181"
+   }
+  },
+  {
+   "key": "sentence-island-pair-rat-thin",
+   "app_paths": [
+    "/kids/media/sentence-island/pair-rat-thin.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/marin/a1ed59390a6d421521bd.wav",
+   "clip": "a1ed59390a6d421521bd",
+   "role": "teacher",
+   "seconds": 2,
+   "text": "rat. thin.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "made": "2026-12-28",
+    "text_sha256": "7be5a8adf943d9a05ca499dfc64708dbf8e84d05c5de68ce1b9738307162a6dc",
+    "file_sha256": "1f80330abde30149ab99bbbe32ed390fea8f9b39a862ae973d6f2a4642997e85"
    }
   },
   {
@@ -82390,278 +82467,6 @@
    }
   },
   {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p01s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/aac039e8392da3ba9fc1.wav",
-   "clip": "aac039e8392da3ba9fc1",
-   "role": "tier1",
-   "seconds": 1.97,
-   "text": "This is my son.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "8219455a2a565fef4ac5eaf474e8c2403a77a2fe2f0157ca453e0f04217bb55a",
-    "file_sha256": "1cb9bb7dc7ae86f1f1762cc452b2955c179ea29774dbb76ea507adcfc91bab3f"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p01s2-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/3da86b0fcbf1d8a46d3c.wav",
-   "clip": "3da86b0fcbf1d8a46d3c",
-   "role": "tier1",
-   "seconds": 1.92,
-   "text": "He is happy!",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "722254516f44ea5fdd4a9729816f1531fb4f15e7b3cb2dc8b6adf22b5e145fda",
-    "file_sha256": "1c4f47621eca7401ea91b2cc0f8966ad3f2785ba81023791447473387512f8ef"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p02s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/0b63892047cebd5291e2.wav",
-   "clip": "0b63892047cebd5291e2",
-   "role": "tier1",
-   "seconds": 2.37,
-   "text": "I see the sky.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "69f287065b5fc07ed37a40422f6667c9ee72c29a123d49755872b88fe777af44",
-    "file_sha256": "f74f27dcf39b78424b287182a6a5c350fecf3c585ae87564fe9b9a41de36d6f5"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p02s2-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/a4c3ac7f079320963faa.wav",
-   "clip": "a4c3ac7f079320963faa",
-   "role": "tier1",
-   "seconds": 2.26,
-   "text": "The sky is blue.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "52ae4fd504d855f1dd094ab54e2da8402c96250ef75ef775a3cf20ff39d0cb2b",
-    "file_sha256": "8ef5a4075f843b98e993c91f694ef472aedc1dba81d0e785cac73345831e294f"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p03s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/5936b9d8137ac8d509d6.wav",
-   "clip": "5936b9d8137ac8d509d6",
-   "role": "tier1",
-   "seconds": 2.2,
-   "text": "I see the sea.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "f466a22fe0c59ec081225be04eac8f2e6519731dd9095aad50ef276bf59799d4",
-    "file_sha256": "c82472bd60a073fba5a37ed64a388cd3b32ba74c170b299fffd154892d77879d"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p03s2-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/790d5dd8225b2fecaf4b.wav",
-   "clip": "790d5dd8225b2fecaf4b",
-   "role": "tier1",
-   "seconds": 2.57,
-   "text": "It is big and blue.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "9295e75bc2fc34814331d3f8e28796e9ba79e8de65ec6bd6f500c7c8ef8dbdf9",
-    "file_sha256": "b3c82d3b55290c77a8416a07bf22ddd773e591226cc5fd1aa89cf68176d6f0d1"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p04s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/2187ebfd3e6cad396cd0.wav",
-   "clip": "2187ebfd3e6cad396cd0",
-   "role": "tier1",
-   "seconds": 1.99,
-   "text": "Here is the sand.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "2a225d2953395aa8ee743bb94d5dfa34c2d388157dfdee64d34b929067fb90ca",
-    "file_sha256": "728fd4e0e72fa9ab806e0022db0c8c647a3f26b451c4ab28551146b4f79da3db"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p04s2-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/473cf673a46e6e4e18c8.wav",
-   "clip": "473cf673a46e6e4e18c8",
-   "role": "tier1",
-   "seconds": 1.76,
-   "text": "It is yellow.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "87c5a191fd4d0bada74e0aef0a303f6f14ffa87f55c1d6ad0342ae72e4f26a85",
-    "file_sha256": "a793ca86b478ea63c7b34093b9cfd6753a4a1c84b7dfc4d21cb59640199b2a7b"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p05s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/e954648daa1650eb6f20.wav",
-   "clip": "e954648daa1650eb6f20",
-   "role": "tier1",
-   "seconds": 3.41,
-   "text": "I see a salad and a spoon.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "9ffa77bef4df44be59763a7895ffbf34ace55b24c9aecbac58082afb73316d2c",
-    "file_sha256": "2731aa876f5d8e9b4ca5601e6cebc9a131973a3c3d341e22cfc6bba8d0a5e464"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p06s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/13f03dcb42c4c8487315.wav",
-   "clip": "13f03dcb42c4c8487315",
-   "role": "tier1",
-   "seconds": 3.59,
-   "text": "The salad is green and red.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "cd512f876474dc7ad4d689c3e551264377deda505c787e47a8dedbee9411d775",
-    "file_sha256": "74323433473b11d41a478f26e474269e6331af9d49fd95ce06a40dfc1d1e8511"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p06s2-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/61407b04a862d760f991.wav",
-   "clip": "61407b04a862d760f991",
-   "role": "tier1",
-   "seconds": 2.81,
-   "text": "It is a big salad!",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "4faa44cbb70d33881d43e99ba1f8c94d96f91c7674cca5ffad198e126ae822ca",
-    "file_sha256": "545fe6c9d37b045f5cd720888a68a18162bd96c8a14ea248245ac16cee7e8748"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p07s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/3b719a3ce59521c97a9e.wav",
-   "clip": "3b719a3ce59521c97a9e",
-   "role": "tier1",
-   "seconds": 2.24,
-   "text": "Here is the snow.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "4da4c2fe776c2450a5da3c1622a46c41a01e5c7b6b58dfcd85866a9cbe1c8a57",
-    "file_sha256": "f24b4777dd1b16caa806665fc0e5bba539aff66d44d6650766d85a4419a3aad2"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p07s2-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/95b77b11d94e1da361d8.wav",
-   "clip": "95b77b11d94e1da361d8",
-   "role": "tier1",
-   "seconds": 1.78,
-   "text": "It is cold!",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "de19be826c3c5e9468e771e8fc839890481ac99bcaa3a1c2ced8c134dcaabe5d",
-    "file_sha256": "b39404a48cc34813843ebd89eac00ae0349669028afae6655cfb63534d12a7ae"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p08s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/f77805b391c4fbe2b813.wav",
-   "clip": "f77805b391c4fbe2b813",
-   "role": "tier1",
-   "seconds": 2.32,
-   "text": "Here are two skis.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "0e9f32a5cb35d5c0b6886b0aee97313b982d95a29e91c01d7161ce8b7d95895f",
-    "file_sha256": "2fea9b39110de59c53054ad90ff3621bf6c9999f93a05068e931f80940d9b051"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p08s2-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/53cb07651bf66984bd62.wav",
-   "clip": "53cb07651bf66984bd62",
-   "role": "tier1",
-   "seconds": 2.8,
-   "text": "They are red and yellow.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "436f589d36bcae2b9fa506ea9972f3f1ef12ceae78912d41eabf1be2af048edd",
-    "file_sha256": "5993ad49ad33d5f2f0574b615342c3ebf87203e327c0e8fa5409921e52c98953"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p09s1-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/bb2053c4a675c1a29e51.wav",
-   "clip": "bb2053c4a675c1a29e51",
-   "role": "tier1",
-   "seconds": 3.18,
-   "text": "I see my son and the snow.",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "644f1e9165ff34fbd8d08bfe55851e7be9cf86826e8694108a4ecfc6f3a834b9",
-    "file_sha256": "3f524b2fd62abcc451f76178cbeea640b894ac5c73152072bd3b9bb846835630"
-   }
-  },
-  {
-   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p09s2-clear",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/3da86b0fcbf1d8a46d3c.wav",
-   "clip": "3da86b0fcbf1d8a46d3c",
-   "role": "tier1",
-   "seconds": 1.92,
-   "text": "He is happy!",
-   "source": {
-    "provider": "openai",
-    "model": "gpt-4o-mini-tts",
-    "voice": "coral",
-    "made": "2026-12-28",
-    "text_sha256": "722254516f44ea5fdd4a9729816f1531fb4f15e7b3cb2dc8b6adf22b5e145fda",
-    "file_sha256": "1c4f47621eca7401ea91b2cc0f8966ad3f2785ba81023791447473387512f8ef"
-   }
-  },
-  {
    "key": "narr/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/p01s1-clear",
    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/ea75de6fd7b4b8483f31.wav",
    "clip": "ea75de6fd7b4b8483f31",
@@ -82915,6 +82720,278 @@
     "made": "2026-12-28",
     "text_sha256": "626878d6eec49a3139543cdecbd821aebffbda98190988c836da67eb39305b6a",
     "file_sha256": "ebf02baeab8b15a2d3d8220223877dfd6b567fadba1ea4ed8d909ce51c8049e8"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/66938020a3d58574d520.wav",
+   "clip": "66938020a3d58574d520",
+   "role": "tier1",
+   "seconds": 2.32,
+   "text": "This is my friend.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "f940f5e58060c0ca507347c69ea6617ab5900fdb3d8251dee1b67766bc8ec831",
+    "file_sha256": "1b8a62418fb1280ca22b40c435ae62989551a4ccf0b9f1b0e7138a9a21812e30"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p01s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/3da86b0fcbf1d8a46d3c.wav",
+   "clip": "3da86b0fcbf1d8a46d3c",
+   "role": "tier1",
+   "seconds": 1.92,
+   "text": "He is happy!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "722254516f44ea5fdd4a9729816f1531fb4f15e7b3cb2dc8b6adf22b5e145fda",
+    "file_sha256": "1c4f47621eca7401ea91b2cc0f8966ad3f2785ba81023791447473387512f8ef"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p02s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/0b63892047cebd5291e2.wav",
+   "clip": "0b63892047cebd5291e2",
+   "role": "tier1",
+   "seconds": 2.37,
+   "text": "I see the sky.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "69f287065b5fc07ed37a40422f6667c9ee72c29a123d49755872b88fe777af44",
+    "file_sha256": "f74f27dcf39b78424b287182a6a5c350fecf3c585ae87564fe9b9a41de36d6f5"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p02s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/a4c3ac7f079320963faa.wav",
+   "clip": "a4c3ac7f079320963faa",
+   "role": "tier1",
+   "seconds": 2.26,
+   "text": "The sky is blue.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "52ae4fd504d855f1dd094ab54e2da8402c96250ef75ef775a3cf20ff39d0cb2b",
+    "file_sha256": "8ef5a4075f843b98e993c91f694ef472aedc1dba81d0e785cac73345831e294f"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p03s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/5936b9d8137ac8d509d6.wav",
+   "clip": "5936b9d8137ac8d509d6",
+   "role": "tier1",
+   "seconds": 2.2,
+   "text": "I see the sea.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "f466a22fe0c59ec081225be04eac8f2e6519731dd9095aad50ef276bf59799d4",
+    "file_sha256": "c82472bd60a073fba5a37ed64a388cd3b32ba74c170b299fffd154892d77879d"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p03s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/790d5dd8225b2fecaf4b.wav",
+   "clip": "790d5dd8225b2fecaf4b",
+   "role": "tier1",
+   "seconds": 2.57,
+   "text": "It is big and blue.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "9295e75bc2fc34814331d3f8e28796e9ba79e8de65ec6bd6f500c7c8ef8dbdf9",
+    "file_sha256": "b3c82d3b55290c77a8416a07bf22ddd773e591226cc5fd1aa89cf68176d6f0d1"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p04s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/2187ebfd3e6cad396cd0.wav",
+   "clip": "2187ebfd3e6cad396cd0",
+   "role": "tier1",
+   "seconds": 1.99,
+   "text": "Here is the sand.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "2a225d2953395aa8ee743bb94d5dfa34c2d388157dfdee64d34b929067fb90ca",
+    "file_sha256": "728fd4e0e72fa9ab806e0022db0c8c647a3f26b451c4ab28551146b4f79da3db"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p04s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/473cf673a46e6e4e18c8.wav",
+   "clip": "473cf673a46e6e4e18c8",
+   "role": "tier1",
+   "seconds": 1.76,
+   "text": "It is yellow.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "87c5a191fd4d0bada74e0aef0a303f6f14ffa87f55c1d6ad0342ae72e4f26a85",
+    "file_sha256": "a793ca86b478ea63c7b34093b9cfd6753a4a1c84b7dfc4d21cb59640199b2a7b"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p05s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/e954648daa1650eb6f20.wav",
+   "clip": "e954648daa1650eb6f20",
+   "role": "tier1",
+   "seconds": 3.41,
+   "text": "I see a salad and a spoon.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "9ffa77bef4df44be59763a7895ffbf34ace55b24c9aecbac58082afb73316d2c",
+    "file_sha256": "2731aa876f5d8e9b4ca5601e6cebc9a131973a3c3d341e22cfc6bba8d0a5e464"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p06s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/13f03dcb42c4c8487315.wav",
+   "clip": "13f03dcb42c4c8487315",
+   "role": "tier1",
+   "seconds": 3.59,
+   "text": "The salad is green and red.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "cd512f876474dc7ad4d689c3e551264377deda505c787e47a8dedbee9411d775",
+    "file_sha256": "74323433473b11d41a478f26e474269e6331af9d49fd95ce06a40dfc1d1e8511"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p06s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/61407b04a862d760f991.wav",
+   "clip": "61407b04a862d760f991",
+   "role": "tier1",
+   "seconds": 2.81,
+   "text": "It is a big salad!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "4faa44cbb70d33881d43e99ba1f8c94d96f91c7674cca5ffad198e126ae822ca",
+    "file_sha256": "545fe6c9d37b045f5cd720888a68a18162bd96c8a14ea248245ac16cee7e8748"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p07s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/3b719a3ce59521c97a9e.wav",
+   "clip": "3b719a3ce59521c97a9e",
+   "role": "tier1",
+   "seconds": 2.24,
+   "text": "Here is the snow.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "4da4c2fe776c2450a5da3c1622a46c41a01e5c7b6b58dfcd85866a9cbe1c8a57",
+    "file_sha256": "f24b4777dd1b16caa806665fc0e5bba539aff66d44d6650766d85a4419a3aad2"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p07s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/95b77b11d94e1da361d8.wav",
+   "clip": "95b77b11d94e1da361d8",
+   "role": "tier1",
+   "seconds": 1.78,
+   "text": "It is cold!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "de19be826c3c5e9468e771e8fc839890481ac99bcaa3a1c2ced8c134dcaabe5d",
+    "file_sha256": "b39404a48cc34813843ebd89eac00ae0349669028afae6655cfb63534d12a7ae"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p08s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/f77805b391c4fbe2b813.wav",
+   "clip": "f77805b391c4fbe2b813",
+   "role": "tier1",
+   "seconds": 2.32,
+   "text": "Here are two skis.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "0e9f32a5cb35d5c0b6886b0aee97313b982d95a29e91c01d7161ce8b7d95895f",
+    "file_sha256": "2fea9b39110de59c53054ad90ff3621bf6c9999f93a05068e931f80940d9b051"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p08s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/53cb07651bf66984bd62.wav",
+   "clip": "53cb07651bf66984bd62",
+   "role": "tier1",
+   "seconds": 2.8,
+   "text": "They are red and yellow.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "436f589d36bcae2b9fa506ea9972f3f1ef12ceae78912d41eabf1be2af048edd",
+    "file_sha256": "5993ad49ad33d5f2f0574b615342c3ebf87203e327c0e8fa5409921e52c98953"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p09s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/e6d61b9aca5c1d982f23.wav",
+   "clip": "e6d61b9aca5c1d982f23",
+   "role": "tier1",
+   "seconds": 2.99,
+   "text": "I see my friend and the snow.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "802f2be4644e2b24798414f61b5c092e1a27ea5d9e489bd218af404894bd92cd",
+    "file_sha256": "ba790109154df7c42d54f1d64b450d4e0b0965dee8343bcb5e9df5aaf5329307"
+   }
+  },
+  {
+   "key": "narr/746b9ae3-60fe-467c-9dc8-160f12c363c7/p09s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/3da86b0fcbf1d8a46d3c.wav",
+   "clip": "3da86b0fcbf1d8a46d3c",
+   "role": "tier1",
+   "seconds": 1.92,
+   "text": "He is happy!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "722254516f44ea5fdd4a9729816f1531fb4f15e7b3cb2dc8b6adf22b5e145fda",
+    "file_sha256": "1c4f47621eca7401ea91b2cc0f8966ad3f2785ba81023791447473387512f8ef"
    }
   },
   {
@@ -94612,18 +94689,6 @@
    "text": "she'd"
   },
   {
-   "key": "word-island-words-too",
-   "text": "too"
-  },
-  {
-   "key": "word-island-words-you_ll",
-   "text": "you'll"
-  },
-  {
-   "key": "word/carry",
-   "text": "carry"
-  },
-  {
    "key": "sentence-island-check-i5-l22-u4-2",
    "text": "thick"
   },
@@ -94634,10 +94699,6 @@
   {
    "key": "sentence-island-words-we_ll",
    "text": "we'll"
-  },
-  {
-   "key": "sentence-island-pair-rat-thin",
-   "text": "rat. thin."
   }
  ]
 }
