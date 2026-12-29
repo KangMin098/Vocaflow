@@ -1,0 +1,1412 @@
+{
+ "made": "2026-12-29 41차 ⑤",
+ "rows": [
+  {
+   "key": "fbook/pip/p01s1-clear",
+   "text": "I am Pip.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p01s2-clear",
+   "text": "I am in the rain.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p02s1-clear",
+   "text": "I see the sun.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p02s2-clear",
+   "text": "I see the moon.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p02s3-clear",
+   "text": "I see a star.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p03s1-clear",
+   "text": "It is black, black, black.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p03s2-clear",
+   "text": "Moon?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p03s3-clear",
+   "text": "Star?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p04s1-clear",
+   "text": "My hat is a cup.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p04s2-clear",
+   "text": "A pink cup!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p05s1-clear",
+   "text": "Red?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p05s2-clear",
+   "text": "Blue?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p05s3-clear",
+   "text": "Yellow?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p05s4-clear",
+   "text": "Green?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p05s5-clear",
+   "text": "It is white, white, white.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p06s1-clear",
+   "text": "I see you.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p06s2-clear",
+   "text": "You see me.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p07s1-clear",
+   "text": "You see red.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p07s2-clear",
+   "text": "You see blue.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p07s3-clear",
+   "text": "The sun is yellow!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p08s1-clear",
+   "text": "And my cup?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p08s2-clear",
+   "text": "It is green...",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p08s3-clear",
+   "text": "with a star in it!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/p08s4-clear",
+   "text": "And I am pink!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/pip/q1",
+   "text": "sun",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/pip/q2",
+   "text": "cup",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/pip/q3",
+   "text": "rain",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/pip/q4",
+   "text": "star",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/pip/q5",
+   "text": "hat",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/pip/q6",
+   "text": "pink",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-pip",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/tug/p01s1-clear",
+   "text": "I am Tug.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p01s2-clear",
+   "text": "I see a big tree.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p01s3-clear",
+   "text": "It is my tree.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p02s1-clear",
+   "text": "I eat bread.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p02s2-clear",
+   "text": "I eat cake.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p02s3-clear",
+   "text": "I run and run!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p03s1-clear",
+   "text": "A small mouse!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p03s2-clear",
+   "text": "A small, small mouse...",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p03s3-clear",
+   "text": "Up, up, up!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p04s1-clear",
+   "text": "I sleep...",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p04s2-clear",
+   "text": "on my head!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p05s1-clear",
+   "text": "I run.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p05s2-clear",
+   "text": "My foot is up.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p05s3-clear",
+   "text": "My foot is down.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p05s4-clear",
+   "text": "I sit.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p06s1-clear",
+   "text": "You see me.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p06s2-clear",
+   "text": "You run!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p06s3-clear",
+   "text": "I run!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p07s1-clear",
+   "text": "Up the tree!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p07s2-clear",
+   "text": "Down the tree!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p07s3-clear",
+   "text": "Hand in hand.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p08s1-clear",
+   "text": "And the small mouse?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p08s2-clear",
+   "text": "It is on my head.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/p08s3-clear",
+   "text": "Sleep, mouse, sleep.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tug/q1",
+   "text": "tree",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/tug/q2",
+   "text": "run",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/tug/q3",
+   "text": "small",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/tug/q4",
+   "text": "head",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/tug/q5",
+   "text": "eat",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/tug/q6",
+   "text": "down",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tug",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/mip/p01s1-clear",
+   "text": "I am Mip.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p01s2-clear",
+   "text": "I am in the water.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p01s3-clear",
+   "text": "It is cold.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p02s1-clear",
+   "text": "Cold, cold rain.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p02s2-clear",
+   "text": "I am happy.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p03s1-clear",
+   "text": "The sun is hot.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p03s2-clear",
+   "text": "Hot, hot, hot!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p03s3-clear",
+   "text": "I am sad.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p04s1-clear",
+   "text": "I sit on my hair.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p04s2-clear",
+   "text": "My hair is my bed!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p05s1-clear",
+   "text": "Happy?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p05s2-clear",
+   "text": "Sad?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p05s3-clear",
+   "text": "Hot?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p05s4-clear",
+   "text": "Cold?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p05s5-clear",
+   "text": "I am white, white.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p06s1-clear",
+   "text": "I see you.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p06s2-clear",
+   "text": "You see me.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p06s3-clear",
+   "text": "Happy?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p07s1-clear",
+   "text": "You are happy.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p07s2-clear",
+   "text": "I am happy!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p07s3-clear",
+   "text": "Red, yellow, green, blue!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p08s1-clear",
+   "text": "And my shoe?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p08s2-clear",
+   "text": "Here it is...",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/p08s3-clear",
+   "text": "in my hair!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/mip/q1",
+   "text": "cold",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/mip/q2",
+   "text": "shoe",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/mip/q3",
+   "text": "sad",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/mip/q4",
+   "text": "hair",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/mip/q5",
+   "text": "happy",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/mip/q6",
+   "text": "hot",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-mip",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/tav/p01s1-clear",
+   "text": "I am Tav.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p01s2-clear",
+   "text": "I am in the water.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p01s3-clear",
+   "text": "I see a fish.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p02s1-clear",
+   "text": "Six arms.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p02s2-clear",
+   "text": "Six cakes.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p02s3-clear",
+   "text": "I eat and eat!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p03s1-clear",
+   "text": "A big bird!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p03s2-clear",
+   "text": "My eye is down.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p03s3-clear",
+   "text": "My arm is up.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p04s1-clear",
+   "text": "This is my leg?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p04s2-clear",
+   "text": "This is my hand?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p04s3-clear",
+   "text": "This is my foot?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p05s1-clear",
+   "text": "I am in a box.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p05s2-clear",
+   "text": "Arm?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p05s3-clear",
+   "text": "Leg?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p05s4-clear",
+   "text": "Up?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p05s5-clear",
+   "text": "Down?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p06s1-clear",
+   "text": "You see me.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p06s2-clear",
+   "text": "You see my arm.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p06s3-clear",
+   "text": "You see my leg.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p07s1-clear",
+   "text": "Up, up!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p07s2-clear",
+   "text": "I am up!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p07s3-clear",
+   "text": "Hand in hand.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p08s1-clear",
+   "text": "And my ear?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/p08s2-clear",
+   "text": "My ear is my hat!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tav/q1",
+   "text": "arm",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/tav/q2",
+   "text": "eye",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/tav/q3",
+   "text": "leg",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/tav/q4",
+   "text": "ear",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/tav/q5",
+   "text": "hand",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/tav/q6",
+   "text": "foot",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-tav",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/dov/p01s1-clear",
+   "text": "I am Dov.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p01s2-clear",
+   "text": "My bed is pink.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p01s3-clear",
+   "text": "It is on me.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p02s1-clear",
+   "text": "I see a cat.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p02s2-clear",
+   "text": "I see a dog.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p02s3-clear",
+   "text": "I see a cow.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p03s1-clear",
+   "text": "A bear!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p03s2-clear",
+   "text": "One bear?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p03s3-clear",
+   "text": "Two bears?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p03s4-clear",
+   "text": "I am in my bed.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p04s1-clear",
+   "text": "I am a cat!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p04s2-clear",
+   "text": "I am a bird!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p04s3-clear",
+   "text": "I am a fish!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p05s1-clear",
+   "text": "The cat is sad.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p05s2-clear",
+   "text": "The dog is sad.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p05s3-clear",
+   "text": "The cow is sad.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p06s1-clear",
+   "text": "You see me.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p06s2-clear",
+   "text": "Cat!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p06s3-clear",
+   "text": "You see the cat.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p06s4-clear",
+   "text": "Dog!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p06s5-clear",
+   "text": "You see the dog.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p07s1-clear",
+   "text": "One cat, two dogs, three cows!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p07s2-clear",
+   "text": "Four birds, five fish!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p08s1-clear",
+   "text": "And the bear?",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p08s2-clear",
+   "text": "The bear is...",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/p08s3-clear",
+   "text": "me!",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/dov/q1",
+   "text": "cat",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/dov/q2",
+   "text": "bear",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/dov/q3",
+   "text": "three",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/dov/q4",
+   "text": "bird",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook-quiz",
+   "quiz_kind": "listen_pick_picture"
+  },
+  {
+   "key": "fbook/dov/q5",
+   "text": "fish",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  },
+  {
+   "key": "fbook/dov/q6",
+   "text": "four",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "book": "fbook-dov",
+   "group": "fbook-quiz",
+   "quiz_kind": "repeat_word"
+  }
+ ]
+}

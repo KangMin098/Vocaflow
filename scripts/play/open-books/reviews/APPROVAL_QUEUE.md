@@ -342,3 +342,15 @@
 - 계획: scope-friends.json 76줄(친구 75 · Wen 1) → cast-run --roles tier1 --map friends-tier1. Storage play-book-audio/openai/cast/coral/ 에 새 클립 upsert false(덮어쓰기·삭제 없음). 어림 0.04달러.
 - 되돌리기: 지도 map-friends-tier1.json 을 쓰지 않으면 앱에 닿지 않는다. 클립은 남겨 둔다(삭제 없음).
 - 결과: 76/76 만듦 · 탈락 0 · 약 0.05달러 · 지도 map-friends-tier1.json ready 76. 섬 4~6 85줄(친구 75 · Lok 2 · Zin 3 · Pem 5)은 판정 뒤.
+
+## 41차 ② 목소리 정함(Codex 권고 · AI 판정) 뒤 소리 — 2026-12-29 16:00
+- 계획 1: scope-friends.json 161줄 중 새 85줄(섬 4~5 ash · 섬 6 ballad) → map-friends.json. 어림 0.07달러.
+- 계획 2: scope-narr-r41.json 10,276줄 / 9,694클립 — 섬 4~5 낭독 770(ash) · 열린 바다 272권 9,504(sage·verse·echo·shimmer·alloy·cedar) · 잡음 두 문장 다시(verse·cedar) → map-narr-r41.json. 어림 12.6달러(20:00 뒤 누계 약 4.7 → 약 17.4, 친구 책 소리까지 넣으면 20달러를 넘음 — 하루 100달러 안).
+- Storage play-book-audio/openai/cast/<voice>/ upsert false · 덮어쓰기 · 삭제 없음. 되돌리기: 지도 파일을 쓰지 않으면 앱에 닿지 않는다.
+- 41차 ⑤ 계획: scope-fbook-isl1.json 153줄(섬 1 친구 책 다섯 권 낭독 123 · 문항 30, coral) → map-fbook-isl1.json · Storage 올림만(upsert false · 삭제 없음) · 어림 0.2달러 · 되돌림 = 맵 파일 안 씀. ② 일이 끝난 뒤 돈다.
+- 41차 결과(친구 · 섬 1 책): friends 85 만듦 → 160/161 준비(1 탈락) · fbook-isl1 152/153 준비(「I am Dov.」 이름 받아쓰기 탈락 — 다음에 다시) · 약 0.17달러 · 삭제 없음. 낭독 9,694 는 도는 중.
+- 42차 ③ 했다: scope-fbook-isl2~6.json(섬 2·3 coral · 4·5 ash · 6 ballad) → map-fbook-isl2~6 · Storage play-book-audio 올림만(upsert false · 삭제 없음) · 어림 1달러 · 되돌림 = 맵 안 씀.
+- 42차 ① 결과(했다): narr-r41 9,307/10,276 줄 준비(섬 4~5 낭독 · 열린 바다 272권 · 잡음 두 문장) · 969 탈락(받아쓰기 대조 실패 — 다음에 글·말투 손봄) · 이 판 약 19.9달러. fbook-isl2~6 준비 130·147·173·156·152(탈락 1·0·9·10·2) · 약 0.7달러. Storage play-book-audio 올림만 · 삭제 없음.
+- 43차 ② 계획(했다로 적음): scope-retry-r43.json(탈락 993 − 세 번 탈락 30) 다시 → map-retry-r43 · Storage 올림만 · 삭제 없음 · 어림 2~3달러.
+- 43차 ⑤⑥ 했다: scope-goods-r43(198) · scope-habits-r43(30) → map-goods-r43 · map-habits-r43 · Storage 올림만 · 삭제 없음 · 어림 0.2달러.
+- 43차 결과(했다): 탈락 다시 918클립 → 128 살림 · 835 남음(세 번 이상 탈락 → fails-r43-after.json strikes · 다시 만들지 않음) · 3.47달러. 굿즈 194/198 · 버릇 30/30 · 친구 책 섬 3~6 고친 글 다시 32클립 · 약 0.1달러. 삭제 없음.

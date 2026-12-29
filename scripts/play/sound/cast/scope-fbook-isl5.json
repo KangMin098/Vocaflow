@@ -1,0 +1,1529 @@
+{
+ "made": "2026-12-29 41차 ⑤",
+ "rows": [
+  {
+   "key": "fbook/kol/p01s1-clear",
+   "text": "Hello!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p01s2-clear",
+   "text": "I am Kol.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p01s3-clear",
+   "text": "I live in a small cottage.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p02s1-clear",
+   "text": "My cottage is in a village near the museum.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p03s1-clear",
+   "text": "I watch things, and I write in my notebook.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p04s1-clear",
+   "text": "I like the museum.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p04s2-clear",
+   "text": "I can look at a bird wing for an hour.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p05s1-clear",
+   "text": "I am afraid of thunder.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p05s2-clear",
+   "text": "I stay under my bed.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p06s1-clear",
+   "text": "When I feel happy, my skin turns pink.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p07s1-clear",
+   "text": "I stayed on a red mushroom for a minute.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p07s2-clear",
+   "text": "Now I am red and white!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p08s1-clear",
+   "text": "One day, the quiet passed.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p08s2-clear",
+   "text": "My notebook was white.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p08s3-clear",
+   "text": "No words, no language.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p09s1-clear",
+   "text": "I looked at my calendar.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p09s2-clear",
+   "text": "No days, no names.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p10s1-clear",
+   "text": "You and Bix walked into my village.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p11s1-clear",
+   "text": "You smiled.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p11s2-clear",
+   "text": "\"I like this one.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p11s3-clear",
+   "text": "I can help you.\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p12s1-clear",
+   "text": "Hello!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p12s2-clear",
+   "text": "I like you.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p12s3-clear",
+   "text": "Your hat has soft fur.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p13s1-clear",
+   "text": "And my notebook?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p13s2-clear",
+   "text": "Now it is full of words, about you!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p14s1-clear",
+   "text": "Goodbye?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p14s2-clear",
+   "text": "Not goodbye.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p14s3-clear",
+   "text": "Half of my notebook is for you.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/p14s4-clear",
+   "text": "Hello, friend!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/kol/q1",
+   "text": "Where does Kol live?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/kol/q2",
+   "text": "What does Kol write in?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/kol/q3",
+   "text": "When does the skin of Kol turn pink?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/kol/q4",
+   "text": "What is in the notebook at the end?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/kol/q5",
+   "text": "Write about a thing you like to watch.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/kol/q6",
+   "text": "Write a hello to Kol.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/jot/p01s1-clear",
+   "text": "I am Jot.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p01s2-clear",
+   "text": "I live in a hole in a field.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p02s1-clear",
+   "text": "I have a purple kite.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p02s2-clear",
+   "text": "I can ride the wind!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p03s1-clear",
+   "text": "I like sweet things.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p03s2-clear",
+   "text": "I like to run, jump and throw.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p04s1-clear",
+   "text": "I can spell my name.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p04s2-clear",
+   "text": "I am smart!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p05s1-clear",
+   "text": "I am afraid of big planes.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p05s2-clear",
+   "text": "They are so noisy.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p06s1-clear",
+   "text": "When I land, I fall on my back.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p06s2-clear",
+   "text": "Pop!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p07s1-clear",
+   "text": "The wind can blow me into a tree.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p07s2-clear",
+   "text": "I sit there, so cute.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p08s1-clear",
+   "text": "One day, the quiet passed.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p08s2-clear",
+   "text": "I wanted to send a message.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p09s1-clear",
+   "text": "I asked my friends, but nobody could answer.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p10s1-clear",
+   "text": "At the river, one stone was missing.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p11s1-clear",
+   "text": "\"Can you help me?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p11s2-clear",
+   "text": "I want to go there.\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p12s1-clear",
+   "text": "You and Bix put the stones in a row.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p13s1-clear",
+   "text": "And my message?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p13s2-clear",
+   "text": "It is on my kite, in the sky.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/p14s1-clear",
+   "text": "\"Thank you, friends!\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/jot/q1",
+   "text": "Where does Jot live?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/jot/q2",
+   "text": "What color is the kite?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/jot/q3",
+   "text": "What is Jot afraid of?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/jot/q4",
+   "text": "Where is the message at the end?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/jot/q5",
+   "text": "What can you do? Write one sentence with \"I can\".",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/jot/q6",
+   "text": "Write a message to Jot.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-jot",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/zun/p01s1-clear",
+   "text": "I am Zun.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p01s2-clear",
+   "text": "I am young.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p01s3-clear",
+   "text": "I live in the round lake.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p02s1-clear",
+   "text": "I like to follow my friends.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p02s2-clear",
+   "text": "Where you go, I go!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p03s1-clear",
+   "text": "I do not lead.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p03s2-clear",
+   "text": "I say, \"Let's do it together!\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p04s1-clear",
+   "text": "I wonder about many things.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p04s2-clear",
+   "text": "I keep a record in a round book.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p05s1-clear",
+   "text": "I am afraid to choose.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p05s2-clear",
+   "text": "Every choice is hard.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p06s1-clear",
+   "text": "I wear a hat, and I lose it every day!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p07s1-clear",
+   "text": "Last year, my hat was on a fish!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p08s1-clear",
+   "text": "Then the quiet passed.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p08s2-clear",
+   "text": "Nobody called, \"Let's play!\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p09s1-clear",
+   "text": "I stayed alone.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p09s2-clear",
+   "text": "When can we play again?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p10s1-clear",
+   "text": "\"Where is my hat?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p10s2-clear",
+   "text": "I am sad.\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p11s1-clear",
+   "text": "You pointed at a tree.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p11s2-clear",
+   "text": "My hat was up there!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p12s1-clear",
+   "text": "We climbed up together.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p12s2-clear",
+   "text": "My hat!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p12s3-clear",
+   "text": "I am happy now.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p13s1-clear",
+   "text": "Then: \"Let's play a quiz!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p13s2-clear",
+   "text": "Level one: where is my hat?\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p14s1-clear",
+   "text": "On your head!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/p14s2-clear",
+   "text": "Now you lead, and soon I will follow you.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/zun/q1",
+   "text": "Where does Zun live?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/zun/q2",
+   "text": "What does Zun lose every day?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/zun/q3",
+   "text": "Where was the hat last year?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/zun/q4",
+   "text": "Where is the hat at the end?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/zun/q5",
+   "text": "Write one sentence with \"Let's\".",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/zun/q6",
+   "text": "Where is your hat? Write one sentence.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/tob/p01s1-clear",
+   "text": "I am Tob.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p01s2-clear",
+   "text": "I live near a path in the forest.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p02s1-clear",
+   "text": "I have wheels on my back.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p02s2-clear",
+   "text": "They roll and turn.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p03s1-clear",
+   "text": "I like a plan.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p03s2-clear",
+   "text": "I have a schedule for every day.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p04s1-clear",
+   "text": "I always keep my promise.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p04s2-clear",
+   "text": "That is my secret.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p05s1-clear",
+   "text": "I am afraid of big waves.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p05s2-clear",
+   "text": "I roll into a ball.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p06s1-clear",
+   "text": "I count all things: one plant, two plants, three plants.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p07s1-clear",
+   "text": "One day, I tried to count the rain.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p07s2-clear",
+   "text": "I am still counting!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p08s1-clear",
+   "text": "Then the quiet passed.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p08s2-clear",
+   "text": "My schedule was white.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p09s1-clear",
+   "text": "I searched and searched for the words.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p10s1-clear",
+   "text": "It was raining.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p10s2-clear",
+   "text": "We stayed under a big leaf.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p11s1-clear",
+   "text": "\"How is the weather?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p11s2-clear",
+   "text": "It is raining.\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p12s1-clear",
+   "text": "You smiled.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p12s2-clear",
+   "text": "\"I'm making a boat.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p12s3-clear",
+   "text": "Come!\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p13s1-clear",
+   "text": "We pulled a leaf into a boat shape.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p13s2-clear",
+   "text": "We mixed in my wheels.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p14s1-clear",
+   "text": "And my promise?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/p14s2-clear",
+   "text": "I will come with you, on every path!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/tob/q1",
+   "text": "Where does Tob live?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/tob/q2",
+   "text": "What is on the back of Tob?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/tob/q3",
+   "text": "What does Tob try to count?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/tob/q4",
+   "text": "What do they make?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/tob/q5",
+   "text": "Write one sentence with \"I will\".",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/tob/q6",
+   "text": "How is the weather today? Write one sentence.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-tob",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/wem/p01s1-clear",
+   "text": "I am Wem.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p01s2-clear",
+   "text": "I live in a house on the coast.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p02s1-clear",
+   "text": "I have silver keys for every lock.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p03s1-clear",
+   "text": "I like to invite friends.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p03s2-clear",
+   "text": "Knock, knock!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p03s3-clear",
+   "text": "Come in!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p04s1-clear",
+   "text": "I like a long journey to wild places.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p05s1-clear",
+   "text": "I am afraid of storms.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p05s2-clear",
+   "text": "I lock my door.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p06s1-clear",
+   "text": "I open every door, and I shout, \"Hello!\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p07s1-clear",
+   "text": "One day, I opened a door.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p07s2-clear",
+   "text": "A cow was in the square!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p08s1-clear",
+   "text": "Then the quiet passed.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p08s2-clear",
+   "text": "Nobody knocked on my door.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p09s1-clear",
+   "text": "Zin showed me a cave.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p09s2-clear",
+   "text": "Inside was a picture of the quiet.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p09s3-clear",
+   "text": "Its speech bubble was empty.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p10s1-clear",
+   "text": "\"No one talks to it.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p10s2-clear",
+   "text": "No one.\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p11s1-clear",
+   "text": "You looked at me.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p11s2-clear",
+   "text": "\"I will talk to it.\"",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p12s1-clear",
+   "text": "I cheered!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p12s2-clear",
+   "text": "I will give you my silver key.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p13s1-clear",
+   "text": "And the key?",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p13s2-clear",
+   "text": "It can open the root of the old tree.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p13s3-clear",
+   "text": "It is the way to the castle!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/p14s1-clear",
+   "text": "Let's go on a journey, together!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wem/q1",
+   "text": "Where does Wem live?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/wem/q2",
+   "text": "What does Wem have?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/wem/q3",
+   "text": "What was in the square?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/wem/q4",
+   "text": "What can the key open?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook/wem/q5",
+   "text": "Write one sentence to invite a friend.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  },
+  {
+   "key": "fbook/wem/q6",
+   "text": "Write one sentence with \"I will\".",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-wem",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence"
+  }
+ ]
+}

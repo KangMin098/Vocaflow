@@ -1,18 +1,14 @@
 {
- "made": "2026-12-29 40차 06:50 ②",
- "voice_rule": "섬 1~3 = tier1(coral) 임시 · 섬 4~6 은 판정 뒤",
+ "made": "2026-12-29 41차 ②",
+ "voice_rule": "섬 1~3 tier1(coral) · 섬 4~5 tier2(ash) · 섬 6 tier3(ballad) — 섬의 이야기꾼 목소리",
  "counts": {
-  "rows": 76,
-  "friend": 75,
-  "keeper": 1,
+  "rows": 161,
+  "friend": 150,
+  "keeper": 11,
   "waiting": {
-   "friend": 75,
-   "keeper": 10,
-   "by_island": {
-    "4": 27,
-    "5": 28,
-    "6": 30
-   }
+   "friend": 0,
+   "keeper": 0,
+   "by_island": {}
   }
  },
  "rows": [
@@ -24,7 +20,7 @@
    "island": 1,
    "group": "friend",
    "who": "Pip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/pip/2",
@@ -34,7 +30,7 @@
    "island": 1,
    "group": "friend",
    "who": "Pip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/pip/3",
@@ -44,7 +40,7 @@
    "island": 1,
    "group": "friend",
    "who": "Pip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/pip/4",
@@ -54,7 +50,7 @@
    "island": 1,
    "group": "friend",
    "who": "Pip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/pip/5",
@@ -64,7 +60,7 @@
    "island": 1,
    "group": "friend",
    "who": "Pip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tug/1",
@@ -74,7 +70,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tug",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tug/2",
@@ -84,7 +80,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tug",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tug/3",
@@ -94,7 +90,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tug",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tug/4",
@@ -104,7 +100,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tug",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tug/5",
@@ -114,7 +110,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tug",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mip/1",
@@ -124,7 +120,7 @@
    "island": 1,
    "group": "friend",
    "who": "Mip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mip/2",
@@ -134,7 +130,7 @@
    "island": 1,
    "group": "friend",
    "who": "Mip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mip/3",
@@ -144,7 +140,7 @@
    "island": 1,
    "group": "friend",
    "who": "Mip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mip/4",
@@ -154,7 +150,7 @@
    "island": 1,
    "group": "friend",
    "who": "Mip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mip/5",
@@ -164,7 +160,7 @@
    "island": 1,
    "group": "friend",
    "who": "Mip",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tav/1",
@@ -174,7 +170,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tav",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tav/2",
@@ -184,7 +180,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tav",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tav/3",
@@ -194,7 +190,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tav",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tav/4",
@@ -204,7 +200,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tav",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/tav/5",
@@ -214,7 +210,7 @@
    "island": 1,
    "group": "friend",
    "who": "Tav",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/dov/1",
@@ -224,7 +220,7 @@
    "island": 1,
    "group": "friend",
    "who": "Dov",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/dov/2",
@@ -234,7 +230,7 @@
    "island": 1,
    "group": "friend",
    "who": "Dov",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/dov/3",
@@ -244,7 +240,7 @@
    "island": 1,
    "group": "friend",
    "who": "Dov",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/dov/4",
@@ -254,7 +250,7 @@
    "island": 1,
    "group": "friend",
    "who": "Dov",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/dov/5",
@@ -264,7 +260,7 @@
    "island": 1,
    "group": "friend",
    "who": "Dov",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fen/1",
@@ -274,7 +270,7 @@
    "island": 2,
    "group": "friend",
    "who": "Fen",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fen/2",
@@ -284,7 +280,7 @@
    "island": 2,
    "group": "friend",
    "who": "Fen",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fen/3",
@@ -294,7 +290,7 @@
    "island": 2,
    "group": "friend",
    "who": "Fen",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fen/4",
@@ -304,7 +300,7 @@
    "island": 2,
    "group": "friend",
    "who": "Fen",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fen/5",
@@ -314,7 +310,7 @@
    "island": 2,
    "group": "friend",
    "who": "Fen",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/gub/1",
@@ -324,7 +320,7 @@
    "island": 2,
    "group": "friend",
    "who": "Gub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/gub/2",
@@ -334,7 +330,7 @@
    "island": 2,
    "group": "friend",
    "who": "Gub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/gub/3",
@@ -344,7 +340,7 @@
    "island": 2,
    "group": "friend",
    "who": "Gub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/gub/4",
@@ -354,7 +350,7 @@
    "island": 2,
    "group": "friend",
    "who": "Gub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/gub/5",
@@ -364,7 +360,7 @@
    "island": 2,
    "group": "friend",
    "who": "Gub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mub/1",
@@ -374,7 +370,7 @@
    "island": 2,
    "group": "friend",
    "who": "Mub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mub/2",
@@ -384,7 +380,7 @@
    "island": 2,
    "group": "friend",
    "who": "Mub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mub/3",
@@ -394,7 +390,7 @@
    "island": 2,
    "group": "friend",
    "who": "Mub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mub/4",
@@ -404,7 +400,7 @@
    "island": 2,
    "group": "friend",
    "who": "Mub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/mub/5",
@@ -414,7 +410,7 @@
    "island": 2,
    "group": "friend",
    "who": "Mub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/rup/1",
@@ -424,7 +420,7 @@
    "island": 2,
    "group": "friend",
    "who": "Rup",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/rup/2",
@@ -434,7 +430,7 @@
    "island": 2,
    "group": "friend",
    "who": "Rup",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/rup/3",
@@ -444,7 +440,7 @@
    "island": 2,
    "group": "friend",
    "who": "Rup",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/rup/4",
@@ -454,7 +450,7 @@
    "island": 2,
    "group": "friend",
    "who": "Rup",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/rup/5",
@@ -464,7 +460,7 @@
    "island": 2,
    "group": "friend",
    "who": "Rup",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/nok/1",
@@ -474,7 +470,7 @@
    "island": 2,
    "group": "friend",
    "who": "Nok",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/nok/2",
@@ -484,7 +480,7 @@
    "island": 2,
    "group": "friend",
    "who": "Nok",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/nok/3",
@@ -494,7 +490,7 @@
    "island": 2,
    "group": "friend",
    "who": "Nok",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/nok/4",
@@ -504,7 +500,7 @@
    "island": 2,
    "group": "friend",
    "who": "Nok",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/nok/5",
@@ -514,7 +510,7 @@
    "island": 2,
    "group": "friend",
    "who": "Nok",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/zig/1",
@@ -524,7 +520,7 @@
    "island": 3,
    "group": "friend",
    "who": "Zig",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/zig/2",
@@ -534,7 +530,7 @@
    "island": 3,
    "group": "friend",
    "who": "Zig",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/zig/3",
@@ -544,7 +540,7 @@
    "island": 3,
    "group": "friend",
    "who": "Zig",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/zig/4",
@@ -554,7 +550,7 @@
    "island": 3,
    "group": "friend",
    "who": "Zig",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/zig/5",
@@ -564,7 +560,7 @@
    "island": 3,
    "group": "friend",
    "who": "Zig",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fub/1",
@@ -574,7 +570,7 @@
    "island": 3,
    "group": "friend",
    "who": "Fub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fub/2",
@@ -584,7 +580,7 @@
    "island": 3,
    "group": "friend",
    "who": "Fub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fub/3",
@@ -594,7 +590,7 @@
    "island": 3,
    "group": "friend",
    "who": "Fub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fub/4",
@@ -604,7 +600,7 @@
    "island": 3,
    "group": "friend",
    "who": "Fub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/fub/5",
@@ -614,7 +610,7 @@
    "island": 3,
    "group": "friend",
    "who": "Fub",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/bim/1",
@@ -624,7 +620,7 @@
    "island": 3,
    "group": "friend",
    "who": "Bim",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/bim/2",
@@ -634,7 +630,7 @@
    "island": 3,
    "group": "friend",
    "who": "Bim",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/bim/3",
@@ -644,7 +640,7 @@
    "island": 3,
    "group": "friend",
    "who": "Bim",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/bim/4",
@@ -654,7 +650,7 @@
    "island": 3,
    "group": "friend",
    "who": "Bim",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/bim/5",
@@ -664,7 +660,7 @@
    "island": 3,
    "group": "friend",
    "who": "Bim",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/teb/1",
@@ -674,7 +670,7 @@
    "island": 3,
    "group": "friend",
    "who": "Teb",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/teb/2",
@@ -684,7 +680,7 @@
    "island": 3,
    "group": "friend",
    "who": "Teb",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/teb/3",
@@ -694,7 +690,7 @@
    "island": 3,
    "group": "friend",
    "who": "Teb",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/teb/4",
@@ -704,7 +700,7 @@
    "island": 3,
    "group": "friend",
    "who": "Teb",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/teb/5",
@@ -714,7 +710,7 @@
    "island": 3,
    "group": "friend",
    "who": "Teb",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/vun/1",
@@ -724,7 +720,7 @@
    "island": 3,
    "group": "friend",
    "who": "Vun",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/vun/2",
@@ -734,7 +730,7 @@
    "island": 3,
    "group": "friend",
    "who": "Vun",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/vun/3",
@@ -744,7 +740,7 @@
    "island": 3,
    "group": "friend",
    "who": "Vun",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/vun/4",
@@ -754,7 +750,7 @@
    "island": 3,
    "group": "friend",
    "who": "Vun",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
   },
   {
    "key": "friend/vun/5",
@@ -764,7 +760,757 @@
    "island": 3,
    "group": "friend",
    "who": "Vun",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
+  },
+  {
+   "key": "friend/bix/1",
+   "text": "I have a good idea!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Bix",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/bix/2",
+   "text": "Listen to the news.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Bix",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/bix/3",
+   "text": "Look! A video!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Bix",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/bix/4",
+   "text": "Help me, help you.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Bix",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/bix/5",
+   "text": "Give the crayon to Pip.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Bix",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/rok/1",
+   "text": "I can see a rainbow!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Rok",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/rok/2",
+   "text": "The frog is in my pocket.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Rok",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/rok/3",
+   "text": "Come to the castle!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Rok",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/rok/4",
+   "text": "A whale! Look!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Rok",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/rok/5",
+   "text": "We have a picnic.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Rok",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/hev/1",
+   "text": "Good night!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Hev",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/hev/2",
+   "text": "The lamp is on.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Hev",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/hev/3",
+   "text": "I like this scarf.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Hev",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/hev/4",
+   "text": "Look in the mirror.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Hev",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/hev/5",
+   "text": "A blanket for you.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Hev",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lod/1",
+   "text": "In summer, in winter.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Lod",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lod/2",
+   "text": "A gift for you!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Lod",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lod/3",
+   "text": "I have a dream.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Lod",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lod/4",
+   "text": "Put it in the pot.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Lod",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lod/5",
+   "text": "The rocket can fly!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Lod",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/mox/1",
+   "text": "A big bubble!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Mox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/mox/2",
+   "text": "Music at the palace.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Mox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/mox/3",
+   "text": "One hundred bubbles!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Mox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/mox/4",
+   "text": "The tower is high.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Mox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/mox/5",
+   "text": "Do you like tennis?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "friend",
+   "who": "Mox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/kol/1",
+   "text": "Hello! I am Kol.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Kol",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/kol/2",
+   "text": "I have a notebook.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Kol",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/kol/3",
+   "text": "This village is quiet.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Kol",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/kol/4",
+   "text": "Wait a minute.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Kol",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/kol/5",
+   "text": "Goodbye, see you soon!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Kol",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/jot/1",
+   "text": "Can you spell it?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Jot",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/jot/2",
+   "text": "Throw the ball to me!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Jot",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/jot/3",
+   "text": "Where is my message?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Jot",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/jot/4",
+   "text": "A purple plane!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Jot",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/jot/5",
+   "text": "Pop! What is the answer?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Jot",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/zun/1",
+   "text": "Follow me!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Zun",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/zun/2",
+   "text": "Let us go together.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Zun",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/zun/3",
+   "text": "I wonder why.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Zun",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/zun/4",
+   "text": "You lead, I follow.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Zun",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/zun/5",
+   "text": "See you soon!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Zun",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/tob/1",
+   "text": "I promise!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Tob",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/tob/2",
+   "text": "Pull, pull, pull!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Tob",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/tob/3",
+   "text": "It is raining now.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Tob",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/tob/4",
+   "text": "Count the shapes.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Tob",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/tob/5",
+   "text": "Here is a secret path.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Tob",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wem/1",
+   "text": "Knock, knock! Come in!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Wem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wem/2",
+   "text": "I invite you!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Wem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wem/3",
+   "text": "A storm on the coast!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Wem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wem/4",
+   "text": "Let us cheer!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Wem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wem/5",
+   "text": "Our journey starts here.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Wem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/ren/1",
+   "text": "Every story has a clue.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Ren",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/ren/2",
+   "text": "The captain looks at the shore.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Ren",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/ren/3",
+   "text": "A shadow? It is a mystery!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Ren",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/ren/4",
+   "text": "Our adventure begins here.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Ren",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/ren/5",
+   "text": "Shine, little star, shine.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Ren",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lum/1",
+   "text": "Why? Let me explain.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Lum",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lum/2",
+   "text": "The fog is beyond the hill.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Lum",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lum/3",
+   "text": "Flowers bloom like magic.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Lum",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lum/4",
+   "text": "That is so silly!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Lum",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/lum/5",
+   "text": "Gather around, friends.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Lum",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/vox/1",
+   "text": "Take a deep breath.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Vox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/vox/2",
+   "text": "I will guide you.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Vox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/vox/3",
+   "text": "Stay calm at the edge.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Vox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/vox/4",
+   "text": "We connect, step by step.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Vox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/vox/5",
+   "text": "I am proud of you!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Vox",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wim/1",
+   "text": "Leap, leap, over the stream!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Wim",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wim/2",
+   "text": "I am a curious poet.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Wim",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wim/3",
+   "text": "My twin is so loud!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Wim",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wim/4",
+   "text": "Chase me if you can!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Wim",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/wim/5",
+   "text": "What a tale, what a delight!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Wim",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/gav/1",
+   "text": "I whisper to the tide.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Gav",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/gav/2",
+   "text": "Read it aloud with me.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Gav",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/gav/3",
+   "text": "Tiny voice, big heart.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Gav",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/gav/4",
+   "text": "I forgive you. Come home.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Gav",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "friend/gav/5",
+   "text": "Let me announce our story!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "friend",
+   "who": "Gav",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
   },
   {
    "key": "keeper/wen/i3-close/1",
@@ -774,7 +1520,107 @@
    "island": 3,
    "group": "keeper",
    "who": "Wen",
-   "note": "temporary — island narrator voice until the friend voices are judged"
+   "note": "temporary — island narrator voice (40차)"
+  },
+  {
+   "key": "keeper/lok/i4-open/2",
+   "text": "Names. Find the names.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "keeper",
+   "who": "Lok",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/lok/i4-close/3",
+   "text": "One name is not here. It was the first.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "keeper",
+   "who": "Lok",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/zin/i5-open/4",
+   "text": "One word is not enough.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "keeper",
+   "who": "Zin",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/zin/i5-open/5",
+   "text": "Say it all, and they can work together.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "keeper",
+   "who": "Zin",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/zin/i5-close/6",
+   "text": "It is there. In the castle of stories.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "keeper",
+   "who": "Zin",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/pem/i6-open/7",
+   "text": "The stories are not here. No one tells stories now.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "keeper",
+   "who": "Pem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/pem/i6-open/8",
+   "text": "You can tell the stories.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "keeper",
+   "who": "Pem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/pem/i6-l3/9",
+   "text": "That is Hum. Hum was the first friend.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "keeper",
+   "who": "Pem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/pem/i6-l4/10",
+   "text": "No one talked to Hum. Hum could not remember its words.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "keeper",
+   "who": "Pem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
+  },
+  {
+   "key": "keeper/pem/i6-l4/11",
+   "text": "Hum wanted other words. But words do not stay in a box.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "keeper",
+   "who": "Pem",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)"
   }
  ]
 }

@@ -1,0 +1,882 @@
+{
+ "schema": "vocaflow/play-friend-books@1",
+ "made": "2026-12-29 41차",
+ "island": 5,
+ "design": "main/docs/vocaflow-2.0/PLAY_FRIEND_BOOKS_AND_GOODS_DESIGN.md §2",
+ "for": "D3 쪽 그림(scene 한 줄) · 구현(책 · 문항)",
+ "rules": [
+  "주인공은 이름 없이 you · 그림은 뒷모습(얼굴 없음).",
+  "글은 그 레벨을 마친 자리의 아는 낱말(대본 검사와 같은 규칙)만.",
+  "문항: 읽고 답하기(answer · options) 넷 · 한 문장 쓰기(prompt · model 은 보기 답 · 아이 글은 맞고 틀림 없이 받는다) 둘.",
+  "틀려도 도움을 받아 지나간다. 쪽만 넘겨서는 마쳐지지 않는다.",
+  "무섭지 않게 — 무서운 것 쪽은 포근하게.",
+  "장면의 친구 생김새는 ROSTER art(첫 모습) · Rok 은 세일러 모자 · 파란 리본 없이, Ren 은 닮음 고친 실루엣으로."
+ ],
+ "books": [
+  {
+   "friend": "Kol",
+   "title": "Kol and the Notebook",
+   "funny": "버섯 위에 한참 있었더니 몸이 빨강 하양 무늬(7쪽)",
+   "twist": "하얗던 공책이 너에 대한 말로 가득 찬다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "Hello! I am Kol. I live in a small cottage.",
+     "scene": "A chameleon in a hat and bag waves from a little cottage door."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "My cottage is in a village near the museum.",
+     "scene": "The cottage sits in a village beside a stone museum."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I watch things, and I write in my notebook.",
+     "scene": "Kol looks through a magnifying glass and writes notes."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I like the museum. I can look at a bird wing for an hour.",
+     "scene": "Kol stares at a bird wing in a glass case, very still."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid of thunder. I stay under my bed.",
+     "scene": "Thunder outside; Kol peeks from under the bed (cosy, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "habit",
+     "text": "When I feel happy, my skin turns pink.",
+     "scene": "Kol smiles and turns soft pink."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "I stayed on a red mushroom for a minute. Now I am red and white!",
+     "scene": "Funny: Kol has turned red with white dots like the mushroom it sat on."
+    },
+    {
+     "n": 8,
+     "part": "gone",
+     "text": "One day, the quiet passed. My notebook was white. No words, no language.",
+     "scene": "The day the quiet passed: the words fly off Kol's notebook pages."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "I looked at my calendar. No days, no names.",
+     "scene": "Kol holds a blank calendar, puzzled."
+    },
+    {
+     "n": 10,
+     "part": "meet",
+     "text": "You and Bix walked into my village.",
+     "scene": "The hero (back view) and Bix arrive in the village square."
+    },
+    {
+     "n": 11,
+     "part": "meet",
+     "text": "You smiled. \"I like this one. I can help you.\"",
+     "scene": "The hero helps two friends pick the same fruit; Kol climbs down from a branch."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "Hello! I like you. Your hat has soft fur.",
+     "scene": "Kol shakes the hero's hand and touches the fur on the hero's hat."
+    },
+    {
+     "n": 13,
+     "part": "twist",
+     "text": "And my notebook? Now it is full of words, about you!",
+     "scene": "Surprise: Kol's notebook is full of drawings of the hero and Bix."
+    },
+    {
+     "n": 14,
+     "part": "twist",
+     "text": "Goodbye? Not goodbye. Half of my notebook is for you. Hello, friend!",
+     "scene": "Kol tears out half of the notebook pages and gives them to the hero."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "read_pick_answer",
+     "ask": "Where does Kol live?",
+     "answer": "In a small cottage.",
+     "options": [
+      "In a small cottage.",
+      "In a pool.",
+      "In a box."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What does Kol write in?",
+     "answer": "A notebook.",
+     "options": [
+      "A notebook.",
+      "A calendar.",
+      "A museum."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "When does the skin of Kol turn pink?",
+     "answer": "When Kol feels happy.",
+     "options": [
+      "When Kol feels happy.",
+      "When it rains.",
+      "At night."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What is in the notebook at the end?",
+     "answer": "Words about you.",
+     "options": [
+      "Words about you.",
+      "Nothing.",
+      "A mushroom."
+     ]
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "Write about a thing you like to watch.",
+     "model": "I like to watch birds."
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "Write a hello to Kol.",
+     "model": "I like your notebook, Kol."
+    }
+   ],
+   "island": 5,
+   "level_id": "l21",
+   "level_title": "좋아하는 것·가진 것",
+   "ref": "friends-isl4.jpg 윗줄 4째",
+   "words": [
+    "hello",
+    "goodbye",
+    "wing",
+    "fur",
+    "mushroom",
+    "museum",
+    "calendar",
+    "village",
+    "cottage",
+    "minute",
+    "half",
+    "language"
+   ],
+   "check": {
+    "at": "i5-l21-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 14,
+    "ok": true
+   }
+  },
+  {
+   "friend": "Jot",
+   "title": "Jot and the Purple Kite",
+   "funny": "연을 타고 날다 바람에 나무 위에 걸린다(7쪽)",
+   "twist": "전하고 싶던 말이 연에 쓰여 하늘에 뜬다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Jot. I live in a hole in a field.",
+     "scene": "A meerkat in a red scarf pops out of a hole in a grassy field."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "I have a purple kite. I can ride the wind!",
+     "scene": "Jot holds a purple kite as the wind lifts it."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I like sweet things. I like to run, jump and throw.",
+     "scene": "Jot eats a sweet, then runs and throws a ball."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I can spell my name. I am smart!",
+     "scene": "Jot writes its name in the dirt with a stick, proud."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid of big planes. They are so noisy.",
+     "scene": "A plane flies over; Jot covers its ears (cosy, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "habit",
+     "text": "When I land, I fall on my back. Pop!",
+     "scene": "Jot lands from a jump and tips onto its back."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "The wind can blow me into a tree. I sit there, so cute.",
+     "scene": "Funny: Jot and its kite are stuck in a tree; Jot smiles innocently."
+    },
+    {
+     "n": 8,
+     "part": "gone",
+     "text": "One day, the quiet passed. I wanted to send a message.",
+     "scene": "The day the quiet passed: Jot holds a blank letter."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "I asked my friends, but nobody could answer.",
+     "scene": "Jot's friends open their mouths but only single words come out."
+    },
+    {
+     "n": 10,
+     "part": "meet",
+     "text": "At the river, one stone was missing.",
+     "scene": "A stepping-stone path across a river has a gap."
+    },
+    {
+     "n": 11,
+     "part": "meet",
+     "text": "\"Can you help me? I want to go there.\"",
+     "scene": "Jot points across the river; the hero (back view) and Bix nod."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "You and Bix put the stones in a row.",
+     "scene": "The hero and Bix place stones together; Jot hops across."
+    },
+    {
+     "n": 13,
+     "part": "twist",
+     "text": "And my message? It is on my kite, in the sky.",
+     "scene": "Surprise: Jot's message is written on the purple kite flying high."
+    },
+    {
+     "n": 14,
+     "part": "twist",
+     "text": "\"Thank you, friends!\"",
+     "scene": "The kite flies over everyone, the words clear against the sky."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "read_pick_answer",
+     "ask": "Where does Jot live?",
+     "answer": "In a hole in a field.",
+     "options": [
+      "In a hole in a field.",
+      "In a cottage.",
+      "In a tree."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What color is the kite?",
+     "answer": "Purple.",
+     "options": [
+      "Purple.",
+      "Blue.",
+      "Green."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What is Jot afraid of?",
+     "answer": "Big planes.",
+     "options": [
+      "Big planes.",
+      "Sweet things.",
+      "The river."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "Where is the message at the end?",
+     "answer": "On the kite.",
+     "options": [
+      "On the kite.",
+      "In a hole.",
+      "In the river."
+     ]
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "What can you do? Write one sentence with \"I can\".",
+     "model": "I can ride a bike."
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "Write a message to Jot.",
+     "model": "Your kite is cute, Jot."
+    }
+   ],
+   "island": 5,
+   "level_id": "l22",
+   "level_title": "묻고 찾기",
+   "ref": "friends-isl4-extra.jpg 윗줄 4째",
+   "words": [
+    "throw",
+    "ride",
+    "plane",
+    "pop",
+    "blow",
+    "sweet",
+    "smart",
+    "cute",
+    "purple",
+    "spell",
+    "answer",
+    "message"
+   ],
+   "check": {
+    "at": "i5-l22-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 14,
+    "ok": true
+   }
+  },
+  {
+   "friend": "Zun",
+   "title": "Zun and the Lost Hat",
+   "funny": "작년에 모자가 일주일 동안 물고기 머리에(7쪽)",
+   "twist": "술래 놀이의 답 — 모자는 네 머리 위에",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Zun. I am young. I live in the round lake.",
+     "scene": "A coral-pink otter with a coiled rope floats in a round lake."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "I like to follow my friends. Where you go, I go!",
+     "scene": "Zun swims behind a line of friends."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I do not lead. I say, \"Let's do it together!\"",
+     "scene": "Zun holds out its rope for everyone to hold."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I wonder about many things. I keep a record in a round book.",
+     "scene": "Zun writes questions in a small round book."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid to choose. Every choice is hard.",
+     "scene": "Zun stares at two paths, unsure (cosy, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "habit",
+     "text": "I wear a hat, and I lose it every day!",
+     "scene": "Zun pats its head; the hat is gone again."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "Last year, my hat was on a fish!",
+     "scene": "Funny: a fish swims by wearing Zun's hat."
+    },
+    {
+     "n": 8,
+     "part": "gone",
+     "text": "Then the quiet passed. Nobody called, \"Let's play!\"",
+     "scene": "The day the quiet passed: friends stand alone, not calling each other."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "I stayed alone. When can we play again?",
+     "scene": "Zun floats alone, holding its rope."
+    },
+    {
+     "n": 10,
+     "part": "meet",
+     "text": "\"Where is my hat? I am sad.\"",
+     "scene": "Zun searches the shore; the hero (back view) walks over."
+    },
+    {
+     "n": 11,
+     "part": "meet",
+     "text": "You pointed at a tree. My hat was up there!",
+     "scene": "The hero points up; the hat hangs on a branch."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "We climbed up together. My hat! I am happy now.",
+     "scene": "The hero and Zun climb with the rope; Zun gets the hat."
+    },
+    {
+     "n": 13,
+     "part": "twist",
+     "text": "Then: \"Let's play a quiz! Level one: where is my hat?\"",
+     "scene": "Zun grins and hides its hands behind its back."
+    },
+    {
+     "n": 14,
+     "part": "twist",
+     "text": "On your head! Now you lead, and soon I will follow you.",
+     "scene": "Surprise: the hat is on the hero's head (back view). Everyone laughs."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "read_pick_answer",
+     "ask": "Where does Zun live?",
+     "answer": "In the round lake.",
+     "options": [
+      "In the round lake.",
+      "In a field.",
+      "In a cottage."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What does Zun lose every day?",
+     "answer": "A hat.",
+     "options": [
+      "A hat.",
+      "A rope.",
+      "A book."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "Where was the hat last year?",
+     "answer": "On a fish.",
+     "options": [
+      "On a fish.",
+      "In a tree.",
+      "On your head."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "Where is the hat at the end?",
+     "answer": "On your head.",
+     "options": [
+      "On your head.",
+      "On a fish.",
+      "In the lake."
+     ]
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "Write one sentence with \"Let's\".",
+     "model": "Let's play together."
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "Where is your hat? Write one sentence.",
+     "model": "My hat is on my head."
+    }
+   ],
+   "island": 5,
+   "level_id": "l23",
+   "level_title": "수·마음·함께",
+   "ref": "friends-isl5.jpg 윗줄 1째",
+   "words": [
+    "soon",
+    "then",
+    "year",
+    "young",
+    "follow",
+    "lead",
+    "level",
+    "quiz",
+    "record",
+    "round",
+    "choice",
+    "wonder"
+   ],
+   "check": {
+    "at": "i5-l23-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 14,
+    "ok": true
+   }
+  },
+  {
+   "friend": "Tob",
+   "title": "Tob and the Leaf Boat",
+   "funny": "비를 세다가 아직도 세고 있다(7쪽)",
+   "twist": "약속 — 모든 길을 함께 가겠다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Tob. I live near a path in the forest.",
+     "scene": "A pangolin with gears on its back stands by a forest path."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "I have wheels on my back. They roll and turn.",
+     "scene": "Tob's gears turn slowly as it walks."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I like a plan. I have a schedule for every day.",
+     "scene": "Tob checks a neat schedule pinned to a tree."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I always keep my promise. That is my secret.",
+     "scene": "Tob shakes hands with a friend, very serious."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid of big waves. I roll into a ball.",
+     "scene": "A big wave on the lake; Tob rolls into a ball (cosy, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "habit",
+     "text": "I count all things: one plant, two plants, three plants.",
+     "scene": "Tob counts plants in a row."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "One day, I tried to count the rain. I am still counting!",
+     "scene": "Funny: Tob stands in the rain, counting drops with a tired face."
+    },
+    {
+     "n": 8,
+     "part": "gone",
+     "text": "Then the quiet passed. My schedule was white.",
+     "scene": "The day the quiet passed: the words vanish from Tob's schedule."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "I searched and searched for the words.",
+     "scene": "Tob looks behind trees and under stones."
+    },
+    {
+     "n": 10,
+     "part": "meet",
+     "text": "It was raining. We stayed under a big leaf.",
+     "scene": "The hero (back view), Bix and Tob shelter under a huge leaf."
+    },
+    {
+     "n": 11,
+     "part": "meet",
+     "text": "\"How is the weather? It is raining.\"",
+     "scene": "Rain falls around them."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "You smiled. \"I'm making a boat. Come!\"",
+     "scene": "The hero folds a leaf into a boat shape."
+    },
+    {
+     "n": 13,
+     "part": "twist",
+     "text": "We pulled a leaf into a boat shape. We mixed in my wheels.",
+     "scene": "Surprise: Tob's gears become a little paddle wheel on the leaf boat."
+    },
+    {
+     "n": 14,
+     "part": "twist",
+     "text": "And my promise? I will come with you, on every path!",
+     "scene": "Tob rides the leaf boat with the hero down the forest stream."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "read_pick_answer",
+     "ask": "Where does Tob live?",
+     "answer": "Near a path in the forest.",
+     "options": [
+      "Near a path in the forest.",
+      "In a lake.",
+      "In a hole."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What is on the back of Tob?",
+     "answer": "Wheels.",
+     "options": [
+      "Wheels.",
+      "A hat.",
+      "A kite."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What does Tob try to count?",
+     "answer": "The rain.",
+     "options": [
+      "The rain.",
+      "The wheels.",
+      "The boats."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What do they make?",
+     "answer": "A leaf boat.",
+     "options": [
+      "A leaf boat.",
+      "A schedule.",
+      "A plant."
+     ]
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "Write one sentence with \"I will\".",
+     "model": "I will help my friend."
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "How is the weather today? Write one sentence.",
+     "model": "It is warm today."
+    }
+   ],
+   "island": 5,
+   "level_id": "l24",
+   "level_title": "때·날씨·지금",
+   "ref": "friends-isl5.jpg 윗줄 4째",
+   "words": [
+    "plant",
+    "pull",
+    "promise",
+    "search",
+    "shape",
+    "count",
+    "mix",
+    "wave",
+    "roll",
+    "secret",
+    "path",
+    "schedule"
+   ],
+   "check": {
+    "at": "i5-l24-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 14,
+    "ok": true
+   }
+  },
+  {
+   "friend": "Wem",
+   "title": "Wem and the Silver Key",
+   "funny": "문을 열었더니 광장에 소가(7쪽)",
+   "twist": "은 열쇠가 이야기의 성으로 가는 나무 뿌리 문을 연다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Wem. I live in a house on the coast.",
+     "scene": "A ferret with goggles stands at the door of a house on the coast."
+    },
+    {
+     "n": 2,
+     "part": "from",
+     "text": "I have silver keys for every lock.",
+     "scene": "Wem jingles a big ring of silver keys."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I like to invite friends. Knock, knock! Come in!",
+     "scene": "Wem opens the door wide for guests."
+    },
+    {
+     "n": 4,
+     "part": "likes",
+     "text": "I like a long journey to wild places.",
+     "scene": "Wem looks at a map of wild hills and forests."
+    },
+    {
+     "n": 5,
+     "part": "fears",
+     "text": "I am afraid of storms. I lock my door.",
+     "scene": "A storm outside; Wem locks the door and hugs a blanket (cosy, not scary)."
+    },
+    {
+     "n": 6,
+     "part": "habit",
+     "text": "I open every door, and I shout, \"Hello!\"",
+     "scene": "Wem flings open doors one after another, calling hello."
+    },
+    {
+     "n": 7,
+     "part": "habit",
+     "text": "One day, I opened a door. A cow was in the square!",
+     "scene": "Funny: Wem opens a door onto the village square and a cow stares back."
+    },
+    {
+     "n": 8,
+     "part": "gone",
+     "text": "Then the quiet passed. Nobody knocked on my door.",
+     "scene": "The day the quiet passed: Wem waits by a silent door."
+    },
+    {
+     "n": 9,
+     "part": "gone",
+     "text": "Zin showed me a cave. Inside was a picture of the quiet. Its speech bubble was empty.",
+     "scene": "In a cave, gifts are lined up neatly; on the wall, a drawing of a small shadow with an empty speech bubble."
+    },
+    {
+     "n": 10,
+     "part": "meet",
+     "text": "\"No one talks to it. No one.\"",
+     "scene": "Wem looks at the drawing sadly."
+    },
+    {
+     "n": 11,
+     "part": "meet",
+     "text": "You looked at me. \"I will talk to it.\"",
+     "scene": "The hero (back view) stands tall in the cave."
+    },
+    {
+     "n": 12,
+     "part": "meet",
+     "text": "I cheered! I will give you my silver key.",
+     "scene": "Wem holds out its brightest silver key."
+    },
+    {
+     "n": 13,
+     "part": "twist",
+     "text": "And the key? It can open the root of the old tree. It is the way to the castle!",
+     "scene": "Surprise: the key fits a door in the root of an old tree; light shines through."
+    },
+    {
+     "n": 14,
+     "part": "twist",
+     "text": "Let's go on a journey, together!",
+     "scene": "Wem, the hero and Bix step through the root door."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "read_pick_answer",
+     "ask": "Where does Wem live?",
+     "answer": "In a house on the coast.",
+     "options": [
+      "In a house on the coast.",
+      "In a cave.",
+      "In the forest."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What does Wem have?",
+     "answer": "Silver keys.",
+     "options": [
+      "Silver keys.",
+      "A kite.",
+      "Wheels."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What was in the square?",
+     "answer": "A cow.",
+     "options": [
+      "A cow.",
+      "A storm.",
+      "A key."
+     ]
+    },
+    {
+     "kind": "read_pick_answer",
+     "ask": "What can the key open?",
+     "answer": "The root of the old tree.",
+     "options": [
+      "The root of the old tree.",
+      "The cave.",
+      "The square."
+     ]
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "Write one sentence to invite a friend.",
+     "model": "Can you come to my house?"
+    },
+    {
+     "kind": "write_one_sentence",
+     "prompt": "Write one sentence with \"I will\".",
+     "model": "I will talk to the quiet."
+    }
+   ],
+   "island": 5,
+   "level_id": "l25",
+   "level_title": "사람·장소·약속",
+   "ref": "friends-isl4.jpg 윗줄 2째",
+   "words": [
+    "square",
+    "root",
+    "wild",
+    "lock",
+    "journey",
+    "shout",
+    "coast",
+    "knock",
+    "storm",
+    "silver",
+    "cheer",
+    "invite"
+   ],
+   "check": {
+    "at": "i5-l25-u6",
+    "unknown": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "pages": 14,
+    "ok": true
+   }
+  }
+ ]
+}
