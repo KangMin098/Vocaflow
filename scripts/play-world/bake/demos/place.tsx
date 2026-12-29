@@ -22,7 +22,7 @@ const w = window as unknown as Record<string, unknown>, q = new URLSearchParams(
   let h: any
   if (s === 'before' || s === 'after' || s === 'diary' || s === 'sail') h = await buildVoyage(ctx, s, N('i',1), selfAt(pick,tier))
   else if (s === 'moves') h = await buildHeroMoves(ctx, pick, tier)
-  else if (s === 'home') { h = await buildHomeScene(ctx, { tier, marks: 0, onHabit: word=>events.push({at:frameStart,clip:habitVoice(word)?.clip}), time: 'day', people: q.get('p') === 'friends' ? 'friends' : true }); w.touch = (x: number, y: number) => h.touch(x, y, () => true) }
+  else if (s === 'home') { h = await buildHomeScene(ctx, { tier, marks: 0, eagerHabits: !q.has('perf'), onHabit: word=>events.push({at:frameStart,clip:habitVoice(word)?.clip}), time: 'day', people: q.get('p') === 'friends' ? 'friends' : true }); w.touch = (x: number, y: number) => h.touch(x, y, () => true) }
   else if (s === 'friend') { const a = sheetArt(q.get('f') ?? 'pip', 'a')!, b = sheetArt(q.get('f') ?? 'pip', 'b')!; h = await buildFriendScene(ctx, { hero: selfAt(pick, tier), friend: a, grown: b, mode: (q.get('m') ?? 'meet') as 'meet', onFit: on, tall: 0.7 }); let T = 0; const tk = h.tick; h.tick = (dt: number, t: number) => { T = t; tk(dt, t) }; void h.enter(on).then(() => { const t0 = T; if (q.get('say')) h.tell({ now: () => T - t0, talk: [[0.1, 0.9], [1.1, 1.6]] }) }) }
   else if (s === 'grow') { h = await buildGrowScene(ctx, { from: selfAt(pick, N('g', 1) as 1), to: selfAt(pick, (N('g', 1) + 1) as 2), onFit: on }); void h.enter(on) }
   else if (s === 'meet') { h = await buildMeetScene(ctx, { group: 1, before: [], onFit: on }); w.choose = (x: Who) => h.choose(x, on); w.done = () => { void h.done(on) }; void h.enter(on) }

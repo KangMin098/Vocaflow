@@ -18,7 +18,7 @@ import { dimmed, HOME, LAMPS, LIGHTS, MARKS, scaleAt, WEATHER_LIGHT, type HomeTi
 
 /** touch: 화면의 한 점을 눌렀을 때. 아는 낱말로 답할 수 있으면 그것이 움직이고 낱말과 글이 뜰 자리(화면 좌표)를 돌려준다 */
 export type HomeHandle = SceneHandle & { touch: (sx: number, sy: number, knows: Knows) => { word: string | null; x: number; y: number } | null }
-export type HomeSceneInput = { onHabit?: (word: string) => void;  /** 1 은 지금 홈의 그림 세 장 위에 주인공만 산다 */ tier: 1 | 2 | 3; marks: number; time?: HomeTime; weather?: HomeWeather; /** 주인공과 곁 친구를 길에 세운다. 'friends' = 곁 친구만, 멈춘 주인공 · 돌 · 책 · 이름표와 겹치지 않는 언덕에(홈의 주인공 자리를 DOM 이 그릴 때) */ people?: boolean | 'friends'; /** 다른 장면의 뒤에 깔 때: 앞마당의 소품을 치운다 */ clear?: boolean; /** 소리를 듣는 동안이면 true — 배경 움직임이 줄어든다 */ listening?: () => boolean; base?: string }
+export type HomeSceneInput = { /** 오프라인 프레임 렌더만 사용 */ eagerHabits?: boolean; onHabit?: (word: string) => void;  /** 1 은 지금 홈의 그림 세 장 위에 주인공만 산다 */ tier: 1 | 2 | 3; marks: number; time?: HomeTime; weather?: HomeWeather; /** 주인공과 곁 친구를 길에 세운다. 'friends' = 곁 친구만, 멈춘 주인공 · 돌 · 책 · 이름표와 겹치지 않는 언덕에(홈의 주인공 자리를 DOM 이 그릴 때) */ people?: boolean | 'friends'; /** 다른 장면의 뒤에 깔 때: 앞마당의 소품을 치운다 */ clear?: boolean; /** 소리를 듣는 동안이면 true — 배경 움직임이 줄어든다 */ listening?: () => boolean; base?: string }
 /** 곁 친구만 설 때의 발 자리(화면의 가로 · 세로 비율)와 키(화면 높이의 비율). 홈의 DOM: 주인공 0.05~0.30 · 첫 돌 0.33 아래 0.68~ · 나무집 · 놀이터 0.36~0.62 위 ~0.56 · 책 0.78~ */
 export const FRIENDS_AT = [[0.43, 0.715], [0.36, 0.665]] as const, FRIENDS_TALL = 0.148
 const TAU = Math.PI * 2, wrap = (v: number, a: number, b: number) => a + ((((v - a) % (b - a)) + (b - a)) % (b - a))

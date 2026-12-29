@@ -31,9 +31,18 @@ const c01 = (s: number, a: number, d: number): number => clamp((s - a) / d), mix
 export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; playback?: () => Playback | undefined; /** 첫 컷(섬 마침 영상 뒤에는 afterFilm(scene)) */ from?: number; who?: Who; listening?: () => boolean; onLine?: (l: StoryLine | null) => void; onSound?: (n: 'swish' | 'lift' | 'chime' | 'tap' | 'finish') => void; onEnd?: () => void }): Promise<StoryHandle> {
   const { PIXI, root, size, reduced } = ctx, { scene } = input, who = input.who ?? leadNow(), cues = cuesOf(scene), any = (f: (c: Cue) => unknown) => cues.some(f), names = castOf(scene), arts = names.flatMap(n => sheetArt(n) ?? []), keepers = [...new Set(cues.flatMap(c => c.keeper?.n ?? []))].filter(isKeeper), isle = scene.island, story = (n: string) => `${DIR}story/${n}.webp`
   const urls = [BODY_SHEET, LIGHT, LAMP, ...(artSheet(who) ? [artSheet(who)!] : []), ...arts.map(a => a.sheet), ...(reduced ? [] : moveUrls(arts)), ...keepers.map(keeperUrl), ...(reduced ? [] : keepers.flatMap(keeperMoves)), ...(any(c => c.boat) ? [story('boat')] : []), ...(any(c => c.stones) || any(c => c.friend?.in === 'roll' || c.encounter === 'drop') ? [story('pebble')] : []), ...(any(c => c.prints !== undefined) ? [story('print')] : []), ...(any(c => c.drop !== undefined) ? [story('drop')] : []), ...(any(c => c.shell !== undefined) ? [tokenUrl(1)] : []), ...(any(c => c.hum) ? [keeperUrl('hum-asleep'), ...(scene.id === 'i6-close' ? [keeperUrl('hum'), ...(reduced ? [] : keeperMoves('hum'))] : [])] : []), ...(any(c => c.friend?.in === 'rise' || c.friend?.in === 'pop') ? [BUSH_ART] : [])]
-  await PIXI.Assets.load(urls); const tex = (u: string) => PIXI.Assets.get<Texture>(u), view = new PIXI.Container(); root.addChild(view)
-  const sites = new Map<Cue['place'], { box: Container; S: Place; back: Container; mid: Container; raw: Container; front: Container; sea: Container }>(); for (const p of new Set(cues.map(c => c.place))) {
-    const box = new PIXI.Container(), S = await buildPlace({ ...ctx, root: box }, p === 'lh' ? lightPlace(isle) : islandPlace(isle)), [b, m, , f] = box.children as Container[], back = new PIXI.Container(), sea = new PIXI.Container(); const mid = new PIXI.Container(); box.addChildAt(back, 0); box.addChildAt(sea, 1); box.addChildAt(mid, 2); back.addChild(b); mid.addChild(m)
+  const places = [...new Set(cues.map(c => c.place))]
+  const [, stages] = await Promise.all([
+    PIXI.Assets.load(urls),
+    Promise.all(places.map(async p => {
+      const box = new PIXI.Container()
+      const S = await buildPlace({ ...ctx, root: box }, p === 'lh' ? lightPlace(isle) : islandPlace(isle))
+      return {p,box,S}
+    })),
+  ])
+  const tex = (u: string) => PIXI.Assets.get<Texture>(u), view = new PIXI.Container(); root.addChild(view)
+  const sites = new Map<Cue['place'], { box: Container; S: Place; back: Container; mid: Container; raw: Container; front: Container; sea: Container }>(); for (const {p,box,S} of stages) {
+    const [b, m, , f] = box.children as Container[], back = new PIXI.Container(), sea = new PIXI.Container(); const mid = new PIXI.Container(); box.addChildAt(back, 0); box.addChildAt(sea, 1); box.addChildAt(mid, 2); back.addChild(b); mid.addChild(m)
     // 양옆 블록·꽃이 낮은 친구를 가리는 두 섬에선 배우 층만 앞으로 옮긴다.
     if ((isle === 2 && scene.kind !== 'meet') || isle === 6) box.addChild(S.on)
     view.addChild(box); sites.set(p, { box, S, back, mid, raw: m, front: f, sea })

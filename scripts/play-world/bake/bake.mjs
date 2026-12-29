@@ -46,7 +46,7 @@ async function bundle(demo) {
   } }
   // 이 시연 안에서만 새 그림을 켠다. 서비스의 서버·브라우저 스위치는 바꾸지 않는다.
   const enable = "import { setNewHeroes } from './components/kids/papercut/motion/rig/layered-art'; import { setFriendBlink } from './components/kids/papercut/motion/rig/sheet-buddy'; setNewHeroes(true); setFriendBlink(true);\n"
-  const r = await esbuild.build({ stdin: { contents: enable + fs.readFileSync(path.join(HERE, 'demos', `${demo}.tsx`), 'utf8'), resolveDir: path.join(WEB, 'src'), sourcefile: `${demo}.tsx`, loader: 'tsx' }, bundle: true, write: false, outfile: '/demo.js', format: 'esm', jsx: 'automatic', alias: { '@': path.join(WEB, 'src') }, define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' }, external: ['/kids/*'], loader: { '.woff2': 'dataurl' }, plugins: [empty, assets], logLevel: 'error' })
+  const r = await esbuild.build({ stdin: { contents: enable + fs.readFileSync(path.join(HERE, 'demos', `${demo}.tsx`), 'utf8'), resolveDir: path.join(WEB, 'src'), sourcefile: `${demo}.tsx`, loader: 'tsx' }, bundle: true, minify: !!E.PERF, write: false, outfile: '/demo.js', format: 'esm', jsx: 'automatic', alias: { '@': path.join(WEB, 'src') }, define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' }, external: ['/kids/*'], loader: { '.woff2': 'dataurl' }, plugins: [empty, assets], logLevel: 'error' })
   built = { js: '', css: '' }; for (const f of r.outputFiles) built[f.path.endsWith('.css') ? 'css' : 'js'] = f.text
   last = demo
 }

@@ -37,14 +37,17 @@ export const metFriends = (levels: number, n: number): SheetArt[] => BUDDY_ORDER
 export function stroll(t: number): { u: number; go: -1 | 0 | 1 } { const s = ((t % 27) + 27) % 27; return s < 12 ? { u: 0, go: 0 } : s < 14.2 ? { u: (s - 12) / 2.2, go: 1 } : s < 24.8 ? { u: 1, go: 0 } : { u: 1 - (s - 24.8) / 2.2, go: -1 } }
 
 export async function buildAnimeHome(ctx: SceneContext, input: HomeSceneInput): Promise<HomeHandle> {
-  const { PIXI, size, reduced } = ctx, tier = input.tier, who = leadNow(), alone = input.people === 'friends', hero = input.people === true, arts = input.people ? metFriends(growthNow().levelsDone, 2) : [], urls = [...(hero ? [BODY_SHEET, artSheet(who)!] : []), ...arts.flatMap(a => [a.sheet, extras[habits[a.friend].picture]]), ...(reduced ? [] : [...moveUrls(arts), ...arts.map(a => fxUrl(habits[a.friend].fx))])]
-  await PIXI.Assets.load(urls); const tex = (u: string) => PIXI.Assets.get<Texture>(u), S = await buildPlace(ctx, homePlace(tier), !!input.clear), time = input.time ?? 'day', weather = input.weather ?? 'clear'
+  const { PIXI, size, reduced } = ctx, tier = input.tier, who = leadNow(), alone = input.people === 'friends', hero = input.people === true, arts = input.people ? metFriends(growthNow().levelsDone, 2) : [], urls = [...(hero ? [BODY_SHEET, artSheet(who)!] : []), ...arts.map(a => a.sheet), ...(reduced ? [] : moveUrls(arts))]
+  const later = arts.flatMap(a => [extras[habits[a.friend].picture], ...(reduced ? [] : [fxUrl(habits[a.friend].fx)])])
+  if (input.eagerHabits) urls.push(...later)
+  const [, S] = await Promise.all([PIXI.Assets.load(urls), buildPlace(ctx, homePlace(tier), !!input.clear)])
+  const tex = (u: string) => PIXI.Assets.get<Texture>(u), time = input.time ?? 'day', weather = input.weather ?? 'clear'
   const shade = (x: number, y: number, r: number) => { const g = new PIXI.Graphics().ellipse(0, 0, r, r * 0.15).fill({ color: 0x5a2c2a, alpha: 0.24 }); g.position.set(x, y); S.on.addChild(g); return g }
   const H = PLACE_H * DECK.hero, kit = hero ? makeBodyKit(PIXI, tex(BODY_SHEET)) : null, P: PipRig | null = kit ? pipRig(PIXI, BODY_RIG, kit.sprite, H, who) : null, k0 = H / BODY_RIG.height, foot = P ? shade(DECK.a, DECK.y, H * 0.22) : null; if (P) { S.on.addChild(P.view); P.view.zIndex = DECK.y }
   const s0 = size(), spot = (i: number) => { if (!alone) return DECK.friends[i]; const p = S.toPlace([0.43, 0.246][i] * s0.w, [0.715, 0.665][i] * s0.h); return [p.x, p.y] as const }
   const pals = arts.map((a, i) => { const [x, y] = spot(i), h = PLACE_H * (alone ? 0.17 : DECK.tall), R = sheetBuddy(PIXI, a, tex(a.sheet), h, reduced); shade(x, y, h * 0.34); R.view.position.set(x, y); R.view.zIndex = y; R.toward(-1); S.on.addChild(R.view); const habit = habits[a.friend], accent = fx(PIXI, habit.fx, h * .93)
     accent.view.zIndex = y + 1
-    const page = new PIXI.Sprite(tex(extras[habit.picture]))
+    const page = new PIXI.Sprite(input.eagerHabits ? tex(extras[habit.picture]) : PIXI.Texture.EMPTY)
     page.anchor.set(.5, 590 / 640)
     page.scale.set(h / (alone ? 328 : 376))
     page.position.set(x, y)
@@ -88,14 +91,14 @@ export async function buildAnimeHome(ctx: SceneContext, input: HomeSceneInput): 
       else if (!reduced && calm > 0.6) { const c = (t + b.i * 5.5) % 11; if (c < 1 / 45) { b.act = Math.floor(t / 11) % 2 ? 'hello' : 'joy'; b.k = 0.001; b.len = 1.3 } }
       const elapsed = clock - b.started, beat = habitBeat(b.name, elapsed)
       const acting = elapsed < 2.45 && !reduced
-      b.page.visible = reduced ? elapsed >= 0 && elapsed < 1.6 : elapsed >= .32 && elapsed < 2.27
+      b.page.visible = b.page.texture !== PIXI.Texture.EMPTY && (reduced ? elapsed >= 0 && elapsed < 1.6 : elapsed >= .32 && elapsed < 2.27)
       b.R.view.visible = !b.page.visible
       b.page.y = b.y - (acting ? beat.lift * b.h * .35 : 0)
       b.page.rotation = acting ? beat.tilt * .45 : 0
       b.R.motion(null)
       b.R.view.position.set(b.x, b.y - (acting ? beat.lift * b.h : 0))
       b.R.view.rotation = acting ? beat.tilt : 0
-      b.accent.show(acting ? beat.frame : -1)
+      b.accent.show(acting && PIXI.Assets.cache.has(fxUrl(habits[b.name].fx)) ? beat.frame : -1)
       const word = habitLabelAt(elapsed,reduced) && knownHabit(b.name,b.knows)
       if (word && !b.label.visible) input.onHabit?.(word)
       b.label.visible = !!word
@@ -111,5 +114,17 @@ export async function buildAnimeHome(ctx: SceneContext, input: HomeSceneInput): 
     const got = pick(targets, p.x, p.y, knows); if (!got) return null; hit = { x: p.x, y: p.y, at: clock, person: -1, part: 'hand' }; const s = S.toScreen(p.x, p.y); return { word: got.word, x: s.x, y: s.y - 34 < 90 ? s.y + 100 : s.y - 34 }
   }
   const tick = (dt: number, now: number) => { clock += dt; const calm = ambientScale(input.listening?.() ?? false, reduced); S.tick(now, calm); live(reduced ? 0 : now, calm, dt) }; tick(0, 0)
-  return { urls: [...urls, ...S.urls], tick, touch, resize: (w, h) => S.resize(w, h), shed: S.shed, ambient: ['light', 'hero'], probe: () => ({ ambientScale: ambientScale(input.listening?.() ?? false, reduced), particles: S.motes() }), destroy() { P?.view.destroy({ children: true }); for (const b of pals) b.R.view.destroy({ children: true }) } }
+  // 첫 화면에 없는 버릇 그림과 효과는 그린 뒤 받는다. 늦거나 실패하면 기본 자세를 유지한다.
+  let gone = false
+  const warm = !input.eagerHabits && pals.length ? requestAnimationFrame(() => {
+    if (gone) return
+    for (const b of pals) {
+      const habit = habits[b.name]
+      void PIXI.Assets.load<Texture>(extras[habit.picture]).then(texture => {
+        if (!gone && !b.page.destroyed) b.page.texture = texture
+      }).catch(() => undefined)
+      if (!reduced) void PIXI.Assets.load(fxUrl(habit.fx)).catch(() => undefined)
+    }
+  }) : null
+  return { urls: [...urls, ...S.urls], tick, touch, resize: (w, h) => S.resize(w, h), shed: S.shed, ambient: ['light', 'hero'], probe: () => ({ ambientScale: ambientScale(input.listening?.() ?? false, reduced), particles: S.motes() }), destroy() { gone = true; if (warm !== null) cancelAnimationFrame(warm); P?.view.destroy({ children: true }); for (const b of pals) b.R.view.destroy({ children: true }) } }
 }

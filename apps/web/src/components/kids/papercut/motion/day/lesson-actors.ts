@@ -30,13 +30,15 @@ export async function lessonActors(ctx: SceneContext, me: Who, friend: string | 
   const { PIXI, root, reduced } = ctx
   const hero = artSheet(me), companion = friend && newHeroesOn() ? sheetArt(friend) : null
   const urls = [BODY_SHEET, ...(hero ? [hero] : [])]
-  await PIXI.Assets.load(urls)
+  const [, sheet] = await Promise.all([
+    PIXI.Assets.load(urls),
+    companion && PIXI.Assets.load(companion.sheet).catch(() => null),
+  ])
   const P = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, PIXI.Assets.get(BODY_SHEET)).sprite, 100, me)
   const box = new PIXI.Container()
   const shade = new PIXI.Graphics().ellipse(0, 0, 24, 4).fill({color:0x2c4a1c,alpha:.2})
   box.addChild(shade, P.view)
   root.addChild(box)
-  const sheet = companion && await PIXI.Assets.load(companion.sheet).catch(() => null)
   const pal = companion && sheet ? sheetBuddy(PIXI, companion, sheet, 43, reduced) : null
   if (pal && companion) {
     urls.push(companion.sheet)
