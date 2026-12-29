@@ -1,0 +1,1421 @@
+{
+ "made": "2026-12-29 41차 ⑤",
+ "rows": [
+  {
+   "key": "fbook/ren/p01s1-clear",
+   "text": "I am Ren.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p01s2-clear",
+   "text": "I live inside an old book in the castle of stories.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p02s1-clear",
+   "text": "Before the quiet, I was the captain of every adventure.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p03s1-clear",
+   "text": "I like a good mystery.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p03s2-clear",
+   "text": "I follow every clue to the end.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p04s1-clear",
+   "text": "I invent stories about the desert, the valley and the shore.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p05s1-clear",
+   "text": "I am afraid of an empty page.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p05s2-clear",
+   "text": "It has no joy.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p06s1-clear",
+   "text": "With no stories, I am only a shadow.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p07s1-clear",
+   "text": "When I tell a story, I act every part.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p08s1-clear",
+   "text": "Once I played a whale.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p08s2-clear",
+   "text": "I floated in the bath for an hour!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p09s1-clear",
+   "text": "Then the quiet passed.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p09s2-clear",
+   "text": "The pages of my book turned white.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p10s1-clear",
+   "text": "I stayed in the empty book for a long time.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p11s1-clear",
+   "text": "Nobody opened it.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p11s2-clear",
+   "text": "Nobody read it.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p12s1-clear",
+   "text": "Then you opened my book.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p12s2-clear",
+   "text": "\"Who is in this story?",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p12s3-clear",
+   "text": "Where are we?\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p13s1-clear",
+   "text": "You remembered the islands: the gray island, the island of names.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p14s1-clear",
+   "text": "With every word, a picture returned and started to shine.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p15s1-clear",
+   "text": "\"Tell me what happened first.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p15s2-clear",
+   "text": "I want to hear it all.\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p16s1-clear",
+   "text": "And the clue?",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/p16s2-clear",
+   "text": "The big mystery is you, the new captain!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/ren/q1",
+   "text": "What happened to the book of Ren?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/ren/q2",
+   "text": "What do you remember?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/ren/q3",
+   "text": "What happened first, then next?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/ren/q4",
+   "text": "Why is Ren afraid of an empty page?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/ren/q5",
+   "text": "Write three sentences about an adventure.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/ren/q6",
+   "text": "Write three sentences to Ren.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-ren",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/lum/p01s1-clear",
+   "text": "I am Lum.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p01s2-clear",
+   "text": "I live in a little show house beyond the clouds.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p02s1-clear",
+   "text": "I carry a light and look into dark places.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p03s1-clear",
+   "text": "I like to gather small, smooth stones.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p04s1-clear",
+   "text": "I like to explain the magic of light to my friends.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p05s1-clear",
+   "text": "I am afraid of fog.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p05s2-clear",
+   "text": "In fog, nobody can see my light.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p06s1-clear",
+   "text": "I am also afraid of being asleep for too long.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p07s1-clear",
+   "text": "I always fly into lamps.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p07s2-clear",
+   "text": "Silly me!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p08s1-clear",
+   "text": "One night, I tried to land on the moon.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p08s2-clear",
+   "text": "It was too far!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p09s1-clear",
+   "text": "Then the quiet passed near me.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p09s2-clear",
+   "text": "I started to disappear, like fog.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p10s1-clear",
+   "text": "I was there, but I was not alive in the story.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p11s1-clear",
+   "text": "Nobody remembered my name.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p12s1-clear",
+   "text": "Then you opened a big empty picture book.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p13s1-clear",
+   "text": "It reminded you of the island of names.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p14s1-clear",
+   "text": "\"You called my name, so I am here.\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p15s1-clear",
+   "text": "The pages started to bloom with color.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p16s1-clear",
+   "text": "And my light?",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/p16s2-clear",
+   "text": "It shows the whole way home, to your heart!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/lum/q1",
+   "text": "What does Lum gather?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/lum/q2",
+   "text": "What happened when the quiet passed?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/lum/q3",
+   "text": "What happened first, then next?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/lum/q4",
+   "text": "Why is Lum afraid of fog?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/lum/q5",
+   "text": "Write three sentences about a light.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/lum/q6",
+   "text": "Write three sentences to Lum.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-lum",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/vox/p01s1-clear",
+   "text": "I am Vox.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p01s2-clear",
+   "text": "A little village and a train live on my back.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p02s1-clear",
+   "text": "I am the guide of the village.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p02s2-clear",
+   "text": "I protect every house.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p03s1-clear",
+   "text": "I like to stand tall and tell stories in a big voice.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p04s1-clear",
+   "text": "I am proud of my village.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p04s2-clear",
+   "text": "My village is proud of me.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p05s1-clear",
+   "text": "I am afraid of edges.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p05s2-clear",
+   "text": "My train can fall!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p06s1-clear",
+   "text": "So I keep my balance.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p06s2-clear",
+   "text": "I take a deep breath and stay calm.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p07s1-clear",
+   "text": "Every morning, I stretch.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p07s2-clear",
+   "text": "The train goes around and around.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p08s1-clear",
+   "text": "One morning, I sneezed, and the train ended up on my nose!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p09s1-clear",
+   "text": "Then the quiet passed.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p09s2-clear",
+   "text": "I opened my mouth, but my voice was not there.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p10s1-clear",
+   "text": "My heart beat fast.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p10s2-clear",
+   "text": "It was a struggle to speak.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p11s1-clear",
+   "text": "Pem guided you to the old room.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p12s1-clear",
+   "text": "On the wall was a picture of a small friend.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p13s1-clear",
+   "text": "\"That is Hum.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p13s2-clear",
+   "text": "Hum was the first friend.\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p14s1-clear",
+   "text": "I stepped out and stayed next to you.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p15s1-clear",
+   "text": "Let me connect the islands with my train, from engine to end.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p16s1-clear",
+   "text": "And my voice?",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/p16s2-clear",
+   "text": "It is back, stronger than before!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/vox/q1",
+   "text": "What lives on the back of Vox?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/vox/q2",
+   "text": "What happened to the voice of Vox?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/vox/q3",
+   "text": "What happened first, then next?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/vox/q4",
+   "text": "Why does Vox stay calm?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/vox/q5",
+   "text": "Write three sentences about your home.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/vox/q6",
+   "text": "Write three sentences to Vox.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-vox",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/wim/p01s1-clear",
+   "text": "I am Wim.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p01s2-clear",
+   "text": "I carry a shadow show on my back.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p02s1-clear",
+   "text": "I play every part: the king, the twins and the poet.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p03s1-clear",
+   "text": "I am curious about every story.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p04s1-clear",
+   "text": "I like to leap over streams and chase my own shadow.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p05s1-clear",
+   "text": "I am afraid of loud noises.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p05s2-clear",
+   "text": "They make my shadows run away.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p06s1-clear",
+   "text": "When I am scared, my fur bursts out like a ball.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p07s1-clear",
+   "text": "In my show, I talk to myself in ten voices.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p08s1-clear",
+   "text": "One day, I played both twins and started a fight with myself!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p09s1-clear",
+   "text": "Then the quiet passed.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p09s2-clear",
+   "text": "My shadows stopped moving.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p10s1-clear",
+   "text": "My show was dark.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p10s2-clear",
+   "text": "No light, no tale.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p11s1-clear",
+   "text": "Pem explained, \"No one talked to Hum.\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p12s1-clear",
+   "text": "\"Hum could not remember its words.\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p13s1-clear",
+   "text": "\"Hum wanted other words.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p13s2-clear",
+   "text": "But words do not stay in a box.\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p14s1-clear",
+   "text": "Then I leaped out with a flash.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p14s2-clear",
+   "text": "I put a letter in your hand.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p15s1-clear",
+   "text": "Write to Hum.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p15s2-clear",
+   "text": "A letter can charm anyone.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p16s1-clear",
+   "text": "And the letter?",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/p16s2-clear",
+   "text": "It was empty, so you can fill it with delight!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/wim/q1",
+   "text": "What does Wim carry?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/wim/q2",
+   "text": "What happened to the shadows?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/wim/q3",
+   "text": "What happened first, then next?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/wim/q4",
+   "text": "Why was the letter empty?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/wim/q5",
+   "text": "Write three sentences to Hum.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/wim/q6",
+   "text": "Write three sentences about a tale you like.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-wim",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/gav/p01s1-clear",
+   "text": "I am Gav.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p01s2-clear",
+   "text": "A tiny island with a light tower sits on my back.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p02s1-clear",
+   "text": "I swim near the cliffs, and I follow the tide.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p03s1-clear",
+   "text": "I like to whisper.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p03s2-clear",
+   "text": "My whisper is small, but it never stops.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p04s1-clear",
+   "text": "I like to bounce on the waves and swing in the wind.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p05s1-clear",
+   "text": "I am afraid to speak aloud.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p05s2-clear",
+   "text": "Everybody can hear me!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p06s1-clear",
+   "text": "So I whisper, and I whistle a soft song.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p07s1-clear",
+   "text": "When I whistle, little fish come and dance.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p08s1-clear",
+   "text": "One day, I whistled too much.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p08s2-clear",
+   "text": "A hundred fish danced on my nose!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p09s1-clear",
+   "text": "Then the quiet passed.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p09s2-clear",
+   "text": "My light turned off.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p10s1-clear",
+   "text": "I whispered, but nobody answered.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p11s1-clear",
+   "text": "Then you walked up the last stairs to the tower.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p12s1-clear",
+   "text": "I whispered, \"Write it.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p12s2-clear",
+   "text": "Your story can wake the sea.\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p13s1-clear",
+   "text": "You started to write every island in your story.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p14s1-clear",
+   "text": "Hum was waiting at the top.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p14s2-clear",
+   "text": "\"Forgive me,\" Hum whispered.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p15s1-clear",
+   "text": "You smiled with ease.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p15s2-clear",
+   "text": "\"It is OK.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p15s3-clear",
+   "text": "I am here.\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p16s1-clear",
+   "text": "Then I announced it aloud: \"Hum is our friend!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/p16s2-clear",
+   "text": "The master of stories is you!\"",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook"
+  },
+  {
+   "key": "fbook/gav/q1",
+   "text": "What sits on the back of Gav?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/gav/q2",
+   "text": "What happened to the light?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/gav/q3",
+   "text": "What happened first, then next?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/gav/q4",
+   "text": "Why does Gav whisper?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook/gav/q5",
+   "text": "Write three sentences about the sea.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook/gav/q6",
+   "text": "Write three sentences to Gav.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook-gav",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_three_sentences"
+  }
+ ]
+}

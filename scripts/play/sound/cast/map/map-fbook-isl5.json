@@ -1,0 +1,2553 @@
+{
+ "made": "2026-12-29T16:59:20.557Z",
+ "name": "fbook-isl5",
+ "roles": [
+  "tier1",
+  "tier2",
+  "tier3"
+ ],
+ "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
+ "rows": 166,
+ "ready": 156,
+ "missing": 10,
+ "entries": [
+  {
+   "key": "fbook/kol/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/586f1c69526915b038fb.wav",
+   "clip": "586f1c69526915b038fb",
+   "role": "tier2",
+   "seconds": 0.85,
+   "text": "Hello!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "334d016f755cd6dc58c53a86e183882f8ec14f52fb05345887c8a5edd42c87b7",
+    "file_sha256": "c860fafc1e97e1f77a00b24db2ed74b7f54de5158e9290bb7936b2e0c55f65af"
+   }
+  },
+  {
+   "key": "fbook/kol/p01s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/0a223998174306bd2410.wav",
+   "clip": "0a223998174306bd2410",
+   "role": "tier2",
+   "seconds": 2.73,
+   "text": "I live in a small cottage.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "9090409c7ab85f7e52e7f9fdebc993c7d8164f802fc36ca43c6d308be1e97f6f",
+    "file_sha256": "d0238dda7693f49e74a7b91687c50a3678b8dc431260c849a241c612c46cedda"
+   }
+  },
+  {
+   "key": "fbook/kol/p02s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2afa97a14873bc799693.wav",
+   "clip": "2afa97a14873bc799693",
+   "role": "tier2",
+   "seconds": 3.58,
+   "text": "My cottage is in a village near the museum.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "97dc013e2d8bad982421574ed76460760fd824f260cfd334c7e90bbc894d840c",
+    "file_sha256": "7edf9994364a1174528044625ab9f46fa3751f307245ea4cc3150af489c8db24"
+   }
+  },
+  {
+   "key": "fbook/kol/p03s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/fa39d7c80536f4310d5e.wav",
+   "clip": "fa39d7c80536f4310d5e",
+   "role": "tier2",
+   "seconds": 4.23,
+   "text": "I watch things, and I write in my notebook.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "fe98984958c8ae7684e936bff06661f589fee51a43440627e81d652d7600b5bb",
+    "file_sha256": "9ea9e0dcc27d1e5cc9843821befee6c8fe91368f1f1a0a8a01ad2ad2d4649bcd"
+   }
+  },
+  {
+   "key": "fbook/kol/p04s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5543e93683b515ae4162.wav",
+   "clip": "5543e93683b515ae4162",
+   "role": "tier2",
+   "seconds": 2.04,
+   "text": "I like the museum.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "627ee040a2fee2137be34671b62b0299caaec307725608816141c69b7d326b08",
+    "file_sha256": "84cbd86dcf69777441d47c7d0a11dcd575fb20d18abbaca411f2509aabd37109"
+   }
+  },
+  {
+   "key": "fbook/kol/p04s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/b5f19a2b9fcd44a54544.wav",
+   "clip": "b5f19a2b9fcd44a54544",
+   "role": "tier2",
+   "seconds": 3.19,
+   "text": "I can look at a bird wing for an hour.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "1af61dc86c8b08b4421ce96c328b63eb204095209cb541cd0231b7f235caa332",
+    "file_sha256": "5ee718181b580d34258676f6a11cfd1abc00b39158c96b20e6cee14247287110"
+   }
+  },
+  {
+   "key": "fbook/kol/p05s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/6d0478de556de8795715.wav",
+   "clip": "6d0478de556de8795715",
+   "role": "tier2",
+   "seconds": 2.46,
+   "text": "I am afraid of thunder.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "5263eb75a018a4c77695aab36045b181331d3caaabb302ee98f930b988cc8200",
+    "file_sha256": "1a142f7671c70321c33cf0384dfe49435178c3d6e490f9ca98c89f6e7465d610"
+   }
+  },
+  {
+   "key": "fbook/kol/p05s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2ba1b3fc214150fc60cb.wav",
+   "clip": "2ba1b3fc214150fc60cb",
+   "role": "tier2",
+   "seconds": 2.5,
+   "text": "I stay under my bed.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "fcfed142a481ad7db829fc9acc60664ef77698dbe957e211874e7d33f0b732cd",
+    "file_sha256": "d6db4d4d90cad14410dfa2bb6fad063cff49cadd83f4b2a22fef3873590f56c0"
+   }
+  },
+  {
+   "key": "fbook/kol/p06s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/cf4b739b740f47244106.wav",
+   "clip": "cf4b739b740f47244106",
+   "role": "tier2",
+   "seconds": 4.3,
+   "text": "When I feel happy, my skin turns pink.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "9cdec1e97ff1276c93141e900de812c2a4ebe91b137ecc77b45fac704926e58e",
+    "file_sha256": "696d2dde2e11b034fa79984baf2911dda82aa6f9723c27880ae2233208bf3c8a"
+   }
+  },
+  {
+   "key": "fbook/kol/p07s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/0632dd75ec5fd8dd2e9b.wav",
+   "clip": "0632dd75ec5fd8dd2e9b",
+   "role": "tier2",
+   "seconds": 4.26,
+   "text": "I stayed on a red mushroom for a minute.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "33c2f0d39e7bd68051e5dd48adeda8ac768c0991adeef9aeeb1ae5534ef1d957",
+    "file_sha256": "f1da7f84bce505c0f4882d170eddc46e38225e9b143385ba57b2cefc8d4b37ba"
+   }
+  },
+  {
+   "key": "fbook/kol/p07s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/9232a47d6b5b368026bf.wav",
+   "clip": "9232a47d6b5b368026bf",
+   "role": "tier2",
+   "seconds": 2.94,
+   "text": "Now I am red and white!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "2e4c5a42d80197c4ab42c0e163cc2635c53ffa3b1b504df6d1f3d1e9f32c38e5",
+    "file_sha256": "c072d9f5758c63f15c40cd3e4d936c356434e9658e574c6270bd379aaca7d1a7"
+   }
+  },
+  {
+   "key": "fbook/kol/p08s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/f5549b954dd89b539d7e.wav",
+   "clip": "f5549b954dd89b539d7e",
+   "role": "tier2",
+   "seconds": 2.99,
+   "text": "One day, the quiet passed.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "16b638dc0c493917f3af879bde9dba96033426245ed4e86d48a1846b4e4b5209",
+    "file_sha256": "2b988afd8736429732e78ea2fa4453a9007144684b7b1d07ebc060a0840e7b1b"
+   }
+  },
+  {
+   "key": "fbook/kol/p08s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/7da3c1709b57692fdd4b.wav",
+   "clip": "7da3c1709b57692fdd4b",
+   "role": "tier2",
+   "seconds": 2.37,
+   "text": "My notebook was white.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "26d1c6b5d96bf4120ad07582f24bfe7f5a2c766f3a2e1f0724805035823cbd14",
+    "file_sha256": "a5ae2e845d20b0e81efdd82b99ddabe061ffbf41c4c9d54aa110684a4d8a8f0a"
+   }
+  },
+  {
+   "key": "fbook/kol/p08s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/f3bdf069aa2178d56971.wav",
+   "clip": "f3bdf069aa2178d56971",
+   "role": "tier2",
+   "seconds": 2.54,
+   "text": "No words, no language.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "99adc0e3063fbe6d7d3873a4f9ced637e570a1ebf28f5720f765cef28a26b9d3",
+    "file_sha256": "f7da7551650d1655f4c8474257f89ca960e600fe66517ca6eeefdcd6cceba25c"
+   }
+  },
+  {
+   "key": "fbook/kol/p09s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/7d137766b0ce42b9ae09.wav",
+   "clip": "7d137766b0ce42b9ae09",
+   "role": "tier2",
+   "seconds": 2.46,
+   "text": "I looked at my calendar.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "c2a9b3d41c38e7d6846f481ccd7c946d35d3f5630afed52eff9369a44521ff87",
+    "file_sha256": "7cd4d11367d98de38df7c5aed4d297ed970eea9991638ec5758821f455b287dd"
+   }
+  },
+  {
+   "key": "fbook/kol/p09s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/db6add4957594b79310e.wav",
+   "clip": "db6add4957594b79310e",
+   "role": "tier2",
+   "seconds": 2.34,
+   "text": "No days, no names.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "bb75fd03394dd3e3729956d1597e08ef234d4ed2795ee076dcfe532a5b6d1fc9",
+    "file_sha256": "a5d792a73c8356d4e84847d9fd4171f21aa702a6389ab2deff16a5d33a065f85"
+   }
+  },
+  {
+   "key": "fbook/kol/p10s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5c8536354a0ceb020f6b.wav",
+   "clip": "5c8536354a0ceb020f6b",
+   "role": "tier2",
+   "seconds": 3.46,
+   "text": "You and Bix walked into my village.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "7d9ac740f2657c656c547e110939f4f0b4738646bc9ad4b5751d857a7b58d5ee",
+    "file_sha256": "5788ce604e6e16fc020fda7be9e18d6be0e254ebcca99d01c21a0f1e30101b85"
+   }
+  },
+  {
+   "key": "fbook/kol/p11s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/3edb2a1bbbe42553e3be.wav",
+   "clip": "3edb2a1bbbe42553e3be",
+   "role": "tier2",
+   "seconds": 1.65,
+   "text": "You smiled.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "1142bd36e7c4476b331b9b677805b22f3a4c754089828b2b8a83119afda76371",
+    "file_sha256": "7927b92cff2038b7b7068cd550985c2b57f767ae0656f8c62354f5f58af3a8d2"
+   }
+  },
+  {
+   "key": "fbook/kol/p11s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/364abd92b7eed833b449.wav",
+   "clip": "364abd92b7eed833b449",
+   "role": "tier2",
+   "seconds": 2.37,
+   "text": "\"I like this one.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "382294470e52c7e71c462fa94856cf272a16d351702b1af010ca012ded1a5452",
+    "file_sha256": "16baa131d3943392c59d14c4c541b2bb17afdf80925fcfd350cd4ab8ce10b5b6"
+   }
+  },
+  {
+   "key": "fbook/kol/p11s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/1b268dd2f6965e6dcd48.wav",
+   "clip": "1b268dd2f6965e6dcd48",
+   "role": "tier2",
+   "seconds": 1.97,
+   "text": "I can help you.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "c26809adc3cfc1328683c5947a2ed77b037ed53a94a278426356352a767b5bed",
+    "file_sha256": "91d0c50bc6261f2ce600607114ed155c43cd41a579c5a642728b76f0a34eb893"
+   }
+  },
+  {
+   "key": "fbook/kol/p12s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/586f1c69526915b038fb.wav",
+   "clip": "586f1c69526915b038fb",
+   "role": "tier2",
+   "seconds": 0.85,
+   "text": "Hello!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "334d016f755cd6dc58c53a86e183882f8ec14f52fb05345887c8a5edd42c87b7",
+    "file_sha256": "c860fafc1e97e1f77a00b24db2ed74b7f54de5158e9290bb7936b2e0c55f65af"
+   }
+  },
+  {
+   "key": "fbook/kol/p12s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/dc633372abec99d06608.wav",
+   "clip": "dc633372abec99d06608",
+   "role": "tier2",
+   "seconds": 1.53,
+   "text": "I like you.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "4798df1c52698320de28ded35603f7d7ed8b17966ddb3da548a9feeb88dc0229",
+    "file_sha256": "8576abc4baf491ac5a8844b4f8ba427c296791e0ad27a6ad379e4ecc05f0484c"
+   }
+  },
+  {
+   "key": "fbook/kol/p12s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/53ebdf2583025911f48b.wav",
+   "clip": "53ebdf2583025911f48b",
+   "role": "tier2",
+   "seconds": 2.96,
+   "text": "Your hat has soft fur.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "86ebe3e605a0a0687acbdde27608c8e947d48822b4a04c298915be5a238a82ea",
+    "file_sha256": "908354cfb58e7c972fc71ed0f86cb4eea3f256ebd8e1706a8baaba739bc09ae2"
+   }
+  },
+  {
+   "key": "fbook/kol/p13s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/7e61857a61c629918fcc.wav",
+   "clip": "7e61857a61c629918fcc",
+   "role": "tier2",
+   "seconds": 1.58,
+   "text": "And my notebook?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "bc93cd077e8aa87406aa0d57816f286009799391cc4751d05abedc27be1a4e9e",
+    "file_sha256": "9b676a13c794f26e48b1f1c5159006a907e8d9e1f832b4884e17a383ebb9faf1"
+   }
+  },
+  {
+   "key": "fbook/kol/p13s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/17fb3855a2003a2f3126.wav",
+   "clip": "17fb3855a2003a2f3126",
+   "role": "tier2",
+   "seconds": 4.34,
+   "text": "Now it is full of words, about you!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "3c31464a3d36fb6c63699a97139876d419bee1e170fc457a9d4d33d53f8d40ac",
+    "file_sha256": "7f4300f29bae0317a58c94e4995e1eec78f28b1f153fc629ca8f546bc9e870c8"
+   }
+  },
+  {
+   "key": "fbook/kol/p14s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/3c5408735977b1b1173f.wav",
+   "clip": "3c5408735977b1b1173f",
+   "role": "tier2",
+   "seconds": 1.06,
+   "text": "Goodbye?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f763b00581192414dbd1600ef041902961d340d209a399eabb2b0c6eeb55e585",
+    "file_sha256": "b4a76773e3e9406de0e05c1d35fe61d32e2d75c15de3baf88c69681a36596062"
+   }
+  },
+  {
+   "key": "fbook/kol/p14s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/c58f271280833de11b35.wav",
+   "clip": "c58f271280833de11b35",
+   "role": "tier2",
+   "seconds": 1.94,
+   "text": "Not goodbye.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b70ae13fa6ee67702a34d36d6797faffacbf08000be4ef549147eedc580053c1",
+    "file_sha256": "df06b54626c7a5f5e562f3601fa54090f1ca1a12f8cc7707610ba52b7f5bc484"
+   }
+  },
+  {
+   "key": "fbook/kol/p14s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/7e6962097c4a38cd8fa9.wav",
+   "clip": "7e6962097c4a38cd8fa9",
+   "role": "tier2",
+   "seconds": 3.19,
+   "text": "Half of my notebook is for you.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "4eeead48a8b47ea6b8abfe425fead9402510d1522cc58ab4b4c0e4091668aa4b",
+    "file_sha256": "6fe4bf8bfd6906fb47631bb83eb6ed8d09344dac40d9b83de819261a872a14a8"
+   }
+  },
+  {
+   "key": "fbook/kol/p14s4-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/1bad8484337f9cce3aff.wav",
+   "clip": "1bad8484337f9cce3aff",
+   "role": "tier2",
+   "seconds": 1.79,
+   "text": "Hello, friend!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "3d662ccecdf8f87dc181733f4835f677332560dae2f47d7dbac5060ebb3a39df",
+    "file_sha256": "2afa84a127e45658cfba59d42ed6cbc18f97adaabd1ccfdc9044854b96a95f8b"
+   }
+  },
+  {
+   "key": "fbook/kol/q4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/4b51a45f5118056d1c8a.wav",
+   "clip": "4b51a45f5118056d1c8a",
+   "role": "tier2",
+   "seconds": 3.98,
+   "text": "What is in the notebook at the end?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "24442609639ce1f311d198bbded6e8f73012a5d16dec49fe81f1ca82d21b2224",
+    "file_sha256": "d6b611405567ecb9c196211d27dcb21f916591c5a7cdb05fe1c4b6b19885e321"
+   }
+  },
+  {
+   "key": "fbook/kol/q5",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ad7d2ae351537dd1e5ae.wav",
+   "clip": "ad7d2ae351537dd1e5ae",
+   "role": "tier2",
+   "seconds": 3.75,
+   "text": "Write about a thing you like to watch.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "dfd4ee6bc795b2bb43ffda4daa4de6fe1e3ecb2b7e0440cb9a82e21e323615cb",
+    "file_sha256": "a456ba0aed0e88f80e93e2cfb632f390018062fb68c67cd6c0d2310298b03519"
+   }
+  },
+  {
+   "key": "fbook/jot/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/59e5a5134e60e644117a.wav",
+   "clip": "59e5a5134e60e644117a",
+   "role": "tier2",
+   "seconds": 1.64,
+   "text": "I am Jot.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "5e3681be9e0e6a7bcbab616932ff2af463477e40a1bc413f321a6804cefb2f5b",
+    "file_sha256": "88e14c352f7eea09122302a3d386a8291a05a57d615b1f470606f9df1104fa7f"
+   }
+  },
+  {
+   "key": "fbook/jot/p01s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/e5dfc3b9c4a52df1e0cc.wav",
+   "clip": "e5dfc3b9c4a52df1e0cc",
+   "role": "tier2",
+   "seconds": 3.78,
+   "text": "I live in a hole in a field.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b464caa989df805f62e73ba388b96e7205fd29edbad7676dead7fa8b25e0bb4d",
+    "file_sha256": "85397f216ddec4e76acb203b92847ad938a25dfc3d226e60b9b68be1739d6b21"
+   }
+  },
+  {
+   "key": "fbook/jot/p02s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d783d6897554efb8e3b5.wav",
+   "clip": "d783d6897554efb8e3b5",
+   "role": "tier2",
+   "seconds": 2.24,
+   "text": "I have a purple kite.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "30edb46a3aa5941efb9c11f1ef5ef2036fadf3e652adcadef051441d39eca9c0",
+    "file_sha256": "291719525758a9ca709f91651cfa30c4fe79dbd2547f33fe99509b5ca173a69e"
+   }
+  },
+  {
+   "key": "fbook/jot/p02s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/627eed6e81336fdd1a6c.wav",
+   "clip": "627eed6e81336fdd1a6c",
+   "role": "tier2",
+   "seconds": 2.49,
+   "text": "I can ride the wind!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "3c30f9268ccd8fb5c248b77b9ba97fdb8228e84f3ebcf48d3fc5a9712fd47121",
+    "file_sha256": "2677ee9c5ac6e50aff19c9efb630761f820a89668ace315b9c9b92418f444675"
+   }
+  },
+  {
+   "key": "fbook/jot/p03s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ff1f5833d8df01e97375.wav",
+   "clip": "ff1f5833d8df01e97375",
+   "role": "tier2",
+   "seconds": 2.02,
+   "text": "I like sweet things.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "11e0763d436a90e809d5af731941324de3aeeec040e58c590915d68bb3a3998c",
+    "file_sha256": "95a04d88ba1bb061f0b0404e231a556fc6bb375c53f886967a393f7f9f76155d"
+   }
+  },
+  {
+   "key": "fbook/jot/p03s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/58711d1e5719160fc35e.wav",
+   "clip": "58711d1e5719160fc35e",
+   "role": "tier2",
+   "seconds": 3.67,
+   "text": "I like to run, jump and throw.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "d40cc8f721cbb8072466ccbd8039be335ef5b6a03fdc5deb4700cbe2ffb92f91",
+    "file_sha256": "ff0e5d788f4a9fe74c67183c7fbf3c027298ea4651da566d602b64055172f41b"
+   }
+  },
+  {
+   "key": "fbook/jot/p04s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/07e200360ad5a4ec946a.wav",
+   "clip": "07e200360ad5a4ec946a",
+   "role": "tier2",
+   "seconds": 2.48,
+   "text": "I can spell my name.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "a7bdcccb8e96f5a7489c66ec3ea0bcc0b7368676d8cf914b1b92d3c25c87b38f",
+    "file_sha256": "4407bc71afb3cc196668a58cf6c2442d64b2c1dcf836852ecffdeccd27b207a4"
+   }
+  },
+  {
+   "key": "fbook/jot/p04s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/fa5078f6885a40f25e4e.wav",
+   "clip": "fa5078f6885a40f25e4e",
+   "role": "tier2",
+   "seconds": 2.08,
+   "text": "I am smart!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f6cf04e194a95cf3f4fbda20cc53877d902731f884f63d4fe7c515f49c51512a",
+    "file_sha256": "fd3b2a74a5fc6af8d8b360ad9c9c65096a04d86790f088fadd0296ea153b946e"
+   }
+  },
+  {
+   "key": "fbook/jot/p05s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/8eda902204816cc5a53a.wav",
+   "clip": "8eda902204816cc5a53a",
+   "role": "tier2",
+   "seconds": 3.12,
+   "text": "I am afraid of big planes.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "298bba4db3f0aeb53690724bbe33153432d4f3d75c9f6b27713b4d19ce4491ff",
+    "file_sha256": "3c198589041707ec70e8112bbf3fe5970f6fea12d92b3a77a6d8b136d5c0588f"
+   }
+  },
+  {
+   "key": "fbook/jot/p05s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/a25cbf99b2ad23a2f32f.wav",
+   "clip": "a25cbf99b2ad23a2f32f",
+   "role": "tier2",
+   "seconds": 2.29,
+   "text": "They are so noisy.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "95885cb6be1ef0f51d6de2756899552f7be2fdaee243517321095a0af692e565",
+    "file_sha256": "5571b19e32cae7042cdc8c793d45e7357d4d5f17c615b057e0febc9b5b9e062a"
+   }
+  },
+  {
+   "key": "fbook/jot/p06s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d6ff5b05444b0745f51c.wav",
+   "clip": "d6ff5b05444b0745f51c",
+   "role": "tier2",
+   "seconds": 3.79,
+   "text": "When I land, I fall on my back.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "d651518b0026fe08ee2e670da6b71479d457a8e114ef2088a5aa8793b8aff95b",
+    "file_sha256": "34bab3f9f64ccc774eafcd560cebf9d865012e95ee087fcf0b0c0dcb90a4d90f"
+   }
+  },
+  {
+   "key": "fbook/jot/p06s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/569a2d3e026d17dc420f.wav",
+   "clip": "569a2d3e026d17dc420f",
+   "role": "tier2",
+   "seconds": 0.65,
+   "text": "Pop!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "fdcd55f4fe185fccb9704ce0e50ffee2b562056c5a17b112eef8a32d8b994b74",
+    "file_sha256": "a1392d2bd6e01b4f4616056b2754c519a15f2e3d23843142349eb23cd0a9165c"
+   }
+  },
+  {
+   "key": "fbook/jot/p07s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/501ca7304221bb6a400f.wav",
+   "clip": "501ca7304221bb6a400f",
+   "role": "tier2",
+   "seconds": 3.31,
+   "text": "The wind can blow me into a tree.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f0ed4a3ac0bc2c84226856d9dcfd0839e14ba06cf169d98f028c54259b54523b",
+    "file_sha256": "0a2f3ffd1a1973ccf0609e806df723920c2f83c2a76f7adfeae64924451a600c"
+   }
+  },
+  {
+   "key": "fbook/jot/p07s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5575c4b70822d95044ae.wav",
+   "clip": "5575c4b70822d95044ae",
+   "role": "tier2",
+   "seconds": 2.82,
+   "text": "I sit there, so cute.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b4a9f997280f84481b591432c20cd2e0137d288e98cdeb3e5c27c0f64dfae929",
+    "file_sha256": "c9387e4f31a6f8fa35cc59531acbfcdaf6192a7c4b707eb8a68de859bb63be65"
+   }
+  },
+  {
+   "key": "fbook/jot/p08s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/f5549b954dd89b539d7e.wav",
+   "clip": "f5549b954dd89b539d7e",
+   "role": "tier2",
+   "seconds": 2.99,
+   "text": "One day, the quiet passed.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "16b638dc0c493917f3af879bde9dba96033426245ed4e86d48a1846b4e4b5209",
+    "file_sha256": "2b988afd8736429732e78ea2fa4453a9007144684b7b1d07ebc060a0840e7b1b"
+   }
+  },
+  {
+   "key": "fbook/jot/p08s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/a361ea2b469d0bf1bbaf.wav",
+   "clip": "a361ea2b469d0bf1bbaf",
+   "role": "tier2",
+   "seconds": 2.4,
+   "text": "I wanted to send a message.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "037d5a732ff1632bc62201fcac6e7450a461ab6222d0e9f148ad0b8b1638434e",
+    "file_sha256": "7a0f080b40117752b196eb90bd286e8f49666d68bcc68521c3bf43ced29b9df8"
+   }
+  },
+  {
+   "key": "fbook/jot/p09s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/13c44cb253a97bf1affb.wav",
+   "clip": "13c44cb253a97bf1affb",
+   "role": "tier2",
+   "seconds": 3.78,
+   "text": "I asked my friends, but nobody could answer.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "7f249ebdd2960ba77e2621281be4f8d8d189dd580404ec82a62fd5edfe712c9d",
+    "file_sha256": "b31619d6187cc5859d13c5b8a48297478d63b6bc4686c09a7e817115b6566307"
+   }
+  },
+  {
+   "key": "fbook/jot/p10s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/376eb425b5c5cd7d90ba.wav",
+   "clip": "376eb425b5c5cd7d90ba",
+   "role": "tier2",
+   "seconds": 3.31,
+   "text": "At the river, one stone was missing.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "e905740273ae3c945a96c39c963a7774f71f031df47a2756feac205a70f4e169",
+    "file_sha256": "6d63a96c38c00119d99eb8e01d30c9d3d3d7461067bdfad5020853fabd4cd810"
+   }
+  },
+  {
+   "key": "fbook/jot/p11s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d07ae2067c187340d5f6.wav",
+   "clip": "d07ae2067c187340d5f6",
+   "role": "tier2",
+   "seconds": 1.71,
+   "text": "\"Can you help me?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "47ec6dd2edafcbf90ea8e9729d2369458594adb90ae9522a22bb48954a0b4628",
+    "file_sha256": "7d76a8a1408e6e7d7d24fc39c50a844b0dff728b45f11eaf2bb42b037e63adc0"
+   }
+  },
+  {
+   "key": "fbook/jot/p11s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/46d086ae8361d46259ee.wav",
+   "clip": "46d086ae8361d46259ee",
+   "role": "tier2",
+   "seconds": 2.2,
+   "text": "I want to go there.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "22022c39dd3f7296625e9dc9046324ccb669ce1916155327a3c4c21bc7eb972f",
+    "file_sha256": "201cb0d37bdee1cb1a66e80dc790c983b6abcd54407ba0844a31e35b17891a47"
+   }
+  },
+  {
+   "key": "fbook/jot/p12s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/befe689b3af8affdac28.wav",
+   "clip": "befe689b3af8affdac28",
+   "role": "tier2",
+   "seconds": 4.22,
+   "text": "You and Bix put the stones in a row.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0e69406b6ca43ce2db1d99472d80727cdc4e511b72feac5478d639433cfd5025",
+    "file_sha256": "26c7ee359de0f34753695d4b2d0ec4d33e59b6381a97b68e4616ead48918f755"
+   }
+  },
+  {
+   "key": "fbook/jot/p13s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/686ab353db2e085b4846.wav",
+   "clip": "686ab353db2e085b4846",
+   "role": "tier2",
+   "seconds": 1.7,
+   "text": "And my message?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "4ab7c9cf50247220677f6659af7a9d1f0b1564dfec5c926ff583209108085832",
+    "file_sha256": "495607a8cd8d571639efda98ccb580ef4ac079d40c046e4d73cfa753f9ae97f6"
+   }
+  },
+  {
+   "key": "fbook/jot/p13s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/4b9bb1a5edcc169e35fc.wav",
+   "clip": "4b9bb1a5edcc169e35fc",
+   "role": "tier2",
+   "seconds": 3.79,
+   "text": "It is on my kite, in the sky.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "98954ee040160dbe7b4215ffa0ecf8a839170e9a8f024fc002c89fc305a29f56",
+    "file_sha256": "7d250a6039d48f16ccd69206330e97b6e8921ed033ac5364362640af1fd7a747"
+   }
+  },
+  {
+   "key": "fbook/jot/p14s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/27c8c6adb29b1857942f.wav",
+   "clip": "27c8c6adb29b1857942f",
+   "role": "tier2",
+   "seconds": 1.66,
+   "text": "\"Thank you, friends!\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "6fa54d0d30b337fc665d81b35301e1bde7fb2e46e135034bd477e38162e0fb68",
+    "file_sha256": "3c58ee00554b261de501850f43579f8ca9fb88dfbf1e431fb95a10f7779006e9"
+   }
+  },
+  {
+   "key": "fbook/jot/q1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/f4cd1f22f6717232fc2a.wav",
+   "clip": "f4cd1f22f6717232fc2a",
+   "role": "tier2",
+   "seconds": 2.74,
+   "text": "Where does Jot live?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "197f06d2c19535e014127f12168390fb81c136a5c3b57c32369d26dd79ef1cf1",
+    "file_sha256": "0df64e4635ca9c51c7b398bd2fa46ecbcbd55efead14ef8c371a53488ccdf99c"
+   }
+  },
+  {
+   "key": "fbook/jot/q2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/4d6b2985b4e324d7b6f6.wav",
+   "clip": "4d6b2985b4e324d7b6f6",
+   "role": "tier2",
+   "seconds": 3.26,
+   "text": "What color is the kite?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0a7a53db20fe48b3281b75099539b73b01b87a41f83596fb41f08e30f52558f1",
+    "file_sha256": "c64f28ae34866148b87801a1105fff26dac1be3872dac479a7eb2891c24718bd"
+   }
+  },
+  {
+   "key": "fbook/jot/q3",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/96df6eee48256870e65d.wav",
+   "clip": "96df6eee48256870e65d",
+   "role": "tier2",
+   "seconds": 3.32,
+   "text": "What is Jot afraid of?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "97ab8bfc06ac65c871c8741ff2c5571072c7bc733be9d8589ea4a0cede396f24",
+    "file_sha256": "85662e87398de9cec04b8b60bed09833233432080c92ee2a14ee67f019590764"
+   }
+  },
+  {
+   "key": "fbook/jot/q4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/61cbba45381ab5a17ff9.wav",
+   "clip": "61cbba45381ab5a17ff9",
+   "role": "tier2",
+   "seconds": 3.57,
+   "text": "Where is the message at the end?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "74ccd283bde481f2d3a978e705957374c22c8e576fb97a2c05eea025050e5368",
+    "file_sha256": "867ff0858237ed1cd0665fb23a3ea4750c6e6246b4f2bef4fa987c96e8ca5a4e"
+   }
+  },
+  {
+   "key": "fbook/jot/q5",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/150c2f9fdeabd45f304b.wav",
+   "clip": "150c2f9fdeabd45f304b",
+   "role": "tier2",
+   "seconds": 5.11,
+   "text": "What can you do? Write one sentence with \"I can\".",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "bec4549b3a74e2d72a6affb7f331628f374927cf9aceb9cdf0251ad94372ac26",
+    "file_sha256": "47dc95251593e2bf1425fa9aca72d11eae6237fb1130417b1e9e109573954afc"
+   }
+  },
+  {
+   "key": "fbook/jot/q6",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/7d3ccaa1fae4b6105757.wav",
+   "clip": "7d3ccaa1fae4b6105757",
+   "role": "tier2",
+   "seconds": 3.19,
+   "text": "Write a message to Jot.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "40f9a1861986550c123e986b8b7d658519b1275b763794bd9abae407c40d5112",
+    "file_sha256": "706aa7cc3e038e83c2a644580fc4f1ced477fa4cee35de067a330dc0dd80f6d2"
+   }
+  },
+  {
+   "key": "fbook/zun/p01s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/c217c0cef190b5b23e41.wav",
+   "clip": "c217c0cef190b5b23e41",
+   "role": "tier2",
+   "seconds": 1.62,
+   "text": "I am young.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "75527c3d67f2ad9b976ea9fe816d348eb281f7b5b6950d906fd667264b5b3ba1",
+    "file_sha256": "8d11754acadf68006976b45c5ad48b74e0b1ec154c781faad3a42625ca241619"
+   }
+  },
+  {
+   "key": "fbook/zun/p01s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/1f5ceb37cf29e4d9ca8f.wav",
+   "clip": "1f5ceb37cf29e4d9ca8f",
+   "role": "tier2",
+   "seconds": 2.91,
+   "text": "I live in the round lake.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "4bf37433f7df4307074f75a88978229e3fac411bc76283b838782253073d0a8d",
+    "file_sha256": "d44473740c8ae9eac709b394616a4decb89547b4c3c9d769ef20e4d2c4a8dba2"
+   }
+  },
+  {
+   "key": "fbook/zun/p02s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/466a8eb834a94860d073.wav",
+   "clip": "466a8eb834a94860d073",
+   "role": "tier2",
+   "seconds": 2.69,
+   "text": "I like to follow my friends.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "920a9af731761d95071d7d2316fcc0eda51c3613ff216e4333b78f652b1319ce",
+    "file_sha256": "cad2183f70e94d2b0a5e374c0c19b8b3480ce6f59fb87ba27ec825982e50b884"
+   }
+  },
+  {
+   "key": "fbook/zun/p02s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/bd06f8a4902bb5743f71.wav",
+   "clip": "bd06f8a4902bb5743f71",
+   "role": "tier2",
+   "seconds": 2.48,
+   "text": "Where you go, I go!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "a226eb0b6ab7fc760354e4c629f500e924f22b49ebac534d9fc0aefa30b38ae3",
+    "file_sha256": "393cedf0fc34f89813545f5e2ced90f2c8f711196d76e3460707ae8964b79229"
+   }
+  },
+  {
+   "key": "fbook/zun/p03s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/a12648d4ace31b23b931.wav",
+   "clip": "a12648d4ace31b23b931",
+   "role": "tier2",
+   "seconds": 1.93,
+   "text": "I do not lead.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "3ab3999554c2fee359c8da988e3ffe6e621ee5d96668719f46f9b6ac1fd60627",
+    "file_sha256": "f724448ae83ff3be23204a39950c7ae494ff8cd4ea5f87047d637c270a641bf7"
+   }
+  },
+  {
+   "key": "fbook/zun/p03s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/9a0f48626846d499b539.wav",
+   "clip": "9a0f48626846d499b539",
+   "role": "tier2",
+   "seconds": 3.08,
+   "text": "I say, \"Let's do it together!\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "c10f1f3f8c8b8788d2ddee088c831a8851951479b09822d369ada3777faac6b9",
+    "file_sha256": "8477d43bb65a09e4ea1f3137f691fb3183cf03a9e2f6e2b9ef76006391c12a02"
+   }
+  },
+  {
+   "key": "fbook/zun/p04s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/3d77a60e8e1a0b879674.wav",
+   "clip": "3d77a60e8e1a0b879674",
+   "role": "tier2",
+   "seconds": 2.67,
+   "text": "I wonder about many things.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "60b3beee1265f50094e78d5c7cf80333d346a50019a1b8711c3d692b27475fd4",
+    "file_sha256": "393c2cb009f277c9863930966ac995556715a52eed85652b98c54edd3e66e5f7"
+   }
+  },
+  {
+   "key": "fbook/zun/p04s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/9f447b1175c0560c0990.wav",
+   "clip": "9f447b1175c0560c0990",
+   "role": "tier2",
+   "seconds": 3.51,
+   "text": "I keep a record in a round book.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "de318f326c810433cf688c276eafdc3c74abb18c6e70c9c8c9b04e4a3a5fba63",
+    "file_sha256": "420c32c589039609876cd7cae739deb47797d4b345b052e4a54aa2a927e986a7"
+   }
+  },
+  {
+   "key": "fbook/zun/p05s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/e9541459a4cb12b2e2f3.wav",
+   "clip": "e9541459a4cb12b2e2f3",
+   "role": "tier2",
+   "seconds": 2.47,
+   "text": "I am afraid to choose.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b09969f76708cb4f7a5bb97b54b201c78bb0fa710eb0488293011ff5bd98a194",
+    "file_sha256": "dac027c522e07cbac515aa2030711130b9e47a8262c1b35880951e0f4ef39a24"
+   }
+  },
+  {
+   "key": "fbook/zun/p05s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/471880560e8cd2392e6e.wav",
+   "clip": "471880560e8cd2392e6e",
+   "role": "tier2",
+   "seconds": 2.38,
+   "text": "Every choice is hard.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b236e5183666b17f6074da709eb6004b120739124d2057239c27f07beeb95cdc",
+    "file_sha256": "5d5dcf8e96b272d5653c50844155837c53574e1183db4c23fe3c98235503c802"
+   }
+  },
+  {
+   "key": "fbook/zun/p06s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5a6edc4e46b33b1a92a4.wav",
+   "clip": "5a6edc4e46b33b1a92a4",
+   "role": "tier2",
+   "seconds": 4.36,
+   "text": "I wear a hat, and I lose it every day!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "08afef7fa4871eda521ac3442f3928282442609b839b23842335be71eda4d325",
+    "file_sha256": "ea02bbc8b356249d80d243653cc5a3f608778bd2be33bd534a3b3e56e78ea08d"
+   }
+  },
+  {
+   "key": "fbook/zun/p07s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/68265097455a139bd836.wav",
+   "clip": "68265097455a139bd836",
+   "role": "tier2",
+   "seconds": 3.78,
+   "text": "Last year, my hat was on a fish!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "31c579bb4dea35db2b3c7deb07b8f3c6c6fbf6a4ed0a3984fe2b4bd168021f65",
+    "file_sha256": "d69d5e1488246d099613dcf4a7e82a5b82654ab9fdab4ef2396bd4037b045f9a"
+   }
+  },
+  {
+   "key": "fbook/zun/p08s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5e3fef607f4138e801f7.wav",
+   "clip": "5e3fef607f4138e801f7",
+   "role": "tier2",
+   "seconds": 2.49,
+   "text": "Then the quiet passed.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0d91341b17111b9749c2665c2c6117d75652af2c24f0c7bb91623e16f92c80ea",
+    "file_sha256": "8b6e2d86fafdc177e432e9b03b73515ac2c88d904d14bdac57c6aa1bdd770932"
+   }
+  },
+  {
+   "key": "fbook/zun/p08s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d200ea72a4e1b71867ab.wav",
+   "clip": "d200ea72a4e1b71867ab",
+   "role": "tier2",
+   "seconds": 2.64,
+   "text": "Nobody called, \"Let's play!\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "47c55acf7174223dc9cde2d71ced34ec264a3433d7362df0f37de383f3defad3",
+    "file_sha256": "5345a51cb65f1f9a57d45cc389dcf0d56e5df44047b53b4635cf0da4b8300daf"
+   }
+  },
+  {
+   "key": "fbook/zun/p09s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/bf7f0e8b3a755b4fc7ee.wav",
+   "clip": "bf7f0e8b3a755b4fc7ee",
+   "role": "tier2",
+   "seconds": 1.81,
+   "text": "I stayed alone.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b74ca450158fe115e0c3c6a694220ca6824cb0430753aad4503b9ce610b78630",
+    "file_sha256": "862d48eb2cd88d8cc6ff6573dcb2f7b13652b1a4aa2ced0abad5757534f139dc"
+   }
+  },
+  {
+   "key": "fbook/zun/p09s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2390ca27bd192568323e.wav",
+   "clip": "2390ca27bd192568323e",
+   "role": "tier2",
+   "seconds": 2.47,
+   "text": "When can we play again?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0d1f489973b2e46ef8707782cb9d42dde6590c60172a53343d87384f27081940",
+    "file_sha256": "92526d126e8ebfdcd2228013d3d1a7b5d5ddbdc49fff528466f518cee0f87592"
+   }
+  },
+  {
+   "key": "fbook/zun/p10s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2f703d2920af44a2d9fc.wav",
+   "clip": "2f703d2920af44a2d9fc",
+   "role": "tier2",
+   "seconds": 1.54,
+   "text": "\"Where is my hat?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "52afebaae3b6936ef72b6fcde7f76282d2c8abd36b7359186871deeb79ba4f7c",
+    "file_sha256": "aefab0cfac9a03b7912c65e02661058cd3ab42f721cb565fb4499d46b8005a95"
+   }
+  },
+  {
+   "key": "fbook/zun/p10s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/864e1372c185cd1dc09b.wav",
+   "clip": "864e1372c185cd1dc09b",
+   "role": "tier2",
+   "seconds": 1.74,
+   "text": "I am sad.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "1732f16f472ba85e3089a76c80ae2c0491f3258957de0c55bd2aa5a66f818555",
+    "file_sha256": "e6ba181360f6922ff59dd4767262a02a4a06ef244f808436d8e37a7dd1143e89"
+   }
+  },
+  {
+   "key": "fbook/zun/p11s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ef00a6d2c8ff7c7d2d60.wav",
+   "clip": "ef00a6d2c8ff7c7d2d60",
+   "role": "tier2",
+   "seconds": 2.45,
+   "text": "You pointed at a tree.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "8cbcf6fd34bc4d9812d9f790008a98159e153d9c22632ec172c22260c2983081",
+    "file_sha256": "8eefbe8a9cc3710a5dbbcafa507ff806c170c376cba96284a98254bdb65c4040"
+   }
+  },
+  {
+   "key": "fbook/zun/p11s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/f5f4b1b1eaa0b408153d.wav",
+   "clip": "f5f4b1b1eaa0b408153d",
+   "role": "tier2",
+   "seconds": 2.49,
+   "text": "My hat was up there!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "bebbcf8c949d2573fe56e980ae33e48d8eb729f7e5f0b2b40c1e93f5bcbcc6ac",
+    "file_sha256": "413bbe45f323ad6afd2936561e996184fd449a19506d5938fbb0b652d90619e5"
+   }
+  },
+  {
+   "key": "fbook/zun/p12s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/652d6f21fec9b729372e.wav",
+   "clip": "652d6f21fec9b729372e",
+   "role": "tier2",
+   "seconds": 2.32,
+   "text": "We climbed up together.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "66a8480e6fa6930f2649db91c6ce6ea97e2ea7b408613d06fb280e7cb524c3fe",
+    "file_sha256": "3c6df08628e9fe1850e87b22456fa0ba3f5365d8d794cf603fc1909ed2174b72"
+   }
+  },
+  {
+   "key": "fbook/zun/p12s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/8b1491a4d04b3562c1b9.wav",
+   "clip": "8b1491a4d04b3562c1b9",
+   "role": "tier2",
+   "seconds": 1.28,
+   "text": "My hat!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "bee344410092ebd44dced0885245dc1b8dac2e8ad5c8faf5cc840abecfc75e8e",
+    "file_sha256": "d6fe42707adeec55034b38147b6e28043b86df883996aae1ce6b18eca3241d39"
+   }
+  },
+  {
+   "key": "fbook/zun/p12s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/61e6496945bac2ed3d94.wav",
+   "clip": "61e6496945bac2ed3d94",
+   "role": "tier2",
+   "seconds": 2.03,
+   "text": "I am happy now.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "21b74815c92527db7909bc0cda61ff223fc37f87a9f145e785df73a7d0e4af25",
+    "file_sha256": "29eafa4071aaf634955c522fa5f9e156e5052367b9099f3f9765757e4fdf8f51"
+   }
+  },
+  {
+   "key": "fbook/zun/p13s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/de8bd7eb60b10a7235ca.wav",
+   "clip": "de8bd7eb60b10a7235ca",
+   "role": "tier2",
+   "seconds": 2.83,
+   "text": "Then: \"Let's play a quiz!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "4f481aaca436c97d6f57a51613c2ab9106d89f7ca76512edf3cf470ebbd72cfb",
+    "file_sha256": "defeb909972464786feb072a8e721c6b9d59f476578ea18f17c5a288088e4c5c"
+   }
+  },
+  {
+   "key": "fbook/zun/p13s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2ad106688d3919a73c35.wav",
+   "clip": "2ad106688d3919a73c35",
+   "role": "tier2",
+   "seconds": 2.86,
+   "text": "Level one: where is my hat?\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0ad3d99027c8912fe921502bdad00ee788898d1683516be080c7e70e065b8616",
+    "file_sha256": "8929f21a349036243842a9c181364fca1fbb5decf038d674568aae985b6da8c9"
+   }
+  },
+  {
+   "key": "fbook/zun/p14s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/e7c39f0c2f0b469e25dd.wav",
+   "clip": "e7c39f0c2f0b469e25dd",
+   "role": "tier2",
+   "seconds": 1.6,
+   "text": "On your head!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "11459339e22e9625873c7fd9043c754ad2a9c75d22df8281139b39cd764539bb",
+    "file_sha256": "3f2e5c7600db020a9aae19e4028230f3a229b437e213c8079663b42a65f63045"
+   }
+  },
+  {
+   "key": "fbook/zun/p14s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/727ae0b310e9c961a8cd.wav",
+   "clip": "727ae0b310e9c961a8cd",
+   "role": "tier2",
+   "seconds": 4.22,
+   "text": "Now you lead, and soon I will follow you.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "37088354736b3c9ca3118fbf4d503bcbc158a2ed51ec8cfff0e7d8c2200f5602",
+    "file_sha256": "c817be2f7af304f2f5a081b50595d73f1834aad8e756307e9ba64b850cb8338d"
+   }
+  },
+  {
+   "key": "fbook/zun/q3",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/bc2427498f6b414191a2.wav",
+   "clip": "bc2427498f6b414191a2",
+   "role": "tier2",
+   "seconds": 3.06,
+   "text": "Where was the hat last year?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "38e52f60693ff7a9e86abb56493fced41ddc1ea1595fb785e5af3bc49ff041be",
+    "file_sha256": "ccaa4b7b4f930b631b7ef88f55431a75b371ce6fe4f802807752e4ee078dc530"
+   }
+  },
+  {
+   "key": "fbook/zun/q4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/11971067dce9170acea3.wav",
+   "clip": "11971067dce9170acea3",
+   "role": "tier2",
+   "seconds": 3.58,
+   "text": "Where is the hat at the end?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "ce56d899c8b13fc479af8352030e9a863ee9719fdd3e72790879e5e64f967898",
+    "file_sha256": "cea64fcc33c5209215f9c864935a35216a9e6a565567e54683e6ac7bec666e3a"
+   }
+  },
+  {
+   "key": "fbook/zun/q6",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/7feaba81d49ec12e3e69.wav",
+   "clip": "7feaba81d49ec12e3e69",
+   "role": "tier2",
+   "seconds": 4.61,
+   "text": "Where is your hat? Write one sentence.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "df034cad8a041340a1a8e901414fbdf4403438acbf588856b995193ef67041ef",
+    "file_sha256": "a0054916d27f21a67bcf55c0f774878477567e789278a4e0f7ac6a5833c610bf"
+   }
+  },
+  {
+   "key": "fbook/tob/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/90c3fabf014ce3536f7f.wav",
+   "clip": "90c3fabf014ce3536f7f",
+   "role": "tier2",
+   "seconds": 1.75,
+   "text": "I am Tob.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "5e8fc7d6b1cae6f5adccd35d38b2d4a8216a46d75823dc0fea54003dbd805f3c",
+    "file_sha256": "99e88246f09f4ae9d36490542e9c5ade717a595175df349fadd5958cd95556c9"
+   }
+  },
+  {
+   "key": "fbook/tob/p01s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/b60424e726597199418c.wav",
+   "clip": "b60424e726597199418c",
+   "role": "tier2",
+   "seconds": 3.78,
+   "text": "I live near a path in the forest.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "82e4afdb17d173a9dd428b027144c0462c63f58d3403b3acc42008a53ccfc7f1",
+    "file_sha256": "c689c29d0f693fcc219c363bcf1cdc7facf351814796da248f798b636bb50e18"
+   }
+  },
+  {
+   "key": "fbook/tob/p02s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/6bc0752ee61464ea80c1.wav",
+   "clip": "6bc0752ee61464ea80c1",
+   "role": "tier2",
+   "seconds": 2.84,
+   "text": "I have wheels on my back.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f3118be19193140d476a441c979399fad55264db5ab8dd30c3b145c2c94f9fff",
+    "file_sha256": "80442fb8cbbf0e873d0086aa26bbc08ec0646c50a0449ace50fd42623c4bf1e7"
+   }
+  },
+  {
+   "key": "fbook/tob/p02s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/6f479001492a763da4f2.wav",
+   "clip": "6f479001492a763da4f2",
+   "role": "tier2",
+   "seconds": 2.16,
+   "text": "They roll and turn.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "7fccc049eec731624e8bcdb1d29cff14d669b4715134a44ee449ad1d2dec86d1",
+    "file_sha256": "4c8a11a0f70aa42b11e3f508b0e39446fde729c9752d1afdb7e7cb60f08be267"
+   }
+  },
+  {
+   "key": "fbook/tob/p03s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/f9655e1ad5a4c3cc8fa0.wav",
+   "clip": "f9655e1ad5a4c3cc8fa0",
+   "role": "tier2",
+   "seconds": 1.95,
+   "text": "I like a plan.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "c3d2ba908ba7bb51efd6e25d7cc3f4512bd60b91b92a7e78c183c050f274f875",
+    "file_sha256": "e750686e26753d1ad56f1cf4c132ef78b844515b76280c021ab10e032c005461"
+   }
+  },
+  {
+   "key": "fbook/tob/p03s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/70f71df894413e606d3e.wav",
+   "clip": "70f71df894413e606d3e",
+   "role": "tier2",
+   "seconds": 3.34,
+   "text": "I have a schedule for every day.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "a7f33c311c022d708344267f7aa7a345119fb85f5ac0649651f56e899f3daf33",
+    "file_sha256": "9e3c2333f166b023c5cca3c30b209ea135ab89868cfb1bc4c759ad80c4f4c5b5"
+   }
+  },
+  {
+   "key": "fbook/tob/p04s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/e39c67854fd2271befeb.wav",
+   "clip": "e39c67854fd2271befeb",
+   "role": "tier2",
+   "seconds": 2.48,
+   "text": "I always keep my promise.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "8d1950855badc0404c8aa090a97b2575eb0f718e74acc03d9263690ee9ff0cff",
+    "file_sha256": "ddae34012a5a8b95a751e11eba86ef2a3a65469f189bd9715d9b4f0c73aeec7e"
+   }
+  },
+  {
+   "key": "fbook/tob/p04s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d9996324b06f15d71793.wav",
+   "clip": "d9996324b06f15d71793",
+   "role": "tier2",
+   "seconds": 2.23,
+   "text": "That is my secret.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "589c127cac361b0147ce37dfbd63077d0c045bbfc235bc51478d60868b43fbf6",
+    "file_sha256": "be2abc40047a79dafe8f1c3073de554761b04db2573c0391d7cefbed2e2ce23c"
+   }
+  },
+  {
+   "key": "fbook/tob/p05s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ea5d8df0ac3227d04741.wav",
+   "clip": "ea5d8df0ac3227d04741",
+   "role": "tier2",
+   "seconds": 2.91,
+   "text": "I am afraid of big waves.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f408b40ba8e87823f30e86ed2cefca62e00ee456bbde16d9fcba67ca8eacd828",
+    "file_sha256": "5e68fed266e1207489ed7667040a6fdaff4451b59bfaf31510f8fb5373e44ee7"
+   }
+  },
+  {
+   "key": "fbook/tob/p05s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/23978ca0ec9a867d63f4.wav",
+   "clip": "23978ca0ec9a867d63f4",
+   "role": "tier2",
+   "seconds": 2.36,
+   "text": "I roll into a ball.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "137ed4a3a503a0900c6c46bbea9c37b6374fcf5014169be16e3f0fa9e724b10f",
+    "file_sha256": "bf4eed3269ce4670f79b739444fb69525f0bbec8dc3ec67723591cbdb6c64019"
+   }
+  },
+  {
+   "key": "fbook/tob/p06s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/8b86ee8918a585f53bae.wav",
+   "clip": "8b86ee8918a585f53bae",
+   "role": "tier2",
+   "seconds": 5.99,
+   "text": "I count all things: one plant, two plants, three plants.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "74499b5fc9391843b8065bac46b1dff1cbe8c3899c0e16f6f089c333eb14f453",
+    "file_sha256": "ebe821207958dc576bfccff3a5b9575128fbaea4e24f7558958002339451d059"
+   }
+  },
+  {
+   "key": "fbook/tob/p07s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/419ba234a44805df5302.wav",
+   "clip": "419ba234a44805df5302",
+   "role": "tier2",
+   "seconds": 3.81,
+   "text": "One day, I tried to count the rain.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "7328cc232726fcfefa2137c186033a0e37ff2826356e762aa01fe44c12e44c7e",
+    "file_sha256": "3b3ac34196544de063493d878a14673cebeba09cb14fb42ea353a74fea990840"
+   }
+  },
+  {
+   "key": "fbook/tob/p07s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ec0761e62dcaa81d243f.wav",
+   "clip": "ec0761e62dcaa81d243f",
+   "role": "tier2",
+   "seconds": 2.01,
+   "text": "I am still counting!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "6716b2fcd7682d2f4c6a522448f46b2d0078248e22039e5a1d735dccdbadd20d",
+    "file_sha256": "095532ead585b44f2e1d5d1f41d5dd7861a05906dc34f3251ed98bb39a4b3859"
+   }
+  },
+  {
+   "key": "fbook/tob/p08s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5e3fef607f4138e801f7.wav",
+   "clip": "5e3fef607f4138e801f7",
+   "role": "tier2",
+   "seconds": 2.49,
+   "text": "Then the quiet passed.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0d91341b17111b9749c2665c2c6117d75652af2c24f0c7bb91623e16f92c80ea",
+    "file_sha256": "8b6e2d86fafdc177e432e9b03b73515ac2c88d904d14bdac57c6aa1bdd770932"
+   }
+  },
+  {
+   "key": "fbook/tob/p08s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/fa94facf8dc785cc7047.wav",
+   "clip": "fa94facf8dc785cc7047",
+   "role": "tier2",
+   "seconds": 2.36,
+   "text": "My schedule was white.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "3d04c89da6381256e56443a56bcd1d422e9d57c043da6b2612a91bb5bdd36921",
+    "file_sha256": "f01c4b431597475c840d55ad067fbb0b4118e7d06b3f0b2433b96b2b2fd01675"
+   }
+  },
+  {
+   "key": "fbook/tob/p09s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/14956885cfd95605d8f1.wav",
+   "clip": "14956885cfd95605d8f1",
+   "role": "tier2",
+   "seconds": 3.51,
+   "text": "I searched and searched for the words.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "e3520aaa57d4fa0ab205fba7d89f81b7e17d4bd8498a6a182129000a1f8f48a7",
+    "file_sha256": "833def4be42e861688782ec1aa17f6cb49288efa0781f871c7f0b32bd10c297b"
+   }
+  },
+  {
+   "key": "fbook/tob/p10s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/71a0a155b20fd9af29b0.wav",
+   "clip": "71a0a155b20fd9af29b0",
+   "role": "tier2",
+   "seconds": 1.6,
+   "text": "It was raining.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "23f91b280daac44e7035c1b18e30dc3a3f4d508dc779f00ca228e06c9ba571cb",
+    "file_sha256": "2e75c6929be0c54dc99e0a8a2e6e378d12588575855b7d1a5b478f2aae9dfcc4"
+   }
+  },
+  {
+   "key": "fbook/tob/p10s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/8377170a5f1dad891bb0.wav",
+   "clip": "8377170a5f1dad891bb0",
+   "role": "tier2",
+   "seconds": 2.94,
+   "text": "We stayed under a big leaf.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "e8c9bced8380d836c0dd3fd88f0c2f99d2d325a8458c277521722dc15dfae3bc",
+    "file_sha256": "44d6a2d332bbd976de501a6dce972c9063e22cd3d9f407bc948ffefe0e49d96d"
+   }
+  },
+  {
+   "key": "fbook/tob/p11s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/0896756598f0b12fc12e.wav",
+   "clip": "0896756598f0b12fc12e",
+   "role": "tier2",
+   "seconds": 1.95,
+   "text": "\"How is the weather?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "59e5069128ce04824fc5d399ae9e6404817dd7509af944aefa3a3c83cea9a85a",
+    "file_sha256": "81a41ff64fc539b5a8b32c7c476dbd6ba9e3f4fb313e14bcacdb3da507ea5ea5"
+   }
+  },
+  {
+   "key": "fbook/tob/p11s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/c07ef9970879ed3802db.wav",
+   "clip": "c07ef9970879ed3802db",
+   "role": "tier2",
+   "seconds": 1.94,
+   "text": "It is raining.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "93eeca2d67cf592c88423649d712e074a00868eb4e061b02b09d82e283ef7720",
+    "file_sha256": "4ff18678ad96c29b953611e83568c7474e11e3960bdbb350355f23aabf0e1a4b"
+   }
+  },
+  {
+   "key": "fbook/tob/p12s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/3edb2a1bbbe42553e3be.wav",
+   "clip": "3edb2a1bbbe42553e3be",
+   "role": "tier2",
+   "seconds": 1.65,
+   "text": "You smiled.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "1142bd36e7c4476b331b9b677805b22f3a4c754089828b2b8a83119afda76371",
+    "file_sha256": "7927b92cff2038b7b7068cd550985c2b57f767ae0656f8c62354f5f58af3a8d2"
+   }
+  },
+  {
+   "key": "fbook/tob/p12s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ee97fdf312ab4db4aaa9.wav",
+   "clip": "ee97fdf312ab4db4aaa9",
+   "role": "tier2",
+   "seconds": 2.02,
+   "text": "\"I'm making a boat.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "a67dc27aa5efeb8de4619ca32c3aa3ac82f74a414909054b7e95e3623c2207e3",
+    "file_sha256": "a3e1310c297f9c4ba2deeb950074b9b2fad9ff7b7cc44af97fc1ed17093182db"
+   }
+  },
+  {
+   "key": "fbook/tob/p12s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/fd00960904a393ffb77f.wav",
+   "clip": "fd00960904a393ffb77f",
+   "role": "tier2",
+   "seconds": 0.74,
+   "text": "Come!\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "e076c0a3f5f28c51125646054d49b24b1c356b2528bc7a332f92eb32fe327797",
+    "file_sha256": "9d1956c563298d94a8caa2e7965a78706d912ef32aaeb20748e04da78af5f091"
+   }
+  },
+  {
+   "key": "fbook/tob/p13s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/e7cdbfdb96de34996166.wav",
+   "clip": "e7cdbfdb96de34996166",
+   "role": "tier2",
+   "seconds": 3.64,
+   "text": "We pulled a leaf into a boat shape.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "94637f84e197214e71299e630c5fc02a94b99ffc0cd06b0e5aa8ebfb221feca3",
+    "file_sha256": "577659d87b2101ebe1280b527f4097cc723d6990b0b46d7420e18fa6b91aeca0"
+   }
+  },
+  {
+   "key": "fbook/tob/p13s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/eb844f77b9e4a2760953.wav",
+   "clip": "eb844f77b9e4a2760953",
+   "role": "tier2",
+   "seconds": 2.65,
+   "text": "We mixed in my wheels.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "c7d4bf4f121d962b3f379b886c9ae0f418da0b034674d4ddff847f7a2bf3a879",
+    "file_sha256": "0cbd83e41faffd462f091c0a4fea924783b78cc7292dcb0fea9f7e623115ebac"
+   }
+  },
+  {
+   "key": "fbook/tob/p14s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/9e97f3d92eb02d6d12fa.wav",
+   "clip": "9e97f3d92eb02d6d12fa",
+   "role": "tier2",
+   "seconds": 1.84,
+   "text": "And my promise?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "48bd025ae85951ced64665bdd702e9f178a88c6877b84b0e097c7c13d9f50b33",
+    "file_sha256": "8df93a0e736699b67682a094227f3b984f6886f875cf4ab113adb40a76fb322f"
+   }
+  },
+  {
+   "key": "fbook/tob/p14s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d90ce8cffebc4f0b8118.wav",
+   "clip": "d90ce8cffebc4f0b8118",
+   "role": "tier2",
+   "seconds": 3.76,
+   "text": "I will come with you, on every path!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "ca9caa0f5c4fb33b1d5a5b87459228b55f4fd67e4ce7b91264fbd6a8bcaafb84",
+    "file_sha256": "96aa42ea9e645cb31d67f171a4eb23feebfd4a983f286c6e499af9a041d295d0"
+   }
+  },
+  {
+   "key": "fbook/tob/q1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/334bc449cf832bb2970a.wav",
+   "clip": "334bc449cf832bb2970a",
+   "role": "tier2",
+   "seconds": 2.74,
+   "text": "Where does Tob live?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "c87562ac9e39e597bad81b0ec84ec3c370a9d588641c576fad84a14f1247ca8d",
+    "file_sha256": "cbe362c37d7f082b75194c2eaeafe9fad9c236191cc6a790dba7740787d02a64"
+   }
+  },
+  {
+   "key": "fbook/tob/q2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/66fc1b2a98c10289f416.wav",
+   "clip": "66fc1b2a98c10289f416",
+   "role": "tier2",
+   "seconds": 3.57,
+   "text": "What is on the back of Tob?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "fc84cc5baed08e5c7e0f822e973b561d4f60a4033b3b2a919752ec97c5f40716",
+    "file_sha256": "3bece9a092b22ba17d2b48458fc268846e749c0badb7b8968c62ef6a8a5c2eba"
+   }
+  },
+  {
+   "key": "fbook/tob/q3",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/609464223e766eeac0a1.wav",
+   "clip": "609464223e766eeac0a1",
+   "role": "tier2",
+   "seconds": 3.01,
+   "text": "What does Tob try to count?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "c337eb12b31aa1ce8878f3466c043374a4eab63e06d1b2ed742bd0bbe204be4c",
+    "file_sha256": "6a2b7f60386c6f0588b6c811270cfaf372a72a3f24db7bf70a688f1736633efe"
+   }
+  },
+  {
+   "key": "fbook/tob/q4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/983779a1de1897c53e55.wav",
+   "clip": "983779a1de1897c53e55",
+   "role": "tier2",
+   "seconds": 1.66,
+   "text": "What do they make?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "81cffff163bdfa0e0b3ac2509b40a347b3dbdd7181ce5b38f9c2f2d449c435ca",
+    "file_sha256": "c79fd4d4537816e67e893296aebfdd67527acd810fb5d155b268011280c86606"
+   }
+  },
+  {
+   "key": "fbook/tob/q5",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5ae00443d2518349fded.wav",
+   "clip": "5ae00443d2518349fded",
+   "role": "tier2",
+   "seconds": 3.13,
+   "text": "Write one sentence with \"I will\".",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0cfac15d54009f61b3e3f2849f66074a7c5661bf2a42df23351dcdfca353b199",
+    "file_sha256": "d17efa697be5cb4f9ecb0d762099122a46ed9fb38bc334941fc2730660b49646"
+   }
+  },
+  {
+   "key": "fbook/tob/q6",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/e91e3ce58e60a5295ecd.wav",
+   "clip": "e91e3ce58e60a5295ecd",
+   "role": "tier2",
+   "seconds": 4.06,
+   "text": "How is the weather today? Write one sentence.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "4d8cef34ebe58893fdcaa5a2fdbef404641539b8f3e0222087037b6a63df63d8",
+    "file_sha256": "658f0a745b53f75afcf38495b96598b2692cb6db5bc537d67e32249eee9d0f5c"
+   }
+  },
+  {
+   "key": "fbook/wem/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ef07bbc1f6eeb8022b7f.wav",
+   "clip": "ef07bbc1f6eeb8022b7f",
+   "role": "tier2",
+   "seconds": 2.41,
+   "text": "I am Wem.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "37779fab1b8ab19a99694ab190db70595ede66d2d9b721ed9fb0b372e527a6ce",
+    "file_sha256": "c504c86a31d728f274eec3ea10114ba1e99271ee44e99fed8a7c85ef9a243292"
+   }
+  },
+  {
+   "key": "fbook/wem/p01s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/0e203deccb7c1c5beaf9.wav",
+   "clip": "0e203deccb7c1c5beaf9",
+   "role": "tier2",
+   "seconds": 3.69,
+   "text": "I live in a house on the coast.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "a7a00db6b6596d994c6489d8df67d765afaad3fd16c804d72c9a574842cb7d50",
+    "file_sha256": "fdb6e3d72e15ba359adac663b1f55bf7d0a83f99f8d4cd508bff9a20578311f2"
+   }
+  },
+  {
+   "key": "fbook/wem/p02s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ba595da04f69c992d288.wav",
+   "clip": "ba595da04f69c992d288",
+   "role": "tier2",
+   "seconds": 3.51,
+   "text": "I have silver keys for every lock.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "632a7e6bc27ff3badaad517cbad7df0169c042bf607b7875136564068f673921",
+    "file_sha256": "77c745d1efc31ea56e96db98862b265fddbc534b5a4216f96f3a50d1817c9677"
+   }
+  },
+  {
+   "key": "fbook/wem/p03s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/47191394037f3d5ee5c7.wav",
+   "clip": "47191394037f3d5ee5c7",
+   "role": "tier2",
+   "seconds": 2.54,
+   "text": "I like to invite friends.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "a70513a62cdf64e29f1f2c92a45439a748d80f957215520e253bcb27d11da44b",
+    "file_sha256": "c67a286b77639114360313e07ec7a23fe3c39409a1e9c7c50014b9c4032c78d7"
+   }
+  },
+  {
+   "key": "fbook/wem/p03s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/65b1a4aced114417c44d.wav",
+   "clip": "65b1a4aced114417c44d",
+   "role": "tier2",
+   "seconds": 1.61,
+   "text": "Knock, knock!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "1b674b1eae47584fc2f0d73ed466c3560a7c5830620df0c3624d89035f8e1160",
+    "file_sha256": "ca6f188fe0a5be7e1ad92f2250f7e410ceab4210a8eba6ee78b69e1402b04c0d"
+   }
+  },
+  {
+   "key": "fbook/wem/p03s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d59cc87a73a239dc4031.wav",
+   "clip": "d59cc87a73a239dc4031",
+   "role": "tier2",
+   "seconds": 1,
+   "text": "Come in!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "184aada3fec9a846f7b9a19f7db23c03f51394fc5873e65d2fe4154d82b19687",
+    "file_sha256": "fcd4c8e937c0dc85f4e0911ec50147e4b606bbe7e2ca98c3e79969ac163b04c8"
+   }
+  },
+  {
+   "key": "fbook/wem/p04s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/dfc0b7c34617b7582013.wav",
+   "clip": "dfc0b7c34617b7582013",
+   "role": "tier2",
+   "seconds": 4.38,
+   "text": "I like a long journey to wild places.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "af64a8d93599fbc36624395e969c635403ded5ae27577a212ee79edb1d4d95b2",
+    "file_sha256": "7b46a9c16161105bc2e4cde8b29419c9b899c56ec97ff84c0bbabcdd6fe0f663"
+   }
+  },
+  {
+   "key": "fbook/wem/p05s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/380a7767d22d544eafc6.wav",
+   "clip": "380a7767d22d544eafc6",
+   "role": "tier2",
+   "seconds": 2.48,
+   "text": "I am afraid of storms.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "fdfa76b56a26cc64bf67f7f77da187ac319f6734e202cf41dc53ace5dd274271",
+    "file_sha256": "2de3cc82b18771b9d15b51cd2de36501d8231129c31f1393fd4869412bd0e6a8"
+   }
+  },
+  {
+   "key": "fbook/wem/p05s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/06836e12d8e8bc8630ba.wav",
+   "clip": "06836e12d8e8bc8630ba",
+   "role": "tier2",
+   "seconds": 2.08,
+   "text": "I lock my door.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f9e86fd8dd51920e5ea21e8ee45a4f9692b86fd8fe8cabc96a57b64572944480",
+    "file_sha256": "095d21b7e9d4d5813272d9708de3e70d508c7f64768a9b951f7eac643a98de06"
+   }
+  },
+  {
+   "key": "fbook/wem/p06s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/a61147fe654bc564de19.wav",
+   "clip": "a61147fe654bc564de19",
+   "role": "tier2",
+   "seconds": 4.69,
+   "text": "I open every door, and I shout, \"Hello!\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "41d899b2e5f07cb13c953db49cd4dca92b0afbabdbd795b9c59198f526ef348c",
+    "file_sha256": "24ef1f012fb1efbce77d88d51e0e8d34899675c31013820862a07a1673079a23"
+   }
+  },
+  {
+   "key": "fbook/wem/p07s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/29cca51912767b9e203c.wav",
+   "clip": "29cca51912767b9e203c",
+   "role": "tier2",
+   "seconds": 2.93,
+   "text": "One day, I opened a door.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "53cea03f7b15f54b0a25aa68f1b06a01a967e2f593a5d4e48e11fe7f7e483057",
+    "file_sha256": "c0d6ecb29b39a51ded6199efdcf60c05e0f7e29e17b8f396c06da00559bc5614"
+   }
+  },
+  {
+   "key": "fbook/wem/p07s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/0acd8ce202127a59eea3.wav",
+   "clip": "0acd8ce202127a59eea3",
+   "role": "tier2",
+   "seconds": 2.17,
+   "text": "A cow was in the square!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "8806f85812e736e732dc62d678d20aaaf0747b76b015649ec6bbe66036fced26",
+    "file_sha256": "5eb8cfaf991d8339445735f48d14271ad94d9c0a7f9343837d5a0eb239be8a77"
+   }
+  },
+  {
+   "key": "fbook/wem/p08s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5e3fef607f4138e801f7.wav",
+   "clip": "5e3fef607f4138e801f7",
+   "role": "tier2",
+   "seconds": 2.49,
+   "text": "Then the quiet passed.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0d91341b17111b9749c2665c2c6117d75652af2c24f0c7bb91623e16f92c80ea",
+    "file_sha256": "8b6e2d86fafdc177e432e9b03b73515ac2c88d904d14bdac57c6aa1bdd770932"
+   }
+  },
+  {
+   "key": "fbook/wem/p08s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d6accbfb0ad648512c8b.wav",
+   "clip": "d6accbfb0ad648512c8b",
+   "role": "tier2",
+   "seconds": 2.55,
+   "text": "Nobody knocked on my door.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "03ee1d8e3f7d71ef583713f16eafb8640f6a49fab2a0a1be9714d8d9166849b6",
+    "file_sha256": "329b719edd9895d078735e1bfe99f044ef05c9e2c217d17e6dde3987c315542c"
+   }
+  },
+  {
+   "key": "fbook/wem/p09s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d10a03fd851fb7c49d0d.wav",
+   "clip": "d10a03fd851fb7c49d0d",
+   "role": "tier2",
+   "seconds": 3.34,
+   "text": "Inside was a picture of the quiet.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "a22b3066e6578b97b72065f6284e0e2cb679d440af165a32b0ae7cbfc1eea506",
+    "file_sha256": "d56f999a1f4922adf99a49588fa3fb09fd91498b70f4d801ec95ca7a666e1475"
+   }
+  },
+  {
+   "key": "fbook/wem/p09s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/ab6c593d0812ce9e422c.wav",
+   "clip": "ab6c593d0812ce9e422c",
+   "role": "tier2",
+   "seconds": 2.52,
+   "text": "Its speech bubble was empty.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "4434bfd240909e6b88fb57cce2a9e3758ca2af3aa8cada8765d7a76bf999f157",
+    "file_sha256": "5636bb4359f178621c18a293c58e1662e5021dc092c7e772ad85410b40e14acd"
+   }
+  },
+  {
+   "key": "fbook/wem/p10s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/6ebfaa5969af14ef40dd.wav",
+   "clip": "6ebfaa5969af14ef40dd",
+   "role": "tier2",
+   "seconds": 2.51,
+   "text": "\"No one talks to it.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "fc574685df32d3822d4b8250f65ae0f5141bb8069140071888cbb5f8b80c88e5",
+    "file_sha256": "a505cbbda0ec9ee3f46723502d6c52ae7754bdf94d1dcdd396601f21dbd4905e"
+   }
+  },
+  {
+   "key": "fbook/wem/p10s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/190f467cc66587cd64f8.wav",
+   "clip": "190f467cc66587cd64f8",
+   "role": "tier2",
+   "seconds": 1.09,
+   "text": "No one.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "dad027b6151ed75bdecc0dd8b69c89f7987b2b21c261f6780bfc181fe68890bb",
+    "file_sha256": "31d8be024b99e698d75c8cfdd43054c2d02795b5be97a6ca94c30a0237f92635"
+   }
+  },
+  {
+   "key": "fbook/wem/p11s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/1bfe0b2be667bafffa70.wav",
+   "clip": "1bfe0b2be667bafffa70",
+   "role": "tier2",
+   "seconds": 2.46,
+   "text": "You looked at me.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "50ac081af57e2d4c856f30d81fbb66e9f9a000d7c16f7b12f698a6412d7bf2d0",
+    "file_sha256": "947cfdbf9a1435bbe247adfddd64ab9c58d22206360daaa8a3ee7b9c39ff18cc"
+   }
+  },
+  {
+   "key": "fbook/wem/p11s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/3434d8d42e332266e861.wav",
+   "clip": "3434d8d42e332266e861",
+   "role": "tier2",
+   "seconds": 1.86,
+   "text": "\"I will talk to it.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "eab92e674e88dd8300206c6c3dcc32e995dc449a5ec9c8a77e7a329e8b7232c0",
+    "file_sha256": "f5a958ce7370c46119b53ea51a0c7b941c9f86ff3132b7cf0059062fc6dd4e8e"
+   }
+  },
+  {
+   "key": "fbook/wem/p12s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2a8fb22021ec26064973.wav",
+   "clip": "2a8fb22021ec26064973",
+   "role": "tier2",
+   "seconds": 1.4,
+   "text": "I cheered!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "9e5694e33e0497e54c7bca2d13b791ba1b91925c408f82b617c07408c97ea35a",
+    "file_sha256": "2d8993671e39124a9e20cb6fd2d6bff60b8f649f4b2dac0742ce1cf34b3a04f5"
+   }
+  },
+  {
+   "key": "fbook/wem/p12s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2810d78f6e4e0e6d3e19.wav",
+   "clip": "2810d78f6e4e0e6d3e19",
+   "role": "tier2",
+   "seconds": 2.78,
+   "text": "I will give you my silver key.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f48a10434a42ef899e490a166384f21b46d876a5cad945b4cae21fe39f50c2e7",
+    "file_sha256": "96590d8bdd9e8d86e2effc2468a849ac71dd0d9faf9f32b601aee7ec686eaf74"
+   }
+  },
+  {
+   "key": "fbook/wem/p13s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/98bd477bbb105ae1bbad.wav",
+   "clip": "98bd477bbb105ae1bbad",
+   "role": "tier2",
+   "seconds": 2.29,
+   "text": "And the key?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "274160d7e2b17932a75990c03ed8a5ecd26fe13b5512d3f62892cfc8dce57d3a",
+    "file_sha256": "814c37821b053ffd7cebb49c35c26540c57aa559c61e45afa50ece227a2a0907"
+   }
+  },
+  {
+   "key": "fbook/wem/p13s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/cc3b585b582b43708cef.wav",
+   "clip": "cc3b585b582b43708cef",
+   "role": "tier2",
+   "seconds": 4.22,
+   "text": "It can open the root of the old tree.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "2bc68d72752b13eb4da5fd58cc20a52c25a6abb185f80e4cf19da01bdb02fdd1",
+    "file_sha256": "2cb263d59f438f5aeade1109f37c0bd614cc1a7bde61c9b99b32da8c18142cb3"
+   }
+  },
+  {
+   "key": "fbook/wem/p13s3-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/781516c4610c42b6e81b.wav",
+   "clip": "781516c4610c42b6e81b",
+   "role": "tier2",
+   "seconds": 3.12,
+   "text": "It is the way to the castle!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "a81ea880a45e530d84d3a89bf0837f1f682591d6902949249598648b809cd8a7",
+    "file_sha256": "a323eedd932a391ecc6770b1997939522a733618abcdb984a0924d34b5470228"
+   }
+  },
+  {
+   "key": "fbook/wem/p14s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/23e520cc5bbb61c20fbf.wav",
+   "clip": "23e520cc5bbb61c20fbf",
+   "role": "tier2",
+   "seconds": 3.09,
+   "text": "Let's go on a journey, together!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "3a13d1ed3c97f9a539a60ccd53b20b7b71e2e1415d39d2b11ea1489bdca388c2",
+    "file_sha256": "c2c1676f1c50ca901720b2bf7dff04b7fbcc071863a29ca830e2c16462f4075e"
+   }
+  },
+  {
+   "key": "fbook/wem/q1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2ca8c9888bd7e0d44af4.wav",
+   "clip": "2ca8c9888bd7e0d44af4",
+   "role": "tier2",
+   "seconds": 2.22,
+   "text": "Where does Wem live?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "64faf51982e749fed8e11ccd0da73ef8b13b762438f8d40e99ff8272c24c6b04",
+    "file_sha256": "9f7b72ef537d942ee9859690c8f8bd9272a46840b410ebfc6b4af26d3f6b264b"
+   }
+  },
+  {
+   "key": "fbook/wem/q2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/f83ab81591ae5b452743.wav",
+   "clip": "f83ab81591ae5b452743",
+   "role": "tier2",
+   "seconds": 2.49,
+   "text": "What does Wem have?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "78921d75dcd3bd254c5cad06bc6e041bf1d73736c11d9cf608a26fe66366e33e",
+    "file_sha256": "8bfd1127e5175331e7102cf509f612dcd7636bbd160b571cec583fa069b9446b"
+   }
+  },
+  {
+   "key": "fbook/wem/q3",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/dbe5fe4e08bc70c34810.wav",
+   "clip": "dbe5fe4e08bc70c34810",
+   "role": "tier2",
+   "seconds": 2.26,
+   "text": "What was in the square?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "8cd8348e18448401b09148fbdd6a564ce0f9ec59576d40667f048dc727a16620",
+    "file_sha256": "75f8be88084766771d7149aee09c75d833eeea8dfcbc10b22a87ea310c1f27b6"
+   }
+  },
+  {
+   "key": "fbook/wem/q4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/f6e89bacfbd2da902f9c.wav",
+   "clip": "f6e89bacfbd2da902f9c",
+   "role": "tier2",
+   "seconds": 2.72,
+   "text": "What can the key open?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "5fb45a239481b1fbca9856dc57ce28f16eb9a3fa4c3d6df62aba64b2facea03c",
+    "file_sha256": "e36460dd75de2c5455be3a0b8278fd446b09057e689d5cd805331d8f731c14eb"
+   }
+  },
+  {
+   "key": "fbook/wem/q5",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/cf7505e6253a6d1061bf.wav",
+   "clip": "cf7505e6253a6d1061bf",
+   "role": "tier2",
+   "seconds": 3.57,
+   "text": "Write one sentence to invite a friend.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "d96d29a7146b8a6a21688c767e5d82a68ba564b82003ab3e5acbc5893f823234",
+    "file_sha256": "6fa5a035a4bbe309c696c5767a87d5ce53c8261f22d870ead5f1f9926c2d1810"
+   }
+  },
+  {
+   "key": "fbook/wem/q6",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5ae00443d2518349fded.wav",
+   "clip": "5ae00443d2518349fded",
+   "role": "tier2",
+   "seconds": 3.13,
+   "text": "Write one sentence with \"I will\".",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0cfac15d54009f61b3e3f2849f66074a7c5661bf2a42df23351dcdfca353b199",
+    "file_sha256": "d17efa697be5cb4f9ecb0d762099122a46ed9fb38bc334941fc2730660b49646"
+   }
+  }
+ ],
+ "missing_list": [
+  {
+   "key": "fbook/kol/p01s2-clear",
+   "text": "I am Kol."
+  },
+  {
+   "key": "fbook/kol/q1",
+   "text": "Where does Kol live?"
+  },
+  {
+   "key": "fbook/kol/q2",
+   "text": "What does Kol write in?"
+  },
+  {
+   "key": "fbook/kol/q3",
+   "text": "When does the skin of Kol turn pink?"
+  },
+  {
+   "key": "fbook/kol/q6",
+   "text": "Write a hello to Kol."
+  },
+  {
+   "key": "fbook/zun/p01s1-clear",
+   "text": "I am Zun."
+  },
+  {
+   "key": "fbook/zun/q1",
+   "text": "Where does Zun live?"
+  },
+  {
+   "key": "fbook/zun/q2",
+   "text": "What does Zun lose every day?"
+  },
+  {
+   "key": "fbook/zun/q5",
+   "text": "Write one sentence with \"Let's\"."
+  },
+  {
+   "key": "fbook/wem/p09s1-clear",
+   "text": "Zin showed me a cave."
+  }
+ ]
+}
