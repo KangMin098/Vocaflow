@@ -20,6 +20,7 @@
 | 2 움직임 원칙 | `PLAY_GAME_MOTION_DESIGN.md`(2026-12-25 보완) | 모션 원칙 다섯, 측정 규칙 | 정본 |
 | 2 움직임 공장 | `PLAY_MOTION_FACTORY_DESIGN.md` | 소재 여덟, 놀이 틀 열둘, 연출→조작→연출, 파이프라인 여섯 단, 규칙 M1~M10 | **정본**(움직임·영상·놀이의 제작) |
 | 2 캐릭터 성장 | `PLAY_CHARACTER_GROWTH_DESIGN.md` | 캐릭터의 세 축(레벨 · 나이 · 누구), 주인공 넷, 세 단계와 다섯 줄기, 말로 빚기, 그림에 나오는 단계, 다음 앱까지 | **정본**(캐릭터) |
+| `PLAY_WORD_FRIENDS_WORLD_DESIGN.md` | 게임 층: 말벗을 모으고 키우고 겨루는 이야기, 매직 잠자리채, 도감, 대회, 말벗 세계 | 2026-12-29 |
 | 2 활동 규칙 | `PLAY_LIVING_WORLD_REVIEW.md` | 규칙 N1~N9, 나이별 표, 섬마다의 일, 대조 한 쌍 스무 개 | **정본**(활동을 만드는 규칙) |
 | 2 시범 | `PLAY_STORY_ANIM_PILOT.md` | 이야기 애니메이션 시범(지금 여섯 편)의 결과 | 기록 |
 | 3 보류 | `PLAY_LIVING_WORLD_DESIGN.md` · `CLAUDE_DESKTOP_PLAY_3D_GOAL.md` · 관문 0 지시문 둘 | 3D 세계 전체 | **보류**(§3-2) |
