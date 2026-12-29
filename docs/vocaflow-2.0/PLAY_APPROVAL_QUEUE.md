@@ -578,6 +578,21 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
 - 결과(같은 날): 적용은 두 파일 가운데 아직 없는 행만(파일의 `where not exists` 와 같은 결과) — b120 뒤 코스 완료 120행 · 단원 확인 +6, b155 뒤 155행 · 단원 확인 +7. 브라우저로 푼 것: 레벨 4 승급 5/5 · 레벨 5 승급 1차 2/5(걷기 도구 잘못) · 2차 5/5. 끔 걷기에서 검사62-섬1 이 브라우저로 단원 확인과 레벨 1 승급(5/5)을 남겼다. 지우기 0.
 
+## 32. 64차 — 책 완독 별 얼리기(검수 03 · 2026-12-29 · 상시 승인 · 함수 바꾸기만 · 지우기 0 · DROP 0)
+
+- 대상: 개발 프로젝트 함수 3 — 새 helper `public.play_book_stars(uuid,uuid)`(완독 시각 < 2026-12-29T00:00:00+09:00 만 센다 · 그 전 규칙 그대로) · `kids_rewards_write`(md5 ed6cc7bf…) · `play_rewards_write`(md5 a9eb675b…)의 구매 분기 옛 책 별 집계식 한 줄을 helper 호출로(동적 replace · 한 번만 맞을 때만 · 아니면 예외로 전체 되돌림).
+- 영향: 그 시각부터의 완독은 별 0. 기록 행은 그대로(보고용). 적용 전 확인: 그 시각 뒤 완독 2행 = 검사 아이 b6d30f39-… 한 아이 · 산 물건 0 → 잔액이 쓴 별보다 작아지는 아이 0.
+- 파일: `scripts/db/r64-book-stars-freeze/up.sql` sha256 `ad3dba88f1def03edd96d6874b8e907f25a650cada50d584aee532ebf6734aca` · 되돌리기 `down.sql` sha256 `ba9981c134f29edc71ae759c0d414bb21c74d6366b1757c0b6c53b5f53bd211e`(helper 호출 → 옛 집계식 · helper 는 남김).
+- 결과(같은 날): apply_migration `r64_book_stars_freeze`(up.sql 본문 · BEGIN/COMMIT 빼고) 성공. 뒤 md5(prosrc): kids_rewards_write `1829f1e8188619e70e0c1af4fd1103fe` · play_rewards_write `75b9981695ddbbf85e209677524f822d` · play_book_stars `0527593cb93b1bd62bf9544c27b169e4`. 두 함수 모두 helper 호출 1 · 옛 집계식 0. 지우기 0.
+
+## 64차 4A — 섬 여는 영상 · 효과 · 주인공 둘째 자세 판 · 큰 피규어 돌려 보기를 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
+
+- 버킷 `play-story-anim`(공개 · mp4 · 10 MB) 앞머리 `island-open/v1/` — 섬 여는 영상 6(`isl1~6.mp4`, 8초 · 주인공 없음).
+- 버킷 `book-reader-assets`(공개 · webp/jpeg · 5 MB) 앞머리 `play-motion/v1/` — `island-open/isl1~6.jpg`(영상 첫 정지 그림 6) · `fx/<이름>.webp`(효과 판 12) · `anime/hero2/<벌>.webp`(둘째 자세 판 12) · `goods/pip-scene-spin.webp` · `goods/tug-scene-spin.webp`(큰 피규어 여덟 장 이은 판 2 — 앞의 48 굿즈 그림은 D2 가 이미 public 에 넣어 다시 올리지 않음).
+- 개수 38 · 크기 37,429,292 바이트(약 35.7 MB) · 목록 `apps/web/src/lib/play-world/motion/media-r64.json` sha256 `b9ac0ebe7dadfdc8854197e5474340c6685fab0490989820819e0d61929ef6e2` · 실행 `scripts/play/r64-media.mjs plan|upload`.
+- 앱은 PLAY_FRIENDS === '1' 일 때만 읽는다. 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 38 / 38 올림 · 실패 0 · 37,429,292 바이트. 지우기 0.
+
 ## 64차 4B — 선실 · 항구 가게 배경과 소품, Ren 말벗 판을 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0 · 버킷 설정 바꿈 없음)
 
 - 버킷 `book-reader-assets`(공개 · webp · 5 MB) 앞머리 `play-motion/v1/` — `goods-room/flat-cabin1~3.webp` · `goods-room/flat-harbor-shop.webp`(배경 4) · `goods-room/items/<이름>.webp`(소품 51 — deco 18 · item 6 · prop 27, 원본 `art-src/game/anime-world/items` 이 public 에 없어 올린다) · `anime/friend/ren-a.webp` · `ren-b.webp`(63차 30 에서 빠진 Ren 판 2 — public 의 것 그대로).

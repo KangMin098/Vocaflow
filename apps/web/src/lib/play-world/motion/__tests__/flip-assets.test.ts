@@ -10,9 +10,9 @@ import { ROSTER } from '@/lib/play-world/friends/roster'
 afterEach(() => setFlipStorage(false))
 
 describe('63차 3 움직임 그림 묶음', () => {
-  it('목록은 Storage 의 세 갈래 262 개 · 열두 벌 모두 판이 있다', () => {
+  it('목록은 Storage 의 세 갈래 264 개(64차 Ren 둘 더) · 열두 벌 모두 판이 있다', () => {
     const keys = Object.keys(bundle.objects)
-    expect(keys.length).toBe(262)
+    expect(keys.length).toBe(264)
     expect(keys.every(k => /^anime\/(hero|still|friend)\/[a-z0-9-]+\.webp$/.test(k))).toBe(true)
     expect(KIT_OF.size).toBe(12)
     for (const key of KIT_OF.values()) expect(motionUrl(`anime/hero/${key}.webp`)).toBe(`${MOTION_BASE}/anime/hero/${key}.webp`)
@@ -36,13 +36,13 @@ describe('63차 3 움직임 그림 묶음', () => {
   })
 
   it('한 벌 = 판 하나 + 멈춘 자세 열여섯 · 말벗은 두 모습', () => {
-    for (const who of KIT_OF.keys()) expect(heroBundleUrls(who)).toHaveLength(17)
+    for (const who of KIT_OF.keys()) expect(heroBundleUrls(who)).toHaveLength(18)
     expect(friendSheetUrls('Pip')).toHaveLength(2)
   })
 
   it('섬마다 그 섬에 쓸 것만 · 섬 3 · 5 는 자란 모습까지 · 크기는 몇 MB 안', () => {
     const sizes = [1, 2, 3, 4, 5, 6].map(i => urlsBytes(islandMotionUrls(i, {}, ROSTER)))
-    for (const s of sizes) { expect(s).toBeGreaterThan(0); expect(s).toBeLessThan(8 * 1024 * 1024) }
+    for (const s of sizes) { expect(s).toBeGreaterThan(0); expect(s).toBeLessThan(10 * 1024 * 1024) /* 64차 4A: 효과 판 12 · 둘째 자세 판 하나 더 */ }
     const one = islandMotionUrls(1, {}, ROSTER), three = islandMotionUrls(3, {}, ROSTER)
     expect(three.filter(u => u.includes('/anime/hero/'))).toHaveLength(2)
     expect(one.filter(u => u.includes('/anime/hero/'))).toHaveLength(1)
