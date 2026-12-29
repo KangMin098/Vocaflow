@@ -23,13 +23,13 @@ const BOOKS2 = [
     P(2, 'I see the sun. The sun is yellow.', 'Pip shades its eyes with a leaf and looks up at a big yellow sun.'),
     P(3, 'I see rain. Red, blue, green rain!', 'Colored rain drops fall: red, blue and green. Pip holds out its hands to catch them.'),
     P(4, 'My hat is a cup. A star is in my cup!', 'Pip lifts its cup hat; a tiny star glows inside. The hero (back view) leans in to look.'),
-  ], quiz: [PICK('star', ['star', 'sun', 'cup']), SAY('moon')] },
+  ], quiz: [PICK('star', ['star', 'sun', 'hat']), SAY('pink')] },
   { friend: 'Tug', title: 'Tug Is Big', pages: [
     P(1, 'I am Tug. I am big!', 'Grown-up Tug, larger and fluffier, stands proudly under its tree with bright paint horns.'),
     P(2, 'I run up the tree. I run down the tree.', 'Tug runs up a sloping branch, then slides down, paint drops flying.'),
     P(3, 'I eat. I sit. I sleep.', 'Three small panels: Tug munching bread, Tug sitting, Tug asleep (right way up this time).'),
     P(4, 'A small mouse is on my head. Hand up!', 'The little mouse waves from between Tug\'s horns. The hero (back view) waves a hand up.'),
-  ], quiz: [PICK('foot', ['foot', 'hand', 'head']), SAY('small')] },
+  ], quiz: [PICK('head', ['head', 'foot', 'cup']), SAY('small')] },
   { friend: 'Mip', title: 'Mip and the Red Shoe', pages: [
     P(1, 'I am Mip. My hair is white.', 'Grown-up Mip floats in the water; its cloud fur is fuller and very white.'),
     P(2, 'The sun is hot. I am sad.', 'A hot sun; Mip\'s mouth droops and its eyebrows go down (sad face, no sweat drops).'),
@@ -46,16 +46,16 @@ const BOOKS2 = [
     P(1, 'I am Dov. I see a cat and a dog.', 'Grown-up Dov, shell shining, waves at a cat and a dog on the sand.'),
     P(2, 'One cow. Two birds. Three fish.', 'One cow on the hill, two birds in the sky, three fish in the water. Dov points at each group in order.'),
     P(3, 'Four bears? It is Dov!', 'Four bear shadows on a rock; surprise, it is only Dov wearing leaf ears, making four shadows with its claws.'),
-    P(4, 'Cat, dog, cow, bird, fish. Sleep, sleep!', 'All the animals curl up together on a big pink shell. Dov yawns.'),
+    P(4, 'A cat, a dog and Dov. Sleep, sleep!', 'Dov, a cat and a dog curl up together on a big pink shell. Dov yawns.'),
   ], quiz: [PICK('bird', ['bird', 'fish', 'cow']), SAY('four')] },
 ]
 const DIARY = [
-  { island: 1, text: 'I see the sun. I see a cat, a dog and a cow. I am happy!', scene: 'The hero writes in a small diary on the boat deck at sunset; island 1 behind with its five friends waving.' },
+  { island: 1, text: 'I see the sun. I see Pip, Tug, Mip, Tav and Dov. I am happy!', scene: 'The hero writes in a small diary on the boat deck at sunset; island 1 behind with its five friends waving.' },
   { island: 2, text: 'I see the sea and the sky. I jump and I dance. It is fun!', scene: 'The hero dances on the sand of island 2 with the friends; the diary lies open on a drum.' },
   { island: 3, text: 'I wake up. I wash and I cook. I sing a song with my friends.', scene: 'Morning on island 3: the hero cooks by a small fire, friends singing around.' },
   { island: 4, text: 'I have a good idea. I keep a picnic in my pocket. I listen to the rain.', scene: 'The hero sits under an umbrella on island 4, a picnic in a pocket, writing while rain falls.' },
   { island: 5, text: 'Hello, village! I follow the path, and I search for a secret.', scene: 'The hero walks a winding path to a village on island 5, a map in one hand and the diary in the other.' },
-  { island: 6, text: 'I am the captain now. I explain the mystery to my friends. I take a deep breath and stay calm.', scene: 'The hero stands at the wheel of the ship near island 6, all thirty friends on deck, the diary closed under one arm.' },
+  { island: 6, text: 'I am the captain now. I explain the mystery to my friends. I take a deep breath and stay calm.', scene: 'The hero stands at the wheel of the ship near island 6, a few friends from each island (the named word friends, not ordinary animals) on deck, the diary closed under one arm.' },
 ]
 let fail = 0
 const report = []

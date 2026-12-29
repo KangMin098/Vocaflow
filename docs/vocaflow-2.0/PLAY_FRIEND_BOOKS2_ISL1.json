@@ -44,12 +44,12 @@
      "options": [
       "star",
       "sun",
-      "cup"
+      "hat"
      ]
     },
     {
      "kind": "repeat_word",
-     "say": "moon"
+     "say": "pink"
     }
    ],
    "island": 1,
@@ -93,12 +93,12 @@
    "quiz": [
     {
      "kind": "listen_pick_picture",
-     "say": "foot",
-     "answer": "foot",
+     "say": "head",
+     "answer": "head",
      "options": [
+      "head",
       "foot",
-      "hand",
-      "head"
+      "cup"
      ]
     },
     {
@@ -243,8 +243,8 @@
     },
     {
      "n": 4,
-     "text": "Cat, dog, cow, bird, fish. Sleep, sleep!",
-     "scene": "All the animals curl up together on a big pink shell. Dov yawns."
+     "text": "A cat, a dog and Dov. Sleep, sleep!",
+     "scene": "Dov, a cat and a dog curl up together on a big pink shell. Dov yawns."
     }
    ],
    "quiz": [

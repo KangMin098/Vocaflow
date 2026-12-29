@@ -9,7 +9,7 @@
  "pages": [
   {
    "island": 1,
-   "text": "I see the sun. I see a cat, a dog and a cow. I am happy!",
+   "text": "I see the sun. I see Pip, Tug, Mip, Tav and Dov. I am happy!",
    "scene": "The hero writes in a small diary on the boat deck at sunset; island 1 behind with its five friends waving.",
    "check": {
     "unknown": [],
@@ -55,7 +55,7 @@
   {
    "island": 6,
    "text": "I am the captain now. I explain the mystery to my friends. I take a deep breath and stay calm.",
-   "scene": "The hero stands at the wheel of the ship near island 6, all thirty friends on deck, the diary closed under one arm.",
+   "scene": "The hero stands at the wheel of the ship near island 6, a few friends from each island (the named word friends, not ordinary animals) on deck, the diary closed under one arm.",
    "check": {
     "unknown": [],
     "ok": true
