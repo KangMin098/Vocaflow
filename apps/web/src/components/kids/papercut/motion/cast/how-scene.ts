@@ -37,14 +37,14 @@ export async function buildHow({ PIXI, root, size, reduced }: SceneContext, inpu
   let k = reduced ? 1 : 0, t = 0, ended = false
   const ring = (x: number, y: number, u: number) => { if (u > 0 && u < 1) fx.circle(x, y, 26 + 50 * ease(u)).stroke({ width: 7 * (1 - u) + 1, color: GOLD, alpha: 1 - u }) }, arcs = (x: number, y: number, on: number, dir: 1 | -1) => { for (let i = 0; i < 3; i++) { const a = on * clamp(1.4 - Math.abs(((t * 2.6 + i / 3) % 1) - 0.5) * 2); if (a > 0.02) fx.arc(x, y, 20 + 17 * i, dir > 0 ? -0.6 : Math.PI - 0.6, dir > 0 ? 0.6 : Math.PI + 0.6).stroke({ width: 6, color: 0xffffff, alpha: a, cap: 'round' }) } }
   const draw = () => {
-    const B = howBeats(k), u = B.done; fx.clear(); const o = rest(P, t, reduced); let y = o.y; P.act(null)
-    if (B.glad > 0 && k < 1) { P.face('happy'); if (P.act('joy')) y -= 30 * hump(clamp((k - 0.76) / 0.2)); else { moveArm(P, 'l', 1.6, 0.3, B.glad); moveArm(P, 'r', -1.6, -0.3, B.glad) } }
-    else if (B.reach > 0.2) { P.turn(0.9); const pose = how === 'say' ? 'talk' : how === 'turn' ? 'read' : 'point'; if (!P.act(pose)) { P.front('arm-upper-r', true); moveArm(P, 'r', -1.3, -0.15, B.reach) } if (how === 'say') P.mouth(Math.sin(t * 17) > -0.2 ? 'mouthOpen' : 'mouthSmile') }
-    else if (B.hear > 0.2) { P.turn(0.7); if (how === 'turn' ? P.act('curious') : P.act('listen')) P.face('smile'); if (how !== 'turn' && how !== 'trace') arcs(262, 130, B.hear, -1) }
+    const B = howBeats(reduced ? .62 : k), u = B.done; fx.clear(); const o = rest(P, t, reduced); let y = o.y; P.act(null)
+    if (!reduced && B.glad > 0 && k < 1) { P.face('happy'); if (P.act('joy')) y -= 30 * hump(clamp((k - 0.76) / 0.2)); else { moveArm(P, 'l', 1.6, 0.3, B.glad); moveArm(P, 'r', -1.6, -0.3, B.glad) } }
+    else if (B.reach > 0.2) { P.turn(0.9); const pose = how === 'say' ? 'talk' : how === 'turn' ? 'page-turn' : how === 'drag' && u < .95 ? 'carry' : 'point'; if (!P.act(pose)) { P.front('arm-upper-r', true); moveArm(P, 'r', -1.3, -0.15, B.reach) } if (how === 'say') P.mouth(Math.sin(t * 17) > -0.2 ? 'mouthOpen' : 'mouthSmile') }
+    else if (B.hear > 0.2) { P.turn(0.7); if (how === 'tap' || how === 'say' ? P.act('listen') : P.act('think')) P.face('smile'); if (how !== 'turn' && how !== 'trace') arcs(262, 130, B.hear, -1) }
     P.view.position.set(FEET.x + o.x * k0, FEET.y + y * k0); P.view.scale.set(k0)
     const pop = (c: Container, v: number) => c.scale.set(1 + 0.14 * arrive(clamp(v * 2)) * (1 - ease((v - 0.5) * 2)) - 0.08 * hump(clamp(v * 4)))
-    if (how === 'tap') { pop(cards[1], u); ring(446, 150, u * 1.3) }
-    else if (how === 'drag') { const g = ease(u), c = cards[1]; c.position.set(446, 262 - 152 * g - 14 * Math.sin(Math.PI * g)); c.rotation = 0.12 * Math.sin(Math.PI * g); c.scale.set(1 + 0.12 * Math.sin(Math.PI * g)); if (u > 0.85) ring(446, 110, (u - 0.85) / 0.15 * 0.7 + B.glad * 0.3) }
+    if (how === 'tap') { pop(cards[1], u); if (B.reach > .3) fx.circle(446, 150, 48).stroke({width:5,color:GOLD}); ring(446, 150, u * 1.3) }
+    else if (how === 'drag') { const g = ease(u), c = cards[1]; c.position.set(446, 262 - 152 * g - 14 * Math.sin(Math.PI * g)); c.rotation = 0.12 * Math.sin(Math.PI * g); c.scale.set(1 + 0.12 * Math.sin(Math.PI * g)); if (B.reach > .3) fx.circle(446,c.y+24,15).fill(0xff8f7a); if (u > 0.85) ring(446, 110, (u - 0.85) / 0.15 * 0.7 + B.glad * 0.3) }
     else if (how === 'pair') { const a = clamp(u * 2), b = clamp(u * 2 - 1); pop(cards[0], a); pop(cards[3], b); ring(340, 110, a); ring(470, 252, b); if (b > 0) fx.moveTo(340 + 40, 110 + 44).lineTo(380 + 50 * ease(b), 154 + 54 * ease(b)).stroke({ width: 8, color: GOLD, cap: 'round', alpha: 0.9 }) }
     else if (how === 'turn') { const f = Math.cos(Math.PI * ease(u)); cards[1].scale.x = Math.max(0.03, Math.abs(f)) * (f < 0 ? -1 : 1); cards[1].x = 475 + 75 * f; cards[1].skew.y = -0.16 * Math.sin(Math.PI * ease(u)) }
     else if (how === 'say') { arcs(258, 130, B.reach, 1); pop(cards[0], clamp((k - 0.55) / 0.3)) }

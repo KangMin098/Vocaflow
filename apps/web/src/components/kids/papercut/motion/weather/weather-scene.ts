@@ -181,6 +181,7 @@ export async function buildWeatherScene(ctx: SceneContext, io: ShellIO, input: W
         for (const side of [-1, 1]) for (const d of [0, 26]) { const x = THING.stop + side * (112 + d) - 6 + j * 4, y = GROUND - 176 + d * 0.5; shake.moveTo(x, y).bezierCurveTo(x + 16, y + 14, x - 12, y + 28, x + 4, y + 42).bezierCurveTo(x + 18, y + 56, x - 10, y + 70, x + 4, y + 84) }
         shake.stroke({ width: 7, color: 0xffffff, cap: 'round' })
       }
+      pip.cue?.(bouncing || shiver ? 'surprise' : now < .85 ? 'think' : 'point')
       pip.tick(dt, now); shade.alpha = Math.max(0.25, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.scale.set(b.s.scale.x * (1 + b.grow * dt)); b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },

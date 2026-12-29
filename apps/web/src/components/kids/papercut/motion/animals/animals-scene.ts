@@ -133,7 +133,7 @@ export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: {
     if (!instant && s.sound) hooks.sound(s.sound)
     switch (`${s.part}.${s.move}`) {
       case 'line.say': if (!instant) hooks.say(); break
-      case 'pip.look': pip.set('stand'); break
+      case 'pip.look': pip.set('stand'); pip.cue?.('point'); break
       case 'pip.cheer': pip.cheer(); if (!instant) void tw.run(0.45, k => { pip.view.y = feet.y - 40 * Math.sin(Math.PI * k) }, EASE.linear); break
       case 'home.stir': if (play.home && !instant) { const h = play.home, sx = h.scale.x, sy = h.scale.y; void tw.run(0.3, k => { h.scale.set(sx * (1 + 0.03 * Math.sin(k * 4 * Math.PI) * (1 - k)), sy * (1 - 0.05 * Math.sin(k * 4 * Math.PI) * (1 - k))) }, EASE.linear) } break
       case 'animal.come': over(instant, 0.82, play.come); break

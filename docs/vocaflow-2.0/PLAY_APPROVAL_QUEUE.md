@@ -820,3 +820,12 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - video/play-motion/codex-motion/52ce5cbc05ab8270/friend-two-ways.mp4
 - video/play-motion/codex-motion/be373188f4e98731/hero-moves.mp4
 - video/play-motion/codex-motion/f5eb5e1ca75fa3cb/hero-twelve.mp4
+
+## 움직임 M8 · 개발 Storage
+
+4개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- video/play-motion/codex-motion/9bcc9a62c47263a7/learn-day-isl1.mp4
+- video/play-motion/codex-motion/673da27f4e5204f0/how-six.mp4
+- video/play-motion/codex-motion/4d7f36075428209a/answers.mp4
+- video/play-motion/codex-motion/6f02ec82781600df/word-scenes-isl1.mp4

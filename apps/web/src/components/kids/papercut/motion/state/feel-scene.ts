@@ -34,6 +34,7 @@ export async function buildFeelScene(ctx: SceneContext, io: ShellIO, input: { as
   let view = fitStage(size().w, size().h), clock = 0, have = happy ? 0 : 1, feel = 0, hop = 0
   const draw = () => {
     pip.reset(); const b = reduced ? 0 : Math.sin(clock * 2.4), flap = reduced ? 1 : Math.sin(clock * 9), head = pip.joint('head'), low = happy ? 0 : feel
+    if (happy && feel > .12) pip.act(feel < .45 ? 'surprise' : 'joy')
     head.rotation = 0.018 * b + (happy ? 0.05 * feel * flap : 0.1 * low); head.y += 62 * low; pip.joint('body').rotation = 0.035 * low * b; pip.view.scale.y = pip.view.scale.x * (1 - 0.05 * low + 0.012 * low * Math.sin(clock * 1.5)); gloom.alpha = 0.8 * low; if (low > 0) pip.eyes(true, -10 * low, 16 * low); pip.joint('tail').rotation = (happy ? 0.05 + 0.16 * feel : 0.05) * (happy ? flap : b) + 0.3 * low
     for (const [g, d] of GILLS) for (const n of [1, 2, 3]) pip.joint(`${g}${n}`).rotation = d * (0.05 * Math.sin(clock * 2.4 + n) - 0.78 * low + (happy ? 0.12 * feel : 0)) // 슬프면 아가미가 처진다
     // 풍선 쪽 손: 받으려고, 또는 놓치고 나서 뻗었다가 떨군다
