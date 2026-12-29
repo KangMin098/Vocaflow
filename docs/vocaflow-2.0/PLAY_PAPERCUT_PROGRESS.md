@@ -147,3 +147,9 @@
 - `PLAY_FRIEND_BOOKS_ISL1.json`(Pip · Tug · Mip · Tav · Dov, 8쪽씩)의 scene 한 줄대로 쪽마다 한 장(`friend-books/gen.py`): 친구 첫 모습 참조 + 2쪽부터 1쪽(같은 책 세계) 참조, 주인공 쪽은 Kit 첫 모습(`play-codex-out/heroes/kit-1`)을 옷 · 머리 색 참조로만 쓰고 뒷모습·손만(얼굴 없음). 불투명 1536×1024 webp q82 → `papercut/friend-book/i1/<이름>/p<n>.webp`(폴더 이름은 이쪽 제안). 글자 · 누를 곳 없음.
 - 다른 모델(Opus) 한 번: 5쪽 탈락(pip p6 컵 모자 색이 분홍이 아니라 파랑 · pip p5 Pip 은 색이 남음 · mip p3 더위에 늘어진 모습이 아님 · mip p1 차가운 물빛 아님 · tug p7 올라가는 모습 빠짐) → 한 번씩 고침, 눈 확인 통과. 주인공은 전부 뒷모습/손만, 알려진 캐릭터 연상 강한 것 없음(Mip 은 일반 새끼 물범 인형 결로 옅음).
 - 구현 참고: Dov p1 「bed」는 소라 집이 분명히 보이게, Tug p5 는 정지한 친구들로 소리 없음을 그림. 퀴즈 보기 그림은 낱말 그림(words-anime)을 쓰면 됨. 원본 `C:/vf-raw/friend-books/i1/`(고치기 전 `*.r0.png`). 섬 2~6 책 파일(ISL2~6)이 있으니 필요할 때 같은 스크립트로 이어 그릴 수 있음.
+
+## 2026-12-29 (조율 17:50 묶음 1) — 친구 책 섬 2 다섯 권 40쪽 · 이야기 쪽 표
+- 섬 2 친구 책(Fen · Gub · Mub · Rup · Nok, 8쪽씩): 섬 1 과 같은 `friend-books/gen.py` · 같은 꼴 → `papercut/friend-book/i2/<이름>/p<n>.webp`. 주인공은 뒷모습만(얼굴 없음), 글자 · 누를 곳 없음(간판은 빈 판 · 흩날리는 글자는 글자 아닌 색 조각으로).
+- 다른 모델(Opus) 한 번: 4쪽 탈락(fen p8 기차가 3쪽과 다른 기차 · mub p2 포도가 자두처럼 · mub p7 / nok p7 간판 · 돌아오는 글자가 안 보임) → 한 번씩 고침, 눈 확인 통과. 알려진 캐릭터 연상 모두 약함(Fen 장식 사슴이 옅게 어느 게임 탈것 결).
+- 이야기 쪽 표: `papercut/story-anime/index.json`(source_id · page · file · sha256 · bytes, `story-anime/index.py` 로 다시 만들 수 있음). 이쪽 파일은 104권 582쪽(섬 1~3 의 redraw=yes 전부) — 744쪽 가운데 나머지는 D3 가 그린 섬 4~6 쪽이라 이 표에 없다. DB 는 쓰지 않음.
+- 16:00 묶음 항목(등대지기 · Hum · 친구 견줌 그림 · red · 약한 쪽)은 모두 이미 끝나 커밋됨(앞 두 기록 참고).

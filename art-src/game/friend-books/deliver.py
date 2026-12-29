@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); APP=os.path.abspath(f'{HERE}/..
 for nm in sys.argv[2:]:
     src=sorted([p for p in glob.glob(f'C:/vf-raw/friend-books/i{isl}/{nm}/p*.png') if re.fullmatch(r'p\d+\.png',os.path.basename(p))],key=lambda p:int(re.findall(r'\d+',os.path.basename(p))[0]))
     od=f'{APP}/i{isl}/{nm}'; os.makedirs(od,exist_ok=True); os.makedirs('C:/vf-raw/friend-books/sheets',exist_ok=True)
-    W,H=480,320; sh=Image.new('RGB',(W*4,H*2+0),(255,255,255)); d=ImageDraw.Draw(sh)
+    W,H=480,320; rows=(len(src)+3)//4; sh=Image.new('RGB',(W*4,H*rows),(255,255,255)); d=ImageDraw.Draw(sh)
     for p in src:
         n=int(re.findall(r'\d+',os.path.basename(p))[0]); im=Image.open(p).convert('RGB').resize((1536,1024),Image.LANCZOS); im.save(f'{od}/p{n}.webp',quality=82)
         t=im.resize((W,H)); sh.paste(t,(((n-1)%4)*W,((n-1)//4)*H)); d.text((((n-1)%4)*W+4,((n-1)//4)*H+4),f'{nm} p{n}',fill=(255,255,255))

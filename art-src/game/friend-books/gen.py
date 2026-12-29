@@ -14,6 +14,7 @@ for b in J['books']:
         if os.path.exists(dst) and os.path.getsize(dst)>0 and not fx.get(key): continue
         refs=[f'C:/vf-raw/friend-ref/{nm}-a.png']; hero=bool(re.search(r'\bhero\b',p['scene'],re.I)); i=1
         txt=f"CHARACTER: {b['friend']} = reference image 1 (draw it exactly like the reference: same face, colours, props and proportions; a bright anime-style fantasy creature, NOT human).\n"
+        if nm=='rok': txt+='Rok wears NO cap and NO ribbon on its head (ignore any cap or ribbon in the reference).'+chr(92)+'n'
         if hero:
             refs.append(KIT); i+=1
             txt+=f"The HERO appears in this scene: reference image {i} shows the hero's clothes, hair and colours ONLY. Draw the hero strictly FROM BEHIND (back view) or show only the hero's hands; the hero's face must NEVER be visible. Keep the hero's outfit and hair colours from that reference.\n"

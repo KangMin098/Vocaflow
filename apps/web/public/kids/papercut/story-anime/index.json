@@ -1,0 +1,4082 @@
+{
+ "schema": "vocaflow/story-anime-index@1",
+ "count": 582,
+ "books": 104,
+ "note": "file 은 apps/web/public 기준. 옛 종이 결 쪽은 papercut/story/unit-fit-* 에 그대로 있다.",
+ "rows": [
+  {
+   "source_id": "own-island1-curriculum-animals",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-animals/p1.webp",
+   "sha256": "4e8800377166b6634962bdf3913dd283fe3d234ccb152a0d426f0f6478351f92",
+   "bytes": 117348
+  },
+  {
+   "source_id": "own-island1-curriculum-animals",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-animals/p2.webp",
+   "sha256": "62ccdfa969b16540c3d87c378ff14c9f4f7f7084bd7cd5d186e0a8a110a4a28e",
+   "bytes": 123012
+  },
+  {
+   "source_id": "own-island1-curriculum-animals",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-animals/p3.webp",
+   "sha256": "5d90db3ce8ceb063e241b921a75d3fa2d949b2201b81e3bfaaf48e7613b9684d",
+   "bytes": 128834
+  },
+  {
+   "source_id": "own-island1-curriculum-animals",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-animals/p4.webp",
+   "sha256": "50791b9950a0b5e474ab284cee064ae0f069d99991b7442c68119c98e5e0068c",
+   "bytes": 124376
+  },
+  {
+   "source_id": "own-island1-curriculum-animals",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-animals/p5.webp",
+   "sha256": "2ccc8ebf7164a1ccbf135ff5d177b82097fa71411329258f5c999234eb340a21",
+   "bytes": 153554
+  },
+  {
+   "source_id": "own-island1-curriculum-animals",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-animals/p6.webp",
+   "sha256": "f74bf39ab3ad6497032eddca83666cde48d22c8bb05eb739d91accc61ba194a2",
+   "bytes": 141008
+  },
+  {
+   "source_id": "own-island1-curriculum-colors",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-colors/p1.webp",
+   "sha256": "3b82f408fa9d8bae56c0881e0f886177bdb7b9fe61fa04b968764746c5925aca",
+   "bytes": 63560
+  },
+  {
+   "source_id": "own-island1-curriculum-colors",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-colors/p2.webp",
+   "sha256": "c3effcfbe041535007e0f8bef100aa071a34c405f0e1e07733643b166f8f2d8c",
+   "bytes": 56050
+  },
+  {
+   "source_id": "own-island1-curriculum-colors",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-colors/p3.webp",
+   "sha256": "58c540e5d4a57fb5fe96fd4056e37ff74c7109ebe37b8043f010c2cd0615c27a",
+   "bytes": 52062
+  },
+  {
+   "source_id": "own-island1-curriculum-colors",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-colors/p4.webp",
+   "sha256": "a77931b2bf0178c3d416885def2111631389827d6c3a1aa957d327b07b2b4c84",
+   "bytes": 68216
+  },
+  {
+   "source_id": "own-island1-curriculum-colors",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-colors/p5.webp",
+   "sha256": "d9ed52b597eaaa5a226f161f96a039a9b19b6a2888a64442ba0dac49a606816b",
+   "bytes": 59670
+  },
+  {
+   "source_id": "own-island1-curriculum-colors",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-colors/p6.webp",
+   "sha256": "f1c9f46a313ebb7a471177ac1e8ee8be6954989914db2ed6b1f3750e2c754543",
+   "bytes": 76820
+  },
+  {
+   "source_id": "own-island1-curriculum-numbers",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-numbers/p1.webp",
+   "sha256": "8c69cad33ff9c17c437dc17bb053d926fa1eaa556ccf75f8022714279af86916",
+   "bytes": 76154
+  },
+  {
+   "source_id": "own-island1-curriculum-numbers",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-numbers/p2.webp",
+   "sha256": "0f8484e1a223f1a00d531b7151af91a23763aae2cbf83b6171d7aa2ff8d0999d",
+   "bytes": 78298
+  },
+  {
+   "source_id": "own-island1-curriculum-numbers",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-numbers/p3.webp",
+   "sha256": "6b5724ff896d2bec50840897299d54e92b6284e1f390b8201c1d4c1f159dceac",
+   "bytes": 77768
+  },
+  {
+   "source_id": "own-island1-curriculum-numbers",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-numbers/p4.webp",
+   "sha256": "084596a3c084bd203ae3f8f14ef11911a5aa14c1263b02e65ed286ad774586b9",
+   "bytes": 81398
+  },
+  {
+   "source_id": "own-island1-curriculum-things",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-things/p1.webp",
+   "sha256": "a7853d38ce02b2c9eda5f8b1aedefd1eb06e07e384f9095c8c706bec94e75537",
+   "bytes": 71172
+  },
+  {
+   "source_id": "own-island1-curriculum-things",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-things/p2.webp",
+   "sha256": "cf4031bdec03a6db5c5275d95ddd09c4ac3df29574e420a1b0309c8f4cae41fd",
+   "bytes": 69740
+  },
+  {
+   "source_id": "own-island1-curriculum-things",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-things/p3.webp",
+   "sha256": "920691b684516d046d05bf72a9b088c4fdf4e787c6321418185b1f743cc4a4a2",
+   "bytes": 77238
+  },
+  {
+   "source_id": "own-island1-curriculum-things",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-things/p4.webp",
+   "sha256": "ad50faaf3892b518005e5c95a6ff5691536ad15ba370449d7d380f1998d879b2",
+   "bytes": 106982
+  },
+  {
+   "source_id": "own-island1-curriculum-things",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-things/p5.webp",
+   "sha256": "9a7bfc3b237956e2bf723a75d36ee3c0d44e4e0bd98cea5ad7b1a9456b027034",
+   "bytes": 76498
+  },
+  {
+   "source_id": "own-island1-curriculum-things",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-things/p6.webp",
+   "sha256": "70cd51905b230f3d0f8aad61bc0d98dfb2a38897ab0b44519328cee31ffe55ac",
+   "bytes": 88852
+  },
+  {
+   "source_id": "own-island1-curriculum-things",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-things/p7.webp",
+   "sha256": "19f379884b62d19866589146d96814f018e08eca56b105dbcfca1940f6f67bf6",
+   "bytes": 122840
+  },
+  {
+   "source_id": "own-island1-curriculum-things",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-island1-curriculum-things/p8.webp",
+   "sha256": "87b5924d9b25bc73243be9a5bb3978ce48f0c9c5cf755787f8b1703b0e8a6988",
+   "bytes": 114298
+  },
+  {
+   "source_id": "own-island1-island-one-animal-homes",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-animal-homes/p1.webp",
+   "sha256": "27f18781b16441cf03192c3c92b00f70f00f8877d705de8a57fe861b65e5690d",
+   "bytes": 108316
+  },
+  {
+   "source_id": "own-island1-island-one-animal-homes",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-animal-homes/p2.webp",
+   "sha256": "00591ec8c663ecc90a7faa2ba4666312ae6da0c5c4e266a23a2eec2f6a06952a",
+   "bytes": 128644
+  },
+  {
+   "source_id": "own-island1-island-one-animal-homes",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-animal-homes/p3.webp",
+   "sha256": "5f60dd17b5e135f0ae5430bf00bce7bd8cb316fc983287ea7a011f20f0789ef6",
+   "bytes": 156366
+  },
+  {
+   "source_id": "own-island1-island-one-animal-homes",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-animal-homes/p4.webp",
+   "sha256": "166ecf40ce80fda632e519fc7aa0c0b4585bd1a4df40079a10c592c99f77827f",
+   "bytes": 105938
+  },
+  {
+   "source_id": "own-island1-island-one-animal-homes",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-animal-homes/p5.webp",
+   "sha256": "0957a5a594cf62eb2d78a63dd3cf24d55931b64619b5ca939931216b5f65106a",
+   "bytes": 107810
+  },
+  {
+   "source_id": "own-island1-island-one-big-small",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-big-small/p3.webp",
+   "sha256": "5135774f6cab5b5f267521c20a4df3384d5cdb7648be38d0e85ea7605254b776",
+   "bytes": 131810
+  },
+  {
+   "source_id": "own-island1-island-one-body-friends",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-body-friends/p1.webp",
+   "sha256": "a6d83fd0a05ed28f17191507e4357b29743af8eadb9c3ff2b9d230d0ab2f3983",
+   "bytes": 66004
+  },
+  {
+   "source_id": "own-island1-island-one-body-friends",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-body-friends/p2.webp",
+   "sha256": "9d924807e2e5da546e040a9df6c6b61e335cd7e6bb9a37d1e1fb0bfa9ebea148",
+   "bytes": 71976
+  },
+  {
+   "source_id": "own-island1-island-one-body-friends",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-body-friends/p3.webp",
+   "sha256": "04266793bc59171b64148d74881d397bec8ee5ef968cd3c5859dc2d441a44f4e",
+   "bytes": 43314
+  },
+  {
+   "source_id": "own-island1-island-one-body-friends",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-body-friends/p4.webp",
+   "sha256": "72641e5a777200f205a37b91e57d38c77c15e885f2424f36ef1f55b72dd3c9d2",
+   "bytes": 64382
+  },
+  {
+   "source_id": "own-island1-island-one-body-friends",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-body-friends/p5.webp",
+   "sha256": "7305cdcd5f29d70df507433a899a4b235efdf175872e8b631c119f96b9e165b8",
+   "bytes": 89270
+  },
+  {
+   "source_id": "own-island1-island-one-body-friends",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-island-one-body-friends/p6.webp",
+   "sha256": "4c702ce8a1baf8887ef42f72dfbec7f707d12e78088f5f9bcfe1904d7dec49a8",
+   "bytes": 73676
+  },
+  {
+   "source_id": "own-island1-island-one-count-picnic",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-island-one-count-picnic/p6.webp",
+   "sha256": "6fb8aafc4c621e5b16fe0d47307d8e452035a6e3baf1f63785adb362f6909529",
+   "bytes": 196128
+  },
+  {
+   "source_id": "own-island1-island-one-dress-up",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-dress-up/p3.webp",
+   "sha256": "f8007477212d3b92a7ac0b745636a8021a93cceedd761094fbd35da96dd15937",
+   "bytes": 69862
+  },
+  {
+   "source_id": "own-island1-island-one-dress-up",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-dress-up/p5.webp",
+   "sha256": "14193863f61e7ac0c7da4fe19629ef40c31a407128a3b83dd38d056fe265c39e",
+   "bytes": 72646
+  },
+  {
+   "source_id": "own-island1-island-one-everyday-review",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-everyday-review/p1.webp",
+   "sha256": "b5c079c2cb78f87b266f8f278c5c041717dac4d8263673d51eb9bb5219c54dae",
+   "bytes": 110702
+  },
+  {
+   "source_id": "own-island1-island-one-everyday-review",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-everyday-review/p2.webp",
+   "sha256": "7cfdb80f5da705f7d8e745a8a287fabeba05fade9f375fbaa8749426d479985f",
+   "bytes": 75266
+  },
+  {
+   "source_id": "own-island1-island-one-everyday-review",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-everyday-review/p3.webp",
+   "sha256": "949d5af7a22c69ef2d55e0906970945e23031c1d0f69f0abde8c26f699afde7c",
+   "bytes": 110998
+  },
+  {
+   "source_id": "own-island1-island-one-everyday-review",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-everyday-review/p4.webp",
+   "sha256": "cc9ffce85ab2b7cec449e26fbe2525530de2386455fce2ad660d39735d523877",
+   "bytes": 86048
+  },
+  {
+   "source_id": "own-island1-island-one-everyday-review",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-everyday-review/p5.webp",
+   "sha256": "d576430488be2fdf4313e5f5003c8878d45e037908aa8af51230b8ba170ad0e0",
+   "bytes": 84140
+  },
+  {
+   "source_id": "own-island1-island-one-feelings",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-feelings/p1.webp",
+   "sha256": "059e5f6632000661e7b9e47de01d03fd65fe256deb0f8ea885baeabd99e83a21",
+   "bytes": 137940
+  },
+  {
+   "source_id": "own-island1-island-one-feet-go",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-feet-go/p1.webp",
+   "sha256": "ba598234e4cc6fc4bd84caa361df1aeacebcdd0dfd7147bd9c186f3b682dd226",
+   "bytes": 78108
+  },
+  {
+   "source_id": "own-island1-island-one-feet-go",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-feet-go/p2.webp",
+   "sha256": "0f57cc8dfe5bce07ee65dd578d124e034f417ea9d7d9ce96762980ba8d86e809",
+   "bytes": 82458
+  },
+  {
+   "source_id": "own-island1-island-one-feet-go",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-feet-go/p3.webp",
+   "sha256": "c1c8b16b39d0a00cb2b37418fd51dbd72c1087867c7800e5afff0c515d3bdb6d",
+   "bytes": 103414
+  },
+  {
+   "source_id": "own-island1-island-one-feet-go",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-feet-go/p4.webp",
+   "sha256": "5b18e9d54d0ed368e18f09cb68c97f29bc5c5771da1f002e29e87b3a6165d086",
+   "bytes": 79686
+  },
+  {
+   "source_id": "own-island1-island-one-feet-go",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-island1-island-one-feet-go/p7.webp",
+   "sha256": "3263c90eea0550c591a5fc00dcd0cc19004600293ff431763423f893509e6eb5",
+   "bytes": 96454
+  },
+  {
+   "source_id": "own-island1-island-one-first-picnic",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-first-picnic/p1.webp",
+   "sha256": "637ace2463dfb3fb0303fc7341d99e736cc425e29ec0876f5b8554f2e0bccc51",
+   "bytes": 81754
+  },
+  {
+   "source_id": "own-island1-island-one-first-picnic",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-first-picnic/p2.webp",
+   "sha256": "c2440e63074af3f8e91b476678d94cea88511a48e00544e31a88d2fb77648f1d",
+   "bytes": 79668
+  },
+  {
+   "source_id": "own-island1-island-one-first-picnic",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-first-picnic/p3.webp",
+   "sha256": "2184496e5dfd96c4c4d4aa1bfca9bef5a84b0f0d29ae203813d695e056fca684",
+   "bytes": 103862
+  },
+  {
+   "source_id": "own-island1-island-one-first-picnic",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-first-picnic/p4.webp",
+   "sha256": "41644a0ed19d2d7db3df7121ee18f66e68dc630ed801e80e24acdd42702c29fa",
+   "bytes": 78476
+  },
+  {
+   "source_id": "own-island1-island-one-first-picnic",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-first-picnic/p5.webp",
+   "sha256": "df31df6f31c7afd4eaad67461cd27adffd67e694f701b085d71c983ba2350987",
+   "bytes": 97994
+  },
+  {
+   "source_id": "own-island1-island-one-first-picnic",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-island-one-first-picnic/p6.webp",
+   "sha256": "906525c8e130121d63edb9b811351c73907b204ca7aab2331dec19f8f0f9819a",
+   "bytes": 102928
+  },
+  {
+   "source_id": "own-island1-island-one-hands-help",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-hands-help/p1.webp",
+   "sha256": "665beed553360ad63f258752ae5e2194a9828b2280c0050f8a0f156ac0b33e7e",
+   "bytes": 58486
+  },
+  {
+   "source_id": "own-island1-island-one-hands-help",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-hands-help/p2.webp",
+   "sha256": "15180b978db637079b2138aaf9998fc50aa225840dcadbbff67718945acf83ae",
+   "bytes": 62334
+  },
+  {
+   "source_id": "own-island1-island-one-look-listen",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-look-listen/p1.webp",
+   "sha256": "7675238c0dabbcfc824ee6b2c5812213ba140b3bd69eac22d427afa63281c4e1",
+   "bytes": 52184
+  },
+  {
+   "source_id": "own-island1-island-one-look-listen",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-look-listen/p2.webp",
+   "sha256": "46f1b3ec0a49b38208897602c4f05573dc6ba87a05eda0f022e6316729f44a48",
+   "bytes": 63778
+  },
+  {
+   "source_id": "own-island1-island-one-look-listen",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-look-listen/p3.webp",
+   "sha256": "73f84797d4539a1f69e4a8d1ea9f53a58d3ff968bb7712d59fcd05660382d1c6",
+   "bytes": 67784
+  },
+  {
+   "source_id": "own-island1-island-one-look-listen",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-look-listen/p4.webp",
+   "sha256": "dcf4d066161e88458a9de8a62cdb9d4069cfc553fcbe898409108ea8caa69dbd",
+   "bytes": 73836
+  },
+  {
+   "source_id": "own-island1-island-one-look-listen",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-look-listen/p5.webp",
+   "sha256": "f640c37eda3103fc0c6b1e88fa98172ec176d31ffee2c3ae9e84c4adc88264b8",
+   "bytes": 61232
+  },
+  {
+   "source_id": "own-island1-island-one-look-listen",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-island-one-look-listen/p6.webp",
+   "sha256": "57f7532f3a9ac5b1a7511eb6b55405150332d0a533f70a8b1dd4b6e2ddeb1eb4",
+   "bytes": 106974
+  },
+  {
+   "source_id": "own-island1-island-one-move-together",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-move-together/p1.webp",
+   "sha256": "1c1216fb968fa7c8ffa9415389ae3a21b1048e89af3dae350b5b79789088e221",
+   "bytes": 86256
+  },
+  {
+   "source_id": "own-island1-island-one-move-together",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-move-together/p2.webp",
+   "sha256": "c26ec80734e8ed5e74d13fc254d3ca956f3c62472ace9ad82ef7b010ae254a53",
+   "bytes": 91906
+  },
+  {
+   "source_id": "own-island1-island-one-move-together",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-move-together/p3.webp",
+   "sha256": "9b6a3a4f149d01776a75f6d844aca975c91148cbc1bd2e7465eaacdbcc80693b",
+   "bytes": 126638
+  },
+  {
+   "source_id": "own-island1-island-one-move-together",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-move-together/p4.webp",
+   "sha256": "8aeda5741350be5514111aad416c5def4aec847e60d090a8087bad2cb8cca625",
+   "bytes": 71140
+  },
+  {
+   "source_id": "own-island1-island-one-move-together",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-move-together/p5.webp",
+   "sha256": "c2e31bb6835b18e7febb9f8ca4d57c011996068423f2846d2160746fc688ab57",
+   "bytes": 99230
+  },
+  {
+   "source_id": "own-island1-island-one-move-together",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-island-one-move-together/p6.webp",
+   "sha256": "4bd65052ced1d00f039ca6d6a00692800fe9cd3ee3712db7b51d159c19298433",
+   "bytes": 100746
+  },
+  {
+   "source_id": "own-island1-island-one-my-family",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-family/p1.webp",
+   "sha256": "255b2e52355404e62b586c651ab863307a36c6e68fcdba84782aba36591bf949",
+   "bytes": 100274
+  },
+  {
+   "source_id": "own-island1-island-one-my-family",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-family/p2.webp",
+   "sha256": "c4d98017f525125642fb33721df1f4d8af024a2e60f4d0182d8a552a1c7da82c",
+   "bytes": 99202
+  },
+  {
+   "source_id": "own-island1-island-one-my-family",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-family/p3.webp",
+   "sha256": "324da21b25551cb1d72f24e3e0dbc34b912f48482f5c9086ca33e3cf15647b6c",
+   "bytes": 92186
+  },
+  {
+   "source_id": "own-island1-island-one-my-family",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-family/p4.webp",
+   "sha256": "931eba42422fb2eab3c497b467011d7ad2e671c3f4b1dbf9e449db9eda591dd7",
+   "bytes": 112264
+  },
+  {
+   "source_id": "own-island1-island-one-my-family",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-family/p5.webp",
+   "sha256": "64192a19171b07e396f48c026ca0692e75e47b03046b796efa868469cf468df1",
+   "bytes": 109368
+  },
+  {
+   "source_id": "own-island1-island-one-my-family",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-family/p6.webp",
+   "sha256": "218aff864b7e836399c2d89484414065ebadcd5f3610668364604155d0021ff1",
+   "bytes": 161142
+  },
+  {
+   "source_id": "own-island1-island-one-my-room",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-room/p1.webp",
+   "sha256": "bb142db1b7ccf1e6125e27c293cf6e95d1c4a0e83f59bdbf1a1803dc005f2c9f",
+   "bytes": 73342
+  },
+  {
+   "source_id": "own-island1-island-one-my-room",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-room/p2.webp",
+   "sha256": "6f48cd6a5c1f98309bb6113507fa1dd376d9508980de98790405af1e3806e930",
+   "bytes": 102120
+  },
+  {
+   "source_id": "own-island1-island-one-my-room",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-room/p3.webp",
+   "sha256": "2bb0cb074955b65144988dec038568bd9e942c93510d762d4a681cf41f1ae8ae",
+   "bytes": 97198
+  },
+  {
+   "source_id": "own-island1-island-one-my-room",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-room/p4.webp",
+   "sha256": "4467d54d60eff50197925334448d8fec5853f1903cbfc25600c404d6f16f816d",
+   "bytes": 67924
+  },
+  {
+   "source_id": "own-island1-island-one-my-room",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-room/p5.webp",
+   "sha256": "46d2bfdace94f2d612ff18eae8492a69d908ced5bd96d04bd4bf63268ba07e1d",
+   "bytes": 71064
+  },
+  {
+   "source_id": "own-island1-island-one-my-room",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-island-one-my-room/p6.webp",
+   "sha256": "e3be12001153e026e752cba915482ee79b18efec4949497c2ab250fa17562cc8",
+   "bytes": 77070
+  },
+  {
+   "source_id": "own-island1-island-one-opposite-play",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-island1-island-one-opposite-play/p7.webp",
+   "sha256": "4068070f8344527dfa5af29591e4296913aedd95f5d4c5dcfc86b18c22106972",
+   "bytes": 117270
+  },
+  {
+   "source_id": "own-island1-island-one-snack-party",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-snack-party/p1.webp",
+   "sha256": "e94a04594312397b3593b7e5108a32fb1e1512a2d10864507d097d8c4f51ac3f",
+   "bytes": 113452
+  },
+  {
+   "source_id": "own-island1-island-one-snack-party",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-snack-party/p2.webp",
+   "sha256": "125f62b37205b2538006c1744e839f9962dcc236cbc45a7e4862a17239d08ba6",
+   "bytes": 78186
+  },
+  {
+   "source_id": "own-island1-island-one-snack-party",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-snack-party/p3.webp",
+   "sha256": "3958aa1243cc111ca07200438f0314f095dec6304daef7ae882e50fb37d38ce7",
+   "bytes": 69658
+  },
+  {
+   "source_id": "own-island1-island-one-snack-party",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-island-one-snack-party/p4.webp",
+   "sha256": "85c2a4d369c0b4d4e72c3077d75991f1bb0a375e2ac6c5526e6a33b819a8d609",
+   "bytes": 73468
+  },
+  {
+   "source_id": "own-island1-island-one-snack-party",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-snack-party/p5.webp",
+   "sha256": "414474721214d4d9e56dddb8a6380bcc514d82b4803b9e8e5e61f3b06c5493a6",
+   "bytes": 78978
+  },
+  {
+   "source_id": "own-island1-island-one-snack-party",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-island1-island-one-snack-party/p6.webp",
+   "sha256": "786c3a72b4adf8355b1418247c2d8db5ffb8f96cec8451110258895e98867348",
+   "bytes": 81060
+  },
+  {
+   "source_id": "own-island1-island-one-together-review",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-together-review/p1.webp",
+   "sha256": "744a0a780b4d0c05a97e6a3abf8a0c0e9874794f56c608f1f182afd52825cced",
+   "bytes": 74402
+  },
+  {
+   "source_id": "own-island1-island-one-together-review",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-together-review/p2.webp",
+   "sha256": "8d7a153dae443bf92b5619a17b3bf4e94e0d937ad7c7ae4857886a7df81d1318",
+   "bytes": 65394
+  },
+  {
+   "source_id": "own-island1-island-one-together-review",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-island-one-together-review/p3.webp",
+   "sha256": "f636bf4a40aaab0e9d876ddb99411bce1e5f55f11b6c2b867d33f7f26a51d7f6",
+   "bytes": 72696
+  },
+  {
+   "source_id": "own-island1-island-one-together-review",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-island1-island-one-together-review/p5.webp",
+   "sha256": "16b9a29f80b8ef4bbd0add923ddd1e790eafcc19df52aa1affec161afa01a1ad",
+   "bytes": 101752
+  },
+  {
+   "source_id": "own-unitfit-animal-homes",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-homes/p1.webp",
+   "sha256": "e5453bb4609c81fa27aece17242b44f94b59372a6b2dadac28a0493fac6e5f2f",
+   "bytes": 117086
+  },
+  {
+   "source_id": "own-unitfit-animal-homes",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-homes/p2.webp",
+   "sha256": "9e15ef54533b514005a7428f7a002eed823be0762a8d7a4a6224cebf1ff11287",
+   "bytes": 116758
+  },
+  {
+   "source_id": "own-unitfit-animal-homes",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-homes/p3.webp",
+   "sha256": "535dd2c4893ba752e1fcd3024f013b020baf4baaae3d2a52411df4c1a6167d6f",
+   "bytes": 111216
+  },
+  {
+   "source_id": "own-unitfit-animal-homes",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-homes/p4.webp",
+   "sha256": "12651f37427e2fa2692eaaf2ce743ac35f293a9458c2bcb4dab6f76f5e9dabd3",
+   "bytes": 102142
+  },
+  {
+   "source_id": "own-unitfit-animal-homes",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-homes/p5.webp",
+   "sha256": "4f38c75a923235cf4722ccd798700472268e91803d84460150d5077a65b4ee43",
+   "bytes": 90744
+  },
+  {
+   "source_id": "own-unitfit-animal-homes",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-homes/p6.webp",
+   "sha256": "5ef14275db55f23f5c6907abc30102cb22fb9d3b03f6d776455992b7f1368f1c",
+   "bytes": 103664
+  },
+  {
+   "source_id": "own-unitfit-animal-sounds",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-sounds/p1.webp",
+   "sha256": "4644c0c2c981db821e6c6665c5bac50b4e07c24e287af64382694788c2815e1b",
+   "bytes": 119632
+  },
+  {
+   "source_id": "own-unitfit-animal-sounds",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-sounds/p2.webp",
+   "sha256": "33808378754109782bd01b44a03524e89c1f9a92843cb407e914e1cc15aae781",
+   "bytes": 109448
+  },
+  {
+   "source_id": "own-unitfit-animal-sounds",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-sounds/p3.webp",
+   "sha256": "be72f6aa98b5f69fc9f238d59af7f8ae2358d9a5426f7b96716993e377581546",
+   "bytes": 124718
+  },
+  {
+   "source_id": "own-unitfit-animal-sounds",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-sounds/p4.webp",
+   "sha256": "87e521cd4db4b35ccfc6b858e26a07babb77c480f2ce5421a1e28472aa819763",
+   "bytes": 104644
+  },
+  {
+   "source_id": "own-unitfit-animal-sounds",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-sounds/p5.webp",
+   "sha256": "f578710f6e47a7f1ea95431fdc7f6ab419b09406d89dc617caad50134f088aa0",
+   "bytes": 111490
+  },
+  {
+   "source_id": "own-unitfit-animal-sounds",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-sounds/p6.webp",
+   "sha256": "0221f53b18c3ed0ba8b0471032b838d5be92c04008bfc90a7a643f0eb531069e",
+   "bytes": 115290
+  },
+  {
+   "source_id": "own-unitfit-animal-sounds",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-animal-sounds/p7.webp",
+   "sha256": "ba3c2313980dbd01436a97fd3e7590c6bae126b1f3fcadff649170a1a2106820",
+   "bytes": 122184
+  },
+  {
+   "source_id": "own-unitfit-animals",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-animals/p1.webp",
+   "sha256": "118416467ca6f88df0d401a1934bd0a91ffcf9244492833260bc09a268ee3155",
+   "bytes": 128360
+  },
+  {
+   "source_id": "own-unitfit-animals",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-animals/p2.webp",
+   "sha256": "8a712ecfa84df6a60b1611084cc1effd52506c47e08808242b44be9a9680df5a",
+   "bytes": 133668
+  },
+  {
+   "source_id": "own-unitfit-animals",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-animals/p3.webp",
+   "sha256": "bbcbe57c91016544ba24b500cd54d0407afda3abef95149a87d5fce57f7025f5",
+   "bytes": 141268
+  },
+  {
+   "source_id": "own-unitfit-animals",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-animals/p4.webp",
+   "sha256": "41ec8b419ed59586364981f9d3ed3c616c82203bf22ab1c9dd8dd9900841361f",
+   "bytes": 112880
+  },
+  {
+   "source_id": "own-unitfit-animals",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-animals/p7.webp",
+   "sha256": "b9fece9824744e61925004a11f9b2d3881fef2d364ea9af7363397e41ba9defc",
+   "bytes": 126472
+  },
+  {
+   "source_id": "own-unitfit-big-small",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-big-small/p1.webp",
+   "sha256": "76bb644b33e4849448dff7821bd06960a440e79c99716ee7962594805fdaa78d",
+   "bytes": 131628
+  },
+  {
+   "source_id": "own-unitfit-big-small",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-big-small/p2.webp",
+   "sha256": "f909ac991d0437bfaaa8eb246feaf263c38f85a64f5041a507cd80c5b4cdbe6f",
+   "bytes": 153384
+  },
+  {
+   "source_id": "own-unitfit-big-small",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-big-small/p3.webp",
+   "sha256": "3f7284a1bdb4d2dfd6886d7a15b0e30024e2d741de63c5125bb0c2074e3ab977",
+   "bytes": 101644
+  },
+  {
+   "source_id": "own-unitfit-big-small",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-big-small/p4.webp",
+   "sha256": "54ea9f858e18cc2c2575b6c863fadbd961f45c0bd2f7bb6287256c8842512818",
+   "bytes": 99380
+  },
+  {
+   "source_id": "own-unitfit-big-small",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-big-small/p7.webp",
+   "sha256": "df377b0171ce87f9f028da65829232035e76c01a0880fc038ba7f03e350e52de",
+   "bytes": 127166
+  },
+  {
+   "source_id": "own-unitfit-body-friends",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-body-friends/p1.webp",
+   "sha256": "3d7a0fd2899eef40a441ead21440b0a22c6f3aba49cd2023122ea79e791f643f",
+   "bytes": 61796
+  },
+  {
+   "source_id": "own-unitfit-body-friends",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-body-friends/p2.webp",
+   "sha256": "cc1570cf0be6b4a9e1f29730cd1e3ddb8826c7599f60cf0fbcd490374efc96fd",
+   "bytes": 64954
+  },
+  {
+   "source_id": "own-unitfit-body-friends",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-body-friends/p3.webp",
+   "sha256": "4bdf48d77f4e77194565082009502b1370e191b819ba2faeb885111e2b50a569",
+   "bytes": 48918
+  },
+  {
+   "source_id": "own-unitfit-body-friends",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-body-friends/p4.webp",
+   "sha256": "36b74b744bea48da4f63aa8fc9636a747e1b301436aade802c1825576b88089e",
+   "bytes": 63256
+  },
+  {
+   "source_id": "own-unitfit-body-friends",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-body-friends/p5.webp",
+   "sha256": "0a36a0c6b79d0d197589b4fe813d725e89058876b1ac471b83e3845c95c26a63",
+   "bytes": 85422
+  },
+  {
+   "source_id": "own-unitfit-body-friends",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-body-friends/p6.webp",
+   "sha256": "bc3e16d4b38d790fabc844b579eb0979a8b03a398736a701f0035bc553cd70f3",
+   "bytes": 78144
+  },
+  {
+   "source_id": "own-unitfit-body-friends",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-body-friends/p7.webp",
+   "sha256": "0b430baeacf6a6bd62cd3c23e0d32ed8c9e45cdaa922f62f78be7e0aa2cfe15c",
+   "bytes": 77292
+  },
+  {
+   "source_id": "own-unitfit-breakfast",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-breakfast/p1.webp",
+   "sha256": "6aae84179dfdee76a3a5aaa402beba0b55e196212ebb834a3e047567737d1bd5",
+   "bytes": 93228
+  },
+  {
+   "source_id": "own-unitfit-breakfast",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-breakfast/p2.webp",
+   "sha256": "f6c30d81fc1cceaf827a6316db5df8cd29c903f8b7aa571dec3feac68b6ea10a",
+   "bytes": 88662
+  },
+  {
+   "source_id": "own-unitfit-breakfast",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-breakfast/p3.webp",
+   "sha256": "f5646108ec05cd57ecf08e0523046fa21ee4f746875c77a11719768b22896165",
+   "bytes": 72376
+  },
+  {
+   "source_id": "own-unitfit-breakfast",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-breakfast/p4.webp",
+   "sha256": "caf659ec268004c4fee73eca1639e89058145397b3b6fcb5757c7f157d342942",
+   "bytes": 67074
+  },
+  {
+   "source_id": "own-unitfit-breakfast",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-breakfast/p5.webp",
+   "sha256": "dec77a2e74faa62b1e8434c0b245588526d7ce7d62d1f6b8130f2abc6916275c",
+   "bytes": 94494
+  },
+  {
+   "source_id": "own-unitfit-breakfast",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-breakfast/p6.webp",
+   "sha256": "c2a64d2aaaf4e43a27695e795dfb11f5c34617986099bf7d50f212cee05d5740",
+   "bytes": 68682
+  },
+  {
+   "source_id": "own-unitfit-breakfast",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-breakfast/p7.webp",
+   "sha256": "9a4a1ea273c049e1afb5bc6cba69cd2fb27b1d09262e83fdd2231fba930c9a1f",
+   "bytes": 109000
+  },
+  {
+   "source_id": "own-unitfit-color-room",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-color-room/p1.webp",
+   "sha256": "e8f870f17f77fc994910508ae2da714eeceafc988657a4becf4d2cefbe790021",
+   "bytes": 69250
+  },
+  {
+   "source_id": "own-unitfit-color-room",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-color-room/p2.webp",
+   "sha256": "7c8fdcf10ed39800c3ac7e12ffdb78c2f1efcb5f9246e0c77d523a5527c01c4c",
+   "bytes": 90400
+  },
+  {
+   "source_id": "own-unitfit-color-room",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-color-room/p3.webp",
+   "sha256": "10ba5aec681edafe48b6f8887dfac95cd2e41a3d894fe129ea76fb691a505e2a",
+   "bytes": 111646
+  },
+  {
+   "source_id": "own-unitfit-color-room",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-color-room/p4.webp",
+   "sha256": "5e27a14de2ef0d8b13eb581907d2aa22163caa5cf0ecf7352b42c6e05f15f8b0",
+   "bytes": 107278
+  },
+  {
+   "source_id": "own-unitfit-color-room",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-color-room/p5.webp",
+   "sha256": "f4f20c1bec187f25612934bd4217835987dd0a92c11f803918e43ed31a669ab1",
+   "bytes": 78098
+  },
+  {
+   "source_id": "own-unitfit-color-room",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-color-room/p6.webp",
+   "sha256": "7cfaed9582961c069dc5c79bbccee8a14d9fa57592e4855a301b190bf0b1277b",
+   "bytes": 71520
+  },
+  {
+   "source_id": "own-unitfit-color-room",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-color-room/p7.webp",
+   "sha256": "bfe9ca98796c58d30878e9c9d2d973572932327e3224290e782cdcd67a48f67a",
+   "bytes": 75710
+  },
+  {
+   "source_id": "own-unitfit-colors",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-colors/p1.webp",
+   "sha256": "1d789d9ee747d4a31378b030b405df65cad947e4fd38effe68c8fdaeaf8d4e12",
+   "bytes": 59976
+  },
+  {
+   "source_id": "own-unitfit-colors",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-colors/p2.webp",
+   "sha256": "e43b420dc2069928b047af141d58ac3d627a7b3edb7a644811a6b1a5726534e3",
+   "bytes": 72774
+  },
+  {
+   "source_id": "own-unitfit-colors",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-colors/p3.webp",
+   "sha256": "84d184aa54dfbb842a00f3795c87667ec7522ac1e42b150e2e04266f118168b3",
+   "bytes": 61020
+  },
+  {
+   "source_id": "own-unitfit-colors",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-colors/p7.webp",
+   "sha256": "ab91df75dab4ac903ea4d6c0c00d37e847c400ab7523299339937b51ebb3212b",
+   "bytes": 69532
+  },
+  {
+   "source_id": "own-unitfit-colors-race-01",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-colors-race-01/p1.webp",
+   "sha256": "646253f4cde6e6eaf7ef939691528c42f71036f10edcb5905bca56d304af6044",
+   "bytes": 70344
+  },
+  {
+   "source_id": "own-unitfit-colors-race-01",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-colors-race-01/p2.webp",
+   "sha256": "3a4befbb267ceee3b93ddf8c1f4ee9fd780f01ce5d89bcf3819a2a495cb37605",
+   "bytes": 94324
+  },
+  {
+   "source_id": "own-unitfit-colors-race-01",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-colors-race-01/p3.webp",
+   "sha256": "66057816ec2aa52a59f99d3417000c77d2a217c160ad6f29f959fa6255b6ee84",
+   "bytes": 112868
+  },
+  {
+   "source_id": "own-unitfit-colors-race-01",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-colors-race-01/p4.webp",
+   "sha256": "c657c641a6a706ea1e004e25b7f157e49aa0163d5b5f79119fafb44e96692b30",
+   "bytes": 99904
+  },
+  {
+   "source_id": "own-unitfit-colors-race-01",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-colors-race-01/p5.webp",
+   "sha256": "a56bc6021c0daa5eee3431d99e976d0f8f5c94d60858def73fc4a5e155bd6a7b",
+   "bytes": 87124
+  },
+  {
+   "source_id": "own-unitfit-colors-race-01",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-colors-race-01/p6.webp",
+   "sha256": "18960ab337903ddf6b33bd0b9e0c5f6d5fe2833a639fae3dd1eb576274c3d9ff",
+   "bytes": 102384
+  },
+  {
+   "source_id": "own-unitfit-colors-race-01",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-colors-race-01/p7.webp",
+   "sha256": "39ce96eb901ea9a9fbf19186519ad42caddc085a1f0d74cfb316b9c8811a9d61",
+   "bytes": 75116
+  },
+  {
+   "source_id": "own-unitfit-count-picnic",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-count-picnic/p1.webp",
+   "sha256": "421aa7fdad1e93abc1b1ac7af9e8481355f96a53688d4c9fdc9dd3e63abf83e0",
+   "bytes": 76844
+  },
+  {
+   "source_id": "own-unitfit-count-picnic",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-count-picnic/p2.webp",
+   "sha256": "f2d168e3092b6b024023ce3786d985eec79f0ca0ac09075b7823bf946f64df82",
+   "bytes": 121906
+  },
+  {
+   "source_id": "own-unitfit-count-picnic",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-count-picnic/p3.webp",
+   "sha256": "33be4b7e77ae53beccdc198768e083e6bd9da72c51c2ad4ebb173d940ac489d9",
+   "bytes": 96414
+  },
+  {
+   "source_id": "own-unitfit-count-picnic",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-count-picnic/p4.webp",
+   "sha256": "7ad0ac1b699d235b5e08463d5070b9a8590bbd25be792e8eb30350fb4634ab37",
+   "bytes": 164902
+  },
+  {
+   "source_id": "own-unitfit-count-picnic",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-count-picnic/p5.webp",
+   "sha256": "87145d8449a00952fa56c1fa78d57cf3e71d85bd3024382ec6fec8a4bb74316b",
+   "bytes": 85698
+  },
+  {
+   "source_id": "own-unitfit-count-picnic",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-count-picnic/p6.webp",
+   "sha256": "463a343ec53cab0256fd3e4123365f3be37e42a6aa67ffe66ce8508ee18e9197",
+   "bytes": 77758
+  },
+  {
+   "source_id": "own-unitfit-count-picnic",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-count-picnic/p7.webp",
+   "sha256": "8c5fcda5ae2c04771fc8084fd675e28362e18c84061ffb631366546c8d2536f8",
+   "bytes": 88498
+  },
+  {
+   "source_id": "own-unitfit-dress-up",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-dress-up/p1.webp",
+   "sha256": "2208d910bfee945f8cda107df5c01e99ea2af70e8c05537fe71463c941e02346",
+   "bytes": 71378
+  },
+  {
+   "source_id": "own-unitfit-dress-up",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-dress-up/p2.webp",
+   "sha256": "e45db7963c52a3116f1094b396d8fbf8bae8a0112e25da4a5ab495d70527bc39",
+   "bytes": 84434
+  },
+  {
+   "source_id": "own-unitfit-dress-up",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-dress-up/p3.webp",
+   "sha256": "ded2e04dc460ace7805c73e2307e0d639f86bf6d66f0b40f56f6b5fe72d8cb0c",
+   "bytes": 95774
+  },
+  {
+   "source_id": "own-unitfit-dress-up",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-dress-up/p4.webp",
+   "sha256": "d1425be3a6e5b992a3a9d22d88695058b5317b99ec5ca025fe427d59cf0ed975",
+   "bytes": 97132
+  },
+  {
+   "source_id": "own-unitfit-dress-up",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-dress-up/p5.webp",
+   "sha256": "9ebd32466c3926e92da839a55cc8a9a7ac0989e21ded001250abe0dd345bb7f0",
+   "bytes": 96454
+  },
+  {
+   "source_id": "own-unitfit-dress-up",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-dress-up/p6.webp",
+   "sha256": "f90322d64340f58e12e48659bdbf3c0739e1ded9d7dc55480db19df143464dac",
+   "bytes": 105416
+  },
+  {
+   "source_id": "own-unitfit-everyday-review",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-everyday-review/p2.webp",
+   "sha256": "0552f78a1afaf44f7ea89662b79da856da6ba25be66b33c95ff463014e739a91",
+   "bytes": 78262
+  },
+  {
+   "source_id": "own-unitfit-everyday-review",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-everyday-review/p3.webp",
+   "sha256": "484e5ecc781282c31eb6c7a95cc7e5f3dee64d3178578ff2e822700c2878265c",
+   "bytes": 152342
+  },
+  {
+   "source_id": "own-unitfit-everyday-review",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-everyday-review/p4.webp",
+   "sha256": "24897039be8035ab1b3c365c72a9ba80fe07ab3cd01b4f18e4a0fec0e46a3623",
+   "bytes": 110038
+  },
+  {
+   "source_id": "own-unitfit-everyday-review",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-everyday-review/p5.webp",
+   "sha256": "dd7e09f9e064aad83bb02c15695cb5f139826d3c183c199efcec5c9ef63e4a99",
+   "bytes": 91718
+  },
+  {
+   "source_id": "own-unitfit-everyday-review",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-everyday-review/p6.webp",
+   "sha256": "5062241569c7e4fafe41372dd842bf17aad8c264558bac2126fba8d2f2485702",
+   "bytes": 83856
+  },
+  {
+   "source_id": "own-unitfit-everyday-review",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-everyday-review/p7.webp",
+   "sha256": "aafe4388717497a62cd37054dae113604773dbc675e819de59a201b43408aaab",
+   "bytes": 68604
+  },
+  {
+   "source_id": "own-unitfit-everyday-review",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit-everyday-review/p8.webp",
+   "sha256": "f8b29293fbb39253ca2d1d856b661b79b196c68b00d2c1ed16880fabfd97e561",
+   "bytes": 67258
+  },
+  {
+   "source_id": "own-unitfit-family-trip",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-family-trip/p1.webp",
+   "sha256": "8d17a76c7a3d0cdafec135a62f3aa1f97e2c1d75c39aff618574699fd3a171df",
+   "bytes": 156114
+  },
+  {
+   "source_id": "own-unitfit-family-trip",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-family-trip/p2.webp",
+   "sha256": "fc511c4fcb55cf309de390dfcb23f5d5f30d392a03c9aeb9412f814cb086ecd3",
+   "bytes": 103146
+  },
+  {
+   "source_id": "own-unitfit-family-trip",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-family-trip/p3.webp",
+   "sha256": "3aee902cff72c18587878234fab0dab4df525a15652f958e9e461110ce78f834",
+   "bytes": 103334
+  },
+  {
+   "source_id": "own-unitfit-family-trip",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-family-trip/p4.webp",
+   "sha256": "089ae86828d54988076ae27e7b0b904fdd03dfacd0100c97b75eb1974287a955",
+   "bytes": 98298
+  },
+  {
+   "source_id": "own-unitfit-family-trip",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-family-trip/p5.webp",
+   "sha256": "45743760f8ad559ef4cbc4c47ee5b0e109d36d64dfcb0ecad2880d1b00e14f49",
+   "bytes": 112308
+  },
+  {
+   "source_id": "own-unitfit-family-trip",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-family-trip/p6.webp",
+   "sha256": "db56a8e328d85c88ed23ead3bbd253c435fdf68e829591f570d4394385ef6cef",
+   "bytes": 80930
+  },
+  {
+   "source_id": "own-unitfit-family-trip",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-family-trip/p7.webp",
+   "sha256": "e20c6f7be971b43d7aae4b164416ca618e3114ee25a1a74b373654d07f5c8d1d",
+   "bytes": 72428
+  },
+  {
+   "source_id": "own-unitfit-family-trip",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit-family-trip/p8.webp",
+   "sha256": "06af9513b3d9f59c3bdf45f589ccfb6e736a344c5fda5651dbfcfb0ff354104c",
+   "bytes": 139274
+  },
+  {
+   "source_id": "own-unitfit-feelings",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-feelings/p1.webp",
+   "sha256": "698b9a212178018ec73fed731ec5bd55a844edb47b0ee772f8f4f14fb36a39a4",
+   "bytes": 78490
+  },
+  {
+   "source_id": "own-unitfit-feelings",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-feelings/p2.webp",
+   "sha256": "c68dd2b39d2d99afe5509f141294829f21de3a93dce02f476d2961cf08eadef5",
+   "bytes": 71972
+  },
+  {
+   "source_id": "own-unitfit-feelings",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-feelings/p3.webp",
+   "sha256": "4376a97e44ec328bee2bca8b8ffb569ebf25c5accc87240b09eb70eaf07c103d",
+   "bytes": 69488
+  },
+  {
+   "source_id": "own-unitfit-feelings",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-feelings/p4.webp",
+   "sha256": "96985518cffb4f896aa5f6e2371a4b695f36149a19817402839abce5c9d5f6c2",
+   "bytes": 84972
+  },
+  {
+   "source_id": "own-unitfit-feelings",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-feelings/p5.webp",
+   "sha256": "adc944eeedca556e826f0b24695de0e029571afc36463884ba7e12d2bef13ef2",
+   "bytes": 103390
+  },
+  {
+   "source_id": "own-unitfit-feelings",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-feelings/p6.webp",
+   "sha256": "1b376d11813da7c5a0391a7f29fd0914d7dee058d8cda9d8f92e3ee6699851f4",
+   "bytes": 108484
+  },
+  {
+   "source_id": "own-unitfit-feet-go",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-feet-go/p1.webp",
+   "sha256": "dc6711ed145f109cc5858ba53ab8a9bea8a0d9738f355dbb56d4be8616866c85",
+   "bytes": 72652
+  },
+  {
+   "source_id": "own-unitfit-feet-go",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-feet-go/p2.webp",
+   "sha256": "289b778bc9114eb10cb77674a849d757d73cf35260cdfada0125b1efb4a89ddd",
+   "bytes": 93664
+  },
+  {
+   "source_id": "own-unitfit-feet-go",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-feet-go/p4.webp",
+   "sha256": "4ca8ebf25bb10954580b90b11ef006887b07025e19d7d5fde84d6423744bcf41",
+   "bytes": 88770
+  },
+  {
+   "source_id": "own-unitfit-feet-go",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-feet-go/p6.webp",
+   "sha256": "61521bf24da3c58e2e85929986665a99e287befa38b645a2bc16d702430755b6",
+   "bytes": 94412
+  },
+  {
+   "source_id": "own-unitfit-first-picnic",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-first-picnic/p1.webp",
+   "sha256": "7aa22d770e4cfe6753600750fd1a92e1b84b1f89a11673cac1393a6596c04df0",
+   "bytes": 62596
+  },
+  {
+   "source_id": "own-unitfit-first-picnic",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-first-picnic/p2.webp",
+   "sha256": "498cb90935a066e3e5ec43b92c388c96424bc730d0b2e88775c5017086cebdc8",
+   "bytes": 95580
+  },
+  {
+   "source_id": "own-unitfit-first-picnic",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-first-picnic/p3.webp",
+   "sha256": "53356b0eacbf2a763dec5adf1baf9543e265de549878f07e7e8fd3e777ffd370",
+   "bytes": 92462
+  },
+  {
+   "source_id": "own-unitfit-first-picnic",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-first-picnic/p4.webp",
+   "sha256": "aa31523a66dd41392a2cf6d9074738d3e74240939ca77ac5158ed5c5c4bdb434",
+   "bytes": 106692
+  },
+  {
+   "source_id": "own-unitfit-first-picnic",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-first-picnic/p5.webp",
+   "sha256": "dd2590555eb6642159cfe543ee2091f8943c6c1f8a7de211ee5052d10b42742c",
+   "bytes": 72234
+  },
+  {
+   "source_id": "own-unitfit-garden-trip",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-garden-trip/p1.webp",
+   "sha256": "b6f563983e39b42df2fd9c70fb31bd4e200aa8dec6ca44855dbc3e90d7e2d806",
+   "bytes": 103670
+  },
+  {
+   "source_id": "own-unitfit-garden-trip",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-garden-trip/p2.webp",
+   "sha256": "e60dd2e69bbaa16bfb499bc6a877b5a536013250e3dfb0b2882d766a27783b27",
+   "bytes": 99342
+  },
+  {
+   "source_id": "own-unitfit-garden-trip",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-garden-trip/p6.webp",
+   "sha256": "e390339193845bbeeee806e27ebb018671d8d9c6dacf052d8f1206b28e2123ae",
+   "bytes": 97010
+  },
+  {
+   "source_id": "own-unitfit-hands-help",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-hands-help/p1.webp",
+   "sha256": "d08a15fe88403f7366a2d92804f4c7f30eac64d7e5e59f2a5a55d40d53d2f636",
+   "bytes": 74444
+  },
+  {
+   "source_id": "own-unitfit-hands-help",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-hands-help/p2.webp",
+   "sha256": "b488001c54a19d205dac0a098de813426483a70ccff1f3a78f5ee9fe87837cdd",
+   "bytes": 74328
+  },
+  {
+   "source_id": "own-unitfit-hands-help",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-hands-help/p3.webp",
+   "sha256": "8526266f724b661b38fe64102474ae14a54a3a744fe05a2f17e08f59f2e325a5",
+   "bytes": 85486
+  },
+  {
+   "source_id": "own-unitfit-hands-help",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-hands-help/p4.webp",
+   "sha256": "905e5feb0433259350d35b72603aa6c3245e4750a303a8fa00bee5a61b45a1d0",
+   "bytes": 82812
+  },
+  {
+   "source_id": "own-unitfit-hands-help",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-hands-help/p5.webp",
+   "sha256": "0bcbbba3c2b6c18bd1b630dd21096123b37a3046a2b7d458bd483771a67cac8e",
+   "bytes": 93046
+  },
+  {
+   "source_id": "own-unitfit-hands-help",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-hands-help/p6.webp",
+   "sha256": "ab83402ce98b978b3f847087d22831cfd7a849110bfee8ccf7077d333a87b364",
+   "bytes": 92452
+  },
+  {
+   "source_id": "own-unitfit-island-review",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-island-review/p1.webp",
+   "sha256": "1af207094601b7cfd9938a0c64896dcee904be209064f04e4bbabd278c3b71cb",
+   "bytes": 85258
+  },
+  {
+   "source_id": "own-unitfit-island-review",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-island-review/p2.webp",
+   "sha256": "9cb5776dc3d557b072aadbad6dffe7b7072f2d294d474cf35349671dc8a0fd9e",
+   "bytes": 106390
+  },
+  {
+   "source_id": "own-unitfit-island-review",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-island-review/p4.webp",
+   "sha256": "556268796f97f7f8feb504cefed0624a13736d546297befefab527fc61c7a9d7",
+   "bytes": 120166
+  },
+  {
+   "source_id": "own-unitfit-island-review",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-island-review/p5.webp",
+   "sha256": "d6b99af60e5c62165106d7f1350438b9f72100934779e1ce21ae0e72cde717bc",
+   "bytes": 74828
+  },
+  {
+   "source_id": "own-unitfit-island-review",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-island-review/p6.webp",
+   "sha256": "e8c7ae1d8cc754b0d7f14428aa906571fd6f8d4a93ac5ce09510ab64a730938e",
+   "bytes": 88476
+  },
+  {
+   "source_id": "own-unitfit-island-review",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-island-review/p7.webp",
+   "sha256": "940d4cf086b8ed6683fb7bfb38a12aa236259f87afcd7cf42dad74ac15138f7b",
+   "bytes": 71992
+  },
+  {
+   "source_id": "own-unitfit-island-review",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit-island-review/p8.webp",
+   "sha256": "87e7a3d24093a419fc932d5df8114ef084266a1b0c520236355b8787c84586ac",
+   "bytes": 66296
+  },
+  {
+   "source_id": "own-unitfit-look-listen",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-look-listen/p1.webp",
+   "sha256": "2b9362c8418bdd4159c3a15e8835aed3270cbf68e2c9333548cfa09129c29fd7",
+   "bytes": 47952
+  },
+  {
+   "source_id": "own-unitfit-look-listen",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-look-listen/p2.webp",
+   "sha256": "adfac33fd436aeb814f7fdf1e37ff343b75a083f1aab5022de4a6b4d7486a317",
+   "bytes": 63674
+  },
+  {
+   "source_id": "own-unitfit-look-listen",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-look-listen/p3.webp",
+   "sha256": "d52f8ef325cbfc9a03836dd5967ab15ca10931e84c38fdbee984c83a01ed2d75",
+   "bytes": 95532
+  },
+  {
+   "source_id": "own-unitfit-look-listen",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-look-listen/p4.webp",
+   "sha256": "3de1a83a1c2acdb8677f06d5e90c75d77112bd814d834597ced24107f62fa1db",
+   "bytes": 86248
+  },
+  {
+   "source_id": "own-unitfit-look-listen",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-look-listen/p5.webp",
+   "sha256": "b135678a58805390f3180cd9b28b0a56cb24875bf4ea63532e7505ad7d6b455c",
+   "bytes": 101478
+  },
+  {
+   "source_id": "own-unitfit-look-listen",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-look-listen/p6.webp",
+   "sha256": "6d8fff7905f0d1e17da5c75dc62199cf67147ee07ec59445b53bf21626408215",
+   "bytes": 91922
+  },
+  {
+   "source_id": "own-unitfit-look-listen",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-look-listen/p7.webp",
+   "sha256": "c40cc838323026d0a5ab28f57130c93bdca1b693417cf7a0d06322c4351ce3e2",
+   "bytes": 121806
+  },
+  {
+   "source_id": "own-unitfit-move-together",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-move-together/p2.webp",
+   "sha256": "8d8bc3ddee8c38923f7e882682866669c0f2fd2e21980a056daaccaf2175c2f4",
+   "bytes": 77594
+  },
+  {
+   "source_id": "own-unitfit-move-together",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-move-together/p4.webp",
+   "sha256": "235038885280e5d202b4cad75727d6fa4952a52de978f7cc6f379b12bcda30b2",
+   "bytes": 87260
+  },
+  {
+   "source_id": "own-unitfit-move-together",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-move-together/p5.webp",
+   "sha256": "4ca050443a355df35a19d65f83bdc058982a40c5cebc61cdb6acff6cdf3a1935",
+   "bytes": 74080
+  },
+  {
+   "source_id": "own-unitfit-move-together",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-move-together/p6.webp",
+   "sha256": "6401ee0f2aa82bafb90773ff99f086f5f19a51b826a1625d1cea1c3a43927dcf",
+   "bytes": 112558
+  },
+  {
+   "source_id": "own-unitfit-my-family",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-my-family/p1.webp",
+   "sha256": "7a3d07c4d7565b8999b993912b0f2d29ff067be6e1ff08dd0668d3ae1b8d38fb",
+   "bytes": 109714
+  },
+  {
+   "source_id": "own-unitfit-my-family",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-my-family/p2.webp",
+   "sha256": "266a1c0ae968dda1c61f35069810ffc5ea986a5116ce0df95670a3ff6bb7b295",
+   "bytes": 97200
+  },
+  {
+   "source_id": "own-unitfit-my-family",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-my-family/p5.webp",
+   "sha256": "ca5883d9b7f1aa892ba6b6e31a39b861b526fb010d8267802fd5fa4a37a41034",
+   "bytes": 156910
+  },
+  {
+   "source_id": "own-unitfit-my-room",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-my-room/p1.webp",
+   "sha256": "4cbf3560473adcd016418c16764f4fc7e447bb3336713b513e0f45ffcbcb3daf",
+   "bytes": 65740
+  },
+  {
+   "source_id": "own-unitfit-my-room",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-my-room/p2.webp",
+   "sha256": "6b6d39ebcac32008455f34a038f1af4ab0fc6f511bac7a73c674573a598cd24b",
+   "bytes": 109922
+  },
+  {
+   "source_id": "own-unitfit-my-room",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-my-room/p3.webp",
+   "sha256": "3ec3f9d61e6402e5640022891e8c550ef037bf17cd68b246bc8a187c7749126e",
+   "bytes": 104310
+  },
+  {
+   "source_id": "own-unitfit-my-room",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-my-room/p4.webp",
+   "sha256": "3e76bc3fb8edd2bc8d0353bd2b6c85aa948e0ce2e1cfcd3bdc27124912253c7e",
+   "bytes": 90790
+  },
+  {
+   "source_id": "own-unitfit-my-room",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-my-room/p5.webp",
+   "sha256": "e45ba8858c74cbe5e53a562db9076d5feb436ad4c078d147c497040f9fbccd4a",
+   "bytes": 97686
+  },
+  {
+   "source_id": "own-unitfit-my-room",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-my-room/p6.webp",
+   "sha256": "3e660ad264cfa78d82a2e8f97b6695049d59b07501a9b55c259a3d999ecdccb6",
+   "bytes": 100740
+  },
+  {
+   "source_id": "own-unitfit-night-day",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-night-day/p1.webp",
+   "sha256": "77f2a0aad281bd0f8eb7126e5fc9b9698f8f9859125fccba2e0b4c57c300059a",
+   "bytes": 92700
+  },
+  {
+   "source_id": "own-unitfit-night-day",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-night-day/p2.webp",
+   "sha256": "ba36bb32535801eeef56924e18a222c56827084820f7072d994dd5c05c76cbf9",
+   "bytes": 90496
+  },
+  {
+   "source_id": "own-unitfit-night-day",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-night-day/p3.webp",
+   "sha256": "7c49285317a74cc21e1751fb07d47106910c99d63836a9dc7fa183fc4b5a61a8",
+   "bytes": 95346
+  },
+  {
+   "source_id": "own-unitfit-night-day",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-night-day/p4.webp",
+   "sha256": "3f3ecc1fadf44269cc98bfd3a2f12bec9a2033f667ac9a335007a7d10410d5fd",
+   "bytes": 75276
+  },
+  {
+   "source_id": "own-unitfit-night-day",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-night-day/p5.webp",
+   "sha256": "9ee97341914709db8403a84100bdd73e17140c90eaedb70049abf4d97149a4cd",
+   "bytes": 81268
+  },
+  {
+   "source_id": "own-unitfit-night-day",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-night-day/p6.webp",
+   "sha256": "e6bdcaa0ac420ca83ed0d33e77dcd515120f5e9d7c43810d86e951c4bc917a99",
+   "bytes": 78052
+  },
+  {
+   "source_id": "own-unitfit-numbers",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-numbers/p1.webp",
+   "sha256": "f68cadb7701ce3650b63892937be18a25ab9cca9b27b5859576036ab893e67c4",
+   "bytes": 84362
+  },
+  {
+   "source_id": "own-unitfit-numbers",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-numbers/p2.webp",
+   "sha256": "891b0aab8df24f883414be0e04b99b890f7a7ec7ab3f3c225a7da25fa903435a",
+   "bytes": 67666
+  },
+  {
+   "source_id": "own-unitfit-numbers",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-numbers/p3.webp",
+   "sha256": "09f26f5db463b9f69ecd4fd5cc9c2cd28adc3b3636ae09d9a99798f085efa35c",
+   "bytes": 83650
+  },
+  {
+   "source_id": "own-unitfit-opposite-play",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-opposite-play/p1.webp",
+   "sha256": "d9b231cb364933270871156841d3d7bf99f2abbd4fedd1609635a2c00b6ff599",
+   "bytes": 82986
+  },
+  {
+   "source_id": "own-unitfit-opposite-play",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-opposite-play/p2.webp",
+   "sha256": "c3b5e2ffe03224f1003e26f448d4c37654ef762fa818be597db4d30e8a2051e8",
+   "bytes": 66918
+  },
+  {
+   "source_id": "own-unitfit-opposite-play",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-opposite-play/p3.webp",
+   "sha256": "1a82a63b700af49491920a796d084bb10b7cf802686b25d5f986b62536e2cef4",
+   "bytes": 73490
+  },
+  {
+   "source_id": "own-unitfit-opposite-play",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-opposite-play/p5.webp",
+   "sha256": "17254f71c960fd64c2f0b96245a9d69a64e9fee57a07502aad69b331c87e90e1",
+   "bytes": 64954
+  },
+  {
+   "source_id": "own-unitfit-opposite-play",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-opposite-play/p6.webp",
+   "sha256": "4910ef30ad85dd515aae4e89152bae3141c58c80221db16bcd05409a3efcfaef",
+   "bytes": 72632
+  },
+  {
+   "source_id": "own-unitfit-opposite-play",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-opposite-play/p7.webp",
+   "sha256": "878d6dcdfd087bc764a0acdb318459a8bb51fb913c6224901ac8631550960d4a",
+   "bytes": 69458
+  },
+  {
+   "source_id": "own-unitfit-outside-review",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-outside-review/p1.webp",
+   "sha256": "177ec8eb76e556490edbb18e1204eb2a7b77243b5128dd8c07186167201ab425",
+   "bytes": 94128
+  },
+  {
+   "source_id": "own-unitfit-outside-review",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-outside-review/p2.webp",
+   "sha256": "d87428677e33e63aaeed43c2637eb349e458b4a50bcd20f5b1de657954f85d5f",
+   "bytes": 110566
+  },
+  {
+   "source_id": "own-unitfit-outside-review",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-outside-review/p3.webp",
+   "sha256": "2cca8d2fa931d0b8e6621567f7e8b284c90cc35be63dd650ff12a838a049b729",
+   "bytes": 97074
+  },
+  {
+   "source_id": "own-unitfit-outside-review",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-outside-review/p4.webp",
+   "sha256": "78876d97d943cefb4940854ada03ddbd9153ae8a3f120d8ad4e1180768a917ba",
+   "bytes": 130030
+  },
+  {
+   "source_id": "own-unitfit-outside-review",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-outside-review/p5.webp",
+   "sha256": "77ce876d717367e7e1462efcc099741bd0978094d18e7b7275f706dc37725a8a",
+   "bytes": 138466
+  },
+  {
+   "source_id": "own-unitfit-outside-review",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-outside-review/p6.webp",
+   "sha256": "c84216ab82bd599910211de74cf3a96b56b79b923e8ff661f4c19dbfc1e9a79d",
+   "bytes": 107722
+  },
+  {
+   "source_id": "own-unitfit-outside-review",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit-outside-review/p7.webp",
+   "sha256": "94c2dcec8471418972880cb299d9a2ad14a447243baf90562298f4f51de8834a",
+   "bytes": 75766
+  },
+  {
+   "source_id": "own-unitfit-outside-review",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit-outside-review/p8.webp",
+   "sha256": "5b5dcd405cccbd8086db70775ad6a8936c6036406a7cbbc73b4ac2899fdbb4c4",
+   "bytes": 84200
+  },
+  {
+   "source_id": "own-unitfit-sky-things",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-sky-things/p1.webp",
+   "sha256": "b819472b775fa0c034a84471e31f03e7e0140e5edb9efd47194c08fb01df14f0",
+   "bytes": 93370
+  },
+  {
+   "source_id": "own-unitfit-sky-things",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-sky-things/p2.webp",
+   "sha256": "e18466ed42feeb7ad1940548dcd52f088d8c1c0837f55b4ed041aeca632c4b28",
+   "bytes": 62266
+  },
+  {
+   "source_id": "own-unitfit-sky-things",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-sky-things/p3.webp",
+   "sha256": "d7701ddd1cf915fb40450c69840c711d71ac3b3cc90d0776f490bb8366d9e2ec",
+   "bytes": 67332
+  },
+  {
+   "source_id": "own-unitfit-sky-things",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-sky-things/p4.webp",
+   "sha256": "dc44cad954adcae7cf5db6a7a04d28e728b93e980c6eb8116b1738873fa43421",
+   "bytes": 102830
+  },
+  {
+   "source_id": "own-unitfit-sky-things",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-sky-things/p5.webp",
+   "sha256": "566c10c73b8efccda2c50d44e2c8f4d412998f7fd7cf99987b526850e626e33d",
+   "bytes": 82922
+  },
+  {
+   "source_id": "own-unitfit-sky-things",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-sky-things/p6.webp",
+   "sha256": "446f21d91a5f54d17fcfeb95f1726fdfa3777e75fbc2565f9e97638b184eab11",
+   "bytes": 84704
+  },
+  {
+   "source_id": "own-unitfit-sky-things",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit-sky-things/p8.webp",
+   "sha256": "60ff03bc9be861baa800488a82349a67cc0c533bfca7eb3d06ea1379dd5ab098",
+   "bytes": 86228
+  },
+  {
+   "source_id": "own-unitfit-snack-party",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-snack-party/p5.webp",
+   "sha256": "b00e69ac4782bac87373067ff3d97c16f729b870adc5c86b16c5c2f87130efe3",
+   "bytes": 65708
+  },
+  {
+   "source_id": "own-unitfit-snack-party",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-snack-party/p6.webp",
+   "sha256": "f2442204357eae3a18a95971b6180524f04a77d220c7be816ed4a8a0965de69b",
+   "bytes": 72150
+  },
+  {
+   "source_id": "own-unitfit-together-review",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-together-review/p2.webp",
+   "sha256": "b1c02e6a8b9aad3e4e49d0bd8e0c387382cdd9285277c894a153837b1ccbb0e1",
+   "bytes": 123184
+  },
+  {
+   "source_id": "own-unitfit-together-review",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-together-review/p4.webp",
+   "sha256": "7bd1111c05f83faf71d6f86a2ba5488310445a7d9e28022f7b65a2028a3547df",
+   "bytes": 84168
+  },
+  {
+   "source_id": "own-unitfit-together-review",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-together-review/p5.webp",
+   "sha256": "33edb4164286e62e852c44e4fc3251e04bd83dec85304b4ba90cb5f4673d306e",
+   "bytes": 84290
+  },
+  {
+   "source_id": "own-unitfit-together-review",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-together-review/p6.webp",
+   "sha256": "d44e7a60f4163b1376aa16543489ffec58a2da4537140139eeef5498c58ad905",
+   "bytes": 88274
+  },
+  {
+   "source_id": "own-unitfit-warm-cold",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-warm-cold/p2.webp",
+   "sha256": "c20a3c7b71368cb8fe740f44779c0611b36566c6ae0bbd0f185eda639efd02ae",
+   "bytes": 78482
+  },
+  {
+   "source_id": "own-unitfit-warm-cold",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-warm-cold/p3.webp",
+   "sha256": "d45d0753eb6b90afd8735c7f6fed70c3fa6046ea7a4d4286eab61a1a5590770e",
+   "bytes": 84660
+  },
+  {
+   "source_id": "own-unitfit-warm-cold",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-warm-cold/p4.webp",
+   "sha256": "8574c82d8684808cec3e73ea950137ee609d1816aa50de65db3755f5021ce8f6",
+   "bytes": 76064
+  },
+  {
+   "source_id": "own-unitfit-warm-cold",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit-warm-cold/p5.webp",
+   "sha256": "2ca3804040d593d29f585db79167fe9f49cdd61675db9007e132ae01392bac3b",
+   "bytes": 79090
+  },
+  {
+   "source_id": "own-unitfit-warm-cold",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-warm-cold/p6.webp",
+   "sha256": "34d46495c45e0c7d6995d7c77d401356afcd77507cdb278c0e793eb604466e47",
+   "bytes": 88424
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u1",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u1/p1.webp",
+   "sha256": "e04abb161a0410f8883349e11718e3e5b9f8b2c4cad65bc0ed9bd62dea4dbff6",
+   "bytes": 91528
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u1",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u1/p2.webp",
+   "sha256": "89b0f0eca95796751df01a3f6779f734cbef521ec13eb9417fe9d19b3d3b5cd9",
+   "bytes": 68226
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u1",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u1/p3.webp",
+   "sha256": "b35c95d1fd86ba3c8ce879e3c78febec11d0e4761cfb032c38b8822342cf6fc9",
+   "bytes": 94926
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u1",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u1/p5.webp",
+   "sha256": "c9bdae75fcae7d59f3a1332f14fe8f9ef9d954cb1e82e532a43884aaeb6f7f27",
+   "bytes": 119966
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u1",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u1/p9.webp",
+   "sha256": "cc97c0da2fe66ff68bb0c81bab2976aaae07b32e2d65b96271bdc79a3ab6e427",
+   "bytes": 78806
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u2",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u2/p1.webp",
+   "sha256": "605c0551fbce1b45494a95fa717a0a73741a1e1be2f39386aa5ed4168c738321",
+   "bytes": 124130
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u2",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u2/p3.webp",
+   "sha256": "ffd9798f52490a51d68bd080eb968f672f33ca469d061dcf72c204fe55062f76",
+   "bytes": 108782
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u2",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u2/p4.webp",
+   "sha256": "21c5382491e3cb7fbb11f92e1f074e90feeeac05f1e595d17e125b51ed0d1ec8",
+   "bytes": 80840
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u2",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u2/p5.webp",
+   "sha256": "c7f7ce6c5f2a1b73a003ff99444531012c0f13740c927e7ddd5ceafbcf188df3",
+   "bytes": 125194
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u2",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u2/p6.webp",
+   "sha256": "883b48737d6929710302a78c6ffeae562ce1623b54564ba8c75bf861280d5044",
+   "bytes": 168538
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u2",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u2/p7.webp",
+   "sha256": "34a016b5b602ca4a69918d3ee55329474945fefdd92e51e3e142485011cb86a9",
+   "bytes": 76906
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u2",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u2/p8.webp",
+   "sha256": "3e5bd4a48d833605418888488b7054ce7e5697a9449d8474845844632e6ea974",
+   "bytes": 146602
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u2",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u2/p9.webp",
+   "sha256": "b863fbb22e0918e1afe00002717f69149cd5b1e10a8032074a68141e2c9f3afb",
+   "bytes": 126660
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u3",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u3/p1.webp",
+   "sha256": "0498a74854be5f10208c83e52f7d2044469c238800c0b2233f41c37ab7237e8a",
+   "bytes": 77002
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u3",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u3/p6.webp",
+   "sha256": "2503bae644878851d99aa8dd406a3bd37c41a03f36f9bf75e7bb03c8d474cc1b",
+   "bytes": 78636
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u3",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u3/p8.webp",
+   "sha256": "7f29acca6294797ea7175750383ffd77d8ac1d0381c0c3381ad0fe3dc3be5056",
+   "bytes": 79112
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u4",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u4/p1.webp",
+   "sha256": "2144a91246fccd61e716e3ff3d943c521b072f990ee4e7a64b8b16ea8bfd7da1",
+   "bytes": 82884
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u4/p2.webp",
+   "sha256": "6fc0ed68e0bb9a809a5f597610e76bda58a868b59ac0b593c7242a6250cc059a",
+   "bytes": 82396
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u4",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u4/p3.webp",
+   "sha256": "e861bc6d6fd6fa6a7a8034c96deedeb34adc8053d81d8ee218df1ce035acef20",
+   "bytes": 123252
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u4",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u4/p6.webp",
+   "sha256": "c152c090d2f0127d3225145a850d809c5161fa7a3dd2ec0bc20ae95dfacab7da",
+   "bytes": 91566
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u4",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u4/p8.webp",
+   "sha256": "4d5399d1a678083c514a0bba31a2843184eab20cc5588be64979de21a4c72a8b",
+   "bytes": 58264
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u4",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u4/p9.webp",
+   "sha256": "b236be0b58b40983f05e8dd09129862b4afed30fa674d05a0e53f99a02c455c5",
+   "bytes": 80364
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u5",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u5/p2.webp",
+   "sha256": "05aecbf04ee295464b29ef942c479cc36aaf3a5f98b1daf28a7828eebca76197",
+   "bytes": 97384
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u5",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u5/p3.webp",
+   "sha256": "946201c36d74fe628bea3e7cc469df3e9e86280d6a0f060841a7c1f8fa462a02",
+   "bytes": 94672
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u5",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u5/p4.webp",
+   "sha256": "0f9167eda657f9d9582648354afcf46ced86b33089cd9220e9a64ad3ae2e9263",
+   "bytes": 77112
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u5",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u5/p6.webp",
+   "sha256": "35ebbf2192d0439a67a5f012a65979e26ef4d20aba9e9c526877a43eded44c1a",
+   "bytes": 110368
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u5",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u5/p8.webp",
+   "sha256": "7cc8b10775da0e80a16c9a77ec67f7db926e6a79c618f7333d48fc60c2053e41",
+   "bytes": 107846
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p2.webp",
+   "sha256": "c598ec52c9cca50fc350473dfe60bdf1e5e8160ed44894a478c4f07665400fc1",
+   "bytes": 138396
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p3.webp",
+   "sha256": "fc1924882d86ab70cb02b6d069e16bb97a7c236ba72cd87411f8b1accdcb489f",
+   "bytes": 125890
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p4.webp",
+   "sha256": "d9b8f295c72749eb629485937f42e0b58def44e5a4bd2418c097cdfa600d9005",
+   "bytes": 103896
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p5.webp",
+   "sha256": "e7f8fca51164113f93871ec241c981edcab0ccd41180377b70854d3dbf2327f3",
+   "bytes": 89198
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p6.webp",
+   "sha256": "43c79436d1171cb4aeb331311277ec4d6fdf281d3d14ac271767260f35521e37",
+   "bytes": 88806
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p7.webp",
+   "sha256": "36df2eb5d86a72cda547a61b4ee0136776243b6fc159ee6ac5c5950992257ecf",
+   "bytes": 121204
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p8.webp",
+   "sha256": "501aea2f308dec19dc495781cdc199038bf3c93932f43bc38425087a8a41477d",
+   "bytes": 86502
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p9.webp",
+   "sha256": "1889a68d010fbe74acc9e3144debe43b9599ef2faba46656e4db0d75536d43f0",
+   "bytes": 92528
+  },
+  {
+   "source_id": "own-unitfit2-i2-l06-u6",
+   "page": 10,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l06-u6/p10.webp",
+   "sha256": "e43664e4516001ddc5c8483b865b4946345d012e8f858392ebde0a1bf46c5f05",
+   "bytes": 115346
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u1",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u1/p1.webp",
+   "sha256": "9983395154609b23356544acdc5c2a6a3a495813bcc63b931f3cae419b7cfc6f",
+   "bytes": 95322
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u1",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u1/p4.webp",
+   "sha256": "3f4ee9dd9daf11229e06d094103a86a1e3f05b8879561ae4d6d94f559efbfcea",
+   "bytes": 84986
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u1",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u1/p7.webp",
+   "sha256": "658b8cd9cf0b0d91b39d3d66f4861bd539e9d2f7c6ba342e912afee40cc331a5",
+   "bytes": 99052
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u1",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u1/p8.webp",
+   "sha256": "c2650847cb298234863505c0a0519262563cc24e3cf5adc05596bf4966d01a08",
+   "bytes": 111580
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u1",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u1/p9.webp",
+   "sha256": "2cee530cdd6641f32561602b8e9c8fe914af74ed91c9fe257f121b41a1424fe5",
+   "bytes": 109938
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u1",
+   "page": 10,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u1/p10.webp",
+   "sha256": "e7a2dc53af5429d26c08ef793f025892f1eff3300ebdb889c0148b3e9f7aaa76",
+   "bytes": 120572
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u4",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u4/p1.webp",
+   "sha256": "f7430736a929b46c595e953fbbc2cce30f2d7f7e4ddb347ad85a3537e15b5256",
+   "bytes": 92924
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u4/p2.webp",
+   "sha256": "576d48326c077b7737e8d6f5203fe9aa8fcb99ed2ad3e047fa80ca7a729c7423",
+   "bytes": 123018
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u4",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u4/p3.webp",
+   "sha256": "5b4431e7c334f70ebc58a22781bfcd5f9a62116a43c7920a8b657179aefd07d1",
+   "bytes": 113304
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u4",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u4/p4.webp",
+   "sha256": "d09412bdc434fe980f4e2838e969b243db2164db16963ffb06473ae229ed8a9a",
+   "bytes": 117576
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u4",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u4/p5.webp",
+   "sha256": "82e28e64d151804d6913ad2efb25afd966492952219bd53555d517f893711c29",
+   "bytes": 143586
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u4",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u4/p6.webp",
+   "sha256": "62496ad9a157d83240c74d3937d4d21db678660f8d99fee7ab993eb8b2c992a0",
+   "bytes": 95100
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u4",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u4/p7.webp",
+   "sha256": "ce563360379112e750de49191e94ef5b00eb3625815d270cb876f4d99bd46dbc",
+   "bytes": 108326
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u4",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u4/p8.webp",
+   "sha256": "61460a3e0c44c28c9b9ba04b16691b832d7fb27dc97c8620401afcd6ec211d70",
+   "bytes": 91804
+  },
+  {
+   "source_id": "own-unitfit2-i2-l07-u6",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l07-u6/p2.webp",
+   "sha256": "578c86342648e70c47f51bcdb42d0a51caa57d28c06cf62f15fefb63a5fc2ae3",
+   "bytes": 130784
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u1",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u1/p2.webp",
+   "sha256": "beb2574f624bfb637f0a8823cd2e428385d0fcadcd1f23978d5e094120b84f8e",
+   "bytes": 162496
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u2",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u2/p1.webp",
+   "sha256": "143874396362844123376570d203096f78f6e961e3e23711aea54270d24537fe",
+   "bytes": 100896
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u2",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u2/p2.webp",
+   "sha256": "e3985dce67225b3f971aec3a866cca567f2dec4ebb343233b11c1a5bcbc549a4",
+   "bytes": 84514
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u2",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u2/p3.webp",
+   "sha256": "34494c5023b15103ad85b7ec7eae9bf9a7d423cd3f302445468017eaffffc356",
+   "bytes": 119158
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u2",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u2/p8.webp",
+   "sha256": "fc7e38d563e79699106b2a3b425778585c5cbdaa0a73279ee2d0f5edb967885c",
+   "bytes": 86970
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u3",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u3/p1.webp",
+   "sha256": "0a9d196c75b979df908c03e574bcc185709aa69e3eb52c9ca5c6ff29591c886d",
+   "bytes": 125264
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u3",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u3/p2.webp",
+   "sha256": "20797fd984c1e128bf462780960599825c471d9091668055e3147e005a9fb16b",
+   "bytes": 103100
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u3",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u3/p3.webp",
+   "sha256": "b920bdf0775854d3f39a47e647fe8cedd6665cef67677d4cfd4ce6ce728a24de",
+   "bytes": 109724
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u3",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u3/p4.webp",
+   "sha256": "c32cbdcf16e5c451e16d485a7765844e710ca17e3d17c652bb8c9ee13ce7df1e",
+   "bytes": 75392
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u3",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u3/p6.webp",
+   "sha256": "c7f40afd9727cfa8d1b4704c1fb1b5d60b29e06cdda4649a9b16450b08fed28c",
+   "bytes": 103628
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u3",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u3/p7.webp",
+   "sha256": "170b47c17c93aa6b9862bd372b9f3ee52641079a22680ba7d7b41934376ed33f",
+   "bytes": 166104
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u3",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u3/p8.webp",
+   "sha256": "c5ac7ef8a38006d7b75eb4951ab14bf86d4e7d29f6d3e87a673b264dbeea9588",
+   "bytes": 78222
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u4/p2.webp",
+   "sha256": "4ea68b4d3d7965f821b0f6511d045ad0bf8ac18115c0958bc748ee7794be7c73",
+   "bytes": 148916
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u4",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u4/p3.webp",
+   "sha256": "effd80ded47bb18c8539d92b28e43a9f9c4e3ba19c0836400b35d599fc58215f",
+   "bytes": 118950
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u4",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u4/p4.webp",
+   "sha256": "7986adfffd62e3ee1b72e469e72b979713666ba666c089f4b6a3dc9b5c1bc0d0",
+   "bytes": 122520
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u4",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u4/p5.webp",
+   "sha256": "60d4bf7728d1b137302d0aa640bf596fc9fa45d067a1b9d09c9e1f7eba72a113",
+   "bytes": 123162
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u4",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u4/p7.webp",
+   "sha256": "96749e1860a730bf456e3130ef990b4341d85731e8eed54c6902999404d7aa61",
+   "bytes": 89804
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u4",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u4/p9.webp",
+   "sha256": "76cc755a676cbc2804f059765982fbb9e6539cdce9342da26bb336c14a494844",
+   "bytes": 109864
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u4",
+   "page": 10,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u4/p10.webp",
+   "sha256": "0bbf7ec86db09ea93aa325bd2108e457fe57170625818d79d3f93a5f6d317287",
+   "bytes": 53320
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p1.webp",
+   "sha256": "984145d99bac582c146cd8b5ea4b8885a160a187c8c6bf7082ccdd2890dc752a",
+   "bytes": 121856
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p2.webp",
+   "sha256": "f258b287af43bffc31e53692a1c731f47920c6b4a57062b2ff6c52c6b0b63b0d",
+   "bytes": 172978
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p3.webp",
+   "sha256": "1a485e66b3bbaa52bd989bfd4ac1c02292875899515de17ac99b6fd6fbfd97bb",
+   "bytes": 134208
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p4.webp",
+   "sha256": "2bc7a69f0e1cdc983d320896e06cebffb67f9efe4899edcdf6a61e7e15ef168e",
+   "bytes": 215370
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p5.webp",
+   "sha256": "2551b013a6785fb6f3345e62e4e9817634510eafb83bdce69e75570d3ea7dc11",
+   "bytes": 115040
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p6.webp",
+   "sha256": "b72a642047d8a7e8e1ebab1f4336ba90f6ba195ce80ada07533ad2e8f0d5bf90",
+   "bytes": 144056
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p7.webp",
+   "sha256": "012c57af99657e9a0824522eb1ba229c6b7d5c0af10b4f2b15f87c5884fad19f",
+   "bytes": 231760
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p8.webp",
+   "sha256": "40b76f86eaf3a72b5d4246d894f668f2b4f868c2c4a2216d0e73ff30f002cc5f",
+   "bytes": 133868
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p9.webp",
+   "sha256": "df2e6695d4f3d99579ba44a56ef5346a026fbb4daf2c55ca415011b14c2386cd",
+   "bytes": 128306
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u5",
+   "page": 10,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u5/p10.webp",
+   "sha256": "53459f998cdad0523795967d7341141de022ab7ff52b967f5efed7b98308f5ec",
+   "bytes": 146666
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u6",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u6/p1.webp",
+   "sha256": "ef68e384bc02094ed8e5cc5779b1d1a10aa30b2e098a03473ef6c819963ea8c4",
+   "bytes": 128484
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u6/p4.webp",
+   "sha256": "6b1888c95604f030c7fce00868fef075d5409c58439598ab1566b73a21f3ec25",
+   "bytes": 135376
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u6/p5.webp",
+   "sha256": "eafee766af81830a3bdc0a5056a4a7f48bdbc84fee25f75315cabcf041949968",
+   "bytes": 131444
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u6",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u6/p6.webp",
+   "sha256": "6d7ec75459fa15e37e302e802bde868d3d1188ab9b2baf19929c05f7aa2da895",
+   "bytes": 95092
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u6",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u6/p7.webp",
+   "sha256": "d702d389b02ef90c2d2ab1e4fa02aeeca9590d432499389538fe34d88f7671ec",
+   "bytes": 98472
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u6",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u6/p8.webp",
+   "sha256": "1a67a03a9720f0cc15afc477b892432607d3d5973dfe9bcf2676eb68c9f59c2c",
+   "bytes": 138886
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u6",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u6/p9.webp",
+   "sha256": "45871f8eadf578ae7c8b16aa03581aa54231060dc0a59ab30090226ef2e3c60f",
+   "bytes": 93922
+  },
+  {
+   "source_id": "own-unitfit2-i2-l08-u6",
+   "page": 10,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l08-u6/p10.webp",
+   "sha256": "2c9b1ee9d7dcc1ff24a9aad78f5d53c60cdf284b72b37e8eac4fcf458435ae0e",
+   "bytes": 120914
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u1",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u1/p1.webp",
+   "sha256": "edec0dd5c9158503d7bf8b1bab1fec81517def56de9677b9131cb60c3bda2aee",
+   "bytes": 143400
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u1",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u1/p3.webp",
+   "sha256": "8e452a096a2ac6373d875677c8cb00d2229a4e87794dadae72110823cefdd62e",
+   "bytes": 121134
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u1",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u1/p4.webp",
+   "sha256": "a0097ead9c3d359883dae410a37fc210a016346eb16eec8703703652e889efd9",
+   "bytes": 121946
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u1",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u1/p5.webp",
+   "sha256": "698b798fb89d4d9c7afad753c8259a23de2f96c94e933a0d4e0fb9f92bec68f7",
+   "bytes": 106150
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u1",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u1/p6.webp",
+   "sha256": "ee6643564cb4973141fcb76ba68b2b567ffd01e3435123a4d004a71cdf5e04b0",
+   "bytes": 135384
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u1",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u1/p8.webp",
+   "sha256": "2c003150886a291ea56949feac90bb566d2f81d33a67c471b038ba864d469476",
+   "bytes": 128708
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u1",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u1/p9.webp",
+   "sha256": "8cd20046a230304b097272c17ae1a7b78255255c91671683e60f8288f6c1dc8d",
+   "bytes": 114100
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u1",
+   "page": 10,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u1/p10.webp",
+   "sha256": "7f5d8c4834491fe7952d4c596ff8314409e705e1f564aef7e3534f6224be1993",
+   "bytes": 111350
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u2",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u2/p1.webp",
+   "sha256": "0e0374d58b73ca1a67f1ddbc4fc231b208e008411346c6312172a572ad935ea0",
+   "bytes": 86838
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u2",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u2/p2.webp",
+   "sha256": "c9e893988e477c990f15d7f10a23282222d3a45a9d6382643e3c438fce399504",
+   "bytes": 92886
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u2",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u2/p3.webp",
+   "sha256": "8b6899a10b017981d1fb275d255b096a30db8141891aa0851d24c3d5e57615a3",
+   "bytes": 97822
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u2",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u2/p4.webp",
+   "sha256": "5758db8e241f59814629da569eb760241037e2c4566596a754ccfca673823bb9",
+   "bytes": 103900
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u2",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u2/p5.webp",
+   "sha256": "07ab7fcce61b51347e083864662fd7490ad77407d4a457e880a502b3b7abbe45",
+   "bytes": 111238
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u2",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u2/p6.webp",
+   "sha256": "e68f7b5c4d07c897b7f65c41093742445b70c07b77ed4c1ec83b5a1d139b586a",
+   "bytes": 96726
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u2",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u2/p8.webp",
+   "sha256": "95e39144f5485fd3b236349ef5943d7f161cb2f0f3ecb29ff19cd718c0db4ad3",
+   "bytes": 125148
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u2",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u2/p9.webp",
+   "sha256": "e4102b9e0e4ced67e73b3dc7b8d785fff8be1d5f271074afcaeecb8fc6ee3844",
+   "bytes": 105022
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u3",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u3/p9.webp",
+   "sha256": "7bbfb524490f08a49fff0c604a227f1b1960e61c2bc0f4645a50de93a5efb7f7",
+   "bytes": 120586
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u4",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u4/p1.webp",
+   "sha256": "ae5a42ce419506586e31af088d890be70db53c63e321469a180564718d0c86fd",
+   "bytes": 110322
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u4/p2.webp",
+   "sha256": "8597f9fee83955c1aaa5be0e424f79b6f7946bbb37850d987772a463c29f12eb",
+   "bytes": 90344
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u4",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u4/p3.webp",
+   "sha256": "246089bb32060d0e81b14dc93495712553aa6dd05122d99e3e74c9cf4df7d04a",
+   "bytes": 101394
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u4",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u4/p4.webp",
+   "sha256": "3f97986295ff4c579cd94033a29693a21954b7fc4445f869954d564dc25b303a",
+   "bytes": 76012
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u4",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u4/p5.webp",
+   "sha256": "9d20d553ce27302daaa820f48714c492ec9204594a794faa4025ee386603eccf",
+   "bytes": 110446
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u4",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u4/p6.webp",
+   "sha256": "8f64fa788bac8bd260f4442b6195dd73987d9c17df471a3b4e2192855a948f97",
+   "bytes": 108628
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u4",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u4/p7.webp",
+   "sha256": "76a21200bfbfd318a9950538bcdf168a9b4b3003f317c5a0584eadd9be3c522e",
+   "bytes": 70778
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u4",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u4/p8.webp",
+   "sha256": "df8545174fe6f56f293d6376d5acae9e7b8f6590f95b29e64f7c8a8fcb45b4c5",
+   "bytes": 78150
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u5",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u5/p1.webp",
+   "sha256": "e470b1bda4fefb2f1a73fce25cda040fded1522b7f324109e2d6cd116c04e096",
+   "bytes": 106550
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u5",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u5/p3.webp",
+   "sha256": "bfa1bc486135869b9c6e72be3a25b3e0eccf0344574d5f227581a1a4b8cca410",
+   "bytes": 99216
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u5",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u5/p4.webp",
+   "sha256": "82f38d8b417723324eaed225872fda363cfda7d096123a2a5801c70beb09d9e5",
+   "bytes": 101990
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u5",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u5/p5.webp",
+   "sha256": "d51a91c400d52c463793fec3b0680a74cc4de51e5f7af11989e9daa9b81548c1",
+   "bytes": 129978
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u5",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u5/p6.webp",
+   "sha256": "4aca85909f1f7f8416e7c06753feac8de2220bbae7892598249a7e33ee180a87",
+   "bytes": 67510
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u5",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u5/p7.webp",
+   "sha256": "9dd31e3f7a5b1aa7c8b14fe3c0655ae2b2851e580b0f034d931bbb304afcedff",
+   "bytes": 100144
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u5",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u5/p9.webp",
+   "sha256": "2a0a176797676ed26ec66d3fca908ce1504299c0f25a1bd0f7dd1d2fbdd72e4d",
+   "bytes": 95946
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u5",
+   "page": 10,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u5/p10.webp",
+   "sha256": "8e4abed82f36bebf55c14d7a22bd3654e897542b2b850e0b993aceda95ba463c",
+   "bytes": 117608
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p1.webp",
+   "sha256": "04bfdb6f162de872fc1203da361d2489856c6b32bb6a8f088dc72b8827fe6a66",
+   "bytes": 166334
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p2.webp",
+   "sha256": "102357a6bc32f69fe3f1f8dcbb5f97284ba8e0b922a64fb76226776c17bae840",
+   "bytes": 146492
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p3.webp",
+   "sha256": "6259b9954fd43ddd1a033ebf4886172e78f59cdcb16410f394ba651e047d91e1",
+   "bytes": 170170
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p4.webp",
+   "sha256": "6243f4271aef003323ee7112fd41a712095ff9dbc705d71574932a4d6c35739a",
+   "bytes": 100348
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p5.webp",
+   "sha256": "a7f7df6395a574846139e4d8eda222db4b56a0acab51e7d3df4d0585396b5255",
+   "bytes": 75526
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p6.webp",
+   "sha256": "e2790f1d28dee6e7b9678970522f60de106df04aa25b75166f033157141fd383",
+   "bytes": 77858
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p7.webp",
+   "sha256": "50e916943f64ddcf50cf3ea0361a88137aa9392f99106b3c7191d6be4b71d903",
+   "bytes": 102802
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p8.webp",
+   "sha256": "b0bb94f37d12344b50352ff6a6134cad97f88ed37a7a6e3783349caf63549826",
+   "bytes": 85568
+  },
+  {
+   "source_id": "own-unitfit2-i2-l09-u6",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l09-u6/p9.webp",
+   "sha256": "3d979e27104f2dbb161500cdbb0776006da95316b80c3e189be8402fca25103c",
+   "bytes": 111528
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u2",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u2/p8.webp",
+   "sha256": "7e93f79b8b4cf2db04c1e4b84677db869e86d360e768bd5d73fd74323305dd82",
+   "bytes": 168020
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u3",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u3/p1.webp",
+   "sha256": "1651fc476ab94d059cd6253e274dabe5e3625eda6bb68940100076d91803de36",
+   "bytes": 65380
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u3",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u3/p2.webp",
+   "sha256": "0ef0aa11bf362ebe2e0f1796c0fdfb158498f2e80283188e99692009d5e194ce",
+   "bytes": 84886
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u3",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u3/p3.webp",
+   "sha256": "3014f732ccea53e6b1c7e196a82811e00d42d8ebf2759c1426b41b5d8be5120e",
+   "bytes": 109664
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u3",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u3/p4.webp",
+   "sha256": "32a8ad0636082a7921311afe7f70d04123b4b702c5571e6c60252c20264d30ab",
+   "bytes": 95832
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u3",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u3/p6.webp",
+   "sha256": "4cf745eb3917803e6d93ddcb895c0cd4ec76b87850b41429d51bec32a4fd6acc",
+   "bytes": 111814
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u4/p2.webp",
+   "sha256": "f08bc8a9d9b8e4cc7ebce573df9c6c3502fd3f94f94a07932a464ebd7fdea58b",
+   "bytes": 114924
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u4",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u4/p6.webp",
+   "sha256": "9b51a88fe21011af626bd6b6db6a57bac2388e60538cbb03eca78ceeb08d860a",
+   "bytes": 117610
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u5",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u5/p2.webp",
+   "sha256": "d1c79b4aa01915fda5d4c60c49a07ff76c429d6fcc9adc6ed8b2ef691af1c460",
+   "bytes": 76296
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u5",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u5/p3.webp",
+   "sha256": "dfb057d180b5cf90ac5efb18b7182404e82519a5455429b2e6476827c802f16a",
+   "bytes": 77978
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u5",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u5/p4.webp",
+   "sha256": "338d1c17407e57da875dcf2038c783611aa3ed15f37751eae778a72e084f1540",
+   "bytes": 76594
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u5",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u5/p5.webp",
+   "sha256": "73a027e88fa0b623e9ad2a4ea51655447de73afef149177de6fb46d46bc989ed",
+   "bytes": 132894
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u5",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u5/p6.webp",
+   "sha256": "f68c751b4eb793ccf2560d27ee770281572729e4e26f18dce467f5a8bb4b709d",
+   "bytes": 115304
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p1.webp",
+   "sha256": "008a956aee859b82e5dd6ce08915c1da0283881bb43d86a733d9b43de801ed2d",
+   "bytes": 67508
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p2.webp",
+   "sha256": "787576737e77f164e6bef6915a59c3a3fce191b383f06426d7182b574062b70e",
+   "bytes": 77702
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p3.webp",
+   "sha256": "255634c2ad3904f0951fbfc9098eb24dff3c569cf17913fd36653a4bb8390338",
+   "bytes": 120382
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p4.webp",
+   "sha256": "76e9555abdf0567b76aa107b90af639478c46ca941cf3a8558aa8ef5c50c18d9",
+   "bytes": 112134
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p5.webp",
+   "sha256": "aa2cc5fe1e85b859a33c478dce568a209359fe2657546940acc2f44e9fae16e4",
+   "bytes": 126400
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p6.webp",
+   "sha256": "9c39e9e77d63dbf8680b82606c2b737af0610d5bb82e73952a1354e9aa2c0bba",
+   "bytes": 108952
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p7.webp",
+   "sha256": "47bdbf7307f11e4125d2302fd16224fab1cd4b8d7fab5f06f9bfae6bab681107",
+   "bytes": 94382
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p8.webp",
+   "sha256": "e9fbfec8bdf7690274ec1d69a86e809cbea9fdf40e6482fc4234950a80b04da3",
+   "bytes": 108160
+  },
+  {
+   "source_id": "own-unitfit2-i2-l10-u6",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit2-i2-l10-u6/p9.webp",
+   "sha256": "94a3a5116928a24cf33446b85daf8cbea6a9a5285149810b34f65b59a12c6ab4",
+   "bytes": 69284
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u1",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u1/p1.webp",
+   "sha256": "6217e22418926644cb540f92963e757ee851ec697b6d7d2140669c837a7c1e14",
+   "bytes": 143790
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u1",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u1/p9.webp",
+   "sha256": "b7565d7312d469ad44e7983b670f5f82d14c08f5818ed9c4ad0cf5052f57f409",
+   "bytes": 180906
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u2",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u2/p1.webp",
+   "sha256": "f0bde2fa7e9844560c1c286d62941936bfd3af3a61ba68f48fae648ea4428737",
+   "bytes": 155774
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u2",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u2/p2.webp",
+   "sha256": "4104d5901bb5a57fbe3e57e1c310a0d42f46be3e9cfcbac517d8f1a5e44203ed",
+   "bytes": 142352
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u2",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u2/p3.webp",
+   "sha256": "beb543de45a2d03c80581479a6f3f3bb3a9ab800060a176b6ce9d947d1ec5ec5",
+   "bytes": 94268
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u2",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u2/p4.webp",
+   "sha256": "25097f76aa1723813999aa9785fd38b8ec676113d39fa5e4d39964a02b609937",
+   "bytes": 84520
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u2",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u2/p5.webp",
+   "sha256": "24487f8a6491372a0877aeeaa3ee839499fa11190bfba199ce2aae591e9acba1",
+   "bytes": 86910
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u2",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u2/p6.webp",
+   "sha256": "bdbe2b81f1cf2de40ac09c4e73bf2b5cfafbaa1ce12ab8aa7fbc6ddf3feb5972",
+   "bytes": 99120
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u2",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u2/p7.webp",
+   "sha256": "a876d6993c5700ccf0224700aa141969c3996a6299cab16131b35409b40e2052",
+   "bytes": 109266
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u2",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u2/p8.webp",
+   "sha256": "e479ce7f93f87fcffd1af135b1abe07b4c3a8b3c63425a0003c9b45f9ba695ae",
+   "bytes": 131598
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u4",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u4/p7.webp",
+   "sha256": "7cecbfc898697b892b736435de4d3334cc63ab12e21702ed111ce3e4beb1a6a7",
+   "bytes": 111426
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u6",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u6/p1.webp",
+   "sha256": "e8f76f8a4cb84cf5a0327b8bf6872e04441e4a7b0ca1001e38eb60433755b890",
+   "bytes": 129568
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u6",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u6/p2.webp",
+   "sha256": "83dfb75e3e37565af9093aac4a2f38a2eee2b66226d1f80aa72aec70f8baf66e",
+   "bytes": 106462
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u6",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u6/p3.webp",
+   "sha256": "4aead9e357406ba2fff4a100a30ede31a8b60feacf9621ec74d5fab40c5e672b",
+   "bytes": 88806
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u6/p4.webp",
+   "sha256": "a828a774ef9e99b636c80fdc264a93f8b22156a1b3d8250cc16749aa4ce4e00d",
+   "bytes": 112214
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u6/p5.webp",
+   "sha256": "ee38f0726906a27e319a21758a21043c0567522d0e2c22aac9b9c9f688fe3f5a",
+   "bytes": 128368
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u6",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u6/p6.webp",
+   "sha256": "18ecfafa9e563de64b80f47520be69367f5243fd4de791ab3574b5dcc680ff99",
+   "bytes": 122210
+  },
+  {
+   "source_id": "own-unitfit3-i3-l11-u6",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l11-u6/p7.webp",
+   "sha256": "faa6ccb710fe1b1c46da3956387d184850cef7398bd43259f7977e9294695d4e",
+   "bytes": 122656
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u1",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u1/p1.webp",
+   "sha256": "245cf05c344406e999613a3e7e269918dd393433228bd788561185ce7d7f4d0f",
+   "bytes": 82712
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u1",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u1/p5.webp",
+   "sha256": "a0c4bb7b440ea707ff670b0b93ad07f938a7d5c81c4758a6b7e5351e897e0756",
+   "bytes": 122258
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u2",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u2/p1.webp",
+   "sha256": "e646013207a0b9906a8ce1b6fdf5136cdf11eb3104d8d2b8d49568fea6a34e37",
+   "bytes": 91204
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u2",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u2/p3.webp",
+   "sha256": "057956bc275d0df70094b47c31d7f6be748cdb2769c0b9c8e5e79534ce5fcd52",
+   "bytes": 120908
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u2",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u2/p4.webp",
+   "sha256": "06228d275c3dda9c2ca4f5dd4a5f6d3cea4a5da15a11cdda266dd7165a5e6980",
+   "bytes": 100592
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u2",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u2/p7.webp",
+   "sha256": "4fdd174db10bd0fe045f3067da0d457a809e88309a2b29193132e011de77fcc3",
+   "bytes": 116072
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u2",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u2/p8.webp",
+   "sha256": "c3c7dbe8841e3c4edd50525dcf339955060d43d35fbacadc12b8e414348f790a",
+   "bytes": 110118
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u3",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u3/p1.webp",
+   "sha256": "53a0704e676401b73d2fbe85de5a26f5e9f439d1035198ac9f2a23d1f81abf15",
+   "bytes": 71782
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u3",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u3/p2.webp",
+   "sha256": "9e7e20dc09298ffb1f6d8cc51ae34169b802365abd624d976caf6cb0fad2f4f8",
+   "bytes": 86418
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u3",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u3/p3.webp",
+   "sha256": "331aae99ca2d2cc33d790ce8159985adec50271ad10fd556ce631695e8f68d0e",
+   "bytes": 129858
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u3",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u3/p4.webp",
+   "sha256": "81a97b34836c9ceebfb5e8b25db29cf944b69d5ce4ed6365e17646a49d519579",
+   "bytes": 110428
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u3",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u3/p5.webp",
+   "sha256": "de4ce60f9c65d15ceb383be30d8348d1f4caa680ef9e3ef301e38bb4304ee587",
+   "bytes": 133876
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u3",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u3/p6.webp",
+   "sha256": "6588b3bfdbb80d1fc535799a4886f3d15f8758540e360b28b42bd7c4c7c9c252",
+   "bytes": 98506
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u3",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u3/p9.webp",
+   "sha256": "47d6739488e4a11b154928a5a74bff96d199a01af4ea1b4c485d85d197b64e32",
+   "bytes": 153542
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u4/p2.webp",
+   "sha256": "6a61075f6a5b1ffdf67b22a06a6a134c89af9eebe7571d1e28b3155a3321ef73",
+   "bytes": 144382
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u5",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u5/p1.webp",
+   "sha256": "313ea972df51c85335f7562c4a52018370cdc818ab6bffd443a96331775adbcc",
+   "bytes": 101600
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u5",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u5/p2.webp",
+   "sha256": "493477d9020b52ce3872ec2b183b7ed3e7bff541f9b06ef4bc1cf5f387b58cf9",
+   "bytes": 141138
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u5",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u5/p3.webp",
+   "sha256": "0093bbf18a86216c55b0443e95f778307abb2b170c1156ce325da10ccfe66333",
+   "bytes": 114102
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u5",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u5/p4.webp",
+   "sha256": "b2ebccc1d963bab1d9526691546ef1cf947f3be592e1c05f064ba439408e14b2",
+   "bytes": 166826
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u5",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u5/p5.webp",
+   "sha256": "871a6fb1b4af8ae3c930cc8324a9b76c493b9101bef5cba8c595f6760b6e12d0",
+   "bytes": 105254
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u5",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u5/p6.webp",
+   "sha256": "9da0dc68a9506cbf5ba6f1fd7a6b6a90f9302b7660e006b942cf13aaea76cce8",
+   "bytes": 107516
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u5",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u5/p7.webp",
+   "sha256": "a28a2eae74d7df0336d640dd6347d4f11d704dcec1c66445f621dfe4503a598e",
+   "bytes": 102232
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u5",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u5/p8.webp",
+   "sha256": "3383a81918a1c21d047f02409bebe181bd5840f9c8c9aa13b3de1bd577ec52f7",
+   "bytes": 132058
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u6",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u6/p3.webp",
+   "sha256": "647a95192aed5025d641d2d37ebc9ed2b28c9044bea85a26874da92a76b3e93c",
+   "bytes": 113062
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u6/p4.webp",
+   "sha256": "598c0e6cd8393dd3d539488baffa9a255e9315584b60e442c6679909737d22e6",
+   "bytes": 111876
+  },
+  {
+   "source_id": "own-unitfit3-i3-l12-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l12-u6/p5.webp",
+   "sha256": "4da544e4fd330a86a57d796a2ab80683f1967c534f305b7a835ba42fa35c2978",
+   "bytes": 108866
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u1",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u1/p1.webp",
+   "sha256": "f71c19b890028ed9c31cca574cad6092ad20b1b32c66177c713dde3554f6ece4",
+   "bytes": 109452
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u1",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u1/p2.webp",
+   "sha256": "386e1ffa676e5ce7b620eb370b88b656e41514d0ef0d15fc503cedaa7c2503f0",
+   "bytes": 85306
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u1",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u1/p3.webp",
+   "sha256": "866f62698ca37c3ded62d40a395f9a4b989a2827470357d4c07b6ade06824c79",
+   "bytes": 119284
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u1",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u1/p4.webp",
+   "sha256": "4cf8642cd5aae5535dfcb60069124b7be98a029dac77d6959d7198e617c86a1a",
+   "bytes": 80748
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u1",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u1/p5.webp",
+   "sha256": "127474f36be5aac3d2a711e44d6d19cd17f255c9db263611905a2b015539248d",
+   "bytes": 80148
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u1",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u1/p6.webp",
+   "sha256": "60caaa36f7374d67ee327b3ee767ad42f44a1018d342af3ca376e72b99aaaebb",
+   "bytes": 108026
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u1",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u1/p7.webp",
+   "sha256": "638635f3a5f3b13d591116a0173cc2ab2ed11d11022ee4995f837eb7cfe8a928",
+   "bytes": 109378
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u1",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u1/p8.webp",
+   "sha256": "1e88c6c168e3cbb41d93d8018576e7329055584fb7da37ea2c24f15ede6bb2bc",
+   "bytes": 141864
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p2.webp",
+   "sha256": "dcf91265fbbf321892f63b4e2e86b38870db7d2c2c42e7dd1b4e445a810813a1",
+   "bytes": 116640
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p3.webp",
+   "sha256": "8160cfa4281d9059768e28245b921c3ea800ef8af1765ee8a8e8eb57ab05955b",
+   "bytes": 72498
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p4.webp",
+   "sha256": "d9d377c208d0a39debaf393fd1a1187d2624ae49f93cd2fbcdf2da39219c7c59",
+   "bytes": 89744
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p5.webp",
+   "sha256": "532fa2ac20984f2a8a1d88486073730de7524017848b4d0b46fd921abc22907f",
+   "bytes": 86344
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p6.webp",
+   "sha256": "975fe21e19b9eabdbd73820e52970de5d4cd03174e59a688b53d8f6c44885deb",
+   "bytes": 114414
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p7.webp",
+   "sha256": "69a0039c7e2fbdb46b4991670d5343384fc57fa262557197da6b7ef44a9789d2",
+   "bytes": 169956
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p8.webp",
+   "sha256": "c30d59502bca86442f22f141ee80064e0cea653630320fa13d12720d9df972ba",
+   "bytes": 133170
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p9.webp",
+   "sha256": "441250feaee4de25d2e18f54749dd1f9887da9fc9c6f41388b96b640fe63f269",
+   "bytes": 100920
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u2",
+   "page": 10,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u2/p10.webp",
+   "sha256": "0760b87038c2f91a25d745f15798978f9c672df48a914d97ff34618512b0b7cd",
+   "bytes": 125124
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u3",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u3/p2.webp",
+   "sha256": "3cce0dd8c0f4286d15f1d8cf351cbc3010fc22b3fdbd7753f83bf6899c994cb1",
+   "bytes": 129614
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u3",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u3/p3.webp",
+   "sha256": "f1a8da1187b761eed338c0a2b9899662da2a82fbd9c81d970a8e6ef2f6d1ecf2",
+   "bytes": 101778
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u3",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u3/p4.webp",
+   "sha256": "f7b438cc93c997f2648ae5bc7b238bbcc6bc401b06ed41149476926003ed0993",
+   "bytes": 124948
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u3",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u3/p5.webp",
+   "sha256": "faacffafa61ce05a651af45fcde04a7d764ea8af50cdd983d6216ebbadd1e6ec",
+   "bytes": 138018
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u3",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u3/p6.webp",
+   "sha256": "63955551bf3c2dc1f9c3efe9670ea9f9acfd2ea85abf5004f84dae90d9579e0f",
+   "bytes": 165028
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u4",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u4/p1.webp",
+   "sha256": "c619d048b34eb9e0aae1a6e0499358c4752cdae57d87f583c0510cbfc3ca7272",
+   "bytes": 114560
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u4/p2.webp",
+   "sha256": "dff098f1dea59280ea897239ab29b62bb43fb6e71b3d1419e265c4c0140b5130",
+   "bytes": 112736
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u4",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u4/p3.webp",
+   "sha256": "b5afdf3a6689c702145f0b0370e477cfc7248a2a0a40b1ec0925f449a9cad854",
+   "bytes": 115340
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u4",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u4/p4.webp",
+   "sha256": "a0014c792617d68ab6e3de534c159ac7e301d580af1dc64f057313cbc489ad2b",
+   "bytes": 136784
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u4",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u4/p7.webp",
+   "sha256": "cd119f7babe42026221f358b086f90de9b25121c621a0d9ad4ae1b28f450cd50",
+   "bytes": 74294
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u4",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u4/p9.webp",
+   "sha256": "91ea97e4d619f59d92825a6ca4a79a55b3c43cbed537d777a08e091d1976d357",
+   "bytes": 107768
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u5",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u5/p1.webp",
+   "sha256": "c93040d3d7fbe37c3655f29acd5b7593772956c0dca47643992aa3add022ed33",
+   "bytes": 94418
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u5",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u5/p3.webp",
+   "sha256": "95d9db52939c63a2a7fee1ca5ebf104498ae8109948f360f07550d4a572511c9",
+   "bytes": 110716
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u5",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u5/p4.webp",
+   "sha256": "2c14f40ec9adf16421dafea19ad40dae5a248b5828f9505ab90a7dc82995f311",
+   "bytes": 86808
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u5",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u5/p5.webp",
+   "sha256": "31c6ed360f49a4f78b7a8b8f8b8d26155de9be8b1bbf3656ecc21e9a71ae9d94",
+   "bytes": 113882
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u5",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u5/p8.webp",
+   "sha256": "643602f5473c1dc674423850d777e7bdecd57d6ca2292a28effd567f4aa4dbf5",
+   "bytes": 75148
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u6",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u6/p1.webp",
+   "sha256": "191dbc8596cb78bac61baac51e465575b67eb0d179e4b00512ec6f655f297bc6",
+   "bytes": 115818
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u6",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u6/p2.webp",
+   "sha256": "30902cccf2f95c8b058e58b0c947a370415578df79c4742624837623b9233bef",
+   "bytes": 109726
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u6",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u6/p3.webp",
+   "sha256": "a651f66abcce0fee2d54ba37a2b7110cb752b27a22cf53cb7a251e675feedfa5",
+   "bytes": 118202
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u6/p4.webp",
+   "sha256": "53d926321d777146b75ccecf12866c5d1ff9a44a5ade33b8154e90c42fe36d14",
+   "bytes": 98010
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u6/p5.webp",
+   "sha256": "672881b9789298f250488425d858f6606ce154a7fe8d1bf8e023edef00631d93",
+   "bytes": 102100
+  },
+  {
+   "source_id": "own-unitfit3-i3-l13-u6",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l13-u6/p8.webp",
+   "sha256": "cac4e8dda2133b17026072621b73bcb075f2c6bfa9e7d633447d5746bc3b076e",
+   "bytes": 126142
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u1",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u1/p1.webp",
+   "sha256": "cfc613b0b641b464f5765d59352aef1c70887fbf2c9698b9178006fb4c5a3594",
+   "bytes": 155258
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u1",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u1/p2.webp",
+   "sha256": "753760ddd2aa661e4a0bce15cc1f78257dcf3b68351f063ac69fd803b9ea7812",
+   "bytes": 72854
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u1",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u1/p3.webp",
+   "sha256": "c3d05767ca22a5fe07b9c9394880e659ccdd2d5c963eb780154bc6d167c9c20e",
+   "bytes": 90130
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u1",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u1/p4.webp",
+   "sha256": "b074f1485cc0fc8558adf388858768efe57e5a6c8d2ec934f514b0cfbe629e55",
+   "bytes": 82218
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u1",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u1/p5.webp",
+   "sha256": "1be0aaaa05daac8fc48a269d201c9d5deb006730a4aeb4f70fd2093054adf8aa",
+   "bytes": 100894
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u1",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u1/p6.webp",
+   "sha256": "ae39d5ace84b0d475937e929ce069a25b3830f7f240f6addcc563fd70c598641",
+   "bytes": 108748
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u1",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u1/p7.webp",
+   "sha256": "375d96af550f5fe98559e733a1ecd0b56f0ca0cab49c40528aa6e1e3ed566bbb",
+   "bytes": 133938
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u1",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u1/p9.webp",
+   "sha256": "ee85f1e9be61995931d8289c39dd2d8b6161b91386ea9bfb9c31c56aed2bc949",
+   "bytes": 117502
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u2",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u2/p1.webp",
+   "sha256": "8aaf39373d479fb13f4f46270cd3108c5ae2cc6b908e99693ea7bd915a487914",
+   "bytes": 101152
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u2",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u2/p2.webp",
+   "sha256": "530cfd6f7594e36fc0ee64bd5cf9720033756350f5496710ec2013e9913a74af",
+   "bytes": 112418
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u2",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u2/p3.webp",
+   "sha256": "13d11186a983e19a7c498d531ad40f0e6659765b6c88774b22d4b1ecb483414a",
+   "bytes": 77790
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u2",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u2/p4.webp",
+   "sha256": "75570857ab1364822b3d2bca4a2c76f643fbfdd5e9966bf30c2e5026e2d41f9e",
+   "bytes": 105340
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u2",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u2/p5.webp",
+   "sha256": "02b15eb8b9b7ba2993a661df2b2cfaab9cc89c58f9c44663542cde6436385559",
+   "bytes": 76066
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u2",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u2/p6.webp",
+   "sha256": "0672693e5ea4e2d5cbf2542735beea5eef1d8a66f75957ea2f048dc5eb8bad20",
+   "bytes": 83698
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u2",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u2/p7.webp",
+   "sha256": "85493a1cee05c2a9a68a9f5cfbd76dd619d50b264cebb7d7cf9f11984f4c49a7",
+   "bytes": 101770
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u4",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u4/p1.webp",
+   "sha256": "73fe5e2f39e6de85730033084b68b25021a007011c1531a796a3c253b00a35eb",
+   "bytes": 128264
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u4/p2.webp",
+   "sha256": "10ad4be49be99fa27bc57442ffc5a3f566a0ae7f1ed73e060648fa0b9f649227",
+   "bytes": 82186
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u4",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u4/p3.webp",
+   "sha256": "c4bb3bf439f764213e8e11638355a78d288969eeeb465a1a642f79c5bac1e1db",
+   "bytes": 123970
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u4",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u4/p4.webp",
+   "sha256": "05b2ad61e1389802a816125d67d2f89a5082d94b31eb31b9ff353e7762e16dc4",
+   "bytes": 105808
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u4",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u4/p8.webp",
+   "sha256": "6a7d7914367a4d127efce4df6fb16d18e75b77851c39622d41e0e991b69aec7c",
+   "bytes": 102838
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u6",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u6/p1.webp",
+   "sha256": "5eb0012890e417675fcb7c34642d960bd2e518678ed7057c404863326952cf2b",
+   "bytes": 97328
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u6",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u6/p2.webp",
+   "sha256": "08dd73bf28bebe5f79ce6f920f10920b03db90ad65e80b022dc2cc59c8e6237b",
+   "bytes": 91120
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u6",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u6/p3.webp",
+   "sha256": "e8848e24ef18578684593fffb760139cc7820f39387018edad577ad0c288d0ce",
+   "bytes": 113130
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u6/p4.webp",
+   "sha256": "8176d94dcb3a588a9de897c5d8621888665453dd2addc1635409d470069d91bd",
+   "bytes": 113534
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u6/p5.webp",
+   "sha256": "998ebf3783724b085ee99eddab3ef336c2bced970b12a1135116a5079dc1c449",
+   "bytes": 126234
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u6",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u6/p6.webp",
+   "sha256": "8cdd34273467e2511b0ee161cbacc92f6a739eba0a3c6bdcf09023d766dc59bd",
+   "bytes": 101252
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u6",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u6/p7.webp",
+   "sha256": "53a54917f1af5f74f80cc71b52bcd89d9e1282e1ab5aba24f89b412c434fa6cc",
+   "bytes": 90062
+  },
+  {
+   "source_id": "own-unitfit3-i3-l14-u6",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l14-u6/p8.webp",
+   "sha256": "91a2a9e21ac10510e54534d9f742d8ef8654111386a00a3007a1dbe1e0766371",
+   "bytes": 112390
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p1.webp",
+   "sha256": "6df9ea66cbfd806c7c0f832729ad62e9d7d42df95da01ffd5824c59949d111d0",
+   "bytes": 146364
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p2.webp",
+   "sha256": "5277c9aabd88a40d022e8d2ef3837efa09b4b613e373c02a5376b45f2e0d122a",
+   "bytes": 106132
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p3.webp",
+   "sha256": "277bede73d0dce52526ea3a85e3425c51369f027f2b3f82e93fbe6dedd57df62",
+   "bytes": 113268
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p4.webp",
+   "sha256": "535e58c723527d59788f78968cf11d63e37b8c071ee08af9e56679a729c21894",
+   "bytes": 122714
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p5.webp",
+   "sha256": "9e30dcad1aad600761240b0b8312ca7db1e1accc5701092a529804b6f3b08322",
+   "bytes": 146960
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p6.webp",
+   "sha256": "d211574c615fee18138eabcf4e2e6ab06465c82d438f43763772d32a757194e7",
+   "bytes": 177222
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p7.webp",
+   "sha256": "759c73033c27da0d584b155ed8553008f00fe3bf94cd61c1bc89430089b2481d",
+   "bytes": 101990
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p8.webp",
+   "sha256": "430d628a31820b3cfeffadb965cc635c74c9e79b291c3b19767094d66626c743",
+   "bytes": 76204
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u1",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u1/p9.webp",
+   "sha256": "1bbe9aaff31e0f3a3c157e5bf9fa43dd12926722cccba8aec4315ea7003b196c",
+   "bytes": 92944
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p1.webp",
+   "sha256": "e00fba6d44496b51b8a5b92d7ca0127d37a14b038e2f666d2651acc92a9b7ee9",
+   "bytes": 142632
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p2.webp",
+   "sha256": "f4f4e3987cd1c15b056185a6ce7aaf1083749d7ec0ad5b5fcca32ef6a1283f4d",
+   "bytes": 95712
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p3.webp",
+   "sha256": "41bf2aeb359f8c7a49dfba4955436202925b509dfd1f0b5f7994a42dd06eeb93",
+   "bytes": 99800
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p4.webp",
+   "sha256": "ef5fb986a3cb5a7319b38831e03b1b210d230c25763f8a45dc6b675a321056c2",
+   "bytes": 116826
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p5.webp",
+   "sha256": "b48d57fe78d57f5a7b6271f1a74a2a82ee8ac9d34a21651c25a1d8e984b108bf",
+   "bytes": 129792
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p6.webp",
+   "sha256": "1062f4e1fffa08f8ecd29b1911a16ce183fb53a7d7748092c0cd4305e677df91",
+   "bytes": 85266
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p7.webp",
+   "sha256": "2736937d1d76a24908bb0b272eb5f2de41233ff572f1390498a98d41a74e6d44",
+   "bytes": 99352
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p8.webp",
+   "sha256": "56536f5b9f27437c9fad744ed696e1d24f4779a9934632cb8940907ec75df9dc",
+   "bytes": 102302
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u2",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u2/p9.webp",
+   "sha256": "f6cb5ecc694cffeb4e2eb1df8db0c02bda43524c27cdcb69a825fe34aff175c5",
+   "bytes": 98712
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p1.webp",
+   "sha256": "240eeaf82511a3b48f7669673c19cd0d1c7f6e202d9694330f1067da47848654",
+   "bytes": 83728
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p2.webp",
+   "sha256": "2ef0b87cf56de9f5134bdb8d2b712b46285dfcdb5f14ffc1c0f3fcda52e5abd7",
+   "bytes": 95080
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p3.webp",
+   "sha256": "482700ed68b886c74d14ffda25d50097c69626889e0a055c2ff79d829c5ba2c7",
+   "bytes": 83746
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p4.webp",
+   "sha256": "87533601feca76db441212fe77b8b719d02efb2eaa8e4a98e73d7983c1df80f0",
+   "bytes": 103264
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p5.webp",
+   "sha256": "864982ed102af0c05959ff41eace95a87494ff9cc1e998bcbb54700ae28a51c3",
+   "bytes": 88488
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p6.webp",
+   "sha256": "0cd179fb26d8e09a426228901b8125ff8dde81872223f9ce2dfddd1471c3b045",
+   "bytes": 106442
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p7.webp",
+   "sha256": "fe05d8a444317ed0c23163d88a8484dbf508c9b72832bdfba61f11cfc916544f",
+   "bytes": 94692
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p8.webp",
+   "sha256": "ba28a7147a1d449a92441c5e3620028c5184b2b3d9b33a149f733f2593d46199",
+   "bytes": 125632
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u3",
+   "page": 9,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u3/p9.webp",
+   "sha256": "fe3c8b76b33371465eda540c657f0c8bf500f6f921fdeb84f88dc65a238e3263",
+   "bytes": 91072
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u4",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u4/p1.webp",
+   "sha256": "97ae3b017393bcf51426f4c4940c1ac18c345fdb742ef3570b837e5240472031",
+   "bytes": 93640
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u4",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u4/p2.webp",
+   "sha256": "f3f22d2653050b867aa07d3668ff6a86a229177a0ddc8ffbabf53b5481991745",
+   "bytes": 98400
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u4",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u4/p3.webp",
+   "sha256": "413ad79ad9fba45709566f5b42618b889dc803ca2fddc33855250110cbe048b1",
+   "bytes": 117696
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u4",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u4/p4.webp",
+   "sha256": "b0aa2b7a92068f03536d7126ce7ea3e1ac366da55d9002519963a3a91fcab624",
+   "bytes": 112362
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u4",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u4/p5.webp",
+   "sha256": "9f8a3a7f2117bb11e0e4f8a831bb283faf45c9ecd9c41f46fe3d330a7fb93acd",
+   "bytes": 106000
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u4",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u4/p6.webp",
+   "sha256": "8dfb7fe43abf28d61a602543e917a2ca041d946d09ac0a60fd74565021c0f9a5",
+   "bytes": 128568
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u4",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u4/p7.webp",
+   "sha256": "57c325bc0abb0cdbee81a777af50e8964a6a94eea7b480da47e65e6fc8ac6583",
+   "bytes": 125482
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u4",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u4/p8.webp",
+   "sha256": "933972f764ffa81815118395fe6ff785c2ab2f012008ce3fa20584d70d4792a9",
+   "bytes": 115122
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u5",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u5/p1.webp",
+   "sha256": "be7b51408a1c307b359b0bd9241144dd6decdfbdd93155304a7e5c83a1a3b710",
+   "bytes": 73884
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u5",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u5/p2.webp",
+   "sha256": "f094b72e26766c562d4b0bd8b38c0a0a8b81cce12210beb7d4f49871f7c281e9",
+   "bytes": 129260
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u5",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u5/p3.webp",
+   "sha256": "394f7036afe090e878aa1e05301246667861e25653431ec4d57d337a5238d412",
+   "bytes": 136574
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u5",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u5/p4.webp",
+   "sha256": "be00e6d2beccb26dcf3a642abd7be50251bc7828dcd937ba2798c3fc58054165",
+   "bytes": 102656
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u5",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u5/p5.webp",
+   "sha256": "755213afbcf7e36d77b42757d898f3e9f444fb53e7b58de02d60c6936b5305ff",
+   "bytes": 119396
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u5",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u5/p6.webp",
+   "sha256": "ffcbf05401a84e6cdb33da0fd5d6df4d20bf722abc2d1d88f375229d6e495255",
+   "bytes": 103938
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u5",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u5/p7.webp",
+   "sha256": "811c409f3805a072532b397274f578a7cb2a61a50e40cd268b81b0982e7a645a",
+   "bytes": 101184
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u5",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u5/p8.webp",
+   "sha256": "1115f4afb318777e3b0f537311b355ba35989a604f7ffa07a26f8bb7ed551c3a",
+   "bytes": 116784
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u6",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u6/p1.webp",
+   "sha256": "cc191b889f307a26677a3d10ad5a90d2214d0973881c7d380f2617126b10b43b",
+   "bytes": 129980
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u6",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u6/p2.webp",
+   "sha256": "9082c742e51ecded9389f6bfa139fffc492620a42342332be9660c796111623f",
+   "bytes": 129522
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u6",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u6/p3.webp",
+   "sha256": "eba36194f14b431d379b2b68b1083ff885c0e832aace272f023669caf910f218",
+   "bytes": 95170
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u6",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u6/p4.webp",
+   "sha256": "707bcef550789c18daa41f6b4efc004bd91d137bc9d6c70ec022d8cc938bd0fd",
+   "bytes": 85736
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u6",
+   "page": 5,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u6/p5.webp",
+   "sha256": "01c96df18772683052905a156ecad57e58bcf1caf98aca643055529c440567f1",
+   "bytes": 176100
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u6",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u6/p6.webp",
+   "sha256": "a29377e5bb52cbc63b05656f25fe3337e5038aed12521b06849c60590db8576a",
+   "bytes": 134976
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u6",
+   "page": 7,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u6/p7.webp",
+   "sha256": "ed347613de6e9a5e22b068761607f51563580c2e3685df1892b88cff0c07906c",
+   "bytes": 109646
+  },
+  {
+   "source_id": "own-unitfit3-i3-l15-u6",
+   "page": 8,
+   "file": "kids/papercut/story-anime/own-unitfit3-i3-l15-u6/p8.webp",
+   "sha256": "510c54b4b5808f3b7e09b566a4ca96a811bf2c0bded511b826dd10eb38c0129a",
+   "bytes": 145132
+  }
+ ]
+}
