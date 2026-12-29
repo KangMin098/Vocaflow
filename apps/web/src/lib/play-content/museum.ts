@@ -592,7 +592,7 @@ export function stripEdges(scrollLeft: number, clientWidth: number, scrollWidth:
 }
 
 /** 동선: 열린 전시실 중 지금 전시실의 앞·뒤 */
-export function hallNeighbors(open: readonly Pick<MuseumHall, 'id' | 'name'>[], id: MuseumHallId): { prev: Pick<MuseumHall, 'id' | 'name'> | null; next: Pick<MuseumHall, 'id' | 'name'> | null } {
+export function hallNeighbors(open: readonly Pick<MuseumHall, 'id' | 'name' | 'en'>[], id: MuseumHallId): { prev: Pick<MuseumHall, 'id' | 'name' | 'en'> | null; next: Pick<MuseumHall, 'id' | 'name' | 'en'> | null } {
   const at = open.findIndex(hall => hall.id === id)
   if (at < 0) return { prev: null, next: null }
   return { prev: open[at - 1] ?? null, next: open[at + 1] ?? null }

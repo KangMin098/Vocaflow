@@ -254,7 +254,7 @@ describe('Kids activity evidence', () => {
     render(<KidsActivityView activity={{ ...base, kind: 'listen', target: sun, choices: [sun, moon] }} play={vi.fn()} onComplete={complete} />)
     fireEvent.click(screen.getByRole('button', { name: '해' }))
     await act(async () => { screen.getByRole('button', { name: 'Next activity' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(host.querySelector('[role="alert"]')?.textContent).toContain('같은 단추를 다시 눌러요')
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain('Tap it again')
     await act(async () => { screen.getByRole('button', { name: 'Next activity' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledTimes(2)
     expect(complete.mock.calls[1]).toEqual(complete.mock.calls[0])

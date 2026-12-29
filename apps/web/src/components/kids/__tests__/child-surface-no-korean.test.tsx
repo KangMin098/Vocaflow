@@ -250,11 +250,11 @@ describe('R9 데이터 검사 — 아이 화면이 그리는 자료 값에 한�
 
   it('장터 · 집(지갑 안)', async () => {
     const rich: PlayGrowth = { ...growth, skills: { listen: s(400), speak: s(200), read: s(200), write: s(200) }, words: { known: 160, met: 160, next: 200, previous: 100 }, playDays: 40 }
-    await act(async () => root.render(<HubWalletProvider><PlayMarket growth={rich} childId="kid-market-r9" companionName={COMPANIONS[0].en} /></HubWalletProvider>))
+    await act(async () => root.render(<HubWalletProvider shown><PlayMarket growth={rich} childId="kid-market-r9" companionName={COMPANIONS[0].en} /></HubWalletProvider>))
     expect(host.querySelector('.play-market-greet')).not.toBeNull()
     for (const details of host.querySelectorAll('details')) details.open = true
     expect(koreanOn(host)).toEqual([])
-    await act(async () => root.render(<HubWalletProvider><PlayHome growth={rich} childId="kid-home-r9" companion={null} /></HubWalletProvider>))
+    await act(async () => root.render(<HubWalletProvider shown><PlayHome growth={rich} childId="kid-home-r9" companion={null} /></HubWalletProvider>))
     expect(koreanOn(host)).toEqual([])
   })
 })
