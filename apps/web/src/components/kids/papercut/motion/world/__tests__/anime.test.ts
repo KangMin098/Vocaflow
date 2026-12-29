@@ -26,7 +26,16 @@ describe('새 배경 세 겹', () => {
 describe('서른 친구의 낱장', () => {
   it('차례가 서른이고 겹치지 않으며, 섬마다 다섯이다', () => { expect(new Set(BUDDY_ORDER).size).toBe(30); for (let i = 1; i <= 6; i++) expect(buddiesOf(i)).toHaveLength(5) })
   it('있는 친구는 두 모습 · 다섯 자세와 감은 눈이 다 있다', () => { const have = BUDDY_ORDER.filter(n => sheetArt(n)); expect(have.length).toBeGreaterThanOrEqual(29); for (const n of have) for (const f of ['a', 'b'] as const) { const a = sheetArt(n, f)!; expect(a.frames).toHaveLength(6); expect(existsSync(pub(a.sheet)), a.sheet).toBe(true) } })
-  it('섬 1 다섯은 두 모습 모두 움직임 낱장 다섯이 있고, 디딘 발끝이 쉬는 그림과 같은 줄이다', () => { for (const n of buddiesOf(1)) for (const f of ['a', 'b'] as const) { const g = moveArt(n, f)!; expect(g.frames).toHaveLength(5); expect(existsSync(pub(g.sheet)), g.sheet).toBe(true); for (const c of g.frames) expect(Math.abs(c[5] + c[3] - 590), `${n}-${f}`).toBeLessThanOrEqual(3) } expect(moveUrls([sheetArt('pip'), null, sheetArt('gav')])).toHaveLength(moveArt('gav') ? 2 : 1) })
+  it('섬 1의 두 모습은 기존 다섯 자세와 앉기·잠·돌아보기·감은 눈이 모두 발 기준을 지킨다', () => {
+    for (const n of buddiesOf(1)) for (const f of ['a', 'b'] as const) {
+      const g = moveArt(n, f)!
+      expect(g.frames).toHaveLength(9)
+      expect(g.sheet).toContain('/moves/' + n + '-' + f + '.webp')
+      expect(existsSync(join(process.cwd(), 'src/components/kids/papercut/motion/rig/moves', n + '-' + f + '.webp'))).toBe(true)
+      for (const c of g.frames) expect(Math.abs(c[5] + c[3] - 590), n + '-' + f).toBeLessThanOrEqual(3)
+    }
+    expect(moveUrls([sheetArt('pip'), null, sheetArt('gav')])).toHaveLength(2)
+  })
   it('몸짓의 처음과 끝은 쉬는 그림이다', () => { for (const a of ['hello', 'joy', 'say', 'wow', 'grow'] as const) { expect(frameAt(a, 0.01)).toBe(0); expect(frameAt(a, 0.99)).toBe(0); expect(frameAt(a, 0.4)).toBeGreaterThan(0) } })
   it('아직 만나지 않았으면 홈에 아무도 없다', () => { expect(metFriends(0, 2)).toEqual([]); expect(metFriends(3, 2).map(a => a.friend)).toEqual(['mip', 'tug']) })
 })

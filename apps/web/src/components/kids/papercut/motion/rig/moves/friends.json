@@ -1,0 +1,182 @@
+{
+  "bim": {
+    "step": 0.299,
+    "pace": 0.864,
+    "jump": 0.447,
+    "bend": true
+  },
+  "bix": {
+    "step": 0.262,
+    "pace": 1.072,
+    "jump": 0.589,
+    "bend": false
+  },
+  "dov": {
+    "step": 0.311,
+    "pace": 0.801,
+    "jump": 0.405,
+    "bend": false
+  },
+  "fen": {
+    "step": 0.237,
+    "pace": 1.208,
+    "jump": 0.682,
+    "bend": false
+  },
+  "fub": {
+    "step": 0.32,
+    "pace": 0.75,
+    "jump": 0.37,
+    "bend": true
+  },
+  "gav": {
+    "step": 0.255,
+    "pace": 1.111,
+    "jump": 0.615,
+    "bend": false
+  },
+  "gub": {
+    "step": 0.281,
+    "pace": 0.963,
+    "jump": 0.515,
+    "bend": false
+  },
+  "hev": {
+    "step": 0.292,
+    "pace": 0.904,
+    "jump": 0.475,
+    "bend": false
+  },
+  "jot": {
+    "step": 0.246,
+    "pace": 1.157,
+    "jump": 0.647,
+    "bend": true
+  },
+  "kol": {
+    "step": 0.235,
+    "pace": 1.22,
+    "jump": 0.69,
+    "bend": false
+  },
+  "lod": {
+    "step": 0.261,
+    "pace": 1.077,
+    "jump": 0.593,
+    "bend": false
+  },
+  "lum": {
+    "step": 0.283,
+    "pace": 0.952,
+    "jump": 0.508,
+    "bend": false
+  },
+  "mip": {
+    "step": 0.32,
+    "pace": 0.75,
+    "jump": 0.37,
+    "bend": false
+  },
+  "mox": {
+    "step": 0.293,
+    "pace": 0.902,
+    "jump": 0.473,
+    "bend": false
+  },
+  "mub": {
+    "step": 0.32,
+    "pace": 0.75,
+    "jump": 0.37,
+    "bend": false
+  },
+  "nok": {
+    "step": 0.253,
+    "pace": 1.12,
+    "jump": 0.622,
+    "bend": true
+  },
+  "pip": {
+    "step": 0.26,
+    "pace": 1.084,
+    "jump": 0.597,
+    "bend": false
+  },
+  "ren": {
+    "step": 0.253,
+    "pace": 1.122,
+    "jump": 0.623,
+    "bend": false
+  },
+  "rok": {
+    "step": 0.279,
+    "pace": 0.978,
+    "jump": 0.525,
+    "bend": false
+  },
+  "rup": {
+    "step": 0.273,
+    "pace": 1.009,
+    "jump": 0.546,
+    "bend": false
+  },
+  "tav": {
+    "step": 0.316,
+    "pace": 0.771,
+    "jump": 0.384,
+    "bend": false
+  },
+  "teb": {
+    "step": 0.32,
+    "pace": 0.75,
+    "jump": 0.37,
+    "bend": true
+  },
+  "tob": {
+    "step": 0.32,
+    "pace": 0.751,
+    "jump": 0.371,
+    "bend": false
+  },
+  "tug": {
+    "step": 0.282,
+    "pace": 0.962,
+    "jump": 0.515,
+    "bend": false
+  },
+  "vox": {
+    "step": 0.277,
+    "pace": 0.988,
+    "jump": 0.532,
+    "bend": false
+  },
+  "vun": {
+    "step": 0.292,
+    "pace": 0.902,
+    "jump": 0.474,
+    "bend": true
+  },
+  "wem": {
+    "step": 0.264,
+    "pace": 1.057,
+    "jump": 0.579,
+    "bend": false
+  },
+  "wim": {
+    "step": 0.276,
+    "pace": 0.992,
+    "jump": 0.535,
+    "bend": false
+  },
+  "zig": {
+    "step": 0.278,
+    "pace": 0.98,
+    "jump": 0.527,
+    "bend": false
+  },
+  "zun": {
+    "step": 0.282,
+    "pace": 0.959,
+    "jump": 0.512,
+    "bend": false
+  }
+}

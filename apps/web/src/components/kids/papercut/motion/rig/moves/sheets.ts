@@ -1,0 +1,107 @@
+// apps/web/src/components/kids/papercut/motion/rig/moves/sheets.ts
+import bimA from './bim-a.webp'
+import bimB from './bim-b.webp'
+import bixA from './bix-a.webp'
+import bixB from './bix-b.webp'
+import dovA from './dov-a.webp'
+import dovB from './dov-b.webp'
+import fenA from './fen-a.webp'
+import fenB from './fen-b.webp'
+import fubA from './fub-a.webp'
+import fubB from './fub-b.webp'
+import gavA from './gav-a.webp'
+import gubA from './gub-a.webp'
+import gubB from './gub-b.webp'
+import hevA from './hev-a.webp'
+import hevB from './hev-b.webp'
+import jotA from './jot-a.webp'
+import jotB from './jot-b.webp'
+import kolA from './kol-a.webp'
+import kolB from './kol-b.webp'
+import lodA from './lod-a.webp'
+import lodB from './lod-b.webp'
+import lumA from './lum-a.webp'
+import mipA from './mip-a.webp'
+import mipB from './mip-b.webp'
+import moxA from './mox-a.webp'
+import moxB from './mox-b.webp'
+import mubA from './mub-a.webp'
+import mubB from './mub-b.webp'
+import nokA from './nok-a.webp'
+import nokB from './nok-b.webp'
+import pipA from './pip-a.webp'
+import pipB from './pip-b.webp'
+import renA from './ren-a.webp'
+import rokA from './rok-a.webp'
+import rokB from './rok-b.webp'
+import rupA from './rup-a.webp'
+import rupB from './rup-b.webp'
+import tavA from './tav-a.webp'
+import tavB from './tav-b.webp'
+import tebA from './teb-a.webp'
+import tebB from './teb-b.webp'
+import tobA from './tob-a.webp'
+import tugA from './tug-a.webp'
+import tugB from './tug-b.webp'
+import voxA from './vox-a.webp'
+import vunA from './vun-a.webp'
+import vunB from './vun-b.webp'
+import wemA from './wem-a.webp'
+import wimA from './wim-a.webp'
+import zigA from './zig-a.webp'
+import zigB from './zig-b.webp'
+import zunA from './zun-a.webp'
+export const sheets: Record<string, string> = {
+  'bim-a': bimA.src ?? String(bimA),
+  'bim-b': bimB.src ?? String(bimB),
+  'bix-a': bixA.src ?? String(bixA),
+  'bix-b': bixB.src ?? String(bixB),
+  'dov-a': dovA.src ?? String(dovA),
+  'dov-b': dovB.src ?? String(dovB),
+  'fen-a': fenA.src ?? String(fenA),
+  'fen-b': fenB.src ?? String(fenB),
+  'fub-a': fubA.src ?? String(fubA),
+  'fub-b': fubB.src ?? String(fubB),
+  'gav-a': gavA.src ?? String(gavA),
+  'gub-a': gubA.src ?? String(gubA),
+  'gub-b': gubB.src ?? String(gubB),
+  'hev-a': hevA.src ?? String(hevA),
+  'hev-b': hevB.src ?? String(hevB),
+  'jot-a': jotA.src ?? String(jotA),
+  'jot-b': jotB.src ?? String(jotB),
+  'kol-a': kolA.src ?? String(kolA),
+  'kol-b': kolB.src ?? String(kolB),
+  'lod-a': lodA.src ?? String(lodA),
+  'lod-b': lodB.src ?? String(lodB),
+  'lum-a': lumA.src ?? String(lumA),
+  'mip-a': mipA.src ?? String(mipA),
+  'mip-b': mipB.src ?? String(mipB),
+  'mox-a': moxA.src ?? String(moxA),
+  'mox-b': moxB.src ?? String(moxB),
+  'mub-a': mubA.src ?? String(mubA),
+  'mub-b': mubB.src ?? String(mubB),
+  'nok-a': nokA.src ?? String(nokA),
+  'nok-b': nokB.src ?? String(nokB),
+  'pip-a': pipA.src ?? String(pipA),
+  'pip-b': pipB.src ?? String(pipB),
+  'ren-a': renA.src ?? String(renA),
+  'rok-a': rokA.src ?? String(rokA),
+  'rok-b': rokB.src ?? String(rokB),
+  'rup-a': rupA.src ?? String(rupA),
+  'rup-b': rupB.src ?? String(rupB),
+  'tav-a': tavA.src ?? String(tavA),
+  'tav-b': tavB.src ?? String(tavB),
+  'teb-a': tebA.src ?? String(tebA),
+  'teb-b': tebB.src ?? String(tebB),
+  'tob-a': tobA.src ?? String(tobA),
+  'tug-a': tugA.src ?? String(tugA),
+  'tug-b': tugB.src ?? String(tugB),
+  'vox-a': voxA.src ?? String(voxA),
+  'vun-a': vunA.src ?? String(vunA),
+  'vun-b': vunB.src ?? String(vunB),
+  'wem-a': wemA.src ?? String(wemA),
+  'wim-a': wimA.src ?? String(wimA),
+  'zig-a': zigA.src ?? String(zigA),
+  'zig-b': zigB.src ?? String(zigB),
+  'zun-a': zunA.src ?? String(zunA),
+}
