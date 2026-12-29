@@ -8,7 +8,7 @@ import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
-import { benchUrl } from '../world/ground'
+import { benchUrl, inked } from '../world/ground'
 import type { SceneContext } from '../PixiStage'
 import { chain, trainAngles, travel, type Placed } from './gears'
 import { pictureTexture, type PictureRef } from '../picture'
@@ -47,7 +47,7 @@ export function artFoot(t: Texture): number {
 
 export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: { name: MachineName; assets: MachineAssets; /** 한 장짜리 그림 주소, 또는 묶음의 한 칸 */ item?: string | PictureRef; word?: CraneWord }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = { ...input.assets, bg: benchUrl(input.assets.bg) }, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, ...(input.item ? [typeof input.item === 'string' ? input.item : input.item.src] : [])]
+  const A = { ...inked(input.assets), bg: benchUrl(input.assets.bg) }, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, ...(input.item ? [typeof input.item === 'string' ? input.item : input.item.src] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   const tw = new Tweens(reduced), rnd = seeded(41), kit = makeMachineKit(PIXI, tex(A.atlas)), isItem = input.name === 'item'

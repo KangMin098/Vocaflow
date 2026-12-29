@@ -3,7 +3,7 @@
 import sys, cv2, numpy as np
 src, out = sys.argv[1:3]
 #      왼쪽 끝, 창 너비, 땅이 시작하는 줄, 뒤집기
-V = {1: (0, 1240, 880, 0), 2: (0, 1180, 850, 0), 3: (0, 1300, 770, 0), 4: (640, 1300, 800, 0), 5: (0, 1300, 800, 0), 6: (60, 1300, 920, 0)}
+V = {1: (0, 1180, 815, 0), 2: (0, 1010, 830, 0), 3: (0, 1300, 770, 0), 4: (0, 1300, 780, 0), 5: (0, 1300, 780, 0), 6: (0, 1300, 880, 0)}
 for n, (x0, w, g, _) in V.items():
     b = cv2.imread(f'{src}/isl{n}-back.webp').astype(np.float32); m = cv2.imread(f'{src}/isl{n}-mid.webp', cv2.IMREAD_UNCHANGED).astype(np.float32); a = m[..., 3:] / 255; full = b * (1 - a) + m[..., :3] * a
     h = w * .6; y0 = int(np.clip(g - h * .655, 0, 1280 - h)); M = lambda i: cv2.resize(i[y0:int(y0 + h), x0:x0 + w], (1500, 900), interpolation=cv2.INTER_CUBIC); f, al = M(full), M(a)

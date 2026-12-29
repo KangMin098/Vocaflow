@@ -11,6 +11,7 @@ import { ambientScale } from '../core'
 import { artSheet, BODY_SHEET, castOf, type Group, type Who } from '../grow/cast'
 import { hello, rest, step } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
+import { withPick } from '../rig/layered-art'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import { animeNow, homePlace } from '../world/anime'
 import { buildPlace } from '../world/place'
@@ -32,7 +33,7 @@ export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; ente
 export const standing = (group: Group, order?: readonly Who[]): Who[] => { const given = castOf(group); return order && order.length === given.length && given.every(w => order.includes(w)) ? [...order] : given }
 
 export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; /** 넷이 서는 차례(나이대). 그 무리의 넷이 아니면 정한 차례 */ order?: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
-  const { PIXI, root, size, reduced } = ctx, next = standing(input.group, input.order), sheets = [...next, ...input.before].flatMap(w => artSheet(w) ?? [])
+  const { PIXI, root, size, reduced } = ctx, next = standing(input.group, input.order), /* 처음 고를 때는 넷이 가벼운 벌로 선다. 고른 아이의 온 벌은 고른 뒤에 받는다 */ thin = <T>(f: () => T): T => (!input.before.length && input.group === 1 ? withPick(f) : f()), sheets = thin(() => [...next, ...input.before].flatMap(w => artSheet(w) ?? []))
   // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금 홈의 그림 세 장. 홈을 세우지 못하면 들판에서 만난다
   const hill = new PIXI.Container(), fresh = [...next, ...input.before].every(w => animeNow(w)), deck = fresh ? await buildPlace({ ...ctx, root: hill }, homePlace(input.group), true) : null
   const place = deck ? { urls: deck.urls, shed: deck.shed, destroy: deck.destroy, resize(w: number, h: number) { const f = fitStage(w, h); deck.resize(w, h, { x: f.x + 640 * f.scale, y: f.y + 700 * f.scale, px: 1010, py: 1040 }) } } : await buildHomeScene({ ...ctx, root: hill }, { tier: input.group, marks: 0, time: 'day', clear: true }).catch(() => null)
@@ -44,7 +45,7 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
   let shot: { s: Sprite; t: Texture } | null = null
   const print = (w: number, h: number) => { if (!place || deck) return; shot?.s.destroy(); shot?.t.destroy(true); hill.visible = true; const t = ctx.app.renderer.generateTexture({ target: hill, frame: new PIXI.Rectangle(0, 0, w, h), resolution: ctx.app.renderer.resolution }); hill.visible = false; shot = { t, s: new PIXI.Sprite(t) }; root.addChildAt(shot.s, 0) }
   type Actor = { who: Who; P: PipRig; box: Container; shade: Graphics; x: number; from: number; h: number; walk: number; at: number; out: number; hi: number; t0: number; face: 1 | -1 }
-  const make = (who: Who, x: number, from: number, h: number, i: number): Actor => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who), box = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, h * 0.24, h * 0.035).fill({ color: fresh ? 0x5a2c2a : 0x2c4a1c, alpha: 0.28 }); box.addChild(shade, R.view); world.addChild(box); return { who, P: R, box, shade, x, from, h, walk: 0, at: 0, out: 0, hi: -1, t0: i * 0.83, face: 1 } }
+  const make = (who: Who, x: number, from: number, h: number, i: number): Actor => { const R = thin(() => pipRig(PIXI, BODY_RIG, kit.sprite, h, who)), box = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, h * 0.24, h * 0.035).fill({ color: fresh ? 0x5a2c2a : 0x2c4a1c, alpha: 0.28 }); box.label = 'mover' /* 상자가 간 거리로 발을 바꾼다(rig/pose-body) */; box.addChild(shade, R.view); world.addChild(box); return { who, P: R, box, shade, x, from, h, walk: 0, at: 0, out: 0, hi: -1, t0: i * 0.83, face: 1 } }
   // 거쳐 온 아이는 왼쪽에서, 다음 무리는 그 뒤를 따라 같은 쪽에서 걸어 들어와 지나쳐 선다
   const old = input.before.map((w, i) => make(w, spots.before[i], -190 - 120 * (input.before.length - 1 - i), i === input.before.length - 1 ? 300 : 262, i)), four = next.map((w, i) => make(w, spots.next[i], -330 - 190 * (next.length - 1 - i), 346, i + 2)), all = [...old, ...four]
   /** 하나 걸러 한 발 뒤에 서서 뿔과 귀가 서로 가리지 않는다 */
@@ -64,7 +65,11 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
         if (!reduced) { a.P.joint('head').rotation += 0.035 * said * Math.sin(now * 5.2); if (a.hi < 0) { a.P.openHand('r', true); a.P.joint('arm-upper-r').rotation = -(a.P.stage() === 1 ? 0.95 : 1.1) * said } }
       }
       if (ended > 0 && (pick || a === old[old.length - 1])) { const s = pick ? 'l' : 'r', d = pick ? 1 : -1; a.P.front(`arm-upper-${s}`, true); a.P.openHand(s, true); a.P.joint(`arm-upper-${s}`).rotation = d * (a.P.stage() === 1 ? 1.75 : 2) * Math.min(1, ended * 2); a.P.face('happy') } // 손을 맞잡는다
-      const e = EASE.out(a.out), z = 1 + 0.12 * e, x = a.at; a.P.view.position.set(o.x * k, o.y * k); a.P.view.scale.set(k * o.sx, k * o.sy); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, -o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
+      const e = a.out * a.out * (3 - 2 * a.out), z = 1 + 0.12 * e, x = a.at
+      // 그림자는 갑판을 따라가고 몸만 떠오른다. 출발과 돌아올 때 한쪽 무릎을 든다.
+      const hop = reduced ? 0 : Math.sin(Math.PI * e)
+      if (hop > 0.16 && !going) a.P.act('walk-a')
+      a.P.view.position.set(o.x * k, o.y * k - 70 * hop); a.P.view.scale.set(k * o.sx, k * o.sy); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, hop - o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
       a.P.view.alpha = 1
     }
   }
@@ -79,12 +84,13 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
     async enter(sound) {
       sound('swish')
       const lead = old.map((a, i) => walk(a, a.x, 0.62, 0.08 * (old.length - 1 - i)).then(() => greet(a, 0.8)))
-      const come = four.map((a, i) => { const late = 0.18 * (next.length - 1 - i); return walk(a, a.x, 0.95, late).then(() => { sound('tap'); return greet(a, 0.72) }) })
-      await Promise.all([...lead, ...come]); entered = true; void tw.run(0.3, k => { four[0].out = k }, EASE.linear)
+      const come = four.map((a, i) => { const late = 0.36 * (next.length - 1 - i); return walk(a, a.x, 0.95, late).then(() => { sound('tap'); return greet(a, 0.36) }) })
+      await Promise.all([...lead, ...come]); entered = true; void tw.run(0.46, k => { four[0].out = k }, EASE.linear)
     },
-    choose(w, sound) { if (ended || w === chosen) { const a = four.find(f => f.who === w); if (a && a.hi < 0 && !ended) { sound('tap'); void greet(a) } return } const was = four.find(f => f.who === chosen)!, a = four.find(f => f.who === w)!; chosen = w; sound('lift'); void tw.run(0.26, k => { was.out = Math.min(was.out, 1 - k); a.out = Math.max(a.out, k) }, EASE.linear); void greet(a) },
+    choose(w, sound) { if (ended || w === chosen) { const a = four.find(f => f.who === w); if (a && a.hi < 0 && !ended) { sound('tap'); void greet(a) } return } const was = four.find(f => f.who === chosen)!, a = four.find(f => f.who === w)!; chosen = w; sound('lift'); void tw.run(0.46, k => { was.out = Math.min(was.out, 1 - k); a.out = Math.max(a.out, k) }, EASE.linear); void greet(a) },
     async done(sound) {
-      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1], to = lead ? lead.at + 214 : 640; entered = true; sound('finish'); if (Math.abs(a.at - to) > 6) await walk(a, to, reduced ? 0 : 0.3 + Math.abs(a.at - to) / 1500); a.walk = 1 // 처음 만날 때는 앞선 아이가 없다: 가운데로 나와 아이에게 손을 흔든다
+      const own = artSheet(chosen); if (own && typeof Image !== 'undefined') new Image().src = own // 고른 아이의 온 벌을 받아 두기 시작한다
+      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1], to = lead ? lead.at + 214 : 640; entered = true; sound('finish'); if (Math.abs(a.at - to) > 6) await walk(a, to, reduced ? 0 : 0.4 + Math.abs(a.at - to) / 980); a.walk = 1 // 처음 만날 때는 앞선 아이가 없다: 가운데로 나와 아이에게 손을 흔든다
       for (const f of four) if (f !== a) void greet(f, 0.9); await tw.run(0.9, k => { ended = Math.max(0.001, k) }, EASE.linear)
     },
     skip() { tw.finish() },

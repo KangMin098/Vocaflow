@@ -23,7 +23,7 @@ export type MeshBody = {
   /** 말로 지은 색을 윗옷에 물들인다. null 이면 벗는다 */ cloth: (color: number | null) => void
   /** 지금 자세로 살을 맞춘다(그리기 직전에 저절로 불린다) */ fit: () => void
   /** 그물의 점 수(측정) */ points: number
-  /** 자세 그림을 넘기는 길에서만: 장면이 뜻하는 자세(책 읽기처럼 관절만으로 알 수 없는 것) */ act?: (name: string | null) => boolean
+  /** 자세 그림을 넘기는 길에서만: 장면이 뜻하는 자세(책 읽기처럼 관절만으로 알 수 없는 것) */ act?: (name: string | null) => boolean; /** 가는 거리에 맞춰 발을 바꾸는 살인가 */ treads?: boolean
   /** 자세 그림을 넘기는 길에서만: 그 손이 그림에서 있는 자리(root 의 좌표). 손에 든 것 · 돋보기가 따라간다 */ handAt?: (s: Side) => { x: number; y: number } | null
   /** 자세 그림을 넘기는 길에서만: 굿즈를 달거나 뗀다 */ goods?: () => void
   destroy: () => void

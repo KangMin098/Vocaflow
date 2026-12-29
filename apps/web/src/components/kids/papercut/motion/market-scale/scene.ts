@@ -3,6 +3,10 @@ import type { Container, Texture } from 'pixi.js'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { EASE, Tweens } from '../castle/tweens'
 import { friendArt, friendRig } from '../rig/friend-rig'
+import { sheetArt, sheetBuddy } from '../rig/sheet-buddy'
+import { growthNow } from '../grow/growth'
+import { animeNow } from '../world/anime'
+import { metFriends } from '../world/anime-home'
 import { initial, type Layout, type Produce } from './round'
 
 export type Point = { x: number; y: number }
@@ -18,7 +22,9 @@ export const trayX = (size: number, index: number) =>
 export const onScale = (p: Point) => Math.abs(p.x - cx) <= 266 && p.y >= 285 && p.y < 746
 
 export async function createStall({ PIXI, root, size, reduced }: SceneContext): Promise<Stall> {
-  const urls = ['/kids/papercut/market-scale/bg.webp', '/kids/papercut/market-scale/parts.webp', friendArt('squirrel')]
+  // 새 주인공이면 저울 곁에 만난 친구가 선다(아직 없으면 첫 친구)
+  const guest = animeNow() ? metFriends(growthNow().levelsDone, 1)[0] ?? sheetArt('pip') : null
+  const urls = ['/kids/papercut/market-scale/bg.webp', '/kids/papercut/market-scale/parts.webp', guest ? guest.sheet : friendArt('squirrel')]
   await PIXI.Assets.load(urls)
   const [bg, sheet, squirrel] = urls.map(url => PIXI.Assets.get<Texture>(url))
   const world = new PIXI.Container()
@@ -50,7 +56,8 @@ export async function createStall({ PIXI, root, size, reduced }: SceneContext): 
     parent.addChild(sprite)
     return sprite
   }
-  const friend = friendRig(PIXI, 'squirrel', squirrel, 365)
+  const buddy = guest ? sheetBuddy(PIXI, guest, squirrel, 330, reduced) : null, old = buddy ? null : friendRig(PIXI, 'squirrel', squirrel, 365); buddy?.toward(1)
+  const friend = { view: (buddy ?? old!).view, pose(now: number, o: { still?: boolean; look?: number; nod?: number; joy?: number; /** 기쁨이 얼마나 갔나(0 → 1) */ joyAt?: number }, dt = 0) { if (old) { old.pose(now, o); return } if (o.joy) buddy!.act('joy', o.joyAt ?? 0); else buddy!.act('rest', 0); buddy!.look(o.nod ? 8 * o.nod : 5, 0); buddy!.tick(dt) } }
   shadow(world, 399, 710, 165, 26)
   friend.view.position.set(396, 703)
   world.addChild(friend.view)
@@ -65,7 +72,7 @@ export async function createStall({ PIXI, root, size, reduced }: SceneContext): 
   const goods = new PIXI.Container(), trays = new PIXI.Container()
   const ring = new PIXI.Graphics().ellipse(cx, 446, 224, 33).stroke({ color: 0xfff1aa, width: 7 })
   world.addChild(ring, goods, trays)
-  let layout: Layout, time = 0, joy = 0, nod = 0
+  let layout: Layout, time = 0, joy = 0, joyAt = 0, nod = 0
   function dial(kind: Produce, n: number) {
     needle.rotation = -1.72 + n * (kind === 'bean' ? .235 : .715)
   }
@@ -210,12 +217,12 @@ export async function createStall({ PIXI, root, size, reduced }: SceneContext): 
       settle(1)
       trays.alpha = 1
       trays.visible = false
-      if (!reduced && happy) await clock.run(.86, t => { joy = Math.sin(t * Math.PI) }, EASE.linear)
+      if (!reduced && happy) await clock.run(guest ? 1.2 : .86, t => { joy = Math.sin(t * Math.PI); joyAt = t }, EASE.linear)
     },
     tick(dt) {
       time += dt
       clock.advance(dt)
-      if (!reduced) friend.pose(time, { look: .6, nod, joy })
+      if (!reduced) friend.pose(time, { look: .6, nod, joy, joyAt }, dt)
     },
     destroy() { clock.clear(); for (const texture of Object.values(art)) texture.destroy(false) },
   }

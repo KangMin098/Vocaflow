@@ -5,7 +5,7 @@ import { ARRIVAL_S, arrivalPlace, beats } from '../arrival'
 import { homePlace, islandOfLevel, PLACE_H, PLACE_W, PLACES, placeUrls, tokenUrl, type PlaceName } from '../anime'
 import { metFriends, stroll } from '../anime-home'
 import { DEEP, placeFit } from '../place'
-import { BUDDY_ORDER, buddiesOf, frameAt, sheetArt } from '../../rig/sheet-buddy'
+import { BUDDY_ORDER, buddiesOf, frameAt, moveArt, moveUrls, sheetArt } from '../../rig/sheet-buddy'
 import { HERO_KITS, HERO_URL, openKit } from '../../rig/heroes'
 import { choosePose } from '../../rig/pose-body'
 import { newPoseUrl, HERO_POSES } from '../../cast/hero-pose'
@@ -29,12 +29,22 @@ describe('새 배경 세 겹', () => {
 })
 describe('서른 친구의 낱장', () => {
   it('차례가 서른이고 겹치지 않으며, 섬마다 다섯이다', () => { expect(new Set(BUDDY_ORDER).size).toBe(30); for (let i = 1; i <= 6; i++) expect(buddiesOf(i)).toHaveLength(5) })
-  it('있는 친구는 두 모습 · 다섯 자세가 다 있다', () => { const have = BUDDY_ORDER.filter(n => sheetArt(n)); expect(have.length).toBeGreaterThanOrEqual(29); for (const n of have) for (const f of ['a', 'b'] as const) { const a = sheetArt(n, f)!; expect(a.frames).toHaveLength(5); expect(existsSync(pub(a.sheet)), a.sheet).toBe(true) } })
+  it('있는 친구는 두 모습 · 다섯 자세와 감은 눈이 다 있다', () => { const have = BUDDY_ORDER.filter(n => sheetArt(n)); expect(have.length).toBeGreaterThanOrEqual(29); for (const n of have) for (const f of ['a', 'b'] as const) { const a = sheetArt(n, f)!; expect(a.frames).toHaveLength(6); expect(existsSync(pub(a.sheet)), a.sheet).toBe(true) } })
+  it('섬 1의 두 모습은 기존 다섯 자세와 앉기·잠·돌아보기·감은 눈이 모두 발 기준을 지킨다', () => {
+    for (const n of buddiesOf(1)) for (const f of ['a', 'b'] as const) {
+      const g = moveArt(n, f)!
+      expect(g.frames).toHaveLength(9)
+      expect(g.sheet).toContain('/moves/' + n + '-' + f + '.webp')
+      expect(existsSync(join(process.cwd(), 'src/components/kids/papercut/motion/rig/moves', n + '-' + f + '.webp'))).toBe(true)
+      for (const c of g.frames) expect(Math.abs(c[5] + c[3] - 590), n + '-' + f).toBeLessThanOrEqual(3)
+    }
+    expect(moveUrls([sheetArt('pip'), null, sheetArt('gav')])).toHaveLength(2)
+  })
   it('몸짓의 처음과 끝은 쉬는 그림이다', () => { for (const a of ['hello', 'joy', 'say', 'wow', 'grow'] as const) { expect(frameAt(a, 0.01)).toBe(0); expect(frameAt(a, 0.99)).toBe(0); expect(frameAt(a, 0.4)).toBeGreaterThan(0) } })
   it('아직 만나지 않았으면 홈에 아무도 없다', () => { expect(metFriends(0, 2)).toEqual([]); expect(metFriends(3, 2).map(a => a.friend)).toEqual(['mip', 'tug']) })
 })
 describe('새 주인공의 자세 묶음', () => {
-  it('올라온 벌마다 자세 열여섯 · 표정 · 그림 · 멈춘 그림이 다 있다', () => { for (const [kit, first] of Object.entries(HERO_KITS)) for (const n of [1, 2, 3]) { const a = openKit(kit, n); if (!a) continue; expect(existsSync(pub(HERO_URL(kit, n)))).toBe(true); expect(Object.keys(a.poses)).toHaveLength(16); for (const p of Object.keys(a.poses)) for (const f of ['blink', 'round']) expect(a.patches[`${p}-${f}`], `${kit}-${n} ${p}-${f}`).toBeTruthy(); const who = HERO_SEAT[first][n - 1]; for (const p of HERO_POSES) expect(existsSync(pub(newPoseUrl(who, p)!)), `${who} ${p}`).toBe(true) } })
+  it('올라온 벌마다 자세 스물넷 · 표정 · 그림 · 멈춘 그림이 다 있다', () => { for (const [kit, first] of Object.entries(HERO_KITS)) for (const n of [1, 2, 3]) { const a = openKit(kit, n); if (!a) continue; expect(existsSync(pub(HERO_URL(kit, n)))).toBe(true); expect(Object.keys(a.poses)).toHaveLength(24); for (const p of Object.keys(a.poses)) for (const f of ['blink', 'round']) expect(a.patches[`${p}-${f}`], `${kit}-${n} ${p}-${f}`).toBeTruthy(); const who = HERO_SEAT[first][n - 1]; for (const p of HERO_POSES) expect(existsSync(pub(newPoseUrl(who, p)!)), `${who} ${p}`).toBe(true) } })
   it('책은 뜻할 때만 든다', () => { const q = { l: [-0.12, 0.45], r: [-0.12, 0.45], crouch: 0, sit: 0, stride: 0, nod: 0, turn: 0 } as const, all = () => true; expect(choosePose(q as never, all).name).not.toBe('read'); expect(choosePose(q as never, all, null, 'read').name).toBe('read') })
 })
 describe('글 없는 시범', () => {

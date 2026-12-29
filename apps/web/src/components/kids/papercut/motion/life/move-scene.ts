@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/papercut/motion/life/move-scene.ts
 // 몸짓 틀 — 핍이 그 동작을 세 번 한다. 시간표는 하나(life-sequences.json 의 move)이고, 낱말마다 다른 것은 아래 MOVES 의 자세 하나뿐이다.
 // 새 몸짓: parts.ts 의 MOVE_WORDS 에 낱말, 여기 MOVES 에 자세, 등록표에 한 줄. 소품은 이미 있는 조각을 쓴다(평면 도형을 새로 그리지 않는다).
+import { inked } from '../world/ground'
 import type { Container, Texture } from 'pixi.js'
 import { makeBodyKit } from '../body/parts'
 import { EASE } from '../castle/tweens'
@@ -51,7 +52,7 @@ const MOVES: Readonly<Record<MoveWord, (K: Kit) => Move>> = {
     return {
       draw: q => { const dip = q.n ? clamp(q.k / 0.16) * (1 - clamp((q.k - 0.16) / 0.08)) + 0.7 * arc(clamp((q.k - 0.78) / 0.22)) : 0, up = q.n ? arc(clamp((q.k - 0.2) / 0.6)) : 0; P.view.position.set(930, GROUND - (90 + 34 * q.n) * up); P.view.scale.set(U * (1 + 0.07 * dip), U * (1 - 0.13 * dip)); own.position.set(930, GROUND + 2); own.scale.set(1 - 0.45 * up); own.alpha = 1 - 0.4 * up
         for (const [s, m] of [['l', 1], ['r', -1]] as const) { P.front(`arm-upper-${s}`, true); P.joint(`arm-upper-${s}`).rotation = m * (1.9 * up - 0.25 * dip); P.joint(`leg-upper-${s}`).rotation = m * 0.5 * up; P.joint(`leg-lower-${s}`).rotation = -m * 0.75 * up }
-        if (up > 0.2) P.mouth('mouthOpen') },
+        P.act(!q.n ? null : q.k < 0.2 ? 'prepare' : q.k < 0.8 ? 'air' : q.k < 0.9 ? 'land' : q.k < 0.98 ? 'prepare' : 'front'); if (up > 0.2) P.mouth('mouthOpen') },
       beat: n => { puff(K, 930, 4 + n) },
     }
   },
@@ -62,7 +63,7 @@ const MOVES: Readonly<Record<MoveWord, (K: Kit) => Move>> = {
     ladder.position.set(X, GROUND + 8); own.position.set(X, GROUND + 8); P.view.scale.set(U * 0.78); d.world.addChild(t, own, ladder, P.view)
     return { draw: q => { const step = q.n ? q.n - 1 + EASE.inOut(clamp(q.k / 0.7)) : 0, a = q.n ? arc(clamp(q.k / 0.7)) : 0, odd = q.n % 2 === 1; P.view.scale.set(U * 0.78); P.view.position.set(X, GROUND - 14 - 74 * step - 20 * q.go); P.view.rotation = (odd ? 1 : -1) * 0.05 * a
       for (const s of ['l', 'r'] as const) { const lead = (s === 'l') === odd, x = s === 'l' ? 600 : 1330; P.front(`arm-upper-${s}`, true); P.reach(s, lerp(s === 'l' ? 714 : 1214, x, q.go), lerp(1345, 960 - (lead ? 190 * a : -40 * a), q.go), s === 'l' ? 1 : -1); P.joint(`leg-upper-${s}`).scale.y = 1 - (lead ? 0.42 * a : 0); P.joint(`leg-upper-${s}`).rotation = (s === 'l' ? 1 : -1) * 0.24 * q.go }
-      if (q.n === 3 && q.k > 0.7) P.mouth('mouthOpen') } }
+      if (q.go > 0.5) P.act(odd ? 'walk-a' : 'walk-b') /* 한 칸에 한 발씩 */; if (q.n === 3 && q.k > 0.7) P.mouth('mouthOpen') } }
   },
   push: K => { // 상자를 몸으로 민다: 밀 때만 상자가 간다
     const { d } = K, P = d.pip, crate = cutter<keyof typeof machineAtlas.frames>(K.ctx.PIXI, K.tex(K.A.machine), machineAtlas)('crate', 0.5, 1), own = shadow(K.ctx, 84), under = shadow(K.ctx, 150); woods(K, [[120, 'pine', 0.8], [1190, 'crownA', 0.74]]); crate.scale.set(crate.scale.x * 1.75); d.world.addChild(under, own, crate, P.view); let was = 0
@@ -134,7 +135,7 @@ const MOVES: Readonly<Record<MoveWord, (K: Kit) => Move>> = {
 }
 
 export function buildMoveScene(ctx: SceneContext, io: ShellIO, input: { assets: MoveAssets; word: MoveWord }): Promise<ShellHandle> {
-  const A = input.assets, w = input.word
+  const A = inked(input.assets), w = input.word
   return stageAct(ctx, io, { back: { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: A.life, height: H, plays: LIFE_SEQUENCES, more: [A.home, ...MOVE_PROPS[w].map(k => A[k])] }, (d, sheet, tex): Act => {
     const move = MOVES[w]({ ctx, d, A, tex, life: cutLife(ctx.PIXI, sheet), home: cutHome(ctx.PIXI, tex(A.home)), bits: makeBodyKit(ctx.PIXI, tex(A.pip)).sprite })
     let go = 0, n = 0, k = 0, last = 0

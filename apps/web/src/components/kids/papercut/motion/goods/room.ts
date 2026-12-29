@@ -8,13 +8,14 @@ export const ROOM_W = 1500, ROOM_H = 900
 export type SpotId = string
 /** 굿즈 → 자리 이름(s<단>-<칸> · w<벽>) */
 export type Shelf = Readonly<Record<string, SpotId>>
-export type RoomSpot = { id: SpotId; x: number; /** 발이 닿는 높이(벽은 그림의 가운데) */ y: number; wall: boolean }
-/** 배가 자라면 선반이 는다: 두 단 여섯 칸 → 세 단 여섯 칸 → 세 단 일곱 칸 */
-export const SHELVES: Readonly<Record<Group, { ys: readonly number[]; cols: number; x0: number; x1: number }>> = { 1: { ys: [378, 560], cols: 6, x0: 540, x1: 1380 }, 2: { ys: [340, 494, 648], cols: 6, x0: 540, x1: 1380 }, 3: { ys: [340, 494, 648], cols: 7, x0: 512, x1: 1462 } }
-export function spotsIn(tier: Group): readonly RoomSpot[] {
-  const S = SHELVES[tier], step = (S.x1 - S.x0) / S.cols, wall = [0, 1, 2].map(i => ({ id: `w${i}`, x: 660 + i * 300, y: 118, wall: true }))
-  return [...S.ys.flatMap((y, r) => Array.from({ length: S.cols }, (_, c) => ({ id: `s${r}-${c}`, x: S.x0 + step * (c + 0.5), y, wall: false }))), ...wall]
+export type RoomSpot = { id: SpotId; x: number; /** 발이 닿는 높이(벽은 그림의 가운데) */ y: number; wall: boolean; /** 그 칸에 들어가는 가장 큰 키 */ cap: number }
+/** 배가 자라면 방이 바뀐다: 널 셋에 두 줄을 더 단 작은 방 → 긴 선반 세 단 → 네 단. 선반은 방 그림에 그려져 있고, 여기 적은 y 가 그 윗면이다. extra 는 방 그림에 없어서 얹는 널 */
+export const ROOMS: Readonly<Record<Group, { rows: readonly { y: number; x0: number; x1: number; n: number; cap: number; extra?: true }[]; walls: readonly (readonly [x: number, y: number])[]; hero: number; /** 바구니의 왼쪽 */ basket: number; sun: readonly [x: number, y: number] }>> = {
+  1: { rows: [{ y: 188, x0: 126, x1: 498, n: 3, cap: 118 }, { y: 308, x0: 126, x1: 498, n: 3, cap: 104 }, { y: 432, x0: 126, x1: 498, n: 3, cap: 108 }, { y: 344, x0: 580, x1: 1070, n: 4, cap: 130, extra: true }, { y: 508, x0: 580, x1: 1070, n: 4, cap: 142, extra: true }], walls: [[655, 122], [825, 122], [995, 122]], hero: 1275, basket: 130, sun: [1320, 253] },
+  2: { rows: [{ y: 236, x0: 388, x1: 1114, n: 6, cap: 130 }, { y: 350, x0: 388, x1: 1114, n: 6, cap: 100 }, { y: 466, x0: 388, x1: 1114, n: 6, cap: 102 }], walls: [[560, 530], [750, 530], [940, 530]], hero: 190, basket: 490, sun: [1272, 321] },
+  3: { rows: [{ y: 217, x0: 146, x1: 1354, n: 10, cap: 128 }, { y: 313, x0: 146, x1: 1354, n: 10, cap: 84 }, { y: 407, x0: 330, x1: 1354, n: 9, cap: 84 }, { y: 497, x0: 840, x1: 1354, n: 5, cap: 80 }], walls: [[440, 500], [600, 500], [760, 500]], hero: 190, basket: 490, sun: [750, 90] },
 }
+export const spotsIn = (tier: Group): readonly RoomSpot[] => { const R = ROOMS[tier]; return [...R.rows.flatMap((r, i) => Array.from({ length: r.n }, (_, c) => ({ id: `s${i}-${c}`, x: r.x0 + ((r.x1 - r.x0) / r.n) * (c + 0.5), y: r.y, wall: false, cap: r.cap }))), ...R.walls.map(([x, y], i) => ({ id: `w${i}`, x, y, wall: true, cap: tier === 1 ? 172 : tier === 2 ? 112 : 150 }))] }
 export const fits = (id: string, s: RoomSpot): boolean => (goodOf(id)?.kind === 'poster') === s.wall
 /** 가진 것과 지금의 선반에 맞게 고른다: 모르는 것 · 없어진 자리 · 겹친 자리는 바구니로 돌아간다. 몸에 단 것도 선반에서 빠진다 */
 export function settle(at: Shelf, owned: readonly string[], tier: Group, worn: Outfit = { bag: [] }): Shelf {

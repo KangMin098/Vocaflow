@@ -12,33 +12,34 @@ import type { SceneContext, SceneHandle } from '../PixiStage'
 import { keepVolume } from '../principles'
 import { goodOf, bigUrl, goodUrl, setOutfit, spinUrl, SPINS, toggleWear, type Good, type Outfit } from '../rig/goods'
 import { pipRig } from '../rig/pip-rig'
-import { faceOf, inBasket, nearestSpot, put, ROOM_H, ROOM_W, settle, SHELVES, spotsIn, type Shelf } from './room'
+import { faceOf, inBasket, nearestSpot, put, ROOM_H, ROOM_W, ROOMS, settle, spotsIn, type Shelf } from './room'
 
-const ROOM = '/kids/papercut/anime/room/', LIGHT = '/kids/papercut/world/light.webp', SHOW = { x: 750, y: 470, h: 470 }, HERO = { x: 250, y: 838, h: 430 }
+const ROOM = '/kids/papercut/anime/room/', LIGHT = '/kids/papercut/world/light.webp', SHOW = { x: 750, y: 470, h: 470 }
 /** 갈래마다 선반 위의 키 */
 const TALL: Partial<Record<Good['kind'], number>> = { sticker: 96, badge: 84, keyring: 108, stand: 128, doll: 122, poster: 172, figure: 140, scene: 146, hat: 88, scarf: 80 }
 export type CabinInput = { tier: Group; who?: Who; owned: readonly string[]; at: Shelf; outfit: Outfit; listening?: () => boolean; onRoom?: (at: Shelf) => void; onOutfit?: (o: Outfit) => void; onSay?: (g: Good) => void; onSound?: (n: 'lift' | 'tap' | 'chime') => void }
 export type CabinHandle = SceneHandle & { down: (x: number, y: number) => void; move: (x: number, y: number) => void; up: () => void; /** 이름으로 꺼내 보기(자판 · 화면 읽기) */ show: (id: string | null) => void; shown: () => string | null; state: () => { at: Shelf; outfit: Outfit } }
-type Bit = { id: string; good: Good; box: Container; pic: Sprite; shade: Graphics; h: number; x: number; y: number; vx: number; vy: number; tx: number; ty: number; land: number; tilt: number; faces?: Texture[]; big?: Texture }
+type Bit = { id: string; good: Good; box: Container; pic: Sprite; shade: Graphics; h: number; x: number; y: number; vx: number; vy: number; tx: number; ty: number; land: number; /** 지금 키가 갈 곳: 선반 칸에 맞춘다 */ th: number; tilt: number; faces?: Texture[]; big?: Texture }
 
 export async function buildCabin({ PIXI, root, size, reduced }: SceneContext, input: CabinInput): Promise<CabinHandle> {
-  const who = input.who ?? leadNow(), tier = input.tier, owned = input.owned.filter(g => goodOf(g)), urls = [`${ROOM}cabin.webp`, `${ROOM}shelf.webp`, `${ROOM}basket.webp`, LIGHT, BODY_SHEET, ...(artSheet(who) ? [artSheet(who)!] : [])]
+  const who = input.who ?? leadNow(), tier = input.tier, S = ROOMS[tier], HERO = { x: S.hero, y: 846, h: 430 }, owned = input.owned.filter(g => goodOf(g)), urls = [`${ROOM}cabin${tier}.webp`, `${ROOM}deco-shelf-wood.webp`, `${ROOM}basket.webp`, `${ROOM}deco-rug-round.webp`, LIGHT, BODY_SHEET, ...(artSheet(who) ? [artSheet(who)!] : [])]
   await PIXI.Assets.load(urls); const got = await Promise.allSettled(owned.map(g => PIXI.Assets.load<Texture>(goodUrl(g)))), have = owned.filter((_, i) => got[i].status === 'fulfilled'); urls.push(...have.map(goodUrl)); const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   let worn = input.outfit, at = settle(input.at, have, tier, worn); setOutfit(worn)
-  const world = new PIXI.Container(), things = new PIXI.Container(), glow = new PIXI.Sprite(tex(LIGHT)), dim = new PIXI.Graphics().rect(-1500, -900, 4500, 2700).fill(0x2b1a2e), halo = new PIXI.Sprite(tex(LIGHT)), front = new PIXI.Container(); root.addChild(world); const below = new PIXI.Sprite(tex(urls[0])); below.scale.y = -1; below.y = ROOM_H * 2 - 1; world.addChild(new PIXI.Graphics().rect(-400, -900, 2300, 902).fill(0x5a3322), below, new PIXI.Sprite(tex(urls[0])))
-  const sun = new PIXI.Sprite(tex(LIGHT)); sun.anchor.set(0.5); sun.blendMode = 'add'; sun.tint = 0xffc27a; sun.position.set(270, 240); sun.width = sun.height = 760; world.addChild(sun)
-  const S = SHELVES[tier]; for (const y of S.ys) { const s = new PIXI.Sprite(tex(urls[1])); s.width = S.x1 - S.x0 + 24; s.position.set(S.x0 - 12, y - 6); world.addChild(s) }
+  const world = new PIXI.Container(), things = new PIXI.Container(), glow = new PIXI.Sprite(tex(LIGHT)), dim = new PIXI.Graphics().rect(-1500, -900, 4500, 2700).fill(0x2b1a2e), halo = new PIXI.Sprite(tex(LIGHT)), front = new PIXI.Container(); root.addChild(world); const below = new PIXI.Sprite(tex(urls[0])), wall = new PIXI.Sprite(tex(urls[0])), z0 = ROOM_W / wall.texture.width; wall.scale.set(z0); below.scale.set(z0, -z0); below.y = ROOM_H * 2 - 1; world.addChild(new PIXI.Graphics().rect(-400, -900, 2300, 902).fill([0x6b3a26, 0x5a2f20, 0x6d4468][tier - 1]), below, wall)
+  const sun = new PIXI.Sprite(tex(LIGHT)); sun.anchor.set(0.5); sun.blendMode = 'add'; sun.tint = 0xffc27a; sun.position.set(S.sun[0], S.sun[1]); sun.width = sun.height = 760; world.addChild(sun)
+  for (const r of S.rows) if (r.extra) { const s = new PIXI.Sprite(tex(urls[1])); s.width = r.x1 - r.x0 + 30; s.scale.y = s.scale.x * 0.8; s.position.set(r.x0 - 15, r.y - 7); world.addChild(s) }
+  const rug = new PIXI.Sprite(tex(urls[3])); rug.anchor.set(0.5); rug.width = 340; rug.height = 104; rug.position.set(HERO.x, HERO.y + 2); world.addChild(rug)
   const foot = new PIXI.Graphics().ellipse(0, 0, 96, 15).fill({ color: 0x3b2030, alpha: 0.3 }); foot.position.set(HERO.x, HERO.y); const P = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, tex(BODY_SHEET)).sprite, HERO.h, who), k0 = HERO.h / BODY_RIG.height
-  glow.anchor.set(0.5); glow.blendMode = 'add'; glow.tint = 0xffe08a; glow.alpha = 0; things.sortableChildren = true; const basket = new PIXI.Sprite(tex(urls[2])); basket.position.set(490, 778); basket.width = 940; basket.zIndex = 820; things.addChild(basket)
+  glow.anchor.set(0.5); glow.blendMode = 'add'; glow.tint = 0xffe08a; glow.alpha = 0; things.sortableChildren = true; const basket = new PIXI.Sprite(tex(urls[2])); basket.position.set(S.basket, 778); basket.width = 940; basket.zIndex = 820; things.addChild(basket)
   halo.anchor.set(0.5); halo.blendMode = 'add'; halo.tint = 0xffd890; halo.position.set(SHOW.x, SHOW.y - 40); halo.width = halo.height = 1000; dim.alpha = halo.alpha = 0; world.addChild(glow, foot, P.view, things, dim, halo, front)
-  const bits: Bit[] = have.map(id => { const good = goodOf(id)!, box = new PIXI.Container(), pic = new PIXI.Sprite(tex(goodUrl(id))), h = TALL[good.kind] ?? 100, shade = new PIXI.Graphics().ellipse(0, 0, h * 0.34, 6).fill({ color: 0x3b2030, alpha: 0.32 }); pic.anchor.set(0.5, good.kind === 'poster' ? 0.5 : 1); box.addChild(shade, pic); shade.visible = good.kind !== 'poster'; things.addChild(box); return { id, good, box, pic, shade, h, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, land: 1, tilt: 0 } })
+  const bits: Bit[] = have.map(id => { const good = goodOf(id)!, box = new PIXI.Container(), pic = new PIXI.Sprite(tex(goodUrl(id))), h = TALL[good.kind] ?? 100, shade = new PIXI.Graphics().ellipse(0, 0, h * 0.34, 6).fill({ color: 0x3b2030, alpha: 0.32 }); pic.anchor.set(0.5, good.kind === 'poster' ? 0.5 : 1); box.addChild(shade, pic); shade.visible = good.kind !== 'poster' || tier > 1 /* 큰 배에서는 벽에 기대 세운다 */; things.addChild(box); return { id, good, box, pic, shade, h, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, land: 1, th: h, tilt: 0 } })
   const of = (id: string) => bits.find(b => b.id === id), isWorn = (id: string) => worn.hat === id || worn.scarf === id || worn.bag.includes(id)
   const spots = new Map(spotsIn(tier).map(q => [q.id, q])), spotOf = (s: string) => spots.get(s) ?? null
   /** 저마다 제자리 */
   const seat = (snap = false) => {
     const tray = inBasket(have, at, worn), step = Math.min(112, 840 / Math.max(1, tray.length)); for (const b of bits) {
-      const p = at[b.id] ? spotOf(at[b.id]) : null, i = tray.indexOf(b.id); b.box.visible = !!p || i >= 0; if (p) { b.tx = p.x; b.ty = p.y } else if (i >= 0) { b.tx = 960 + (i - (tray.length - 1) / 2) * step; b.ty = b.good.kind === 'poster' ? 776 : 836 }
-      b.box.zIndex = p ? 100 + p.y : 815; if (snap) { b.x = b.tx; b.y = b.ty }
+      const p = at[b.id] ? spotOf(at[b.id]) : null, i = tray.indexOf(b.id); b.box.visible = !!p || i >= 0; b.th = p ? Math.min(TALL[b.good.kind] ?? 100, p.cap) : TALL[b.good.kind] ?? 100; if (p) { b.tx = p.x; b.ty = p.y } else if (i >= 0) { b.tx = S.basket + 470 + (i - (tray.length - 1) / 2) * step; b.ty = b.good.kind === 'poster' ? 776 : 836 }
+      b.box.zIndex = p ? 100 + p.y : 815; if (snap) { b.x = b.tx; b.y = b.ty; b.h = b.th }
     }
   }
   seat(true)
@@ -58,15 +59,16 @@ export async function buildCabin({ PIXI, root, size, reduced }: SceneContext, in
     let q: { x: number; y: number; sx?: number; sy?: number }; P.reset(); P.act(null); if (mood) { mood.k += dt / (mood.kind === 'glad' ? 1.3 : 1.4); q = reduced ? rest(P, t, true) : mood.kind === 'glad' ? react(P, 'right', clamp(mood.k), t) : hello(P, clamp(mood.k), t); if (mood.k >= 1) mood = null } else { q = rest(P, t, reduced); P.face(held ? 'happy' : 'smile'); if (held && !reduced) { P.turn(0.8); if (wears(held.b)) P.act('curious') } }
     P.view.position.set(HERO.x + q.x * k0, HERO.y + q.y * k0); P.view.scale.set(k0 * (q.sx ?? 1), k0 * (q.sy ?? 1)); sun.alpha = 0.32 + 0.05 * Math.sin(t * 0.7) * calm
     // 놓을 자리의 빛
-    let aim: { x: number; y: number; r: number } | null = null; if (held && held.far > 10) { if (wears(held.b) && onHero(held.x, held.y)) aim = { x: HERO.x, y: HERO.y - HERO.h * 0.5, r: 300 }; else { const s = nearestSpot(held.b.id, held.x, held.y, tier); if (s) aim = { x: s.x, y: s.wall ? s.y : s.y - 44, r: 120 } } }
+    let aim: { x: number; y: number; r: number } | null = null; if (held && held.far > 10) { if (wears(held.b) && onHero(held.x, held.y)) aim = { x: HERO.x, y: HERO.y - HERO.h * 0.5, r: 300 }; else { const s = nearestSpot(held.b.id, held.x, held.y, tier); if (s) aim = { x: s.x, y: s.wall ? s.y : s.y - 44, r: 110 } } }
     if (aim) { glow.position.set(aim.x, aim.y); glow.width = glow.height = aim.r * 2 * (1 + 0.05 * Math.sin(t * 5)) } glow.alpha += ((aim ? 0.75 : 0) - glow.alpha) * Math.min(1, dt * 12)
     for (const b of bits) {
       if (show?.b === b || leaving?.b === b) continue; const mine = held?.b === b
       if (mine) { const nx = held!.x + held!.ox, ny = held!.y + held!.oy; b.tilt += (Math.max(-0.35, Math.min(0.35, (nx - b.x) * 0.012)) - b.tilt) * Math.min(1, dt * 14); b.x += (nx - b.x) * Math.min(1, dt * 26); b.y += (ny - b.y) * Math.min(1, dt * 26); b.land = 0 }
       else if (reduced) { b.x = b.tx; b.y = b.ty; b.tilt = 0; b.land = 1 }
       else { const far = Math.hypot(b.tx - b.x, b.ty - b.y); if (far > 0.5) { const s = Math.min(1, dt * 13); b.x += (b.tx - b.x) * s; b.y += (b.ty - b.y) * s; if (far > 8) b.land = 0 } else { b.x = b.tx; b.y = b.ty } if (far < 8 && b.land < 1) b.land = Math.min(1, b.land + dt / 0.42); b.tilt += -b.tilt * Math.min(1, dt * 9) }
-      const s = b.h / b.pic.texture.height, v = b.land > 0 && b.land < 1 ? keepVolume(1 - 0.16 * Math.sin(b.land * Math.PI * 2.4) * (1 - b.land)) : { sx: 1, sy: 1 }, up = mine ? 1.16 : 1; b.pic.y = 0
-      b.box.position.set(b.x, b.y); b.pic.rotation = b.tilt; b.pic.scale.set(s * v.sx * up, s * v.sy * up); b.shade.alpha = mine ? 0 : 1; if (b.good.kind === 'keyring' && !mine && !reduced) b.pic.rotation = b.tilt + Math.sin(t * 1.3 + b.tx) * 0.02 * calm
+      b.h += ((mine ? TALL[b.good.kind] ?? 100 : b.th) - b.h) * (reduced ? 1 : Math.min(1, dt * 12)); const s = b.h / b.pic.texture.height, v = b.land > 0 && b.land < 1 ? keepVolume(1 - 0.16 * Math.sin(b.land * Math.PI * 2.4) * (1 - b.land)) : { sx: 1, sy: 1 }, up = mine ? 1.16 : 1; b.pic.y = 0
+      const bounce = !reduced && !mine && b.land > 0 && b.land < 1 ? 12 * Math.sin(Math.PI * b.land) * (1 - b.land) : 0
+      b.box.position.set(b.x, b.y - bounce); b.pic.rotation = b.tilt; b.pic.scale.set(s * v.sx * up, s * v.sy * up); b.shade.alpha = mine ? 0 : 1; if (b.good.kind === 'poster') b.shade.y = b.h / 2 - 2; if (b.good.kind === 'keyring' && !mine && !reduced) b.pic.rotation = b.tilt + Math.sin(t * 1.3 + b.tx) * 0.02 * calm
     }
     // 앞으로 나온 하나
     const on = show, b = on?.b ?? leaving?.b; if (on) on.at = Math.min(1, on.at + dt / (reduced ? 0.01 : 0.34)); else if (leaving) leaving.k = Math.min(1, leaving.k + dt / (reduced ? 0.01 : 0.28))
@@ -74,7 +76,11 @@ export async function buildCabin({ PIXI, root, size, reduced }: SceneContext, in
     if (b) {
       const H = Math.min(SHOW.h, (900 / b.pic.texture.width) * b.pic.texture.height), wall = b.good.kind === 'poster', sy = SHOW.y + (wall ? 0 : H / 2); let hop = 0, turn = 0, v = { sx: 1, sy: 1 }, lean = 0
       if (on) { if (on.at >= 1 && on.act < 1) on.act = Math.min(1, on.act + dt / 1.15); const a = on.act; if (a > 0 && a < 1 && !reduced) { if (a < 0.18) v = keepVolume(1 - 0.13 * Math.sin((a / 0.18) * Math.PI * 0.5)); else if (a < 0.62) { const w = (a - 0.18) / 0.44; hop = 96 * Math.sin(Math.PI * w); v = keepVolume(1 + 0.07 * Math.cos(Math.PI * w)); lean = 0.1 * Math.sin(Math.PI * 2 * w) } else { const w = (a - 0.62) / 0.38; v = keepVolume(1 - 0.13 * Math.sin(w * Math.PI * 2.5) * (1 - w)) } }
-        if (on.grab === null && !reduced) { on.turn += on.spin * dt; on.spin *= Math.exp(-dt * 2.4); if (Math.abs(on.spin) < 0.5) { const full = Math.round(on.turn / (Math.PI * 2)) * Math.PI * 2; on.turn += (full - on.turn) * Math.min(1, dt * 5) } } turn = on.turn }
+        if (on.grab === null && !reduced) { on.turn += on.spin * dt; on.spin *= Math.exp(-dt * 2.4); if (Math.abs(on.spin) < 0.5) { const full = Math.round(on.turn / (Math.PI * 2)) * Math.PI * 2; on.turn += (full - on.turn) * Math.min(1, dt * 5) } } turn = on.turn
+        if (b.faces && !reduced && on.grab === null && on.far === 0 && on.act < 1) {
+          turn += Math.PI * 2 * ease(Math.max(0, (on.act - .24) / .76))
+        }
+      }
       const s = b.h / goodTex(b).height, S1 = H / goodTex(b).height, z = s + (S1 - s) * u; b.box.position.set(b.tx + (SHOW.x - b.tx) * u, b.ty + (sy - b.ty) * u - hop - 60 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0)); b.shade.alpha = 0; b.pic.rotation = lean
       const cell = b.faces && Math.abs(turn) > 0.02 ? faceOf(turn) : -1, spun = cell >= 0 ? (goodTex(b).height / b.faces![cell].height) * 1.06 : 1; b.pic.texture = cell >= 0 ? b.faces![cell] : goodTex(b); const c = Math.cos(turn), flat = cell >= 0 ? 1 : (c < 0 ? -1 : 1) * Math.max(0.07, Math.abs(c)); b.pic.scale.set(z * v.sx * flat * spun, z * v.sy * spun); b.pic.tint = cell < 0 && c < 0 ? 0xd9c3b4 : 0xffffff
       if (leaving && leaving.k >= 1) { drop(b); b.x = b.tx; b.y = b.ty; b.land = 0.001; b.tilt = 0; things.addChild(b.box); leaving = null }

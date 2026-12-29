@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/life/do-scene.ts
 // 동작 낱말 — 관절 핍이 직접 한다. run: 나무와 덤불이 뒤로 휙휙 지나간다. sit: 걸상에 한 번, 바닥에 한 번 앉는다(자리가 달라도 같은 sit). eat: 사과가 세 입에 속만 남는다.
+import { inked } from '../world/ground'
 import type { Container } from 'pixi.js'
 import { makeBodyKit } from '../body/parts'
 import { EASE } from '../castle/tweens'
@@ -13,7 +14,7 @@ export type DoAssets = { pip: string; life: string; home: string; room: string; 
 const GROUND = 650, lerp = (a: number, b: number, k: number) => a + (b - a) * k, arc = (k: number) => Math.sin(Math.PI * k)
 
 export function buildDoScene(ctx: SceneContext, io: ShellIO, input: { assets: DoAssets; word: DoWord }): Promise<ShellHandle> {
-  const A = input.assets, w = input.word
+  const A = inked(input.assets), w = input.word
   const back = w === 'run' ? { kind: 'field' as const, sky: A.sky, field: A.field } : { kind: 'room' as const, url: A.room }
   return stageAct(ctx, io, { back, pip: A.pip, sheet: A.life, height: w === 'eat' ? 500 : 400, plays: LIFE_SEQUENCES, more: w === 'run' ? [A.home] : [] }, (d, sheet, tex) => {
     const cut = cutLife(ctx.PIXI, sheet)
@@ -59,15 +60,17 @@ function runAct(ctx: SceneContext, d: Desk, cut: Cut, homeSheet: Parameters<type
 }
 
 function sitAct(ctx: SceneContext, d: Desk, cut: Cut): Act {
-  const SEAT = { x: 480, y: GROUND - 150 * 1.1 }, FLOOR = { x: 880, y: GROUND }, stool = cut('stool', 0.5, 1), own = shade(ctx, 88), foot = shade(ctx, 122); stool.scale.set(stool.scale.x * 1.1); stool.position.set(SEAT.x, GROUND); foot.position.set(SEAT.x, GROUND + 2); d.world.addChild(foot, own, stool, d.pip.view)
+  const SEAT = { x: 330, y: GROUND - 150 * 1.1 }, FLOOR = { x: 880, y: GROUND }, stool = cut('stool', 0.5, 1), own = shade(ctx, 88), foot = shade(ctx, 122); stool.scale.set(stool.scale.x * 1.1); stool.position.set(SEAT.x, GROUND); foot.position.set(SEAT.x, GROUND + 2); d.world.addChild(foot, own, stool, d.pip.view)
   /** 엉덩이 높이(조립 판 기준, 장면 단위): 앉으면 이만큼 내려간다 */
   const HIP = (1760 - 1430) * 400 / 1608, deep = () => HIP + ((d.pip.seat() - 290) * 400) / 1770 // 다리가 자란 만큼 더 내려간다
-  let from = { x: 200, y: GROUND }, to = from, walk = 1, fold = 0, dangle = 0, swing = 0
+  let from = { x: 118, y: GROUND }, to = from, walk = 1, fold = 0, dangle = 0, swing = 0
   return {
     draw() {
-      const t = d.clock(), P = d.pip, J = (n: string) => P.joint(n), x = lerp(from.x, to.x, walk), y = lerp(from.y, to.y, walk); d.breathe(0)
+      const t = d.clock(), P = d.pip, J = (n: string) => P.joint(n), fly = Math.max(0, (walk - 0.22) / 0.78), x = lerp(from.x, to.x, fly), y = lerp(from.y, to.y, fly), treads = !!P.treads?.(); d.breathe(0)
+      // 뛰기 전에 땅에서 먼저 웅크린다. 내려올 때는 낮게 뛰어 낱말 판에 얼굴이 가리지 않는다
+      P.act(walk > 0 && walk < 0.22 ? 'prepare' : fly > 0 && fly < 0.98 ? 'air' : fold > 0.45 ? 'sit' : walk < 1 ? 'land' : null); const tall = to === SEAT ? 96 : from.y < GROUND ? 26 : 54
       // 앉은 만큼: 허벅지가 앞으로 나와 짧아 보이고, 걸상에서는 종아리가 늘어지고 바닥에서는 두 발이 앞으로 벌어진다
-      const low = (to === FLOOR ? deep() - 26 : deep() - 14) * fold; P.view.position.set(x, y + low - 120 * arc(walk)); own.position.set(x, GROUND + 2); own.alpha = to === SEAT && walk > 0.5 ? 0 : 1; own.scale.set(1 + 0.3 * fold)
+      const low = treads ? (to === FLOOR ? -16 : from === SEAT ? 0 : 20) * fold : (to === FLOOR ? deep() - 26 : deep() - 14) * fold; if (treads) P.view.label = 'seated' /* 앉은 그림의 바닥을 그대로 쓴다 */; P.view.position.set(x, y + low - tall * arc(fly)); own.position.set(x, GROUND + 2); own.alpha = to === SEAT && fly > 0.5 ? 0 : 1; own.scale.set(1 + 0.3 * fold)
       for (const [s, dd] of [['l', 1], ['r', -1]] as const) {
         J(`leg-upper-${s}`).zIndex = fold > 0.3 ? 40 : 1; J(`leg-upper-${s}`).scale.y = 1 - (dangle > 0 ? 0.55 : 0.1) * fold
         if (dangle > 0) { J(`leg-lower-${s}`).scale.y = (1 + 0.45 * fold) / (1 - 0.55 * fold); J(`leg-lower-${s}`).rotation = swing * (d.still ? 0 : 0.28 * Math.sin(t * 5 + (dd > 0 ? 0 : Math.PI))) }
@@ -75,12 +78,12 @@ function sitAct(ctx: SceneContext, d: Desk, cut: Cut): Act {
         // 두 손은 무릎에
         P.front(`arm-upper-${s}`, fold > 0.3); if (fold > 0) P.reach(s, lerp(s === 'l' ? 714 : 1214, dangle > 0 ? (s === 'l' ? 806 : 1122) : s === 'l' ? 876 : 1054, fold), lerp(1345, dangle > 0 ? 1452 : 1400, fold), dd > 0 ? -1 : 1)
       }
-      if (arc(walk) > 0.2) P.mouth('mouthOpen')
+      if (arc(fly) > 0.2) P.mouth('mouthOpen')
     },
     perform(move, n, instant) {
-      const hopTo = (p: { x: number; y: number }, stoop: boolean) => { from = { x: lerp(from.x, to.x, walk), y: lerp(from.y, to.y, walk) }; to = p; walk = 0; d.over(instant, 0.5, k => { walk = k }, EASE.inOut); if (stoop) { dangle = p === SEAT ? 1 : 0; d.over(instant, 0.22, k => { fold = k }, EASE.out, instant ? 0 : 0.36) } }
+      const hopTo = (p: { x: number; y: number }, stoop: boolean) => { from = to; to = p; walk = 0; d.over(instant, 0.62, k => { walk = k }, EASE.inOut); if (stoop) { dangle = p === SEAT ? 1 : 0; d.over(instant, 0.22, k => { fold = k }, EASE.out, instant ? 0 : 0.46) } }
       if (move === 'pip.sit') hopTo(n === 1 ? SEAT : FLOOR, true)
-      else if (move === 'pip.stand') { d.over(instant, 0.2, k => { fold = 1 - k }); hopTo({ x: 700, y: GROUND }, false) }
+      else if (move === 'pip.stand') { d.over(instant, 0.2, k => { fold = 1 - k }); hopTo({ x: 575, y: GROUND }, false) }
       else if (move === 'pip.swing') d.over(instant, 0.3, k => { swing = k })
     },
   }

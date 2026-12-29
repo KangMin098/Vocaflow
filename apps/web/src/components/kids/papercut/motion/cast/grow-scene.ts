@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/papercut/motion/cast/grow-scene.ts
 // 주인공이 자라는 장면(섬 3 · 5 마침). 누구를 다시 고르지 않는다: 같은 아이가 한 모습 자란다.
-//   두 손을 내려다본다(예비) → 배운 말의 빛 띠가 발에서 머리로 감아 오르고, 띠가 지나간 자리부터 새 모습이다 → 쭉 펴며 내려앉는다(넘침 · 뒤따름) → 저를 보고, 아이를 보고 웃는다.
+// 새 그림: 빛조각이 가슴으로 모이고(light-gather) 발뒤꿈치에서 자람의 빛이 솟고(growth) 큰 반짝임이 가슴을 덮는 한 순간에 모습이 바뀐다(spark-large). 몸을 가로지르는 금이 없다.
+//   (층 그림이 없던 때의 길) 두 손을 내려다본다(예비) → 배운 말의 빛 띠가 발에서 머리로 감아 오르고, 띠가 지나간 자리부터 새 모습이다 → 쭉 펴며 내려앉는다(넘침 · 뒤따름) → 저를 보고, 아이를 보고 웃는다.
 // 번쩍이는 흰 그림자로 바꾸지 않는다. 잃는 것도 값도 없다. 길이는 앞의 만남 장면과 같다.
 import type { Graphics } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
@@ -12,6 +13,7 @@ import { ease, hello, moveReach, rest } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { animeNow, lightPlace } from '../world/anime'
 import { arrive, keepVolume } from '../principles'
+import { fx, fxUrl } from '../rig/fx'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import { FLOOR, momentStage, speaking, type Backdrop, type Talk } from './moment-stage'
 import type { Texture } from 'pixi.js'
@@ -19,7 +21,7 @@ import type { Texture } from 'pixi.js'
 /** 자라는 동안(ms). 만남 장면의 MEET_MS 와 같다 */
 export const GROW_MS = 2400
 /** 자란 만큼 키도 커 보인다 */
-const GREW = 1.14, HIGH = 430, X = 640
+const GREW = 1.14, HIGH = 430, X = 640, /** 새 그림이 모습을 바꾸는 순간. 큰 반짝임이 가장 클 때다 */ SWAP = 0.5
 const c01 = (v: number) => Math.min(1, Math.max(0, v))
 /** k 0→1: 띠가 오른 높이(0 발 · 1 머리 위) · 앞 모습의 웅크림 · 새 모습의 펴짐. 순수한 셈 */
 export function growing(k: number): { rise: number; gaze: number; press: number; spread: number; glow: number; own: number } {
@@ -28,10 +30,10 @@ export function growing(k: number): { rise: number; gaze: number; press: number;
 export type GrowHandle = SceneHandle & { hit: HitBox; enter: (sound: (n: string) => void) => Promise<void>; /** 누르면 다시 인사한다 */ poke: (sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void; tell: (t: Talk | null) => void }
 
 export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: Who; backdrop?: Backdrop; onFit: (f: Fit) => void }): Promise<GrowHandle> {
-  const { PIXI, reduced } = ctx, tw = new Tweens(reduced), urls = [BODY_SHEET, ...[input.from, input.to].flatMap(w => artSheet(w) ?? [])]; await PIXI.Assets.load(urls)
-  const S = await momentStage(ctx, groupOf(input.to), input.onFit, input.backdrop, animeNow(input.from) && animeNow(input.to) ? lightPlace(groupOf(input.to) === 2 ? 3 : 5) : undefined), kit = makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)), k = HIGH / BODY_RIG.height, box = new PIXI.Container(); box.position.set(X, FLOOR); S.world.addChild(box)
+  const { PIXI, reduced } = ctx, tw = new Tweens(reduced), anime = animeNow(input.from) && animeNow(input.to), urls = [BODY_SHEET, ...(anime && !reduced ? (['light-gather', 'growth', 'spark-large'] as const).map(fxUrl) : []), ...[input.from, input.to].flatMap(w => artSheet(w) ?? [])]; await PIXI.Assets.load(urls)
+  const S = await momentStage(ctx, groupOf(input.to), input.onFit, input.backdrop, anime ? lightPlace(groupOf(input.to) === 2 ? 3 : 5) : undefined), kit = makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)), k = HIGH / BODY_RIG.height, box = new PIXI.Container(); box.position.set(X, FLOOR); S.world.addChild(box)
   const rig = (w: Who) => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, HIGH, w), hold = new PIXI.Container(), cut = new PIXI.Graphics(); hold.addChild(R.view); box.addChild(hold, cut); return { R, hold, cut } }
-  const shade = S.shade(HIGH); box.addChild(shade); const behind = new PIXI.Graphics(); box.addChild(behind); const old = rig(input.from), now = rig(input.to), front = new PIXI.Graphics(); box.addChild(front)
+  const shade = S.shade(HIGH); box.addChild(shade); const behind = new PIXI.Graphics(), up = fx(PIXI, 'growth', 900), gather = fx(PIXI, 'light-gather', 620); gather.view.y = -HIGH * 0.36; box.addChild(behind, up.view, gather.view); const old = rig(input.from), now = rig(input.to), front = new PIXI.Graphics(), veil = fx(PIXI, 'growth', 760), star = fx(PIXI, 'spark-large', 1080); box.addChild(front, veil.view, star.view); veil.view.alpha = 0.55; star.view.y = -HIGH * 0.5
   const COLORS = [0xffd45e, 0xff8fa3, 0x7fd3e6, 0xa7dd6a], r = seeded(31), motes = Array.from({ length: 26 }, (_, i) => ({ a: r() * 6.28, d: 150 + 170 * r(), h: r(), c: COLORS[i % 4], s: 4 + 7 * r(), v: 0.6 + r() }))
   const TOP = 560; let clock = 0, g = reduced ? 1 : 0, hi = -1, telling: Talk | null = null
   /** 감아 오르는 띠: 앞쪽과 뒤쪽을 나누어 그려 몸을 두른다 */
@@ -45,20 +47,24 @@ export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: 
   }
   const lookDown = (P: PipRig, on: number) => { if (on <= 0) return; if (on > 0.4) P.act('curious'); moveReach(P, 'l', 860, 1150, on, 1); moveReach(P, 'r', 1066, 1150, on, -1); for (const s of ['l', 'r'] as const) { P.front(`arm-upper-${s}`, true); P.openHand(s, on > 0.5) } P.joint('head').rotation += 0.05 * on; P.eyes(true, 0, 13 * on) }
   const draw = () => {
-    const G = growing(g), going = g > 0 && g < 1, showOld = !reduced && G.rise < 1, showNew = reduced || G.rise > 0; old.hold.visible = showOld; now.hold.visible = showNew
+    const G0 = growing(g), G = anime ? { ...G0, rise: g < SWAP ? 0 : 1 } : G0, going = g > 0 && g < 1, sec = going && anime ? (g * GROW_MS) / 1000 : -1; up.show(sec - 0.56); veil.show(sec - 0.56); gather.show(sec - 0.06); star.show(sec - (SWAP * GROW_MS) / 1000 + 0.45); const showOld = !reduced && G.rise < 1, showNew = reduced || G.rise > 0
+    // 별이 올라올 때 몸을 작게 접고 같은 발자리에서 다시 펼친다.
+    const tuck = anime && going && !reduced ? ease(c01((g - 0.36) / 0.14)) * (1 - ease(c01((g - 0.56) / 0.17))) : 0
+    old.hold.scale.set(1 - 0.17 * tuck); now.hold.scale.set(1 - 0.17 * tuck)
+    old.hold.alpha = now.hold.alpha = anime && going && !reduced ? ease(c01(Math.abs(g - SWAP) / 0.11)) : 1;  old.hold.visible = showOld; now.hold.visible = showNew
     if (showOld) { const o = rest(old.R, clock, reduced); lookDown(old.R, G.gaze); if (G.press > 0.05) { old.R.face('calm'); for (const s of ['l', 'r'] as const) { old.R.joint(`leg-upper-${s}`).rotation += (s === 'l' ? 1 : -1) * 0.14 * G.press; old.R.joint(`leg-lower-${s}`).rotation -= (s === 'l' ? 1 : -1) * 0.2 * G.press } } const v = keepVolume(1 - 0.09 * G.press + 0.05 * G.rise); old.R.view.position.set(o.x * k, (o.y + 26 * G.press) * k); old.R.view.scale.set(k * v.sx, k * v.sy) }
     if (showNew) {
       const P = now.R, o = hi >= 0 && hi < 1 ? hello(P, hi, clock) : { ...rest(P, clock, reduced), sx: 1, sy: 1 }
       if (going) { // 띠를 따라 두 팔이 활짝 열리고, 내려앉으며 가라앉는다. 그다음 제 손을 보고 아이를 본다
-        const lift = Math.sin(Math.PI * c01((g - 0.4) / 0.28)), land = Math.sin(Math.PI * c01((g - 0.68) / 0.12)), v = keepVolume(1 + 0.09 * lift - 0.1 * land); o.y -= 70 * lift - 26 * land; o.sx *= v.sx; o.sy *= v.sy
-        for (const [s, d] of [['l', 1], ['r', -1]] as const) { P.front(`arm-upper-${s}`, true); P.joint(`arm-upper-${s}`).rotation = d * 0.86 * G.spread; P.joint(`arm-lower-${s}`).rotation = d * (1.05 + 0.12 * Math.sin(clock * 9 + d)) * G.spread; if (G.spread > 0.4) P.openHand(s, true) } P.joint('head').rotation -= 0.05 * G.spread; if (G.rise < 1 || G.spread > 0.6) P.face('calm'); if (G.rise >= 0.6 && G.spread > 0.2 && g < 0.7) P.act('joy'); lookDown(P, G.own); if (G.own > 0.4) P.act('front'); if (g > 0.9) P.face('happy'); else if (G.own > 0.4) P.face('surprised')
+        const lift = Math.sin(Math.PI * c01((g - 0.4) / 0.28)), land = Math.sin(Math.PI * c01((g - 0.68) / 0.12)), v = keepVolume(1 + 0.09 * lift - 0.1 * land); o.y -= anime ? 0 : 70 * lift - 26 * land; o.sx *= v.sx; o.sy *= v.sy
+        for (const [s, d] of [['l', 1], ['r', -1]] as const) { P.front(`arm-upper-${s}`, true); P.joint(`arm-upper-${s}`).rotation = d * 0.86 * G.spread; P.joint(`arm-lower-${s}`).rotation = d * (1.05 + 0.12 * Math.sin(clock * 9 + d)) * G.spread; if (G.spread > 0.4) P.openHand(s, true) } P.joint('head').rotation -= 0.05 * G.spread; if (G.rise < 1 || G.spread > 0.6) P.face('calm'); if (anime && g >= SWAP && g < 0.72) P.act('joy'); else if (!anime && G.rise >= 0.6 && G.spread > 0.2 && g < 0.7) P.act('joy'); lookDown(P, G.own); if (G.own > 0.4) P.act('front'); if (g > 0.9) P.face('happy'); else if (G.own > 0.4) P.face('surprised')
       }
       if (telling && hi < 0) { const on = speaking(telling); P.mouth(on && Math.sin(telling.now() * 15) > -0.15 ? 'mouthOpen' : 'mouthSmile') }
       const big = going ? 1 + (GREW - 1) * arrive((g - 0.52) / 0.2) : GREW; P.view.position.set(o.x * k * big, o.y * k * big); P.view.scale.set(k * o.sx * big, k * o.sy * big); shade.scale.set(big)
     }
     // 띠가 지나간 아래는 새 모습, 위는 앞 모습
     const y = -G.rise * TOP; old.cut.clear(); now.cut.clear(); if (showOld && showNew) { old.cut.rect(-420, y - 900, 840, 900).fill(0xffffff); now.cut.rect(-420, y, 840, 900).fill(0xffffff); old.hold.mask = old.cut; now.hold.mask = now.cut } else { old.hold.mask = now.hold.mask = null }
-    old.cut.visible = now.cut.visible = showOld && showNew; ribbon(behind, true, G.rise, going ? G.glow : 0); ribbon(front, false, G.rise, going ? G.glow : 0)
+    old.cut.visible = now.cut.visible = showOld && showNew; if (!anime) { ribbon(behind, true, G.rise, going ? G.glow : 0); ribbon(front, false, G.rise, going ? G.glow : 0) }
   }
   draw()
   const greet = (s: number) => { if (reduced) return Promise.resolve(); hi = 0; return tw.run(s, v => { hi = v >= 1 ? -1 : v }, EASE.linear) }

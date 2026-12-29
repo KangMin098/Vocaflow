@@ -25,8 +25,8 @@ export const newBack = (name: 'valley' | 'theatre'): { backgroundImage: string }
 export const BUSH_ART = '/kids/papercut/anime/bg/bush.webp'
 /** 해와 등대 불의 자리(판의 화소). 거기서만 빛이 숨 쉰다 */
 export const GLOWS: Partial<Record<PlaceName, readonly { x: number; y: number; r: number; lamp?: boolean }[]>> = {
-  ship2: [{ x: 266, y: 205, r: 300 }], harbor: [{ x: 213, y: 360, r: 300 }], isl1: [{ x: 221, y: 278, r: 300 }], isl5: [{ x: 296, y: 716, r: 170 }, { x: 1794, y: 850, r: 150 }], isl6: [{ x: 1557, y: 600, r: 180 }],
-  lh1: [{ x: 1560, y: 236, r: 230, lamp: true }], lh2: [{ x: 217, y: 274, r: 280 }, { x: 1581, y: 150, r: 230, lamp: true }], lh3: [{ x: 1589, y: 200, r: 230, lamp: true }], lh4: [{ x: 217, y: 278, r: 280 }, { x: 1589, y: 262, r: 230, lamp: true }], lh5: [{ x: 1503, y: 172, r: 250, lamp: true }], lh6: [{ x: 1622, y: 123, r: 280, lamp: true }],
+  ship2: [{ x: 60, y: 20, r: 320 }], ship3: [{ x: 290, y: 650, r: 230 }], isl1: [{ x: 1690, y: 300, r: 300 }], isl2: [{ x: 245, y: 295, r: 260 }], isl5: [{ x: 1315, y: 640, r: 230 }, { x: 1750, y: 246, r: 130 }], isl6: [{ x: 1500, y: 580, r: 240 }],
+  lh1: [{ x: 1641, y: 246, r: 230, lamp: true }], lh2: [{ x: 1629, y: 152, r: 230, lamp: true }], lh3: [{ x: 1585, y: 168, r: 230, lamp: true }], lh4: [{ x: 1573, y: 260, r: 230, lamp: true }], lh5: [{ x: 1560, y: 245, r: 250, lamp: true }], lh6: [{ x: 1613, y: 217, r: 280, lamp: true }],
 }
 /** 섬을 마친 날 그 섬이 건네는 작은 것 */
 export const TOKENS = ['conch', 'blocktower', 'xylophone', 'windmill', 'station', 'papercastle'] as const

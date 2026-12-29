@@ -4,7 +4,7 @@
 // 여기에 오른 「누구」는 관절 조각 대신 그물 살(mesh-body)을 입는다. 장면 · 자세 · 관절 이름은 그대로다. 비어 있으면 앱은 지금과 같다.
 import type { Group, Who } from '../grow/cast'
 import type { StageData } from '../grow/stages'
-import { HERO_KITS, openKit } from './heroes'
+import { HERO_KITS, openKit, openPick } from './heroes'
 import type { PoseArt } from './pose-body'
 import shipped from './layered.json'
 
@@ -60,7 +60,10 @@ let kitsOn = typeof window === 'undefined' && typeof process !== 'undefined' && 
 export function setNewHeroes(on: boolean): boolean { if (kitsOn === on) return false; kitsOn = on; return true }
 export const newHeroesOn = (): boolean => kitsOn
 /** 이 「누구」의 층 그림. 없으면 null — 지금의 관절 조각으로 선다 */
-export const layeredOf = (w: Who): SkinArt | null => { const a = drawn.get(w); return a && (kitsOn || a !== kits.get(w)) ? a : null }
+export const layeredOf = (w: Who): SkinArt | null => { const a = (kitsOn && picking && light.get(w)) || drawn.get(w); return a && (kitsOn || a !== kits.get(w)) ? a : null }
+let picking = false; const light = new Map<Who, SkinArt>(Object.entries(HERO_KITS).flatMap(([kit, first]) => { const a = openPick(kit); return a ? [[first as Who, a] as [Who, SkinArt]] : [] }))
+/** 첫 고르기를 세우는 동안만: 네 아이가 가벼운 벌을 입는다. f 가 끝나면 도로 온 벌이다(기다리는 일을 안에 두지 않는다) */
+export function withPick<T>(f: () => T): T { picking = true; try { return f() } finally { picking = false } }
 /** 새 그림을 바꿔 끼운다(검사와 시험 화면). null 이면 도로 조각으로 */
 export function wearLayered(w: Who, art: SkinArt | null): void { if (art) drawn.set(w, art); else drawn.delete(w) }
 

@@ -9,7 +9,8 @@ import { sfx } from '@/lib/play-content/sfx'
 import { HeroFace, PlayTier } from '../play/PlayTier'
 import { TrainRound, type TrainAttempt, type TrainLesson } from './round'
 import '../../fonts/play-fonts.css'
-import { newBack } from '../world/anime'
+import { animeNow, newBack } from '../world/anime'
+import { gameUrl } from '../world/ground'
 import styles from './train.module.css'
 
 type Phase = 'start' | 'listen' | 'choose' | 'retry' | 'go' | 'done'
@@ -45,18 +46,19 @@ export function SentenceTrainGame({ lesson, onExit, onAttempt }: Props) {
     hold.current = undefined; setDrag(null); skipClick.current = h.moved
     if (h.moved && e.type === 'pointerup' && dy < -90) pick(h.i)
   }
+  const fresh = animeNow() || undefined, engine = fresh && { backgroundImage: `url(${gameUrl('/kids/papercut/rail/engine.webp')})` }, cars = fresh && { backgroundImage: `url(${gameUrl('/kids/papercut/train/cars.webp')})` }
   const pc = (v: number, of: number) => `${(v / of) * 100}%`
   return <main className={styles.game} lang="en" aria-label="Sentence train">
-    <div className={styles.stage} data-phase={phase} style={newBack('valley')}>
+    <div className={styles.stage} data-phase={phase} data-new={fresh} style={newBack('valley')}>
       <PlayTier place="valley" />
       {phase === 'start' && <span className={styles.sign}>Train</span>}
       <div className={styles.train} data-go={phase === 'go' || undefined}>
-        <span className={styles.engine} aria-hidden="true" /><HeroFace className={styles.driver} pose={phase === 'go' || phase === 'done' ? 'mouth-a' : wrong !== null ? 'think' : phase === 'listen' ? 'listen' : 'idle'} /><span className={styles.steam} aria-hidden="true"><i /><i /><i /></span>
+        <span className={styles.engine} style={engine} aria-hidden="true" /><HeroFace className={styles.driver} pose={phase === 'go' || phase === 'done' ? 'mouth-a' : wrong !== null ? 'think' : phase === 'listen' ? 'listen' : 'idle'} /><span className={styles.steam} aria-hidden="true"><i /><i /><i /></span>
       </div>
       {phase !== 'start' && phase !== 'done' && line.pieces.map((word, i) => {
         const on = i < linked, spot = on ? slotOf(i, n) : slotOf(line.shown.indexOf(i), n, TRAY), d = drag?.i === i ? drag : null, hue = line.shown.indexOf(i) % 6
         return <button key={`${at}-${i}`} type="button" className={styles.car} data-on={on || undefined} data-go={(on && phase === 'go') || undefined} data-wrong={wrong === i || undefined} data-hint={r?.hint === i || undefined} disabled={!r?.enabled(i)} ref={!on && line.shown.find(v => v >= linked && r?.enabled(v)) === i ? focus : undefined}
-          style={{ left: pc(spot.x + (d?.dx ?? 0), 1536), top: pc((on ? TRACK.y : TRAY.y) + (d?.dy ?? 0), 1024), width: pc(spot.w, 1536), transition: d ? 'none' : undefined, backgroundPosition: `${(hue % 3) * 50}% ${hue > 2 ? 100 : 0}%` }}
+          style={{ ...cars, left: pc(spot.x + (d?.dx ?? 0), 1536), top: pc((on ? TRACK.y : TRAY.y) + (d?.dy ?? 0), 1024), width: pc(spot.w, 1536), transition: d ? 'none' : undefined, backgroundPosition: `${(hue % 3) * 50}% ${hue > 2 ? 100 : 0}%` }}
           onPointerDown={e => down(e, i)} onPointerMove={e => move(e)} onPointerUp={e => move(e, true)} onPointerCancel={e => move(e, true)} onClick={e => { if (e.detail && skipClick.current) { skipClick.current = false; return } pick(i) }}><span data-long={word.length > 6 || undefined}>{word}</span></button>
       })}
       {(phase === 'start' || phase === 'done') && <button type="button" ref={focus} className={styles.go} onClick={() => (phase === 'start' ? begin(0) : onExit ? onExit() : begin(0))}>{phase === 'start' ? 'Play' : onExit ? 'Done' : 'Again'}{phase === 'start' && <ArrowRight aria-hidden="true" />}</button>}

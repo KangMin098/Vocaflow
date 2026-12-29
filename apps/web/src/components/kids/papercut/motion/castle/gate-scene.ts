@@ -3,6 +3,7 @@
 // 좌표는 1280×800 한 장. 화면 비율이 달라도 이 네모가 통째로 들어가고, 바깥은 하늘·물·둑이 이어진다.
 import type { Container, Sprite, Texture, TilingSprite } from 'pixi.js'
 import { animeNow, islandOfLevel } from '../world/anime'
+import { gameUrl } from '../world/ground'
 import { growthNow } from '../grow/growth'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { SceneContext, SceneHandle } from '../PixiStage'
@@ -60,7 +61,7 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
     const [valley, body, lid, stone, ...river] = await Promise.all([
       'valley', 'body', 'lid', 'masonry', 'river-1', 'river-2', 'river-3',
     ].map(name =>
-      PIXI.Assets.load<Texture>('/kids/papercut/quality-r56/' + name + '.webp')))
+      PIXI.Assets.load<Texture>(gameUrl('/kids/papercut/quality-r56/' + name + '.webp'))))
     if (stone.width === tex(A.atlas).width && stone.height === tex(A.atlas).height &&
         river.every((layer, i) => layer.width === 512 && layer.height === (i === 2 ? 312 : 90)) &&
         valley.width === 1500 && valley.height === 900 &&

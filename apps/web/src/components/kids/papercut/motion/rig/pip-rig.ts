@@ -77,7 +77,7 @@ export type PipRig = {
   /** 땅에 앉을 때 내려가는 만큼 */
   seat: () => number
   /** 지금 하려는 자세의 이름(listen · read · curious …). 자세 그림을 넘기는 주인공만 듣는다. reset 이 지운다 */
-  act: (name: string | null) => /** 그 자세 그림이 있다 */ boolean
+  act: (name: string | null) => /** 그 자세 그림이 있다 */ boolean; /** 발을 간 거리에 맞추는 살인가 */ treads?: () => boolean
   /** 그물 살을 입고 있으면 그 살(층 그림을 받은 주인공). 아니면 null */
   skin: () => MeshBody | null
 }
@@ -182,7 +182,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     view, joint: n => joints[n], worn, craft: wearCraft(PIXI, { view, joint: n => joints[n], stage: () => group, body: () => body, who: () => now, hat, worn, skin: () => skin, data }, k => { sized = k; made.root.scale.set(stageScale(body) * k) }, dressed), stage: () => group, who: () => now, become,
     spot(x, y) { const k = view.scale.y; if (!frameData(body)) return { x: (x - PIP_AT.middle) * k, y: (y - 1760) * k }; const b = rig.board(x, y); return { x: b.x * k, y: b.y * k } },
     board(x, y) { const [bx, by] = boardTo(body, x, y), k = made.root.scale.x; return { x: (bx - PIP_AT.middle) * k, y: (by - 1800) * k } },
-    act: n => skin?.act?.(n) ?? false, seat: () => seatOf(body) * sized, skin: () => skin,
+    act: n => skin?.act?.(n) ?? false, treads: () => skin?.treads ?? false, seat: () => seatOf(body) * sized, skin: () => skin,
     reset() { lag(); rig.worn.sway(); rig.craft.sway(); carry(); made.reset(); Object.assign(mood, { open: true, dx: 0, dy: 0, size: 1, mouth: 'mouthSmile', flip: false, lift: null, tilt: 0, eyes: null, turn: 0, look: null, skew: 0 }); show(); if (extra.size || skin) cloaks(); rig.openHand('l', false); rig.openHand('r', false); rig.tuck(1); rig.act(null) },
     // 커질 때는 두 눈 사이를 축으로
     eyes(open, dx = 0, dy = 0, size = 1) { mood.open = open; mood.dx = dx; mood.dy = dy; mood.size = size; mood.eyes = null; mood.look = null; show() },

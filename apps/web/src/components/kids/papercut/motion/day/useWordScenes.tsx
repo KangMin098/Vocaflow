@@ -15,7 +15,7 @@ import { moveArt } from '../life/move-art'
 import type { SlotScene } from '../thing/ThingMoment'
 import type { BeastSpec, PuppetSpec, RideSpec, WearSpec } from '../thing/parts'
 import { useArrival } from './passage'
-import { benchUrl, groundUrl } from '../world/ground'
+import { benchUrl, gameUrl, groundUrl, inkedUrl, wordPic, wordUrl } from '../world/ground'
 import { measureVoice, voiceWindowNow } from '../voice-window'
 import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
 
@@ -70,16 +70,18 @@ const SLOT_ART: Readonly<Record<Slot['template'], string[]>> = {
 }
 
 type Art = Readonly<Record<string, string>>
+/** 부모가 준 낱말 그림을 새 그림체로(있는 낱말만) */
+const newArt = (art: Art): Art => Object.fromEntries(Object.entries(art).map(([w, u]) => [w, wordUrl(w) ?? u]))
 const kinArt = (art: Art) => ({ mom: art.mom, dad: art.dad, baby: art.baby, brother: art.brother, sister: art.sister })
 /** 섬 2 의 글자 활동에는 그 섬의 친구(연필 고슴도치)가 곁에서 본다. 섬 1 에서는 아직 만나지 않았다 */
 export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => { const n = course.unitId?.startsWith('i2-') ? 'hedgehog' as const : course.unitId?.startsWith('i3-') ? 'frog' as const : null; return n ? { ...DESK, friend: { name: n, atlas: `${P}/friends/${n}-atlas.webp` } } : DESK }
 /** 그 장면이 쓰는 코드 묶음과 그림(미리 받기) */
 export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
-  const { code, images } = plainAssets(s, art)
+  const { code, images } = plainAssets(s.scene === 'slot' ? { ...s, picture: wordPic(s.word, s.picture) } as typeof s : s, newArt(art))
   // 뒤는 지금 걷는 섬의 것으로 바뀐다(world/ground). 데울 때도 같은 것을 데운다
-  if (s.scene === 'weather' && s.word === 'snow') return { code, images }
+  const fresh = (u: string) => gameUrl(inkedUrl(u))
   const room = s.scene !== 'color' && s.scene !== 'size'
-  return { code, images: images.map(u => benchUrl(groundUrl(groundUrl(room ? groundUrl(u, 'room') : u, 'sky'), 'field'))) }
+  return { code, images: images.map(u => fresh(benchUrl(groundUrl(groundUrl(room ? groundUrl(u, 'room') : u, 'sky'), 'field')))) }
 }
 function plainAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
   const pip = Object.values(PIP), pic = (...w: string[]) => w.flatMap(x => (art[x] ? [art[x]] : []))
@@ -213,7 +215,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       setTimeout(r, SAY_LIMIT_MS); void play(v?.clip ?? now.plan.audio, { rate: 1, onEnd: () => r() }).then(() => { if (v) setTimeout(r, v.end * 1000 + VOICE_REST_MS) })
     }) },
   } : null
-  const s = now?.plan, a = art ?? {}, desk = useMemo(() => deskFor(course), [course]), family = useMemo(() => ({ pip: BODY.atlas, life: LIFE, room: COLOR.bg, kin: kinArt(art ?? {}) }), [art])
+  const s = now?.plan, a = useMemo(() => newArt(art ?? {}), [art]), desk = useMemo(() => deskFor(course), [course]), family = useMemo(() => ({ pip: BODY.atlas, life: LIFE, room: COLOR.bg, kin: kinArt(a) }), [a])
   const slot = useMemo(() => (s?.scene === 'slot' ? slotScene(s) : null), [s])
   const layer = enabled && now && s && p ? (
     <div ref={frame} data-word-scene={now.live ? s.scene : undefined} data-word-next={now.live ? undefined : s.word} data-word={s.word} data-ready={ready ? '' : undefined} aria-hidden={now.live ? undefined : true} style={{ visibility: now.live ? undefined : 'hidden', position: 'fixed', left: 0, top: 0, width: '100%', height: '100%', zIndex: 55, opacity: ready ? 1 : 0, transition: now.reduced ? 'none' : 'opacity .2s', pointerEvents: ready ? 'auto' : 'none' }}>
@@ -238,7 +240,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'tune' && <TuneWordScene key={now.key} assets={TUNE} word={s.word} {...p} />}
       {s.scene === 'wear' && <WearWordScene key={now.key} assets={WEAR} word={s.word} {...p} />}
       {s.scene === 'door' && <DoorWordScene key={now.key} assets={DOOR} {...p} />}
-      {s.scene === 'slot' && (slot ? <SlotWordScene key={now.key} slot={slot} word={s.word} picture={s.picture} {...p} /> : <ItemMachine key={now.key} assets={MACHINE} item={s.picture} auto {...p} />)}
+      {s.scene === 'slot' && (slot ? <SlotWordScene key={now.key} slot={slot} word={s.word} picture={wordPic(s.word, s.picture)} {...p} /> : <ItemMachine key={now.key} assets={MACHINE} item={wordPic(s.word, s.picture)} auto {...p} />)}
       {s.scene === 'crane' && <CraneWord key={now.key} assets={MACHINE} word={s.word} {...p} />}
       {s.scene === 'item' && <ItemMachine key={now.key} assets={MACHINE} item={a[s.word]} auto {...p} />}
       {s.scene === 'oven' && <OvenBake key={now.key} assets={MARKET} item={a[s.word]} auto {...p} />}
@@ -246,8 +248,8 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'more' && <MoreScale key={now.key} assets={MARKET} item={a.bread} {...p} />}
       {s.scene === 'give' && <GiveWord key={now.key} assets={MARKET} item={a.bread} guest={a.cat} {...p} />}
       {s.scene === 'in' && <InBasket key={now.key} assets={MARKET} item={a.bread} {...p} />}
-      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={s.picture ?? a[s.word]} {...p} />}
-      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: s.from.picture ?? a[s.from.word] }} to={{ units: s.units, picture: s.picture ?? a[s.word] }} {...p} />}
+      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={s.picture ? wordPic(s.word, s.picture) : a[s.word]} {...p} />}
+      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: s.from.picture ? wordPic(s.from.word, s.from.picture) : a[s.from.word] }} to={{ units: s.units, picture: s.picture ? wordPic(s.word, s.picture) : a[s.word] }} {...p} />}
       </div>
     </div>
   ) : null

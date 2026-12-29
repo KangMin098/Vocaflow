@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/color/color-scene.ts
 // 색 낱말 — 이름을 듣고 나면 핍이 큰 붓을 휘두르고, 물감 물결이 지나간 자리의 흰 컵 · 자동차 · 풍선이 모두 그 색이 된다. 물건은 셋 다 다르고 같은 것은 색뿐이다.
+import { inked } from '../world/ground'
 import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage } from '../castle/gate-scene'
@@ -19,7 +20,7 @@ const GROUND = 640, HEIGHT = 400, U = BODY_RIG.height / HEIGHT, FROM = 330, TO =
 
 export async function buildColorScene(ctx: SceneContext, io: ShellIO, input: { assets: ColorAssets; word: ColorWord }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, urls = [A.atlas, A.bg, A.pip], hue = COLORS[input.word]
+  const A = inked(input.assets), urls = [A.atlas, A.bg, A.pip], hue = COLORS[input.word]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(53), body = makeBodyKit(PIXI, tex(A.pip)), used = new Set<string>()
   const sprite = (name: ColorArt, ax = 0.5, ay = 0.5): Sprite => { used.add(name); const f = COLOR_ATLAS.frames[name], pad = f.pad * COLOR_ATLAS.scale, s = new PIXI.Sprite(new PIXI.Texture({ source: tex(A.atlas).source, frame: new PIXI.Rectangle(f.x, f.y, f.w, f.h) })); s.anchor.set((pad + (f.w - 2 * pad) * ax) / f.w, (pad + (f.h - 2 * pad) * ay) / f.h); s.scale.set(1 / COLOR_ATLAS.scale); return s }

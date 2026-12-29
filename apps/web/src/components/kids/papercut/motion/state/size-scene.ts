@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/state/size-scene.ts
 // 크기 낱말 — 그림도 색도 같고 크기만 다른 세 쌍. 이름을 듣고 나면 핍이 그만큼 커지거나 작아지고, 쌍마다 그 크기인 쪽이 뛰고 다른 쪽은 물러난다.
+import { indoorUrl, inked } from '../world/ground'
 import type { Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage } from '../castle/gate-scene'
@@ -19,10 +20,10 @@ const GROUND = 640, HEIGHT = 320, X = 158
 export const PIP_SIZE = { big: 1.24, small: 0.55 } as const
 
 export async function buildSizeScene(ctx: SceneContext, io: ShellIO, input: { assets: SizeAssets; word: SizeWord }): Promise<ShellHandle> {
-  const { PIXI, root, size, reduced } = ctx, A = input.assets, big = input.word === 'big', urls = [A.pip, A.things, A.bg]
+  const { PIXI, root, size, reduced } = ctx, A = inked(input.assets), big = input.word === 'big', back = indoorUrl(A.bg), urls = [A.pip, A.things, back]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(A.pip))
-  const bg = new PIXI.Sprite(tex(A.bg)); bg.anchor.set(0.5, 0.62)
+  const bg = new PIXI.Sprite(tex(back)); bg.anchor.set(0.5, 0.62)
   const world = new PIXI.Container(), glows = new PIXI.Container(), floor = new PIXI.Container(), things = new PIXI.Container(); root.addChild(bg, world); world.addChild(glows, floor, things)
   const pairs = PAIRS.map(p => {
     const make = (h: number, x: number) => {

@@ -3,6 +3,7 @@
 import type { Pin } from './layered-art'
 import type { PoseArt } from './pose-body'
 import data from './heroes.json'
+import light from './heroes-pick.json'
 
 type Raw = { pins: Record<string, Pin>; top: number; gap: number; poses: Record<string, number[]>; patches: Record<string, number[]> }
 /** Codex 가 붙인 벌 이름 → 그 아이가 앉는 결(grow/cast.ts 의 TEMPER). 세 모습은 selfAt 이 잇는다 */
@@ -12,6 +13,9 @@ const two = (v: readonly number[], i: number): Pin => [v[i], v[i + 1]]
 export function openKit(kit: string, stage: number): PoseArt | null {
   const r = (data as unknown as Record<string, Raw>)[`${kit}-${stage}`]; return r ? openRaw(r, HERO_URL(kit, stage)) : null
 }
+/** 첫 고르기의 가벼운 벌: 자세 여덟만 0.8배로. 넷을 한 화면에 올려도 온 벌 하나보다 작다(pack-pick.py) */
+export const PICK_URL = (kit: string): string => `/kids/papercut/anime/hero/pick-${kit}.webp`
+export function openPick(kit: string): PoseArt | null { const r = (light.kits as unknown as Record<string, Raw>)[kit]; return r ? { ...openRaw(r, PICK_URL(kit)), density: light.density } : null }
 /** 63차: 같은 숫자 꼴을 다른 판 주소(Storage)로 푼다 */
 export function openRaw(raw: unknown, sheet: string): PoseArt {
   const r = raw as Raw
