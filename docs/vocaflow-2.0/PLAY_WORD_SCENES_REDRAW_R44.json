@@ -1,0 +1,791 @@
+{
+ "made": "2026-12-30 44차 ⑤",
+ "source": "main PLAY_MATERIALS.md 「옛 그림으로 남은 낱말 112개」",
+ "rule": "그림에 글자 · 숫자를 쓰지 않는다 · 무섭지 않게 · 뜻이 한눈에 보이게",
+ "items": [
+  {
+   "word": "album",
+   "meaning_ko": "사진첩",
+   "must_show": "펼친 사진첩에 작은 사진 여러 장이 꽂힌 쪽",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "ball",
+   "meaning_ko": "공",
+   "must_show": "둥근 공 하나가 굴러가거나 튀는 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "bank",
+   "meaning_ko": "은행",
+   "must_show": "동전 그림 간판 없는 작은 은행 창구와 동전을 내미는 손",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "bone",
+   "meaning_ko": "뼈",
+   "must_show": "개가 물고 있는 뼈 하나(양 끝이 둥근 모양)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "bottle",
+   "meaning_ko": "병",
+   "must_show": "뚜껑 닫힌 물병 하나, 안의 물이 보이게",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "brush",
+   "meaning_ko": "붓 · 솔",
+   "must_show": "털 끝이 보이는 붓이나 솔로 무언가를 칠하거나 빗는 동작",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "butter",
+   "meaning_ko": "버터",
+   "must_show": "빵 위에 노란 버터 조각을 바르는 칼",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "button",
+   "meaning_ko": "단추",
+   "must_show": "옷에 달린 구멍 둘 · 넷 있는 단추 가까이",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "camera",
+   "meaning_ko": "사진기",
+   "must_show": "사진기를 눈에 대고 찍는 모습, 렌즈가 또렷이",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "camp",
+   "meaning_ko": "야영",
+   "must_show": "텐트와 모닥불이 있는 숲속 야영지",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "card",
+   "meaning_ko": "카드",
+   "must_show": "손에 든 두꺼운 종이 카드 한 장(글자 없이 무늬만)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "clock",
+   "meaning_ko": "시계",
+   "must_show": "바늘 둘이 보이는 둥근 벽시계(숫자 대신 점)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "desk",
+   "meaning_ko": "책상",
+   "must_show": "서랍 달린 책상과 그 위의 공책",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "fan",
+   "meaning_ko": "선풍기 · 부채",
+   "must_show": "바람에 머리카락이 날리는 선풍기 앞",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "farm",
+   "meaning_ko": "농장",
+   "must_show": "헛간 · 밭 · 소나 닭이 함께 보이는 농장",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "fork",
+   "meaning_ko": "포크",
+   "must_show": "갈래가 셋 · 넷 보이는 포크로 음식을 찍는 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "garden",
+   "meaning_ko": "정원",
+   "must_show": "꽃과 풀이 줄지어 자라는 집 앞 정원",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "glass",
+   "meaning_ko": "유리컵",
+   "must_show": "투명한 유리컵에 물이 담겨 속이 비치는 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "gold",
+   "meaning_ko": "금",
+   "must_show": "반짝이는 금덩이나 금빛 동전 더미",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "hill",
+   "meaning_ko": "언덕",
+   "must_show": "둥글게 솟은 풀 언덕 하나와 그 위의 나무",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "hospital",
+   "meaning_ko": "병원",
+   "must_show": "침대에 누운 아이와 돌보는 의사 · 간호사(무섭지 않게)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "house",
+   "meaning_ko": "집",
+   "must_show": "지붕 · 문 · 창문이 또렷한 집 한 채(바깥에서 본 모습)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "key",
+   "meaning_ko": "열쇠",
+   "must_show": "자물쇠 구멍에 꽂는 열쇠 하나",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "kitchen",
+   "meaning_ko": "부엌",
+   "must_show": "냄비 · 싱크대 · 찬장이 있는 부엌 안",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "lake",
+   "meaning_ko": "호수",
+   "must_show": "잔잔한 호수(산이나 나무에 둘러싸인 넓은 물)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "letter",
+   "meaning_ko": "편지",
+   "must_show": "봉투에서 꺼내는 편지(글자 대신 줄만)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "map",
+   "meaning_ko": "지도",
+   "must_show": "길 · 강이 그려진 펼친 지도를 보는 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "model",
+   "meaning_ko": "모형 · 모델",
+   "must_show": "작은 배나 집 모형을 조립하는 손",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "mountain",
+   "meaning_ko": "산",
+   "must_show": "뾰족하게 높이 솟은 산, 꼭대기에 눈",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "newspaper",
+   "meaning_ko": "신문",
+   "must_show": "접힌 신문을 펼쳐 읽는 모습(글자 대신 회색 줄)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "notebook",
+   "meaning_ko": "공책",
+   "must_show": "줄 그은 공책을 펼친 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "paper",
+   "meaning_ko": "종이",
+   "must_show": "하얀 종이 한 장(접거나 들고 있는 손)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "park",
+   "meaning_ko": "공원",
+   "must_show": "그네 · 벤치 · 나무가 있는 공원",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "pen",
+   "meaning_ko": "펜",
+   "must_show": "펜으로 종이에 선을 긋는 손",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "pencil",
+   "meaning_ko": "연필",
+   "must_show": "깎은 연필 끝과 지우개가 보이는 연필 하나",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "ring",
+   "meaning_ko": "반지",
+   "must_show": "손가락에 낀 반지 가까이",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "river",
+   "meaning_ko": "강",
+   "must_show": "구불구불 흐르는 강과 다리",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "road",
+   "meaning_ko": "길 · 도로",
+   "must_show": "차가 달리는 길, 가운데 선이 보이게",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "robot",
+   "meaning_ko": "로봇",
+   "must_show": "팔다리가 달린 장난감 로봇 하나",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "room",
+   "meaning_ko": "방",
+   "must_show": "침대 · 창문이 있는 아이 방 안",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "rose",
+   "meaning_ko": "장미",
+   "must_show": "빨간 장미 한 송이(가시 줄기)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "salt",
+   "meaning_ko": "소금",
+   "must_show": "음식 위에 소금통으로 흰 알갱이를 뿌리는 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "sea",
+   "meaning_ko": "바다",
+   "must_show": "수평선까지 펼쳐진 파란 바다와 파도",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "ski",
+   "meaning_ko": "스키",
+   "must_show": "눈 비탈을 스키 두 짝으로 내려오는 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "soccer",
+   "meaning_ko": "축구",
+   "must_show": "흰 검은 공을 발로 차는 축구",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "spoon",
+   "meaning_ko": "숟가락",
+   "must_show": "숟가락으로 수프를 뜨는 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "stone",
+   "meaning_ko": "돌",
+   "must_show": "강가의 둥근 돌 하나를 손에 든 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "tape",
+   "meaning_ko": "테이프",
+   "must_show": "둥근 테이프를 당겨 상자에 붙이는 모습",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "tent",
+   "meaning_ko": "텐트",
+   "must_show": "세모 텐트 하나와 열린 입구",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "tire",
+   "meaning_ko": "타이어",
+   "must_show": "자동차 바퀴의 고무 타이어 하나",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "toy",
+   "meaning_ko": "장난감",
+   "must_show": "상자에서 꺼낸 여러 장난감(공 · 인형 · 블록)",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "zoo",
+   "meaning_ko": "동물원",
+   "must_show": "우리 안의 여러 동물을 구경하는 동물원",
+   "island": 2,
+   "to": "D1"
+  },
+  {
+   "word": "airplane",
+   "meaning_ko": "비행기",
+   "must_show": "하늘을 나는 날개 달린 비행기",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "apartment",
+   "meaning_ko": "아파트",
+   "must_show": "창문이 층층이 있는 높은 아파트 건물",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "base",
+   "meaning_ko": "기초 · 받침",
+   "must_show": "탑이나 동상 아래 넓은 받침대",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "bath",
+   "meaning_ko": "목욕",
+   "must_show": "거품 욕조에 앉아 씻는 모습",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "beef",
+   "meaning_ko": "소고기",
+   "must_show": "접시 위 소고기 조각(옆에 작은 소 그림은 넣지 않는다)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "case",
+   "meaning_ko": "상자 · 케이스",
+   "must_show": "안경이나 연필이 들어 있는 닫는 케이스",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "cash",
+   "meaning_ko": "현금",
+   "must_show": "지폐와 동전을 손에 든 모습",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "center",
+   "meaning_ko": "가운데",
+   "must_show": "과녁이나 원의 가운데 점을 가리키는 손가락",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "chair",
+   "meaning_ko": "의자",
+   "must_show": "등받이 있는 의자 하나",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "child",
+   "meaning_ko": "아이",
+   "must_show": "혼자 서 있는 아이 한 명(어른과 크기 대비)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "city",
+   "meaning_ko": "도시",
+   "must_show": "높은 건물이 늘어선 도시 풍경",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "cloud",
+   "meaning_ko": "구름",
+   "must_show": "파란 하늘의 흰 뭉게구름",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "college",
+   "meaning_ko": "대학",
+   "must_show": "큰 건물 앞 가방 멘 대학생들",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "cook",
+   "meaning_ko": "요리하다",
+   "must_show": "냄비에 재료를 넣으며 요리하는 사람",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "corner",
+   "meaning_ko": "모퉁이",
+   "must_show": "길 모퉁이를 도는 아이(두 길이 만나는 곳)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "course",
+   "meaning_ko": "코스 · 길",
+   "must_show": "깃발로 표시된 달리기 코스",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "cream",
+   "meaning_ko": "크림",
+   "must_show": "케이크 위에 하얀 크림을 짜는 모습",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "date",
+   "meaning_ko": "날짜 · 약속",
+   "must_show": "달력의 한 칸에 동그라미(숫자 없이 점)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "deep",
+   "meaning_ko": "깊은",
+   "must_show": "아주 깊은 물속으로 내려가는 잠수부와 위의 물결",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "first",
+   "meaning_ko": "첫째",
+   "must_show": "줄 맨 앞에 선 아이와 뒤의 아이들",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "floor",
+   "meaning_ko": "바닥",
+   "must_show": "방바닥에 앉은 아이(바닥이 넓게 보이게)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "fool",
+   "meaning_ko": "바보 · 장난꾸러기",
+   "must_show": "모자를 거꾸로 쓰고 웃기는 표정의 광대",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "football",
+   "meaning_ko": "미식축구공 · 축구",
+   "must_show": "길쭉한 공을 안고 달리는 모습",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "form",
+   "meaning_ko": "서류 · 모양",
+   "must_show": "칸이 있는 서류에 연필로 표시하는 손(글자 없음)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "glad",
+   "meaning_ko": "기쁜",
+   "must_show": "선물을 받고 활짝 웃는 아이",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "hour",
+   "meaning_ko": "한 시간",
+   "must_show": "시계 긴바늘이 한 바퀴 도는 화살표",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "library",
+   "meaning_ko": "도서관",
+   "must_show": "책장에 책이 가득한 도서관에서 책 읽는 아이",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "line",
+   "meaning_ko": "줄 · 선",
+   "must_show": "줄지어 선 아이들 또는 바닥의 긴 선",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "marathon",
+   "meaning_ko": "마라톤",
+   "must_show": "번호 없는 조끼를 입고 긴 길을 달리는 사람들",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "money",
+   "meaning_ko": "돈",
+   "must_show": "동전과 지폐가 담긴 저금통",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "month",
+   "meaning_ko": "달(한 달)",
+   "must_show": "한 달 칸이 보이는 달력 한 장(숫자 대신 점)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "name",
+   "meaning_ko": "이름",
+   "must_show": "가슴에 단 이름표(글자 대신 무늬)를 가리키는 아이",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "number",
+   "meaning_ko": "수 · 번호",
+   "must_show": "점 세 개 · 다섯 개처럼 셀 수 있는 무더기",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "pants",
+   "meaning_ko": "바지",
+   "must_show": "빨랫줄에 걸린 바지 한 벌",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "part",
+   "meaning_ko": "부분",
+   "must_show": "퍼즐 한 조각을 맞추는 손",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "pay",
+   "meaning_ko": "돈을 내다",
+   "must_show": "가게에서 동전을 건네는 손",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "point",
+   "meaning_ko": "가리키다",
+   "must_show": "손가락으로 무언가를 가리키는 모습",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "poor",
+   "meaning_ko": "가난한",
+   "must_show": "헐거운 옷에 빈 그릇을 든 사람(슬프지만 무섭지 않게)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "rich",
+   "meaning_ko": "부자인",
+   "must_show": "금화 더미 앞의 사람",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "sale",
+   "meaning_ko": "할인 판매",
+   "must_show": "가게 앞 가격 인하 표시(글자 없이 아래 화살표)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "same",
+   "meaning_ko": "같은",
+   "must_show": "똑같은 사과 두 개를 나란히",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "sandwich",
+   "meaning_ko": "샌드위치",
+   "must_show": "빵 사이 채소와 햄이 보이는 샌드위치",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "short",
+   "meaning_ko": "짧은 · 키 작은",
+   "must_show": "키 큰 친구 옆 키 작은 친구",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "side",
+   "meaning_ko": "옆 · 쪽",
+   "must_show": "상자의 한 옆면을 손으로 짚는 모습",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "skirt",
+   "meaning_ko": "치마",
+   "must_show": "빙글 돌며 펄럭이는 치마",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "song",
+   "meaning_ko": "노래",
+   "must_show": "입을 벌려 노래하고 음표가 나오는 아이",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "sport",
+   "meaning_ko": "운동",
+   "must_show": "공 · 라켓 · 줄넘기로 여러 운동을 하는 아이들",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "spring",
+   "meaning_ko": "봄",
+   "must_show": "꽃이 피고 새싹이 돋는 봄 들판",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "story",
+   "meaning_ko": "이야기",
+   "must_show": "그림책을 읽어 주는 사람과 듣는 아이들",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "telephone",
+   "meaning_ko": "전화기",
+   "must_show": "수화기를 귀에 댄 집 전화기",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "textbook",
+   "meaning_ko": "교과서",
+   "must_show": "책상 위 두꺼운 교과서(글자 없이 표지 무늬)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "thank",
+   "meaning_ko": "고마워하다",
+   "must_show": "선물을 받고 두 손 모아 고개 숙이는 아이",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "thirty",
+   "meaning_ko": "서른",
+   "must_show": "점 서른 개(다섯씩 여섯 무더기)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "time",
+   "meaning_ko": "시간",
+   "must_show": "모래시계나 벽시계 앞에서 기다리는 아이",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "tooth",
+   "meaning_ko": "이",
+   "must_show": "활짝 웃는 입의 이 하나를 가리키는 칫솔",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "twenty",
+   "meaning_ko": "스물",
+   "must_show": "점 스무 개(다섯씩 네 무더기)",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "voice",
+   "meaning_ko": "목소리",
+   "must_show": "입에서 나오는 소리 물결과 귀 기울이는 친구",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "want",
+   "meaning_ko": "원하다",
+   "must_show": "진열장의 장난감을 바라보며 손을 뻗는 아이",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "wash",
+   "meaning_ko": "씻다",
+   "must_show": "비누 거품으로 손을 씻는 모습",
+   "island": 3,
+   "to": "D3"
+  },
+  {
+   "word": "watermelon",
+   "meaning_ko": "수박",
+   "must_show": "빨간 속과 검은 씨가 보이는 수박 조각",
+   "island": 3,
+   "to": "D3"
+  }
+ ]
+}

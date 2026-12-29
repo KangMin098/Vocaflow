@@ -1,0 +1,245 @@
+{
+ "made": "2026-12-30 44차 ④",
+ "rows": [
+  {
+   "key": "habit/pip",
+   "text": "cup",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit"
+  },
+  {
+   "key": "habit/tug",
+   "text": "small",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit"
+  },
+  {
+   "key": "habit/mip",
+   "text": "hair",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit"
+  },
+  {
+   "key": "habit/tav",
+   "text": "foot",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit"
+  },
+  {
+   "key": "habit/dov",
+   "text": "bear",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit"
+  },
+  {
+   "key": "habit/fen",
+   "text": "nose",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit"
+  },
+  {
+   "key": "habit/gub",
+   "text": "desk",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit"
+  },
+  {
+   "key": "habit/mub",
+   "text": "ball",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit"
+  },
+  {
+   "key": "habit/rup",
+   "text": "jam",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit"
+  },
+  {
+   "key": "habit/nok",
+   "text": "sock",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit"
+  },
+  {
+   "key": "habit/zig",
+   "text": "kick",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit"
+  },
+  {
+   "key": "habit/fub",
+   "text": "swim",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit"
+  },
+  {
+   "key": "habit/bim",
+   "text": "skate",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit"
+  },
+  {
+   "key": "habit/teb",
+   "text": "wait",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit"
+  },
+  {
+   "key": "habit/vun",
+   "text": "shirt",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit"
+  },
+  {
+   "key": "habit/bix",
+   "text": "listen",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit"
+  },
+  {
+   "key": "habit/rok",
+   "text": "frog",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit"
+  },
+  {
+   "key": "habit/hev",
+   "text": "towel",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit"
+  },
+  {
+   "key": "habit/lod",
+   "text": "mask",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit"
+  },
+  {
+   "key": "habit/mox",
+   "text": "tennis",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit"
+  },
+  {
+   "key": "habit/kol",
+   "text": "mushroom",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit"
+  },
+  {
+   "key": "habit/jot",
+   "text": "ride",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit"
+  },
+  {
+   "key": "habit/zun",
+   "text": "year",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit"
+  },
+  {
+   "key": "habit/tob",
+   "text": "count",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit"
+  },
+  {
+   "key": "habit/wem",
+   "text": "square",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit"
+  },
+  {
+   "key": "habit/ren",
+   "text": "float",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit"
+  },
+  {
+   "key": "habit/lum",
+   "text": "beyond",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit"
+  },
+  {
+   "key": "habit/vox",
+   "text": "engine",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit"
+  },
+  {
+   "key": "habit/wim",
+   "text": "twin",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit"
+  },
+  {
+   "key": "habit/gav",
+   "text": "whistle",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit"
+  }
+ ]
+}
