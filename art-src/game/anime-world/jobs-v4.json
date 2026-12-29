@@ -1,0 +1,739 @@
+[
+ {
+  "id": "flat-kitchen",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-kitchen\", no characters. Time and light: warm morning window light. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A cozy storybook KITCHEN seen from the front as the backdrop of a cooking game: tiled wall, a big window with curtains, hanging copper pots and ladles, shelves of jars (blank labels), a wooden counter whose top line is at y 74%. The counter and the middle floor stay clear. The flat standing ground line is at about y 74% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 10%-90%, y 25%-74%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-market",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-market\", no characters. Time and light: bright lively daylight. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A cheerful open-air MARKET square seen from the front as a game backdrop: striped awnings of several stalls at the far back, hanging flags, crates of fruit at the far sides, cobblestones, blank wooden price boards. The middle foreground stays clear. The flat standing ground line is at about y 82% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 10%-90%, y 25%-85%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "flat-machine-room",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque background picture \"flat-machine-room\", no characters. Time and light: bright industrial morning. Amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. A whimsical MACHINE ROOM seen from the front as a game backdrop: big colorful gears and pipes along the back wall, small valves and gauges (no numerals), steam puffs, a clear flat floor. The middle floor stays clear. The flat standing ground line is at about y 82% from the top. An EMPTY, flat, uncluttered open area for characters and cards must be kept at x 10%-90%, y 25%-85%: nothing stands there. Keep the top center (x 34-66%, y 3-16%) a calm empty area and the bottom-right corner (x 88-98%, y 82-98%) calm and empty; everything important lies inside x 10%-90% because the sides are cropped on tablets."
+ },
+ {
+  "id": "prop-castle",
+  "kind": "item",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A fairy-tale castle with several round towers, cone roofs, flags and a small gate, seen from the front, cream stone and teal roofs, glowing windows. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-castle-bridge",
+  "kind": "item",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A short arched stone drawbridge with chains, seen from the side, horizontal. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-castle-moat",
+  "kind": "item",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A horizontal band of castle moat water with gentle ripples and a couple of lily pads, seen from the front. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-steamtrain",
+  "kind": "item",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A cheerful little steam locomotive with a round boiler, red wheels and a smoke puff, seen from the side, no number plates. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-traincar",
+  "kind": "item",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A cozy passenger train carriage with big round windows and a wooden door, seen from the side, blank windows showing sky, no writing. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-letter",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "One sealed cream letter envelope with a red wax seal, tilted slightly, no writing. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-letterbox",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A round-topped red mailbox post with a small flag and a slot, standing on a short stand, no writing. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-door-bird",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A small cute round bluebird with spread wings flying, seen from the side. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-door-butterfly",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "One large glowing butterfly with pink and gold wings, wings open, seen from above. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i2-1",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 2, a shop collectible: a tidy tower of colorful toy building blocks. Detail level tier 2: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i2-2",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 2, a shop collectible: a small wooden counting frame (abacus) with round beads. Detail level tier 2: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i2-3",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 2, a shop collectible: a pencil cup with colored pencils. Detail level tier 2: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i2-4",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 2, a shop collectible: a paper lantern with a pastel pattern. Detail level tier 2: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i2-5",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 2, a shop collectible: a rolled blank scroll with a ribbon. Detail level tier 2: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i2-6",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 2, a shop collectible: a table lamp built from toy blocks. Detail level tier 2: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i3-1",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 3, a shop collectible: a hanging set of glass wind chimes. Detail level tier 3: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i3-2",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 3, a shop collectible: a small music box with a crank. Detail level tier 3: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i3-3",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 3, a shop collectible: a glowing resonance stone shaped like a bell. Detail level tier 3: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i3-4",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 3, a shop collectible: a small round hand drum with colored ropes. Detail level tier 3: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i3-5",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 3, a shop collectible: a lamp that shows soft sound ripple rings. Detail level tier 3: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i3-6",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 3, a shop collectible: a pair of brass cymbal flowers on a stand. Detail level tier 3: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i4-1",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 4, a shop collectible: a miniature striped market stall awning on a stand. Detail level tier 4: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i4-2",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 4, a shop collectible: a small crate of shiny fruit. Detail level tier 4: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i4-3",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 4, a shop collectible: a string of festival lanterns. Detail level tier 4: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i4-4",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 4, a shop collectible: a roll of patterned cloth on a wooden spool. Detail level tier 4: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i4-5",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 4, a shop collectible: a brass balance scale. Detail level tier 4: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i4-6",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 4, a shop collectible: a woven shopping basket with flowers. Detail level tier 4: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i5-1",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 5, a shop collectible: a coil of rope with a wooden pulley. Detail level tier 5: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i5-2",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 5, a shop collectible: a tiny arched bridge model made of wood. Detail level tier 5: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i5-3",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 5, a shop collectible: a small toolbox with a hammer handle showing. Detail level tier 5: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i5-4",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 5, a shop collectible: a rolled blueprint tied with string (no drawings visible). Detail level tier 5: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i5-5",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 5, a shop collectible: a decorative hanging gear wheel clock with no numerals. Detail level tier 5: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i5-6",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 5, a shop collectible: a stack of wooden planks tied with ribbon. Detail level tier 5: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i6-1",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 6, a shop collectible: a small floating glowing book with sparkles. Detail level tier 6: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i6-2",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 6, a shop collectible: a crystal lamp glowing violet-gold. Detail level tier 6: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i6-3",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 6, a shop collectible: a brass moon-phase dial without numerals. Detail level tier 6: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i6-4",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 6, a shop collectible: a short stack of ornate books with blank spines. Detail level tier 6: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i6-5",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 6, a shop collectible: a little star-shaped globe on a stand. Detail level tier 6: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "shopdeco-i6-6",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A ship-cabin decoration for island 6, a shop collectible: a velvet cushion with golden tassels. Detail level tier 6: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles) Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-wallslot-1",
+  "kind": "item",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A cabin wall-picture slot, stage 1: a plain small wall-picture spot: a pale wooden panel with a thin brass frame outline, blank inside. Nothing drawn in the blank area, no text. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-wallslot-2",
+  "kind": "item",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A cabin wall-picture slot, stage 2: a medium wall-picture spot: a pale painted panel with a carved wooden frame and a small brass lamp above, blank inside. Nothing drawn in the blank area, no text. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "prop-wallslot-3",
+  "kind": "item",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A cabin wall-picture slot, stage 3: a grand wall-picture spot: a pale velvet panel with a golden carved frame and star ornaments, blank inside. Nothing drawn in the blank area, no text. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "flat-window-isl1",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque picture \"flat-window-isl1\", no characters: the view seen OUT of a ship cabin window across calm sea toward a small shell-shaped island with a paint-colored cliff, mid-distance, with sky and clouds; the horizon at y 55%. Amount of detail: THREE depth planes, about 4 small props, ONE light layer (sun glow only). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "flat-window-isl2",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque picture \"flat-window-isl2\", no characters: the view seen OUT of a ship cabin window across calm sea toward an island with a tower of toy blocks and a study dome, mid-distance, with sky and clouds; the horizon at y 55%. Amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "flat-window-isl3",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque picture \"flat-window-isl3\", no characters: the view seen OUT of a ship cabin window across calm sea toward an island with a rainbow bridge and bell-shaped rocks, mid-distance, with sky and clouds; the horizon at y 55%. Amount of detail: FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "flat-window-isl4",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque picture \"flat-window-isl4\", no characters: the view seen OUT of a ship cabin window across calm sea toward an island with a lively harbor town and a windmill, mid-distance, with sky and clouds; the horizon at y 55%. Amount of detail: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "flat-window-isl5",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque picture \"flat-window-isl5\", no characters: the view seen OUT of a ship cabin window across calm sea toward an island with great arch bridges and a clock tower, mid-distance, with sky and clouds; the horizon at y 55%. Amount of detail: FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light. RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "flat-window-isl6",
+  "kind": "flat",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Single complete opaque picture \"flat-window-isl6\", no characters: the view seen OUT of a ship cabin window across calm sea toward an island with a starry castle and a glowing library dome, mid-distance, with sky and clouds; the horizon at y 55%. Amount of detail: SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-01-hat",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a red knitted hat, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-02-scarf",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a long striped scarf, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-03-bag",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a small round satchel bag, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-04-pencil",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a thick yellow pencil, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-05-umbrella",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a polka-dot umbrella, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-06-lantern",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a small glowing lantern, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-07-cover",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a little picture book with a blank cover, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-08-flower",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a single bright flower, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-09-balloons",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a bunch of balloons, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-10-key",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a shiny brass key, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-11-wand",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a star-tipped magic wand, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-12-telescope",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a small brass telescope, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-13-flute",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a wooden flute, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-14-writing",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a folded treasure map with no writing, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-15-ribbon",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: a big satin hair ribbon, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ },
+ {
+  "id": "carry-16-glasses",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A character's accessory for a wardrobe picker: round red-framed glasses, shown alone, neat, front view. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed. RENDERING LOOK (identical in every place of this world; consistent with the whole world): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. "
+ }
+]
