@@ -2836,5 +2836,227 @@
    "where": "docs/vocaflow-2.0/PLAY_WORD_FRIENDS_RESEMBLANCE_SHEET.md",
    "added": "2026-12-29 40차"
   }
- ]
+ ],
+ "friend_books": {
+  "added": "2026-12-30 42차 ⑦",
+  "what": "친구 책 서른 권 — 운영 전 사람이 읽고 그림과 맞춰 본다",
+  "books": [
+   {
+    "island": 1,
+    "friend": "Pip",
+    "title": "Pip and the Cup",
+    "plot": "컵을 모자로 쓴다(4쪽) → 끝에 컵 모자 안에 별이 들어 있고, Pip 이 분홍빛을 되찾는다",
+    "flags": "Codex 검수 높음 없음"
+   },
+   {
+    "island": 1,
+    "friend": "Tug",
+    "title": "Tug and the Small Mouse",
+    "plot": "큰 Tug 가 작은 생쥐를 보고 나무 위로 달아난다(3쪽) · 머리로 서서 잔다(4쪽) → 무서워하던 작은 생쥐가 끝에 Tug 의 머리 위에서 함께 잔다",
+    "flags": "Codex 검수 높음 없음"
+   },
+   {
+    "island": 1,
+    "friend": "Mip",
+    "title": "Mip Is Hot, Mip Is Cold",
+    "plot": "털이 침대라 제 털 위에 앉는다(4쪽) → 잃어버린 신발이 끝에 Mip 의 구름 털 속에서 나온다",
+    "flags": "2~3쪽 cold/sad 그림 겹침(보기는 고침 · 그림 D1)"
+   },
+   {
+    "island": 1,
+    "friend": "Tav",
+    "title": "Tav and Six Arms",
+    "plot": "팔 · 다리 · 손 · 발 이름을 뒤섞는다(4쪽) → 큰 귀 같은 지느러미가 끝에 모자가 된다",
+    "flags": "2쪽 촉수 하나 더(D1 고침 대기)"
+   },
+   {
+    "island": 1,
+    "friend": "Dov",
+    "title": "Dov Is a Cat, a Dog, a Cow",
+    "plot": "동물 흉내를 내며 소라를 뒤집어쓴다(4쪽) → 무서운 곰인 줄 알았던 것이 끝에 곰 흉내를 낸 Dov 자신이다",
+    "flags": "5·6쪽 그림에 부른 동물 없음(D1 고침 대기)"
+   },
+   {
+    "island": 2,
+    "friend": "Fen",
+    "title": "Fen and the Train",
+    "plot": "코 위에 연필, 머리 위에 컵을 얹고 균형 잡기(4쪽) → 무서워하던 기차 위에 Fen 의 텐트와 사과가 실려 있다",
+    "flags": "Codex 검수 높음 없음"
+   },
+   {
+    "island": 2,
+    "friend": "Gub",
+    "title": "Gub and the King Drum",
+    "plot": "책상을 안고 춤춘다(4쪽) → 무서운 큰북 소리는 왕관을 쓴 토끼가 친 것이었다",
+    "flags": "5쪽 흰 집·방(D1) · 1쪽 글 · ① key 보기 고침"
+   },
+   {
+    "island": 2,
+    "friend": "Mub",
+    "title": "Mub and the Gold Lion",
+    "plot": "공 · 포도 · 시계까지 동그란 것은 모두 가방에(4쪽) → 무서운 사자는 금빛 털 모자를 쓴 강아지였다",
+    "flags": "4쪽 ball·grape·clock 안 보임(D1) · 5쪽 글 고침"
+   },
+   {
+    "island": 2,
+    "friend": "Rup",
+    "title": "Rup and the Robot Tiger",
+    "plot": "바이올린을 들고 뛰다 잼 통에 빠진다(4쪽) → 무서운 호랑이는 코에 잼을 묻힌 로봇이었다",
+    "flags": "5쪽 tiger·fox 대신 기린·코끼리(D1)"
+   },
+   {
+    "island": 2,
+    "friend": "Nok",
+    "title": "Nok and Ten Socks",
+    "plot": "다리가 많아 양말이 열 짝(4쪽) → 무서운 박쥐는 Nok 의 모자 위에 붙은 부채였다",
+    "flags": "5쪽 흰 지도 아님(D1)"
+   },
+   {
+    "island": 3,
+    "friend": "Zig",
+    "title": "Zig and the Chicken Shoe",
+    "plot": "신발을 걷어차니 닭이 앉은 의자 위로(5쪽) → 신발 안의 닭이 노래를 한다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 3,
+    "friend": "Fub",
+    "title": "Fub and the Big Cat",
+    "plot": "우유 컵 안에서 헤엄친다(5쪽) → 무서운 큰 고양이가 Fub 와 함께 헤엄친다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 3,
+    "friend": "Bim",
+    "title": "Bim on the Ice",
+    "plot": "케이크 위에서 스케이트를 탄다(5쪽) → 잃어버린 이름이 얼음 위에 쪽지로 쓰여 있었다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 3,
+    "friend": "Teb",
+    "title": "Teb and the Cheese Paint",
+    "plot": "열고 보고 기다리다 둘 다 잠든다(5쪽) → 치즈가 물감 속에, 그리고 네 코 위에",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 3,
+    "friend": "Vun",
+    "title": "Vun and the Market Party",
+    "plot": "셔츠를 북에 입힌다(5쪽) → 조용하던 시장이 Vun 의 첫 파티가 된다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 4,
+    "friend": "Bix",
+    "title": "Bix and the Big Box",
+    "plot": "돌에 귀를 대고 한참 듣다 「돌이네!」(6쪽) → 집인 상자가 배가 되어 함께 여행을 떠난다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 4,
+    "friend": "Rok",
+    "title": "Rok and the Glove",
+    "plot": "장갑에 개구리를 넣었더니 장갑이 뛴다(7쪽) → 무지개 끝의 모래성에서 개구리가 왕이 되어 있다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 4,
+    "friend": "Hev",
+    "title": "Hev and the Big Sweater",
+    "plot": "수건과 담요를 붙여 「수건 담요」(6쪽) → 새로 만든 것은 셋이 함께 입는 큰 스웨터",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 4,
+    "friend": "Lod",
+    "title": "Lod and the Puzzle Rocket",
+    "plot": "가면을 오븐에 넣는다 — 꿈이었다(7쪽) → 선물은 퍼즐 행성으로 가는 로켓",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 4,
+    "friend": "Mox",
+    "title": "Mox and the Giant",
+    "plot": "테니스 수업에서 몸이 부풀어 공이 된다(7쪽) → 무서운 거인은 왕관을 쓴 방울 백 개였다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 5,
+    "friend": "Kol",
+    "title": "Kol and the Notebook",
+    "plot": "버섯 위에 한참 있었더니 몸이 빨강 하양 무늬(7쪽) → 하얗던 공책이 너에 대한 말로 가득 찬다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 5,
+    "friend": "Jot",
+    "title": "Jot and the Purple Kite",
+    "plot": "연을 타고 날다 바람에 나무 위에 걸린다(7쪽) → 전하고 싶던 말이 연에 쓰여 하늘에 뜬다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 5,
+    "friend": "Zun",
+    "title": "Zun and the Lost Hat",
+    "plot": "작년에 모자가 일주일 동안 물고기 머리에(7쪽) → 술래 놀이의 답 — 모자는 네 머리 위에",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 5,
+    "friend": "Tob",
+    "title": "Tob and the Leaf Boat",
+    "plot": "비를 세다가 아직도 세고 있다(7쪽) → 약속 — 모든 길을 함께 가겠다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 5,
+    "friend": "Wem",
+    "title": "Wem and the Silver Key",
+    "plot": "문을 열었더니 광장에 소가(7쪽) → 은 열쇠가 이야기의 성으로 가는 나무 뿌리 문을 연다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 6,
+    "friend": "Ren",
+    "title": "Ren and the Empty Book",
+    "plot": "고래 역을 하다 욕조에서 한 시간 떠 있었다(8쪽) → 가장 좋은 수수께끼의 답 — 새 선장은 너",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 6,
+    "friend": "Lum",
+    "title": "Lum and the Light",
+    "plot": "달을 등불인 줄 알고 내려앉으려다 너무 멀었다(8쪽) → 등불이 너의 마음으로 가는 길 전체를 비춘다",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 6,
+    "friend": "Vox",
+    "title": "Vox and the Train",
+    "plot": "재채기를 했더니 기차가 코 위에(8쪽) → 목소리가 돌아왔다 — 전보다 더 크게",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 6,
+    "friend": "Wim",
+    "title": "Wim and the Letter",
+    "plot": "쌍둥이 두 역을 혼자 하다 자기와 싸운다(8쪽) → 빈 편지는 네가 기쁨으로 채우라는 것",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   },
+   {
+    "island": 6,
+    "friend": "Gav",
+    "title": "Gav and the Whisper",
+    "plot": "휘파람을 너무 불어 물고기 백 마리가 코 위에서 춤(8쪽) → 「Hum 은 우리 친구」를 소리 내어 알린다 — 이야기의 주인은 너",
+    "flags": "아직 사람·Codex 그림 대조 전"
+   }
+  ]
+ },
+ "voice_cast": {
+  "added": "2026-12-30 42차 ⑦",
+  "what": "목소리 배역(선생님 marin · 섬 1~3 coral · 4~5 ash · 6 ballad · 열린 바다 sage·verse·echo·shimmer·alloy·cedar)",
+  "basis": "Codex 가 견본 311개를 듣고 낸 권고 — AI 판정이며 사람이 들은 것으로 세지 않는다(PLAY_VOICE_CAST.md §7)",
+  "ask": "사람이 섬마다 몇 줄씩 들어 보고 배역을 확정"
+ }
 }
