@@ -1,0 +1,704 @@
+{
+ "schema": "vocaflow/play-friend-books@1",
+ "made": "2026-12-29 41차",
+ "island": 2,
+ "design": "main/docs/vocaflow-2.0/PLAY_FRIEND_BOOKS_AND_GOODS_DESIGN.md §2",
+ "for": "D1 쪽 그림(scene 한 줄) · 구현(책 · 문항)",
+ "rules": [
+  "주인공은 이름 없이 you · 그림은 뒷모습(얼굴 없음).",
+  "글은 그 레벨을 마친 자리의 아는 낱말 + 읽어 주기 기능어 + 친구 이름만 · -ing/-ed 없음.",
+  "문항: 듣고 글자 · 소리 짝짓기(say 를 듣고 첫 글자 answer 를 options 셋에서) 넷 · 낱말 읽기 둘.",
+  "틀려도 도움을 받아 지나간다. 쪽만 넘겨서는 마쳐지지 않는다.",
+  "무섭지 않게 — 무서운 것 쪽은 포근하게.",
+  "장면의 친구 생김새는 ROSTER art(첫 모습)."
+ ],
+ "books": [
+  {
+   "friend": "Fen",
+   "title": "Fen and the Train",
+   "funny": "코 위에 연필, 머리 위에 컵을 얹고 균형 잡기(4쪽)",
+   "twist": "무서워하던 기차 위에 Fen 의 텐트와 사과가 실려 있다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Fen. I sit in the snow. I see the sea.",
+     "scene": "A calm navy fawn with a tiny bridge and lantern between its antlers sits in snow by a gray sea."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I see the sky. I eat an apple. I am happy.",
+     "scene": "Fen looks up at a wide sky and nibbles a red apple, ears relaxed."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "A big train! It is big. I am in my tent.",
+     "scene": "A big toy-like train rolls past; Fen peeks out from a small tent, only its nose showing (cosy, not scary)."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "I sit on the table. A pencil on my nose. A cup on my head!",
+     "scene": "Funny: Fen sits on a table and balances a pencil on its nose and a cup on its head, standing perfectly still and proud."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "My notebook is white. My paper is white.",
+     "scene": "The day the quiet passed: all the letters fly off Fen's notebook pages and the signs by the sea, leaving them blank."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "You see me. You sit in the sand with me.",
+     "scene": "The hero (back view) sits beside Fen in the sand, both looking at the sea."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "Your pencil is in the sand. Sand, sea, sky, snow!",
+     "scene": "The hero writes big letters in the sand with a pencil; Fen's lantern glows a little brighter with each word."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And my tent? It is on the train... with my apple!",
+     "scene": "Surprise: the big train comes back slowly, and Fen's tent and apple ride on its roof. Fen laughs."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_match_letter",
+     "say": "sand",
+     "answer": "s",
+     "options": [
+      "s",
+      "t",
+      "p"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "tent",
+     "answer": "t",
+     "options": [
+      "t",
+      "n",
+      "s"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "pencil",
+     "answer": "p",
+     "options": [
+      "p",
+      "b",
+      "t"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "nose",
+     "answer": "n",
+     "options": [
+      "n",
+      "m",
+      "s"
+     ]
+    },
+    {
+     "kind": "read_word",
+     "say": "sky"
+    },
+    {
+     "kind": "read_word",
+     "say": "apple"
+    }
+   ],
+   "island": 2,
+   "level_id": "l06",
+   "level_title": "s a t p i n",
+   "ref": "friends-isl5.jpg 윗줄 2째",
+   "words": [
+    "sand",
+    "sea",
+    "sky",
+    "snow",
+    "apple",
+    "tent",
+    "train",
+    "table",
+    "pencil",
+    "nose"
+   ],
+   "check": {
+    "unit": "i2-l06-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 10,
+    "met": 10,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Gub",
+   "title": "Gub and the King Drum",
+   "funny": "책상을 안고 춤춘다(4쪽)",
+   "twist": "무서운 큰북 소리는 왕관을 쓴 토끼가 친 것이었다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Gub. I am in a house on a hill.",
+     "scene": "A red beaver stacks letter blocks beside a little house on a green hill."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I eat heart candy. I see a rabbit and a monkey.",
+     "scene": "Gub nibbles a heart-shaped candy while a rabbit and a monkey wave from the hill."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "A big drum! I sit in my room.",
+     "scene": "Far away a big drum booms; Gub sits in its room hugging a pillow, ears down (cosy, not scary)."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "I dance. I dance with my desk!",
+     "scene": "Funny: Gub hugs its little desk and dances around the room with it, very serious."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "My house is white. The door? The key? My room is white.",
+     "scene": "The day the quiet passed: the letters on Gub's door sign and key tag vanish; the blocks are blank."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "You see me. You see the key.",
+     "scene": "The hero (back view) picks up a small key from the grass and holds it out to Gub."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "The key is in the door. Here is my room!",
+     "scene": "Gub turns the key and opens the door, proudly showing its room full of letter blocks."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And the big drum? It is the rabbit... in a king hat!",
+     "scene": "Surprise: the drummer is the rabbit wearing a paper king crown, drumming happily; the monkey dances."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_match_letter",
+     "say": "key",
+     "answer": "k",
+     "options": [
+      "k",
+      "c",
+      "h"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "house",
+     "answer": "h",
+     "options": [
+      "h",
+      "k",
+      "r"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "monkey",
+     "answer": "m",
+     "options": [
+      "m",
+      "n",
+      "d"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "drum",
+     "answer": "d",
+     "options": [
+      "d",
+      "b",
+      "r"
+     ]
+    },
+    {
+     "kind": "read_word",
+     "say": "candy"
+    },
+    {
+     "kind": "read_word",
+     "say": "hill"
+    }
+   ],
+   "island": 2,
+   "level_id": "l07",
+   "level_title": "c k e h r m d",
+   "ref": "friends-isl2.jpg 윗줄 1째",
+   "words": [
+    "key",
+    "king",
+    "candy",
+    "house",
+    "heart",
+    "hill",
+    "rabbit",
+    "monkey",
+    "drum",
+    "dance",
+    "desk",
+    "room"
+   ],
+   "check": {
+    "unit": "i2-l07-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Mub",
+   "title": "Mub and the Gold Lion",
+   "funny": "공 · 포도 · 시계까지 동그란 것은 모두 가방에(4쪽)",
+   "twist": "무서운 사자는 금빛 털 모자를 쓴 강아지였다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Mub. I am a bee. I am in the garden.",
+     "scene": "A round bee with a honeycomb on its back hovers among garden flowers."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I eat a grape. I sit in the grass. Gold, gold sun!",
+     "scene": "Mub sits in the grass hugging a grape, golden sunlight around it."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "A lion! A big lion! I am in the clock.",
+     "scene": "A big lion shadow by the gate; Mub hides inside an old garden clock, peeking from the clock face (cosy, not scary)."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "A ball, a grape, a clock... in my bag!",
+     "scene": "Funny: Mub stuffs every round thing it finds into a tiny bag, which bulges hugely."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "The boat? The truck? The lake is white.",
+     "scene": "The day the quiet passed: the names on the boat and the toy truck fade; the lake sign is blank."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "You see me. You see the puppy.",
+     "scene": "The hero (back view) kneels by the lake; a puppy sits beside the hero, Mub on the puppy's head."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "The puppy and the ball. The boat on the lake.",
+     "scene": "The puppy chases a ball while a little boat floats on the lake; letters drift back onto the signs."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And the lion? It is a puppy... with gold hair!",
+     "scene": "Surprise: the \"lion\" is the puppy wearing a fluffy golden mane hat. Mub laughs and buzzes."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_match_letter",
+     "say": "grape",
+     "answer": "g",
+     "options": [
+      "g",
+      "c",
+      "b"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "lion",
+     "answer": "l",
+     "options": [
+      "l",
+      "r",
+      "n"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "boat",
+     "answer": "b",
+     "options": [
+      "b",
+      "p",
+      "d"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "truck",
+     "answer": "t",
+     "options": [
+      "t",
+      "d",
+      "k"
+     ]
+    },
+    {
+     "kind": "read_word",
+     "say": "bee"
+    },
+    {
+     "kind": "read_word",
+     "say": "lake"
+    }
+   ],
+   "island": 2,
+   "level_id": "l08",
+   "level_title": "g o u l f b",
+   "ref": "friends-isl5-extra.jpg 윗줄 3째",
+   "words": [
+    "gold",
+    "grape",
+    "garden",
+    "grass",
+    "clock",
+    "truck",
+    "puppy",
+    "lion",
+    "lake",
+    "boat",
+    "ball",
+    "bee"
+   ],
+   "check": {
+    "unit": "i2-l08-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Rup",
+   "title": "Rup and the Robot Tiger",
+   "funny": "바이올린을 들고 뛰다 잼 통에 빠진다(4쪽)",
+   "twist": "무서운 호랑이는 코에 잼을 묻힌 로봇이었다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Rup. I am a bird at the zoo.",
+     "scene": "A lime-green bird with a pencil-tip beak stands on a gate at a small zoo."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "Jam and juice! I jump and jump.",
+     "scene": "Rup hops up and down beside a jar of jam and a cup of juice, wings flapping."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "A tiger? A fox? I am quiet, quiet.",
+     "scene": "A tiger shape and a fox shape behind the bushes; Rup freezes, beak closed tight (cosy, not scary)."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "I jump with my violin. I jump in the jam!",
+     "scene": "Funny: Rup marches and jumps with a tiny violin and lands right in the jam jar, sticky and surprised."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "The zoo is quiet. The tiger is sad. The fox is sad.",
+     "scene": "The day the quiet passed: the zoo signs go blank and the animals sit quietly."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "You see me. You are at the window.",
+     "scene": "The hero (back view) looks in through a round window where Rup waves."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "The wind! The queen, the robot, the fox... jump!",
+     "scene": "A breeze blows; a queen doll, a small robot and the fox jump in a happy line with Rup."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And the tiger? It is a robot... with jam on its nose!",
+     "scene": "Surprise: the \"tiger\" is a striped robot with a jam-smeared nose. Rup giggles."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_match_letter",
+     "say": "jam",
+     "answer": "j",
+     "options": [
+      "j",
+      "g",
+      "d"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "zoo",
+     "answer": "z",
+     "options": [
+      "z",
+      "s",
+      "j"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "window",
+     "answer": "w",
+     "options": [
+      "w",
+      "v",
+      "m"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "robot",
+     "answer": "r",
+     "options": [
+      "r",
+      "l",
+      "b"
+     ]
+    },
+    {
+     "kind": "read_word",
+     "say": "fox"
+    },
+    {
+     "kind": "read_word",
+     "say": "queen"
+    }
+   ],
+   "island": 2,
+   "level_id": "l09",
+   "level_title": "j z w v y x qu · 글자 이름",
+   "ref": "friends-isl2.jpg 윗줄 2째",
+   "words": [
+    "jam",
+    "juice",
+    "jump",
+    "zoo",
+    "wind",
+    "window",
+    "violin",
+    "fox",
+    "queen",
+    "quiet",
+    "robot",
+    "tiger"
+   ],
+   "check": {
+    "unit": "i2-l09-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Nok",
+   "title": "Nok and Ten Socks",
+   "funny": "다리가 많아 양말이 열 짝(4쪽)",
+   "twist": "무서운 박쥐는 Nok 의 모자 위에 붙은 부채였다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Nok. I am on a rock.",
+     "scene": "A red centipede in a goggled cap sits on a round rock by a path."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I see a map. A big map! It is fun.",
+     "scene": "Nok unrolls a big map across many of its legs, grinning."
+    },
+    {
+     "n": 3,
+     "part": "fears",
+     "text": "A bat! I am in my sock.",
+     "scene": "A bat shape flutters above; Nok dives into a big sock (cosy, not scary)."
+    },
+    {
+     "n": 4,
+     "part": "habit",
+     "text": "One sock, two socks, ten socks! Ten red socks.",
+     "scene": "Funny: Nok pulls on ten red socks, one per pair of legs, and nearly falls over."
+    },
+    {
+     "n": 5,
+     "part": "gone",
+     "text": "The bus? The bell? The map is white.",
+     "scene": "The day the quiet passed: letters drop off the bus sign, the bell tag and the map."
+    },
+    {
+     "n": 6,
+     "part": "meet",
+     "text": "You see me. You see my cap.",
+     "scene": "The hero (back view) points at Nok's cap; Nok tips it in greeting."
+    },
+    {
+     "n": 7,
+     "part": "meet",
+     "text": "The duck is on the bus. The pig is on the bus. We win!",
+     "scene": "A small bus pulls up with a duck and a pig aboard; the hero and Nok cheer as letters return to the sign."
+    },
+    {
+     "n": 8,
+     "part": "twist",
+     "text": "And the bat? It is a fan... on my cap!",
+     "scene": "Surprise: the \"bat\" was a little paper fan stuck on top of Nok's cap. Nok blushes."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_match_letter",
+     "say": "map",
+     "answer": "m",
+     "options": [
+      "m",
+      "n",
+      "p"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "bus",
+     "answer": "b",
+     "options": [
+      "b",
+      "d",
+      "p"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "pig",
+     "answer": "p",
+     "options": [
+      "p",
+      "b",
+      "g"
+     ]
+    },
+    {
+     "kind": "listen_match_letter",
+     "say": "fan",
+     "answer": "f",
+     "options": [
+      "f",
+      "v",
+      "p"
+     ]
+    },
+    {
+     "kind": "read_word",
+     "say": "duck"
+    },
+    {
+     "kind": "read_word",
+     "say": "bell"
+    }
+   ],
+   "island": 2,
+   "level_id": "l10",
+   "level_title": "CVC 이어 읽기",
+   "ref": "friends-isl5-extra.jpg 윗줄 1째",
+   "words": [
+    "map",
+    "cap",
+    "bat",
+    "fan",
+    "pig",
+    "win",
+    "rock",
+    "sock",
+    "bus",
+    "duck",
+    "fun",
+    "bell"
+   ],
+   "check": {
+    "unit": "i2-l10-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  }
+ ],
+ "judge": {
+  "by": "Claude 한 번 · 2026-12-29 41차",
+  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100%) · 다섯 마디 · 우스운 일 · 뜻밖의 끝 · 무서운 장면 없음",
+  "notes": [
+   "Fen 1쪽 「I sit in the snow. I see the sea.」 — 섬 2 에 from · home 이 없어 사는 곳을 자리로 보였다.",
+   "Gub · Rup 의 끝(왕관 토끼 · 잼 묻은 로봇)은 「무서운 것이 알고 보니 우스운 것」으로 같은 결 — 섬 1 Dov 와도 같다. 권마다 다르게 하려면 다음 판에서 하나를 바꾼다.",
+   "글자 짝짓기 보기는 소리가 헷갈리는 짝(k/c · b/p · v/w · j/g)으로 골랐다."
+  ]
+ }
+}

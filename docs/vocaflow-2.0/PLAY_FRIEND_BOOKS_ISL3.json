@@ -1,0 +1,766 @@
+{
+ "schema": "vocaflow/play-friend-books@1",
+ "made": "2026-12-29 41차",
+ "island": 3,
+ "design": "main/docs/vocaflow-2.0/PLAY_FRIEND_BOOKS_AND_GOODS_DESIGN.md §2",
+ "for": "D1 쪽 그림(scene 한 줄) · 구현(책 · 문항)",
+ "rules": [
+  "주인공은 이름 없이 you · 그림은 뒷모습(얼굴 없음).",
+  "글은 그 레벨을 마친 자리의 아는 낱말 + 읽어 주기 기능어 + 친구 이름만 · -ing/-ed 없음.",
+  "문항: 문장 듣고 고르기(say 를 듣고 options 셋에서 같은 문장) 넷 · 한 문장 소리 내어 읽기 둘.",
+  "틀려도 도움을 받아 지나간다. 쪽만 넘겨서는 마쳐지지 않는다.",
+  "무섭지 않게 — 무서운 것 쪽은 포근하게.",
+  "장면의 친구 생김새는 ROSTER art(첫 모습)."
+ ],
+ "books": [
+  {
+   "friend": "Zig",
+   "title": "Zig and the Chicken Shoe",
+   "funny": "신발을 걷어차니 닭이 앉은 의자 위로(5쪽)",
+   "twist": "신발 안의 닭이 노래를 한다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Zig. My shop is on a ship.",
+     "scene": "An armadillo in a yellow scarf stands in a tiny shoe shop built on the deck of a ship."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I wash shoes in the shop. I sing and sing.",
+     "scene": "Zig scrubs a shoe in a bucket, singing with its mouth wide open."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "Lunch! I eat chicken.",
+     "scene": "Zig sits at a little table and happily eats a chicken lunch."
+    },
+    {
+     "n": 4,
+     "part": "fears",
+     "text": "A big bath! I think it is cold.",
+     "scene": "A big bathtub of water; Zig curls into a ball, peeking (cosy, not scary)."
+    },
+    {
+     "n": 5,
+     "part": "habit",
+     "text": "I kick a shoe. The shoe is on the chair... with the chicken!",
+     "scene": "Funny: Zig kicks a shoe; it lands on a chair right next to a surprised chicken."
+    },
+    {
+     "n": 6,
+     "part": "gone",
+     "text": "I sing. I sing. The ship is quiet.",
+     "scene": "The day the quiet passed: Zig opens its mouth to sing but no sound comes; the sea is silent."
+    },
+    {
+     "n": 7,
+     "part": "gone",
+     "text": "I wish, I wish. A thing to sing!",
+     "scene": "Zig sits on the chair making a wish, eyes closed."
+    },
+    {
+     "n": 8,
+     "part": "meet",
+     "text": "You see me. You sing! I sing!",
+     "scene": "The hero (back view) steps onto the ship and sings; Zig joins in."
+    },
+    {
+     "n": 9,
+     "part": "meet",
+     "text": "Ship! A ship! We sing on the ship.",
+     "scene": "The hero and Zig sing together on deck; seagulls and waves make sounds again."
+    },
+    {
+     "n": 10,
+     "part": "twist",
+     "text": "And the chicken? It is in my shoe. It can sing!",
+     "scene": "Surprise: the chicken sits inside the big shoe and sings loudly. Zig spins with laughter."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I wash shoes in the shop.",
+     "answer": "I wash shoes in the shop.",
+     "options": [
+      "I wash shoes in the shop.",
+      "I eat chicken.",
+      "The ship is quiet."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "Lunch! I eat chicken.",
+     "answer": "Lunch! I eat chicken.",
+     "options": [
+      "Lunch! I eat chicken.",
+      "I kick a shoe.",
+      "I sing and sing."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I kick a shoe.",
+     "answer": "I kick a shoe.",
+     "options": [
+      "I kick a shoe.",
+      "I wash shoes in the shop.",
+      "You see me."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "The ship is quiet.",
+     "answer": "The ship is quiet.",
+     "options": [
+      "The ship is quiet.",
+      "My shop is on a ship.",
+      "I think it is cold."
+     ]
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "We sing on the ship."
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "It can sing!"
+    }
+   ],
+   "island": 3,
+   "level_id": "l11",
+   "level_title": "두 글자 한 소리",
+   "ref": "friends-isl4-extra.jpg 윗줄 5째",
+   "words": [
+    "ship",
+    "shop",
+    "wash",
+    "wish",
+    "chair",
+    "lunch",
+    "think",
+    "thing",
+    "sing",
+    "bath",
+    "kick",
+    "chicken"
+   ],
+   "check": {
+    "unit": "i3-l11-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Fub",
+   "title": "Fub and the Big Cat",
+   "funny": "우유 컵 안에서 헤엄친다(5쪽)",
+   "twist": "무서운 큰 고양이가 Fub 와 함께 헤엄친다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Fub. I sleep in the spring tree.",
+     "scene": "A dormouse with golden bells on its ears sleeps in a blossoming spring tree."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I play with my friend. I smile.",
+     "scene": "Fub holds hands with a small bird friend, both smiling."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I drink milk. I clean my cup. I draw.",
+     "scene": "Fub sips milk, wipes the cup clean, then draws flowers with a crayon."
+    },
+    {
+     "n": 4,
+     "part": "fears",
+     "text": "A big cat! I stop. I cry.",
+     "scene": "A big cat appears; Fub freezes and a tiny tear drops (cosy, not scary)."
+    },
+    {
+     "n": 5,
+     "part": "habit",
+     "text": "I swim... in my milk cup!",
+     "scene": "Funny: Fub swims laps in its milk cup, bells jingling."
+    },
+    {
+     "n": 6,
+     "part": "gone",
+     "text": "I sing? I fly? Stop, stop. The spring is quiet.",
+     "scene": "The day the quiet passed: Fub's bells make no sound and the spring flowers stop swaying."
+    },
+    {
+     "n": 7,
+     "part": "gone",
+     "text": "I want a friend. I want a song.",
+     "scene": "Fub sits alone on a branch, holding a silent bell."
+    },
+    {
+     "n": 8,
+     "part": "meet",
+     "text": "You see me. You smile. I smile.",
+     "scene": "The hero (back view) reaches up to the branch; Fub smiles back."
+    },
+    {
+     "n": 9,
+     "part": "meet",
+     "text": "I can sing! I can fly! Thank you, friend.",
+     "scene": "Fub leaps and glides down with spread arms, bells ringing again."
+    },
+    {
+     "n": 10,
+     "part": "twist",
+     "text": "And the big cat? It can swim! It can swim with me!",
+     "scene": "Surprise: the big cat paddles in a pond with Fub riding on its head, both smiling."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I play with my friend.",
+     "answer": "I play with my friend.",
+     "options": [
+      "I play with my friend.",
+      "I drink milk.",
+      "I stop. I cry."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I drink milk.",
+     "answer": "I drink milk.",
+     "options": [
+      "I drink milk.",
+      "I clean my cup.",
+      "I smile."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I swim in my milk cup!",
+     "answer": "I swim in my milk cup!",
+     "options": [
+      "I swim in my milk cup!",
+      "I want a song.",
+      "I can fly!"
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "The spring is quiet.",
+     "answer": "The spring is quiet.",
+     "options": [
+      "The spring is quiet.",
+      "I sleep in the spring tree.",
+      "You smile."
+     ]
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "I can sing! I can fly!"
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "Thank you, friend."
+    }
+   ],
+   "island": 3,
+   "level_id": "l12",
+   "level_title": "이어진 자음",
+   "ref": "friends-isl3.jpg 윗줄 1째",
+   "words": [
+    "drink",
+    "song",
+    "thank",
+    "spring",
+    "fly",
+    "play",
+    "clean",
+    "draw",
+    "swim",
+    "smile",
+    "friend",
+    "stop"
+   ],
+   "check": {
+    "unit": "i3-l12-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Bim",
+   "title": "Bim on the Ice",
+   "funny": "케이크 위에서 스케이트를 탄다(5쪽)",
+   "twist": "잃어버린 이름이 얼음 위에 쪽지로 쓰여 있었다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Bim. My home is in a tree.",
+     "scene": "A beetle with a rainbow prism shell peeks from a hole in a tree."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I like ice. I skate on the ice.",
+     "scene": "Bim skates in little circles on a frozen pond."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "I bake a cake. I make a nice note.",
+     "scene": "Bim bakes a small cake and writes a note with a pencil."
+    },
+    {
+     "n": 4,
+     "part": "fears",
+     "text": "A phone! Ring, ring! I sit in my home.",
+     "scene": "A big phone rings on a stump; Bim hides back in its tree hole (cosy, not scary)."
+    },
+    {
+     "n": 5,
+     "part": "habit",
+     "text": "I play a game. I skate... on a cake!",
+     "scene": "Funny: Bim skates right across the top of its cake, leaving tracks in the icing."
+    },
+    {
+     "n": 6,
+     "part": "gone",
+     "text": "Time to wake. My name?",
+     "scene": "The day the quiet passed: Bim wakes up and cannot remember its name; its shell is dull."
+    },
+    {
+     "n": 7,
+     "part": "gone",
+     "text": "I think and think. My name?",
+     "scene": "Bim sits on the ice, thinking hard, a blank note in front of it."
+    },
+    {
+     "n": 8,
+     "part": "meet",
+     "text": "You see me. You make a note.",
+     "scene": "The hero (back view) writes something on a note and holds it out."
+    },
+    {
+     "n": 9,
+     "part": "meet",
+     "text": "My name is Bim! It is a nice name.",
+     "scene": "Bim's shell flashes rainbow colors as it reads the note."
+    },
+    {
+     "n": 10,
+     "part": "twist",
+     "text": "And the note? It is my name... on the ice!",
+     "scene": "Surprise: Bim's name was scratched in the ice by its own skates all along. Bim laughs."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I skate on the ice.",
+     "answer": "I skate on the ice.",
+     "options": [
+      "I skate on the ice.",
+      "I bake a cake.",
+      "Time to wake."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I bake a cake.",
+     "answer": "I bake a cake.",
+     "options": [
+      "I bake a cake.",
+      "I play a game.",
+      "I like ice."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "My home is in a tree.",
+     "answer": "My home is in a tree.",
+     "options": [
+      "My home is in a tree.",
+      "I make a nice note.",
+      "My name is Bim!"
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I play a game.",
+     "answer": "I play a game.",
+     "options": [
+      "I play a game.",
+      "I think and think.",
+      "You make a note."
+     ]
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "My name is Bim!"
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "It is a nice name."
+    }
+   ],
+   "island": 3,
+   "level_id": "l13",
+   "level_title": "마법의 e",
+   "ref": "friends-isl1-extra.jpg 윗줄 1째",
+   "words": [
+    "bake",
+    "make",
+    "wake",
+    "name",
+    "ice",
+    "nice",
+    "time",
+    "home",
+    "phone",
+    "game",
+    "skate",
+    "note"
+   ],
+   "check": {
+    "unit": "i3-l13-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Teb",
+   "title": "Teb and the Cheese Paint",
+   "funny": "열고 보고 기다리다 둘 다 잠든다(5쪽)",
+   "twist": "치즈가 물감 속에, 그리고 네 코 위에",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Teb. We are two, and we are one.",
+     "scene": "A clam with two shell halves; a little white face inside holds cymbals in both hands."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "We like cheese. We cook a good lunch.",
+     "scene": "Teb cooks cheese in a tiny pan, both shell halves helping."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "We paint at school. Look! A new day.",
+     "scene": "Teb paints a sunrise at a little school desk."
+    },
+    {
+     "n": 4,
+     "part": "fears",
+     "text": "We are afraid of the deep sea.",
+     "scene": "Deep blue water below; Teb shuts its shell, only eyes peeking (cosy, not scary)."
+    },
+    {
+     "n": 5,
+     "part": "habit",
+     "text": "We open, and we look. We wait, and we sleep!",
+     "scene": "Funny: Teb opens its shell to look, waits... and both halves fall asleep mid-wait."
+    },
+    {
+     "n": 6,
+     "part": "gone",
+     "text": "The day is gray. Our paint is gray.",
+     "scene": "The day the quiet passed: Teb's paints and the school wall turn gray and silent."
+    },
+    {
+     "n": 7,
+     "part": "gone",
+     "text": "We wait and wait.",
+     "scene": "Teb sits alone on the beach, cymbals still."
+    },
+    {
+     "n": 8,
+     "part": "meet",
+     "text": "You see Teb. We meet you!",
+     "scene": "The hero (back view) crouches; Teb opens wide and clashes its cymbals softly."
+    },
+    {
+     "n": 9,
+     "part": "meet",
+     "text": "Good day! See the cloud?",
+     "scene": "The clouds part and color returns to Teb's paints."
+    },
+    {
+     "n": 10,
+     "part": "twist",
+     "text": "And the cheese? It is in the paint... on your nose!",
+     "scene": "Surprise: a dab of cheesy yellow paint is on the hero's nose (seen from the side, no face detail). Teb laughs."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_sentence",
+     "say": "We like cheese.",
+     "answer": "We like cheese.",
+     "options": [
+      "We like cheese.",
+      "We paint at school.",
+      "We wait and wait."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "We paint at school.",
+     "answer": "We paint at school.",
+     "options": [
+      "We paint at school.",
+      "We cook a good lunch.",
+      "The day is gray."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "The day is gray.",
+     "answer": "The day is gray.",
+     "options": [
+      "The day is gray.",
+      "Look! A new day.",
+      "We meet you!"
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "We cook a good lunch.",
+     "answer": "We cook a good lunch.",
+     "options": [
+      "We cook a good lunch.",
+      "We like cheese.",
+      "See the cloud?"
+     ]
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "Good day! See the cloud?"
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "We meet you!"
+    }
+   ],
+   "island": 3,
+   "level_id": "l14",
+   "level_title": "모음 짝꿍",
+   "ref": "friends-isl3-extra.jpg 윗줄 2째",
+   "words": [
+    "day",
+    "paint",
+    "wait",
+    "cheese",
+    "see",
+    "meet",
+    "open",
+    "cook",
+    "look",
+    "good",
+    "school",
+    "new"
+   ],
+   "check": {
+    "unit": "i3-l14-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Vun",
+   "title": "Vun and the Market Party",
+   "funny": "셔츠를 북에 입힌다(5쪽)",
+   "twist": "조용하던 시장이 Vun 의 첫 파티가 된다",
+   "pages": [
+    {
+     "n": 1,
+     "part": "from",
+     "text": "I am Vun. My home is in a dark forest.",
+     "scene": "A raccoon-badger with a drum on its belly stands in a starlit forest (gentle, not scary)."
+    },
+    {
+     "n": 2,
+     "part": "likes",
+     "text": "I like a party. I am ready!",
+     "scene": "Vun puts on a party hat and holds up drumsticks."
+    },
+    {
+     "n": 3,
+     "part": "likes",
+     "text": "My drum! My voice! Come to the party.",
+     "scene": "Vun drums and sings; small forest animals come out to listen."
+    },
+    {
+     "n": 4,
+     "part": "fears",
+     "text": "The city is far and big. I am afraid.",
+     "scene": "Far away a big city glows; Vun hugs its drum (cosy, not scary)."
+    },
+    {
+     "n": 5,
+     "part": "habit",
+     "text": "My shirt is on... my drum!",
+     "scene": "Funny: Vun has dressed its drum in a shirt and wears nothing but a hat itself, very proud."
+    },
+    {
+     "n": 6,
+     "part": "gone",
+     "text": "My voice? My drum? The market is quiet.",
+     "scene": "The day the quiet passed: the forest market stalls are silent; Vun's drum makes no sound."
+    },
+    {
+     "n": 7,
+     "part": "gone",
+     "text": "I turn and turn. It is dark.",
+     "scene": "Vun turns around and around in the dark path, looking for the sound."
+    },
+    {
+     "n": 8,
+     "part": "meet",
+     "text": "You see me. Your hand is warm.",
+     "scene": "The hero (back view) holds Vun's paw; a lantern glows warm."
+    },
+    {
+     "n": 9,
+     "part": "meet",
+     "text": "Far? Come, I know the way.",
+     "scene": "Vun leads the hero along the forest path, tail lit like a lantern."
+    },
+    {
+     "n": 10,
+     "part": "twist",
+     "text": "And the first party? It is at the market!",
+     "scene": "Surprise: the quiet market bursts into a party with lanterns and drums, the city lights twinkling far away."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_sentence",
+     "say": "I like a party.",
+     "answer": "I like a party.",
+     "options": [
+      "I like a party.",
+      "I am afraid.",
+      "I turn and turn."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "The city is far and big.",
+     "answer": "The city is far and big.",
+     "options": [
+      "The city is far and big.",
+      "The market is quiet.",
+      "Your hand is warm."
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "My shirt is on my drum!",
+     "answer": "My shirt is on my drum!",
+     "options": [
+      "My shirt is on my drum!",
+      "My drum! My voice!",
+      "I am ready!"
+     ]
+    },
+    {
+     "kind": "listen_pick_sentence",
+     "say": "Your hand is warm.",
+     "answer": "Your hand is warm.",
+     "options": [
+      "Your hand is warm.",
+      "Come to the party.",
+      "It is dark."
+     ]
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "Far? Come, I know the way."
+    },
+    {
+     "kind": "read_sentence_aloud",
+     "say": "I am ready!"
+    }
+   ],
+   "island": 3,
+   "level_id": "l15",
+   "level_title": "r이 바꾸는 모음",
+   "ref": "friends-isl3.jpg 윗줄 2째",
+   "words": [
+    "dark",
+    "far",
+    "forest",
+    "market",
+    "warm",
+    "turn",
+    "first",
+    "shirt",
+    "voice",
+    "party",
+    "ready",
+    "city"
+   ],
+   "check": {
+    "unit": "i3-l15-u6",
+    "unknown": [],
+    "quiz_unknown": [],
+    "letter_bad": [],
+    "bundle": 12,
+    "met": 12,
+    "cover": 100,
+    "missing": [],
+    "long_pages": [],
+    "ok": true
+   }
+  }
+ ],
+ "judge": {
+  "by": "Claude 한 번 · 2026-12-29 41차",
+  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100%) · 다섯 마디 · 우스운 일 · 뜻밖의 끝 · 무서운 장면 없음",
+  "notes": [
+   "섬 3 에 from · not 이 없어 「어디서 왔나」는 자리(My shop is on a ship · My home is in a tree)로, 무서움은 afraid(L4 부터) 또는 몸짓으로 보였다.",
+   "-ing 를 가르치기 전이라 제목도 Singing → Chicken Shoe 로 바꿨다.",
+   "Teb 10쪽은 주인공 코에 물감 — 얼굴을 그리지 않고 옆에서 코끝만."
+  ]
+ }
+}
