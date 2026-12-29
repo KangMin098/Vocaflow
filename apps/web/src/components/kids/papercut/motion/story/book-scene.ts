@@ -10,7 +10,8 @@ import { clamp, ease, hello, rest } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { arrive, keepVolume, leap } from '../principles'
 import { pipRig } from '../rig/pip-rig'
-import { BUDDY_ORDER, sheetArt, sheetBuddy } from '../rig/sheet-buddy'
+import { fx as effect, fxUrl } from '../rig/fx'
+import { BUDDY_ORDER, sheetArt, sheetBuddy, moveUrls } from '../rig/sheet-buddy'
 
 /** 쪽 그림 넷이 와 있는 친구 책(D1). 여는 장면에서 넘어가는 쪽의 앞뒤에 보인다 */
 export const PAGED: ReadonlySet<string> = new Set(['pip', 'tug', 'mip', 'tav', 'dov'])
@@ -28,7 +29,7 @@ export const leafAt = (u: number): { sx: number; skew: number; sy: number } => {
 export type BookHandle = SceneHandle & { skip: () => void }
 export async function buildBook({ PIXI, root, size, reduced }: SceneContext, input: { mode: BookMode; who: Who; friend: string; /** 자란 모습의 책(둘째 책) */ grown?: boolean; onSound?: (n: 'swish' | 'lift' | 'chime' | 'tap' | 'finish') => void; onEnd?: () => void }): Promise<BookHandle> {
   const { mode, who } = input, art = sheetArt(input.friend, input.grown ? 'b' : 'a'), island = Math.min(6, Math.max(1, Math.ceil((BUDDY_ORDER.indexOf(input.friend as never) + 1) / 5))), sky = `/kids/papercut/anime/bg/stage${island}-sky.webp`
-  if (!art) throw new Error(`book: ${input.friend}`); const urls = [`${DIR}cover.webp`, `${DIR}open.webp`, `${DIR}page.webp`, LIGHT, sky, BODY_SHEET, art.sheet, ...(artSheet(who) ? [artSheet(who)!] : [])], pages = PAGED.has(input.friend) && !input.grown && mode === 'open' ? `${DIR}pages-${input.friend}.webp` : null; if (pages) urls.push(pages); await PIXI.Assets.load(urls); const tex = (u: string) => PIXI.Assets.get<Texture>(u)
+  if (!art) throw new Error(`book: ${input.friend}`); const urls = [`${DIR}cover.webp`, `${DIR}open.webp`, `${DIR}page.webp`, LIGHT, sky, BODY_SHEET, art.sheet, ...(reduced ? [] : [fxUrl(mode === 'open' ? 'book-open' : 'friend-ring'), ...moveUrls([art])]), ...(artSheet(who) ? [artSheet(who)!] : [])], pages = PAGED.has(input.friend) && !input.grown && mode === 'open' ? `${DIR}pages-${input.friend}.webp` : null; if (pages) urls.push(pages); await PIXI.Assets.load(urls); const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   const world = new PIXI.Container(), view = new PIXI.Container(), back = new PIXI.Sprite(tex(sky)), dusk = new PIXI.Graphics().rect(-900, -600, 3300, 2100).fill(0x2c2146), halo = new PIXI.Sprite(tex(LIGHT)), book = new PIXI.Container(), stand = new PIXI.Container(); root.addChild(world); world.addChild(view); dusk.alpha = 0.5; back.anchor.set(0.5); back.position.set(W / 2, H / 2)
   halo.anchor.set(0.5); halo.blendMode = 'add'; halo.tint = 0xffd68c; halo.position.set(SPINE.x, SPINE.y); halo.width = halo.height = 1500; view.addChild(back, dusk, halo, book, stand)
   // 책: 오른쪽 반 · 왼쪽 반 · 쪽 둘 · 겉장
@@ -50,6 +51,10 @@ export async function buildBook({ PIXI, root, size, reduced }: SceneContext, inp
     pic.visible = spread > 0; hole.clear(); if (spread >= 1) frame(hole).fill(0xffffff); else if (spread > 0) { const n = 40; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2, r = 700 * spread * (1 + 0.07 * Math.sin(a * 5 + spread * 6) + 0.04 * Math.sin(a * 9)), x = clamp((Math.cos(a) * r + 556) / 1112) * 1112 - 556, y = clamp((Math.sin(a) * r + 340 + 40) / 590) * 590 - 330; if (i) hole.lineTo(x, y); else hole.moveTo(x, y) } hole.closePath().fill(0xffffff) }
   }
   const standUp = (u: number): { sx: number; sy: number } => { if (u >= 1) return { sx: 1, sy: 1 }; const a = Math.max(0.15, arrive(u)); return { sx: a * (1 + 0.1 * (1 - a)), sy: a } /* 납작한 그림이 늘어나지 않고 작은 몸이 그대로 커진다 */ }
+  const glow = effect(PIXI, mode === 'open' ? 'book-open' : 'friend-ring', mode === 'open' ? 520 : 475)
+  // 책 그림이 두 겹이 되지 않게 위로 퍼지는 빛만 실제 책장 뒤에서 보인다.
+  if (mode === 'open') view.addChildAt(glow.view, view.getChildIndex(book))
+  else view.addChild(glow.view)
   const draw = (dt: number) => {
     let q: { x: number; y: number; sx?: number; sy?: number }; P.reset(); P.act(null); let hx: number, hy: number, fx: number, fy: number, hu = { sx: 1, sy: 1 }, fu = { sx: 1, sy: 1 }
     if (mode === 'open') {
@@ -61,6 +66,18 @@ export async function buildBook({ PIXI, root, size, reduced }: SceneContext, inp
       hx = 380; hy = 846; fx = 905 + (1090 - 905) * go; fy = 690 + (846 - 690) * go - 210 * L.air; const grow = 0.78 + 0.22 * go; fu = { sx: grow * L.sx, sy: grow * L.sy }; F.toward(-1); hero.visible = pal.visible = true
       if (B.glad > 0 && B.glad < 1 && !reduced) { q = react(P, 'right', B.glad, t); F.act('joy', B.glad) } else if (B.hi > 0 && B.hi < 1 && !reduced) { q = hello(P, B.hi, t); F.act('hello', B.hi) } else { q = rest(P, t, reduced); if (s < 2.2) { P.turn(0.7); if (B.out > 0.1 && B.out < 1) P.act('surprise'); P.face(B.out > 0.1 && B.out < 1 ? 'oh' : 'happy') } else P.face('happy'); if (B.wow > 0 && B.wow < 1) F.act('wow', B.wow); else F.act('rest', 0) }
       for (const d of dust) { const u = c(s, 1.7 + (d.r % 7) * 0.04, 3.1); d.s.visible = u > 0 && u < 1; d.s.position.set(1090 + Math.cos(d.a) * d.r * 0.8 * ease(u), 700 + Math.sin(d.a) * d.r * 0.7 * ease(u) - 80 * u); d.s.width = d.s.height = d.z * 2 * Math.sin(Math.PI * u) }
+    }
+    if (!reduced) {
+      if (mode === 'open') {
+        glow.view.position.set(SPINE.x, SPINE.y - 145)
+        glow.show(s - 1.48)
+        if (s > 2.72 && s < 3.12) P.act('page-turn')
+      } else {
+        glow.view.position.set(fx, fy - FH * .42)
+        glow.show(s - 1.58)
+        const u = doneBeats(s).out
+        F.motion(u > 0 && u < .16 ? 'prepare' : u >= .16 && u < .86 ? 'air' : u >= .86 && u < 1 ? 'land' : null)
+      }
     }
     P.view.position.set(q.x * k0, q.y * k0); P.view.scale.set(k0 * (q.sx ?? 1), k0 * (q.sy ?? 1)); hero.position.set(hx, hy); hero.scale.set(hu.sx, hu.sy); pal.position.set(fx, fy); pal.scale.set(fu.sx, fu.sy); hs.position.set(hx, hy); hs.visible = hero.visible; hs.alpha = Math.min(1, hu.sy); fs.position.set(fx, mode === 'done' ? 690 + 156 * ease(c(doneBeats(s).out, 0.16, 0.86)) : fy); fs.visible = pal.visible; fs.alpha = Math.min(1, fu.sy); F.look(-6, 0); F.tick(dt)
   }

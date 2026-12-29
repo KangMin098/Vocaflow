@@ -67,7 +67,8 @@ export async function buildCabin({ PIXI, root, size, reduced }: SceneContext, in
       else if (reduced) { b.x = b.tx; b.y = b.ty; b.tilt = 0; b.land = 1 }
       else { const far = Math.hypot(b.tx - b.x, b.ty - b.y); if (far > 0.5) { const s = Math.min(1, dt * 13); b.x += (b.tx - b.x) * s; b.y += (b.ty - b.y) * s; if (far > 8) b.land = 0 } else { b.x = b.tx; b.y = b.ty } if (far < 8 && b.land < 1) b.land = Math.min(1, b.land + dt / 0.42); b.tilt += -b.tilt * Math.min(1, dt * 9) }
       b.h += ((mine ? TALL[b.good.kind] ?? 100 : b.th) - b.h) * (reduced ? 1 : Math.min(1, dt * 12)); const s = b.h / b.pic.texture.height, v = b.land > 0 && b.land < 1 ? keepVolume(1 - 0.16 * Math.sin(b.land * Math.PI * 2.4) * (1 - b.land)) : { sx: 1, sy: 1 }, up = mine ? 1.16 : 1; b.pic.y = 0
-      b.box.position.set(b.x, b.y); b.pic.rotation = b.tilt; b.pic.scale.set(s * v.sx * up, s * v.sy * up); b.shade.alpha = mine ? 0 : 1; if (b.good.kind === 'poster') b.shade.y = b.h / 2 - 2; if (b.good.kind === 'keyring' && !mine && !reduced) b.pic.rotation = b.tilt + Math.sin(t * 1.3 + b.tx) * 0.02 * calm
+      const bounce = !reduced && !mine && b.land > 0 && b.land < 1 ? 12 * Math.sin(Math.PI * b.land) * (1 - b.land) : 0
+      b.box.position.set(b.x, b.y - bounce); b.pic.rotation = b.tilt; b.pic.scale.set(s * v.sx * up, s * v.sy * up); b.shade.alpha = mine ? 0 : 1; if (b.good.kind === 'poster') b.shade.y = b.h / 2 - 2; if (b.good.kind === 'keyring' && !mine && !reduced) b.pic.rotation = b.tilt + Math.sin(t * 1.3 + b.tx) * 0.02 * calm
     }
     // 앞으로 나온 하나
     const on = show, b = on?.b ?? leaving?.b; if (on) on.at = Math.min(1, on.at + dt / (reduced ? 0.01 : 0.34)); else if (leaving) leaving.k = Math.min(1, leaving.k + dt / (reduced ? 0.01 : 0.28))
@@ -75,7 +76,11 @@ export async function buildCabin({ PIXI, root, size, reduced }: SceneContext, in
     if (b) {
       const H = Math.min(SHOW.h, (900 / b.pic.texture.width) * b.pic.texture.height), wall = b.good.kind === 'poster', sy = SHOW.y + (wall ? 0 : H / 2); let hop = 0, turn = 0, v = { sx: 1, sy: 1 }, lean = 0
       if (on) { if (on.at >= 1 && on.act < 1) on.act = Math.min(1, on.act + dt / 1.15); const a = on.act; if (a > 0 && a < 1 && !reduced) { if (a < 0.18) v = keepVolume(1 - 0.13 * Math.sin((a / 0.18) * Math.PI * 0.5)); else if (a < 0.62) { const w = (a - 0.18) / 0.44; hop = 96 * Math.sin(Math.PI * w); v = keepVolume(1 + 0.07 * Math.cos(Math.PI * w)); lean = 0.1 * Math.sin(Math.PI * 2 * w) } else { const w = (a - 0.62) / 0.38; v = keepVolume(1 - 0.13 * Math.sin(w * Math.PI * 2.5) * (1 - w)) } }
-        if (on.grab === null && !reduced) { on.turn += on.spin * dt; on.spin *= Math.exp(-dt * 2.4); if (Math.abs(on.spin) < 0.5) { const full = Math.round(on.turn / (Math.PI * 2)) * Math.PI * 2; on.turn += (full - on.turn) * Math.min(1, dt * 5) } } turn = on.turn }
+        if (on.grab === null && !reduced) { on.turn += on.spin * dt; on.spin *= Math.exp(-dt * 2.4); if (Math.abs(on.spin) < 0.5) { const full = Math.round(on.turn / (Math.PI * 2)) * Math.PI * 2; on.turn += (full - on.turn) * Math.min(1, dt * 5) } } turn = on.turn
+        if (b.faces && !reduced && on.grab === null && on.far === 0 && on.act < 1) {
+          turn += Math.PI * 2 * ease(Math.max(0, (on.act - .24) / .76))
+        }
+      }
       const s = b.h / goodTex(b).height, S1 = H / goodTex(b).height, z = s + (S1 - s) * u; b.box.position.set(b.tx + (SHOW.x - b.tx) * u, b.ty + (sy - b.ty) * u - hop - 60 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0)); b.shade.alpha = 0; b.pic.rotation = lean
       const cell = b.faces && Math.abs(turn) > 0.02 ? faceOf(turn) : -1, spun = cell >= 0 ? (goodTex(b).height / b.faces![cell].height) * 1.06 : 1; b.pic.texture = cell >= 0 ? b.faces![cell] : goodTex(b); const c = Math.cos(turn), flat = cell >= 0 ? 1 : (c < 0 ? -1 : 1) * Math.max(0.07, Math.abs(c)); b.pic.scale.set(z * v.sx * flat * spun, z * v.sy * spun); b.pic.tint = cell < 0 && c < 0 ? 0xd9c3b4 : 0xffffff
       if (leaving && leaving.k >= 1) { drop(b); b.x = b.tx; b.y = b.ty; b.land = 0.001; b.tilt = 0; things.addChild(b.box); leaving = null }
