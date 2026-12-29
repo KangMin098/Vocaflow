@@ -11,6 +11,7 @@ import { HubWalletProvider } from '../HubWalletContext'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { cleanHome, visitorRequest } from '@/lib/play-content/home'
+vi.mock('@/lib/play-content/speak', () => import('./speak-test-double'))
 
 let host: HTMLDivElement, root: Root
 const spoken: string[] = []

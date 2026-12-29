@@ -11,6 +11,7 @@ import { TRIP_CUT_ART_IDS } from '../PlayExpeditionArt'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
 import { postcardVoiceKey, TRIP_CUTS, tripCuts, WORLD_BADGE, type AlbumCard, type PlaceId } from '@/lib/play-content/expedition'
 import type { PlayGrowth } from '@/lib/play-content/growth'
+vi.mock('@/lib/play-content/speak', () => import('./speak-test-double'))
 
 vi.mock('@/lib/play-content/sfx', () => ({ sfx: () => {} }))
 

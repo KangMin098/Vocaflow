@@ -10,6 +10,7 @@ import { arrivalQuiz, GRAND_BADGE, packList, packThing, PLACE_BADGES, PLACE_SHOT
 import { PlayRecallProvider } from '../PlayRecall'
 import { SOUVENIR_ART_IDS } from '../PlayExpeditionArt'
 import type { PlayGrowth } from '@/lib/play-content/growth'
+vi.mock('@/lib/play-content/speak', () => import('./speak-test-double'))
 
 vi.mock('@/lib/play-content/sfx', () => ({ sfx: () => {} }))
 

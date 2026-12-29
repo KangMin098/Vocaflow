@@ -155,7 +155,6 @@ export function shapeSfx(name: SfxName, notes: readonly Note[], t: number, state
 /** 낱말 소리·안내 음성이 나오는 동안 효과음을 낮춘다(영어 소리를 가리지 않는다) */
 export function speechPlaying(): boolean {
   try {
-    if (typeof window !== 'undefined' && window.speechSynthesis?.speaking) return true
     if (typeof document === 'undefined') return false
     for (const el of Array.from(document.querySelectorAll('audio'))) if (!el.paused && !el.ended && !el.muted) return true
   } catch { /* 판정 실패면 낮추지 않는다 */ }
