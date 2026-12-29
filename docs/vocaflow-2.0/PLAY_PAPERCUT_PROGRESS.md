@@ -142,3 +142,8 @@
 - 친구의 자란 모습 기준 그림: 서른 명의 a-rest · b-rest 를 같은 배율 · 발 맞춤으로 나란히(`friend-pairs/make.py`) → `papercut/friend/_pairs/<이름>.jpg` + `pairs.json`(a_h · b_h 픽셀, 비율). b 가 a 의 1.0~1.25배(mub 1.0 · hev 1.1 · mip 1.13 · lum 1.16 · bix 1.17 · teb 1.18, 나머지 1.2~1.25).
 - red 낱말: 「채운 덩어리, 구멍 없음」으로 다시 뽑아 통과(눈 확인) → `papercut/words-anime/red.webp`, PLAY_LATER 줄 뺌. 약한 쪽 3장(l11-u6 p1·p6, outside-review p6)은 앞 묶음에서 이미 고침.
 - 원본 `C:/vf-raw/keeper/`(ref · sheet · closed). 친구 책 쪽 그림(3번)은 `PLAY_FRIEND_BOOKS_ISL1.json` 대기.
+
+## 2026-12-29 (조율 16:00 묶음 2) — 친구 책 쪽 그림 섬 1 다섯 권 40쪽
+- `PLAY_FRIEND_BOOKS_ISL1.json`(Pip · Tug · Mip · Tav · Dov, 8쪽씩)의 scene 한 줄대로 쪽마다 한 장(`friend-books/gen.py`): 친구 첫 모습 참조 + 2쪽부터 1쪽(같은 책 세계) 참조, 주인공 쪽은 Kit 첫 모습(`play-codex-out/heroes/kit-1`)을 옷 · 머리 색 참조로만 쓰고 뒷모습·손만(얼굴 없음). 불투명 1536×1024 webp q82 → `papercut/friend-book/i1/<이름>/p<n>.webp`(폴더 이름은 이쪽 제안). 글자 · 누를 곳 없음.
+- 다른 모델(Opus) 한 번: 5쪽 탈락(pip p6 컵 모자 색이 분홍이 아니라 파랑 · pip p5 Pip 은 색이 남음 · mip p3 더위에 늘어진 모습이 아님 · mip p1 차가운 물빛 아님 · tug p7 올라가는 모습 빠짐) → 한 번씩 고침, 눈 확인 통과. 주인공은 전부 뒷모습/손만, 알려진 캐릭터 연상 강한 것 없음(Mip 은 일반 새끼 물범 인형 결로 옅음).
+- 구현 참고: Dov p1 「bed」는 소라 집이 분명히 보이게, Tug p5 는 정지한 친구들로 소리 없음을 그림. 퀴즈 보기 그림은 낱말 그림(words-anime)을 쓰면 됨. 원본 `C:/vf-raw/friend-books/i1/`(고치기 전 `*.r0.png`). 섬 2~6 책 파일(ISL2~6)이 있으니 필요할 때 같은 스크립트로 이어 그릴 수 있음.
