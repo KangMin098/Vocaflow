@@ -1,0 +1,433 @@
+{
+  "m12all/book-open-done": {
+    "viewport": [
+      1280,
+      800
+    ],
+    "demo": "book",
+    "cuts": [
+      [
+        "m=open&f=pip",
+        142
+      ],
+      [
+        "m=done&f=pip&h=pip",
+        150
+      ]
+    ]
+  },
+  "m13/story/isl1-open": {
+    "demo": "story",
+    "head": {
+      "file": "island-open-2/isl1.mp4",
+      "sec": 2.5,
+      "seamless": true
+    },
+    "cuts": [
+      [
+        "id=i1-open&h=pip",
+        1200
+      ]
+    ]
+  },
+  "m13/story/isl1-l1": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i1-l1&h=pip",
+        540
+      ]
+    ]
+  },
+  "m13/story/isl1-close": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i1-close&h=pip",
+        1200
+      ]
+    ],
+    "tail": [
+      "island-close/isl1.mp4",
+      "island-sail/sail1.mp4"
+    ]
+  },
+  "m13/story/isl2-open": {
+    "demo": "story",
+    "head": {
+      "file": "island-open-2/isl2.mp4",
+      "sec": 2.5,
+      "seamless": true
+    },
+    "cuts": [
+      [
+        "id=i2-open&h=pip",
+        1050
+      ]
+    ]
+  },
+  "m13/story/isl1-l2": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i1-l2&h=pip",
+        570
+      ]
+    ]
+  },
+  "m13/story/isl1-l3": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i1-l3&h=pip",
+        540
+      ]
+    ]
+  },
+  "m13/story/isl1-l4": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i1-l4&h=pip",
+        570
+      ]
+    ]
+  },
+  "m13/story/isl1-l5": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i1-l5&h=pip",
+        600
+      ]
+    ]
+  },
+  "m13/habits-isl1": {
+    "demo": "place",
+    "viewport": [
+      768,
+      480
+    ],
+    "cuts": [
+      [
+        "s=home&p=friends&lv=1",
+        [
+          7,
+          "touch(330,324)",
+          122
+        ]
+      ],
+      [
+        "s=home&p=friends&lv=2",
+        [
+          7,
+          "touch(330,324)",
+          122
+        ]
+      ],
+      [
+        "s=home&p=friends&lv=3",
+        [
+          7,
+          "touch(330,324)",
+          122
+        ]
+      ],
+      [
+        "s=home&p=friends&lv=4",
+        [
+          7,
+          "touch(330,324)",
+          122
+        ]
+      ],
+      [
+        "s=home&p=friends&lv=5",
+        [
+          7,
+          "touch(330,324)",
+          122
+        ]
+      ]
+    ]
+  },
+  "m15/zig-book": {
+    "demo": "book",
+    "cuts": [
+      [
+        "m=open&f=pip&h=zig",
+        142
+      ],
+      [
+        "m=done&f=pip&h=zig",
+        150
+      ]
+    ]
+  },
+  "m15/pip-cabin": {
+    "demo": "cabin",
+    "cuts": [
+      [
+        "day=1&empty=1&g=1&h=pip",
+        [
+          48,
+          {
+            "drag": [
+              507,
+              702,
+              545,
+              407,
+              39
+            ]
+          },
+          54,
+          {
+            "drag": [
+              545,
+              408,
+              1106,
+              568,
+              54
+            ]
+          },
+          84,
+          "if(!window.outfit?.bag.includes('pip-badge'))throw Error('bag not attached '+JSON.stringify(window.room))"
+        ]
+      ]
+    ]
+  },
+  "m15/zig-cabin": {
+    "demo": "cabin",
+    "cuts": [
+      [
+        "day=1&empty=1&g=1&h=zig",
+        [
+          48,
+          {
+            "drag": [
+              507,
+              702,
+              545,
+              407,
+              39
+            ]
+          },
+          54,
+          {
+            "drag": [
+              545,
+              408,
+              1106,
+              568,
+              54
+            ]
+          },
+          84,
+          "if(!window.outfit?.bag.includes('pip-badge'))throw Error('bag not attached '+JSON.stringify(window.room))"
+        ]
+      ]
+    ]
+  },
+  "m15/shop": {
+    "demo": "cabin",
+    "cuts": [
+      [
+        "day=1&shop=1",
+        [
+          58,
+          "h.select(1)",
+          84
+        ]
+      ]
+    ]
+  },
+  "m15/pip-day": {
+    "demo": "lesson",
+    "cuts": [
+      [
+        "h=pip&alone&spoken=%5B%7B%22at%22%3A0.5%2C%22clip%22%3A%22f30b9bb988474eceb810%22%2C%22seconds%22%3A0.91%7D%2C%7B%22at%22%3A3.5%2C%22clip%22%3A%22704594f882e30ee5474e%22%2C%22seconds%22%3A1.04%7D%2C%7B%22at%22%3A11.5%2C%22clip%22%3A%22f30b9bb988474eceb810%22%2C%22seconds%22%3A0.91%7D%2C%7B%22at%22%3A21.5%2C%22clip%22%3A%22704594f882e30ee5474e%22%2C%22seconds%22%3A1.04%7D%2C%7B%22at%22%3A31.5%2C%22clip%22%3A%22704594f882e30ee5474e%22%2C%22seconds%22%3A1.04%7D%2C%7B%22at%22%3A40.6%2C%22clip%22%3A%22f30b9bb988474eceb810%22%2C%22seconds%22%3A0.91%7D%2C%7B%22at%22%3A43.6%2C%22clip%22%3A%22704594f882e30ee5474e%22%2C%22seconds%22%3A1.04%7D%2C%7B%22at%22%3A57.4%2C%22clip%22%3A%22094854b2f18c9fbc8fc5%22%2C%22seconds%22%3A0.87%7D%5D",
+        1800
+      ]
+    ]
+  },
+  "m15/zig-day": {
+    "demo": "lesson",
+    "cuts": [
+      [
+        "h=zig&alone&spoken=%5B%7B%22at%22%3A0.5%2C%22clip%22%3A%22f30b9bb988474eceb810%22%2C%22seconds%22%3A0.91%7D%2C%7B%22at%22%3A3.5%2C%22clip%22%3A%22704594f882e30ee5474e%22%2C%22seconds%22%3A1.04%7D%2C%7B%22at%22%3A11.5%2C%22clip%22%3A%22f30b9bb988474eceb810%22%2C%22seconds%22%3A0.91%7D%2C%7B%22at%22%3A21.5%2C%22clip%22%3A%22704594f882e30ee5474e%22%2C%22seconds%22%3A1.04%7D%2C%7B%22at%22%3A31.5%2C%22clip%22%3A%22704594f882e30ee5474e%22%2C%22seconds%22%3A1.04%7D%2C%7B%22at%22%3A40.6%2C%22clip%22%3A%22f30b9bb988474eceb810%22%2C%22seconds%22%3A0.91%7D%2C%7B%22at%22%3A43.6%2C%22clip%22%3A%22704594f882e30ee5474e%22%2C%22seconds%22%3A1.04%7D%2C%7B%22at%22%3A57.4%2C%22clip%22%3A%22094854b2f18c9fbc8fc5%22%2C%22seconds%22%3A0.87%7D%5D",
+        1800
+      ]
+    ]
+  },
+  "m15/pip-pick": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=meet",
+        [
+          85,
+          "choose('tug')",
+          42,
+          "choose('fen')",
+          42,
+          "choose('zig')",
+          42,
+          "choose('pip')",
+          45,
+          "done()",
+          70
+        ]
+      ]
+    ]
+  },
+  "m15/pip-friend": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=friend&f=pip&h=pip",
+        155
+      ]
+    ]
+  },
+  "m15/pip-home": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=home&lv=1&h=pip",
+        [
+          56,
+          "touch(833,548)",
+          136
+        ]
+      ]
+    ]
+  },
+  "m15/pip-diary": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=diary&i=1&done=1&h=pip",
+        108
+      ]
+    ]
+  },
+  "m15/zig-pick": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=meet",
+        [
+          85,
+          "choose('tug')",
+          42,
+          "choose('fen')",
+          42,
+          "choose('zig')",
+          42,
+          45,
+          "done()",
+          70
+        ]
+      ]
+    ]
+  },
+  "m15/zig-friend": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=friend&f=pip&h=zig",
+        155
+      ]
+    ]
+  },
+  "m15/zig-home": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=home&lv=1&h=zig",
+        [
+          56,
+          "touch(833,548)",
+          136
+        ]
+      ]
+    ]
+  },
+  "m15/zig-diary": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=diary&i=1&done=1&h=zig",
+        108
+      ]
+    ]
+  },
+  "m15/before": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=before&i=1",
+        63
+      ]
+    ]
+  },
+  "m15/after": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=after&i=1",
+        96
+      ]
+    ]
+  },
+  "m15/zig-isl1-open": {
+    "demo": "story",
+    "head": {
+      "file": "island-open-2/isl1.mp4",
+      "sec": 2.5,
+      "seamless": true
+    },
+    "cuts": [
+      [
+        "id=i1-open&h=zig&g=1",
+        1200
+      ]
+    ]
+  },
+  "m15/zig-isl1-l1": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i1-l1&h=zig&g=1",
+        540
+      ]
+    ]
+  },
+  "m15/zig-isl1-close": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i1-close&h=zig&g=1",
+        1200
+      ]
+    ],
+    "tail": [
+      "island-close/isl1.mp4",
+      "island-sail/sail1.mp4"
+    ]
+  },
+  "m15/zig-isl2-open": {
+    "demo": "story",
+    "head": {
+      "file": "island-open-2/isl2.mp4",
+      "sec": 2.5,
+      "seamless": true
+    },
+    "cuts": [
+      [
+        "id=i2-open&h=zig&g=1",
+        1050
+      ]
+    ]
+  }
+}

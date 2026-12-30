@@ -1,5 +1,6 @@
 // scripts/play-world/bake/demos/lesson.tsx
 import * as PIXI from 'pixi.js'
+import { buildGoodsMotion } from '@/components/kids/papercut/motion/goods/goods-motion'
 import { WORD_ART } from '@/components/kids/papercut/game-art/word-art.generated'
 import { lessonActors, type LessonMode } from '@/components/kids/papercut/motion/day/lesson-actors'
 import { ANSWER_S, type Answer } from '@/components/kids/papercut/motion/grow/react'
@@ -10,12 +11,13 @@ const w = window as any, query = new URLSearchParams(location.search)
   const app = new PIXI.Application()
   await app.init({ width: innerWidth, height: innerHeight, antialias:true, preserveDrawingBuffer:true, autoStart:false })
   document.body.appendChild(app.canvas)
-  setGrowth({islandsDone:0,levelsDone:1,picks:{1:'pip'}})
+  const hero = (query.get('h')??'pip') as 'pip'|'zig'
+  setGrowth({islandsDone:0,levelsDone:1,picks:{1:hero}})
   const reduced = query.has('r'), size = () => ({ w:innerWidth, h:innerHeight })
   const ctx = { PIXI, app, reduced, size, root:app.stage } as any
   const place = await buildPlace(ctx, 'ship1', true)
   const rail = new PIXI.Container()
-  const lead = await lessonActors({...ctx,root:rail},'pip','pip')
+  const lead = await lessonActors({...ctx,root:rail},hero,query.has('alone') ? undefined : 'pip')
   const answers = query.has('answers')
   // 섬 1 my-room 첫날의 그림 순서만 재생한다. 활동·정답·저장 경로를 호출하지 않는다.
   const room = ['bag','bed','box','door','book','cup']
@@ -33,6 +35,7 @@ const w = window as any, query = new URLSearchParams(location.search)
     cards.addChild(view)
     return view
   }))
+  const light = await buildGoodsMotion(ctx)
   const scale = innerWidth/1280
   cards.scale.set(scale)
   marks.scale.set(scale)
@@ -53,7 +56,7 @@ const w = window as any, query = new URLSearchParams(location.search)
         marks.circle(item.x,item.y+47,18+56*(s-4.3)).stroke({width:8,color:0xf2af35,alpha:Math.min(1,5.35-s)})
       if(slot===5 && j===1) item.scale.x *= Math.min(1,.16+(s%3)*3)
     }
-    if((slot===3 && s<8.45) || (s>1.5 && s<3.4)){
+    if((slot===3 && s<8.45) || spoken.some(c=>t>=c.at && t<c.at+c.seconds)){
       const x=slot===3?582:420
       for(let i=-3;i<=3;i++){
         const h=12+38*Math.abs(Math.cos(i*.72+s*5))
@@ -66,7 +69,10 @@ const w = window as any, query = new URLSearchParams(location.search)
   rail.position.set(innerWidth * (full ? .16 : .04), innerHeight * (full ? .16 : .43))
   const modes: LessonMode[] = ['listen','listen','listen','talk','talk','read']
   const feedback: Answer[] = ['right','again','helped','right','right','right']
-  let t=0
+  let t=0, collected=-1
+  w.events=[]
+  const spoken = JSON.parse(query.get('spoken')??'[]') as {at:number;clip:string;seconds:number}[]
+  w.events.push(...spoken)
   w.go = async (seconds:number)=>{
     const dt=1/60
     for(let i=0;i<Math.round(seconds*60);i++){
@@ -77,7 +83,14 @@ const w = window as any, query = new URLSearchParams(location.search)
       const k=(s-(answers ? .1 : 8.45))/ANSWER_S[kind]
       const mode = modes[slot%6]
       if (!answers) present(Math.min(5,slot),s)
-      lead.draw(dt,Math.max(0,s-1.5), k>=0 && k<1 ? {kind,k,variant:slot%8}:null, answers?undefined:mode, !answers && s>1.5 && s<3.4)
+      const listening=spoken.some(c=>t>=c.at && t<c.at+c.seconds)
+      if(!answers && k>=0 && collected!==slot) {
+        collected=slot
+        if(kind==='right') light.collect()
+        w.events.push({at:t,effect:kind==='right'?'chime':'tap'})
+      }
+      light.tick(dt,t)
+      lead.draw(dt,Math.max(0,s-1.5),k>=0 && k<1?{kind,k,variant:slot%8}:null,answers?undefined:mode,listening)
     }
     app.render()
   }

@@ -1,0 +1,83 @@
+--- a/apps/web/src/components/kids/papercut/motion/thing/meal-scene.ts
++++ b/apps/web/src/components/kids/papercut/motion/thing/meal-scene.ts
+@@ -3,6 +3,7 @@
+ import { stageAct } from '../home/act'
+ import type { ShellIO } from '../MomentShell'
+ import type { SceneContext } from '../PixiStage'
++import { inkedUrl } from '../world/ground'
+ import { cutMeal, MEALS, THING_SEQUENCES, type MealWord } from './parts'
+ 
+ export type MealAssets = { pip: string; meal: string; kitchen: string }
+@@ -10,9 +11,9 @@
+ const arc = (x: number) => 4 * x * (1 - x)
+ 
+ export function buildMealScene(ctx: SceneContext, io: ShellIO, input: { assets: MealAssets; word: MealWord }) {
+-  const { assets: a, word } = input, how = MEALS[word]
++  const { assets: a, word } = input, how = MEALS[word], sheetUrl = inkedUrl(a.meal), fresh = sheetUrl !== a.meal /* D3 의 새 그림: 잔 · 뚜껑의 자리가 옛 그림과 다르다 */
+   const { Graphics, Container } = ctx.PIXI
+-  return stageAct(ctx, io, { back: { kind: 'kitchen', url: a.kitchen }, pip: a.pip, sheet: a.meal, height: 472, plays: THING_SEQUENCES }, (d, sheet) => {
++  return stageAct(ctx, io, { back: { kind: 'kitchen', url: a.kitchen }, pip: a.pip, sheet: sheetUrl, height: 472, plays: THING_SEQUENCES }, (d, sheet) => {
+     const cut = cutMeal(ctx.PIXI, sheet), main = cut(word, 0, 0), pip = d.pip
+     const prop = new Container(), detail = new Graphics(), front = new Graphics()
+     prop.addChild(main, detail)
+@@ -33,12 +34,18 @@
+         const up = step(time, 0, .28) - step(time, .72, 1)
+         const level = 80 * step(time, .29, .71)
+         const mouth = pip.at(d.world, 'head', 966, 838)
+-        prop.position.set(991 + (mouth.x + 214 - 991) * up, 316 + (mouth.y - 31 - 316) * up)
++        prop.position.set(991 + (mouth.x + (fresh ? 241 : 214) - 991) * up, 316 + (mouth.y - (fresh ? 12 : 31) - 316) * up)
+         shade.x = prop.x - 147
+         shade.alpha = 1 - .7 * up
+         if (up > .92) pip.mouth('mouthChew')
+         detail.clear()
+-        if (level > 0) {
++        if (level > 0 && fresh) {
++          const y = 118 + level * 1.7, k = level * 1.7
++          detail.moveTo(50, 118).bezierCurveTo(60, 92, 236, 92, 246, 118).lineTo(246 - k * .15, y).lineTo(50 + k * .16, y).fill(0xf5dccf)
++            .moveTo(70, 128).lineTo(70 + k * .14, y).stroke({ width: 9, color: 0xffffff, alpha: .8, cap: 'round' })
++            .moveTo(201, 104).lineTo(201 - k * .34, 104 + k).stroke({ width: 19, color: 0xfff6ec }).moveTo(197 - k * .12, 116 + k * .35).lineTo(197 - k * .2, 116 + k * .6).stroke({ width: 19, color: 0xe5564c })
++            .ellipse(148, y, 98 - k * .155, 21).fill(0xffa21f).ellipse(148, y - 2, 88 - k * .155, 15).fill(0xffbd4a)
++        } else if (level > 0) {
+           detail.moveTo(42, 156).bezierCurveTo(44, 128, 194, 128, 197, 156)
+             .lineTo(197 - level * .12, 156 + level).lineTo(42 + level * .12, 156 + level).fill(0xe0f3fe)
+             // 수면이 내려가면 원래 액체와 함께 가려진 빨대의 굽은 부분도 이어 그린다.
+@@ -51,8 +58,7 @@
+       // 앞쪽 과일 위로 액체가 번지지 않게 원래 그림을 한 번 더 잘라 덮는다.
+       const fruit = cut('juice', 0, 0)
+       const mask = new Graphics().ellipse(195, 281, 75, 54).fill(0xffffff)
+-      prop.addChild(fruit, mask)
+-      fruit.mask = mask
++      if (!fresh) { prop.addChild(fruit, mask); fruit.mask = mask }
+     } else if (how === 'spread') {
+       const toast = new Graphics()
+       toast.roundRect(534, 462, 232, 195, 46).fill(0xc67532).roundRect(546, 470, 208, 171, 38).fill(0xf9dba1)
+@@ -89,7 +95,7 @@
+         spoon.alpha = step(time, 0, .1)
+         if (scoop > .87) pip.mouth('mouthOpen')
+         front.clear()
+-        for (let i = 0; i < 3; i++) {
++        if (!fresh) for (let i = 0; i < 3; i++) { // 새 그림에는 김이 그려져 있다
+           const p = (time * 2 + i / 3) % 1, sx = 790 + i * 52, sy = 333 - 76 * p
+           front.moveTo(sx, sy).bezierCurveTo(sx - 28, sy - 24, sx + 20, sy - 25, sx, sy - 52)
+             .stroke({ width: 12, color: 0xfff7e6, alpha: arc(p) * step(time, 0, .1), cap: 'round' })
+@@ -109,8 +115,8 @@
+       }
+     } else if (how === 'uncap') {
+       const top = cut('bottle', 0, 0), lid = new Container()
+-      const capMask = new Graphics().rect(0, 0, 190, 76).fill(0xffffff)
+-      const bodyMask = new Graphics().rect(0, 76, 190, 276).fill(0xffffff)
++      const capMask = new Graphics().rect(0, 0, 190, fresh ? 66 : 76).fill(0xffffff)
++      const bodyMask = new Graphics().rect(0, fresh ? 66 : 76, 190, 286).fill(0xffffff)
+       prop.addChild(bodyMask, lid)
+       lid.addChild(top, capMask)
+       top.mask = capMask
+@@ -124,7 +130,8 @@
+       animate = () => {
+         const k = step(time, 0, .84)
+         detail.clear()
+-        if (k) detail.moveTo(19, 56).lineTo(51, 270).quadraticCurveTo(148, 328, 248, 270)
++        if (k && fresh) detail.ellipse(149, 28, 112, 21).stroke({ color: 0x2b8fc4, width: 8, alpha: k })
++        else if (k) detail.moveTo(19, 56).lineTo(51, 270).quadraticCurveTo(148, 328, 248, 270)
+           .lineTo(278, 56).ellipse(148, 56, 129, 32).stroke({ color: 0x318bba, width: 7, alpha: k })
+       }
+     }

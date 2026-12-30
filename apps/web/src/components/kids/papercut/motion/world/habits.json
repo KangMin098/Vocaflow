@@ -11,7 +11,7 @@
     "picture": "cup-hat"
   },
   "tug": {
-    "word": "mouse",
+    "word": "small",
     "act": "wow",
     "pose": "air",
     "fx": "foot-dust",
@@ -22,7 +22,7 @@
     "picture": "mouse-tree"
   },
   "mip": {
-    "word": "bed",
+    "word": "hair",
     "act": "joy",
     "pose": "sit",
     "fx": "breeze",
@@ -44,7 +44,7 @@
     "picture": "tangled-limbs"
   },
   "dov": {
-    "word": "shell",
+    "word": "bear",
     "act": "wow",
     "pose": "sit",
     "fx": "ripple",
@@ -55,7 +55,7 @@
     "picture": "shell-mimic"
   },
   "fen": {
-    "word": "cup",
+    "word": "pencil",
     "act": "hello",
     "pose": "look-back",
     "fx": "spark-small",
@@ -77,7 +77,7 @@
     "picture": "desk-dance"
   },
   "mub": {
-    "word": "bag",
+    "word": "grass",
     "act": "hello",
     "pose": "sit",
     "fx": "spark-small",
@@ -110,7 +110,7 @@
     "picture": "ten-socks"
   },
   "zig": {
-    "word": "shoe",
+    "word": "shop",
     "act": "joy",
     "pose": "air",
     "fx": "foot-dust",
@@ -121,7 +121,7 @@
     "picture": "shoe-chair"
   },
   "fub": {
-    "word": "milk",
+    "word": "swim",
     "act": "joy",
     "pose": "sit",
     "fx": "splash",
@@ -132,7 +132,7 @@
     "picture": "milk-swim"
   },
   "bim": {
-    "word": "cake",
+    "word": "game",
     "act": "hello",
     "pose": null,
     "fx": "ripple",
@@ -143,7 +143,7 @@
     "picture": "cake-skate"
   },
   "teb": {
-    "word": "sleep",
+    "word": "open",
     "act": "say",
     "pose": "sleep",
     "fx": "breeze",
@@ -154,7 +154,7 @@
     "picture": "shell-wait-sleep"
   },
   "vun": {
-    "word": "drum",
+    "word": "party",
     "act": "joy",
     "pose": null,
     "fx": "spark-small",
@@ -165,7 +165,7 @@
     "picture": "shirt-drum"
   },
   "bix": {
-    "word": "rock",
+    "word": "crayon",
     "act": "say",
     "pose": "look-back",
     "fx": "breeze",
@@ -209,7 +209,7 @@
     "picture": "mask-dream"
   },
   "mox": {
-    "word": "ball",
+    "word": "basket",
     "act": "joy",
     "pose": "air",
     "fx": "ripple",
@@ -220,7 +220,7 @@
     "picture": "tennis-ball"
   },
   "kol": {
-    "word": "red",
+    "word": "village",
     "act": "wow",
     "pose": "sit",
     "fx": "spark-small",
@@ -231,7 +231,7 @@
     "picture": "mushroom-red"
   },
   "jot": {
-    "word": "kite",
+    "word": "plane",
     "act": "wow",
     "pose": "air",
     "fx": "breeze",
@@ -242,7 +242,7 @@
     "picture": "kite-tree"
   },
   "zun": {
-    "word": "hat",
+    "word": "round",
     "act": "hello",
     "pose": "look-back",
     "fx": "splash",
@@ -253,7 +253,7 @@
     "picture": "fish-hat"
   },
   "tob": {
-    "word": "rain",
+    "word": "roll",
     "act": "say",
     "pose": null,
     "fx": "ripple",
@@ -264,7 +264,7 @@
     "picture": "count-rain"
   },
   "wem": {
-    "word": "cow",
+    "word": "knock",
     "act": "wow",
     "pose": "look-back",
     "fx": "foot-dust",
@@ -275,7 +275,7 @@
     "picture": "door-cow"
   },
   "ren": {
-    "word": "whale",
+    "word": "float",
     "act": "hello",
     "pose": "sleep",
     "fx": "ripple",
@@ -286,7 +286,7 @@
     "picture": "whale-bath"
   },
   "lum": {
-    "word": "moon",
+    "word": "magic",
     "act": "wow",
     "pose": "air",
     "fx": "spark-small",
@@ -297,7 +297,7 @@
     "picture": "moon-flight"
   },
   "vox": {
-    "word": "train",
+    "word": "engine",
     "act": "wow",
     "pose": "prepare",
     "fx": "breeze",
@@ -308,7 +308,7 @@
     "picture": "nose-train"
   },
   "wim": {
-    "word": "two",
+    "word": "curious",
     "act": "say",
     "pose": "look-back",
     "fx": "foot-dust",
@@ -319,7 +319,7 @@
     "picture": "shadow-twin"
   },
   "gav": {
-    "word": "fish",
+    "word": "swing",
     "act": "joy",
     "pose": null,
     "fx": "splash",

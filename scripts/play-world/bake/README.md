@@ -61,3 +61,25 @@ voyage.json의 여섯 등대는 keeper-lights, 두 번의 성장은 grow-isl3과
 ## 저속 CPU와 줄임 모드
 
 OUT에 별도 출력 폴더를 지정하고 PERF=normal 또는 PERF=reduced로 bake.mjs를 실행한다. 첫 설정은 1024×640, CPU 6배 감속에서 홈·수업·이야기·선실을 각각 새 문맥으로 열고 4초 이상 측정한다. 둘째 설정은 줄임 모드의 정지 화면을 저장한다. CASES에 쉼표로 구분한 이름을 주면 해당 장면만 확인한다. 결과는 results.json과 장면별 JPEG이다. 메모리는 무대의 텍스처 소스를 중복 없이 세어 RGBA 4바이트로 환산한 추정치다.
+
+## 걸리는 시간 (D2 · 12-30, 그림 장치 없는 리눅스 컨테이너에서 잰 값)
+
+| 영상 | 초 | 영상 | 초 |
+|---|---:|---|---:|
+| anime-first-pick | 71 | friend-two-ways | 119 |
+| anime-friend | 95 | anime-places | 147 |
+| anime-grow | 60 | new-art-words | 80 |
+| hero1-grow | 61 | story-isl1-open | 256 |
+| hero1-friend | 91 | story-isl1-meet | 247 |
+| grow-friend | 108 | story-isl1-close | 289 |
+
+`demos/words.tsx` 는 등록된 낱말의 뜻 장면을 앱과 같은 길로 세운다. 섬마다의 정지 그림을 이것으로 찍었다.
+
+## 섬 1을 처음부터 잇는 시연
+
+앱 화면을 녹화하거나 아이의 학습 기록을 바꾸지 않는다. 첫 모습 Kit(pip)과 Ari(zig)의 선택부터 섬 2 입구까지 실제 움직임 부품을 렌더한다. 학습 여섯 종류는 정답·다시 시도·도움 반응을 눈으로 비교하게 만든 시연이다.
+
+1. 이 폴더에서 BATCH를 whole.json의 절대 경로로, OUT을 출력 폴더로 정한다. SIZE=1280x800, TWOS=1로 node bake.mjs를 실행한다. 장면을 60Hz로 갱신하고 30fps로 기록한다. 일부 연속 동작은 같은 그림을 두 장씩 쓴다. 버릇과 대사는 표시한 첫 프레임에 녹음 시작을 맞춘다.
+2. 승인된 배역 맵에서 해당 clip과 일치하는 WAV를 출력 폴더의 voice13/<clip>.wav로 둔다. 앱의 효과음은 public/audio/play-sfx에서 읽는다. 없는 대사에 다른 목소리를 채우지 않는다.
+3. node whole.mjs <출력 폴더> kit 또는 ari를 실행한다. 마지막 인자로 추가 납품 폴더를 줄 수 있다. final에 소리 있는 영상이 생긴다. 장면마다 12프레임을 겹치며 소리 시작도 그만큼 당긴다. m15의 같은 이름 JSON에 시작 프레임과 소리 시각을 쓴다.
+4. 짧은 확인본은 node mix.mjs <입력 mp4> <출력 mp4> <voice13 폴더>로 만든다. 입력 옆의 .mp4.events.json을 사용한다. 재생할 파일이 없으면 중단한다.

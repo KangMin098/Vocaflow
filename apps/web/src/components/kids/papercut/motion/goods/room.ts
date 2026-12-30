@@ -35,3 +35,10 @@ export function put(at: Shelf, id: string, spot: SpotId | null): Shelf {
 export const inBasket = (owned: readonly string[], at: Shelf, worn: Outfit, most = 8): string[] => { const on = new Set([worn.hat, worn.scarf, ...worn.bag]); return owned.filter(g => goodOf(g) && !at[g] && !on.has(g)).slice(0, most) }
 /** 돌려 보기: 돌린 각(라디안) → 여덟 장 가운데 몇째 */
 export const faceOf = (angle: number): number => ((Math.round(angle / (Math.PI / 4)) % 8) + 8) % 8
+
+// 선실에 놓은 것과 몸에 단 것, 바구니에서 실제로 보이는 앞줄만 기다린다.
+export function firstGoods(owned: readonly string[], at: Shelf, tier: Group, worn: Outfit) {
+  const room = settle(at, owned, tier, worn)
+  const visible = new Set([...Object.keys(room), worn.hat, worn.scarf, ...worn.bag, ...inBasket(owned, room, worn)])
+  return { first: owned.filter(id => visible.has(id)), later: owned.filter(id => !visible.has(id)) }
+}

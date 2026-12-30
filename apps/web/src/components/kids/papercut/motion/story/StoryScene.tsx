@@ -10,21 +10,23 @@ import { newHeroesOn } from '../rig/layered-art'
 import { buildVoyage, voyageSeconds, type Voyage } from './voyage'
 import { buildBook, type BookMode } from './book-scene'
 import { afterFilm, sceneOf } from './cues'
+import type { Playback } from './speech'
 import { buildStory, type StoryLine } from './story-scene'
 
 type Sound = 'swish' | 'lift' | 'chime' | 'tap' | 'finish'
 type Common = { who?: Who; reduced?: boolean; paused?: boolean; listening?: () => boolean; onSound?: (n: Sound) => void; onReady?: () => void; onEnd: () => void }
 const cover = { position: 'absolute', inset: 0 } as const
-export function StoryScene({ scene, film = false, who, reduced = false, paused, listening, onSay, onSound, onReady, onEnd }: Common & { /** 콘티의 장면 이름(i1-open …)을 가진 것이면 된다 */ scene: { id: string }; /** 바로 앞에 섬 마침 영상이 나왔다: 등불을 켜는 컷까지는 건너뛴다 */ film?: boolean; onSay?: (l: StoryLine) => void }) {
+export function StoryScene({ scene, film = false, epilogue: includeEnding = true, who, reduced = false, paused, listening, playback, onSilence, onSay, onSound, onReady, onEnd }: Common & { /** 콘티의 장면 이름(i1-open …)을 가진 것이면 된다 */ scene: { id: string }; /** 바로 앞에 섬 마침 영상이 나왔다: 등불을 켜는 컷까지는 건너뛴다 */ film?: boolean; epilogue?: boolean; playback?: () => Playback | undefined; onSilence?: () => void; onSay?: (l: StoryLine) => void }) {
   const [epilogue, show] = useState<{ id: string; kind: Voyage } | null>(null)
-  const plan = sceneOf(scene.id), hold = useRef<Awaited<ReturnType<typeof buildStory>> | null>(null), [line, setLine] = useState<StoryLine | null>(null), live = useRef({ listening, onSay, onSound, onEnd }), over = useRef(false); live.current = { listening, onSay, onSound, onEnd }
+  const plan = sceneOf(scene.id), hold = useRef<Awaited<ReturnType<typeof buildStory>> | null>(null), [line, setLine] = useState<StoryLine | null>(null), live = useRef({ listening, playback, onSilence, onSay, onSound, onEnd }), over = useRef(false); live.current = { listening, playback, onSilence, onSay, onSound, onEnd }
+  useEffect(() => () => live.current.onSilence?.(), [plan])
   const end = useCallback(() => { if (!over.current) { over.current = true; live.current.onEnd() } }, [])
   useEffect(() => { over.current = false; if (!plan) end() }, [plan, end])
   const after = useCallback(() => {
-    if (!plan || plan.kind !== 'close' || !newHeroesOn()) return end()
+    if (!includeEnding || !plan || plan.kind !== 'close' || !newHeroesOn()) return end()
     show({ id: plan.id, kind: plan.island === 6 ? 'sail' : 'diary' })
-  }, [plan,end])
-  const build = useCallback(async (ctx: SceneContext): Promise<SceneHandle> => (hold.current = await buildStory(ctx, { scene: plan!, from: film ? afterFilm(plan!) : 0, who, listening: () => live.current.listening?.() ?? false, onSound: n => live.current.onSound?.(n), onEnd: after, onLine: l => { setLine(l); if (l) live.current.onSay?.(l) } })), [plan, film, who, after])
+  }, [plan,end,includeEnding])
+  const build = useCallback(async (ctx: SceneContext): Promise<SceneHandle> => (hold.current = await buildStory(ctx, { scene: plan!, playback: () => live.current.playback?.(), from: film ? afterFilm(plan!) : 0, who, listening: () => live.current.listening?.() ?? false, onSound: n => live.current.onSound?.(n), onEnd: after, onLine: l => { setLine(l); if (l) live.current.onSay?.(l); else live.current.onSilence?.() } })), [plan, film, who, after])
   if (!plan) return null
   if (epilogue?.id === plan.id) return <VoyageMoment key={epilogue.kind} kind={epilogue.kind} island={plan.island} who={who} reduced={reduced} paused={paused} onSound={onSound}
     onEnd={() => epilogue.kind === 'sail' ? show({ id: plan.id, kind: 'diary' }) : end()} />
@@ -63,6 +65,7 @@ export function VoyageMoment({ kind, island, who, reduced = false, paused, onSou
       if (elapsed >= (reduced ? 1.8 : voyageSeconds[kind])) end()
     } }
   }, [kind,island,who,reduced,end])
+  useEffect(() => { if (!newHeroesOn()) end() }, [end])
   if (!newHeroesOn()) return null
   return <div style={{ ...cover, background: '#362746' }}>
     <PixiStage key={kind} name={kind} style={cover} reduced={reduced} paused={paused} build={build} onReady={onReady} onFallback={end} />

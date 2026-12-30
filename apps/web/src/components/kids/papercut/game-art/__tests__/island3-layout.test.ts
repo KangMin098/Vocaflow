@@ -1,5 +1,5 @@
 // apps/web/src/components/kids/papercut/game-art/__tests__/island3-layout.test.ts
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
@@ -8,12 +8,17 @@ import { ISLAND3_LAYOUT, fitsIsland3Layout } from '../GameMap'
 import { GAME_ASSETS } from '../assets.generated'
 import { PathFollower } from '../../motion/core'
 
+// 검수 기록(art-src)은 저장소에 커밋된 파일이다. 일부만 받은 작업 폴더에 없을 때만 건너뛰고, CI 에서는 건너뛰지 않는다.
+const RECEIPT = resolve(process.cwd(), '../../art-src/game/I3/delivery.json')
+
 describe('Phonics island map', () => {
-  it('binds the existing accepted image and all thirty curriculum units', () => {
-    const receipt = JSON.parse(readFileSync(resolve(process.cwd(), '../../art-src/game/I3/delivery.json'), 'utf8'))
+  it.skipIf(!process.env.CI && !existsSync(RECEIPT))('ships the accepted image byte for byte', () => {
+    const receipt = JSON.parse(readFileSync(RECEIPT, 'utf8'))
     const image = receipt.files.find((row: {path:string}) => row.path.endsWith('.webp'))
     const bytes = readFileSync(resolve(process.cwd(), '../../', image.path))
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(image.sha256)
+  })
+  it('binds the existing accepted image and all thirty curriculum units', () => {
     expect(GAME_ASSETS[ISLAND3_LAYOUT.bg as keyof typeof GAME_ASSETS]).toEqual({src:'/kids/papercut/island3-level-map.webp',w:1536,h:1024,bytes:381424})
     const levels = CURRICULUM_ISLANDS.find(island => island.id === 'phonics-island')!.levels
     expect(fitsIsland3Layout(levels)).toBe(true)

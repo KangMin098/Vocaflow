@@ -2,9 +2,19 @@
 import type { BuddyAct } from '../rig/buddy-rig'
 import type { BuddyMove } from '../rig/sheet-buddy'
 import type { FxName } from '../rig/fx'
+import roster from '@/lib/play-world/friends/roster.json'
 import data from './habits.json'
 
 export const habits = data as Record<string, { picture: string; word: string; act: BuddyAct; pose: BuddyMove | null; fx: FxName; lift: number; tilt: number; count: number; source: string }>
+const bundles = new Map(roster.friends.map(f=>[f.name.toLowerCase(), f.words]))
+export function knownHabit(friend: string, knows: (word: string) => boolean) {
+  const word = habits[friend]?.word
+  return word && bundles.get(friend)?.includes(word) && knows(word) ? word : null
+}
+export function habitLabelAt(elapsed: number, reduced: boolean) {
+  const start = reduced ? 0 : 2.45
+  return elapsed >= start && elapsed < (reduced ? 1.6 : 4.05)
+}
 const acts = ['look-back', 'stretch', 'read', 'yawn', 'wave', 'sea', 'bag', 'nap'] as const
 export function deckAct(t: number) {
   const s = t % 27
