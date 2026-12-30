@@ -1,0 +1,22 @@
+ok lok/mouth-closed
+ok lok/mouth-small
+ok lok/mouth-open
+ok lok/blink-half
+ok lok/blink-closed
+ok zin/mouth-closed
+ok zin/mouth-small
+ok zin/mouth-open
+ok zin/blink-half
+ok zin/blink-closed
+ok pem/mouth-closed
+ok pem/mouth-small
+ok pem/mouth-open
+ok pem/blink-half
+ok pem/blink-closed
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-papercut\art-src\game\face-set\gen-faceset.py", line 24, in <module>
+    im=Image.open(src).convert('RGBA'); bg=Image.new('RGBA',im.size,(236,232,222,255)); bg.alpha_composite(im); rp=f'{od}/_ref.png'; bg.convert('RGB').save(rp)
+       ~~~~~~~~~~^^^^^
+  File "D:\workspace\projects\vocaflow\main\.venv\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\apps\\web\\public\\kids\\papercut/keeper/hum/rest.webp'

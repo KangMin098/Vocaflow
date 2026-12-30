@@ -1,7 +1,7 @@
 {
  "schema": "vocaflow/story-anime-index@1",
- "count": 845,
- "books": 119,
+ "count": 856,
+ "books": 120,
  "note": "file 은 apps/web/public 기준. 옛 종이 결 쪽은 papercut/story/unit-fit-* 에 그대로 있다.",
  "rows": [
   {
@@ -50,8 +50,8 @@
    "source_id": "own-island1-curriculum-animals",
    "page": 7,
    "file": "kids/papercut/story-anime/own-island1-curriculum-animals/p7.webp",
-   "sha256": "ddf6547d1187afe530f512fca5791ab4c3672e583cfbedda0753aaf3b0d2177a",
-   "bytes": 333148
+   "sha256": "4ae2e8c1014c1e9085d6fb339bc630426e6ece8e79d5c291df7445216874bc5e",
+   "bytes": 323292
   },
   {
    "source_id": "own-island1-curriculum-colors",
@@ -127,8 +127,8 @@
    "source_id": "own-island1-curriculum-numbers",
    "page": 5,
    "file": "kids/papercut/story-anime/own-island1-curriculum-numbers/p5.webp",
-   "sha256": "a74b332aabce0c83e556199c449087f994af9ad001c71071a6612c5691e75bba",
-   "bytes": 178044
+   "sha256": "aa9eba5ca71b97c080f9a8287527bf8fc4add0512ab5ca701ea4ac6d5afdb51b",
+   "bytes": 174730
   },
   {
    "source_id": "own-island1-curriculum-things",
@@ -367,6 +367,20 @@
    "file": "kids/papercut/story-anime/own-island1-island-one-body-friends/p7.webp",
    "sha256": "c6872fd06070894284eaee57fbcc4e0aca45eae108ca232c0c7eeaf8c54dae17",
    "bytes": 34414
+  },
+  {
+   "source_id": "own-island1-island-one-breakfast",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-island-one-breakfast/p1.webp",
+   "sha256": "df7983b9566194e2c1b6f6db5ce74a416cc9dd4a385245da7da0e001ab3ffe7d",
+   "bytes": 38442
+  },
+  {
+   "source_id": "own-island1-island-one-breakfast",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-island-one-breakfast/p2.webp",
+   "sha256": "4f573f5fd0b404f24cc3f27378c7591bf0277f479a5295849548e41d096a4f80",
+   "bytes": 45796
   },
   {
    "source_id": "own-island1-island-one-breakfast",
@@ -1293,6 +1307,34 @@
    "bytes": 65390
   },
   {
+   "source_id": "own-island1-pip-snack",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-island1-pip-snack/p1.webp",
+   "sha256": "3a39ae0c47232c654194a1ec74f4a9ec38e0547531e0ad6a6442c0f79d7b3f0b",
+   "bytes": 228108
+  },
+  {
+   "source_id": "own-island1-pip-snack",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-island1-pip-snack/p2.webp",
+   "sha256": "69694fbdefa6b375993f24835f368c908923bbac86eae665ad128ed35477b041",
+   "bytes": 282350
+  },
+  {
+   "source_id": "own-island1-pip-snack",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-island1-pip-snack/p3.webp",
+   "sha256": "e8425b2834db98aff5d5ddba810273559e06048532b136409d7678a19b0a9a96",
+   "bytes": 251550
+  },
+  {
+   "source_id": "own-island1-pip-snack",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-island1-pip-snack/p4.webp",
+   "sha256": "cf77282cd0360523ab0616c74f4af0770dca0138fca4cd4e281888145b8e05a8",
+   "bytes": 296452
+  },
+  {
    "source_id": "own-unitfit-animal-homes",
    "page": 1,
    "file": "kids/papercut/story-anime/own-unitfit-animal-homes/p1.webp",
@@ -2049,6 +2091,13 @@
    "bytes": 72234
   },
   {
+   "source_id": "own-unitfit-first-picnic",
+   "page": 6,
+   "file": "kids/papercut/story-anime/own-unitfit-first-picnic/p6.webp",
+   "sha256": "5fabe06eafb20a88747df2a22c4de33f9adbff1031c2050f7e699420f4846eef",
+   "bytes": 233130
+  },
+  {
    "source_id": "own-unitfit-garden-trip",
    "page": 1,
    "file": "kids/papercut/story-anime/own-unitfit-garden-trip/p1.webp",
@@ -2241,8 +2290,8 @@
    "source_id": "own-unitfit-move-together",
    "page": 1,
    "file": "kids/papercut/story-anime/own-unitfit-move-together/p1.webp",
-   "sha256": "0bc51a1e76d18bfad7eeb821aa75d5ecfc606673b8bc4a72d401bf748acfb9f4",
-   "bytes": 82044
+   "sha256": "ca2c8fde46bb7c6b6a7ee413f34ecbfb3967cbc98f5f9099c364918c111046f8",
+   "bytes": 78324
   },
   {
    "source_id": "own-unitfit-move-together",
@@ -2255,8 +2304,8 @@
    "source_id": "own-unitfit-move-together",
    "page": 3,
    "file": "kids/papercut/story-anime/own-unitfit-move-together/p3.webp",
-   "sha256": "b4bb559e1825015876cd38eca5a8b8b06274a54d0858843ebb6bc868c6782493",
-   "bytes": 91798
+   "sha256": "d47337fd80eede05d3381acf728c0e6ef6dcf2a397b488b6d39f2f99a9f053d7",
+   "bytes": 92674
   },
   {
    "source_id": "own-unitfit-move-together",
@@ -2297,15 +2346,15 @@
    "source_id": "own-unitfit-my-family",
    "page": 3,
    "file": "kids/papercut/story-anime/own-unitfit-my-family/p3.webp",
-   "sha256": "d041889780e6392d0552002457413dd217af54de4b7aee0344ee37bf34beeaaa",
-   "bytes": 72744
+   "sha256": "186466f03b6bb3accf0d2fecf491e276acccf07f9eee7b5f0ec3aa3e156c2c1a",
+   "bytes": 79948
   },
   {
    "source_id": "own-unitfit-my-family",
    "page": 4,
    "file": "kids/papercut/story-anime/own-unitfit-my-family/p4.webp",
-   "sha256": "e049e85c7ec74e5257d3d72a8344521f38734253c6fdf0632ee585dc7b064d1e",
-   "bytes": 79258
+   "sha256": "af88755108ff870127450a3c3595a5ca391c8ac7d0619766543df56ab9fb1416",
+   "bytes": 74026
   },
   {
    "source_id": "own-unitfit-my-family",
@@ -2318,8 +2367,8 @@
    "source_id": "own-unitfit-my-family",
    "page": 6,
    "file": "kids/papercut/story-anime/own-unitfit-my-family/p6.webp",
-   "sha256": "80daa096ba62985e013366d24347dbc73edd336b8fb2c934c118ca3c1f55ded5",
-   "bytes": 130554
+   "sha256": "e257489adee4d3b5877d4c4cfc250c734464fc02a2a967a980d4a75073106fd0",
+   "bytes": 134638
   },
   {
    "source_id": "own-unitfit-my-room",
@@ -2607,6 +2656,34 @@
    "file": "kids/papercut/story-anime/own-unitfit-sky-things/p8.webp",
    "sha256": "60ff03bc9be861baa800488a82349a67cc0c533bfca7eb3d06ea1379dd5ab098",
    "bytes": 86228
+  },
+  {
+   "source_id": "own-unitfit-snack-party",
+   "page": 1,
+   "file": "kids/papercut/story-anime/own-unitfit-snack-party/p1.webp",
+   "sha256": "3a39ae0c47232c654194a1ec74f4a9ec38e0547531e0ad6a6442c0f79d7b3f0b",
+   "bytes": 228108
+  },
+  {
+   "source_id": "own-unitfit-snack-party",
+   "page": 2,
+   "file": "kids/papercut/story-anime/own-unitfit-snack-party/p2.webp",
+   "sha256": "69694fbdefa6b375993f24835f368c908923bbac86eae665ad128ed35477b041",
+   "bytes": 282350
+  },
+  {
+   "source_id": "own-unitfit-snack-party",
+   "page": 3,
+   "file": "kids/papercut/story-anime/own-unitfit-snack-party/p3.webp",
+   "sha256": "e8425b2834db98aff5d5ddba810273559e06048532b136409d7678a19b0a9a96",
+   "bytes": 251550
+  },
+  {
+   "source_id": "own-unitfit-snack-party",
+   "page": 4,
+   "file": "kids/papercut/story-anime/own-unitfit-snack-party/p4.webp",
+   "sha256": "cf77282cd0360523ab0616c74f4af0770dca0138fca4cd4e281888145b8e05a8",
+   "bytes": 296452
   },
   {
    "source_id": "own-unitfit-snack-party",

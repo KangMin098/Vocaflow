@@ -1,0 +1,233 @@
+[
+ {
+  "key": "swap-own-island1-curriculum-animals-p7",
+  "mode": "swap",
+  "ref": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/story-anime/own-island1-curriculum-animals/p7.webp",
+  "text": "One, two, three, four, five, six!",
+  "dest": [
+   [
+    "own-island1-curriculum-animals",
+    7
+   ]
+  ],
+  "friends": [
+   "pip",
+   "tug",
+   "mip",
+   "tav",
+   "dov"
+  ]
+ },
+ {
+  "key": "swap-own-island1-curriculum-numbers-p5",
+  "mode": "swap",
+  "ref": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/story-anime/own-island1-curriculum-numbers/p5.webp",
+  "text": "One, two, three cups!",
+  "dest": [
+   [
+    "own-island1-curriculum-numbers",
+    5
+   ]
+  ],
+  "friends": [
+   "tug",
+   "mip"
+  ]
+ },
+ {
+  "key": "swap-own-unitfit-move-together-p1",
+  "mode": "swap",
+  "ref": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/story-anime/own-unitfit-move-together/p1.webp",
+  "text": "Up, up, up!",
+  "dest": [
+   [
+    "own-unitfit-move-together",
+    1
+   ]
+  ],
+  "friends": [
+   "tug"
+  ]
+ },
+ {
+  "key": "swap-own-unitfit-move-together-p3",
+  "mode": "swap",
+  "ref": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/story-anime/own-unitfit-move-together/p3.webp",
+  "text": "Down, down, down!",
+  "dest": [
+   [
+    "own-unitfit-move-together",
+    3
+   ]
+  ],
+  "friends": [
+   "mip"
+  ]
+ },
+ {
+  "key": "swap-own-unitfit-my-family-p3",
+  "mode": "swap",
+  "ref": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/story-anime/own-unitfit-my-family/p3.webp",
+  "text": "My brother is in blue.",
+  "dest": [
+   [
+    "own-unitfit-my-family",
+    3
+   ]
+  ],
+  "friends": [
+   "tug"
+  ]
+ },
+ {
+  "key": "swap-own-unitfit-my-family-p4",
+  "mode": "swap",
+  "ref": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/story-anime/own-unitfit-my-family/p4.webp",
+  "text": "My sister is in yellow.",
+  "dest": [
+   [
+    "own-unitfit-my-family",
+    4
+   ]
+  ],
+  "friends": [
+   "mip"
+  ]
+ },
+ {
+  "key": "swap-own-unitfit-my-family-p6",
+  "mode": "swap",
+  "ref": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/story-anime/own-unitfit-my-family/p6.webp",
+  "text": "We are five with the baby!",
+  "dest": [
+   [
+    "own-unitfit-my-family",
+    6
+   ]
+  ],
+  "friends": [
+   "tug",
+   "mip",
+   "tav",
+   "dov",
+   "pip"
+  ]
+ },
+ {
+  "key": "old-breakfast-p1",
+  "mode": "old",
+  "ref": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-breakfast/7621da9633b4eafd650c68318184c68a3792d1f5f1db21549b862a59765d8e3f.webp",
+  "text": "Is it water? It is milk!",
+  "dest": [
+   [
+    "own-island1-island-one-breakfast",
+    1
+   ]
+  ],
+  "friends": []
+ },
+ {
+  "key": "old-breakfast-p2",
+  "mode": "old",
+  "ref": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-breakfast/2f5da3c50b8fd4a5ac7daf834fada12562d26dac28bd4e2d77c5b73305f552df.webp",
+  "text": "Is it milk? It is water!",
+  "dest": [
+   [
+    "own-island1-island-one-breakfast",
+    2
+   ]
+  ],
+  "friends": []
+ },
+ {
+  "key": "old-snack-p1",
+  "mode": "old",
+  "ref": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/pip-snack/99b76d73035382aa5d9bc941cac21ca157e26eabfb181f00948cb2fe0aa0956c.webp",
+  "text": "Here is the bread. Here is the cup.",
+  "dest": [
+   [
+    "own-island1-pip-snack",
+    1
+   ],
+   [
+    "own-unitfit-snack-party",
+    1
+   ]
+  ],
+  "friends": [
+   "pip"
+  ]
+ },
+ {
+  "key": "old-snack-p2",
+  "mode": "old",
+  "ref": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/pip-snack/f57470c98b0a84b65e27ed36d4a49f5ab083336ddfa62a56345f541249ac05f4.webp",
+  "text": "Here is the milk. Everyone is happy.",
+  "dest": [
+   [
+    "own-island1-pip-snack",
+    2
+   ],
+   [
+    "own-unitfit-snack-party",
+    2
+   ]
+  ],
+  "friends": [
+   "pip"
+  ]
+ },
+ {
+  "key": "old-snack-p3",
+  "mode": "old",
+  "ref": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/pip-snack/52e5eb2f195253f2e4df1d151ad3bdec2999b466db93e6adc3895bc175a50137.webp",
+  "text": "We eat the bread.",
+  "dest": [
+   [
+    "own-island1-pip-snack",
+    3
+   ],
+   [
+    "own-unitfit-snack-party",
+    3
+   ]
+  ],
+  "friends": [
+   "pip"
+  ]
+ },
+ {
+  "key": "old-snack-p4",
+  "mode": "old",
+  "ref": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/pip-snack/c8f154d03716133f470e595eab72829aefcd50215793c307796e9154930f4666.webp",
+  "text": "We drink the milk.",
+  "dest": [
+   [
+    "own-island1-pip-snack",
+    4
+   ],
+   [
+    "own-unitfit-snack-party",
+    4
+   ]
+  ],
+  "friends": [
+   "pip"
+  ]
+ },
+ {
+  "key": "old-firstpicnic-p6",
+  "mode": "old",
+  "ref": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-first-picnic/88bdb490a59d3a5d6f029404d66f7ed45edecadb40df4235b916e25aec218aef.webp",
+  "text": "One, two, three, four, and one yellow bag!",
+  "dest": [
+   [
+    "own-unitfit-first-picnic",
+    6
+   ]
+  ],
+  "friends": [
+   "pip"
+  ]
+ }
+]

@@ -192,3 +192,13 @@
 - 학습 활동 그림 점검(새 기준): 섬 1·2 낱말 그림(`words/` 76)은 전부 `words-anime/` 짝이 있어 애니 결로 이미 대체됨. 아직 종이·펠트 결로 남은 것 = ① `letters/letters-atlas`(섬 1 글자 카드 타일) ② `stage/stage-atlas` 등 아틀라스 · ③ `phonics-island/pics` 62(섬 3형 낱말; 애니 짝 없음: airplane … watermelon). ①②는 아틀라스 좌표(json)·코드와 묶여 구현 쪽 합의가 필요해 `PLAY_LATER.md` 에 올림.
 - 닿은 모토와 그 길: E-1 「배우는 곳은 애니메이션 세계」 — 섬 2 낱말 52 가 이야기 쪽과 같은 결이 되어 듣고 이해 · 읽기의 길 위 그림 결이 하나로 이어진다.
 - 묶음 끝 · 2026-12-30 13:00 (Nok 인형 안경 · Gav/Vox/Lum 추가 몸짓은 play-codex-out · D3 몫이라 건드리지 않음)
+
+## 2026-12-30 (조율 23:40 묶음) — 섬 1 이야기 옛 안내자 · 글자 카드 · 표정 · 입
+- 섬 1 코스 책 60권 전수 점검(쪽 그림 8장씩 대조판 8판, Opus): 옛 분홍 안내자가 남은 쪽 8장(curriculum-animals p7 · numbers p5 · move-together p1·3 · my-family p3·4·6 · colors p7), story-anime 짝이 없던 쪽 13쪽(breakfast p1·2 · pip-snack p1~4 · snack-party p1~4 · first-picnic p6). colors p7 은 글이 「Pip is pink!」라 둠.
+- 그 14장을 다시 그림(안내자 → 섬 1 친구 Pip · Tug · Mip · Tav · Dov, 옛 그림은 같은 장면 애니 결) → `story-anime/<책>/p<n>.webp` + index.json(856쪽 · 120권). Opus 통과(my-family p6 다섯 명 확인).
+- 글자 카드 아틀라스(`letters/letters-atlas.webp`) 펠트 세 조각(앞 · 뒤 · 막대)을 같은 칸에 애니 결로 교체(옛 것은 play-raw 보관). Opus: 앞면 얼룩 → 한 번 고침, 가운데가 살짝 어둡게 번지나 눈으로 허용 · 막대 · 뒷면 통과.
+- 친구 서른 처음 모습(a) 표정 넷(smile · surprise · curious · sad) + 입 셋(mouth-closed · small · open) → `friend/<이름>/a-face-<변형>.webp`(640² · a-rest 와 같은 자리). 섬 1 다섯 + 나머지 스물다섯까지 210장. Opus 통과, 작은 얼굴 다섯(fen · lum · ren · rok · zun)은 입 확대로 직접 확인.
+- 등대지기 여섯 + Hum(깨어난 모습) 입 셋 · 깜박임 둘(blink-half · blink-closed) → `keeper/<이름>/face-<변형>.webp`, Hum 은 `keeper/hum/awake/face-*.webp`. Opus 통과.
+- 닿은 모토와 그 길: E-6 「움직임의 잣대 = 일본 애니메이션」 — 입 셋 · 깜박임 · 표정 낱장으로 말하기와 반응의 길이 열리고, 책 안 안내자를 그 레벨 친구로 바꿔 E-1 한 세계가 이어진다.
+- 남은 것: `stage/stage-atlas` 등 펠트 아틀라스 · `phonics-island/pics` 62(PLAY_LATER). 원본 png 는 play-raw/d1/{faceset,story-isl1fix,letters-anime}.
+- 묶음 끝 · 2026-12-30 23:40
