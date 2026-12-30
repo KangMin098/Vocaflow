@@ -1,0 +1,1787 @@
+{
+ "made": "2026-12-30 43차 ⑤",
+ "rows": [
+  {
+   "key": "goods/ari-figure",
+   "text": "happy",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/ari-poster",
+   "text": "run",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/ari-shell-charm",
+   "text": "pink",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/ari-stand",
+   "text": "eye",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/dov-badge",
+   "text": "Cat! Dog!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/dov-figure",
+   "text": "dog",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/dov-keychain",
+   "text": "fish",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/dov-plush",
+   "text": "cat",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/dov-stand",
+   "text": "bird",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/dov-sticker",
+   "text": "five",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/jun-figure",
+   "text": "happy",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/jun-leaf-charm",
+   "text": "tree",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/jun-poster",
+   "text": "sun",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/jun-stand",
+   "text": "small",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/kit-figure",
+   "text": "happy",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/kit-hat",
+   "text": "hat",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/kit-poster",
+   "text": "run",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/kit-stand",
+   "text": "eye",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mip-badge",
+   "text": "hair",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mip-figure",
+   "text": "happy",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mip-keychain",
+   "text": "cold",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mip-plush",
+   "text": "Hot! Hot!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mip-stand",
+   "text": "shoe",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mip-sticker",
+   "text": "hot",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mo-figure",
+   "text": "happy",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mo-poster",
+   "text": "sun",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mo-scarf",
+   "text": "green",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/mo-stand",
+   "text": "down",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/pip-badge",
+   "text": "star",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/pip-figure",
+   "text": "Red sun!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/pip-keychain",
+   "text": "rain",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/pip-large-figure",
+   "text": "sun",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/pip-plush",
+   "text": "moon",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/pip-stand",
+   "text": "green",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/pip-sticker",
+   "text": "pink",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tav-badge",
+   "text": "ear",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tav-figure",
+   "text": "Arms up!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tav-keychain",
+   "text": "eye",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tav-plush",
+   "text": "arm",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tav-stand",
+   "text": "leg",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tav-sticker",
+   "text": "foot",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tug-badge",
+   "text": "head",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tug-figure",
+   "text": "Run, run!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tug-keychain",
+   "text": "small",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tug-large-figure",
+   "text": "tree",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tug-plush",
+   "text": "sleep",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tug-stand",
+   "text": "down",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/tug-sticker",
+   "text": "run",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "goods-i1",
+   "source": "PLAY_GOODS_LIST island1"
+  },
+  {
+   "key": "goods/fen-sticker",
+   "text": "sea",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/fen-badge",
+   "text": "snow",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/fen-keychain",
+   "text": "tent",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/fen-stand",
+   "text": "table",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/fen-plush",
+   "text": "Snow. Sky.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/fen-figure",
+   "text": "Snow. Sky.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/gub-sticker",
+   "text": "candy",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/gub-badge",
+   "text": "heart",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/gub-keychain",
+   "text": "rabbit",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/gub-stand",
+   "text": "drum",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/gub-plush",
+   "text": "Red heart!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/gub-figure",
+   "text": "Red heart!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/mub-sticker",
+   "text": "grass",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/mub-badge",
+   "text": "truck",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/mub-keychain",
+   "text": "lion",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/mub-stand",
+   "text": "boat",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/mub-plush",
+   "text": "Green grass.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/mub-figure",
+   "text": "Green grass.",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/rup-sticker",
+   "text": "wind",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/rup-badge",
+   "text": "violin",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/rup-keychain",
+   "text": "queen",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/rup-stand",
+   "text": "robot",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/rup-plush",
+   "text": "Jump, jump!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/rup-figure",
+   "text": "Jump, jump!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/nok-sticker",
+   "text": "win",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/nok-badge",
+   "text": "sock",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/nok-keychain",
+   "text": "duck",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/nok-stand",
+   "text": "bell",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/nok-plush",
+   "text": "Pig, sit!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/nok-figure",
+   "text": "Pig, sit!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 2,
+   "group": "goods-i2",
+   "source": "play-codex-out/goods-isl2"
+  },
+  {
+   "key": "goods/zig-sticker",
+   "text": "shop",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/zig-badge",
+   "text": "wish",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/zig-keychain",
+   "text": "lunch",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/zig-stand",
+   "text": "thing",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/zig-plush",
+   "text": "Ship! Shop! Fish!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/zig-figure",
+   "text": "Ship! Shop! Fish!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/fub-sticker",
+   "text": "thank",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/fub-badge",
+   "text": "fly",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/fub-keychain",
+   "text": "clean",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/fub-stand",
+   "text": "swim",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/fub-plush",
+   "text": "Fly! Swim! Play!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/fub-figure",
+   "text": "Fly! Swim! Play!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/bim-sticker",
+   "text": "name",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/bim-badge",
+   "text": "nice",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/bim-keychain",
+   "text": "home",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/bim-stand",
+   "text": "game",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/bim-plush",
+   "text": "Wake! Wake!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/bim-figure",
+   "text": "Wake! Wake!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/teb-sticker",
+   "text": "see",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/teb-badge",
+   "text": "open",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/teb-keychain",
+   "text": "look",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/teb-stand",
+   "text": "school",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/teb-plush",
+   "text": "Good day!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/teb-figure",
+   "text": "Good day!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/vun-sticker",
+   "text": "turn",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/vun-badge",
+   "text": "shirt",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/vun-keychain",
+   "text": "party",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/vun-stand",
+   "text": "city",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/vun-plush",
+   "text": "Dark forest!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/vun-figure",
+   "text": "Dark forest!",
+   "kind": "sentence",
+   "role": "tier1",
+   "island": 3,
+   "group": "goods-i3",
+   "source": "play-codex-out/goods-isl3"
+  },
+  {
+   "key": "goods/bix-sticker",
+   "text": "keep",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/bix-badge",
+   "text": "crayon",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/bix-keychain",
+   "text": "video",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/bix-stand",
+   "text": "umbrella",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/bix-plush",
+   "text": "I have a good idea!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/bix-figure",
+   "text": "I have a good idea!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/rok-sticker",
+   "text": "island",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/rok-badge",
+   "text": "snake",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/rok-keychain",
+   "text": "nest",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/rok-stand",
+   "text": "seed",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/rok-plush",
+   "text": "I can see a rainbow!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/rok-figure",
+   "text": "I can see a rainbow!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/hev-sticker",
+   "text": "jeans",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/hev-badge",
+   "text": "light",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/hev-keychain",
+   "text": "towel",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/hev-stand",
+   "text": "mirror",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/hev-plush",
+   "text": "Good night!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/hev-figure",
+   "text": "Good night!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/lod-sticker",
+   "text": "oven",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/lod-badge",
+   "text": "planet",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/lod-keychain",
+   "text": "coin",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/lod-stand",
+   "text": "puzzle",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/lod-plush",
+   "text": "In summer, in winter.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/lod-figure",
+   "text": "In summer, in winter.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/mox-sticker",
+   "text": "bubble",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/mox-badge",
+   "text": "basket",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/mox-keychain",
+   "text": "hundred",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/mox-stand",
+   "text": "lesson",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/mox-plush",
+   "text": "A big bubble!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/mox-figure",
+   "text": "A big bubble!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "group": "goods-i4",
+   "source": "PLAY_GOODS_LIST island4(미리)"
+  },
+  {
+   "key": "goods/kol-sticker",
+   "text": "goodbye",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/kol-badge",
+   "text": "fur",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/kol-keychain",
+   "text": "museum",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/kol-stand",
+   "text": "village",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/kol-plush",
+   "text": "Hello! I am Kol.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/kol-figure",
+   "text": "Hello! I am Kol.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/jot-sticker",
+   "text": "plane",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/jot-badge",
+   "text": "blow",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/jot-keychain",
+   "text": "smart",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/jot-stand",
+   "text": "purple",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/jot-plush",
+   "text": "Can you spell it?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/jot-figure",
+   "text": "Can you spell it?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/zun-sticker",
+   "text": "young",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/zun-badge",
+   "text": "lead",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/zun-keychain",
+   "text": "quiz",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/zun-stand",
+   "text": "round",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/zun-plush",
+   "text": "Follow me!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/zun-figure",
+   "text": "Follow me!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/tob-sticker",
+   "text": "shape",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/tob-badge",
+   "text": "mix",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/tob-keychain",
+   "text": "roll",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/tob-stand",
+   "text": "path",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/tob-plush",
+   "text": "I promise!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/tob-figure",
+   "text": "I promise!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/wem-sticker",
+   "text": "shout",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/wem-badge",
+   "text": "knock",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/wem-keychain",
+   "text": "silver",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/wem-stand",
+   "text": "invite",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/wem-plush",
+   "text": "Knock, knock! Come in!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/wem-figure",
+   "text": "Knock, knock! Come in!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "goods-i5",
+   "source": "PLAY_GOODS_LIST island5(미리)"
+  },
+  {
+   "key": "goods/ren-sticker",
+   "text": "desert",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/ren-badge",
+   "text": "float",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/ren-keychain",
+   "text": "mystery",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/ren-stand",
+   "text": "shine",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/ren-plush",
+   "text": "Every story has a clue.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/ren-figure",
+   "text": "Every story has a clue.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/lum-sticker",
+   "text": "alive",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/lum-badge",
+   "text": "beyond",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/lum-keychain",
+   "text": "magic",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/lum-stand",
+   "text": "silly",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/lum-plush",
+   "text": "Why? Let me explain.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/lum-figure",
+   "text": "Why? Let me explain.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/vox-sticker",
+   "text": "edge",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/vox-badge",
+   "text": "breath",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/vox-keychain",
+   "text": "engine",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/vox-stand",
+   "text": "beat",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/vox-plush",
+   "text": "Take a deep breath.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/vox-figure",
+   "text": "Take a deep breath.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/wim-sticker",
+   "text": "flash",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/wim-badge",
+   "text": "delight",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/wim-keychain",
+   "text": "curious",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/wim-stand",
+   "text": "chase",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/wim-plush",
+   "text": "Leap, leap, over the stream!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/wim-figure",
+   "text": "Leap, leap, over the stream!",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/gav-sticker",
+   "text": "aloud",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/gav-badge",
+   "text": "forgive",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/gav-keychain",
+   "text": "swing",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/gav-stand",
+   "text": "ease",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/gav-plush",
+   "text": "I whisper to the tide.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  },
+  {
+   "key": "goods/gav-figure",
+   "text": "I whisper to the tide.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "group": "goods-i6",
+   "source": "PLAY_GOODS_LIST island6(미리)"
+  }
+ ]
+}

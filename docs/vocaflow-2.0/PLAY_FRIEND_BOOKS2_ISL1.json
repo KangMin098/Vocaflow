@@ -1,0 +1,279 @@
+{
+ "schema": "vocaflow/play-friend-books@1",
+ "made": "2026-12-30 42차 ④",
+ "island": 1,
+ "kind": "after_grown",
+ "design": "main/docs/vocaflow-2.0/PLAY_FRIEND_BOOKS_AND_GOODS_DESIGN.md §2",
+ "rules": [
+  "친구가 자란 뒤에 열린다.",
+  "네 쪽 · 그 친구 낱말 묶음을 다시 만나는 복습.",
+  "문항 둘: 듣고 그림 고르기(answer 칸이 정답 · 화면에서 섞음) · 따라 말하기.",
+  "주인공은 이름 없이 you · 뒷모습."
+ ],
+ "books": [
+  {
+   "friend": "Pip",
+   "title": "Pip Is Pink",
+   "pages": [
+    {
+     "n": 1,
+     "text": "I am Pip. I am pink!",
+     "scene": "Grown-up Pip, now rosy pink, stands tall on the sunny beach with its sprout ears open."
+    },
+    {
+     "n": 2,
+     "text": "I see the sun. The sun is yellow.",
+     "scene": "Pip shades its eyes with a leaf and looks up at a big yellow sun."
+    },
+    {
+     "n": 3,
+     "text": "I see rain. Red, blue, green rain!",
+     "scene": "Colored rain drops fall: red, blue and green. Pip holds out its hands to catch them."
+    },
+    {
+     "n": 4,
+     "text": "My hat is a cup. A star is in my cup!",
+     "scene": "Pip lifts its cup hat; a tiny star glows inside. The hero (back view) leans in to look."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "star",
+     "answer": "star",
+     "options": [
+      "star",
+      "sun",
+      "cup"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "moon"
+    }
+   ],
+   "island": 1,
+   "level_id": "l01",
+   "opens": "friend grown(자란 뒤)",
+   "check": {
+    "unknown": [],
+    "cover": 83,
+    "missing": [
+     "moon",
+     "white"
+    ],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Tug",
+   "title": "Tug Is Big",
+   "pages": [
+    {
+     "n": 1,
+     "text": "I am Tug. I am big!",
+     "scene": "Grown-up Tug, larger and fluffier, stands proudly under its tree with bright paint horns."
+    },
+    {
+     "n": 2,
+     "text": "I run up the tree. I run down the tree.",
+     "scene": "Tug runs up a sloping branch, then slides down, paint drops flying."
+    },
+    {
+     "n": 3,
+     "text": "I eat. I sit. I sleep.",
+     "scene": "Three small panels: Tug munching bread, Tug sitting, Tug asleep (right way up this time)."
+    },
+    {
+     "n": 4,
+     "text": "A small mouse is on my head. Hand up!",
+     "scene": "The little mouse waves from between Tug's horns. The hero (back view) waves a hand up."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "foot",
+     "answer": "foot",
+     "options": [
+      "foot",
+      "hand",
+      "head"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "small"
+    }
+   ],
+   "island": 1,
+   "level_id": "l02",
+   "opens": "friend grown(자란 뒤)",
+   "check": {
+    "unknown": [],
+    "cover": 92,
+    "missing": [
+     "foot"
+    ],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Mip",
+   "title": "Mip and the Red Shoe",
+   "pages": [
+    {
+     "n": 1,
+     "text": "I am Mip. My hair is white.",
+     "scene": "Grown-up Mip floats in the water; its cloud fur is fuller and very white."
+    },
+    {
+     "n": 2,
+     "text": "The sun is hot. I am sad.",
+     "scene": "A hot sun; Mip's mouth droops and its eyebrows go down (sad face, no sweat drops)."
+    },
+    {
+     "n": 3,
+     "text": "The rain is cold. I am happy!",
+     "scene": "Cool rain falls. Mip smiles wide with both flippers up."
+    },
+    {
+     "n": 4,
+     "text": "My shoe is in my hair! A red shoe!",
+     "scene": "Funny: Mip pulls one red shoe out of its cloud fur. The hero (back view) laughs."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "shoe",
+     "answer": "shoe",
+     "options": [
+      "shoe",
+      "hat",
+      "cup"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "cold"
+    }
+   ],
+   "island": 1,
+   "level_id": "l03",
+   "opens": "friend grown(자란 뒤)",
+   "check": {
+    "unknown": [],
+    "cover": 100,
+    "missing": [],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Tav",
+   "title": "Tav, Arms Up",
+   "pages": [
+    {
+     "n": 1,
+     "text": "I am Tav. Six arms!",
+     "scene": "Grown-up Tav shows exactly six arms, each one waving."
+    },
+    {
+     "n": 2,
+     "text": "Arm up. Leg up. Hand down.",
+     "scene": "Tav does a stretching game: one arm up, one leg up, one hand down. The hero copies (back view)."
+    },
+    {
+     "n": 3,
+     "text": "My eye sees you. My ear is big.",
+     "scene": "Close-up: Tav's big eye looks at the hero; one wide ear fin is open."
+    },
+    {
+     "n": 4,
+     "text": "A hat on my ear. A hat on my arm!",
+     "scene": "Funny: Tav balances one hat on an ear fin and one hat on an arm."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "ear",
+     "answer": "ear",
+     "options": [
+      "ear",
+      "eye",
+      "leg"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "arm"
+    }
+   ],
+   "island": 1,
+   "level_id": "l04",
+   "opens": "friend grown(자란 뒤)",
+   "check": {
+    "unknown": [],
+    "cover": 83,
+    "missing": [
+     "foot"
+    ],
+    "ok": true
+   }
+  },
+  {
+   "friend": "Dov",
+   "title": "Dov Counts",
+   "pages": [
+    {
+     "n": 1,
+     "text": "I am Dov. I see a cat and a dog.",
+     "scene": "Grown-up Dov, shell shining, waves at a cat and a dog on the sand."
+    },
+    {
+     "n": 2,
+     "text": "One cow. Two birds. Three fish.",
+     "scene": "One cow on the hill, two birds in the sky, three fish in the water. Dov points at each group in order."
+    },
+    {
+     "n": 3,
+     "text": "Four bears? It is Dov!",
+     "scene": "Four bear shadows on a rock; surprise, it is only Dov wearing leaf ears, making four shadows with its claws."
+    },
+    {
+     "n": 4,
+     "text": "Cat, dog, cow, bird, fish. Sleep, sleep!",
+     "scene": "All the animals curl up together on a big pink shell. Dov yawns."
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "listen_pick_picture",
+     "say": "bird",
+     "answer": "bird",
+     "options": [
+      "bird",
+      "fish",
+      "cow"
+     ]
+    },
+    {
+     "kind": "repeat_word",
+     "say": "four"
+    }
+   ],
+   "island": 1,
+   "level_id": "l05",
+   "opens": "friend grown(자란 뒤)",
+   "check": {
+    "unknown": [],
+    "cover": 91,
+    "missing": [
+     "five"
+    ],
+    "ok": true
+   }
+  }
+ ]
+}

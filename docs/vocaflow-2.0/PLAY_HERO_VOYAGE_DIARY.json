@@ -1,0 +1,65 @@
+{
+ "schema": "vocaflow/play-hero-diary@1",
+ "made": "2026-12-30 42차 ⑤",
+ "rules": [
+  "섬마다 한 쪽 · 그 섬을 마친 자리의 아는 낱말만.",
+  "주인공 넷이 같은 글을 쓴다 — 그림만 주인공에 맞게 다르다.",
+  "주인공의 말(I)로 두세 문장."
+ ],
+ "pages": [
+  {
+   "island": 1,
+   "text": "I see the sun. I see a cat, a dog and a cow. I am happy!",
+   "scene": "The hero writes in a small diary on the boat deck at sunset; island 1 behind with its five friends waving.",
+   "check": {
+    "unknown": [],
+    "ok": true
+   }
+  },
+  {
+   "island": 2,
+   "text": "I see the sea and the sky. I jump and I dance. It is fun!",
+   "scene": "The hero dances on the sand of island 2 with the friends; the diary lies open on a drum.",
+   "check": {
+    "unknown": [],
+    "ok": true
+   }
+  },
+  {
+   "island": 3,
+   "text": "I wake up. I wash and I cook. I sing a song with my friends.",
+   "scene": "Morning on island 3: the hero cooks by a small fire, friends singing around.",
+   "check": {
+    "unknown": [],
+    "ok": true
+   }
+  },
+  {
+   "island": 4,
+   "text": "I have a good idea. I keep a picnic in my pocket. I listen to the rain.",
+   "scene": "The hero sits under an umbrella on island 4, a picnic in a pocket, writing while rain falls.",
+   "check": {
+    "unknown": [],
+    "ok": true
+   }
+  },
+  {
+   "island": 5,
+   "text": "Hello, village! I follow the path, and I search for a secret.",
+   "scene": "The hero walks a winding path to a village on island 5, a map in one hand and the diary in the other.",
+   "check": {
+    "unknown": [],
+    "ok": true
+   }
+  },
+  {
+   "island": 6,
+   "text": "I am the captain now. I explain the mystery to my friends. I take a deep breath and stay calm.",
+   "scene": "The hero stands at the wheel of the ship near island 6, all thirty friends on deck, the diary closed under one arm.",
+   "check": {
+    "unknown": [],
+    "ok": true
+   }
+  }
+ ]
+}
