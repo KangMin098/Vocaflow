@@ -32,6 +32,9 @@ for d in sorted(glob.glob(os.path.join(books.rstrip('/')+'2','i*','*'))):
     a=Image.open(q); items[f'pages2-{n}']=dict(kind='book',file=f'book/pages2-{n}.webp',w=a.width,h=a.height)
 # 항해 일기: 섬 여섯 × 네 아이. 파일은 anime/ 밖에 있다
 for f in sorted(glob.glob(f'{out}/../hero-diary/i*/*.webp')): i,k=f.split('/')[-2:]; k=k[:-5]; a=Image.open(f); items[f'diary-{i}-{k}']=dict(kind='diary',file=f'../hero-diary/{i}/{k}.webp',w=a.width,h=a.height)
+# 등대지기 엽서와 앱의 얼굴: 이것도 anime/ 밖에 있다
+for d,kind in(('keeper-card','card'),('app-face','face')):
+    for f in sorted(glob.glob(f'{out}/../{d}/*.webp')): n=os.path.basename(f)[:-5]; a=Image.open(f); items[f'{kind}-{n}']=dict(kind=kind,file=f'../{d}/{n}.webp',w=a.width,h=a.height)
 # 친구의 추가 자세(친구 책 정본의 우스운 버릇): 640² · 발 590. 이름은 <친구>-<모습>-<자세>
 for f in sorted(glob.glob(f'{out}/extra/*.webp')): n=os.path.basename(f)[:-5]; a=Image.open(f); items[f'extra-{n}']=dict(kind='pose',file=f'extra/{n}.webp',w=a.width,h=a.height)
 os.makedirs(os.path.dirname(listing),exist_ok=True)

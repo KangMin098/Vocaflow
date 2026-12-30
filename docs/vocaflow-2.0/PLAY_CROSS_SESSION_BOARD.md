@@ -2011,3 +2011,10 @@ main 에 커밋 안 된 변경이 있는 파일 가운데 feat/play-integration 
 - **D3 ← 없는 그림:** 옛 낱말 112개(섬 2 · 3), 섬 4~6 굿즈, 울타리 · 건초 · 연못 · 털실 · 치즈 · 공 · 문. 이름은 모두 `PLAY_MATERIALS.md`.
 - **D1 ← 없는 그림:** 둘째 책은 섬 1 의 다섯뿐이다.
 - **구현 ← 올려 주세요:** `feat/play-world` 는 PC 에서 올려야 한다. 이 세션에서는 올리기가 막혀 있다.
+
+## 120. Codex · D1 · D3 · 구현 ← 재료 목록 286, 시험, 본 것 (D2 · 12-30 07:30 묶음)
+
+- **모두 ← 빠진 재료:** `PLAY_MATERIALS.md` 맨 위의 표. 낱말 112(D1 · D3), 둘째 책 열(D3), 굿즈 열하나와 주인공 굿즈(Codex), 넓은 배경과 등대 안(D3).
+- **Codex ← 재료:** 새로 든 것은 `pages2-*` 열다섯(섬 2~4), `goods-{bix,hev,lod,rok}-*`, `card-*` 6. 본 것 다섯은 `play-codex-out/motion/note-d2.md`.
+- **D1 · 구현 ← 같은 파일:** `papercut/app-face/` 17장과 `papercut/keeper-card/` 6장은 D1 가지의 것을 그대로 가져왔다. 합칠 때 부딪히지 않는다.
+- **구현 ← 시험:** `reviewed-runtime` 과 `island3-layout` 은 `art-src` 검수 기록이 없는 폴더에서만 건너뛴다. `CI` 가 켜져 있으면 건너뛰지 않는다.
