@@ -1,0 +1,21 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Wim.
+Page scenes:
+P1: scene="A purple lynx carries a little shadow-play stage on its back."
+P2: scene="Wim's shadows show a king, twins and a poet."
+P3: scene="Wim leans in to listen to a story."
+P4: scene="Wim leaps over a stream chasing its shadow."
+P5: scene="A loud bang; Wim's shadows scatter (cosy, not scary)."
+P6: scene="Wim's fur puffs out round."
+P7: scene="Wim plays many characters at once."
+P8: scene="Funny: Wim argues with its own shadow twin."
+P9: scene="The day the quiet passed: the shadow stage goes still."
+P10: scene="The stage light is off."
+P11: scene="Pem tells the story to the hero (back view)."
+P12: scene="A small shadow figure holds an empty speech bubble."
+P13: scene="Words flutter out of an open box like butterflies."
+P14: scene="Wim appears in a flash of light and gives the hero a letter."
+P15: scene="Wim smiles and points to the letter."
+P16: scene="Surprise: the hero opens the letter; it is blank, glowing softly."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

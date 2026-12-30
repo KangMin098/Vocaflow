@@ -11,7 +11,7 @@ for i,j in enumerate(jobs):
     if i%lanes!=lane: continue
     dst=f'{RAW}/{j["id"]}.png'
     if os.path.exists(dst) and os.path.getsize(dst)>1000 and not os.environ.get('REDO'): continue
-    ratio={'16:10':'Wide 16:10 landscape artboard.','3:2':'Wide 3:2 landscape artboard.','1:1':'Square 1:1 artboard.'}[j.get('size','16:10')]
+    ratio={'16:10':'Wide 16:10 landscape artboard.','3:2':'Wide 3:2 landscape artboard.','1:1':'Square 1:1 artboard.','2:1':'Very wide 2:1 panoramic landscape artboard (twice as wide as tall, a two-screen-wide scrolling backdrop).'}[j.get('size','16:10')]
     tr=(' The image is an isolated game asset on a fully TRANSPARENT background (real alpha channel, nothing behind it: no ground color, no sky, no shadow plate, no white or colored backdrop).' if j.get('transparent') else '')
     refs=j.get('refs',[]); names=j.get('ref_note','')
     prompt=(f'You MUST call the image_generation tool (do not just answer) exactly ONCE. Do not write code, do not run shell commands, do not create or edit files. After the image is generated reply with the single word DONE.\n\n'

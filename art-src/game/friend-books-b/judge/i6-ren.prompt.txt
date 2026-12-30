@@ -1,0 +1,21 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Ren.
+Page scenes:
+P1: scene="A navy, big-eared storyteller in a cape steps out of an old book (silhouette changed from the reference; not fox-warrior-like)."
+P2: scene="Ren in a captain's hat at the wheel of a paper ship."
+P3: scene="Ren follows footprints with a lantern."
+P4: scene="Ren's book shows a desert, a valley and a shore."
+P5: scene="Ren holds up a blank page with a worried face (gentle, not scary)."
+P6: scene="Ren's shadow is bigger than Ren, but soft."
+P7: scene="Ren acts a king, a ship and a bird, cape flying."
+P8: scene="Funny: Ren floats in a bathtub with a paper whale tail."
+P9: scene="The day the quiet passed: the words slide off Ren's book."
+P10: scene="Ren curls up inside the blank book."
+P11: scene="Dust settles on the closed book."
+P12: scene="The hero (back view) opens the book; Ren rises out of it."
+P13: scene="Small pictures of earlier islands appear around the hero."
+P14: scene="Pictures glow back onto the pages."
+P15: scene="Ren sits down eagerly, chin in hands."
+P16: scene="Surprise: Ren places the captain's hat on the hero's head."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

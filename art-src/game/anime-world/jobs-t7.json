@@ -1,0 +1,13 @@
+[
+ {
+  "id": "story-isl4-back",
+  "kind": "bg",
+  "size": "2:1",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)",
+  "text": "Wide story-scene backdrop for island 4, one of three parallax layers that scroll sideways across TWO screens. Time and light: warm afternoon, honey-gold sky with orange-tinged clouds, deep turquoise sea. Amount of detail: FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. BACK layer, opaque, the sky and the sea (or far land) only, seamless across the whole width with soft light rays; far away: a far coastline of hills with tiny houses. No main landmark, no foreground, no characters. The lower middle stays calm and open."
+ }
+]

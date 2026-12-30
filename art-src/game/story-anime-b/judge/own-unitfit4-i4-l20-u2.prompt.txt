@@ -1,0 +1,14 @@
+You are a strict picture-book QA reviewer. Images: first the page contact sheet(s) (each tile labelled P<number>), then reference portraits of the recurring characters (Bix).
+Page sentences:
+P1: "I see a red clock. I want to go to the palace at ten o'clock."  (characters: Bix)
+P2: "I see a yellow bus. I hope I see a high tower."  (characters: Bix)
+P3: "I see a yellow bird. Its beak is orange."  (characters: Bix)
+P4: "I see a pencil. I want to draw a picture of the palace."  (characters: Bix)
+P5: "I see a big tree. I hope the tower is high."  (characters: Bix)
+P6: "I see a blue camera. I want a picture of the high tower."  (characters: Bix)
+P7: "I see a happy boy. I want to clap!"  (characters: Bix)
+P8: "I see the sun. I hope the day is longer!"  (characters: Bix)
+P9: "I see my dog. I want to show the dog my picture!"  (characters: Bix)
+
+For EVERY page answer: sentence_match (does the picture show what the sentence says: yes/no), same_character (is each named character drawn the same as the reference and as on the other pages: yes/no), letters (is any readable text, number or logo drawn in the picture: yes/no), lookalike (does a character or prop strongly resemble a famous existing game/anime/film/brand character: yes/no), human_face (a realistic human face present: yes/no), note (<=15 words, only if any answer is bad).
+Reply with ONLY compact JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

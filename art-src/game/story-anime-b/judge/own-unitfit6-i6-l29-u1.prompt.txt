@@ -1,0 +1,12 @@
+You are a strict picture-book QA reviewer. Images: first the page contact sheet(s) (each tile labelled P<number>), then reference portraits of the recurring characters (Ren).
+Page sentences:
+P1: "Here is a letter for Dad. I write it at home."  (characters: Ren)
+P2: "Dad, how are you? I hope your ship is safe at the port."  (characters: Ren)
+P3: "I see a ship on the water. I think about your ship every day."  (characters: Ren)
+P4: "Look at our seeds in the soil. One seed can grow now!"  (characters: Ren)
+P5: "Here is our garden. The flowers are pretty. I hope the soil helps the flowers grow."  (characters: Ren)
+P6: "Here is your radio. I think a wire is bad. Can you fix the wire?"  (characters: Ren)
+P8: "From your son. I will wait for you at the port!"  (characters: Ren)
+
+For EVERY page answer: sentence_match (does the picture show what the sentence says: yes/no), same_character (is each named character drawn the same as the reference and as on the other pages: yes/no), letters (is any readable text, number or logo drawn in the picture: yes/no), lookalike (does a character or prop strongly resemble a famous existing game/anime/film/brand character: yes/no), human_face (a realistic human face present: yes/no), note (<=15 words, only if any answer is bad).
+Reply with ONLY compact JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

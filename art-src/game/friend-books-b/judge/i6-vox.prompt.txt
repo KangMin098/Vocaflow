@@ -1,0 +1,21 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Vox.
+Page scenes:
+P1: scene="A red dragon (no fire) carries a tiny village and a toy train on its back."
+P2: scene="Vox stands guard as villagers wave from windows."
+P3: scene="Vox stands straight, telling a story to a crowd."
+P4: scene="Villagers cheer for Vox."
+P5: scene="Vox stops near the edge of a hill; the train wobbles (cosy, not scary)."
+P6: scene="Vox balances carefully, eyes closed, breathing slowly."
+P7: scene="Vox stretches; the train circles on its back."
+P8: scene="Funny: the toy train sits on Vox's nose after a sneeze."
+P9: scene="The day the quiet passed: Vox opens its mouth with no sound."
+P10: scene="Vox holds its chest, trying to speak."
+P11: scene="Pem the sky whale leads the hero (back view) into an old room."
+P12: scene="A mural shows a small friend surrounded by storytellers."
+P13: scene="Pem points at the small friend on the mural."
+P14: scene="Vox steps out from the mural and stands beside the hero."
+P15: scene="Vox stretches its train like a bridge between islands."
+P16: scene="Surprise: Vox calls out loud and the whole village cheers."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

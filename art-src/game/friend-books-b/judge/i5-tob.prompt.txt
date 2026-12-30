@@ -1,0 +1,19 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Tob.
+Page scenes:
+P1: scene="A pangolin with gears on its back stands by a forest path."
+P2: scene="Tob's gears turn slowly as it walks."
+P3: scene="Tob checks a neat schedule pinned to a tree."
+P4: scene="Tob shakes hands with a friend, very serious."
+P5: scene="A big wave on the lake; Tob rolls into a ball (cosy, not scary)."
+P6: scene="Tob counts plants in a row."
+P7: scene="Funny: Tob stands in the rain, counting drops with a tired face."
+P8: scene="The day the quiet passed: the words vanish from Tob's schedule."
+P9: scene="Tob looks behind trees and under stones."
+P10: scene="The hero (back view), Bix and Tob shelter under a huge leaf."
+P11: scene="Rain falls around them."
+P12: scene="The hero folds a leaf into a boat shape."
+P13: scene="Surprise: Tob's gears become a little paddle wheel on the leaf boat."
+P14: scene="Tob rides the leaf boat with the hero down the forest stream."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

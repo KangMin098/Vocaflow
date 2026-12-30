@@ -1,0 +1,9 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Jot.
+Page scenes:
+P1: scene="A grown-up meerkat in a red scarf sits in a little purple toy plane; the hero seen from behind cheers."
+P2: scene="Grown Jot throws a ball to the hero (back view) in a grassy field."
+P3: scene="Funny: the wind blows grown Jot into a tree; Jot smiles from a branch."
+P4: scene="Grown Jot hands the hero (back view) a letter; a purple kite flies above."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

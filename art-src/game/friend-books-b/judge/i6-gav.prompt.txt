@@ -1,0 +1,21 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Gav.
+Page scenes:
+P1: scene="A pale-blue whale carries a tiny island with a lighthouse on its back."
+P2: scene="Gav swims along tall cliffs."
+P3: scene="Gav whispers to a little fish."
+P4: scene="Gav bounces on waves."
+P5: scene="Gav blushes as everyone turns to look (cosy, not scary)."
+P6: scene="Gav whistles softly; little notes float up."
+P7: scene="Fish dance around Gav."
+P8: scene="Funny: a crowd of fish dance on Gav's nose."
+P9: scene="The day the quiet passed: the lighthouse on Gav's back goes dark."
+P10: scene="Gav whispers to an empty sea."
+P11: scene="The hero (back view) climbs the final stairs of the castle tower."
+P12: scene="Gav floats beside the tower window, whispering."
+P13: scene="The hero writes; small pictures of each island glow."
+P14: scene="A small shy friend (Hum) sits at the top holding an empty speech bubble."
+P15: scene="The hero sits down next to Hum."
+P16: scene="Surprise: shy Gav speaks loudly for the first time; the lighthouse shines over the whole sea."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

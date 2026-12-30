@@ -2512,5 +2512,179 @@
   "sha256": "c5a71a1dd19cf4a17a430282be02aefaa3c9471552b4ea18f4c0931fa88349a4",
   "w": 1021,
   "h": 1024
+ },
+ "bg/story-isl1-back": {
+  "webp": "bg/story-isl1-back.webp",
+  "sha256": "97299a38839eb1f576cf9db8aefe3da2dda05bc94e969aa2855dd3a4bac772b1",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl1-front": {
+  "webp": "bg/story-isl1-front.webp",
+  "sha256": "0e44765489db7082f27290d9c4a3d09d6a0887afc45d8f46153e75cb14b6e5c0",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl1-mid": {
+  "webp": "bg/story-isl1-mid.webp",
+  "sha256": "7d2481c3be4b37b499ebf29a3283888e19657c9370b464e40cf33b5b4f514c20",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl2-back": {
+  "webp": "bg/story-isl2-back.webp",
+  "sha256": "97932e35b0247346527ebd9615ec1b9131280f43a8757858a084ea7b8738b686",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl2-front": {
+  "webp": "bg/story-isl2-front.webp",
+  "sha256": "3913d7f8e6dd16ddd6ab50fae22f9c49a2fcf0ebb373740228670ae6bc92d130",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl2-mid": {
+  "webp": "bg/story-isl2-mid.webp",
+  "sha256": "2a442b4f67eaea8396bd79cdb3339fe62f0b52f680fee52ae7deb68520113602",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl3-back": {
+  "webp": "bg/story-isl3-back.webp",
+  "sha256": "f8ae7a1063a2a4d010aec9ce9d4b5fc739e23af54aa72695e91f5ad9c01f8ba2",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl3-front": {
+  "webp": "bg/story-isl3-front.webp",
+  "sha256": "b277d2e842fe10666a057a2e8a5f1896d2794c140e5bef23c9572f03a4e596ce",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl3-mid": {
+  "webp": "bg/story-isl3-mid.webp",
+  "sha256": "8c685ce8dc8ec36969468ccd23bbd7afca8569bd7acc0e2ff8a2017d8c23bf3a",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl4-back": {
+  "webp": "bg/story-isl4-back.webp",
+  "sha256": "79af67b83d6c3616ae043596d6b53fbdf307767c7b6efbea1f0ffb0116bd28ec",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl4-front": {
+  "webp": "bg/story-isl4-front.webp",
+  "sha256": "64b91ab68ecc818ae6f82f9245d77e3e101dd37414cf996e9ba368ecfde303d9",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl4-mid": {
+  "webp": "bg/story-isl4-mid.webp",
+  "sha256": "238e8043b40208acf1abef03f2e849619708d2d14c4609e79ea74b880aa1c436",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl5-back": {
+  "webp": "bg/story-isl5-back.webp",
+  "sha256": "e8c3800f602e6feae0abcfa1869c748a4e85dc4da15271a3d1731eea87530c69",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl5-front": {
+  "webp": "bg/story-isl5-front.webp",
+  "sha256": "b4ffef536fa16b266a711bb699b1e51a484ae9f4daed63bfa764abdb8f4175d4",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl5-mid": {
+  "webp": "bg/story-isl5-mid.webp",
+  "sha256": "24aac0b7385ef1d4c53c6f7e9f09c9f203800fd72874668ebb9c0c26aba5327a",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl6-back": {
+  "webp": "bg/story-isl6-back.webp",
+  "sha256": "41adf77b5881f47020877510c5c7a3c9bcfe8fd484a1e270037cbed07c1c042c",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl6-front": {
+  "webp": "bg/story-isl6-front.webp",
+  "sha256": "5b8760a7d989ce6b23744002478f53fe41567d332190fa78e5e7bb4ca5cbf7c7",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-isl6-mid": {
+  "webp": "bg/story-isl6-mid.webp",
+  "sha256": "76542a0728665fa3eb6fa26f22e7b27fc5d483ad08b3484f19df0521aeb4b9a2",
+  "w": 2048,
+  "h": 1024
+ },
+ "bg/story-sea-all-back": {
+  "webp": "bg/story-sea-all-back.webp",
+  "sha256": "62964a175521a887ec40c2b6a4b9201584a9f0fac5bea954f668f811991e5c87",
+  "w": 2048,
+  "h": 1280
+ },
+ "bg/story-sea-all-front": {
+  "webp": "bg/story-sea-all-front.webp",
+  "sha256": "cb48e6b95998cd9aeadb8e03fb4318281128ce3a8296be4f72f9a84f781513c8",
+  "w": 2048,
+  "h": 1280
+ },
+ "bg/story-sea-all-mid": {
+  "webp": "bg/story-sea-all-mid.webp",
+  "sha256": "4cc85188d2b7bbd02be677741f5bd178b10992461d492c28c6a26b9042ff5133",
+  "w": 2048,
+  "h": 1280
+ },
+ "flat/flat-lh1-inside": {
+  "webp": "flat/flat-lh1-inside.webp",
+  "sha256": "4ea9eda3405a0f05677cd9f1c3acd51e3c92c375f22b37e34c5900fb532bfa88",
+  "w": 2048,
+  "h": 1280,
+  "q": 86,
+  "bytes": 430088
+ },
+ "flat/flat-lh2-inside": {
+  "webp": "flat/flat-lh2-inside.webp",
+  "sha256": "6292b146235e17732c8da64624ca2463bd9eda0be4b66e1e259cb1d7f075ae55",
+  "w": 2048,
+  "h": 1280,
+  "q": 86,
+  "bytes": 449932
+ },
+ "flat/flat-lh3-inside": {
+  "webp": "flat/flat-lh3-inside.webp",
+  "sha256": "963e2e86934a5ff143eabe53b226af3334b84395c1df9c365a55e4ecc82e5f1f",
+  "w": 2048,
+  "h": 1280,
+  "q": 82,
+  "bytes": 435358
+ },
+ "flat/flat-lh4-inside": {
+  "webp": "flat/flat-lh4-inside.webp",
+  "sha256": "220e312dedd76d3c00b3c610768c15b373e4f0a0dea5405dbfb934657718999e",
+  "w": 2048,
+  "h": 1280,
+  "q": 82,
+  "bytes": 431036
+ },
+ "flat/flat-lh5-inside": {
+  "webp": "flat/flat-lh5-inside.webp",
+  "sha256": "db14fc3396cea6812cd544c18fd3a5561c19036274ab054fcc9d8bbb0c02de76",
+  "w": 2048,
+  "h": 1280,
+  "q": 78,
+  "bytes": 420398
+ },
+ "flat/flat-lh6-inside": {
+  "webp": "flat/flat-lh6-inside.webp",
+  "sha256": "51bc0fd896bb882e89348b6bebc7afc917f4dcbd60625664458f026dfba653ef",
+  "w": 2048,
+  "h": 1280,
+  "q": 78,
+  "bytes": 406054
  }
 }

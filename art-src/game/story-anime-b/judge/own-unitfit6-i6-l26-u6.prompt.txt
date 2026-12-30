@@ -1,0 +1,15 @@
+You are a strict picture-book QA reviewer. Images: first the page contact sheet(s) (each tile labelled P<number>), then reference portraits of the recurring characters (Ren).
+Page sentences:
+P1: "Here is my story map. First, a camel! I think it can walk in the desert."  (characters: Ren)
+P2: "Here is a clock. Tap, tap! I hope the alarm can wake me up."  (characters: Ren)
+P3: "Here is a boat. I want it to float down the river in the valley."  (characters: Ren, Ren)
+P4: "Here is a box. I hope we find a chest too."  (characters: Ren)
+P5: "After that, the beach! I like the shore. I want the sun to shine."  (characters: Ren)
+P6: "Here is a ship. I want to be the captain."  (characters: Ren)
+P7: "Here is a radio. I think it needs a new battery."  (characters: Ren)
+P8: "Here is a needle. I want to sew a wool hat."  (characters: Ren)
+P9: "Here is a pot. It is hot. Can we boil eggs for supper?"  (characters: Ren)
+P10: "At supper, I hug Mom. That is my story map!"  (characters: Ren)
+
+For EVERY page answer: sentence_match (does the picture show what the sentence says: yes/no), same_character (is each named character drawn the same as the reference and as on the other pages: yes/no), letters (is any readable text, number or logo drawn in the picture: yes/no), lookalike (does a character or prop strongly resemble a famous existing game/anime/film/brand character: yes/no), human_face (a realistic human face present: yes/no), note (<=15 words, only if any answer is bad).
+Reply with ONLY compact JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

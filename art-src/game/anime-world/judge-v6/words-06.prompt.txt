@@ -1,0 +1,18 @@
+This is a 4x4 vocabulary picture sheet for children (transparent background shown on a grey checker). Each cell should show the English word below. For EVERY cell answer: picture_matches_word (yes/no, would a child recognise the word), letters (any readable text/numbers: yes/no), human_face (a realistic human face: yes/no), lookalike (resembles a famous existing character: yes/no), note.
+cell column 1 row 1: "feast"
+cell column 2 row 1: "soap"
+cell column 3 row 1: "lizard"
+cell column 4 row 1: "petal"
+cell column 1 row 2: "peanut"
+cell column 2 row 2: "frighten"
+cell column 3 row 2: "juicy"
+cell column 4 row 2: "sleepy"
+cell column 1 row 3: "laughter"
+cell column 2 row 3: "parrot"
+cell column 3 row 3: "donkey"
+cell column 4 row 3: "beam"
+cell column 1 row 4: "cabbage"
+cell column 2 row 4: "web"
+cell column 3 row 4: "lightning"
+cell column 4 row 4: "cattle"
+Reply ONLY JSON {"cells":[{"word":"x","picture_matches_word":"yes","letters":"no","human_face":"no","lookalike":"no","note":""}]}

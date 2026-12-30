@@ -55,6 +55,14 @@ for p in places:
             for k, im in LL.items(): save(im, f'{OUT_BG}/{name}-{k}.webp', f'bg/{name}-{k}')
         c = LL['back'].convert('RGBA'); c.alpha_composite(LL['mid']); c.alpha_composite(LL['front'])
         c.convert('RGB').resize((1024, 640), Image.LANCZOS).save(f'{PREV}/{name}.jpg', quality=85)
+# ---- 이야기 장면의 넓은 배경(12-30): story-<섬>-<겹> 2:1 → 2048x1024 · story-sea-all-<겹> 16:10 → 2048x1280 (가운데/앞 겹은 알파) ----
+for f in sorted(glob.glob(f'{RAW}/story-*.png')):
+    i = os.path.basename(f)[:-4]
+    if not (i.startswith('story-isl') or i.startswith('story-sea-all')): continue  # story-ship* 은 옛 묶음 것이라 건드리지 않는다
+    if only and not any(i.startswith(o) for o in only): continue
+    a = i.endswith(('-mid', '-front')); im = Image.open(f).convert('RGBA' if a else 'RGB')
+    wide = not i.startswith('story-sea-'); im = im.resize((2048, 1024 if wide else 1280), Image.LANCZOS)
+    save(im, f'{OUT_BG}/{i}.webp', f'bg/{i}')
 # ---- 한 장짜리(게시판 §110) · 2048x1280 · 450KB 안(품질을 낮춰 가며 맞춘다) ----
 OUT_FL = f'{HERE}/flat'; os.makedirs(OUT_FL, exist_ok=True)
 for f in sorted(glob.glob(f'{RAW}/flat-*.png')):

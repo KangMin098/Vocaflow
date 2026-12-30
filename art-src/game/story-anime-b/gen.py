@@ -7,7 +7,8 @@ REQ='D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin/docs/vo
 OLD='D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/story'
 R=json.load(open(REQ,encoding='utf8'))['rows']
 ISL=[int(x) for x in os.environ.get('ISL','4,5,6').split(',')]
-rows=[x for x in R if x['island'] in ISL and x['redraw']=='yes']
+FL=[tuple(v) for v in json.load(open(f'{HERE}/oldlook/flag.json'))] if os.environ.get('FLAG') else None
+rows=[x for x in R if x['island'] in ISL and ((FL is None and x['redraw']=='yes') or (FL is not None and (x['source_id'],x['page']) in FL))]  # FLAG=1 이면 옛 종이 결로 판정된 36쪽(oldlook.py)
 rows.sort(key=lambda x:(x['island'],x['source_id'],x['page']))
 if os.environ.get('REV'): rows.reverse()  # 뒤에서부터(앞에서부터 도는 레인과 만나면 건너뜀)
 DETAIL={4:'rich: layered rooftops, patterned cloth, small props, flowers, hanging flags, two light layers',5:'very rich: intricate architecture, lamp and window glow, dense plants and ornaments, three light layers',6:'the most intricate: ornate arches, delicate filigree, glowing magical particles, layered terraces, four light layers'}

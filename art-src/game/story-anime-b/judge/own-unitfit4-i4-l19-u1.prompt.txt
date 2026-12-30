@@ -1,0 +1,12 @@
+You are a strict picture-book QA reviewer. Images: first the page contact sheet(s) (each tile labelled P<number>), then reference portraits of the recurring characters (Bix, Lod).
+Page sentences:
+P1: "I think it is winter. Look at the snow!"  (characters: Bix)
+P2: "I need my coat. Winter is cold."  (characters: Bix)
+P3: "I want hot soup in a dish. I think the pot is hot."  (characters: Bix, Lod)
+P4: "I think it is summer. Look at the sun!"  (characters: Bix)
+P5: "I want bread. I need a plate."  (characters: Bix)
+P6: "I see a cake. I hope the ape wants a plate."  (characters: Bix)
+P7: "I need a whip. I want to whip the egg!"  (characters: Bix)
+
+For EVERY page answer: sentence_match (does the picture show what the sentence says: yes/no), same_character (is each named character drawn the same as the reference and as on the other pages: yes/no), letters (is any readable text, number or logo drawn in the picture: yes/no), lookalike (does a character or prop strongly resemble a famous existing game/anime/film/brand character: yes/no), human_face (a realistic human face present: yes/no), note (<=15 words, only if any answer is bad).
+Reply with ONLY compact JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

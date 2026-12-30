@@ -1,0 +1,19 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Wem.
+Page scenes:
+P1: scene="A ferret with goggles stands at the door of a house on the coast."
+P2: scene="Wem jingles a big ring of silver keys."
+P3: scene="Wem opens the door wide for guests."
+P4: scene="Wem looks at a map of wild hills and forests."
+P5: scene="A storm outside; Wem locks the door and hugs a blanket (cosy, not scary)."
+P6: scene="Wem flings open doors one after another, calling hello."
+P7: scene="Funny: Wem opens a door onto the village square and a cow stares back."
+P8: scene="The day the quiet passed: Wem waits by a silent door."
+P9: scene="In a cave, gifts are lined up neatly; on the wall, a drawing of a small shadow with an empty speech bubble."
+P10: scene="Wem looks at the drawing sadly."
+P11: scene="The hero (back view) stands tall in the cave."
+P12: scene="Wem holds out its brightest silver key."
+P13: scene="Surprise: the key fits a door in the root of an old tree; light shines through."
+P14: scene="Wem, the hero and Bix step through the root door."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

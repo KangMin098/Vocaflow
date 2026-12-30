@@ -1,0 +1,9 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Gav.
+Page scenes:
+P1: scene="Grown-up Gav, a larger whale near a lighthouse cliff, smiles at the hero seen from behind; no text."
+P2: scene="Gav swims by a cliff in a high gentle tide; the hero (back view) sits on the shore; no text."
+P3: scene="Gav whispers to soft waves, then reads a big book aloud; hero back view listens; no text."
+P4: scene="Funny: water sprays from Gav like a fountain; the hero (back view) laughs; no text."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

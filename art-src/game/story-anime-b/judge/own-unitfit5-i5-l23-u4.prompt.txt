@@ -1,0 +1,11 @@
+You are a strict picture-book QA reviewer. Images: first the page contact sheet(s) (each tile labelled P<number>), then reference portraits of the recurring characters (Bix).
+Page sentences:
+P1: "Here is my room. Let's act in a play here!"  (characters: Bix)
+P2: "Here is the paper for the play. But I haven't learnt my part!"  (characters: Bix)
+P5: "Here is a pink dress. I want to wear it for the show!"  (characters: Bix)
+P7: "I think the robot can act by itself. Let's see!"  (characters: Bix)
+P8: "I look at the paper again and again. Now I have learnt my part!"  (characters: Bix)
+P9: "I think the puppy wants to act, too. Let's act!"  (characters: Bix)
+
+For EVERY page answer: sentence_match (does the picture show what the sentence says: yes/no), same_character (is each named character drawn the same as the reference and as on the other pages: yes/no), letters (is any readable text, number or logo drawn in the picture: yes/no), lookalike (does a character or prop strongly resemble a famous existing game/anime/film/brand character: yes/no), human_face (a realistic human face present: yes/no), note (<=15 words, only if any answer is bad).
+Reply with ONLY compact JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

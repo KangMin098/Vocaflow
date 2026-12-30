@@ -1,0 +1,19 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Zun.
+Page scenes:
+P1: scene="A coral-pink otter with a coiled rope floats in a round lake."
+P2: scene="Zun swims behind a line of friends."
+P3: scene="Zun holds out its rope for everyone to hold."
+P4: scene="Zun writes questions in a small round book."
+P5: scene="Zun stares at two paths, unsure (cosy, not scary)."
+P6: scene="Zun pats its head; the hat is gone again."
+P7: scene="Funny: a fish swims by wearing Zun's hat."
+P8: scene="The day the quiet passed: friends stand alone, not calling each other."
+P9: scene="Zun floats alone, holding its rope."
+P10: scene="Zun searches the shore; the hero (back view) walks over."
+P11: scene="The hero points up; the hat hangs on a branch."
+P12: scene="The hero and Zun climb with the rope; Zun gets the hat."
+P13: scene="Zun grins and hides its hands behind its back."
+P14: scene="Surprise: the hat is on the hero's head (back view). Everyone laughs."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

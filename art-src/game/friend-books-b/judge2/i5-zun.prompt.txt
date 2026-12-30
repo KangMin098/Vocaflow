@@ -1,0 +1,9 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Zun.
+Page scenes:
+P1: scene="A grown-up Zun walks ahead on a path; the hero follows, seen from behind."
+P2: scene="The hero (back view) and grown Zun walk in a happy circle around a tree."
+P3: scene="Funny: grown Zun gets dizzy from going round and sits down with a silly smile."
+P4: scene="Grown Zun waves goodbye at sunset; the hero seen from behind waves."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

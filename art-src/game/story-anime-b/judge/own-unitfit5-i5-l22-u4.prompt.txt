@@ -1,0 +1,10 @@
+You are a strict picture-book QA reviewer. Images: first the page contact sheet(s) (each tile labelled P<number>), then reference portraits of the recurring characters (Bix).
+Page sentences:
+P1: "Where is my cookie? It is not in the box!"  (characters: Bix)
+P2: "Here is a mouse. Do not steal my cookie!"  (characters: Bix)
+P3: "Here is an ant. I hope ants do not march to my cookie!"  (characters: Bix)
+P8: "Here is soup. I like it thick."  (characters: Bix)
+P9: "Where is my cookie? Here it is, after the soup!"  (characters: Bix)
+
+For EVERY page answer: sentence_match (does the picture show what the sentence says: yes/no), same_character (is each named character drawn the same as the reference and as on the other pages: yes/no), letters (is any readable text, number or logo drawn in the picture: yes/no), lookalike (does a character or prop strongly resemble a famous existing game/anime/film/brand character: yes/no), human_face (a realistic human face present: yes/no), note (<=15 words, only if any answer is bad).
+Reply with ONLY compact JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

@@ -1,0 +1,9 @@
+You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character Kol.
+Page scenes:
+P1: scene="A grown-up chameleon in a hat waves from its cottage door in the village; the hero seen from behind waves back."
+P2: scene="Grown Kol and the hero (back view) look at a bird wing in a glass case at the museum."
+P3: scene="Funny: grown Kol sits on a big mushroom and turns red with white dots; the hero (back view) laughs."
+P4: scene="Grown Kol shows a calendar with drawings of the hero on half the days; the hero seen from behind, soft fur hat."
+
+For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).
+Reply ONLY JSON: {"pages":[{"p":1,"sentence_match":"yes","same_character":"yes","letters":"no","lookalike":"no","human_face":"no","note":""}]}

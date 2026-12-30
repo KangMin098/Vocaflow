@@ -1,0 +1,40 @@
+[
+ {
+  "id": "bg-isl2-back",
+  "kind": "bg",
+  "size": "16:10",
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/island-open-2/isl2-4.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes); image 3 = the same island painted in the target handwriting (copy its softness, NOT its composition)",
+  "text": "Parallax background layer set for the place \"isl2\". Time and light: bright clear morning, peach and sky-blue gradient, light cumulus clouds, aquamarine sea. Detail level: simple with a bit more detail: small props, some texture on stone and wood; amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. BACK layer, opaque, nothing else: the sky and the sea (or far land) only, with brilliant light rays through the sky; far away: a couple of far islets with wisps of mist. No main landmark, no foreground objects, no characters. Keep the lower middle open and calm. FIX: soften the toy blocks hard edges, add the same painterly texture and layered shading as images 1-3."
+ },
+ {
+  "id": "bg-isl2-mid",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/island-open-2/isl2-4.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes); image 3 = the same island painted in the target handwriting (copy its softness, NOT its composition)",
+  "text": "Parallax background layer set for the place \"isl2\". Time and light: bright clear morning, peach and sky-blue gradient, light cumulus clouds, aquamarine sea. Detail level: simple with a bit more detail: small props, some texture on stone and wood; amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. MIDDLE layer on a transparent background (no sky, no sea): a sunny island shore with a tower of colorful plain toy blocks (blank faces, absolutely no letters) as the landmark, blank wooden signposts, floating plain stone tablets, flower beds, a smooth sandy plaza. The landmark sits in the upper right two thirds; the ground reaches the bottom edge, and the center-bottom area (x 30%-70%, y 62%-100%) must be a broad, flat, uncluttered open space for a character to stand later. Rim light and cast light consistent with the palette. FIX: soften the toy blocks hard edges, add the same painterly texture and layered shading as images 1-3."
+ },
+ {
+  "id": "bg-isl2-front",
+  "kind": "bg",
+  "size": "16:10",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg",
+   "D:/workspace/projects/vocaflow/play-codex-out/island-open-2/isl2-4.jpg"
+  ],
+  "ref_note": "images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes); image 3 = the same island painted in the target handwriting (copy its softness, NOT its composition)",
+  "text": "Parallax background layer set for the place \"isl2\". Time and light: bright clear morning, peach and sky-blue gradient, light cumulus clouds, aquamarine sea. Detail level: simple with a bit more detail: small props, some texture on stone and wood; amount of detail: FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles). RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. FRONT layer on a transparent background: only close-up foreground framing elements, softly out of focus: toy-block pieces and grass tufts at the bottom corners only. Must NOT cover the center: the middle 50% of the width and the lower 40% of the height stay fully transparent. Everything else transparent. FIX: soften the toy blocks hard edges, add the same painterly texture and layered shading as images 1-3."
+ }
+]

@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 1,
+ "last": 9,
+ "drift": true,
+ "what": "On the right, Ren’s head looks larger relative to his body, his cloak is less visible, and his headband and tuft differ noticeably.",
+ "fix": "Restore Ren’s head-to-body proportion to about 1:2.4, show the full navy starry cloak, and match the sheet’s red-and-gold brow band, star, and three-part purple tuft."
+}
