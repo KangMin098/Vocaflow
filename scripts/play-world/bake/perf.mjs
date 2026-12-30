@@ -28,15 +28,28 @@ export async function measure(browser, base, out, bundle, reduced) {
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Emulation.setCPUThrottlingRate',{rate:6})
     try {
-      await page.goto(base+'?'+query+(reduced?'&r=1':''),{timeout:120000})
+      await page.addInitScript(() => {
+        window.delays = []
+        if (PerformanceObserver.supportedEntryTypes.includes('longtask')) {
+          new PerformanceObserver(list => {
+            for (const e of list.getEntries()) window.delays.push([Math.round(e.startTime),Math.round(e.duration)])
+          }).observe({type:'longtask',buffered:true})
+        }
+      })
+      await page.goto(base+'?perf=1&'+query+(reduced?'&r=1':''),{timeout:120000})
       await page.waitForFunction('window.ready||window.err',null,{timeout:120000,polling:20})
       const row = await page.evaluate(async ({name,reduced})=>{
         if (window.err) throw Error(window.err)
         if (name==='habit') window.touch(440,435)
         const raf = () => new Promise(resolve=>requestAnimationFrame(resolve))
+        performance.mark('firstTick')
         await window.go(name === 'answer' ? .7 : 1/60)
+        performance.mark('firstRender')
         await raf()
         const first = performance.now()
+        const resources = performance.getEntriesByType('resource').filter(r=>r.startTime<=first)
+        const marks = Object.fromEntries(performance.getEntriesByType('mark').map(m=>[m.name,Math.round(m.startTime)]))
+        const slowest = resources.sort((a,b)=>b.duration-a.duration).slice(0,4).map(r=>({file:new URL(r.name).pathname.split('/').pop(),ms:Math.round(r.duration),end:Math.round(r.responseEnd)}))
         const textures = new Set()
         const scan = c => {
           const src = c.texture?.source ?? c._texture?.source
@@ -52,7 +65,7 @@ export async function measure(browser, base, out, bundle, reduced) {
         } while(t-t0<4000)
         scan(window.app.stage)
         const sizes = [...textures].map(s=>(s.pixelWidth ?? s.width)*(s.pixelHeight ?? s.height)*4)
-        return { name, firstMs:Math.round(first), frames:count, ms:Math.round(t-t0), fps:count?Number((count*1000/(t-t0)).toFixed(1)):null,
+        return { name, marks, slowest, delays:window.delays.filter(([at])=>at<=first), requests:resources.length, firstMs:Math.round(first), frames:count, ms:Math.round(t-t0), fps:count?Number((count*1000/(t-t0)).toFixed(1)):null,
           textures:sizes.length, MiB:Number((sizes.reduce((a,b)=>a+b,0)/1048576).toFixed(2)) }
       },{name,reduced})
       rows.push(row)

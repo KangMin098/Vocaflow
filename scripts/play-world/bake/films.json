@@ -25,7 +25,7 @@
   "story-isl1-close": {"demo": "story", "cuts": [["id=i1-close", 1200]]},
   "story-isl1-film-close": {"demo": "story", "head": {"file": "island-close/isl1.mp4", "sec": 3, "seamless": false}, "cuts": [["id=i1-close&film=1", 300]]},
   "friend-two-ways": {"demo": "two", "cuts": [["f=a", 250], ["f=b", 250]]},
-  "book-open-done": {"viewport":[1280,800],"demo": "book", "cuts": [["m=open&f=pip", 142], ["m=done&f=tug&h=fen", 150]]},
+  "book-open-done": {"viewport":[1280,800],"demo": "book", "cuts": [["m=open&f=pip", 142], ["m=done&f=pip&h=pip", 150]]},
   "cabin": {"demo": "cabin", "cuts": [["h=pip&g=2&few=1", [36, {"drag": [826.7, 711.2, 195.6, 497.8, 26]}, 50, {"drag": [976.1, 718.3, 195.6, 551.2, 26]}, 50, {"drag": [727.2, 716.5, 195.6, 551.2, 26]}, 54, {"drag": [876.5, 711.2, 586.7, 364.5, 26]}, 34, {"tap": [371.6, 160.0]}, 62, {"drag": [595.6, 355.6, 1069.4, 355.6, 41]}, 60, {"tap": [240.0, 266.7]}, 60]]]},
   "hero-moves": {"demo":"place","cuts":[["s=moves&h=pip&done=0",360],["s=moves&h=pip&done=3",360],["s=moves&h=pip&done=5",360]]},
   "friends-isl1": {"demo":"friends","cuts":[["",600]]},
@@ -78,5 +78,5 @@
   "story/isl6-l5": {"demo":"story","cuts":[["id=i6-l5&h=pip",570]]},
   "story/isl6-close": {"demo":"story","cuts":[["id=i6-close&h=pip",1800]],"tail":["island-close/isl6.mp4"]},
   "home-life-isl1": {"viewport":[1280,800],"demo":"place","cuts":[["s=home&lv=5",[90,"touch(831,535)",195,"touch(989,555)",615]]]},
-  "goods-moves": {"viewport":[1280,800],"demo":"cabin","cuts":[["shop=1",[12,"h.collect()",38,"h.select(0)",38,"h.select(1)",38,"h.select(2)",41]],["h=pip&g=2&few=1",[18,"h.show('pip-figure')",78,"h.show(null)",25,36,{"drag":[826.7,711.2,195.6,497.8,26]},50,{"drag":[976.1,718.3,195.6,551.2,26]},50,{"drag":[727.2,716.5,195.6,551.2,26]},54,{"drag":[876.5,711.2,586.7,364.5,26]},34,{"tap":[371.6,160]},62,{"drag":[595.6,355.6,1069.4,355.6,41]},60,{"tap":[240,266.7]},60]]]}
+  "goods-moves": {"viewport":[1280,800],"demo":"cabin","cuts":[["shop=1",[12,"h.collect()",38,"h.select(0)",38,"h.select(1)",38,"h.select(2)",41]],["h=pip&g=2&few=1",[36,{"drag":[826.7,711.2,195.6,497.8,26]},50,{"drag":[976.1,718.3,195.6,551.2,26]},50,{"drag":[727.2,716.5,195.6,551.2,26]},54,{"drag":[876.5,711.2,586.7,364.5,26]},34,{"tap":[371.6,160]},62,{"drag":[595.6,355.6,1069.4,355.6,41]},60,{"tap":[240,266.7]},60]]]}
 }

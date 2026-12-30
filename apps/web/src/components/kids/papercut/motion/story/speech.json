@@ -1,0 +1,307 @@
+{
+  "story": {
+    "It is sad. It is alone.": {
+      "key": "keeper/wen/i3-close/1",
+      "clip": "54b097e2903baced46d0",
+      "text": "It is sad. It is alone.",
+      "seconds": 5.408166666666666,
+      "energy": "0003450100000003444322100000012333665321100000000000000000027940200000000268773220000000343234443211100000000"
+    },
+    "Names. Find the names.": {
+      "key": "keeper/lok/i4-open/2",
+      "clip": "b009316a96ebd7edf5bb",
+      "text": "Names. Find the names.",
+      "seconds": 3.00475,
+      "energy": "0001358877666654510000000117987666531587666532110024300000000"
+    },
+    "One name is not here. It was the first.": {
+      "key": "keeper/lok/i4-close/3",
+      "clip": "2739084be6b2b87dfdcc",
+      "text": "One name is not here. It was the first.",
+      "seconds": 4.75675,
+      "energy": "000125776556653321100000243544565421343211000000000000001681369765453000000157113631233100000000"
+    },
+    "One word is not enough.": {
+      "key": "keeper/zin/i5-open/4",
+      "clip": "aadb58361562260c340d",
+      "text": "One word is not enough.",
+      "seconds": 2.672,
+      "energy": "000136998665698643210000015553445688575553211110000000"
+    },
+    "Say it all, and they can work together.": {
+      "key": "keeper/zin/i5-open/5",
+      "clip": "2f939091b2ee8aaaec35",
+      "text": "Say it all, and they can work together.",
+      "seconds": 3.9999166666666666,
+      "energy": "00037985556878466554322110000000000024323675015333235762011146525853132110000000"
+    },
+    "It is there. In the castle of stories.": {
+      "key": "keeper/zin/i5-close/6",
+      "clip": "d42b2bc9535b1bd37af3",
+      "text": "It is there. In the castle of stories.",
+      "seconds": 4.056708333333333,
+      "energy": "0003894632311466642110000000000000000589777550012355453545425634543221125300000000"
+    },
+    "The stories are not here. No one tells stories now.": {
+      "key": "keeper/pem/i6-open/7",
+      "clip": "994c1611c5768e29d14e",
+      "text": "The stories are not here. No one tells stories now.",
+      "seconds": 5.122916666666667,
+      "energy": "0000244442045553221212002322234201012211000000000000000122589724422211113333233204532211111111000000000"
+    },
+    "You can tell the stories.": {
+      "key": "keeper/pem/i6-open/8",
+      "clip": "8da679989d759e871539",
+      "text": "You can tell the stories.",
+      "seconds": 2.6656666666666666,
+      "energy": "000122376554401443204127998827465248864432224410000000"
+    },
+    "Tell me what happened first.": {
+      "key": "fbook/ren/p15s1-clear",
+      "clip": "acebc93f80fa4038cee8",
+      "text": "\"Tell me what happened first.",
+      "seconds": 2.260666666666667,
+      "energy": "0006377565444312275312255026442129753145311000"
+    },
+    "You called my name, so I am here.": {
+      "key": "fbook/lum/p14s1-clear",
+      "clip": "f38f313f30021fd5ee65",
+      "text": "\"You called my name, so I am here.\"",
+      "seconds": 3.557625,
+      "energy": "000114898651132898761378766665432210000016777520498876104674422775321000"
+    },
+    "That is Hum. Hum was the first friend.": {
+      "key": "keeper/pem/i6-l3/9",
+      "clip": "a2dcb6cd985685d48449",
+      "text": "That is Hum. Hum was the first friend.",
+      "seconds": 4.531458333333333,
+      "energy": "0000046510110000244331003542100000000000000018953221000015633122000177632301023211000000000"
+    },
+    "No one talked to Hum. Hum could not remember its words.": {
+      "key": "keeper/pem/i6-l4/10",
+      "clip": "1aaca62c577a671ebdac",
+      "text": "No one talked to Hum. Hum could not remember its words.",
+      "seconds": 4.866875,
+      "energy": "00012467524422111353000242134211100000000000289332024123473011553553222100023031243211012210000000"
+    },
+    "Hum wanted other words. But words do not stay in a box.": {
+      "key": "keeper/pem/i6-l4/11",
+      "clip": "388f750e4f09c420f4d4",
+      "text": "Hum wanted other words. But words do not stay in a box.",
+      "seconds": 5.423125,
+      "energy": "0000125411110000002321112100022123122111001210000000000003111138985431111333331022114322222113200022210000000"
+    }
+  },
+  "habits": {
+    "cup": {
+      "key": "habit/pip",
+      "clip": "094854b2f18c9fbc8fc5",
+      "text": "cup",
+      "seconds": 0.8700833333333333,
+      "energy": "000469730320000000"
+    },
+    "small": {
+      "key": "fbook/tug/q3",
+      "clip": "6136ad4ff1b2b78b475a",
+      "text": "small",
+      "seconds": 0.9953333333333333,
+      "energy": "00036885897321000000"
+    },
+    "hair": {
+      "key": "fbook/mip/q4",
+      "clip": "02b745b9e353d5cf786b",
+      "text": "hair",
+      "seconds": 1.1372916666666666,
+      "energy": "00012589998754320000000"
+    },
+    "foot": {
+      "key": "habit/tav",
+      "clip": "f392781019c81d81d482",
+      "text": "foot",
+      "seconds": 1.0233333333333334,
+      "energy": "000111169200110000000"
+    },
+    "bear": {
+      "key": "fbook/dov/q2",
+      "clip": "c28c989c6aff4b6814ad",
+      "text": "bear",
+      "seconds": 1.1059166666666667,
+      "energy": "00010059533222110000000"
+    },
+    "pencil": {
+      "key": "fbook/fen/q3",
+      "clip": "7464b3be2cee9558a84c",
+      "text": "pencil",
+      "seconds": 0.947375,
+      "energy": "0004597473210000000"
+    },
+    "desk": {
+      "key": "habit/gub",
+      "clip": "9d02b03928742650692d",
+      "text": "desk",
+      "seconds": 0.9084583333333334,
+      "energy": "0005952298110000000"
+    },
+    "grass": {
+      "key": "goods/mub-sticker",
+      "clip": "a48999ad652137a1723b",
+      "text": "grass",
+      "seconds": 1.12275,
+      "energy": "00025797531266520000000"
+    },
+    "jam": {
+      "key": "habit/rup",
+      "clip": "690ee8c2630f456a40d1",
+      "text": "jam",
+      "seconds": 1.208375,
+      "energy": "0002224597654433310000000"
+    },
+    "sock": {
+      "key": "habit/nok",
+      "clip": "506978cd0edf8e818115",
+      "text": "sock",
+      "seconds": 1.0950416666666667,
+      "energy": "0003687694110010000000"
+    },
+    "shop": {
+      "key": "goods/zig-sticker",
+      "clip": "a67984df4ee2a03f41b4",
+      "text": "shop",
+      "seconds": 1.00825,
+      "energy": "000245596310110000000"
+    },
+    "swim": {
+      "key": "goods/fub-stand",
+      "clip": "be85b6bb1d2ee3b2960c",
+      "text": "swim",
+      "seconds": 1.10175,
+      "energy": "00037988577642200000000"
+    },
+    "game": {
+      "key": "goods/bim-stand",
+      "clip": "85aabe4b95a99f4281c2",
+      "text": "game",
+      "seconds": 0.9072083333333333,
+      "energy": "0004964221110000000"
+    },
+    "open": {
+      "key": "goods/teb-badge",
+      "clip": "e38ee019ae532ff436ff",
+      "text": "open",
+      "seconds": 1.0005416666666667,
+      "energy": "000396114211100000000"
+    },
+    "party": {
+      "key": "goods/vun-keychain",
+      "clip": "0b864a1adc45f8035794",
+      "text": "party",
+      "seconds": 0.975,
+      "energy": "00073996333210000000"
+    },
+    "crayon": {
+      "key": "goods/bix-badge",
+      "clip": "3d20689f95efd87c7d29",
+      "text": "crayon",
+      "seconds": 1.251625,
+      "energy": "00012259987654432210000000"
+    },
+    "frog": {
+      "key": "habit/rok",
+      "clip": "e9aa0604039f1ed67a57",
+      "text": "frog",
+      "seconds": 1.1721666666666666,
+      "energy": "000123289644321000000000"
+    },
+    "towel": {
+      "key": "habit/hev",
+      "clip": "4c93e863e6c3883e8883",
+      "text": "towel",
+      "seconds": 1.0555416666666666,
+      "energy": "0003249964321100000000"
+    },
+    "mask": {
+      "key": "habit/lod",
+      "clip": "0bf6c5f839da9a16d416",
+      "text": "mask",
+      "seconds": 1.2183333333333333,
+      "energy": "0001359985212552000000000"
+    },
+    "basket": {
+      "key": "goods/mox-badge",
+      "clip": "87de6da8df4cdc895386",
+      "text": "basket",
+      "seconds": 1.0831666666666666,
+      "energy": "0005996352121010000000"
+    },
+    "village": {
+      "key": "goods/kol-stand",
+      "clip": "cada58a4db603af2203f",
+      "text": "village",
+      "seconds": 1.2062083333333333,
+      "energy": "0001115963221113200000000"
+    },
+    "plane": {
+      "key": "goods/jot-sticker",
+      "clip": "15dd27936bbfda47f7a5",
+      "text": "plane",
+      "seconds": 1.1255416666666667,
+      "energy": "00022579865432110000000"
+    },
+    "round": {
+      "key": "goods/zun-stand",
+      "clip": "f1c5300cffc7fe88c03d",
+      "text": "round",
+      "seconds": 1.1469583333333333,
+      "energy": "00023798764332110000000"
+    },
+    "roll": {
+      "key": "goods/tob-keychain",
+      "clip": "b5dfc52ca66c55147b31",
+      "text": "roll",
+      "seconds": 1.2330416666666666,
+      "energy": "0001245899755422210000000"
+    },
+    "knock": {
+      "key": "goods/wem-badge",
+      "clip": "f2775a00b0eaacfa06ac",
+      "text": "knock",
+      "seconds": 1.0023333333333333,
+      "energy": "000148973100100000000"
+    },
+    "float": {
+      "key": "goods/ren-badge",
+      "clip": "09e4b3740b9fe85e8cd4",
+      "text": "float",
+      "seconds": 1.03775,
+      "energy": "000122798320230000000"
+    },
+    "magic": {
+      "key": "goods/lum-keychain",
+      "clip": "41b13232e9accca29b53",
+      "text": "magic",
+      "seconds": 0.991,
+      "energy": "00024699512210000000"
+    },
+    "engine": {
+      "key": "goods/vox-keychain",
+      "clip": "ac0c5ba91a09fd2d45c8",
+      "text": "engine",
+      "seconds": 1.080875,
+      "energy": "0006966534422210000000"
+    },
+    "curious": {
+      "key": "goods/wim-keychain",
+      "clip": "87811dab7c0c37b7828b",
+      "text": "curious",
+      "seconds": 1.46925,
+      "energy": "000111258965443210233210000000"
+    },
+    "swing": {
+      "key": "goods/gav-keychain",
+      "clip": "df203c6258be6dff39a7",
+      "text": "swing",
+      "seconds": 1.0826666666666667,
+      "energy": "0002699258542110000000"
+    }
+  }
+}

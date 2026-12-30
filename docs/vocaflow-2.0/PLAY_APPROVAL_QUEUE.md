@@ -926,3 +926,42 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - book-reader-assets/play-motion/codex-motion/88c21b82850a750f/diary-i6-jun.webp
 - book-reader-assets/play-motion/codex-motion/0bd11e30fe17136c/diary-i6-mo.webp
 - book-reader-assets/play-motion/codex-motion/2017c5bfa19f6b33/diary-i6-ari.webp
+
+## 2026-12-30 · M12~M16 · 움직임 · 개발 Storage에 올리고 다시 받아 확인했다
+
+영상 12편, 검수 그림 3장, 앱용 WebP 16개를 새 경로에 올렸다. 아래 31개는 내려받은 바이트의 SHA-256이 원본과 일치한다. 두 통합 시연은 전송 한도에 맞춰 영상만 압축한 -web 사본이다. 로컬 납품 원본은 별도로 보존했다. 코스·학습 DB와 운영 환경은 바꾸지 않았다.
+
+- video/play-motion/codex-motion/7a551164755392f0/m12-book-open-done.mp4
+- video/play-motion/codex-motion/fad617728eb028bf/m12-goods-moves.mp4
+- book-reader-assets/play-motion/codex-motion/f2a8dd77a01712df/hero-twelve-all.jpg
+- book-reader-assets/play-motion/codex-motion/73dec82b9f3edea1/joins-open.jpg
+- book-reader-assets/play-motion/codex-motion/976c6680e6156b6d/joins-close.jpg
+- video/play-motion/codex-motion/9a30657ab99d5694/story/isl1-open.mp4
+- video/play-motion/codex-motion/e78c20fdb46d3dc7/story/isl1-l1.mp4
+- video/play-motion/codex-motion/28392d5c8be2993d/story/isl1-close.mp4
+- video/play-motion/codex-motion/a9adf6f5bd9f679e/story/isl1-l2.mp4
+- video/play-motion/codex-motion/40bbab2ad7e04312/story/isl1-l3.mp4
+- video/play-motion/codex-motion/f6bf894735d2e232/story/isl1-l4.mp4
+- video/play-motion/codex-motion/26768a393225fcd5/story/isl1-l5.mp4
+- video/play-motion/codex-motion/74b61184dbf8973c/habits-isl1-sound.mp4
+- video/play-motion/codex-motion/2997c3ea0677fea8/isl1-whole-kit-web.mp4
+- video/play-motion/codex-motion/13f73852450c7b80/isl1-whole-ari-web.mp4
+- book-reader-assets/play-motion/codex-motion/1d6aad2718cc20b1/bim-b.webp
+- book-reader-assets/play-motion/codex-motion/300faa154a4f3472/dov-b.webp
+- book-reader-assets/play-motion/codex-motion/d1c48b163a3e82c0/fub-b.webp
+- book-reader-assets/play-motion/codex-motion/352a90f6fae59978/gub-b.webp
+- book-reader-assets/play-motion/codex-motion/085482b7d11ed6e9/gus-keeper.webp
+- book-reader-assets/play-motion/codex-motion/9e68ca1d90c8fc40/hev-b.webp
+- book-reader-assets/play-motion/codex-motion/1dc265a58ab67096/jot-b.webp
+- book-reader-assets/play-motion/codex-motion/e3a1cc8b01a767f8/mip-b.webp
+- book-reader-assets/play-motion/codex-motion/bf5a15efe6a815ef/mub-b.webp
+- book-reader-assets/play-motion/codex-motion/d0ff91963d1b3167/nok-b.webp
+- book-reader-assets/play-motion/codex-motion/b9ef6369a590c926/pip-b.webp
+- book-reader-assets/play-motion/codex-motion/042dd5c4c25b3ac4/teb-b.webp
+- book-reader-assets/play-motion/codex-motion/a1aac71a7eb63a93/tug-b.webp
+- book-reader-assets/play-motion/codex-motion/28813a205895e9aa/vun-b.webp
+- book-reader-assets/play-motion/codex-motion/dba5db2c3f4a365d/wem-b.webp
+- book-reader-assets/play-motion/codex-motion/0e1a5dcda477002b/zig-b.webp
+
+이전 버릇 영상 1편도 개발 Storage에 남겼다. 글자가 나타난 시점에 맞춰 2프레임 앞당긴 74b61184dbf8973c가 최종본이다.
+- video/play-motion/codex-motion/0d14bea16a2ee457/habits-isl1-sound.mp4
