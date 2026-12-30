@@ -37,9 +37,11 @@ export function HomeWorld({ growth, time, weather = 'clear', people = false, kno
   useEffect(() => { warmWaits() }, [])
   useEffect(() => { if (!animeNow()) return; const id = window.setTimeout(() => warmNext(growth), 2500); return () => window.clearTimeout(id) }, [growth])
   useEffect(() => { if (!said) return; const id = window.setTimeout(() => setSaid(null), 1500); return () => window.clearTimeout(id) }, [said])
-  const build = useCallback(async (ctx: SceneContext) => (scene.current = await buildHomeScene(ctx, { tier, marks, time: when, weather, people, listening })), [tier, marks, when, weather, people]) // eslint-disable-line react-hooks/exhaustive-deps -- listening 은 장면이 부를 때 읽는다
+  const live = useRef({set,onWord})
+  live.current = {set,onWord}
+  const build = useCallback(async (ctx: SceneContext) => (scene.current = await buildHomeScene(ctx, { tier, marks, time: when, weather, people, listening, onHabit: word => live.current.onWord?.(word) })), [tier, marks, when, weather, people]) // eslint-disable-line react-hooks/exhaustive-deps -- listening 은 장면이 부를 때 읽는다
   if (tier === 1 && !people) return null
-  const tap = (e: React.MouseEvent<HTMLDivElement>) => { const b = e.currentTarget.getBoundingClientRect(), got = scene.current?.touch((e.clientX - b.left) * (e.currentTarget.clientWidth / b.width), (e.clientY - b.top) * (e.currentTarget.clientHeight / b.height), w => set.has(w)); if (!got) return; if (got.word) { onWord?.(got.word); setSaid(q => ({ word: got.word!, x: got.x, y: got.y, n: (q?.n ?? 0) + 1 })) } }
+  const tap = (e: React.MouseEvent<HTMLDivElement>) => { const b = e.currentTarget.getBoundingClientRect(), got = scene.current?.touch((e.clientX - b.left) * (e.currentTarget.clientWidth / b.width), (e.clientY - b.top) * (e.currentTarget.clientHeight / b.height), w => live.current.set.has(w)); if (!got) return; if (got.word) { onWord?.(got.word); setSaid(q => ({ word: got.word!, x: got.x, y: got.y, n: (q?.n ?? 0) + 1 })) } }
   return <>
     <PixiStage key={`${tier}-${marks}-${when}-${weather}-${people}`} name="home-world" className={className} style={{ position: 'absolute', inset: 0 }} reduced={reduced} paused={paused} onReady={onReady} onFallback={onFallback} build={build} />
     {set.size > 0 && <div data-home-touch="" onClick={tap} style={{ position: 'absolute', inset: 0, pointerEvents: 'auto', touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent' }}>

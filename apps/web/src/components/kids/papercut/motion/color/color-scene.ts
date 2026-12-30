@@ -49,6 +49,7 @@ export async function buildColorScene(ctx: SceneContext, io: ShellIO, input: { a
   let clock = 0, raise = 0, swing = 0, sweep = -1, joy = 0
   const pose = () => {
     pip.reset(); const b = reduced ? 0 : Math.sin(clock * 2.4), go = swing * (1 - joy) // 다 칠하면 붓을 다시 치켜든다(컵을 가리지 않게)
+    pip.act(joy > .4 ? 'joy' : go > .1 ? 'point' : 'think')
     pip.joint('head').rotation = 0.018 * b + 0.05 * go; pip.joint('tail').rotation = 0.05 * b
     // 붓은 오른손에. 들어 올렸다가(뒤로) 앞으로 크게 휘두른다
     const hx = 1360 + 60 * go, hy = 1250 - 200 * raise + 130 * go; pip.front('arm-upper-r', true); pip.reach('r', hx, hy, 1)

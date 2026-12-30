@@ -16,6 +16,7 @@ export type PipActor = {
   /** 빛깔(tint)과 기울기를 주는 곳 */ body: { tint: number }
   /** 지금 앉아 있나 */ sitting: () => boolean
   set: (mode: 'stand' | 'walk' | 'run') => void
+  cue?: (pose: 'surprise' | 'think' | 'point' | null) => void
   cell: (i: number) => void
   sit: () => void
   cheer: () => void
@@ -57,16 +58,17 @@ export function pipMaker(PIXI: SceneContext['PIXI'], art: { sheet: Texture; sit:
 function jointed(PIXI: SceneContext['PIXI'], who: Who, h: number, reduced: boolean): PipActor {
   const view = new PIXI.Container(), hold = new PIXI.Container(); view.addChild(hold); let P: PipRig | null = null, mode: 'stand' | 'walk' | 'run' | 'hold' = 'stand', t = 0, clock = 0, tint = 0xffffff, held: { sit?: boolean; cheer?: boolean; cell?: number } = { cell: 15 }
   const base = h / BODY_RIG.height
+  let cue: string | null = null
   const draw = () => {
     if (!P) return
-    const o = held.sit ? sitting(P) : held.cheer ? stance(P, 'cheer') : step(P, held.cell ?? 15, mode === 'run'), b = Math.sin(clock * 2.6), joy = P.act(held.cheer ? 'joy' : null) // 새 그림은 뛰어오른 채 멈추지 않고 두 손을 든다
+    const o = held.sit ? sitting(P) : held.cheer ? stance(P, 'cheer') : step(P, held.cell ?? 15, mode === 'run'), b = Math.sin(clock * 2.6), joy = P.act(held.cheer ? 'joy' : mode === 'run' ? Math.floor(clock * 7) % 2 ? 'run-a' : 'run-b' : mode === 'walk' ? Math.floor(clock * 5) % 2 ? 'walk-a' : 'walk-b' : cue) && !!held.cheer // 새 그림은 뛰어오른 채 멈추지 않고 두 손을 든다
     if (mode === 'stand' && !reduced) { P.joint('head').rotation += 0.015 * b; P.joint('tail').rotation += 0.06 * Math.sin(clock * 1.8); if (clock % 3.9 > 3.76) P.eyes(false) }
     P.view.position.set(o.x * base, (o.y - (held.cheer ? -70 : 0) + (joy ? 70 : 0)) * base); P.view.scale.set(base, base * (mode === 'stand' && !reduced ? 1 + 0.008 * b : 1)); P.view.rotation = o.r + (mode === 'run' ? 0.1 : 0)
   }
   const make = (sheet: Texture) => { if (view.destroyed) return; P = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, sheet).sprite, h, who); P.view.tint = tint; hold.addChild(P.view); draw() }
   const urls = [BODY_SHEET, ...(artSheet(who) ? [artSheet(who)!] : [])]; if (urls.every(u => PIXI.Assets.get<Texture>(u))) make(PIXI.Assets.get<Texture>(BODY_SHEET)); else void PIXI.Assets.load<Texture>(urls).then(() => make(PIXI.Assets.get<Texture>(BODY_SHEET)), () => undefined)
   return {
-    view, body: { get tint() { return tint }, set tint(v: number) { tint = v; if (P) P.view.tint = v } }, sitting: () => !!held.sit,
+    view, cue(pose) { cue = pose }, body: { get tint() { return tint }, set tint(v: number) { tint = v; if (P) P.view.tint = v } }, sitting: () => !!held.sit,
     set(m) { if (mode !== m) t = 0; mode = m; if (m === 'stand') { held = { cell: 15 }; draw() } },
     cell(i) { mode = 'hold'; held = { cell: i }; draw() }, sit() { mode = 'hold'; held = { sit: true }; draw() }, cheer() { mode = 'hold'; held = { cheer: true }; draw() },
     tick(dt, now) { t += dt; clock = now; if (mode === 'walk') held = { cell: (t * 12) % 8 }; else if (mode === 'run') held = { cell: (t * 18) % 8 }; draw() },

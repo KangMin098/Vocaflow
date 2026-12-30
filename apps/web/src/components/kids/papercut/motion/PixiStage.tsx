@@ -45,8 +45,12 @@ function wideLayers(app: Application): number {
   try { walk(app.stage) } catch { return -1 }
   return n
 }
+/** 그림 장치에 올라 있는 그림을 펼친 크기로 센다(가로 × 세로 × 4바이트, 작은 단계 그림이 있으면 1.33배) */
+function artMegabytes(app: Application): number {
+  try { const held = (app.renderer as unknown as { texture?: { managedTextures?: readonly ({ pixelWidth: number; pixelHeight: number; mipLevelCount?: number } | null)[] } }).texture?.managedTextures; return held ? held.reduce((n, s) => !s || !(s.pixelWidth * s.pixelHeight > 0) ? n : n + s.pixelWidth * s.pixelHeight * 4 * ((s.mipLevelCount ?? 1) > 1 ? 1.33 : 1), 0) / 1048576 : -1 } catch { return -1 }
+}
 /** 측정용 — 검사 도구가 읽는다(값만, 비밀 없음) */
-export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[]; /** 지금 화면을 거의 다 덮는 그림이 몇 겹인가(부를 때 센다). 정지 배경이 합쳐졌으면 한둘이다 */ wide?: () => number }
+export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[]; /** 지금 화면을 거의 다 덮는 그림이 몇 겹인가(부를 때 센다). 정지 배경이 합쳐졌으면 한둘이다 */ wide?: () => number; /** 그림 장치에 올라 있는 그림의 크기(MB). 펼친 크기의 셈이라 실제와 조금 다르다 */ art?: () => number }
 declare global { interface Window { __pcMotion?: Record<string, MotionStats> } }
 
 const IDLE_30FPS_MS = 10_000
@@ -156,7 +160,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         })
         if (cancelled) { app.destroy(true, { children: true }); app = null; return }
         app.canvas.setAttribute('aria-hidden', 'true')
-        const stage = app; stats.wide = () => wideLayers(stage)
+        const stage = app; stats.wide = () => wideLayers(stage); stats.art = () => artMegabytes(stage)
         app.canvas.dataset.pixiScene = name
         app.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none'
         el.appendChild(app.canvas)

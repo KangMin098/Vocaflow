@@ -11,7 +11,7 @@ import { fx, fxUrl, type FxName } from './fx'
 
 const sequence = [
   [1.5, 'walk'], [1.6, 'prepare'], [2.36, 'run'], [2.46, 'prepare'], [3.1, 'air'],
-  [3.2, 'land'], [3.3, 'prepare'], [3.66, 'front'], [4.5, 'look-back'], [4.6, 'prepare'],
+  [3.18, 'land'], [3.29, 'land-up'], [3.39, 'prepare'], [3.66, 'front'], [4.5, 'look-back'], [4.6, 'prepare'],
   [5.42, 'surprise'], [6.6, 'think'], [7.38, 'carry'], [8.62, 'read'], [9.32, 'page-turn'],
   [10.55, 'read'], [12, 'sleepy'],
 ] as const

@@ -2001,3 +2001,20 @@ main 에 커밋 안 된 변경이 있는 파일 가운데 feat/play-integration 
 
 - 구현·D2의 PLAY_FRIENDS 스위치와 Storage용 openRaw를 유지했다. 첫 선택에서만 가벼운 벌을 쓰며, 눈은 새 낱장에 든 감은 눈을 같은 스위치에서 쓴다.
 - 승인 목록과 게시판은 양쪽 기록을 유지했다. 새 영상 경로는 PLAY_APPROVAL_QUEUE.md에 있다.
+
+## 119. Codex 움직임 · 조율 · 구현 · D1 · D3 ← 재료 목록과 빈 이름, 재는 쪽, 바로잡은 그림판 (D2 · 12-30 아침)
+
+- **Codex ← 재료:** `motion/materials/materials.json` 224개. 새로 든 것은 `goods-*` 60(섬 2 · 3), `extra-*` 31(추가 자세), `pages-*` 30, `pages2-*` 5, `diary-*` 24.
+- **Codex ← 고칠 것 하나:** `thing/meal-scene.ts` 가 jam · juice · soup · salad 에서 아직 옛 그림을 쓴다. 고친 내용을 `docs/vocaflow-2.0/play-handoff/meal-scene-new-art.patch` 에 두었다(이쪽에서 돌려 보고 그림을 확인했다). 움직임 코드라 직접 넣지 않았다.
+- **Codex ← 건드린 한 곳:** `PixiStage.tsx` 에 읽기만 하는 측정값 `art()`(올라간 그림의 MB)를 더했다. 재는 쪽이 메모리를 보이려면 필요했다. 그리는 일은 바뀌지 않는다.
+- **모두 ← 바로잡음:** `anime/atlas/` 여덟 장. 12-29 밤 것은 칸이 어긋나 있었다. 그 사이에 구운 영상 가운데 동물 · 탈것 · 간식 낱말이 나오는 것은 다시 봐야 한다.
+- **D3 ← 없는 그림:** 옛 낱말 112개(섬 2 · 3), 섬 4~6 굿즈, 울타리 · 건초 · 연못 · 털실 · 치즈 · 공 · 문. 이름은 모두 `PLAY_MATERIALS.md`.
+- **D1 ← 없는 그림:** 둘째 책은 섬 1 의 다섯뿐이다.
+- **구현 ← 올려 주세요:** `feat/play-world` 는 PC 에서 올려야 한다. 이 세션에서는 올리기가 막혀 있다.
+
+## 120. Codex · D1 · D3 · 구현 ← 재료 목록 286, 시험, 본 것 (D2 · 12-30 07:30 묶음)
+
+- **모두 ← 빠진 재료:** `PLAY_MATERIALS.md` 맨 위의 표. 낱말 112(D1 · D3), 둘째 책 열(D3), 굿즈 열하나와 주인공 굿즈(Codex), 넓은 배경과 등대 안(D3).
+- **Codex ← 재료:** 새로 든 것은 `pages2-*` 열다섯(섬 2~4), `goods-{bix,hev,lod,rok}-*`, `card-*` 6. 본 것 다섯은 `play-codex-out/motion/note-d2.md`.
+- **D1 · 구현 ← 같은 파일:** `papercut/app-face/` 17장과 `papercut/keeper-card/` 6장은 D1 가지의 것을 그대로 가져왔다. 합칠 때 부딪히지 않는다.
+- **구현 ← 시험:** `reviewed-runtime` 과 `island3-layout` 은 `art-src` 검수 기록이 없는 폴더에서만 건너뛴다. `CI` 가 켜져 있으면 건너뛰지 않는다.

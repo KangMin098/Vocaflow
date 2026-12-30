@@ -13,6 +13,10 @@ DEST.mkdir(exist_ok=True)
 NAMES = json.loads((RIG / 'sheet-buddies.json').read_text(encoding='utf8'))
 POSES = 'walk-a walk-b prepare air land sit sleep look-back rest-blink'.split()
 data, imports, urls, profiles = {}, [], [], {}
+selected = OUT / 'review-redraw' / 'selected'
+selected_only = os.getenv('REDRAW_ONLY') == '1'
+if selected_only and not selected.is_dir():
+    raise FileNotFoundError(selected)
 for name in sorted(NAMES):
     for form in ['a', 'b']:
         key = f'{name}-{form}'
@@ -23,7 +27,7 @@ for name in sorted(NAMES):
             if form == 'a':
                 raise FileNotFoundError(key)
             continue
-        if os.getenv('ONLY') and key != os.getenv('ONLY'):
+        if (selected_only and not (selected / key).is_dir()) or (os.getenv('ONLY') and key != os.getenv('ONLY')):
             prev = json.loads((RIG / 'sheet-moves.json').read_text(encoding='utf8'))
             if form in prev.get(name, {}):
                 data.setdefault(name, {})[form] = prev[name][form]
@@ -35,7 +39,8 @@ for name in sorted(NAMES):
                 continue
         sprites = []
         for pose in POSES:
-            with Image.open(src / (pose + '.webp')) as image:
+            chosen = selected / key / (pose + '.webp')
+            with Image.open(chosen if chosen.is_file() else src / (pose + '.webp')) as image:
                 if image.width > 640 or image.height > 640:
                     image.thumbnail((640, 640), Image.Resampling.LANCZOS)
                 box = image.convert('RGBA').getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()
@@ -63,3 +68,36 @@ for name in sorted(NAMES):
 (DEST / 'friends.json').write_text(json.dumps(profiles, indent=2)+'\n', encoding='utf8')
 (RIG / 'sheet-moves.json').write_text(json.dumps(data, separators=(',', ':'))+'\n', encoding='utf8')
 print(len(data), len(urls), [n for n, p in profiles.items() if p['bend']])
+
+# Gus has a fixed 3 x 2 keeper sheet. Replace only the walk-b cell.
+gus = selected / 'gus' / 'walk-b.webp'
+if gus.is_file():
+    original = Image.open(OUT / 'keepers-motion/gus/atlas.webp').convert('RGBA')
+    walk = Image.open(gus).convert('RGBA')
+    if original.size != (1920, 1280) or walk.size != (640, 640):
+        raise ValueError('Gus sheet dimensions')
+    original.paste(walk, (1280, 640))
+    original.save(DEST / 'gus-keeper.webp', quality=92, method=2)
+if selected_only:
+    raise SystemExit(0)
+
+# Book scenes have independent contact points in a 640 square. Preserve the
+# original registration and only fetch the selected friend's WebP at runtime.
+extras, references = [], []
+habits_file = RIG.parent / 'world/habits.json'
+habits = json.loads(habits_file.read_text(encoding='utf8'))
+for name in sorted(NAMES):
+    src, = [p for p in (OUT / 'friends-extra' / (name + '-a')).glob('*.webp') if p.stem != 'headstand-sleep']
+    with Image.open(src) as im:
+        if im.size != (640, 640):
+            raise ValueError(src.name)
+    key = 'habit-' + name
+    (DEST / (key + '.webp')).write_bytes(src.read_bytes())
+    extras.append(f"import {name} from './{key}.webp'")
+    references.append(f"  '{src.stem}': {name}.src ?? String({name}),")
+    habits[name]['picture'] = src.stem
+(DEST / 'habit-tug-sleep.webp').write_bytes((OUT / 'friends-extra/tug-a/headstand-sleep.webp').read_bytes())
+extras.append("import headstand from './habit-tug-sleep.webp'")
+references.append("  'headstand-sleep': headstand.src ?? String(headstand),")
+habits_file.write_text(json.dumps(habits, indent=2, ensure_ascii=False)+'\n', encoding='utf8')
+(DEST / 'extras.ts').write_text('// apps/web/src/components/kids/papercut/motion/rig/moves/extras.ts\n' + '\n'.join(extras + ['export const extras: Record<string, string> = {'] + references + ['}', '']), encoding='utf8')

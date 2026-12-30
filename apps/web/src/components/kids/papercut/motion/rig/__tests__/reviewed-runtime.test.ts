@@ -9,10 +9,16 @@ import { BODY_RIG } from '../../body/parts'
 import { phonicsIslandWordArt, phonicsIslandFrequentArt } from '@/lib/play-content/phonics-island'
 import { GAME_ASSETS } from '../../../game-art/assets.generated'
 
+// 검수 기록(art-src)은 저장소에 커밋된 파일이다. 일부만 받은 작업 폴더에 그 기록이 없을 때만 건너뛴다.
+// CI 에서는 건너뛰지 않는다. 기록이 있는데 앱의 그림이 없거나 다르면 어디서나 실패한다.
+const RUNTIME = resolve(process.cwd(), '../../art-src/game/runtime-r24.json')
+const CARDS = resolve(process.cwd(), '../../art-src/game/judge/codex-r23/input-initial.json')
+const absent = (file: string) => !process.env.CI && !existsSync(file)
+
 describe('reviewed runtime media contract', () => {
-  it('ships every runtime output with the bytes recorded by the source-preserving publisher', () => {
+  it.skipIf(absent(RUNTIME))('ships every runtime output with the bytes recorded by the source-preserving publisher', () => {
     const root = resolve(process.cwd(), '../..')
-    const contract = JSON.parse(readFileSync(resolve(root, 'art-src/game/runtime-r24.json'), 'utf8'))
+    const contract = JSON.parse(readFileSync(RUNTIME, 'utf8'))
     expect(contract.accepted_art_commit).toBe('89f05f9a8342d6e1f4bd9e7658fc207e9b1c3b09')
     for (const row of contract.outputs) {
       const bytes = readFileSync(resolve(root, row.file))
@@ -61,8 +67,8 @@ describe('reviewed runtime media contract', () => {
     expect(FRIENDS.owl.parts['held-book'].parent).toBe('body')
     expect(FRIENDS.frog.parts.body).toBeTruthy()
   })
-  it('matches the actual phonics generator sprite coordinates to every delivered sheet cell', () => {
-    const input=JSON.parse(readFileSync(resolve(process.cwd(),'../../art-src/game/judge/codex-r23/input-initial.json'),'utf8'))
+  it.skipIf(absent(CARDS))('matches the actual phonics generator sprite coordinates to every delivered sheet cell', () => {
+    const input=JSON.parse(readFileSync(CARDS,'utf8'))
     const art={...phonicsIslandWordArt(),...phonicsIslandFrequentArt()}
     for(const cell of input.cards.filter((c:{crop?:number[]})=>c.crop)){
       expect(art[cell.word]?.src,cell.word).toBe('/kids/media/phonics-island/'+cell.image.replace(/\\/g,'/').split('/').pop())

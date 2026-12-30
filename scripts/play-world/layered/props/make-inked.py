@@ -1,13 +1,14 @@
 # 낱말 장면의 옛 종이 조각을 새 그림의 결로 옮긴다: 종이 결을 문질러 없애고, 위에서 빛을 주고, 짙은 갈색 선으로 두른다. 칸의 자리와 크기는 그대로라 장면은 주소만 바꿔 든다.
 # D3 가 새로 그린 것(나무 · 우산 · 비구름)은 그 칸에 새 그림을 앉힌다.
-# 쓰는 법: make-inked.py <papercut 폴더> <motion 폴더> <D3 그림 폴더> <anime/atlas>
-import sys,json,os
+# D3 의 낱장 56(thing-<묶음>-<칸>.webp)은 그 칸의 바닥 가운데에 제 비례로 앉힌다. 원본 묶음과 표(json)의 크기가 다르면 멈춘다.
+# 쓰는 법: make-inked.py <papercut 폴더> <motion 폴더> <D3 그림 폴더> <anime/atlas> [낱장 폴더]
+import sys,json,os,glob
 import numpy as np
 from PIL import Image,ImageFilter,ImageEnhance
 from scipy import ndimage as nd
 import cv2
 from inkkit import ink,fit,hue
-PC,MO,D3,OUT=sys.argv[1:5]; os.makedirs(OUT,exist_ok=True); 
+PC,MO,D3,OUT=sys.argv[1:5]; THINGS=sys.argv[5] if len(sys.argv)>5 else None; os.makedirs(OUT,exist_ok=True); 
 d3=lambda n: Image.open(f'{D3}/{n}.webp').convert('RGBA')
 def new_cells():
     t=d3('prop-tree'); W,H=t.size; cut=int(H*.62); crown=t.copy(); a=np.asarray(crown).copy()
@@ -26,9 +27,21 @@ def new_cells():
     c=d3('prop-raincloud'); a=np.asarray(c).copy(); lab,n=nd.label(a[...,3]>40); big=np.argmax(nd.sum(a[...,3]>40,lab,range(1,n+1)))+1; a[...,3]=np.where(lab==big,a[...,3],0); c=Image.fromarray(a); white=hue(c,0,.28,1.34)
     return {'home':{'crownA':(crown,1),'crownB':(pink,1),'pine':(pine,1),'trunk':(trunk,1)},'weather':{'umbrella':(u,0),'cloudGrey':(c,1),'cloudWhite':(white,1)}}
 NEW=new_cells(); NEW['animals']={'tree':(d3('prop-tree'),1)}; plain={'glow','gust','flake','puff'}
+def hole(im): # 그루터기의 쥐구멍
+    W,H=im.size; m=Image.new('L',(W,H)); from PIL import ImageDraw; d=ImageDraw.Draw(m); w,h=W*.3,H*.42; x=W*.47; y=H*.93; d.ellipse([x-w/2,y-h,x+w/2,y-h+w],fill=255); d.rectangle([x-w/2,y-h+w/2,x+w/2,y],fill=255); a=np.asarray(im).copy(); M=np.asarray(m)>0; D=nd.distance_transform_edt(M); yy=np.linspace(.5,1.25,H)[:,None,None]; dark=np.clip(np.array([58,30,28])*yy,0,255); a[M,:3]=np.broadcast_to(dark,a[...,:3].shape)[M]; rim=M&(D<W*.012); a[rim,:3]=[30,14,16]; return Image.fromarray(a)
+LOOK={'beast-bee':1,'beast-elephant':0} # 1 = 거울(장면이 오른쪽을 본다고 아는 그림)
+if THINGS:
+    for f in sorted(glob.glob(f'{THINGS}/thing-*.webp')):
+        _,g,k=os.path.basename(f)[:-5].split('-'); im=Image.open(f).convert('RGBA'); im=im.crop(im.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox())
+        if LOOK.get(f'{g}-{k}'): im=im.transpose(Image.FLIP_LEFT_RIGHT)
+        if g=='home':
+            if k=='stump': im=hole(im)
+            NEW['animals'][{'doghouse':'dogHouse','burrow':'cave'}.get(k,k)]=(im,0)
+        else: NEW.setdefault(g,{})[k]=(im,0)
 for name,src,js in [('home','home/home-atlas','home/home-atlas'),('food','home/food-atlas','home/food-atlas'),('life','life/life-atlas','life/life-atlas'),('weather','weather/weather-atlas','weather/weather-atlas')]+[(k,f'thing/{k}-atlas',f'thing/{k}-atlas') for k in ['beast','door','meal','ride','snack','tune','wear']]+[('color','color/color-atlas','color/color-atlas'),('machine','machine/machine-atlas','machine/machine-atlas'),('animals','animals/animals-atlas','animals/animals-atlas')]:
     if not os.path.exists(f'{PC}/{src}.webp') or not os.path.exists(f'{MO}/{js}.json'): print('없음',name); continue
-    J=json.load(open(f'{MO}/{js}.json')); im=Image.open(f'{PC}/{src}.webp').convert('RGBA'); S=J.get('scale',1.7); out=Image.new('RGBA',im.size)
+    J=json.load(open(f'{MO}/{js}.json')); im=Image.open(f'{PC}/{src}.webp').convert('RGBA'); S=J.get('scale',1.7); out=Image.new('RGBA',im.size); far=max(f['x']+f['w'] for f in J['frames'].values()),max(f['y']+f['h'] for f in J['frames'].values())
+    if far[0]>im.width+2 or far[1]>im.height+2: raise SystemExit(f'{name}: 원본 {im.size} 이 표보다 작다 {far} — 옛 원본이다')
     for k,f in J['frames'].items():
         x,y,w,h=f['x'],f['y'],f['w'],f['h']; c=im.crop((x,y,x+w,y+h)); p=round(f.get('pad',0)*S)
         if k in NEW.get(name,{}): art,st=NEW[name][k]; b=c.getbbox(); n=fit(art,b[2]-b[0],b[3]-b[1],stretch=st); c=Image.new('RGBA',(w,h)); c.paste(n,b[:2])

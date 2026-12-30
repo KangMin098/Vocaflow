@@ -88,3 +88,13 @@ OpenAI 목소리는 모두 과녁보다 빠르다(2.4~3.1). 그래서 말투 지
 ## 6. 다시 만들기(사용자가 다른 말을 하지 않으면)
 
 차례는 선생님 목소리(섬 1 → 6) → 섬 이야기 → 열린 바다 → 새 책이고, 2027-01-04 까지 끝낸다. cedar 하나로 만든 클립은 지우지 않는다. 장부의 `source` · `role` 칸으로 가른다. 전체 지출이 20달러를 넘을 것 같으면 넘기 전에 알린다. 한국어와 낱소리는 만들지 않는다.
+
+## 7. 목소리 정함 (2026-12-29 41차) — AI 판정이다
+
+**위 §3 배역표 그대로 간다.** 선생님 marin · 섬 1~3 coral · 섬 4~5 ash · 섬 6 ballad · 열린 바다 sage(조용함) · verse(놀이) · echo(모험) · shimmer(앎) · alloy(하루) · cedar(옛이야기).
+
+- 근거: Codex 가 배역 견본 311개를 모두 듣고 낸 권고(`D:/workspace/projects/vocaflow/play-codex-out/review-av/REPORT.md` 「목소리 판정과 권고」) — §3 과 목소리마다 같다. 섬 4~5 는 ash 를 그대로 두고(차선 ballad), cedar(옛이야기)는 긴 민담 견본이 없어 **잠정** 권고다.
+- **이것은 AI 가 들은 판정이고, 사람이 들은 것으로 세지 않는다.** 듣기 쪽 `verdicts` 는 이때 0건이었다. 사람 판정이 오면 그것이 이긴다(배역을 바꾸면 그 배역 클립만 다시 만든다 · 앞 클립은 지우지 않는다).
+- 보고서가 짚은 것: ash 의 「I see a cup」(3.08) · 사슴 문장(2.99)은 빠르다 — 손질의 atempo 가 과녁(2.3)으로 늦춘다. sage 는 snake · sick 끝 /k/ 가 약하다. Thongdy 이름은 sage '옹디' · alloy '퐁디'로 들려 표준 발음을 아직 모른다.
+- 잡음 두 문장(보고서 목록)을 다시 만든다: `sea4/verse/d7d4e1dbc782181ffef2.wav`(Six cats waiting for the dog. · 끝 뒤 '툭') · `sea4/cedar/c8d477d64cad3ec4d6db.wav`(A white cat and a grey cat are sleeping. · 끝 뒤 '딱'). 새 클립은 `scope-narr-r41.json` 의 group `remake` · 장부 `ledger.jsonl`.
+- 이어 만든 것: 섬 4~6 친구 한마디 · 등대지기 대사 85줄(map-friends) · 섬 4~5 낭독 770줄(ash) · 열린 바다 272권(map-narr-r41 · 책마다 위 배정 규칙 · 같은 지은이 규칙은 책장에 지은이 칸이 없어 이번엔 못 씀). 섬 6 낭독(ballad)은 37차에 이미 577/577.

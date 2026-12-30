@@ -811,3 +811,157 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 검증: 이미지 크기·alpha·파일 해시 및 검수판 직접 확인. 문서만 main에 기록하므로 앱 시험·tsc는 실행하지 않았다. 원격 push·PR·Actions는 최신 LOCAL_FAST 지시에 따라 하지 않았다.
 
 묶음 끝 · 2026-12-29 20:20
+
+## 움직임 M7 · 개발 Storage
+
+4개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- video/play-motion/codex-motion/51a48b79a0276c80/anime-first-pick.mp4
+- video/play-motion/codex-motion/52ce5cbc05ab8270/friend-two-ways.mp4
+- video/play-motion/codex-motion/be373188f4e98731/hero-moves.mp4
+- video/play-motion/codex-motion/f5eb5e1ca75fa3cb/hero-twelve.mp4
+
+## 움직임 M8 · 개발 Storage
+
+4개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- video/play-motion/codex-motion/9bcc9a62c47263a7/learn-day-isl1.mp4
+- video/play-motion/codex-motion/673da27f4e5204f0/how-six.mp4
+- video/play-motion/codex-motion/4d7f36075428209a/answers.mp4
+- video/play-motion/codex-motion/6f02ec82781600df/word-scenes-isl1.mp4
+
+## 움직임 M9ART · 개발 Storage
+
+38개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- book-reader-assets/play-motion/codex-motion/49431cc1deca810c/mip-b.webp
+- book-reader-assets/play-motion/codex-motion/18568c90bdd9cea5/pip-b.webp
+- book-reader-assets/play-motion/codex-motion/59942553c0e283a3/gav-b.webp
+- book-reader-assets/play-motion/codex-motion/de07f8b8763ccd12/habit-bim.webp
+- book-reader-assets/play-motion/codex-motion/abf6d5ad70532943/habit-bix.webp
+- book-reader-assets/play-motion/codex-motion/c8e65b345af10a15/habit-dov.webp
+- book-reader-assets/play-motion/codex-motion/f89ce66074249886/habit-fen.webp
+- book-reader-assets/play-motion/codex-motion/e5516495bb771a53/habit-fub.webp
+- book-reader-assets/play-motion/codex-motion/3dc03064e25da425/habit-gav.webp
+- book-reader-assets/play-motion/codex-motion/1909a8484eaa9b98/habit-gub.webp
+- book-reader-assets/play-motion/codex-motion/adce10b5045f793d/habit-hev.webp
+- book-reader-assets/play-motion/codex-motion/8ccf90a8542b8a6a/habit-jot.webp
+- book-reader-assets/play-motion/codex-motion/87e1442d4816a0e4/habit-kol.webp
+- book-reader-assets/play-motion/codex-motion/5b8eb975147ce9ea/habit-lod.webp
+- book-reader-assets/play-motion/codex-motion/07662dee3dbd685d/habit-lum.webp
+- book-reader-assets/play-motion/codex-motion/6757e00d90c1ca06/habit-mip.webp
+- book-reader-assets/play-motion/codex-motion/2309b483d51a9615/habit-mox.webp
+- book-reader-assets/play-motion/codex-motion/1b76f2aaa1849f01/habit-mub.webp
+- book-reader-assets/play-motion/codex-motion/6ab2ed375a9d655c/habit-nok.webp
+- book-reader-assets/play-motion/codex-motion/32fb518d256ad0e7/habit-pip.webp
+- book-reader-assets/play-motion/codex-motion/fe7761aa5d220d69/habit-ren.webp
+- book-reader-assets/play-motion/codex-motion/bd842f49a8b753ea/habit-rok.webp
+- book-reader-assets/play-motion/codex-motion/421064ff6117ebbe/habit-rup.webp
+- book-reader-assets/play-motion/codex-motion/1942bad4ecb9bf07/habit-tav.webp
+- book-reader-assets/play-motion/codex-motion/3da2efd344e023fc/habit-teb.webp
+- book-reader-assets/play-motion/codex-motion/1432415849d6d7ec/habit-tob.webp
+- book-reader-assets/play-motion/codex-motion/0297083b154025a4/habit-tug-sleep.webp
+- book-reader-assets/play-motion/codex-motion/8790edf03a3041ae/habit-tug.webp
+- book-reader-assets/play-motion/codex-motion/2b3a8dd542acacca/habit-vox.webp
+- book-reader-assets/play-motion/codex-motion/1ad816a3e96fb5dd/habit-vun.webp
+- book-reader-assets/play-motion/codex-motion/72d329262e2480ea/habit-wem.webp
+- book-reader-assets/play-motion/codex-motion/9ccd74d9ec13df29/habit-wim.webp
+- book-reader-assets/play-motion/codex-motion/510eb586d70ffe1c/habit-zig.webp
+- book-reader-assets/play-motion/codex-motion/ff4952a8f321d9fe/habit-zun.webp
+- book-reader-assets/play-motion/codex-motion/fb851d80039894aa/lum-b.webp
+- book-reader-assets/play-motion/codex-motion/d647e685f6c22645/ren-b.webp
+- book-reader-assets/play-motion/codex-motion/3a210b4261d21f71/vox-b.webp
+- book-reader-assets/play-motion/codex-motion/f1b9a96003c1b769/wim-b.webp
+
+## 움직임 M9 · 개발 Storage
+
+8개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- video/play-motion/codex-motion/d7ac9e4a476dde83/book-open-done.mp4
+- video/play-motion/codex-motion/fce590026a60f5de/book2-open.mp4
+- video/play-motion/codex-motion/5b910ac015c0278e/habits-isl1.mp4
+- video/play-motion/codex-motion/99db57678d81e086/habits-isl2.mp4
+- video/play-motion/codex-motion/1ca1eb67c818c573/habits-isl3.mp4
+- video/play-motion/codex-motion/69e4392d4dd15af9/habits-isl4.mp4
+- video/play-motion/codex-motion/997574c3484d6db3/habits-isl5.mp4
+- video/play-motion/codex-motion/5b9c48fe69ed5c34/habits-isl6.mp4
+
+## 움직임 M10 · 개발 Storage
+
+7개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- video/play-motion/codex-motion/9aa2c2cd3f997b06/grow-isl3.mp4
+- video/play-motion/codex-motion/a4ac4ff1a7ec28e3/grow-isl5.mp4
+- video/play-motion/codex-motion/0ab85b39e9be315d/keeper-lights.mp4
+- video/play-motion/codex-motion/7c41bcdbb62107d2/diary-pages.mp4
+- video/play-motion/codex-motion/b6693d8612056369/sail6.mp4
+- video/play-motion/codex-motion/cce74ca823dc2747/diary6.mp4
+- video/play-motion/codex-motion/256917bd62cd0a25/wake-and-sail.mp4
+
+## 움직임 M10ART · 개발 Storage
+
+24개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- book-reader-assets/play-motion/codex-motion/bc28c764994b95ec/diary-i1-kit.webp
+- book-reader-assets/play-motion/codex-motion/191015a1f2dde215/diary-i1-jun.webp
+- book-reader-assets/play-motion/codex-motion/3a1e633ca2f23105/diary-i1-mo.webp
+- book-reader-assets/play-motion/codex-motion/b1f6c96bde60b389/diary-i1-ari.webp
+- book-reader-assets/play-motion/codex-motion/c0e51cf3c774b569/diary-i2-kit.webp
+- book-reader-assets/play-motion/codex-motion/da9021d2f78a6a85/diary-i2-jun.webp
+- book-reader-assets/play-motion/codex-motion/ea714a7044e4d139/diary-i2-mo.webp
+- book-reader-assets/play-motion/codex-motion/3e76371f05a65e74/diary-i2-ari.webp
+- book-reader-assets/play-motion/codex-motion/918528502a1697bf/diary-i3-kit.webp
+- book-reader-assets/play-motion/codex-motion/0ca0b9a4761e2fb8/diary-i3-jun.webp
+- book-reader-assets/play-motion/codex-motion/c483272fceca80a1/diary-i3-mo.webp
+- book-reader-assets/play-motion/codex-motion/8b8088d328ed518b/diary-i3-ari.webp
+- book-reader-assets/play-motion/codex-motion/21b8cb98656130e2/diary-i4-kit.webp
+- book-reader-assets/play-motion/codex-motion/74a37c90f775f1cd/diary-i4-jun.webp
+- book-reader-assets/play-motion/codex-motion/5a44a8b272aec4f8/diary-i4-mo.webp
+- book-reader-assets/play-motion/codex-motion/55d9a9ec91ded7dd/diary-i4-ari.webp
+- book-reader-assets/play-motion/codex-motion/a571c9b0f358ba84/diary-i5-kit.webp
+- book-reader-assets/play-motion/codex-motion/cb8da8d823b7ea6e/diary-i5-jun.webp
+- book-reader-assets/play-motion/codex-motion/25f5762bf02913e1/diary-i5-mo.webp
+- book-reader-assets/play-motion/codex-motion/966f218ed373cec1/diary-i5-ari.webp
+- book-reader-assets/play-motion/codex-motion/126fdc20d1ad6bb2/diary-i6-kit.webp
+- book-reader-assets/play-motion/codex-motion/88c21b82850a750f/diary-i6-jun.webp
+- book-reader-assets/play-motion/codex-motion/0bd11e30fe17136c/diary-i6-mo.webp
+- book-reader-assets/play-motion/codex-motion/2017c5bfa19f6b33/diary-i6-ari.webp
+
+## 2026-12-30 · M12~M16 · 움직임 · 개발 Storage에 올리고 다시 받아 확인했다
+
+영상 12편, 검수 그림 3장, 앱용 WebP 16개를 새 경로에 올렸다. 아래 31개는 내려받은 바이트의 SHA-256이 원본과 일치한다. 두 통합 시연은 전송 한도에 맞춰 영상만 압축한 -web 사본이다. 로컬 납품 원본은 별도로 보존했다. 코스·학습 DB와 운영 환경은 바꾸지 않았다.
+
+- video/play-motion/codex-motion/7a551164755392f0/m12-book-open-done.mp4
+- video/play-motion/codex-motion/fad617728eb028bf/m12-goods-moves.mp4
+- book-reader-assets/play-motion/codex-motion/f2a8dd77a01712df/hero-twelve-all.jpg
+- book-reader-assets/play-motion/codex-motion/73dec82b9f3edea1/joins-open.jpg
+- book-reader-assets/play-motion/codex-motion/976c6680e6156b6d/joins-close.jpg
+- video/play-motion/codex-motion/9a30657ab99d5694/story/isl1-open.mp4
+- video/play-motion/codex-motion/e78c20fdb46d3dc7/story/isl1-l1.mp4
+- video/play-motion/codex-motion/28392d5c8be2993d/story/isl1-close.mp4
+- video/play-motion/codex-motion/a9adf6f5bd9f679e/story/isl1-l2.mp4
+- video/play-motion/codex-motion/40bbab2ad7e04312/story/isl1-l3.mp4
+- video/play-motion/codex-motion/f6bf894735d2e232/story/isl1-l4.mp4
+- video/play-motion/codex-motion/26768a393225fcd5/story/isl1-l5.mp4
+- video/play-motion/codex-motion/74b61184dbf8973c/habits-isl1-sound.mp4
+- video/play-motion/codex-motion/2997c3ea0677fea8/isl1-whole-kit-web.mp4
+- video/play-motion/codex-motion/13f73852450c7b80/isl1-whole-ari-web.mp4
+- book-reader-assets/play-motion/codex-motion/1d6aad2718cc20b1/bim-b.webp
+- book-reader-assets/play-motion/codex-motion/300faa154a4f3472/dov-b.webp
+- book-reader-assets/play-motion/codex-motion/d1c48b163a3e82c0/fub-b.webp
+- book-reader-assets/play-motion/codex-motion/352a90f6fae59978/gub-b.webp
+- book-reader-assets/play-motion/codex-motion/085482b7d11ed6e9/gus-keeper.webp
+- book-reader-assets/play-motion/codex-motion/9e68ca1d90c8fc40/hev-b.webp
+- book-reader-assets/play-motion/codex-motion/1dc265a58ab67096/jot-b.webp
+- book-reader-assets/play-motion/codex-motion/e3a1cc8b01a767f8/mip-b.webp
+- book-reader-assets/play-motion/codex-motion/bf5a15efe6a815ef/mub-b.webp
+- book-reader-assets/play-motion/codex-motion/d0ff91963d1b3167/nok-b.webp
+- book-reader-assets/play-motion/codex-motion/b9ef6369a590c926/pip-b.webp
+- book-reader-assets/play-motion/codex-motion/042dd5c4c25b3ac4/teb-b.webp
+- book-reader-assets/play-motion/codex-motion/a1aac71a7eb63a93/tug-b.webp
+- book-reader-assets/play-motion/codex-motion/28813a205895e9aa/vun-b.webp
+- book-reader-assets/play-motion/codex-motion/dba5db2c3f4a365d/wem-b.webp
+- book-reader-assets/play-motion/codex-motion/0e1a5dcda477002b/zig-b.webp
+
+이전 버릇 영상 1편도 개발 Storage에 남겼다. 글자가 나타난 시점에 맞춰 2프레임 앞당긴 74b61184dbf8973c가 최종본이다.
+- video/play-motion/codex-motion/0d14bea16a2ee457/habits-isl1-sound.mp4
