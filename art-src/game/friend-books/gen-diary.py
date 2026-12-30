@@ -4,7 +4,7 @@ import json,os,subprocess,sys,shutil,glob,re
 HERE=os.path.dirname(os.path.abspath(__file__)); RAW=os.environ.get('RAW','D:/workspace/projects/vocaflow/play-raw/d1'); hero=sys.argv[1].lower(); only=[int(x) for x in sys.argv[2:]]
 D=json.load(open('D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin/docs/vocaflow-2.0/PLAY_HERO_VOYAGE_DIARY.json',encoding='utf8'))['pages']
 HER='D:/workspace/projects/vocaflow/play-codex-out/heroes'
-FR={1:['pip','tug','mip','tav','dov'],2:['fen','gub','mub','rup','nok']}
+FR={1:['pip','tug','mip','tav','dov'],2:['fen','gub','mub','rup','nok'],6:['pip','fen','zig','bix','jot','ren','tug','vox']}
 LOOK={'kit':'a boy','jun':'a boy','ari':'a girl','mo':'a girl'}
 cx=os.environ.get('CODEX_HOME') or os.path.expanduser('~/.codex'); os.makedirs(f'{HERE}/logs',exist_ok=True)
 fxf=f"{HERE}/{os.environ.get('FIXES','fixes-diary.json')}"; fx=json.load(open(fxf,encoding='utf8')) if os.path.exists(fxf) else {}; ONLY=os.environ.get('ONLY')=='1'
@@ -20,7 +20,7 @@ for p in D:
     for nm in FR.get(isl,[]):
         fp=f'{RAW}/friend-ref/{nm}-a.png'
         if os.path.exists(fp): refs.append(fp)
-    if len(refs)>1: txt+=f'Reference images 2-{len(refs)} are the five sea-creature friends of this island (draw each exactly like its reference, all five appear, small, friendly).\n'
+    if len(refs)>1: txt+=f'Reference images 2-{len(refs)} are named friends the hero met (draw each exactly like its reference, ALL of them appear, small, friendly, clearly the named friends and NOT ordinary animals; the hero is the captain at the wheel).\n'
     prompt=('You MUST call the image_generation tool (do not just answer) exactly ONCE to paint one illustrated diary page of a children\'s picture book. Do not write code, do not run shell commands, do not create or edit files. After the image is generated reply with the single word DONE.\n\n'
     f'SCENE (paint exactly this, nothing else): {p["scene"]}\n'+txt+
     'STYLE: bright Japanese-anime picture-book illustration, clean confident outlines, stepped cel shading with soft highlights, vivid warm colours, a simple clear background with a few lovely details, level-1 simplicity. Cosy and gentle. '

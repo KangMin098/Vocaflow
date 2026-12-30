@@ -183,3 +183,12 @@
 - 원본 png 는 `play-raw/d1/`(app-face · keeper-card · story-rest · friend-books).
 - 둘째 책 섬 2·3·4 열다섯 권 60쪽(친구 자란 모습) → `papercut/friend-book2/i<섬>/<이름>/p1~p4.webp`. Opus 한 번: Teb p4 만 탈락(코끝 노란 물감 없음) → 한 번 고쳐 눈으로 확인. 섬 5·6 은 이번 묶음 밖(내용 파일은 있음).
 - 묶음 끝 · 2026-12-30 06:30 지시분 완료 · 합친 SHA 는 아래 통합 줄.
+
+## 2026-12-30 (조율 13:00 묶음) — 자란 친구 책 든 모습 · 섬 2 낱말 52 · 앱 아이콘 · 엽서 · 일기 섬 6
+- 자란 친구(b) 서른 마리 「두 손으로 책을 내민 모습」 → `friend/<이름>/b-book.webp`(640² · 발 y=590 · b-rest 와 같은 배율). Opus 한 번: fen · jot 한 손뿐 → 한 번 고쳐 통과.
+- 섬 2 낱말 뜻 장면 옛 그림 52개 → `papercut/words-anime/<낱말>.webp`(words-anime 와 같은 꼴 · 같은 이름). Opus 한 번: paper 만 탈락(얼룩) → 한 번 고쳐 눈으로 확인.
+- 앱 아이콘: 가장 작게 읽히는 것 = icon-ship(Codex 고름) → 1024² 다듬은 변형 둘 `app-face/icon-ship-main.webp`(기본) · `icon-ship-flat.webp`(64px 에서 가장 또렷) + `icon-ship-night.webp`(밤 · 등불이 작아 잡음 → 보조). 
+- 등대지기 엽서 Zin 을 시트(keeper/zin: 보라 · 둥근 귀 · 털실 공 · 꼬리 둘)에 맞춰 다시 그림 · Opus 통과. 주인공 항해 일기 섬 6(이름 있는 친구 넷 조합) 네 장 다시 그림 · Opus 통과. 둘째 책 섬 1 Dov p4 · 일기 섬 1 은 글이 그림에 맞게 바뀌어 그대로.
+- 학습 활동 그림 점검(새 기준): 섬 1·2 낱말 그림(`words/` 76)은 전부 `words-anime/` 짝이 있어 애니 결로 이미 대체됨. 아직 종이·펠트 결로 남은 것 = ① `letters/letters-atlas`(섬 1 글자 카드 타일) ② `stage/stage-atlas` 등 아틀라스 · ③ `phonics-island/pics` 62(섬 3형 낱말; 애니 짝 없음: airplane … watermelon). ①②는 아틀라스 좌표(json)·코드와 묶여 구현 쪽 합의가 필요해 `PLAY_LATER.md` 에 올림.
+- 닿은 모토와 그 길: E-1 「배우는 곳은 애니메이션 세계」 — 섬 2 낱말 52 가 이야기 쪽과 같은 결이 되어 듣고 이해 · 읽기의 길 위 그림 결이 하나로 이어진다.
+- 묶음 끝 · 2026-12-30 13:00 (Nok 인형 안경 · Gav/Vox/Lum 추가 몸짓은 play-codex-out · D3 몫이라 건드리지 않음)

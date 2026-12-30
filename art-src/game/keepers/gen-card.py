@@ -14,8 +14,8 @@ S={
         'A sunny shore with tidal pools. The hero (from behind) gently taps the little bell on Wen\'s tail and a ring of sound-waves (soft curved lines, no notes or letters) spreads over the water; small friends peek from the pools.'),
  'lok':('Lok, a small moss-covered rock giant with abstract little carved marks on its back (NOT letters, only simple shapes)',
         'A mossy hillside by the sea. The hero (from behind) stands on tiptoe and traces a new carved mark on the back of Lok the rock giant with one finger; Lok leans down kindly; tiny friend silhouettes wait below.'),
- 'zin':('Zin, a fox-like keeper with two tails spinning threads of light',
-        'An evening shore. The hero (from behind) stands between two small sea creatures and holds in each hand one end of a glowing thread of light spun by Zin\'s two tails; the thread connects the two small creatures\' hands.'),
+ 'zin':('Zin, the small keeper exactly as in the reference: a round-eared small purple-furred creature with a ball of yarn and two glowing tails spinning threads of light (NOT an orange fox, no long snout)',
+        'An evening shore. The hero (from behind) stands between two small sea creatures and holds in each hand one end of a glowing thread of light spun by the two tails of Zin; the thread connects the two hands of the two small creatures. Zin sits on a rock at the side exactly like the reference (purple, round ears, yarn ball).'),
  'pem':('Pem, a huge sky-whale keeper whose fins open like pages of a book (pages are blank or with abstract shapes, NO letters)',
         'High above the clouds near a distant story castle. The hero (from behind) stands on the great whale\'s back looking at the castle shining far ahead; Pem\'s page-like fin is lifted behind them like a sail.'),
 }
