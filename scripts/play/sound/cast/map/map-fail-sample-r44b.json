@@ -1,0 +1,219 @@
+{
+ "made": "2026-12-30T00:06:32.722Z",
+ "name": "fail-sample-r44b",
+ "roles": [
+  "tier1",
+  "tier2",
+  "tier3",
+  "sea_calm",
+  "sea_play",
+  "sea_quest",
+  "sea_fact",
+  "sea_life",
+  "sea_tale"
+ ],
+ "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
+ "rows": 34,
+ "ready": 4,
+ "missing": 30,
+ "entries": [
+  {
+   "key": "narr/6e008663-b074-453e-ab01-475ec2012b84/p07s6-clear",
+   "app_paths": [
+    "/kids/media/narr/6e008663-b074-453e-ab01-475ec2012b84/p07s6-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/shimmer/e4d83752046f79bf42a9.wav",
+   "clip": "e4d83752046f79bf42a9",
+   "role": "sea_fact",
+   "seconds": 2.17,
+   "text": "Around 4,000 kg!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "shimmer",
+    "made": "2026-12-28",
+    "text_sha256": "c807e512d5b42f2c43e1bf1fed66fd8cd133b6124fde4acb0def414fefe81985",
+    "file_sha256": "83c8e4f3a652289c6e3e7ffdd064f8e4c44cc12f603a3b5e26c286092de8ce7f"
+   }
+  },
+  {
+   "key": "narr/6e008663-b074-453e-ab01-475ec2012b84/p08s1-clear",
+   "app_paths": [
+    "/kids/media/narr/6e008663-b074-453e-ab01-475ec2012b84/p08s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/shimmer/dccc3731c316337e72ac.wav",
+   "clip": "dccc3731c316337e72ac",
+   "role": "sea_fact",
+   "seconds": 6.19,
+   "text": "4,000 kg is also the weight of 10 cows, or 200 medium-sized dogs!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "shimmer",
+    "made": "2026-12-28",
+    "text_sha256": "7f0544a6b88f409cd610fbd70468f69209db785be7cd2dcd6c7d2b4bb30f7443",
+    "file_sha256": "34d7e4147458a402203023911e789f0ec78c315731cfa7e2d0cf5308fa716dd4"
+   }
+  },
+  {
+   "key": "narr/fced0d2e-1dbc-4763-be59-5d29326c475c/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/fced0d2e-1dbc-4763-be59-5d29326c475c/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/sage/fd0b1499833afdf573f4.wav",
+   "clip": "fd0b1499833afdf573f4",
+   "role": "sea_calm",
+   "seconds": 3.41,
+   "text": "“I would love that, Ajji,” said Kanchi.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "sage",
+    "made": "2026-12-28",
+    "text_sha256": "cb1605e034c3a18ad9485c5564e3a2dd70098f25ce3908f1754031563c5ae9f2",
+    "file_sha256": "7bc975b8e0717c9555e08f3eaac1558933d5f6cb10d7234863035b1cb6904dca"
+   }
+  },
+  {
+   "key": "narr/a0c107d3-1e2c-4118-b8e0-63517d3647fe/p09s2-clear",
+   "app_paths": [
+    "/kids/media/narr/a0c107d3-1e2c-4118-b8e0-63517d3647fe/p09s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/sage/114e7f72013957a92910.wav",
+   "clip": "114e7f72013957a92910",
+   "role": "sea_calm",
+   "seconds": 5.52,
+   "text": "Read Thabi's letter: Dear Mom, I love and miss you!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "sage",
+    "made": "2026-12-28",
+    "text_sha256": "c2bde66e44c63fa277a25a08a467376ee6521d72fd9889d3efc62d4fb4aacd35",
+    "file_sha256": "30d41270a659710fc0c7940a66447f823c04e67e4eff81cfe9d3078fccc5c8f6"
+   }
+  }
+ ],
+ "missing_list": [
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s2-clear",
+   "text": "\"Ameena must be up to something.\""
+  },
+  {
+   "key": "narr/b1f9c641-444c-4a05-8f15-bb9b6e94693b/p01s1-clear",
+   "text": "\"Aamaa look, the play is starting!\""
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p03s1-clear",
+   "text": "Shiva, the milkman, fell off the cycle with Hatchuram’s hatchu hatchu."
+  },
+  {
+   "key": "narr/af176340-f002-487a-bd62-8d0fcc6c52e7/p05s2-clear",
+   "text": "“Brrrrr!”"
+  },
+  {
+   "key": "narr/c7232226-1e71-44fd-96ea-c6f72e323683/p01s3-clear",
+   "text": "\"Can you please help me, Mr."
+  },
+  {
+   "key": "narr/317ba182-4ea9-4d94-ae85-348673881866/p13s1-clear",
+   "text": "BRRRRRR!"
+  },
+  {
+   "key": "narr/ef7302a3-bc1f-4ea7-a090-78f1ac683132/p03s8-clear",
+   "text": "\"Hmmph!\""
+  },
+  {
+   "key": "narr/3487bfc6-2afd-427e-a84e-3eec4d0cf887/p12s2-clear",
+   "text": "\"Ngrrrrr!"
+  },
+  {
+   "key": "narr/ccab4d0b-3a6b-4331-8214-c48b43c57f5d/p09s5-clear",
+   "text": "“And I see Thái people with black skirts carrying logs."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s2-clear",
+   "text": "Khhhh!"
+  },
+  {
+   "key": "narr/fa183e0e-a4bf-4e82-a229-e2ccbf45a396/p04s1-clear",
+   "text": "Mmmhhh."
+  },
+  {
+   "key": "narr/3487bfc6-2afd-427e-a84e-3eec4d0cf887/p12s3-clear",
+   "text": "Ngrrrr!\""
+  },
+  {
+   "key": "narr/bd2bb788-c1fc-47cc-a94d-259153ba068b/p01s8-clear",
+   "text": "“Grrrrr, grrrr, grrrr, it does!”"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s4-clear",
+   "text": "Khhhh!"
+  },
+  {
+   "key": "narr/3cb09564-f895-4872-b195-bf4208076210/p06s1-clear",
+   "text": "Brrrrmmmm..."
+  },
+  {
+   "key": "narr/7a251404-9fc9-4787-99e7-195dc3560675/p10s7-clear",
+   "text": "Dr."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s6-clear",
+   "text": "Khhhh!"
+  },
+  {
+   "key": "narr/260e84c2-93c2-49f8-ba80-eb6f9eaffa5b/p01s6-clear",
+   "text": ", ‘Anaya don’t!’"
+  },
+  {
+   "key": "narr/a8d094fe-f44c-481b-aa70-d0bddce6214b/p07s1-clear",
+   "text": "\"O-o-range, o-o-riole!"
+  },
+  {
+   "key": "narr/ed8345b7-e7a4-4f56-8d4b-708889eb758b/p15s4-clear",
+   "text": "Let’s all say a loud ‘Maaaa!’"
+  },
+  {
+   "key": "narr/d11b9e75-0b2a-4382-a400-92f0a7634d54/p06s7-clear",
+   "text": "“Here, try this,” he said to Soni."
+  },
+  {
+   "key": "narr/8ae9af8f-0299-4af5-a55f-5759c70f2710/p02s4-clear",
+   "text": "'Whoosh!'"
+  },
+  {
+   "key": "narr/bb3d43a0-a70a-4810-9f30-5936b2ecaf70/p08s4-clear",
+   "text": "moos Buk-Le."
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p01s3-clear",
+   "text": "Ha-aaa-tchu."
+  },
+  {
+   "key": "narr/8ae9af8f-0299-4af5-a55f-5759c70f2710/p10s2-clear",
+   "text": "'Hello, who’s that?'"
+  },
+  {
+   "key": "narr/dfd35186-5d63-41d1-bbd1-b9238ab621e2/p01s1-clear",
+   "text": "It’s Rahah’s birthday next week."
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p11s3-clear",
+   "text": "Ha-aaa-tchu Ha-aaa-tchu Ha-aaa-tchu Ha-aaa-tchu!"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p08s2-clear",
+   "text": "Nhây says."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p13s4-clear",
+   "text": "says Nhây."
+  },
+  {
+   "key": "narr/317ba182-4ea9-4d94-ae85-348673881866/p12s3-clear",
+   "text": "“AAAOOON!”"
+  }
+ ]
+}

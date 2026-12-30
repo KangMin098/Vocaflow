@@ -1,0 +1,370 @@
+{
+ "made": "2026-12-30 44차 ①",
+ "rows": [
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s7-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s7-clear.wav"
+   ],
+   "text": "One morning, Nhây woke up to the lively beating sound of a pestle banging against a mortar.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p04s2-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p04s2-clear.wav"
+   ],
+   "text": "Nhây runs to meet her grandparents.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p05s1-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p05s1-clear.wav"
+   ],
+   "text": "Grandmother shows Nhây the special food in her basket.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p06s1-clear.wav"
+   ],
+   "text": "Nhây asks her grandfather, \"Why do we celebrate Ok Om Bok, Grandpa?\"",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "mishear",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p08s2-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p08s2-clear.wav"
+   ],
+   "text": "Nhây says.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p09s2-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p09s2-clear.wav"
+   ],
+   "text": "Nhây fixes her eyes on the green rice dish.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p10s1-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p10s1-clear.wav"
+   ],
+   "text": "Mum asks, \"Nhây, do you remember how to make this delicious green rice?\"",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "mishear",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p13s4-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p13s4-clear.wav"
+   ],
+   "text": "says Nhây.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p15s1-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p15s1-clear.wav"
+   ],
+   "text": "Grandpa asks Nhây, \"What do you wish for?\"",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p15s2-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p15s2-clear.wav"
+   ],
+   "text": "\"I wish that my family has lots of love and good health,\" says Nhây.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p16s4-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p16s4-clear.wav"
+   ],
+   "text": "Nhây and her family step outside.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "say_hint": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "name": "Nhây"
+  },
+  {
+   "key": "fbook/nok/p01s1-clear",
+   "text": "I am Nok.",
+   "kind": "narration",
+   "role": "tier1",
+   "island": 2,
+   "book": "fbook-nok",
+   "group": "fbook",
+   "from_map": "fbook-isl2",
+   "why": "name",
+   "say_hint": "Nok rhymes with \"rock\" (nawk)",
+   "name": "Nok"
+  },
+  {
+   "key": "fbook/rok/p01s1-clear",
+   "text": "I am Rok.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook-rok",
+   "group": "fbook",
+   "from_map": "fbook-isl4",
+   "why": "name",
+   "say_hint": "Rok sounds exactly like the word \"rock\"",
+   "name": "Rok"
+  },
+  {
+   "key": "fbook/rok/q1",
+   "text": "Where is the nest of Rok?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook-rok",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer",
+   "from_map": "fbook-isl4",
+   "why": "name",
+   "say_hint": "Rok sounds exactly like the word \"rock\"",
+   "name": "Rok"
+  },
+  {
+   "key": "fbook/rok/q2",
+   "text": "What is in the pocket of Rok?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook-rok",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer",
+   "from_map": "fbook-isl4",
+   "why": "name",
+   "say_hint": "Rok sounds exactly like the word \"rock\"",
+   "name": "Rok"
+  },
+  {
+   "key": "fbook/rok/q4",
+   "text": "Where was the name of Rok?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook-rok",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer",
+   "from_map": "fbook-isl4",
+   "why": "name",
+   "say_hint": "Rok sounds exactly like the word \"rock\"",
+   "name": "Rok"
+  },
+  {
+   "key": "fbook/rok/q5i1",
+   "text": "Rok puts seeds in a pocket.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook-rok",
+   "group": "fbook-quiz",
+   "quiz_kind": "order_events",
+   "from_map": "fbook-isl4",
+   "why": "name",
+   "say_hint": "Rok sounds exactly like the word \"rock\"",
+   "name": "Rok"
+  },
+  {
+   "key": "fbook/kol/p01s2-clear",
+   "text": "I am Kol.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook",
+   "from_map": "fbook-isl5",
+   "why": "name",
+   "say_hint": "Kol sounds like \"coal\" (kohl)",
+   "name": "Kol"
+  },
+  {
+   "key": "fbook/kol/q1",
+   "text": "Where does Kol live?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer",
+   "from_map": "fbook-isl5",
+   "why": "name",
+   "say_hint": "Kol sounds like \"coal\" (kohl)",
+   "name": "Kol"
+  },
+  {
+   "key": "fbook/kol/q3",
+   "text": "When does the skin of Kol turn pink?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer",
+   "from_map": "fbook-isl5",
+   "why": "name",
+   "say_hint": "Kol sounds like \"coal\" (kohl)",
+   "name": "Kol"
+  },
+  {
+   "key": "fbook/kol/q6",
+   "text": "Write a hello to Kol.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-kol",
+   "group": "fbook-quiz",
+   "quiz_kind": "write_one_sentence",
+   "from_map": "fbook-isl5",
+   "why": "name",
+   "say_hint": "Kol sounds like \"coal\" (kohl)",
+   "name": "Kol"
+  },
+  {
+   "key": "fbook/zun/p01s1-clear",
+   "text": "I am Zun.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook",
+   "from_map": "fbook-isl5",
+   "why": "name",
+   "say_hint": "Zun starts with a buzzing z and rhymes with \"moon\" (zoon)",
+   "name": "Zun"
+  },
+  {
+   "key": "fbook/zun/q1",
+   "text": "Where does Zun live?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "book": "fbook-zun",
+   "group": "fbook-quiz",
+   "quiz_kind": "read_pick_answer",
+   "from_map": "fbook-isl5",
+   "why": "name",
+   "say_hint": "Zun starts with a buzzing z and rhymes with \"moon\" (zoon)",
+   "name": "Zun"
+  },
+  {
+   "key": "friend/kol/1",
+   "text": "Hello! I am Kol.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 5,
+   "group": "friend",
+   "who": "Kol",
+   "note": "island narrator voice — Codex 권고(AI 판정 · 41차)",
+   "from_map": "friends",
+   "why": "name",
+   "say_hint": "Kol sounds like \"coal\" (kohl)",
+   "name": "Kol"
+  }
+ ]
+}

@@ -22,6 +22,7 @@ const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i
 const scope = JSON.parse(fs.readFileSync(args[0], 'utf8'))
 const roles = opt('roles', '').split(',').filter(Boolean)
 const groups = opt('groups') ? opt('groups').split(',') : null
+const keepFails = opt('keep-fails') // 44차: 탈락한 음원을 이 폴더에 <clip>.wav 로 남긴다(저장소 밖 · 검수용)
 const dry = args.includes('--dry'), jobs = Number(opt('jobs', 6)), limit = Number(opt('limit', 1e9))
 const VOICE = { teacher: 'marin', tier1: 'coral', tier2: 'ash', tier3: 'ballad' }
 const BUCKET = 'play-book-audio', PUB = `https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/${BUCKET}/`
@@ -38,7 +39,7 @@ const clipOf = (r) => {
   const voice = r.voice ?? VOICE[r.role]
   const q = r.kind !== 'narration' && r.kind !== 'word' && /\?\s*["”’]?$/.test(r.text.trim())
   const mood = r.kind === 'word' || r.kind === 'guide' ? 'plain' : moodOf(r.text, r.note ?? '')
-  const instr = instructionsFor({ role: r.role === 'tier1' ? 'pip' : r.role === 'tier2' ? 'bix' : r.role === 'tier3' ? 'ren' : r.role, island: r.island, mood, stress: r.stress ?? [], kind: r.kind === 'word' ? 'word' : q ? 'question' : 'sentence' })
+  const instr = instructionsFor({ role: r.role === 'tier1' ? 'pip' : r.role === 'tier2' ? 'bix' : r.role === 'tier3' ? 'ren' : r.role, island: r.island, mood, stress: r.stress ?? [], kind: r.kind === 'word' ? 'word' : q ? 'question' : 'sentence' }) + (r.say_hint ? ` Pronounce the names like this: ${r.say_hint}.` : '') // 44차: 이름 읽는 법
   return { voice, mood, instr, clip: sha256(`${voice}\n${instr}\n${r.text}`).slice(0, 20) }
 }
 const clips = new Map()
@@ -61,6 +62,9 @@ const SETS = [
   ["you'll", 'yule'], ["we'll", 'wheel', 'weal'], ["she'd", 'shed'], ['y', 'why', 'wye'], ['carry', 'kerry'],
   ['hmmm', 'hmm', 'hm', 'mmm', 'mm'], ['mmmm', 'mmm', 'mm', 'hmm'], ['ooh', 'oh', 'ooo', 'oooh'], ['dufff', 'duff', 'dough'],
 ]
+// 44차: 이름 읽는 법(name-readings-r44.json) — 받아 적기가 그 이름을 같은 소리의 낱말로 적은 것은 같게 본다.
+const NAME_READ = JSON.parse(fs.readFileSync(path.join(HERE, 'name-readings-r44.json'), 'utf8')).names
+for (const n of Object.values(NAME_READ)) SETS.push(n.heard)
 const canon = new Map()
 for (const st of SETS) for (const w of st) if (!canon.has(w)) canon.set(w, st[0])
 const sameSound = (a, b) => { const n = (x) => wordsOf(x).map((w) => canon.get(w) ?? w).join(''); return n(a) === n(b) }
@@ -97,6 +101,7 @@ async function one(c) {
   }
   const ob = fs.readFileSync(out)
   let storage = null
+  if (!check.ok && keepFails) { fs.mkdirSync(keepFails, { recursive: true }); fs.copyFileSync(out, path.join(keepFails, `${c.clip}.wav`)) }
   if (check.ok) {
     const object = `openai/cast/${c.voice}/${c.clip}.wav`
     // 네트워크 끊김은 다시(다섯 번) — 이미 있음은 통과

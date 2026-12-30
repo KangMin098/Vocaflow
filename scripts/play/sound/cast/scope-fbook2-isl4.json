@@ -1,0 +1,601 @@
+{
+ "made": "2026-12-29 41차 ⑤",
+ "rows": [
+  {
+   "key": "fbook2/bix/p01s1-clear",
+   "text": "Bix is big.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p01s2-clear",
+   "text": "The box is a boat.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p01s3-clear",
+   "text": "We go on a trip!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p02s1-clear",
+   "text": "Bix: an idea!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p02s2-clear",
+   "text": "Bix makes a film.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p02s3-clear",
+   "text": "You help.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p03s1-clear",
+   "text": "Bix listens to a rock.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p03s2-clear",
+   "text": "It is a rock!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p04s1-clear",
+   "text": "We keep the video.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p04s2-clear",
+   "text": "Bix gives you art.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/p04s3-clear",
+   "text": "It is the news!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/bix/q1",
+   "text": "What is the box?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook2/bix/q2i1",
+   "text": "Bix makes a film.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/bix/q2i2",
+   "text": "Bix listens to a rock.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/bix/q2i3",
+   "text": "Bix gives you art.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-bix",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/rok/p01s1-clear",
+   "text": "Rok is big.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/rok/p01s2-clear",
+   "text": "Rok has two gloves!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/rok/p02s1-clear",
+   "text": "We have a picnic.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/rok/p02s2-clear",
+   "text": "Rok has seeds in a pocket.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/rok/p03s1-clear",
+   "text": "A frog jumps in a glove.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/rok/p03s2-clear",
+   "text": "The glove jumps!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/rok/p04s1-clear",
+   "text": "We see a whale and a rainbow.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/rok/p04s2-clear",
+   "text": "A leaf is in the nest.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/rok/q1",
+   "text": "What jumps in the glove?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook2/rok/q2i1",
+   "text": "We have a picnic.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/rok/q2i2",
+   "text": "The glove jumps!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/rok/q2i3",
+   "text": "We see a whale.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-rok",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/hev/p01s1-clear",
+   "text": "Hev is big now.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p01s2-clear",
+   "text": "It is the weekend.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p01s3-clear",
+   "text": "Hev is on the bridge.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p02s1-clear",
+   "text": "It is night.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p02s2-clear",
+   "text": "Hev has a lamp.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p02s3-clear",
+   "text": "It is a big light.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p03s1-clear",
+   "text": "Hev makes a towel and blanket.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p03s2-clear",
+   "text": "It is a towel-blanket!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p04s1-clear",
+   "text": "Hev has a mirror and jeans.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/p04s2-clear",
+   "text": "The jeans are on the mirror!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/hev/q1",
+   "text": "What does Hev have at night?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook2/hev/q2i1",
+   "text": "Hev is on the bridge.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/hev/q2i2",
+   "text": "Hev has a lamp.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/hev/q2i3",
+   "text": "The jeans are on the mirror!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-hev",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/lod/p01s1-clear",
+   "text": "Lod is big now.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lod/p01s2-clear",
+   "text": "We go in the rocket.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lod/p02s1-clear",
+   "text": "We are on the puzzle planet.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lod/p02s2-clear",
+   "text": "Lod has a pot and a dish.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lod/p03s1-clear",
+   "text": "Lod puts a mask on the oven.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lod/p03s2-clear",
+   "text": "It is a dream again!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lod/p04s1-clear",
+   "text": "Summer or winter, Lod has a gift.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lod/p04s2-clear",
+   "text": "It is a coin!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lod/q1",
+   "text": "What is the gift?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook2/lod/q2i1",
+   "text": "We go in the rocket.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/lod/q2i2",
+   "text": "Lod puts a mask on the oven.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/lod/q2i3",
+   "text": "Lod has a gift.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-lod",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/mox/p01s1-clear",
+   "text": "Mox is big now.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/mox/p01s2-clear",
+   "text": "It is festival day at the palace.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/mox/p02s1-clear",
+   "text": "Mox makes a hundred bubbles.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/mox/p02s2-clear",
+   "text": "The bubbles make a crown.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/mox/p03s1-clear",
+   "text": "Mox is the ball at the tennis lesson!",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/mox/p04s1-clear",
+   "text": "You have a basket of biscuits.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/mox/p04s2-clear",
+   "text": "We like the music.",
+   "kind": "narration",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/mox/q1",
+   "text": "What do the bubbles make?",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2-quiz",
+   "quiz_kind": "read_pick_answer"
+  },
+  {
+   "key": "fbook2/mox/q2i1",
+   "text": "Mox makes a hundred bubbles.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/mox/q2i2",
+   "text": "Mox is the ball again!",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  },
+  {
+   "key": "fbook2/mox/q2i3",
+   "text": "We like the music.",
+   "kind": "sentence",
+   "role": "tier2",
+   "island": 4,
+   "book": "fbook2-mox",
+   "group": "fbook2-quiz",
+   "quiz_kind": "order_events"
+  }
+ ]
+}

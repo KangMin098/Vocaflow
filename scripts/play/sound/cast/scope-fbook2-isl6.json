@@ -1,0 +1,510 @@
+{
+ "made": "2026-12-29 41차 ⑤",
+ "rows": [
+  {
+   "key": "fbook2/ren/p01s1-clear",
+   "text": "Ren is big now.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/p01s2-clear",
+   "text": "Ren is the captain of a new adventure.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/p02s1-clear",
+   "text": "You float past the desert and the valley to the shore.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/p03s1-clear",
+   "text": "A shadow is on the sand.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/p03s2-clear",
+   "text": "It is a mystery!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/p03s3-clear",
+   "text": "Is it a clue?",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/p04s1-clear",
+   "text": "It is the shadow of a hat!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/p04s2-clear",
+   "text": "Ren laughs with joy.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/p04s3-clear",
+   "text": "The stars shine.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/ren/q1",
+   "text": "What was the shadow on the sand?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook2/ren/q2",
+   "text": "Write three sentences about an adventure.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-ren",
+   "group": "fbook2-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook2/lum/p01s1-clear",
+   "text": "Lum is big now.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/p01s2-clear",
+   "text": "Lum is alive in every story.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/p02s1-clear",
+   "text": "Fog comes over the hill.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/p02s2-clear",
+   "text": "Lum is not afraid now.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/p03s1-clear",
+   "text": "Gather around, friends!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/p03s2-clear",
+   "text": "Lum can explain the magic of light.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/p04s1-clear",
+   "text": "Flowers bloom in the light.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/p04s2-clear",
+   "text": "Then Lum flies into a lamp.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/p04s3-clear",
+   "text": "Silly Lum!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/lum/q1",
+   "text": "What does Lum show in the fog?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook2/lum/q2",
+   "text": "Write three sentences to Lum.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-lum",
+   "group": "fbook2-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook2/vox/p01s1-clear",
+   "text": "Vox is big now.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p01s2-clear",
+   "text": "Vox can guide every train in town.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p02s1-clear",
+   "text": "You walk to the edge of a hill.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p02s2-clear",
+   "text": "Take a deep breath.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p03s1-clear",
+   "text": "Stay calm.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p03s2-clear",
+   "text": "Keep your balance.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p03s3-clear",
+   "text": "Vox will protect you.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p04s1-clear",
+   "text": "Good job!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p04s2-clear",
+   "text": "I am proud of you.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/p04s3-clear",
+   "text": "Then Vox sneezes!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/vox/q1",
+   "text": "What does Vox say at the edge?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook2/vox/q2",
+   "text": "Write three sentences about a brave day.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-vox",
+   "group": "fbook2-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook2/wim/p01s1-clear",
+   "text": "Wim is big now.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/wim/p01s2-clear",
+   "text": "Wim is a curious poet with a new tale.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/wim/p02s1-clear",
+   "text": "Leap, leap, over the stream!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/wim/p02s2-clear",
+   "text": "Chase me if you can!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/wim/p03s1-clear",
+   "text": "Then a loud voice calls.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/wim/p03s2-clear",
+   "text": "It is the twin of Wim!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/wim/p04s1-clear",
+   "text": "The twin falls in the stream.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/wim/p04s2-clear",
+   "text": "What a delight!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/wim/q1",
+   "text": "Who called with a loud voice?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook2/wim/q2",
+   "text": "Write three sentences about a game.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-wim",
+   "group": "fbook2-quiz",
+   "quiz_kind": "write_three_sentences"
+  },
+  {
+   "key": "fbook2/gav/p01s1-clear",
+   "text": "Gav is big now.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/p01s2-clear",
+   "text": "But Gav still has a tiny voice.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/p02s1-clear",
+   "text": "Gav and you swim by the cliff.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/p02s2-clear",
+   "text": "The tide is high.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/p03s1-clear",
+   "text": "Gav can whisper to the tide.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/p03s2-clear",
+   "text": "Then Gav can read aloud.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/p04s1-clear",
+   "text": "Gav tries to whistle.",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/p04s2-clear",
+   "text": "Water comes out!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/p04s3-clear",
+   "text": "Let me announce our story!",
+   "kind": "narration",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2"
+  },
+  {
+   "key": "fbook2/gav/q1",
+   "text": "What comes out when Gav tries to whistle?",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2-quiz",
+   "quiz_kind": "retell"
+  },
+  {
+   "key": "fbook2/gav/q2",
+   "text": "Write three sentences to Gav.",
+   "kind": "sentence",
+   "role": "tier3",
+   "island": 6,
+   "book": "fbook2-gav",
+   "group": "fbook2-quiz",
+   "quiz_kind": "write_three_sentences"
+  }
+ ]
+}

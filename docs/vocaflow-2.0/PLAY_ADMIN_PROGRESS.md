@@ -1534,3 +1534,16 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 9. 맞춤: 구현 기록에 65차 없음 · 1,521쪽 바탕 그대로(볼 쪽 0) — 기다리지 않고 1~3 을 했다.
 10. main 통합: 작업 폴더의 남의 미커밋 변경으로 보류 중(가지는 push · main 최신 합침).
 묶음 끝 · 2026-12-30 06:30
+
+## 44차 (2026-12-30 07:30 지시함) — 기록 열 줄
+1. main 통합: 조율 문서 inbox 만 「docs(조율): inbox · 설계」(9d1accc0c2)로 커밋 · 남의 미추적 1,340 경로는 손대지 않고 local-merge 로 합침(ad600b2fb5).
+2. 소리 탈락 표본 120(받아 적기 85 · 이름 20 · 잘림 14 · 잡음 1, 목소리 고르게) → D:/workspace/projects/vocaflow/play-sound-fails/(wav 109 · index.json) — Codex REPORT-sound-3 기다림 · 그때까지 다시 만들지 않음.
+3. 이름 읽는 법 name-readings-r44.json(Nok · Rok · Kol · Zun · Nhây) → 지시문에 넣고 같은 소리 철자 받음 · 24줄 중 13 살림(Nhây 11 남음).
+4. 의성어 · 숫자 · Mr./Dr. 줄임이 「이름」 갈래에 섞여 있었다 — 검사기 탓 후보로 표본에 넣음.
+5. 둘째 책 섬 1 · 일기 검수 고침(bf551b751f): Pip moon → pink · Tug foot → head · Dov 4쪽 셋 · 일기 섬 1 친구 다섯 · 섬 6 장면.
+6. 둘째 책 서른 권 낭독 · 문항 소리 map-fbook2-isl1~6 — 361/368(섬 1 탈락 2).
+7. 버릇 낱말 대조 PLAY_HABIT_WORDS_CHECK_R44(.json · .md): 30 중 22 묶음 밖(Dov shell 포함) → 묶음 안 후보 · 후보 소리 map-habits-r44.
+8. 낱말 뜻 장면 옛 그림 112 목록 PLAY_WORD_SCENES_REDRAW_R44(섬 2 52 → D1 · 섬 3 60 → D3 · 낱말 · 뜻 · 꼭 보여야 할 것).
+9. 사람 확인 한 장 PLAY_HUMAN_CHECK_ONEPAGE.md — 닮음 · 목소리(AI) · 친구 책 서른 · 소리 탈락 · 열린 바다 권리(272권 모두 CC BY · 표시 필요) · 칸 「그대로 · 고침 · 뺌」.
+10. cast-run 에 --keep-fails · say_hint · 이름 같은 소리 받기를 더했다.
+묶음 끝 · 2026-12-30 07:30

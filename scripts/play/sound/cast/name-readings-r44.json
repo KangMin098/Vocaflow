@@ -1,0 +1,47 @@
+{
+ "made": "2026-12-30 44차 ①",
+ "note": "이름 읽는 법(지시문에 넣음) · heard = 받아 적기가 그 이름으로 적어도 같은 소리로 보는 철자",
+ "names": {
+  "Nok": {
+   "say": "Nok rhymes with \"rock\" (nawk)",
+   "heard": [
+    "nok",
+    "nock",
+    "knock"
+   ]
+  },
+  "Rok": {
+   "say": "Rok sounds exactly like the word \"rock\"",
+   "heard": [
+    "rok",
+    "rock"
+   ]
+  },
+  "Kol": {
+   "say": "Kol sounds like \"coal\" (kohl)",
+   "heard": [
+    "kol",
+    "cole",
+    "coal",
+    "kohl"
+   ]
+  },
+  "Zun": {
+   "say": "Zun starts with a buzzing z and rhymes with \"moon\" (zoon)",
+   "heard": [
+    "zun",
+    "zoon"
+   ]
+  },
+  "Nhây": {
+   "say": "Nhây is a Vietnamese name, say it as \"nyay\"",
+   "heard": [
+    "nhây",
+    "nhay",
+    "nyay",
+    "nye",
+    "nay"
+   ]
+  }
+ }
+}

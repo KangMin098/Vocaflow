@@ -1,0 +1,275 @@
+{
+ "made": "2026-12-29T22:45:06.797Z",
+ "name": "names-r44",
+ "roles": [
+  "tier1",
+  "tier2",
+  "tier3",
+  "sea_calm",
+  "sea_play",
+  "sea_quest",
+  "sea_fact",
+  "sea_life",
+  "sea_tale"
+ ],
+ "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
+ "rows": 24,
+ "ready": 13,
+ "missing": 11,
+ "entries": [
+  {
+   "key": "fbook/nok/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/e56865a3cda183406762.wav",
+   "clip": "e56865a3cda183406762",
+   "role": "tier1",
+   "seconds": 1.87,
+   "text": "I am Nok.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "c2cc3539393d85623ebfb45e45f775418802418c8ec71f788fda5b8f210c47b8",
+    "file_sha256": "0fdde95fe768e68202b244a2f66519de0f3812bca938febeec113f581d6368f0"
+   }
+  },
+  {
+   "key": "fbook/rok/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/639de31f497386cdf0db.wav",
+   "clip": "639de31f497386cdf0db",
+   "role": "tier2",
+   "seconds": 1.62,
+   "text": "I am Rok.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "31d853c047004c4407eec449498e0e1f0ae96de9bd08d3e2b42b8bb4052049fd",
+    "file_sha256": "5b0d69a4683ff943f6a8902cea13a02500aa618b86a2d15d8bfff320da44bc35"
+   }
+  },
+  {
+   "key": "fbook/rok/q1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/226228630b7776949343.wav",
+   "clip": "226228630b7776949343",
+   "role": "tier2",
+   "seconds": 2.87,
+   "text": "Where is the nest of Rok?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "78df825950945914d2e60d6f0d1edc1bf84991105537fffe33e6928a6044726f",
+    "file_sha256": "749fe6531abf5b2f41b0d20e72f7dc64d988fd22fb57a73485c3611330c5a35c"
+   }
+  },
+  {
+   "key": "fbook/rok/q2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/884749dd76559aa0a58b.wav",
+   "clip": "884749dd76559aa0a58b",
+   "role": "tier2",
+   "seconds": 3.55,
+   "text": "What is in the pocket of Rok?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "5183fa1203d2672baf6cc359ffed4bb7370d2134ef2a035a3603dfd5bd1ef378",
+    "file_sha256": "5a237e8b449748edff7866d3bcb8dc6f0c746f12305e1640c1c99cfa2c038c15"
+   }
+  },
+  {
+   "key": "fbook/rok/q4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/431c8caf97f340d955da.wav",
+   "clip": "431c8caf97f340d955da",
+   "role": "tier2",
+   "seconds": 2.81,
+   "text": "Where was the name of Rok?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "790f08da2e9da538969b9afa1f58d419d8f082bb49e213a72a6bdc9c77b8a116",
+    "file_sha256": "ce3898119757651a0e203ea67adf32fb0d011bf4972a5dc7ce8b4081b93ce0c4"
+   }
+  },
+  {
+   "key": "fbook/rok/q5i1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/de88c5d0dcc80fd460cf.wav",
+   "clip": "de88c5d0dcc80fd460cf",
+   "role": "tier2",
+   "seconds": 3.13,
+   "text": "Rok puts seeds in a pocket.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f353ebd6958ab5213d0d2b4704646265b301b60474e7a326cd8befff3b98bf40",
+    "file_sha256": "77e45b6a29673b5471e6107a5e9da51edebf600b86f01cd56a462d405e42c305"
+   }
+  },
+  {
+   "key": "fbook/kol/p01s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/db4d8ff3a158c1b47fc3.wav",
+   "clip": "db4d8ff3a158c1b47fc3",
+   "role": "tier2",
+   "seconds": 2,
+   "text": "I am Kol.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "d96523759481037832905399754ff767c04fd6aef90f10aab7c8c0d06fc72d86",
+    "file_sha256": "675bbcec0d7b38ba32a26e2cdb5ce4070547d94a9e2b70ce8199f34adff57882"
+   }
+  },
+  {
+   "key": "fbook/kol/q1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/6cb2c6d456a974091d0f.wav",
+   "clip": "6cb2c6d456a974091d0f",
+   "role": "tier2",
+   "seconds": 2.26,
+   "text": "Where does Kol live?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "3a299e6f69a1fda49939508b6e6045758d054071c3c4e3477645489e67544ad2",
+    "file_sha256": "1f16d64729b5e6f464b18d3579b45787f3ee1d94dd79be22ce0a77a16c55c14e"
+   }
+  },
+  {
+   "key": "fbook/kol/q3",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/fbf3d097b2e2a7254ad0.wav",
+   "clip": "fbf3d097b2e2a7254ad0",
+   "role": "tier2",
+   "seconds": 4.25,
+   "text": "When does the skin of Kol turn pink?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "d98cf253eea1068e7f4cdf1971b37e528d72a0ee319b7f6f5a05ce76c974bf1c",
+    "file_sha256": "ea9c5d4722b16d2e14b3a2cacb494fb46e2e69b7b93fa5b99a4ccf334ab26e15"
+   }
+  },
+  {
+   "key": "fbook/kol/q6",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/1438be630bca81fa3a13.wav",
+   "clip": "1438be630bca81fa3a13",
+   "role": "tier2",
+   "seconds": 2.68,
+   "text": "Write a hello to Kol.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "c769069347c0780987b5069ecaee58c38383c875f937553fdd940325435599cb",
+    "file_sha256": "262336b0633e1c863d43b18309498eb67b9a69d5b12aea301a74ff4ebf820c65"
+   }
+  },
+  {
+   "key": "fbook/zun/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/02900371722d029829b4.wav",
+   "clip": "02900371722d029829b4",
+   "role": "tier2",
+   "seconds": 2.47,
+   "text": "I am Zun.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b914ab2e80c2ca2332689d7517c48f159c1639bc03b17864076185926d3e033e",
+    "file_sha256": "9c7962ea9549664fabe32745e33b4876d7513ca5b53865e16386d62a3b090840"
+   }
+  },
+  {
+   "key": "fbook/zun/q1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/4b5dcf1a418ee092f05a.wav",
+   "clip": "4b5dcf1a418ee092f05a",
+   "role": "tier2",
+   "seconds": 2.99,
+   "text": "Where does Zun live?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "0945b8301b2ecdc9496db1fb2d8f4f4c6541671bd25cfc925b2e1bcabb88496f",
+    "file_sha256": "02d4b6b7dc702888cfa14339fa145b05ec9acfa6b5e7fd8afcbade099c787abb"
+   }
+  },
+  {
+   "key": "friend/kol/1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/5bb43cb4c6f43ede9847.wav",
+   "clip": "5bb43cb4c6f43ede9847",
+   "role": "tier2",
+   "seconds": 2.93,
+   "text": "Hello! I am Kol.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "8ad19107c1d9c5a581429e405ec6cb76c994018a404d661bc68825596c24d0de",
+    "file_sha256": "e3ac1b387c91976674e50fa8a8775b1924a356f7652f098c11533dc3cecdaa39"
+   }
+  }
+ ],
+ "missing_list": [
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s7-clear",
+   "text": "One morning, Nhây woke up to the lively beating sound of a pestle banging against a mortar."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p04s2-clear",
+   "text": "Nhây runs to meet her grandparents."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p05s1-clear",
+   "text": "Grandmother shows Nhây the special food in her basket."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p06s1-clear",
+   "text": "Nhây asks her grandfather, \"Why do we celebrate Ok Om Bok, Grandpa?\""
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p08s2-clear",
+   "text": "Nhây says."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p09s2-clear",
+   "text": "Nhây fixes her eyes on the green rice dish."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p10s1-clear",
+   "text": "Mum asks, \"Nhây, do you remember how to make this delicious green rice?\""
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p13s4-clear",
+   "text": "says Nhây."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p15s1-clear",
+   "text": "Grandpa asks Nhây, \"What do you wish for?\""
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p15s2-clear",
+   "text": "\"I wish that my family has lots of love and good health,\" says Nhây."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p16s4-clear",
+   "text": "Nhây and her family step outside."
+  }
+ ]
+}

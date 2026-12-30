@@ -354,3 +354,7 @@
 - 43차 ② 계획(했다로 적음): scope-retry-r43.json(탈락 993 − 세 번 탈락 30) 다시 → map-retry-r43 · Storage 올림만 · 삭제 없음 · 어림 2~3달러.
 - 43차 ⑤⑥ 했다: scope-goods-r43(198) · scope-habits-r43(30) → map-goods-r43 · map-habits-r43 · Storage 올림만 · 삭제 없음 · 어림 0.2달러.
 - 43차 결과(했다): 탈락 다시 918클립 → 128 살림 · 835 남음(세 번 이상 탈락 → fails-r43-after.json strikes · 다시 만들지 않음) · 3.47달러. 굿즈 194/198 · 버릇 30/30 · 친구 책 섬 3~6 고친 글 다시 32클립 · 약 0.1달러. 삭제 없음.
+- 44차 ① 했다: 탈락 표본 120 다시 만들어 음원을 D:/workspace/projects/vocaflow/play-sound-fails/ 에 남김(저장소 밖) · 통과분만 Storage · 어림 0.5달러.
+- 44차 ① 이름 24줄 읽는 법(name-readings-r44.json)으로 다시 → map-names-r44 · 어림 0.05달러.
+- 44차 ③ 했다: scope-fbook2-isl1~6(368줄) → map-fbook2-isl1~6 · Storage 올림만 · 어림 0.3달러.
+- 44차 결과(했다): 표본 120(탈락 음원 109 · 이번 통과 11 → play-sound-fails/ · index.json) · 이름 24줄 중 13 살림(Nhây 11 남음) · 둘째 책 30권 소리 361/368(섬 1 탈락 2) · 버릇 후보 30/30 · 약 0.7달러 · 삭제 없음. 다시 만들기는 REPORT-sound-3 까지 멈춤.

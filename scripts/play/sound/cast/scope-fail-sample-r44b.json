@@ -1,0 +1,549 @@
+{
+ "made": "2026-12-30 44차 ①",
+ "rows": [
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s2-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s2-clear.wav"
+   ],
+   "text": "\"Ameena must be up to something.\"",
+   "kind": "narration",
+   "role": "sea_calm",
+   "voice": "sage",
+   "island": null,
+   "book": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "mishear",
+   "sample_no": 83
+  },
+  {
+   "key": "narr/b1f9c641-444c-4a05-8f15-bb9b6e94693b/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/b1f9c641-444c-4a05-8f15-bb9b6e94693b/p01s1-clear.wav"
+   ],
+   "text": "\"Aamaa look, the play is starting!\"",
+   "kind": "narration",
+   "role": "sea_play",
+   "voice": "verse",
+   "island": null,
+   "book": "b1f9c641-444c-4a05-8f15-bb9b6e94693b",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "mishear",
+   "sample_no": 84
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p03s1-clear.wav"
+   ],
+   "text": "Shiva, the milkman, fell off the cycle with Hatchuram’s hatchu hatchu.",
+   "kind": "narration",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "island": null,
+   "book": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "mishear",
+   "sample_no": 85
+  },
+  {
+   "key": "narr/af176340-f002-487a-bd62-8d0fcc6c52e7/p05s2-clear",
+   "app_paths": [
+    "/kids/media/narr/af176340-f002-487a-bd62-8d0fcc6c52e7/p05s2-clear.wav"
+   ],
+   "text": "“Brrrrr!”",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 86
+  },
+  {
+   "key": "narr/c7232226-1e71-44fd-96ea-c6f72e323683/p01s3-clear",
+   "app_paths": [
+    "/kids/media/narr/c7232226-1e71-44fd-96ea-c6f72e323683/p01s3-clear.wav"
+   ],
+   "text": "\"Can you please help me, Mr.",
+   "kind": "narration",
+   "role": "sea_play",
+   "voice": "verse",
+   "island": null,
+   "book": "c7232226-1e71-44fd-96ea-c6f72e323683",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 87
+  },
+  {
+   "key": "narr/317ba182-4ea9-4d94-ae85-348673881866/p13s1-clear",
+   "app_paths": [
+    "/kids/media/narr/317ba182-4ea9-4d94-ae85-348673881866/p13s1-clear.wav"
+   ],
+   "text": "BRRRRRR!",
+   "kind": "narration",
+   "role": "sea_quest",
+   "voice": "echo",
+   "island": null,
+   "book": "317ba182-4ea9-4d94-ae85-348673881866",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 88
+  },
+  {
+   "key": "narr/ef7302a3-bc1f-4ea7-a090-78f1ac683132/p03s8-clear",
+   "app_paths": [
+    "/kids/media/narr/ef7302a3-bc1f-4ea7-a090-78f1ac683132/p03s8-clear.wav"
+   ],
+   "text": "\"Hmmph!\"",
+   "kind": "narration",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "island": null,
+   "book": "ef7302a3-bc1f-4ea7-a090-78f1ac683132",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 89
+  },
+  {
+   "key": "narr/3487bfc6-2afd-427e-a84e-3eec4d0cf887/p12s2-clear",
+   "app_paths": [
+    "/kids/media/narr/3487bfc6-2afd-427e-a84e-3eec4d0cf887/p12s2-clear.wav"
+   ],
+   "text": "\"Ngrrrrr!",
+   "kind": "narration",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "island": null,
+   "book": "3487bfc6-2afd-427e-a84e-3eec4d0cf887",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 90
+  },
+  {
+   "key": "narr/ccab4d0b-3a6b-4331-8214-c48b43c57f5d/p09s5-clear",
+   "app_paths": [
+    "/kids/media/narr/ccab4d0b-3a6b-4331-8214-c48b43c57f5d/p09s5-clear.wav"
+   ],
+   "text": "“And I see Thái people with black skirts carrying logs.",
+   "kind": "narration",
+   "role": "sea_calm",
+   "voice": "sage",
+   "island": null,
+   "book": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 91
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s2-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s2-clear.wav"
+   ],
+   "text": "Khhhh!",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 94
+  },
+  {
+   "key": "narr/fa183e0e-a4bf-4e82-a229-e2ccbf45a396/p04s1-clear",
+   "app_paths": [
+    "/kids/media/narr/fa183e0e-a4bf-4e82-a229-e2ccbf45a396/p04s1-clear.wav"
+   ],
+   "text": "Mmmhhh.",
+   "kind": "narration",
+   "role": "sea_play",
+   "voice": "verse",
+   "island": null,
+   "book": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 95
+  },
+  {
+   "key": "narr/6e008663-b074-453e-ab01-475ec2012b84/p07s6-clear",
+   "app_paths": [
+    "/kids/media/narr/6e008663-b074-453e-ab01-475ec2012b84/p07s6-clear.wav"
+   ],
+   "text": "Around 4,000 kg!",
+   "kind": "narration",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "island": null,
+   "book": "6e008663-b074-453e-ab01-475ec2012b84",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 96
+  },
+  {
+   "key": "narr/3487bfc6-2afd-427e-a84e-3eec4d0cf887/p12s3-clear",
+   "app_paths": [
+    "/kids/media/narr/3487bfc6-2afd-427e-a84e-3eec4d0cf887/p12s3-clear.wav"
+   ],
+   "text": "Ngrrrr!\"",
+   "kind": "narration",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "island": null,
+   "book": "3487bfc6-2afd-427e-a84e-3eec4d0cf887",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 97
+  },
+  {
+   "key": "narr/bd2bb788-c1fc-47cc-a94d-259153ba068b/p01s8-clear",
+   "app_paths": [
+    "/kids/media/narr/bd2bb788-c1fc-47cc-a94d-259153ba068b/p01s8-clear.wav"
+   ],
+   "text": "“Grrrrr, grrrr, grrrr, it does!”",
+   "kind": "narration",
+   "role": "sea_calm",
+   "voice": "sage",
+   "island": null,
+   "book": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 98
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s4-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s4-clear.wav"
+   ],
+   "text": "Khhhh!",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 100
+  },
+  {
+   "key": "narr/3cb09564-f895-4872-b195-bf4208076210/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/3cb09564-f895-4872-b195-bf4208076210/p06s1-clear.wav"
+   ],
+   "text": "Brrrrmmmm...",
+   "kind": "narration",
+   "role": "sea_play",
+   "voice": "verse",
+   "island": null,
+   "book": "3cb09564-f895-4872-b195-bf4208076210",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 101
+  },
+  {
+   "key": "narr/6e008663-b074-453e-ab01-475ec2012b84/p08s1-clear",
+   "app_paths": [
+    "/kids/media/narr/6e008663-b074-453e-ab01-475ec2012b84/p08s1-clear.wav"
+   ],
+   "text": "4,000 kg is also the weight of 10 cows, or 200 medium-sized dogs!",
+   "kind": "narration",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "island": null,
+   "book": "6e008663-b074-453e-ab01-475ec2012b84",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 102
+  },
+  {
+   "key": "narr/7a251404-9fc9-4787-99e7-195dc3560675/p10s7-clear",
+   "app_paths": [
+    "/kids/media/narr/7a251404-9fc9-4787-99e7-195dc3560675/p10s7-clear.wav"
+   ],
+   "text": "Dr.",
+   "kind": "narration",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "island": null,
+   "book": "7a251404-9fc9-4787-99e7-195dc3560675",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 103
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s6-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s6-clear.wav"
+   ],
+   "text": "Khhhh!",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "name",
+   "sample_no": 105
+  },
+  {
+   "key": "narr/260e84c2-93c2-49f8-ba80-eb6f9eaffa5b/p01s6-clear",
+   "app_paths": [
+    "/kids/media/narr/260e84c2-93c2-49f8-ba80-eb6f9eaffa5b/p01s6-clear.wav"
+   ],
+   "text": ", ‘Anaya don’t!’",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 106
+  },
+  {
+   "key": "narr/a8d094fe-f44c-481b-aa70-d0bddce6214b/p07s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a8d094fe-f44c-481b-aa70-d0bddce6214b/p07s1-clear.wav"
+   ],
+   "text": "\"O-o-range, o-o-riole!",
+   "kind": "narration",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "island": null,
+   "book": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 107
+  },
+  {
+   "key": "narr/ed8345b7-e7a4-4f56-8d4b-708889eb758b/p15s4-clear",
+   "app_paths": [
+    "/kids/media/narr/ed8345b7-e7a4-4f56-8d4b-708889eb758b/p15s4-clear.wav"
+   ],
+   "text": "Let’s all say a loud ‘Maaaa!’",
+   "kind": "narration",
+   "role": "sea_calm",
+   "voice": "sage",
+   "island": null,
+   "book": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 108
+  },
+  {
+   "key": "narr/d11b9e75-0b2a-4382-a400-92f0a7634d54/p06s7-clear",
+   "app_paths": [
+    "/kids/media/narr/d11b9e75-0b2a-4382-a400-92f0a7634d54/p06s7-clear.wav"
+   ],
+   "text": "“Here, try this,” he said to Soni.",
+   "kind": "narration",
+   "role": "sea_quest",
+   "voice": "echo",
+   "island": null,
+   "book": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 109
+  },
+  {
+   "key": "narr/8ae9af8f-0299-4af5-a55f-5759c70f2710/p02s4-clear",
+   "app_paths": [
+    "/kids/media/narr/8ae9af8f-0299-4af5-a55f-5759c70f2710/p02s4-clear.wav"
+   ],
+   "text": "'Whoosh!'",
+   "kind": "narration",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "island": null,
+   "book": "8ae9af8f-0299-4af5-a55f-5759c70f2710",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 110
+  },
+  {
+   "key": "narr/bb3d43a0-a70a-4810-9f30-5936b2ecaf70/p08s4-clear",
+   "app_paths": [
+    "/kids/media/narr/bb3d43a0-a70a-4810-9f30-5936b2ecaf70/p08s4-clear.wav"
+   ],
+   "text": "moos Buk-Le.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 111
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p01s3-clear",
+   "app_paths": [
+    "/kids/media/narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p01s3-clear.wav"
+   ],
+   "text": "Ha-aaa-tchu.",
+   "kind": "narration",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "island": null,
+   "book": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 112
+  },
+  {
+   "key": "narr/fced0d2e-1dbc-4763-be59-5d29326c475c/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/fced0d2e-1dbc-4763-be59-5d29326c475c/p06s1-clear.wav"
+   ],
+   "text": "“I would love that, Ajji,” said Kanchi.",
+   "kind": "narration",
+   "role": "sea_calm",
+   "voice": "sage",
+   "island": null,
+   "book": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 113
+  },
+  {
+   "key": "narr/8ae9af8f-0299-4af5-a55f-5759c70f2710/p10s2-clear",
+   "app_paths": [
+    "/kids/media/narr/8ae9af8f-0299-4af5-a55f-5759c70f2710/p10s2-clear.wav"
+   ],
+   "text": "'Hello, who’s that?'",
+   "kind": "narration",
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "island": null,
+   "book": "8ae9af8f-0299-4af5-a55f-5759c70f2710",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 114
+  },
+  {
+   "key": "narr/dfd35186-5d63-41d1-bbd1-b9238ab621e2/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/dfd35186-5d63-41d1-bbd1-b9238ab621e2/p01s1-clear.wav"
+   ],
+   "text": "It’s Rahah’s birthday next week.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 115
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p11s3-clear",
+   "app_paths": [
+    "/kids/media/narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p11s3-clear.wav"
+   ],
+   "text": "Ha-aaa-tchu Ha-aaa-tchu Ha-aaa-tchu Ha-aaa-tchu!",
+   "kind": "narration",
+   "role": "sea_tale",
+   "voice": "cedar",
+   "island": null,
+   "book": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 116
+  },
+  {
+   "key": "narr/a0c107d3-1e2c-4118-b8e0-63517d3647fe/p09s2-clear",
+   "app_paths": [
+    "/kids/media/narr/a0c107d3-1e2c-4118-b8e0-63517d3647fe/p09s2-clear.wav"
+   ],
+   "text": "Read Thabi's letter: Dear Mom, I love and miss you!",
+   "kind": "narration",
+   "role": "sea_calm",
+   "voice": "sage",
+   "island": null,
+   "book": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 117
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p08s2-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p08s2-clear.wav"
+   ],
+   "text": "Nhây says.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 118
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p13s4-clear",
+   "app_paths": [
+    "/kids/media/narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p13s4-clear.wav"
+   ],
+   "text": "says Nhây.",
+   "kind": "narration",
+   "role": "sea_life",
+   "voice": "alloy",
+   "island": null,
+   "book": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "cut",
+   "sample_no": 119
+  },
+  {
+   "key": "narr/317ba182-4ea9-4d94-ae85-348673881866/p12s3-clear",
+   "app_paths": [
+    "/kids/media/narr/317ba182-4ea9-4d94-ae85-348673881866/p12s3-clear.wav"
+   ],
+   "text": "“AAAOOON!”",
+   "kind": "narration",
+   "role": "sea_quest",
+   "voice": "echo",
+   "island": null,
+   "book": "317ba182-4ea9-4d94-ae85-348673881866",
+   "group": "sea",
+   "from_map": "narr-r41",
+   "why": "noise",
+   "sample_no": 120
+  }
+ ]
+}

@@ -1,0 +1,533 @@
+{
+ "made": "2026-12-29T23:35:48.493Z",
+ "name": "fail-sample-r44",
+ "roles": [
+  "tier1",
+  "tier2",
+  "tier3",
+  "sea_calm",
+  "sea_play",
+  "sea_quest",
+  "sea_fact",
+  "sea_life",
+  "sea_tale"
+ ],
+ "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
+ "rows": 120,
+ "ready": 2,
+ "missing": 118,
+ "entries": [
+  {
+   "key": "narr/0c18d023-8b4f-4c24-91f6-0c37e902198e/p02s1-clear",
+   "app_paths": [
+    "/kids/media/narr/0c18d023-8b4f-4c24-91f6-0c37e902198e/p02s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/echo/817f77aa6bf9f71fdb49.wav",
+   "clip": "817f77aa6bf9f71fdb49",
+   "role": "sea_quest",
+   "seconds": 3.87,
+   "text": "In the evening, Druvi flies to the jungle nearby.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "echo",
+    "made": "2026-12-28",
+    "text_sha256": "591caaf3b3ebc2e6ed3c2a5c3eea70897824af9c849b79293ae15f48eb7c764c",
+    "file_sha256": "f71a90eca0c8b7d882df925b4c3bd4ef39fdf93b89e803efd231824d0ef29ba3"
+   }
+  },
+  {
+   "key": "narr/4c1e764d-2d73-48f2-91b1-9836932b026c/p08s2-clear",
+   "app_paths": [
+    "/kids/media/narr/4c1e764d-2d73-48f2-91b1-9836932b026c/p08s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/sage/950e2e99d354ef891bba.wav",
+   "clip": "950e2e99d354ef891bba",
+   "role": "sea_calm",
+   "seconds": 2.15,
+   "text": "We are Tharus.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "sage",
+    "made": "2026-12-28",
+    "text_sha256": "ef734647bcf4572f52be011601f62911f5e93a40094aa666186c1d2e3f8ece9c",
+    "file_sha256": "4f6d24dff8e346d90bc48651a1213ec2437a77aa428c7cf226de9abd6709a694"
+   }
+  }
+ ],
+ "missing_list": [
+  {
+   "key": "narr/1c1ff540-3bce-4540-b4c7-99f608ac2330/p08s1-clear",
+   "text": "Dinner time is over for Chunnu and Munnu, Nana and Nani are waiting to kiss Chunnu and Munnu Mwaah, Mwaah, Mwaah…"
+  },
+  {
+   "key": "narr/a2b28136-e43a-44f0-bba5-a86c5c6f0eb1/p06s1-clear",
+   "text": "SHEE..."
+  },
+  {
+   "key": "narr/b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024/p05s1-clear",
+   "text": "Yohluka rocketed into space on a special mission to repair a satellite…"
+  },
+  {
+   "key": "narr/48fec0bc-6451-4e6e-b8c3-991843cd37ef/p06s1-clear",
+   "text": "''Is that as far as you can throw?\""
+  },
+  {
+   "key": "narr/e636b4de-6dc6-40ce-9950-5b2e0a82d16e/p01s1-clear",
+   "text": "I am Sareoun."
+  },
+  {
+   "key": "narr/69985581-b57e-4f1a-ac58-04895ecb524d/p10s1-clear",
+   "text": "While uGogo bakes for the hungry travellers… Muzi builds."
+  },
+  {
+   "key": "fbook/rok/q5i1",
+   "text": "Rok puts seeds in a pocket."
+  },
+  {
+   "key": "fbook/wim/p10s2-clear",
+   "text": "No light, no tale."
+  },
+  {
+   "key": "narr/1c1ff540-3bce-4540-b4c7-99f608ac2330/p09s1-clear",
+   "text": "Today's play time is over for Chunnu and Munnu, Sweet dreams now for Chunnu and Munnu Zzzzz…"
+  },
+  {
+   "key": "narr/a2b28136-e43a-44f0-bba5-a86c5c6f0eb1/p06s2-clear",
+   "text": "SHEEEE..."
+  },
+  {
+   "key": "narr/b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024/p09s1-clear",
+   "text": "On Monday morning, Ms Kani asked the class, “So, what did you do this weekend?”"
+  },
+  {
+   "key": "narr/ae50013a-3889-41cf-a362-f199d49d2fd2/p01s1-clear",
+   "text": "One day Akadeli, Lucy, Acharait and Mary went to pick wild fruits."
+  },
+  {
+   "key": "narr/e636b4de-6dc6-40ce-9950-5b2e0a82d16e/p03s1-clear",
+   "text": "I am Phuthorng."
+  },
+  {
+   "key": "narr/69985581-b57e-4f1a-ac58-04895ecb524d/p12s1-clear",
+   "text": "Oh, Muzi, laughs Gogo."
+  },
+  {
+   "key": "fbook/mox/q5i1",
+   "text": "The quiet passed."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p01s2-clear",
+   "text": "Aama is busy in the kitchen."
+  },
+  {
+   "key": "narr/a2b28136-e43a-44f0-bba5-a86c5c6f0eb1/p07s1-clear",
+   "text": "SHEE..."
+  },
+  {
+   "key": "narr/b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024/p11s1-clear",
+   "text": "Ms Kani laughed."
+  },
+  {
+   "key": "narr/ae50013a-3889-41cf-a362-f199d49d2fd2/p03s1-clear",
+   "text": "Lucy, Acharait and Mary did not close their eyes."
+  },
+  {
+   "key": "narr/e636b4de-6dc6-40ce-9950-5b2e0a82d16e/p05s1-clear",
+   "text": "I am Rumdoul."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p01s4-clear",
+   "text": "“Play with me, Ajji!”"
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p02s1-clear",
+   "text": "“We are making aalum today,” I tell Lucky."
+  },
+  {
+   "key": "narr/a2b28136-e43a-44f0-bba5-a86c5c6f0eb1/p10s5-clear",
+   "text": "The cheep, the drip, the sheee..."
+  },
+  {
+   "key": "narr/3b8d4d44-b42c-4420-8c63-041917daa64e/p09s1-clear",
+   "text": "He loves Tatomkhulu."
+  },
+  {
+   "key": "narr/ae50013a-3889-41cf-a362-f199d49d2fd2/p05s1-clear",
+   "text": "Lucy, Acharait and Mary laughed at Akadeli."
+  },
+  {
+   "key": "narr/0c18d023-8b4f-4c24-91f6-0c37e902198e/p01s1-clear",
+   "text": "Druvi the dragonfly has just learnt to fly."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p01s6-clear",
+   "text": "Ajji says, “Go get a piece of chalk."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p03s1-clear",
+   "text": "Aama makes dough with some buckwheat flour."
+  },
+  {
+   "key": "narr/0cf29784-ccba-4392-a6f9-a713e44da64c/p06s1-clear",
+   "text": "Aargh!"
+  },
+  {
+   "key": "narr/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9/p06s1-clear",
+   "text": "She loves books about travelling,"
+  },
+  {
+   "key": "narr/ae50013a-3889-41cf-a362-f199d49d2fd2/p07s1-clear",
+   "text": "Half way across the river, Akadeli's fruits fell into the water."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p02s2-clear",
+   "text": "What game will Ajji play?"
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p04s1-clear",
+   "text": "Aama molds the dough into little balls."
+  },
+  {
+   "key": "narr/f7b5df3e-db68-4571-8887-c2b259c9bb1b/p03s1-clear",
+   "text": "Teacher Akinyi teaches us colours."
+  },
+  {
+   "key": "narr/9fa43e29-5542-42b8-9d41-902ae811f58a/p01s1-clear",
+   "text": "Andi is bored."
+  },
+  {
+   "key": "narr/ae50013a-3889-41cf-a362-f199d49d2fd2/p12s3-clear",
+   "text": "Lucy, Acharait and Mary wished they had not lied to Akadeli."
+  },
+  {
+   "key": "narr/0c18d023-8b4f-4c24-91f6-0c37e902198e/p03s2-clear",
+   "text": "A raindrop falls on Druvi’s head."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p02s3-clear",
+   "text": "Ajji draws a shape."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p05s1-clear",
+   "text": "Lucky and I try to make aalum."
+  },
+  {
+   "key": "narr/4c1e764d-2d73-48f2-91b1-9836932b026c/p06s2-clear",
+   "text": "We are Maithils."
+  },
+  {
+   "key": "narr/9fa43e29-5542-42b8-9d41-902ae811f58a/p08s1-clear",
+   "text": "Niki comes to play."
+  },
+  {
+   "key": "narr/0a36bf90-2883-4ed8-906a-98f0e36cab79/p15s1-clear",
+   "text": "From the safety of a tree branch, Ape called, \"Good bye my friend, Crocodile."
+  },
+  {
+   "key": "narr/0c18d023-8b4f-4c24-91f6-0c37e902198e/p05s2-clear",
+   "text": "“Too small to even cover an ant,” thinks Druvi."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p03s5-clear",
+   "text": "Ajji claps."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p05s2-clear",
+   "text": "But it looks more like daal."
+  },
+  {
+   "key": "narr/4c1e764d-2d73-48f2-91b1-9836932b026c/p06s4-clear",
+   "text": "Chhath is one of them.”"
+  },
+  {
+   "key": "narr/a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a/p07s1-clear",
+   "text": "The male bird of paradise has bright colours."
+  },
+  {
+   "key": "narr/a8d094fe-f44c-481b-aa70-d0bddce6214b/p07s2-clear",
+   "text": "O-o-range, o-o-riole!\""
+  },
+  {
+   "key": "narr/0c18d023-8b4f-4c24-91f6-0c37e902198e/p06s1-clear",
+   "text": "Druvi sees big, star-shaped leaves."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p05s1-clear",
+   "text": "Ajji draws another shape."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p06s1-clear",
+   "text": "Lucky and I imagine we are on the aalum inside the pot."
+  },
+  {
+   "key": "narr/4c1e764d-2d73-48f2-91b1-9836932b026c/p07s1-clear",
+   "text": "“Fyafulla!"
+  },
+  {
+   "key": "narr/a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a/p07s2-clear",
+   "text": "Are birds the only animals with bright colours?"
+  },
+  {
+   "key": "narr/a8d094fe-f44c-481b-aa70-d0bddce6214b/p12s2-clear",
+   "text": "What a wonderful rainbow of colours!"
+  },
+  {
+   "key": "narr/0c18d023-8b4f-4c24-91f6-0c37e902198e/p11s1-clear",
+   "text": "More about dragonflies Dragonflies are great travellers!"
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p05s3-clear",
+   "text": "Jeenu shouts."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p07s3-clear",
+   "text": "“What is wrong, Yangjee?”"
+  },
+  {
+   "key": "narr/a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a/p08s2-clear",
+   "text": "Beetles, ladybugs, butterflies and fish have bright colours."
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p01s2-clear",
+   "text": "He was known as Hatchuram because whenever he sneezed he made a big sound."
+  },
+  {
+   "key": "narr/0c18d023-8b4f-4c24-91f6-0c37e902198e/p11s3-clear",
+   "text": "They travel more than 16,000 kilometres to cross the Indian Ocean."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p07s2-clear",
+   "text": "says Ajji."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p07s4-clear",
+   "text": "Aama asks."
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p02s1-clear",
+   "text": "Aapa wants to paint the sky."
+  },
+  {
+   "key": "narr/aa647f87-3aff-488b-94b8-4b8e84fa6c60/p05s2-clear",
+   "text": "It is blue with multicoloured embroidery."
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p02s2-clear",
+   "text": "Hatchu HatCHU HATCHU!"
+  },
+  {
+   "key": "narr/01f46367-a8e3-4351-a171-cfa3546cda97/p02s1-clear",
+   "text": "Xay saw Nula watching them."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p08s1-clear",
+   "text": "Ajji draws a shape with four sides."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p08s1-clear",
+   "text": "Aama quickly cuts up some tomatoes."
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p03s1-clear",
+   "text": "Ammi is going to solve the crossword puzzle."
+  },
+  {
+   "key": "narr/aa647f87-3aff-488b-94b8-4b8e84fa6c60/p08s1-clear",
+   "text": "Pilirani will be looking taller in Senegalese Kaftan."
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p02s3-clear",
+   "text": "Malli, the baby, bounced with Hatchuram’s hatchu hatchu."
+  },
+  {
+   "key": "narr/01f46367-a8e3-4351-a171-cfa3546cda97/p04s1-clear",
+   "text": "Xay helped Nula practice biking."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p08s3-clear",
+   "text": "Jeenu asks."
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p09s1-clear",
+   "text": "I look up at the aalum on the stove."
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p04s1-clear",
+   "text": "Daadi’s needle moves like magic through the clothes."
+  },
+  {
+   "key": "narr/aa647f87-3aff-488b-94b8-4b8e84fa6c60/p10s2-clear",
+   "text": "It is a mix of bright colours."
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p02s4-clear",
+   "text": "Jaggu, the boy, dropped his ice cream with Hatchuram’s hatchu hatchu."
+  },
+  {
+   "key": "narr/01f46367-a8e3-4351-a171-cfa3546cda97/p06s1-clear",
+   "text": "One evening as they were practicing, Xay hit a rock and fell down."
+  },
+  {
+   "key": "narr/80bd46bd-8071-477f-b051-0295c1e1a014/p08s8-clear",
+   "text": "see Ajji, I have drawn a window.”"
+  },
+  {
+   "key": "narr/11d3c43c-25fe-494b-b1f7-78cb4ac10dce/p09s2-clear",
+   "text": "“Do not get too close, Yangjee,” Aama says."
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s2-clear",
+   "text": "\"Ameena must be up to something.\""
+  },
+  {
+   "key": "narr/b1f9c641-444c-4a05-8f15-bb9b6e94693b/p01s1-clear",
+   "text": "\"Aamaa look, the play is starting!\""
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p03s1-clear",
+   "text": "Shiva, the milkman, fell off the cycle with Hatchuram’s hatchu hatchu."
+  },
+  {
+   "key": "narr/af176340-f002-487a-bd62-8d0fcc6c52e7/p05s2-clear",
+   "text": "“Brrrrr!”"
+  },
+  {
+   "key": "narr/c7232226-1e71-44fd-96ea-c6f72e323683/p01s3-clear",
+   "text": "\"Can you please help me, Mr."
+  },
+  {
+   "key": "narr/317ba182-4ea9-4d94-ae85-348673881866/p13s1-clear",
+   "text": "BRRRRRR!"
+  },
+  {
+   "key": "narr/ef7302a3-bc1f-4ea7-a090-78f1ac683132/p03s8-clear",
+   "text": "\"Hmmph!\""
+  },
+  {
+   "key": "narr/3487bfc6-2afd-427e-a84e-3eec4d0cf887/p12s2-clear",
+   "text": "\"Ngrrrrr!"
+  },
+  {
+   "key": "narr/ccab4d0b-3a6b-4331-8214-c48b43c57f5d/p09s5-clear",
+   "text": "“And I see Thái people with black skirts carrying logs."
+  },
+  {
+   "key": "fbook/nok/p01s1-clear",
+   "text": "I am Nok."
+  },
+  {
+   "key": "fbook/rok/p01s1-clear",
+   "text": "I am Rok."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s2-clear",
+   "text": "Khhhh!"
+  },
+  {
+   "key": "narr/fa183e0e-a4bf-4e82-a229-e2ccbf45a396/p04s1-clear",
+   "text": "Mmmhhh."
+  },
+  {
+   "key": "narr/6e008663-b074-453e-ab01-475ec2012b84/p07s6-clear",
+   "text": "Around 4,000 kg!"
+  },
+  {
+   "key": "narr/3487bfc6-2afd-427e-a84e-3eec4d0cf887/p12s3-clear",
+   "text": "Ngrrrr!\""
+  },
+  {
+   "key": "narr/bd2bb788-c1fc-47cc-a94d-259153ba068b/p01s8-clear",
+   "text": "“Grrrrr, grrrr, grrrr, it does!”"
+  },
+  {
+   "key": "fbook/rok/q1",
+   "text": "Where is the nest of Rok?"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s4-clear",
+   "text": "Khhhh!"
+  },
+  {
+   "key": "narr/3cb09564-f895-4872-b195-bf4208076210/p06s1-clear",
+   "text": "Brrrrmmmm..."
+  },
+  {
+   "key": "narr/6e008663-b074-453e-ab01-475ec2012b84/p08s1-clear",
+   "text": "4,000 kg is also the weight of 10 cows, or 200 medium-sized dogs!"
+  },
+  {
+   "key": "narr/7a251404-9fc9-4787-99e7-195dc3560675/p10s7-clear",
+   "text": "Dr."
+  },
+  {
+   "key": "fbook/rok/q2",
+   "text": "What is in the pocket of Rok?"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p01s6-clear",
+   "text": "Khhhh!"
+  },
+  {
+   "key": "narr/260e84c2-93c2-49f8-ba80-eb6f9eaffa5b/p01s6-clear",
+   "text": ", ‘Anaya don’t!’"
+  },
+  {
+   "key": "narr/a8d094fe-f44c-481b-aa70-d0bddce6214b/p07s1-clear",
+   "text": "\"O-o-range, o-o-riole!"
+  },
+  {
+   "key": "narr/ed8345b7-e7a4-4f56-8d4b-708889eb758b/p15s4-clear",
+   "text": "Let’s all say a loud ‘Maaaa!’"
+  },
+  {
+   "key": "narr/d11b9e75-0b2a-4382-a400-92f0a7634d54/p06s7-clear",
+   "text": "“Here, try this,” he said to Soni."
+  },
+  {
+   "key": "narr/8ae9af8f-0299-4af5-a55f-5759c70f2710/p02s4-clear",
+   "text": "'Whoosh!'"
+  },
+  {
+   "key": "narr/bb3d43a0-a70a-4810-9f30-5936b2ecaf70/p08s4-clear",
+   "text": "moos Buk-Le."
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p01s3-clear",
+   "text": "Ha-aaa-tchu."
+  },
+  {
+   "key": "narr/fced0d2e-1dbc-4763-be59-5d29326c475c/p06s1-clear",
+   "text": "“I would love that, Ajji,” said Kanchi."
+  },
+  {
+   "key": "narr/8ae9af8f-0299-4af5-a55f-5759c70f2710/p10s2-clear",
+   "text": "'Hello, who’s that?'"
+  },
+  {
+   "key": "narr/dfd35186-5d63-41d1-bbd1-b9238ab621e2/p01s1-clear",
+   "text": "It’s Rahah’s birthday next week."
+  },
+  {
+   "key": "narr/f2503af1-a271-4be8-a82a-4d1f7d89bf8b/p11s3-clear",
+   "text": "Ha-aaa-tchu Ha-aaa-tchu Ha-aaa-tchu Ha-aaa-tchu!"
+  },
+  {
+   "key": "narr/a0c107d3-1e2c-4118-b8e0-63517d3647fe/p09s2-clear",
+   "text": "Read Thabi's letter: Dear Mom, I love and miss you!"
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p08s2-clear",
+   "text": "Nhây says."
+  },
+  {
+   "key": "narr/f940d7c9-3ced-453e-a9bb-a7d3669a12f6/p13s4-clear",
+   "text": "says Nhây."
+  },
+  {
+   "key": "narr/317ba182-4ea9-4d94-ae85-348673881866/p12s3-clear",
+   "text": "“AAAOOON!”"
+  }
+ ]
+}
